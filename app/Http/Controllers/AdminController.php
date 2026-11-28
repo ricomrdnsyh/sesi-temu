@@ -3,14 +3,19 @@
 namespace App\Http\Controllers;
 
 use App\Models\BukuTamu;
+use App\Models\LogAktivitasAdmin;
 use App\Models\Pengguna;
 use App\Models\Tema;
+use App\Models\Transaksi;
 use App\Models\Undangan;
+use App\Services\PengolahGambarService;
 use App\Support\PengaturanSesiTemu;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Schema;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 use Illuminate\View\View;
@@ -50,6 +55,22 @@ class AdminController extends Controller
 
         $totalUcapan = BukuTamu::count();
 
+        $omzetBulanIni = (int) Transaksi::where('status', 'lunas')
+            ->whereBetween('created_at', [now()->startOfMonth(), now()->endOfMonth()])
+            ->sum('total_bayar');
+
+        $jumlahMenungguVerifikasi = Transaksi::where('status', 'menunggu_verifikasi')->count();
+
+        $antreanVerifikasi = Transaksi::with(['undangan', 'pengguna', 'tema'])
+            ->where('status', 'menunggu_verifikasi')
+            ->latest()
+            ->limit(5)
+            ->get();
+
+        $aktivitasTerbaru = Schema::hasTable('log_aktivitas_admin')
+            ? LogAktivitasAdmin::with('admin')->latest('created_at')->latest('id')->limit(6)->get()
+            : collect();
+
         $undanganTerbaru = Undangan::with(['pengguna', 'tema'])
             ->latest()
             ->limit(5)
@@ -62,6 +83,10 @@ class AdminController extends Controller
             'totalDraft' => $totalDraft,
             'totalKedaluwarsa' => $totalKedaluwarsa,
             'totalUcapan' => $totalUcapan,
+            'omzetBulanIni' => $omzetBulanIni,
+            'jumlahMenungguVerifikasi' => $jumlahMenungguVerifikasi,
+            'antreanVerifikasi' => $antreanVerifikasi,
+            'aktivitasTerbaru' => $aktivitasTerbaru,
             'undanganTerbaru' => $undanganTerbaru,
         ]);
     }
@@ -155,12 +180,21 @@ class AdminController extends Controller
             'status_publikasi' => false,
         ]);
 
+        LogAktivitasAdmin::catat(
+            'buat',
+            'undangan',
+            "Membuatkan draft undangan sesitemu.id/{$undangan->slug} untuk client {$client->nama}",
+            $undangan->id,
+            ['client_id' => $client->id, 'tema_id' => $temaDipilih->id],
+            $request->user()
+        );
+
         return redirect()
             ->route('dashboard.undangan.kelola', $undangan)
             ->with('sukses', "Draft undangan untuk {$client->nama} berhasil dibuat! Silakan lengkapi isian undangan.");
     }
 
-    public function aktifkanUndangan(Undangan $undangan): RedirectResponse
+    public function aktifkanUndangan(Request $request, Undangan $undangan): RedirectResponse
     {
         $durasiBulan = PengaturanSesiTemu::masaAktifBulan();
 
@@ -169,22 +203,122 @@ class AdminController extends Controller
             'berlaku_sampai' => now()->addMonths($durasiBulan),
         ]);
 
+        LogAktivitasAdmin::catat(
+            'aktifkan',
+            'undangan',
+            "Mengaktifkan undangan sesitemu.id/{$undangan->slug} selama {$durasiBulan} bulan",
+            $undangan->id,
+            null,
+            $request->user()
+        );
+
         return back()->with('sukses', "Undangan sesitemu.id/{$undangan->slug} berhasil diaktifkan selama {$durasiBulan} bulan.");
     }
 
-    public function nonaktifkanUndangan(Undangan $undangan): RedirectResponse
+    public function perpanjangUndangan(Request $request, Undangan $undangan): RedirectResponse
+    {
+        $durasiBawaan = PengaturanSesiTemu::masaAktifBulan();
+        $tervalidasi = $request->validate([
+            'tambahan_bulan' => ['nullable', 'integer', 'min:1', 'max:36'],
+        ]);
+
+        $tambahanBulan = (int) ($tervalidasi['tambahan_bulan'] ?? $durasiBawaan);
+        $basisTanggal = ($undangan->berlaku_sampai && $undangan->berlaku_sampai->isFuture())
+            ? $undangan->berlaku_sampai->copy()
+            : now();
+
+        $masaBaru = $basisTanggal->addMonths($tambahanBulan);
+
+        $undangan->update([
+            'status_publikasi' => true,
+            'berlaku_sampai' => $masaBaru,
+        ]);
+
+        LogAktivitasAdmin::catat(
+            'perpanjang',
+            'undangan',
+            "Memperpanjang undangan sesitemu.id/{$undangan->slug} (+{$tambahanBulan} bulan, berlaku s.d. {$masaBaru->translatedFormat('d M Y')})",
+            $undangan->id,
+            ['tambahan_bulan' => $tambahanBulan],
+            $request->user()
+        );
+
+        return back()->with('sukses', "Masa aktif sesitemu.id/{$undangan->slug} diperpanjang +{$tambahanBulan} bulan (s.d. {$masaBaru->translatedFormat('d M Y')}).");
+    }
+
+    public function nonaktifkanUndangan(Request $request, Undangan $undangan): RedirectResponse
     {
         $undangan->update([
             'status_publikasi' => false,
         ]);
 
+        LogAktivitasAdmin::catat(
+            'nonaktifkan',
+            'undangan',
+            "Menonaktifkan undangan sesitemu.id/{$undangan->slug} kembali ke mode Draft",
+            $undangan->id,
+            null,
+            $request->user()
+        );
+
         return back()->with('sukses', "Undangan sesitemu.id/{$undangan->slug} dikembalikan ke mode Draft.");
     }
 
-    public function bersihkanKedaluwarsa(): RedirectResponse
+    public function hapusUndangan(Request $request, Undangan $undangan, PengolahGambarService $pengolahGambar): RedirectResponse
+    {
+        $undangan->loadMissing(['daftarGaleri', 'transaksi']);
+
+        $slugDihapus = $undangan->slug;
+        $undanganId = $undangan->id;
+        $pasangan = trim($undangan->nama_panggilan_pria.' & '.$undangan->nama_panggilan_wanita);
+
+        $semuaPathBerkas = array_filter([
+            $undangan->foto_pria,
+            $undangan->foto_wanita,
+            data_get($undangan->pengaturan, 'foto_sampul'),
+            data_get($undangan->pengaturan, 'foto_pembuka'),
+            data_get($undangan->pengaturan, 'foto_penutup'),
+            data_get($undangan->pengaturan, 'foto_latar_tema'),
+            data_get($undangan->pengaturan, 'musik_kustom.path'),
+            ...$undangan->daftarPathFotoHitungMundur(),
+            ...collect((array) data_get($undangan->pengaturan, 'cerita_cinta', []))->pluck('foto')->all(),
+            ...$undangan->daftarGaleri->pluck('lokasi_foto')->all(),
+            ...$undangan->transaksi->pluck('bukti_pembayaran')->all(),
+        ], static fn ($path): bool => is_string($path) && $path !== '');
+
+        $undangan->delete();
+
+        foreach ($semuaPathBerkas as $path) {
+            $pengolahGambar->hapusBerkasJikaAda($path);
+        }
+
+        Storage::disk('public')->deleteDirectory("undangan/{$undanganId}");
+
+        LogAktivitasAdmin::catat(
+            'hapus',
+            'undangan',
+            "Menghapus undangan {$pasangan} (sesitemu.id/{$slugDihapus}) beserta aset terlampir",
+            $undanganId,
+            null,
+            $request->user()
+        );
+
+        return back()->with('sukses', "Undangan sesitemu.id/{$slugDihapus} berhasil dihapus permanen.");
+    }
+
+    public function bersihkanKedaluwarsa(Request $request): RedirectResponse
     {
         Artisan::call('undangan:bersihkan-kedaluwarsa');
         $pesan = trim(Artisan::output()) ?: 'Pembersihan storage kedaluwarsa selesai dijalankan.';
+
+        LogAktivitasAdmin::catat(
+            'bersihkan',
+            'undangan',
+            $pesan,
+            null,
+            null,
+            $request->user()
+        );
 
         return back()->with('sukses', $pesan);
     }

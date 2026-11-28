@@ -81,27 +81,27 @@
         },
     }"
     @keydown.escape.window="if (!window.Swal?.isVisible()) tutupModal()"
-    class="space-y-6"
+    class="min-w-0 max-w-full space-y-5 sm:space-y-6"
 >
     <script type="application/json" id="pengguna-modal-init">{!! json_encode($modalInit, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_AMP | JSON_HEX_QUOT) !!}</script>
 
     {{-- 3 KPI Ringkas Pengguna --}}
-    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div class="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-champagne/20">
-            <p class="text-xs font-medium text-charcoal/60">Total Semua Pengguna</p>
-            <p class="mt-1.5 text-2xl font-bold text-charcoal">{{ $totalSemua }}</p>
+    <div class="grid grid-cols-3 gap-3 sm:gap-4">
+        <div class="min-w-0 rounded-xl bg-white p-3.5 sm:p-5 shadow-sm ring-1 ring-champagne/25">
+            <p class="text-[11px] sm:text-xs font-semibold text-charcoal/60 truncate">Total Pengguna</p>
+            <p class="mt-1.5 font-sans tabular-nums text-lg sm:text-2xl font-bold text-charcoal">{{ $totalSemua }}</p>
         </div>
-        <div class="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-champagne/30">
-            <p class="text-xs font-medium text-charcoal/60">Akun Administrator</p>
-            <p class="mt-1.5 text-2xl font-bold text-charcoal">{{ $totalAdmin }}</p>
+        <div class="min-w-0 rounded-xl bg-white p-3.5 sm:p-5 shadow-sm ring-1 ring-champagne/30">
+            <p class="text-[11px] sm:text-xs font-semibold text-charcoal/60 truncate">Administrator</p>
+            <p class="mt-1.5 font-sans tabular-nums text-lg sm:text-2xl font-bold text-charcoal">{{ $totalAdmin }}</p>
         </div>
-        <div class="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-sage/25">
-            <p class="text-xs font-medium text-charcoal/60">Akun Client</p>
-            <p class="mt-1.5 text-2xl font-bold text-sage">{{ $totalClient }}</p>
+        <div class="min-w-0 rounded-xl bg-white p-3.5 sm:p-5 shadow-sm ring-1 ring-sage/25">
+            <p class="text-[11px] sm:text-xs font-semibold text-charcoal/60 truncate">Akun Client</p>
+            <p class="mt-1.5 font-sans tabular-nums text-lg sm:text-2xl font-bold text-sage">{{ $totalClient }}</p>
         </div>
     </div>
 
-    <div class="rounded-2xl bg-white p-5 sm:p-6 shadow-sm ring-1 ring-champagne/20">
+    <div class="min-w-0 overflow-hidden rounded-2xl bg-white p-4 sm:p-6 shadow-sm ring-1 ring-champagne/20">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 mb-5 border-b border-champagne/20">
             <div>
                 <h1 class="text-base sm:text-lg font-bold text-charcoal">Manajemen Pengguna</h1>
@@ -148,6 +148,7 @@
             </div>
         </form>
 
+        <div class="w-full overflow-x-auto">
         <table data-datatable data-page-length="10" data-empty-message="Belum ada pengguna yang cocok dengan filter." class="w-full text-sm">
             <thead>
                 <tr class="border-b border-champagne/20 text-left text-xs uppercase text-charcoal/60">
@@ -271,6 +272,7 @@
                 @endforeach
             </tbody>
         </table>
+        </div>
     </div>
 
     {{-- Modal Form Tambah & Edit Pengguna --}}

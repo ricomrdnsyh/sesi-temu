@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\LogAktivitasAdmin;
 use App\Support\PengaturanSesiTemu;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -44,6 +45,15 @@ class AdminPengaturanController extends Controller
         $tervalidasi['nomor_wa_admin'] = $waBersih ?: PengaturanSesiTemu::BAWAAN['nomor_wa_admin'];
 
         PengaturanSesiTemu::simpanBulk($tervalidasi);
+
+        LogAktivitasAdmin::catat(
+            'ubah',
+            'pengaturan',
+            'Memperbarui pengaturan platform (WA CS, masa aktif, tarif Terima Beres, & rekening)',
+            null,
+            ['masa_aktif_bulan' => $tervalidasi['masa_aktif_bulan'], 'biaya_terima_beres' => $tervalidasi['biaya_terima_beres']],
+            $request->user()
+        );
 
         return back()->with('sukses', 'Pengaturan platform SesiTemu berhasil diperbarui.');
     }

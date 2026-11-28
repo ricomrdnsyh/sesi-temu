@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\LogAktivitasAdmin;
 use App\Models\Tema;
 use App\Services\PengolahGambarService;
 use Illuminate\Http\RedirectResponse;
@@ -55,10 +56,19 @@ class AdminTemaController extends Controller
             $pathGambar = $pengolahGambar->simpanGambarTema($request->file('gambar_pratinjau'), $data['slug']);
         }
 
-        Tema::create([
+        $temaBaru = Tema::create([
             ...$data,
             'gambar_pratinjau' => $pathGambar,
         ]);
+
+        LogAktivitasAdmin::catat(
+            'buat',
+            'tema',
+            "Menambahkan tema baru \"{$temaBaru->nama_tema}\" (".Tema::formatRupiah($temaBaru->hargaNominal()).')',
+            $temaBaru->id,
+            null,
+            $request->user()
+        );
 
         return redirect()
             ->route('admin.tema.index')
@@ -88,6 +98,15 @@ class AdminTemaController extends Controller
             ...$data,
             'gambar_pratinjau' => $pathGambar,
         ]);
+
+        LogAktivitasAdmin::catat(
+            'ubah',
+            'tema',
+            "Memperbarui tema \"{$tema->nama_tema}\" (harga {$tema->hargaFormatted()})",
+            $tema->id,
+            null,
+            $request->user()
+        );
 
         return redirect()
             ->route('admin.tema.index')
@@ -204,6 +223,15 @@ class AdminTemaController extends Controller
             ? 'semua tema katalog'
             : 'tema kategori '.(Tema::KATEGORI_TERSEDIA[$tervalidasi['target_kategori']] ?? $tervalidasi['target_kategori']);
 
+        LogAktivitasAdmin::catat(
+            'diskon_massal',
+            'tema',
+            "Menerapkan diskon massal ke {$jumlahTerpengaruh} {$labelTarget}",
+            null,
+            ['tipe' => $tervalidasi['diskon_tipe'], 'nilai' => (int) $tervalidasi['diskon_nilai']],
+            $request->user()
+        );
+
         return redirect()
             ->route('admin.tema.index')
             ->with('sukses', "Diskon berhasil diterapkan ke {$jumlahTerpengaruh} {$labelTarget}.");
@@ -223,19 +251,39 @@ class AdminTemaController extends Controller
             'diskon_nilai' => 0,
         ]);
 
+        LogAktivitasAdmin::catat(
+            'reset_diskon',
+            'tema',
+            "Mereset diskon katalog pada {$jumlah} tema ke harga normal",
+            null,
+            ['target_kategori' => $targetKategori],
+            $request->user()
+        );
+
         return redirect()
             ->route('admin.tema.index')
             ->with('sukses', "Diskon katalog pada {$jumlah} tema berhasil dikembalikan ke harga normal.");
     }
 
-    public function destroy(Tema $tema, PengolahGambarService $pengolahGambar): RedirectResponse
+    public function destroy(Request $request, Tema $tema, PengolahGambarService $pengolahGambar): RedirectResponse
     {
         if ($tema->undangan()->exists()) {
             return back()->withErrors(['tema' => 'Tema tidak dapat dihapus karena masih digunakan oleh undangan client.']);
         }
 
+        $namaTema = $tema->nama_tema;
+        $temaId = $tema->id;
         $pengolahGambar->hapusBerkasJikaAda($tema->gambar_pratinjau);
         $tema->delete();
+
+        LogAktivitasAdmin::catat(
+            'hapus',
+            'tema',
+            "Menghapus tema \"{$namaTema}\" dari katalog",
+            $temaId,
+            null,
+            $request->user()
+        );
 
         return redirect()
             ->route('admin.tema.index')

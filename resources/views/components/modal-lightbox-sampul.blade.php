@@ -1,6 +1,7 @@
 @props([
     'daftarTema',
     'modeKatalogClient' => false,
+    'modeAdmin' => false,
 ])
 
 <div
@@ -55,26 +56,54 @@
                                 @endif
                                 <span class="text-white/40">&bull;</span>
                                 <span>{{ $temaLightbox->kategoriLabel() }}</span>
+                                @if ($modeAdmin)
+                                    <span class="text-white/40">&bull;</span>
+                                    <span class="{{ $temaLightbox->aktif ? 'text-emerald-300 font-semibold' : 'text-white/60' }}">
+                                        {{ $temaLightbox->aktif ? 'Aktif' : 'Nonaktif' }}
+                                    </span>
+                                @endif
                             </div>
                         </div>
 
                         <div class="flex flex-wrap items-center gap-2">
                             <a
                                 href="{{ route('tema.demo', $modeKatalogClient ? ['slugTema' => $temaLightbox->slug, 'dari' => 'katalog'] : ['slugTema' => $temaLightbox->slug]) }}"
-                                @if (! $modeKatalogClient) target="_blank" @endif
+                                @if (! $modeKatalogClient) target="_blank" rel="noopener" @endif
                                 class="inline-flex items-center gap-1.5 rounded-xl bg-white/15 hover:bg-white/25 px-3 py-2 text-xs font-semibold text-white transition"
                             >
                                 Pakai Foto
                             </a>
                             <a
                                 href="{{ route('tema.demo', $modeKatalogClient ? ['slugTema' => $temaLightbox->slug, 'tf' => 1, 'dari' => 'katalog'] : ['slugTema' => $temaLightbox->slug, 'tf' => 1]) }}"
-                                @if (! $modeKatalogClient) target="_blank" @endif
+                                @if (! $modeKatalogClient) target="_blank" rel="noopener" @endif
                                 class="inline-flex items-center gap-1.5 rounded-xl bg-white/15 hover:bg-white/25 px-3 py-2 text-xs font-semibold text-white transition"
                             >
                                 Tanpa Foto
                             </a>
 
-                            @if ($modeKatalogClient)
+                            @if ($modeAdmin)
+                                @php
+                                    $payloadEditLightbox = [
+                                        'id' => $temaLightbox->id,
+                                        'nama_tema' => $temaLightbox->nama_tema,
+                                        'slug' => $temaLightbox->slug,
+                                        'kategori' => $temaLightbox->kategoriKode(),
+                                        'lokasi_view' => $temaLightbox->lokasi_view,
+                                        'harga' => $temaLightbox->hargaAsliNominal(),
+                                        'diskon_tipe' => $temaLightbox->diskonTipe() ?? '',
+                                        'diskon_nilai' => $temaLightbox->diskonNilai(),
+                                        'aktif' => (bool) $temaLightbox->aktif,
+                                        'gambar_url' => $temaLightbox->urlGambarPratinjau() ?? '',
+                                    ];
+                                @endphp
+                                <button
+                                    type="button"
+                                    @click="tutupLightboxSampul(); bukaModalEdit(@js($payloadEditLightbox))"
+                                    class="inline-flex items-center justify-center rounded-xl bg-sage hover:bg-sage/90 px-3.5 py-2 text-xs font-semibold text-white shadow-sm transition cursor-pointer"
+                                >
+                                    Edit Tema
+                                </button>
+                            @elseif ($modeKatalogClient)
                                 @php
                                     $payloadPakaiLightbox = [
                                         'id' => $temaLightbox->id,

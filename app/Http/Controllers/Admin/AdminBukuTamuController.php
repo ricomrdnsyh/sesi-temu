@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\BukuTamu;
+use App\Models\LogAktivitasAdmin;
 use App\Models\Undangan;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -41,10 +42,20 @@ class AdminBukuTamuController extends Controller
         ]);
     }
 
-    public function destroy(BukuTamu $ucapan): RedirectResponse
+    public function destroy(Request $request, BukuTamu $ucapan): RedirectResponse
     {
         $namaTamu = $ucapan->nama_tamu;
+        $ucapanId = $ucapan->id;
         $ucapan->delete();
+
+        LogAktivitasAdmin::catat(
+            'hapus',
+            'buku_tamu',
+            "Menghapus ucapan buku tamu dari \"{$namaTamu}\"",
+            $ucapanId,
+            null,
+            $request->user()
+        );
 
         return back()->with('sukses', "Ucapan dari \"{$namaTamu}\" berhasil dihapus dari buku tamu.");
     }

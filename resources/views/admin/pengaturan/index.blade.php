@@ -3,10 +3,7 @@
 @section('judul', 'Pengaturan Platform — Admin SesiTemu')
 
 @section('isi_admin')
-<div>
-    <h1 class="font-serif text-2xl sm:text-3xl font-bold text-charcoal">Pengaturan Platform SesiTemu</h1>
-    <p class="text-sm text-charcoal/70 mt-1">Atur nomor WhatsApp resmi CS, durasi masa aktif default, tarif jasa Terima Beres, dan rekening pembayaran Client.</p>
-</div>
+<h1 class="sr-only">Pengaturan Platform SesiTemu</h1>
 
 <form
     action="{{ route('admin.pengaturan.update') }}"

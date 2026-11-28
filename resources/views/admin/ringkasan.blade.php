@@ -61,77 +61,183 @@
     </div>
 </div>
 
-{{-- Kartu Statistik Utama (6 KPI) --}}
-<div class="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-4">
-    <div class="rounded-2xl bg-white p-5 shadow-sm border border-charcoal/10 flex items-center gap-3.5">
-        <span class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-charcoal/10 text-charcoal">
-            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+{{-- Kartu Statistik Utama (8 KPI: 2x4 di Mobile, 4x2 di Desktop) --}}
+<div class="grid grid-cols-2 xl:grid-cols-4 gap-3 sm:gap-4">
+    <a href="{{ route('admin.laporan.index') }}" class="min-w-0 rounded-xl bg-white p-3.5 sm:p-5 shadow-sm ring-1 ring-sage/25 hover:ring-sage/50 transition flex items-center gap-3">
+        <span class="inline-flex h-9 w-9 sm:h-11 sm:w-11 shrink-0 items-center justify-center rounded-lg sm:rounded-xl bg-sage/12 text-sage">
+            <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <polyline points="22 7 13.5 15.5 8.5 10.5 2 17" />
+                <polyline points="16 7 22 7 22 13" />
+            </svg>
+        </span>
+        <div class="min-w-0">
+            <p class="text-[11px] font-medium text-charcoal/60 truncate">Omzet Bulan Ini</p>
+            <p class="font-sans tabular-nums text-base sm:text-xl font-bold text-sage leading-tight mt-0.5 truncate">{{ \App\Models\Tema::formatRupiah($omzetBulanIni ?? 0) }}</p>
+        </div>
+    </a>
+
+    <a href="{{ route('admin.transaksi.index', ['status' => 'menunggu_verifikasi']) }}" class="min-w-0 rounded-xl p-3.5 sm:p-5 shadow-sm transition flex items-center gap-3 {{ ($jumlahMenungguVerifikasi ?? 0) > 0 ? 'bg-amber-50/85 ring-1 ring-amber-300/90 hover:ring-amber-400' : 'bg-white ring-1 ring-champagne/25 hover:ring-champagne/50' }}">
+        <span class="inline-flex h-9 w-9 sm:h-11 sm:w-11 shrink-0 items-center justify-center rounded-lg sm:rounded-xl bg-amber-100 text-amber-700">
+            <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" />
+            </svg>
+        </span>
+        <div class="min-w-0">
+            <p class="text-[11px] font-medium text-amber-900/75 truncate">Menunggu Verifikasi</p>
+            <p class="font-sans tabular-nums text-base sm:text-xl font-bold text-amber-800 leading-tight mt-0.5">{{ $jumlahMenungguVerifikasi ?? 0 }}</p>
+        </div>
+    </a>
+
+    <div class="min-w-0 rounded-xl bg-white p-3.5 sm:p-5 shadow-sm ring-1 ring-champagne/25 flex items-center gap-3">
+        <span class="inline-flex h-9 w-9 sm:h-11 sm:w-11 shrink-0 items-center justify-center rounded-lg sm:rounded-xl bg-charcoal/10 text-charcoal">
+            <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
             </svg>
         </span>
         <div class="min-w-0">
             <p class="text-[11px] font-medium text-charcoal/60 truncate">Total Client</p>
-            <p class="text-2xl font-bold text-charcoal leading-tight mt-0.5">{{ $totalClient }}</p>
+            <p class="font-sans tabular-nums text-base sm:text-xl font-bold text-charcoal leading-tight mt-0.5">{{ $totalClient }}</p>
         </div>
     </div>
 
-    <div class="rounded-2xl bg-emerald-50/70 p-5 shadow-sm border border-emerald-200/80 flex items-center gap-3.5">
-        <span class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-emerald-100 text-emerald-700">
-            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+    <div class="min-w-0 rounded-xl bg-emerald-50/70 p-3.5 sm:p-5 shadow-sm ring-1 ring-emerald-200/80 flex items-center gap-3">
+        <span class="inline-flex h-9 w-9 sm:h-11 sm:w-11 shrink-0 items-center justify-center rounded-lg sm:rounded-xl bg-emerald-100 text-emerald-700">
+            <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
             </svg>
         </span>
         <div class="min-w-0">
             <p class="text-[11px] font-medium text-emerald-800/75 truncate">Undangan Aktif</p>
-            <p class="text-2xl font-bold text-emerald-900 leading-tight mt-0.5">{{ $totalUndanganAktif }}</p>
+            <p class="font-sans tabular-nums text-base sm:text-xl font-bold text-emerald-900 leading-tight mt-0.5">{{ $totalUndanganAktif }}</p>
         </div>
     </div>
 
-    <div class="rounded-2xl bg-amber-50/75 p-5 shadow-sm border border-amber-200/80 flex items-center gap-3.5">
-        <span class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-amber-100 text-amber-700">
-            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+    <div class="min-w-0 rounded-xl bg-amber-50/75 p-3.5 sm:p-5 shadow-sm ring-1 ring-amber-200/80 flex items-center gap-3">
+        <span class="inline-flex h-9 w-9 sm:h-11 sm:w-11 shrink-0 items-center justify-center rounded-lg sm:rounded-xl bg-amber-100 text-amber-700">
+            <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
             </svg>
         </span>
         <div class="min-w-0">
             <p class="text-[11px] font-medium text-amber-900/75 truncate">Draft Aktivasi</p>
-            <p class="text-2xl font-bold text-amber-950 leading-tight mt-0.5">{{ $totalDraft }}</p>
+            <p class="font-sans tabular-nums text-base sm:text-xl font-bold text-amber-950 leading-tight mt-0.5">{{ $totalDraft }}</p>
         </div>
     </div>
 
-    <div class="rounded-2xl bg-rose-50/70 p-5 shadow-sm border border-rose-200/80 flex items-center gap-3.5">
-        <span class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-rose-100 text-rose-700">
-            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+    <div class="min-w-0 rounded-xl bg-rose-50/70 p-3.5 sm:p-5 shadow-sm ring-1 ring-rose-200/80 flex items-center gap-3">
+        <span class="inline-flex h-9 w-9 sm:h-11 sm:w-11 shrink-0 items-center justify-center rounded-lg sm:rounded-xl bg-rose-100 text-rose-700">
+            <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z" />
             </svg>
         </span>
         <div class="min-w-0">
             <p class="text-[11px] font-medium text-rose-900/75 truncate">Kedaluwarsa</p>
-            <p class="text-2xl font-bold text-rose-950 leading-tight mt-0.5">{{ $totalKedaluwarsa }}</p>
+            <p class="font-sans tabular-nums text-base sm:text-xl font-bold text-rose-950 leading-tight mt-0.5">{{ $totalKedaluwarsa }}</p>
         </div>
     </div>
 
-    <div class="rounded-2xl bg-sky-50/70 p-5 shadow-sm border border-sky-200/80 flex items-center gap-3.5">
-        <span class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-sky-100 text-sky-700">
-            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+    <div class="min-w-0 rounded-xl bg-sky-50/70 p-3.5 sm:p-5 shadow-sm ring-1 ring-sky-200/80 flex items-center gap-3">
+        <span class="inline-flex h-9 w-9 sm:h-11 sm:w-11 shrink-0 items-center justify-center rounded-lg sm:rounded-xl bg-sky-100 text-sky-700">
+            <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M4 5a1 1 0 011-1h14a1 1 0 011 1v2a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM4 13a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H5a1 1 0 01-1-1v-6zM16 13a1 1 0 011-1h2a1 1 0 011 1v6a1 1 0 01-1 1h-2a1 1 0 01-1-1v-6z" />
             </svg>
         </span>
         <div class="min-w-0">
             <p class="text-[11px] font-medium text-sky-900/75 truncate">Tema Aktif</p>
-            <p class="text-2xl font-bold text-sky-950 leading-tight mt-0.5">{{ $totalTemaAktif }}</p>
+            <p class="font-sans tabular-nums text-base sm:text-xl font-bold text-sky-950 leading-tight mt-0.5">{{ $totalTemaAktif }}</p>
         </div>
     </div>
 
-    <div class="rounded-2xl bg-violet-50/70 p-5 shadow-sm border border-violet-200/80 flex items-center gap-3.5">
-        <span class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-violet-100 text-violet-700">
-            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+    <div class="min-w-0 rounded-xl bg-violet-50/70 p-3.5 sm:p-5 shadow-sm ring-1 ring-violet-200/80 flex items-center gap-3">
+        <span class="inline-flex h-9 w-9 sm:h-11 sm:w-11 shrink-0 items-center justify-center rounded-lg sm:rounded-xl bg-violet-100 text-violet-700">
+            <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" />
             </svg>
         </span>
         <div class="min-w-0">
             <p class="text-[11px] font-medium text-violet-900/75 truncate">Ucapan &amp; RSVP</p>
-            <p class="text-2xl font-bold text-violet-950 leading-tight mt-0.5">{{ $totalUcapan ?? 0 }}</p>
+            <p class="font-sans tabular-nums text-base sm:text-xl font-bold text-violet-950 leading-tight mt-0.5">{{ $totalUcapan ?? 0 }}</p>
+        </div>
+    </div>
+</div>
+
+{{-- Antrean Verifikasi Pembayaran & Log Aktivitas Admin Terbaru --}}
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6">
+    <div class="lg:col-span-7 min-w-0 rounded-2xl bg-white p-4 sm:p-6 shadow-sm ring-1 ring-champagne/20 flex flex-col justify-between">
+        <div>
+            <div class="flex items-center justify-between gap-2 pb-3.5 border-b border-champagne/20">
+                <div>
+                    <h2 class="text-sm sm:text-base font-bold text-charcoal">Antrean Verifikasi Pembayaran</h2>
+                    <p class="text-xs text-charcoal/60">Bukti transfer client yang menunggu persetujuan admin</p>
+                </div>
+                <a href="{{ route('admin.transaksi.index', ['status' => 'menunggu_verifikasi']) }}" class="text-xs font-semibold text-sage hover:underline shrink-0">Kelola &rarr;</a>
+            </div>
+
+            @if (($antreanVerifikasi ?? collect())->isEmpty())
+                <div class="mt-4 rounded-xl bg-sage/[0.06] border border-sage/20 px-4 py-6 text-center">
+                    <p class="text-xs sm:text-sm font-semibold text-sage">Semua pembayaran sudah terverifikasi</p>
+                    <p class="mt-1 text-xs text-charcoal/60">Tidak ada bukti transfer yang menunggu verifikasi saat ini.</p>
+                </div>
+            @else
+                <div class="mt-3 divide-y divide-champagne/15">
+                    @foreach ($antreanVerifikasi as $trxPending)
+                        <div class="py-3 flex flex-wrap items-center justify-between gap-2.5">
+                            <div class="min-w-0">
+                                <p class="text-xs sm:text-sm font-bold text-charcoal truncate">
+                                    {{ $trxPending->pengguna?->nama ?? '-' }}
+                                    <span class="font-mono text-xs font-semibold text-sage ml-1">{{ $trxPending->kode_invoice }}</span>
+                                </p>
+                                <p class="text-[11px] text-charcoal/60 truncate">
+                                    {{ $trxPending->tema?->nama_tema ?? '-' }} &bull; {{ \App\Models\Tema::formatRupiah((int) $trxPending->total_bayar) }} &bull; {{ $trxPending->created_at?->diffForHumans() }}
+                                </p>
+                            </div>
+                            <div class="flex items-center gap-1.5 shrink-0">
+                                @if ($trxPending->urlBukti())
+                                    <a href="{{ $trxPending->urlBukti() }}" target="_blank" rel="noopener" class="rounded-lg border border-charcoal/15 bg-white px-2.5 py-1 text-xs font-semibold text-charcoal hover:border-sage/40 hover:text-sage transition">
+                                        Bukti
+                                    </a>
+                                @endif
+                                <a href="{{ route('admin.transaksi.index', ['status' => 'menunggu_verifikasi']) }}" class="rounded-lg bg-sage px-2.5 py-1 text-xs font-semibold text-white hover:bg-[#3b5047] transition">
+                                    Tinjau
+                                </a>
+                            </div>
+                        </div>
+                    @endforeach
+                </div>
+            @endif
+        </div>
+    </div>
+
+    <div class="lg:col-span-5 min-w-0 rounded-2xl bg-white p-4 sm:p-6 shadow-sm ring-1 ring-champagne/20 flex flex-col justify-between">
+        <div>
+            <div class="flex items-center justify-between gap-2 pb-3.5 border-b border-champagne/20">
+                <div>
+                    <h2 class="text-sm sm:text-base font-bold text-charcoal">Aktivitas Admin Terbaru</h2>
+                    <p class="text-xs text-charcoal/60">Rekam jejak tindakan terakhir</p>
+                </div>
+                <a href="{{ route('admin.aktivitas.index') }}" class="text-xs font-semibold text-sage hover:underline shrink-0">Semua &rarr;</a>
+            </div>
+
+            @if (($aktivitasTerbaru ?? collect())->isEmpty())
+                <div class="mt-4 rounded-xl bg-ivory/75 border border-champagne/20 px-4 py-6 text-center">
+                    <p class="text-xs text-charcoal/60">Belum ada aktivitas admin yang tercatat.</p>
+                </div>
+            @else
+                <div class="mt-3 space-y-2.5">
+                    @foreach ($aktivitasTerbaru as $logItem)
+                        <div class="flex items-start justify-between gap-2 text-xs pb-2.5 border-b border-champagne/15 last:border-b-0 last:pb-0">
+                            <div class="min-w-0">
+                                <div class="flex items-center gap-1.5">
+                                    <span class="rounded-full px-2 py-0.5 text-[10px] font-semibold {{ $logItem->badgeAksiClass() }}">{{ $logItem->labelAksi() }}</span>
+                                    <span class="text-[11px] font-semibold text-charcoal/75 truncate">{{ $logItem->admin?->nama ?? 'Sistem' }}</span>
+                                </div>
+                                <p class="mt-1 text-xs text-charcoal/80 leading-snug line-clamp-2">{{ $logItem->ringkasan }}</p>
+                            </div>
+                            <span class="text-[10px] text-charcoal/45 whitespace-nowrap shrink-0">{{ $logItem->created_at?->diffForHumans() }}</span>
+                        </div>
+                    @endforeach
+                </div>
+            @endif
         </div>
     </div>
 </div>
@@ -187,7 +293,7 @@
             </div>
         </a>
 
-        <a href="{{ route('admin.tema.create') }}" class="group rounded-xl border border-charcoal/10 bg-ivory/40 p-4 hover:border-champagne hover:bg-ivory transition flex items-center gap-3.5">
+        <a href="{{ route('admin.tema.index', ['tambah' => 1]) }}" class="group rounded-xl border border-charcoal/10 bg-ivory/40 p-4 hover:border-champagne hover:bg-ivory transition flex items-center gap-3.5">
             <span class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-champagne/20 text-champagne">
                 <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />

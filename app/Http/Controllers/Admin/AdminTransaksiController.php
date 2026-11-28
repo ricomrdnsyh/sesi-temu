@@ -3,13 +3,16 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\LogAktivitasAdmin;
 use App\Models\Promo;
 use App\Models\Tema;
 use App\Models\Transaksi;
 use App\Models\Undangan;
 use App\Services\LayananTransaksiService;
+use App\Support\PembuatPdfInvoice;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Http\Response;
 use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 
@@ -83,7 +86,28 @@ class AdminTransaksiController extends Controller
             $tervalidasi['catatan_admin'] ?? null
         );
 
+        LogAktivitasAdmin::catat(
+            'buat',
+            'transaksi',
+            "Mencatat order manual {$transaksi->kode_invoice} ({$undangan->slug}) sebesar ".Tema::formatRupiah((int) $transaksi->total_bayar),
+            $transaksi->id,
+            ['status' => $transaksi->status, 'paket' => $transaksi->paket],
+            $request->user()
+        );
+
         return back()->with('sukses', "Transaksi {$transaksi->kode_invoice} berhasil dicatat (".Tema::formatRupiah($transaksi->total_bayar).').');
+    }
+
+    public function invoicePdf(Transaksi $transaksi): Response
+    {
+        $kontenPdf = PembuatPdfInvoice::buat($transaksi);
+        $namaFile = 'invoice-'.strtolower(preg_replace('/[^A-Za-z0-9\-]/', '-', (string) $transaksi->kode_invoice) ?: (string) $transaksi->id).'.pdf';
+
+        return response($kontenPdf, 200, [
+            'Content-Type' => 'application/pdf',
+            'Content-Disposition' => 'attachment; filename="'.$namaFile.'"',
+            'Content-Length' => (string) strlen($kontenPdf),
+        ]);
     }
 
     public function verifikasi(
@@ -97,6 +121,15 @@ class AdminTransaksiController extends Controller
             $request->input('catatan_admin') ? trim((string) $request->input('catatan_admin')) : null
         );
 
+        LogAktivitasAdmin::catat(
+            'verifikasi',
+            'transaksi',
+            "Memverifikasi lunas invoice {$transaksi->kode_invoice} (".Tema::formatRupiah((int) $transaksi->total_bayar).')',
+            $transaksi->id,
+            ['undangan_id' => $transaksi->undangan_id],
+            $request->user()
+        );
+
         return back()->with('sukses', "Transaksi {$transaksi->kode_invoice} diverifikasi Lunas & undangan otomatis aktif!");
     }
 
@@ -105,9 +138,22 @@ class AdminTransaksiController extends Controller
         Transaksi $transaksi,
         LayananTransaksiService $layanan
     ): RedirectResponse {
-        $alasan = trim((string) $request->input('catatan_admin', '')) ?: 'Bukti pembayaran belum valid atau dana belum diterima.';
+        $tervalidasi = $request->validate([
+            'catatan_admin' => ['nullable', 'string', 'max:500'],
+        ]);
+
+        $alasan = trim((string) ($tervalidasi['catatan_admin'] ?? '')) ?: 'Bukti pembayaran belum valid atau dana belum diterima.';
 
         $layanan->tolakTransaksi($transaksi, $request->user(), $alasan);
+
+        LogAktivitasAdmin::catat(
+            'tolak',
+            'transaksi',
+            "Menolak invoice {$transaksi->kode_invoice}: {$alasan}",
+            $transaksi->id,
+            ['alasan' => $alasan],
+            $request->user()
+        );
 
         return back()->with('sukses', "Transaksi {$transaksi->kode_invoice} ditandai Ditolak.");
     }

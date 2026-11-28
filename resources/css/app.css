@@ -82,6 +82,7 @@ input[type="search"]:not(.dt-input)::-webkit-search-results-decoration {
 
 /* SesiTemu Admin DataTables Theme */
 div.dt-container {
+    max-width: 100%;
     --dt-header_border: 1px solid rgba(191, 161, 95, 0.22);
     --dt-body_border: 1px solid rgba(191, 161, 95, 0.14);
     --dt-row_background-hover: 191, 161, 95;
@@ -111,6 +112,13 @@ div.dt-container div.dt-layout-row.dt-layout-table {
 div.dt-container div.dt-layout-table > div {
     overflow-x: auto;
     width: 100%;
+    max-width: 100%;
+    min-width: 0;
+}
+
+div.dt-container div.dt-layout-cell {
+    min-width: 0;
+    max-width: 100%;
 }
 
 div.dt-container .dt-length label,

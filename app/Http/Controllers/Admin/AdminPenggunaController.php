@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\LogAktivitasAdmin;
 use App\Models\Pengguna;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -80,6 +81,15 @@ class AdminPenggunaController extends Controller
             'kata_sandi' => Hash::make($tervalidasi['kata_sandi']),
         ]);
 
+        LogAktivitasAdmin::catat(
+            'buat',
+            'pengguna',
+            "Menambahkan akun {$pengguna->peran} \"{$pengguna->nama}\" ({$pengguna->email})",
+            $pengguna->id,
+            null,
+            $request->user()
+        );
+
         return redirect()
             ->route('admin.pengguna.index')
             ->with('sukses', "Akun {$pengguna->peran} \"{$pengguna->nama}\" berhasil ditambahkan.");
@@ -151,6 +161,15 @@ class AdminPenggunaController extends Controller
 
         $pesanSandi = $request->filled('kata_sandi') ? ' beserta kata sandi baru' : '';
 
+        LogAktivitasAdmin::catat(
+            'ubah',
+            'pengguna',
+            "Memperbarui data akun \"{$pengguna->nama}\" ({$pengguna->email}){$pesanSandi}",
+            $pengguna->id,
+            null,
+            $request->user()
+        );
+
         return redirect()
             ->route('admin.pengguna.index')
             ->with('sukses', "Data {$pengguna->nama} berhasil diperbarui{$pesanSandi}.");
@@ -167,7 +186,18 @@ class AdminPenggunaController extends Controller
         }
 
         $nama = $pengguna->nama;
+        $email = $pengguna->email;
+        $penggunaId = $pengguna->id;
         $pengguna->delete();
+
+        LogAktivitasAdmin::catat(
+            'hapus',
+            'pengguna',
+            "Menghapus akun \"{$nama}\" ({$email})",
+            $penggunaId,
+            null,
+            $request->user()
+        );
 
         return back()->with('sukses', "Akun \"{$nama}\" berhasil dihapus.");
     }

@@ -16,11 +16,54 @@
     ]);
 @endphp
 <div
-    x-data="{ modalBuatTerbuka: {{ $adaGalatBuatUndangan ? 'true' : 'false' }} }"
-    @keydown.escape.window="if (!window.Swal?.isVisible()) modalBuatTerbuka = false"
-    class="space-y-6"
+    x-data="{
+        modalBuatTerbuka: {{ $adaGalatBuatUndangan ? 'true' : 'false' }},
+        menuTerbuka: false,
+        menuAksi: null,
+        menuGaya: '',
+        init() {
+            this.$el.addEventListener('click', (event) => {
+                const tombol = event.target.closest('[data-buka-menu-undangan]');
+                if (!tombol) {
+                    return;
+                }
+                event.preventDefault();
+                event.stopPropagation();
+
+                const payload = JSON.parse(tombol.dataset.aksi || '{}');
+                if (this.menuTerbuka && this.menuAksi && this.menuAksi.id === payload.id) {
+                    this.menuTerbuka = false;
+                    return;
+                }
+
+                const rect = tombol.getBoundingClientRect();
+                const lebarMenu = 216;
+                const ruangBawah = window.innerHeight - rect.bottom;
+                const kiri = Math.max(12, Math.min(rect.left, window.innerWidth - lebarMenu - 12));
+
+                if (ruangBawah < 220 && rect.top > 220) {
+                    const bawah = window.innerHeight - rect.top + 4;
+                    this.menuGaya = `left: ${kiri}px; bottom: ${bawah}px;`;
+                } else {
+                    const atas = rect.bottom + 4;
+                    this.menuGaya = `left: ${kiri}px; top: ${atas}px;`;
+                }
+
+                this.menuAksi = payload;
+                this.menuTerbuka = true;
+            });
+        },
+        tutupMenuAksi() {
+            this.menuTerbuka = false;
+        },
+    }"
+    @keydown.escape.window="if (!window.Swal?.isVisible()) { modalBuatTerbuka = false; tutupMenuAksi(); }"
+    @scroll.window.passive="tutupMenuAksi()"
+    @resize.window="tutupMenuAksi()"
+    @click.window="if (menuTerbuka && !$event.target.closest('[data-menu-aksi-undangan]') && !$event.target.closest('[data-buka-menu-undangan]')) tutupMenuAksi()"
+    class="min-w-0 max-w-full space-y-6"
 >
-<div class="rounded-2xl bg-white p-5 sm:p-6 shadow-sm ring-1 ring-champagne/20">
+<div class="min-w-0 overflow-hidden rounded-2xl bg-white p-4 sm:p-6 shadow-sm ring-1 ring-champagne/20">
     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 mb-5 border-b border-champagne/20">
         <div>
             <h1 class="text-base sm:text-lg font-bold text-charcoal">Manajemen &amp; Aktivasi Undangan</h1>
@@ -66,6 +109,7 @@
         </div>
     </form>
 
+    <div class="w-full overflow-x-auto">
     <table data-datatable data-page-length="10" data-empty-message="Tidak ada undangan yang cocok dengan filter." class="w-full text-sm">
         <thead>
             <tr class="border-b border-champagne/20 text-left text-xs uppercase text-charcoal/60">
@@ -80,81 +124,91 @@
             @foreach ($daftarUndangan as $undangan)
                 @php
                     $urlPublik = Route::has('undangan.tampil') ? route('undangan.tampil', $undangan->slug) : url('/'.$undangan->slug);
+                    $waClientUnd = \App\Models\Pengguna::normalisasiNomorWa($undangan->pengguna?->nomor_wa);
+                    $namaClientUnd = $undangan->pengguna?->nama ?? 'Kak';
+                    $pasanganUnd = trim($undangan->nama_panggilan_pria.' & '.$undangan->nama_panggilan_wanita);
+                    $jamWaUnd = (int) now()->format('H');
+                    $sapaanWaUnd = match (true) {
+                        $jamWaUnd >= 4 && $jamWaUnd < 11 => 'pagi',
+                        $jamWaUnd >= 11 && $jamWaUnd < 15 => 'siang',
+                        $jamWaUnd >= 15 && $jamWaUnd < 18 => 'sore',
+                        default => 'malam',
+                    };
+                    $tglBerlakuUnd = $undangan->berlaku_sampai ? ' (berlaku s.d. '.$undangan->berlaku_sampai->translatedFormat('d M Y').')' : '';
+                    $tglBerakhirUnd = $undangan->berlaku_sampai ? ' pada '.$undangan->berlaku_sampai->translatedFormat('d M Y') : '';
+                    $pesanWaUnd = match (true) {
+                        $undangan->sudahKedaluwarsa() => "Halo Kak {$namaClientUnd}, selamat {$sapaanWaUnd} :)\n\nKami dari tim *SesiTemu* menginformasikan bahwa masa aktif undangan *{$pasanganUnd}* (sesitemu.id/{$undangan->slug}) sudah berakhir{$tglBerakhirUnd}.\n\nKalau Kakak ingin memperpanjang masa aktifnya supaya link tetap bisa dibuka, langsung balas pesan ini ya, Kak. Terima kasih!",
+                        $undangan->status_publikasi => "Halo Kak {$namaClientUnd}, selamat {$sapaanWaUnd} :)\n\nKami dari tim *SesiTemu*. Undangan digital *{$pasanganUnd}* sudah aktif di {$urlPublik}{$tglBerlakuUnd} dan siap dibagikan ke tamu lewat dashboard.\n\nKalau ada revisi atau kendala menjelang hari acara, langsung kabari kami lewat chat ini ya, Kak. Semoga acaranya lancar!",
+                        default => "Halo Kak {$namaClientUnd}, selamat {$sapaanWaUnd} :)\n\nKami dari tim *SesiTemu*. Draft undangan *{$pasanganUnd}* (sesitemu.id/{$undangan->slug}) sudah siap dilengkapi dan diaktifkan lewat dashboard Kakak.\n\nKalau ada yang ingin ditanyakan atau butuh bantuan pengisian, langsung balas pesan ini saja ya, Kak. Terima kasih!",
+                    };
+                    $sedangAktif = $undangan->status_publikasi && ! $undangan->sudahKedaluwarsa();
+                    $payloadAksi = json_encode([
+                        'id' => $undangan->id,
+                        'pasangan' => $pasanganUnd,
+                        'slug' => $undangan->slug,
+                        'sedang_aktif' => $sedangAktif,
+                        'url_publik' => $urlPublik,
+                        'url_kelola' => route('dashboard.undangan.kelola', $undangan),
+                        'url_perpanjang' => route('admin.undangan.perpanjang', $undangan),
+                        'url_nonaktifkan' => route('admin.undangan.nonaktifkan', $undangan),
+                        'url_hapus' => route('admin.undangan.destroy', $undangan),
+                        'url_wa' => $waClientUnd ? ('https://wa.me/'.$waClientUnd.'?text='.rawurlencode($pesanWaUnd)) : null,
+                    ], JSON_UNESCAPED_UNICODE);
                 @endphp
                 <tr>
                     <td class="py-3.5 dt-center text-center whitespace-nowrap">
                         <div class="inline-flex items-center justify-center gap-1.5">
-                            <a
-                                href="{{ $urlPublik }}"
-                                target="_blank"
-                                rel="noopener"
-                                title="Preview Undangan"
-                                class="inline-flex items-center gap-1 rounded-lg border border-charcoal/15 bg-white px-2.5 py-1.5 sm:px-2 sm:py-1 text-xs font-semibold text-charcoal hover:border-sage/40 hover:bg-sage/5 hover:text-sage transition"
-                            >
-                                <svg class="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                    <path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/>
-                                    <circle cx="12" cy="12" r="3"/>
-                                </svg>
-                                <span>Preview</span>
-                            </a>
-                            <a
-                                href="{{ route('dashboard.undangan.kelola', $undangan) }}"
-                                title="Edit Isian Client"
-                                class="inline-flex items-center gap-1 rounded-lg border border-champagne/50 bg-champagne/10 px-2.5 py-1.5 sm:px-2 sm:py-1 text-xs font-semibold text-charcoal hover:bg-champagne/25 transition"
-                            >
-                                <svg class="h-3.5 w-3.5 text-amber-700 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                    <path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
-                                    <path d="M18.375 2.625a1 1 0 0 1 3 3l-9.013 9.014a2 2 0 0 1-.853.505l-2.873.84a.5.5 0 0 1-.62-.62l.84-2.873a2 2 0 0 1 .506-.852z"/>
-                                </svg>
-                                <span>Edit Isian</span>
-                            </a>
-
-                            @if ($undangan->status_publikasi && ! $undangan->sudahKedaluwarsa())
-                                <form
-                                    action="{{ route('admin.undangan.nonaktifkan', $undangan) }}"
-                                    method="POST"
-                                    data-swal-title="Nonaktifkan Undangan?"
-                                    data-swal-confirm="Undangan {{ $undangan->nama_panggilan_pria }} &amp; {{ $undangan->nama_panggilan_wanita }} (sesitemu.id/{{ $undangan->slug }}) akan dikembalikan ke mode Draft."
-                                    data-swal-icon="warning"
-                                    data-swal-confirm-button="Ya, Nonaktifkan"
-                                    data-swal-confirm-color="#D97706"
-                                    data-swal-loading-title="Menonaktifkan Undangan..."
-                                    data-swal-loading-text="Sedang mengembalikan status undangan ke mode Draft..."
+                            @if ($sedangAktif)
+                                <a
+                                    href="{{ route('dashboard.undangan.kelola', $undangan) }}"
+                                    title="Edit Isian Client"
+                                    class="inline-flex items-center gap-1 rounded-lg border border-champagne/55 bg-champagne/12 px-2.5 py-1.5 sm:px-2.5 sm:py-1 text-xs font-semibold text-charcoal hover:bg-champagne/25 transition"
                                 >
-                                    @csrf
-                                    @method('PATCH')
-                                    <button type="submit" title="Nonaktifkan Undangan" class="inline-flex items-center gap-1 rounded-lg border border-amber-300 bg-amber-50/70 px-2.5 py-1.5 sm:px-2 sm:py-1 text-xs font-semibold text-amber-800 hover:bg-amber-100/80 cursor-pointer transition">
-                                        <svg class="h-3.5 w-3.5 text-amber-700 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                            <circle cx="12" cy="12" r="10"/>
-                                            <line x1="10" x2="10" y1="15" y2="9"/>
-                                            <line x1="14" x2="14" y1="15" y2="9"/>
-                                        </svg>
-                                        <span>Nonaktifkan</span>
-                                    </button>
-                                </form>
+                                    <svg class="h-3.5 w-3.5 text-amber-700 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+                                        <path d="M18.375 2.625a1 1 0 0 1 3 3l-9.013 9.014a2 2 0 0 1-.853.505l-2.873.84a.5.5 0 0 1-.62-.62l.84-2.873a2 2 0 0 1 .506-.852z"/>
+                                    </svg>
+                                    <span>Edit Isian</span>
+                                </a>
                             @else
                                 <form
-                                    action="{{ route('admin.undangan.aktifkan', $undangan) }}"
+                                    action="{{ $undangan->sudahKedaluwarsa() ? route('admin.undangan.perpanjang', $undangan) : route('admin.undangan.aktifkan', $undangan) }}"
                                     method="POST"
-                                    data-swal-title="Aktifkan Undangan?"
-                                    data-swal-confirm="Undangan {{ $undangan->nama_panggilan_pria }} &amp; {{ $undangan->nama_panggilan_wanita }} (sesitemu.id/{{ $undangan->slug }}) akan dipublikasikan dan aktif selama {{ $durasiBulanAktif }} bulan."
+                                    data-swal-title="{{ $undangan->sudahKedaluwarsa() ? 'Perpanjang & Aktifkan Lagi?' : 'Aktifkan Undangan?' }}"
+                                    data-swal-confirm="Undangan {{ $pasanganUnd }} (sesitemu.id/{{ $undangan->slug }}) akan dipublikasikan dan aktif selama {{ $durasiBulanAktif }} bulan."
                                     data-swal-icon="question"
-                                    data-swal-confirm-button="Ya, Aktifkan"
+                                    data-swal-confirm-button="{{ $undangan->sudahKedaluwarsa() ? 'Ya, Perpanjang' : 'Ya, Aktifkan' }}"
                                     data-swal-confirm-color="#4B6358"
                                     data-swal-loading-title="Mengaktifkan Undangan..."
                                     data-swal-loading-text="Sedang memublikasikan undangan &amp; mengatur masa aktif {{ $durasiBulanAktif }} bulan..."
                                 >
                                     @csrf
                                     @method('PATCH')
-                                    <button type="submit" title="Aktifkan Undangan ({{ $durasiBulanAktif }} Bulan)" class="inline-flex items-center gap-1 rounded-lg bg-sage px-2.5 py-1.5 sm:px-2 sm:py-1 text-xs font-semibold text-white hover:bg-sage/90 cursor-pointer shadow-xs transition">
+                                    <button type="submit" title="Aktifkan Undangan ({{ $durasiBulanAktif }} Bulan)" class="inline-flex items-center gap-1 rounded-lg bg-sage px-2.5 py-1.5 sm:px-2.5 sm:py-1 text-xs font-semibold text-white hover:bg-[#3b5047] cursor-pointer shadow-xs transition">
                                         <svg class="h-3.5 w-3.5 text-white shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                             <path d="M21.801 10A10 10 0 1 1 17 3.335"/>
                                             <path d="m9 11 3 3L22 4"/>
                                         </svg>
-                                        <span>Aktifkan</span>
+                                        <span>{{ $undangan->sudahKedaluwarsa() ? 'Perpanjang' : 'Aktifkan' }}</span>
                                     </button>
                                 </form>
                             @endif
+
+                            {{-- Tombol Menu Lainnya (Titik Tiga, Delegated untuk Stabilitas DataTables) --}}
+                            <button
+                                type="button"
+                                data-buka-menu-undangan
+                                data-aksi="{{ $payloadAksi }}"
+                                aria-label="Menu aksi lainnya untuk {{ $pasanganUnd }}"
+                                title="Aksi Lainnya"
+                                class="inline-flex h-8 w-8 sm:h-7 sm:w-7 items-center justify-center rounded-lg border border-charcoal/15 bg-white text-charcoal/70 hover:bg-ivory hover:text-charcoal cursor-pointer transition"
+                            >
+                                <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                    <circle cx="12" cy="5" r="1.75"/>
+                                    <circle cx="12" cy="12" r="1.75"/>
+                                    <circle cx="12" cy="19" r="1.75"/>
+                                </svg>
+                            </button>
                         </div>
                     </td>
                     <td class="py-3.5 pr-4">
@@ -183,6 +237,130 @@
             @endforeach
         </tbody>
     </table>
+    </div>
+</div>
+
+{{-- Dropdown Menu Aksi Undangan (Di Luar DataTables agar Bebas Konflik DOM) --}}
+<div
+    data-menu-aksi-undangan
+    x-show="menuTerbuka && menuAksi !== null"
+    x-cloak
+    x-transition.opacity.duration.120ms
+    :style="menuGaya"
+    class="fixed z-50 !m-0 w-52 rounded-xl bg-white p-1.5 text-left shadow-xl ring-1 ring-charcoal/12 space-y-0.5"
+>
+    <a
+        :href="menuAksi?.url_publik || '#'"
+        target="_blank"
+        rel="noopener"
+        title="Preview Undangan"
+        @click="tutupMenuAksi()"
+        class="flex w-full items-center gap-2 rounded-lg px-2.5 py-2 text-xs font-medium text-charcoal hover:bg-ivory hover:text-sage transition"
+    >
+        <svg class="h-3.5 w-3.5 text-charcoal/60 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/>
+            <circle cx="12" cy="12" r="3"/>
+        </svg>
+        <span>Preview</span>
+    </a>
+
+    <a
+        x-show="menuAksi && !menuAksi.sedang_aktif"
+        :href="menuAksi?.url_kelola || '#'"
+        title="Edit Isian Client"
+        @click="tutupMenuAksi()"
+        class="flex w-full items-center gap-2 rounded-lg px-2.5 py-2 text-xs font-medium text-charcoal hover:bg-ivory transition"
+    >
+        <svg class="h-3.5 w-3.5 text-amber-700 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+            <path d="M18.375 2.625a1 1 0 0 1 3 3l-9.013 9.014a2 2 0 0 1-.853.505l-2.873.84a.5.5 0 0 1-.62-.62l.84-2.873a2 2 0 0 1 .506-.852z"/>
+        </svg>
+        <span>Edit Isian</span>
+    </a>
+
+    <form
+        x-show="menuAksi && menuAksi.sedang_aktif"
+        :action="menuAksi?.url_perpanjang || '#'"
+        method="POST"
+        data-swal-title="Perpanjang Masa Aktif?"
+        :data-swal-confirm="`Tambahkan +{{ $durasiBulanAktif }} bulan ke masa aktif undangan ${menuAksi?.pasangan || ''} (sesitemu.id/${menuAksi?.slug || ''})?`"
+        data-swal-icon="question"
+        data-swal-confirm-button="Ya, Perpanjang"
+        data-swal-confirm-color="#4B6358"
+        data-swal-loading-title="Memperpanjang Masa Aktif..."
+    >
+        @csrf
+        @method('PATCH')
+        <button type="submit" @click="tutupMenuAksi()" class="flex w-full items-center gap-2 rounded-lg px-2.5 py-2 text-xs font-medium text-sage hover:bg-sage/10 cursor-pointer transition">
+            <svg class="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"/>
+                <polyline points="12 6 12 12 16 14"/>
+            </svg>
+            <span>Perpanjang (+{{ $durasiBulanAktif }} Bln)</span>
+        </button>
+    </form>
+
+    <a
+        x-show="menuAksi && menuAksi.url_wa"
+        :href="menuAksi?.url_wa || '#'"
+        target="_blank"
+        rel="noopener"
+        @click="tutupMenuAksi()"
+        class="flex w-full items-center gap-2 rounded-lg px-2.5 py-2 text-xs font-medium text-emerald-700 hover:bg-emerald-50 transition"
+    >
+        <svg class="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.375c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2Zm5.813 14.125c-.25.703-1.438 1.344-2 1.422-.516.078-1.172.109-1.891-.125-.438-.141-1-.328-1.719-.641-3.016-1.313-4.984-4.359-5.141-4.563-.156-.203-1.234-1.641-1.234-3.125s.781-2.219 1.063-2.516c.281-.297.609-.375.813-.375.203 0 .406 0 .578.016.188.016.438-.078.688.531.25.609.859 2.094.938 2.25.078.156.125.344.016.547-.109.203-.156.344-.313.516-.156.172-.328.391-.469.516-.156.156-.313.328-.141.641.172.313.781 1.297 1.672 2.094 1.156 1.031 2.125 1.344 2.438 1.5.313.156.484.125.672-.078.188-.203.781-.906.984-1.219.203-.313.406-.266.688-.156.281.109 1.797.844 2.109 1 .313.156.516.234.594.359.078.125.078.734-.172 1.438Z" />
+        </svg>
+        <span>Hubungi WhatsApp</span>
+    </a>
+
+    <form
+        x-show="menuAksi && menuAksi.sedang_aktif"
+        :action="menuAksi?.url_nonaktifkan || '#'"
+        method="POST"
+        data-swal-title="Nonaktifkan Undangan?"
+        :data-swal-confirm="`Undangan ${menuAksi?.pasangan || ''} (sesitemu.id/${menuAksi?.slug || ''}) akan dikembalikan ke mode Draft.`"
+        data-swal-icon="warning"
+        data-swal-confirm-button="Ya, Nonaktifkan"
+        data-swal-confirm-color="#D97706"
+        data-swal-loading-title="Menonaktifkan Undangan..."
+        data-swal-loading-text="Sedang mengembalikan status undangan ke mode Draft..."
+    >
+        @csrf
+        @method('PATCH')
+        <button type="submit" @click="tutupMenuAksi()" class="flex w-full items-center gap-2 rounded-lg px-2.5 py-2 text-xs font-medium text-amber-800 hover:bg-amber-50 cursor-pointer transition">
+            <svg class="h-3.5 w-3.5 text-amber-700 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"/>
+                <line x1="10" x2="10" y1="15" y2="9"/>
+                <line x1="14" x2="14" y1="15" y2="9"/>
+            </svg>
+            <span>Nonaktifkan</span>
+        </button>
+    </form>
+
+    <div class="my-1 border-t border-champagne/20"></div>
+
+    <form
+        :action="menuAksi?.url_hapus || '#'"
+        method="POST"
+        data-swal-title="Hapus Undangan Permanen?"
+        :data-swal-confirm="`Yakin ingin menghapus undangan ${menuAksi?.pasangan || ''} (sesitemu.id/${menuAksi?.slug || ''}) beserta seluruh foto dan data tamunya? Tindakan ini tidak dapat dibatalkan.`"
+        data-swal-icon="warning"
+        data-swal-confirm-button="Ya, Hapus Permanen"
+        data-swal-confirm-color="#DC2626"
+        data-swal-loading-title="Menghapus Undangan..."
+    >
+        @csrf
+        @method('DELETE')
+        <button type="submit" @click="tutupMenuAksi()" class="flex w-full items-center gap-2 rounded-lg px-2.5 py-2 text-xs font-medium text-rose-700 hover:bg-rose-50 cursor-pointer transition">
+            <svg class="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 6h18"/>
+                <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/>
+                <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/>
+            </svg>
+            <span>Hapus Permanen</span>
+        </button>
+    </form>
 </div>
 
 {{-- Modal Buat Undangan untuk Client --}}

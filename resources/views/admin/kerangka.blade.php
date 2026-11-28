@@ -43,12 +43,17 @@
         request()->routeIs('admin.musik.*') => 'Musik Latar',
         request()->routeIs('admin.promo.*') => 'Promo & Voucher',
         request()->routeIs('admin.laporan.*') => 'Laporan & Analitik',
+        request()->routeIs('admin.aktivitas.*') => 'Log Aktivitas',
         request()->routeIs('admin.pengguna.*') => 'Pengguna',
         request()->routeIs('admin.pengaturan.*') => 'Pengaturan Platform',
         default => 'Dashboard',
     };
 
-    $namaAdmin = auth()->user()?->nama ?? 'Administrator';
+    $adminAktif = auth()->user();
+    $namaAdmin = $adminAktif?->nama ?? 'Administrator';
+    $galatProfilAdmin = $errors->getBag('profilAdmin')->any();
+    $galatSandiAdmin = $errors->getBag('sandiAdmin')->any();
+    $tabProfilAdminAwal = $galatSandiAdmin ? 'sandi' : 'profil';
 
     $jumlahTransaksiPending = 0;
     try {
@@ -64,6 +69,12 @@
     x-data="{
         sidebarTerbuka: false,
         sidebarRingkas: document.documentElement.dataset.adminSidebarRingkas === '1',
+        modalProfilAdminTerbuka: {{ ($galatProfilAdmin || $galatSandiAdmin) ? 'true' : 'false' }},
+        tabProfilAdmin: '{{ $tabProfilAdminAwal }}',
+        bukaModalProfilAdmin(tab = 'profil') {
+            this.tabProfilAdmin = tab;
+            this.modalProfilAdminTerbuka = true;
+        },
         toggleSidebarRingkas() {
             this.sidebarRingkas = !this.sidebarRingkas;
             document.documentElement.dataset.adminSidebarRingkas = this.sidebarRingkas ? '1' : '0';
@@ -73,7 +84,7 @@
         }
     }"
     data-admin-panel
-    class="min-h-screen w-full bg-ivory flex"
+    class="min-h-screen w-full bg-ivory flex overflow-x-clip"
 >
     {{-- Backdrop Mobile Drawer --}}
     <div
@@ -275,6 +286,17 @@
                     </a>
 
                     <a
+                        href="{{ route('admin.aktivitas.index') }}"
+                        title="Log Aktivitas"
+                        class="flex items-center gap-3 rounded-xl px-3.5 py-2 transition {{ request()->routeIs('admin.aktivitas.*') ? 'bg-champagne text-[#203029] font-semibold shadow-sm' : 'text-ivory/80 hover:bg-white/10 hover:text-white' }}"
+                    >
+                        <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                        <span>Log Aktivitas</span>
+                    </a>
+
+                    <a
                         href="{{ route('admin.pengguna.index') }}"
                         title="Pengguna"
                         class="flex items-center gap-3 rounded-xl px-3.5 py-2 transition {{ request()->routeIs('admin.pengguna.*') ? 'bg-champagne text-[#203029] font-semibold shadow-sm' : 'text-ivory/80 hover:bg-white/10 hover:text-white' }}"
@@ -391,23 +413,260 @@
                             </div>
                         </div>
 
-                        <form action="{{ route('keluar') }}" method="POST" class="mt-2">
-                            @csrf
+                        <div class="mt-2 space-y-1">
                             <button
-                                type="submit"
-                                class="w-full text-left rounded-lg px-2.5 py-2 text-xs font-medium text-charcoal hover:bg-ivory transition cursor-pointer"
+                                type="button"
+                                @click="menuProfilTerbuka = false; bukaModalProfilAdmin('profil')"
+                                data-buka-modal-profil-admin
+                                class="w-full flex items-center gap-2 text-left rounded-lg px-2.5 py-2 text-xs font-medium text-charcoal hover:bg-ivory transition cursor-pointer"
                             >
-                                Keluar
+                                <svg class="h-3.5 w-3.5 text-sage shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/>
+                                    <circle cx="12" cy="7" r="4"/>
+                                </svg>
+                                <span>Profil Saya</span>
                             </button>
-                        </form>
+
+                            <button
+                                type="button"
+                                @click="menuProfilTerbuka = false; bukaModalProfilAdmin('sandi')"
+                                data-buka-modal-sandi-admin
+                                class="w-full flex items-center gap-2 text-left rounded-lg px-2.5 py-2 text-xs font-medium text-charcoal hover:bg-ivory transition cursor-pointer"
+                            >
+                                <svg class="h-3.5 w-3.5 text-amber-700 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <rect width="18" height="11" x="3" y="11" rx="2" ry="2"/>
+                                    <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                                </svg>
+                                <span>Ganti Kata Sandi</span>
+                            </button>
+
+                            <div class="border-t border-charcoal/10 my-1"></div>
+
+                            <form action="{{ route('keluar') }}" method="POST">
+                                @csrf
+                                <button
+                                    type="submit"
+                                    class="w-full flex items-center gap-2 text-left rounded-lg px-2.5 py-2 text-xs font-medium text-rose-700 hover:bg-rose-50 transition cursor-pointer"
+                                >
+                                    <svg class="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+                                        <polyline points="16 17 21 12 16 7"/>
+                                        <line x1="21" x2="9" y1="12" y2="12"/>
+                                    </svg>
+                                    <span>Keluar</span>
+                                </button>
+                            </form>
+                        </div>
                     </div>
                 </div>
             </div>
         </header>
 
-        <main class="flex-1 w-full px-4 sm:px-6 lg:px-8 xl:px-10 py-6 sm:py-8 space-y-6">
+        <main class="flex-1 min-w-0 w-full px-4 sm:px-6 lg:px-8 xl:px-10 py-5 sm:py-8 space-y-5 sm:space-y-6">
             @yield('isi_admin')
         </main>
+    </div>
+
+    {{-- Modal Profil & Ganti Kata Sandi Admin --}}
+    <div
+        x-show="modalProfilAdminTerbuka"
+        x-cloak
+        x-transition.opacity.duration.150ms
+        @click.self="modalProfilAdminTerbuka = false"
+        @keydown.escape.window="if (modalProfilAdminTerbuka && !window.Swal?.isVisible()) modalProfilAdminTerbuka = false"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="judul-modal-profil-admin"
+        class="fixed inset-0 z-50 flex items-center justify-center bg-charcoal/60 backdrop-blur-xs p-3 sm:p-4 overflow-y-auto"
+    >
+        <div class="relative w-full max-w-md rounded-xl bg-white p-5 sm:p-6 shadow-2xl ring-1 ring-champagne/30 my-auto">
+            <div class="flex items-start justify-between gap-4 pb-4 border-b border-champagne/20">
+                <div>
+                    <h2 id="judul-modal-profil-admin" class="font-sans text-base sm:text-lg font-bold text-charcoal tracking-tight">Akun Administrator</h2>
+                    <p class="text-xs text-charcoal/60 mt-0.5">Kelola informasi profil dan keamanan kata sandi akun Anda.</p>
+                </div>
+
+                <button
+                    type="button"
+                    @click="modalProfilAdminTerbuka = false"
+                    aria-label="Tutup modal akun admin"
+                    class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-ivory text-charcoal/60 hover:bg-champagne/15 hover:text-charcoal cursor-pointer transition shrink-0"
+                >
+                    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M18 6 6 18"/>
+                        <path d="m6 6 12 12"/>
+                    </svg>
+                </button>
+            </div>
+
+            {{-- Switcher Tab --}}
+            <div class="mt-4 grid grid-cols-2 rounded-lg bg-ivory p-1 ring-1 ring-champagne/25">
+                <button
+                    type="button"
+                    @click="tabProfilAdmin = 'profil'"
+                    :class="tabProfilAdmin === 'profil' ? 'bg-white text-sage shadow-xs font-bold ring-1 ring-champagne/25' : 'text-charcoal/65 font-semibold hover:text-charcoal'"
+                    class="rounded-md py-1.5 text-xs transition cursor-pointer"
+                >
+                    Profil Saya
+                </button>
+                <button
+                    type="button"
+                    @click="tabProfilAdmin = 'sandi'"
+                    :class="tabProfilAdmin === 'sandi' ? 'bg-white text-sage shadow-xs font-bold ring-1 ring-champagne/25' : 'text-charcoal/65 font-semibold hover:text-charcoal'"
+                    class="rounded-md py-1.5 text-xs transition cursor-pointer"
+                >
+                    Ganti Kata Sandi
+                </button>
+            </div>
+
+            {{-- Tab 1: Edit Profil --}}
+            <form
+                x-show="tabProfilAdmin === 'profil'"
+                action="{{ route('admin.profil.update') }}"
+                method="POST"
+                class="mt-4 space-y-3.5"
+                data-swal-loading
+                data-swal-loading-title="Menyimpan Profil..."
+            >
+                @csrf
+                @method('PUT')
+
+                <div>
+                    <label for="admin_profil_nama" class="block text-xs font-semibold text-charcoal/80 mb-1">Nama Lengkap</label>
+                    <input
+                        id="admin_profil_nama"
+                        type="text"
+                        name="nama"
+                        value="{{ $galatProfilAdmin ? old('nama') : ($adminAktif?->nama ?? '') }}"
+                        required
+                        class="w-full rounded-lg px-3 py-2 text-xs sm:text-sm border border-charcoal/15 bg-ivory/60 focus:border-sage focus:bg-white focus:outline-none"
+                    >
+                    @error('nama', 'profilAdmin')
+                        <p class="mt-1 text-xs text-rose-600">{{ $message }}</p>
+                    @enderror
+                </div>
+
+                <div>
+                    <label for="admin_profil_email" class="block text-xs font-semibold text-charcoal/80 mb-1">Email</label>
+                    <input
+                        id="admin_profil_email"
+                        type="email"
+                        name="email"
+                        value="{{ $galatProfilAdmin ? old('email') : ($adminAktif?->email ?? '') }}"
+                        required
+                        class="w-full rounded-lg px-3 py-2 text-xs sm:text-sm border border-charcoal/15 bg-ivory/60 focus:border-sage focus:bg-white focus:outline-none"
+                    >
+                    @error('email', 'profilAdmin')
+                        <p class="mt-1 text-xs text-rose-600">{{ $message }}</p>
+                    @enderror
+                </div>
+
+                <div>
+                    <label for="admin_profil_wa" class="block text-xs font-semibold text-charcoal/80 mb-1">Nomor WhatsApp (Opsional)</label>
+                    <input
+                        id="admin_profil_wa"
+                        type="text"
+                        name="nomor_wa"
+                        value="{{ $galatProfilAdmin ? old('nomor_wa') : ($adminAktif?->nomor_wa ?? '') }}"
+                        placeholder="08xxxxxxxxxx"
+                        class="w-full rounded-lg px-3 py-2 text-xs sm:text-sm border border-charcoal/15 bg-ivory/60 focus:border-sage focus:bg-white focus:outline-none"
+                    >
+                    @error('nomor_wa', 'profilAdmin')
+                        <p class="mt-1 text-xs text-rose-600">{{ $message }}</p>
+                    @enderror
+                </div>
+
+                <div class="pt-3 border-t border-champagne/20 flex items-center justify-end gap-2">
+                    <button
+                        type="button"
+                        @click="modalProfilAdminTerbuka = false"
+                        class="rounded-lg border border-charcoal/20 bg-charcoal/[0.06] px-4 py-2 text-xs sm:text-sm font-semibold text-charcoal/85 hover:bg-charcoal/[0.11] transition cursor-pointer"
+                    >
+                        Batal
+                    </button>
+                    <button
+                        type="submit"
+                        class="rounded-lg bg-sage px-4 py-2 text-xs sm:text-sm font-semibold text-white hover:bg-[#3b5047] transition cursor-pointer"
+                    >
+                        Simpan Profil
+                    </button>
+                </div>
+            </form>
+
+            {{-- Tab 2: Ganti Kata Sandi --}}
+            <form
+                x-show="tabProfilAdmin === 'sandi'"
+                x-cloak
+                action="{{ route('admin.profil.sandi') }}"
+                method="POST"
+                class="mt-4 space-y-3.5"
+                data-swal-loading
+                data-swal-loading-title="Memperbarui Kata Sandi..."
+            >
+                @csrf
+                @method('PUT')
+
+                <div>
+                    <label for="admin_sandi_saat_ini" class="block text-xs font-semibold text-charcoal/80 mb-1">Kata Sandi Saat Ini</label>
+                    <input
+                        id="admin_sandi_saat_ini"
+                        type="password"
+                        name="sandi_saat_ini"
+                        required
+                        autocomplete="current-password"
+                        class="w-full rounded-lg px-3 py-2 text-xs sm:text-sm border border-charcoal/15 bg-ivory/60 focus:border-sage focus:bg-white focus:outline-none"
+                    >
+                    @error('sandi_saat_ini', 'sandiAdmin')
+                        <p class="mt-1 text-xs text-rose-600">{{ $message }}</p>
+                    @enderror
+                </div>
+
+                <div>
+                    <label for="admin_sandi_baru" class="block text-xs font-semibold text-charcoal/80 mb-1">Kata Sandi Baru (min. 8 karakter)</label>
+                    <input
+                        id="admin_sandi_baru"
+                        type="password"
+                        name="sandi_baru"
+                        required
+                        minlength="8"
+                        autocomplete="new-password"
+                        class="w-full rounded-lg px-3 py-2 text-xs sm:text-sm border border-charcoal/15 bg-ivory/60 focus:border-sage focus:bg-white focus:outline-none"
+                    >
+                    @error('sandi_baru', 'sandiAdmin')
+                        <p class="mt-1 text-xs text-rose-600">{{ $message }}</p>
+                    @enderror
+                </div>
+
+                <div>
+                    <label for="admin_sandi_baru_konfirmasi" class="block text-xs font-semibold text-charcoal/80 mb-1">Konfirmasi Kata Sandi Baru</label>
+                    <input
+                        id="admin_sandi_baru_konfirmasi"
+                        type="password"
+                        name="sandi_baru_confirmation"
+                        required
+                        minlength="8"
+                        autocomplete="new-password"
+                        class="w-full rounded-lg px-3 py-2 text-xs sm:text-sm border border-charcoal/15 bg-ivory/60 focus:border-sage focus:bg-white focus:outline-none"
+                    >
+                </div>
+
+                <div class="pt-3 border-t border-champagne/20 flex items-center justify-end gap-2">
+                    <button
+                        type="button"
+                        @click="modalProfilAdminTerbuka = false"
+                        class="rounded-lg border border-charcoal/20 bg-charcoal/[0.06] px-4 py-2 text-xs sm:text-sm font-semibold text-charcoal/85 hover:bg-charcoal/[0.11] transition cursor-pointer"
+                    >
+                        Batal
+                    </button>
+                    <button
+                        type="submit"
+                        class="rounded-lg bg-sage px-4 py-2 text-xs sm:text-sm font-semibold text-white hover:bg-[#3b5047] transition cursor-pointer"
+                    >
+                        Perbarui Sandi
+                    </button>
+                </div>
+            </form>
+        </div>
     </div>
 </div>
 @endsection

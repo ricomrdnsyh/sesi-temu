@@ -2,9 +2,11 @@
 
 use App\Http\Controllers\Admin\AdminBukuTamuController;
 use App\Http\Controllers\Admin\AdminLaporanController;
+use App\Http\Controllers\Admin\AdminLogAktivitasController;
 use App\Http\Controllers\Admin\AdminMusikController;
 use App\Http\Controllers\Admin\AdminPengaturanController;
 use App\Http\Controllers\Admin\AdminPenggunaController;
+use App\Http\Controllers\Admin\AdminProfilController;
 use App\Http\Controllers\Admin\AdminPromoController;
 use App\Http\Controllers\Admin\AdminTransaksiController;
 use App\Http\Controllers\AdminController;
@@ -100,11 +102,14 @@ Route::middleware(['auth', PastikanAdmin::class])->prefix('admin')->name('admin.
     Route::get('/undangan', [AdminController::class, 'daftarUndangan'])->name('undangan.index');
     Route::post('/undangan', [AdminController::class, 'simpanUndangan'])->name('undangan.store');
     Route::patch('/undangan/{undangan}/aktifkan', [AdminController::class, 'aktifkanUndangan'])->name('undangan.aktifkan');
+    Route::patch('/undangan/{undangan}/perpanjang', [AdminController::class, 'perpanjangUndangan'])->name('undangan.perpanjang');
     Route::patch('/undangan/{undangan}/nonaktifkan', [AdminController::class, 'nonaktifkanUndangan'])->name('undangan.nonaktifkan');
+    Route::delete('/undangan/{undangan}', [AdminController::class, 'hapusUndangan'])->name('undangan.destroy');
     Route::post('/bersihkan-kedaluwarsa', [AdminController::class, 'bersihkanKedaluwarsa'])->name('undangan.bersihkan');
 
     Route::get('/transaksi', [AdminTransaksiController::class, 'index'])->name('transaksi.index');
     Route::post('/transaksi', [AdminTransaksiController::class, 'store'])->name('transaksi.store');
+    Route::get('/transaksi/{transaksi}/invoice-pdf', [AdminTransaksiController::class, 'invoicePdf'])->name('transaksi.invoice-pdf');
     Route::patch('/transaksi/{transaksi}/verifikasi', [AdminTransaksiController::class, 'verifikasi'])->name('transaksi.verifikasi');
     Route::patch('/transaksi/{transaksi}/tolak', [AdminTransaksiController::class, 'tolak'])->name('transaksi.tolak');
 
@@ -117,16 +122,24 @@ Route::middleware(['auth', PastikanAdmin::class])->prefix('admin')->name('admin.
 
     Route::get('/musik', [AdminMusikController::class, 'index'])->name('musik.index');
     Route::post('/musik', [AdminMusikController::class, 'store'])->name('musik.store');
+    Route::put('/musik/{musik}', [AdminMusikController::class, 'update'])->name('musik.update');
     Route::patch('/musik/{musik}/toggle', [AdminMusikController::class, 'toggle'])->name('musik.toggle');
     Route::delete('/musik/{musik}', [AdminMusikController::class, 'destroy'])->name('musik.destroy');
 
     Route::get('/promo', [AdminPromoController::class, 'index'])->name('promo.index');
     Route::post('/promo', [AdminPromoController::class, 'store'])->name('promo.store');
+    Route::put('/promo/{promo}', [AdminPromoController::class, 'update'])->name('promo.update');
     Route::patch('/promo/{promo}/toggle', [AdminPromoController::class, 'toggle'])->name('promo.toggle');
     Route::delete('/promo/{promo}', [AdminPromoController::class, 'destroy'])->name('promo.destroy');
 
     Route::get('/laporan', [AdminLaporanController::class, 'index'])->name('laporan.index');
     Route::get('/laporan/ekspor', [AdminLaporanController::class, 'eksporCsv'])->name('laporan.ekspor');
+    Route::get('/laporan/ekspor-pdf', [AdminLaporanController::class, 'eksporPdf'])->name('laporan.ekspor-pdf');
+
+    Route::get('/aktivitas', [AdminLogAktivitasController::class, 'index'])->name('aktivitas.index');
+
+    Route::put('/profil', [AdminProfilController::class, 'update'])->name('profil.update');
+    Route::put('/profil/sandi', [AdminProfilController::class, 'updateSandi'])->name('profil.sandi');
 
     Route::resource('/pengguna', AdminPenggunaController::class);
     Route::patch('/pengguna/{pengguna}/reset-sandi', [AdminController::class, 'resetSandiPengguna'])->name('pengguna.reset-sandi');

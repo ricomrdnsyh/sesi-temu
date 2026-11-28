@@ -3,26 +3,27 @@
 @section('judul', 'Buku Tamu & RSVP — Admin SesiTemu')
 
 @section('isi_admin')
-<div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
-    <div class="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-champagne/20">
-        <p class="text-xs font-medium text-charcoal/60">Total Ucapan</p>
-        <p class="mt-1.5 text-2xl font-bold text-charcoal">{{ $totalUcapan }}</p>
+<div class="min-w-0 max-w-full space-y-5 sm:space-y-6">
+<div class="grid grid-cols-2 xl:grid-cols-4 gap-3 sm:gap-4">
+    <div class="min-w-0 rounded-xl bg-white p-3.5 sm:p-5 shadow-sm ring-1 ring-champagne/25">
+        <p class="text-[11px] sm:text-xs font-semibold text-charcoal/60 truncate">Total Ucapan</p>
+        <p class="mt-1.5 font-sans tabular-nums text-lg sm:text-2xl font-bold text-charcoal">{{ $totalUcapan }}</p>
     </div>
-    <div class="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-sage/25">
-        <p class="text-xs font-medium text-charcoal/60">Konfirmasi Hadir</p>
-        <p class="mt-1.5 text-2xl font-bold text-sage">{{ $totalHadir }}</p>
+    <div class="min-w-0 rounded-xl bg-white p-3.5 sm:p-5 shadow-sm ring-1 ring-sage/25">
+        <p class="text-[11px] sm:text-xs font-semibold text-charcoal/60 truncate">Konfirmasi Hadir</p>
+        <p class="mt-1.5 font-sans tabular-nums text-lg sm:text-2xl font-bold text-sage">{{ $totalHadir }}</p>
     </div>
-    <div class="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-amber-200">
-        <p class="text-xs font-medium text-charcoal/60">Masih Ragu</p>
-        <p class="mt-1.5 text-2xl font-bold text-amber-700">{{ $totalRagu }}</p>
+    <div class="min-w-0 rounded-xl bg-white p-3.5 sm:p-5 shadow-sm ring-1 ring-amber-200/80">
+        <p class="text-[11px] sm:text-xs font-semibold text-charcoal/60 truncate">Masih Ragu</p>
+        <p class="mt-1.5 font-sans tabular-nums text-lg sm:text-2xl font-bold text-amber-700">{{ $totalRagu }}</p>
     </div>
-    <div class="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-red-200">
-        <p class="text-xs font-medium text-charcoal/60">Tidak Hadir</p>
-        <p class="mt-1.5 text-2xl font-bold text-red-700">{{ $totalTidakHadir }}</p>
+    <div class="min-w-0 rounded-xl bg-white p-3.5 sm:p-5 shadow-sm ring-1 ring-red-200/80">
+        <p class="text-[11px] sm:text-xs font-semibold text-charcoal/60 truncate">Tidak Hadir</p>
+        <p class="mt-1.5 font-sans tabular-nums text-lg sm:text-2xl font-bold text-red-700">{{ $totalTidakHadir }}</p>
     </div>
 </div>
 
-<div class="rounded-2xl bg-white p-5 sm:p-6 shadow-sm ring-1 ring-champagne/20">
+<div class="min-w-0 overflow-hidden rounded-2xl bg-white p-4 sm:p-6 shadow-sm ring-1 ring-champagne/20">
     <div class="pb-4 mb-5 border-b border-champagne/20">
         <h1 class="text-base sm:text-lg font-bold text-charcoal">Moderasi Buku Tamu &amp; RSVP</h1>
         <p class="text-xs text-charcoal/60 mt-0.5">Pantau ucapan tamu dari seluruh undangan dan bersihkan komentar spam atau tidak pantas.</p>
@@ -72,6 +73,7 @@
         </div>
     </form>
 
+    <div class="w-full overflow-x-auto">
     <table data-datatable data-page-length="10" data-empty-message="Belum ada ucapan tamu atau RSVP yang cocok dengan filter." class="w-full text-sm">
         <thead>
             <tr class="border-b border-champagne/20 text-left text-xs uppercase text-charcoal/60">
@@ -163,5 +165,7 @@
             @endforeach
         </tbody>
     </table>
+    </div>
+</div>
 </div>
 @endsection

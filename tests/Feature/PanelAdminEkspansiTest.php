@@ -1235,4 +1235,287 @@ class PanelAdminEkspansiTest extends TestCase
             ])
             ->assertSessionHasErrors('slug');
     }
+
+    public function test_admin_bisa_memfilter_laporan_dan_ekspor_csv_berdasarkan_bulan(): void
+    {
+        $admin = Pengguna::factory()->admin()->create();
+        $client = Pengguna::factory()->create(['peran' => 'client']);
+        $tema = $this->buatTemaContoh();
+
+        $bulanLalu = now()->startOfMonth()->subMonths(2);
+        $bulanSekarang = now()->startOfMonth();
+
+        $undanganLalu = Undangan::create([
+            'pengguna_id' => $client->id,
+            'tema_id' => $tema->id,
+            'slug' => 'pasangan-bulan-lalu',
+            'nama_panggilan_pria' => 'Bagas',
+            'nama_lengkap_pria' => 'Bagas Pratama',
+            'nama_panggilan_wanita' => 'Sinta',
+            'nama_lengkap_wanita' => 'Sinta Dewi',
+            'status_publikasi' => true,
+        ]);
+        $undanganLalu->forceFill(['created_at' => $bulanLalu->copy()->addDays(5)])->save();
+
+        $undanganKini = Undangan::create([
+            'pengguna_id' => $client->id,
+            'tema_id' => $tema->id,
+            'slug' => 'pasangan-bulan-kini',
+            'nama_panggilan_pria' => 'Rafi',
+            'nama_lengkap_pria' => 'Rafi Akbar',
+            'nama_panggilan_wanita' => 'Nadia',
+            'nama_lengkap_wanita' => 'Nadia Putri',
+            'status_publikasi' => true,
+        ]);
+        $undanganKini->forceFill(['created_at' => $bulanSekarang->copy()->addDays(2)])->save();
+
+        $trxLalu = Transaksi::create([
+            'kode_invoice' => 'INV-BULAN-LALU-001',
+            'undangan_id' => $undanganLalu->id,
+            'pengguna_id' => $client->id,
+            'tema_id' => $tema->id,
+            'paket' => 'mandiri',
+            'harga_tema' => 89000,
+            'biaya_jasa' => 0,
+            'potongan_promo' => 0,
+            'total_bayar' => 89000,
+            'status' => 'lunas',
+        ]);
+        $trxLalu->forceFill(['created_at' => $bulanLalu->copy()->addDays(5)])->save();
+
+        $trxKini = Transaksi::create([
+            'kode_invoice' => 'INV-BULAN-KINI-002',
+            'undangan_id' => $undanganKini->id,
+            'pengguna_id' => $client->id,
+            'tema_id' => $tema->id,
+            'paket' => 'terima_beres',
+            'harga_tema' => 129000,
+            'biaya_jasa' => 50000,
+            'potongan_promo' => 0,
+            'total_bayar' => 179000,
+            'status' => 'lunas',
+        ]);
+        $trxKini->forceFill(['created_at' => $bulanSekarang->copy()->addDays(2)])->save();
+
+        $kodeBulanLalu = $bulanLalu->format('Y-m');
+
+        // Filter laporan ke 2 bulan lalu menampilkan omzet khusus bulan tersebut (tidak tercampur bulan lain) & tautan ekspor CSV/PDF terfilter
+        $this->actingAs($admin)
+            ->get("/admin/laporan?bulan={$kodeBulanLalu}")
+            ->assertOk()
+            ->assertSee('Rp 89.000')
+            ->assertDontSee('Rp 179.000')
+            ->assertDontSee('Rp 268.000')
+            ->assertSee($bulanLalu->translatedFormat('F Y'))
+            ->assertSee("admin/laporan/ekspor?bulan={$kodeBulanLalu}", false)
+            ->assertSee("admin/laporan/ekspor-pdf?bulan={$kodeBulanLalu}", false);
+
+        // Ekspor CSV dengan ?bulan= hanya memuat transaksi bulan tersebut
+        $eksporBulanLalu = $this->actingAs($admin)->get("/admin/laporan/ekspor?bulan={$kodeBulanLalu}");
+        $eksporBulanLalu->assertOk();
+        $isiCsvLalu = $eksporBulanLalu->streamedContent();
+        $this->assertStringContainsString('INV-BULAN-LALU-001', $isiCsvLalu);
+        $this->assertStringNotContainsString('INV-BULAN-KINI-002', $isiCsvLalu);
+
+        // Ekspor PDF dengan ?bulan= mengembalikan dokumen PDF valid yang hanya memuat transaksi bulan tersebut
+        $eksporPdfLalu = $this->actingAs($admin)->get("/admin/laporan/ekspor-pdf?bulan={$kodeBulanLalu}");
+        $eksporPdfLalu->assertOk()->assertHeader('Content-Type', 'application/pdf');
+        $isiPdfLalu = (string) $eksporPdfLalu->getContent();
+        $this->assertStringStartsWith('%PDF-1.4', $isiPdfLalu);
+        $this->assertStringContainsString('INV-BULAN-LALU-001', $isiPdfLalu);
+        $this->assertStringNotContainsString('INV-BULAN-KINI-002', $isiPdfLalu);
+        $this->assertStringContainsString('%%EOF', $isiPdfLalu);
+
+        // Ekspor CSV & PDF tanpa ?bulan= memuat seluruh transaksi
+        $eksporSemua = $this->actingAs($admin)->get('/admin/laporan/ekspor');
+        $eksporSemua->assertOk();
+        $isiCsvSemua = $eksporSemua->streamedContent();
+        $this->assertStringContainsString('INV-BULAN-LALU-001', $isiCsvSemua);
+        $this->assertStringContainsString('INV-BULAN-KINI-002', $isiCsvSemua);
+
+        $eksporPdfSemua = $this->actingAs($admin)->get('/admin/laporan/ekspor-pdf');
+        $eksporPdfSemua->assertOk()->assertHeader('Content-Type', 'application/pdf');
+        $isiPdfSemua = (string) $eksporPdfSemua->getContent();
+        $this->assertStringStartsWith('%PDF-1.4', $isiPdfSemua);
+        $this->assertStringContainsString('INV-BULAN-LALU-001', $isiPdfSemua);
+        $this->assertStringContainsString('INV-BULAN-KINI-002', $isiPdfSemua);
+    }
+
+    public function test_paket_lengkap_operasional_admin_edit_perpanjang_kuitansi_profil_dan_audit_log(): void
+    {
+        Storage::fake('public');
+
+        $admin = Pengguna::factory()->admin()->create([
+            'kata_sandi' => \Illuminate\Support\Facades\Hash::make('sandilama123'),
+        ]);
+        $client = Pengguna::factory()->create([
+            'peran' => 'client',
+            'nomor_wa' => '081234567890',
+        ]);
+        $tema = $this->buatTemaContoh();
+
+        $undangan = Undangan::create([
+            'pengguna_id' => $client->id,
+            'tema_id' => $tema->id,
+            'slug' => 'uji-operasional-admin',
+            'nama_panggilan_pria' => 'Dika',
+            'nama_lengkap_pria' => 'Dika Saputra',
+            'nama_panggilan_wanita' => 'Laras',
+            'nama_lengkap_wanita' => 'Larasati Dewi',
+            'status_publikasi' => true,
+            'berlaku_sampai' => now()->addMonths(2),
+        ]);
+
+        $undanganHapus = Undangan::create([
+            'pengguna_id' => $client->id,
+            'tema_id' => $tema->id,
+            'slug' => 'uji-hapus-admin',
+            'nama_panggilan_pria' => 'Budi',
+            'nama_lengkap_pria' => 'Budi Santoso',
+            'nama_panggilan_wanita' => 'Sari',
+            'nama_lengkap_wanita' => 'Sari Wulan',
+            'status_publikasi' => false,
+        ]);
+
+        // 1. Perpanjang masa aktif undangan menambah dari sisa masa berlaku aktif
+        $batasAwal = $undangan->berlaku_sampai->copy();
+        $this->actingAs($admin)
+            ->patch("/admin/undangan/{$undangan->id}/perpanjang", ['tambahan_bulan' => 6])
+            ->assertRedirect()
+            ->assertSessionHas('sukses');
+        $this->assertTrue($undangan->fresh()->berlaku_sampai->greaterThan($batasAwal->addMonths(5)));
+
+        // 2. Hapus undangan dari panel admin
+        $this->actingAs($admin)
+            ->delete("/admin/undangan/{$undanganHapus->id}")
+            ->assertRedirect()
+            ->assertSessionHas('sukses');
+        $this->assertDatabaseMissing('undangan', ['id' => $undanganHapus->id]);
+
+        // 3. Transaksi: tolak dengan alasan kustom & unduh Kuitansi PDF per invoice
+        $transaksi = Transaksi::create([
+            'kode_invoice' => 'INV-OPS-ADMIN-777',
+            'undangan_id' => $undangan->id,
+            'pengguna_id' => $client->id,
+            'tema_id' => $tema->id,
+            'paket' => 'mandiri',
+            'harga_tema' => 129000,
+            'biaya_jasa' => 0,
+            'potongan_promo' => 0,
+            'total_bayar' => 129000,
+            'status' => 'menunggu_verifikasi',
+        ]);
+
+        // Dashboard menampilkan antrean verifikasi transaksi tersebut
+        $this->actingAs($admin)
+            ->get('/admin')
+            ->assertOk()
+            ->assertSee('Antrean Verifikasi Pembayaran')
+            ->assertSee('INV-OPS-ADMIN-777')
+            ->assertSee('Omzet Bulan Ini');
+
+        $this->actingAs($admin)
+            ->patch("/admin/transaksi/{$transaksi->id}/tolak", [
+                'catatan_admin' => 'Nominal transfer kurang Rp 10.000 dari tagihan.',
+            ])
+            ->assertRedirect()
+            ->assertSessionHas('sukses');
+        $this->assertSame('ditolak', $transaksi->fresh()->status);
+        $this->assertSame('Nominal transfer kurang Rp 10.000 dari tagihan.', $transaksi->fresh()->catatan_admin);
+
+        $pdfInvoice = $this->actingAs($admin)->get("/admin/transaksi/{$transaksi->id}/invoice-pdf");
+        $pdfInvoice->assertOk()->assertHeader('Content-Type', 'application/pdf');
+        $this->assertStringStartsWith('%PDF-1.4', (string) $pdfInvoice->getContent());
+        $this->assertStringContainsString('INV-OPS-ADMIN-777', (string) $pdfInvoice->getContent());
+
+        // 4. Edit Promo & Edit Musik Latar tanpa wajib unggah ulang file audio
+        $promo = Promo::create([
+            'kode' => 'AWAL10',
+            'nama_promo' => 'Promo Awal',
+            'tipe_diskon' => 'persen',
+            'nilai_diskon' => 10,
+            'kuota' => 5,
+            'aktif' => true,
+        ]);
+
+        $this->actingAs($admin)
+            ->put("/admin/promo/{$promo->id}", [
+                'kode' => 'UPDATE25',
+                'nama_promo' => 'Promo Diperbarui',
+                'tipe_diskon' => 'persen',
+                'nilai_diskon' => 25,
+                'maksimal_diskon' => 50000,
+                'kuota' => 20,
+            ])
+            ->assertRedirect()
+            ->assertSessionHas('sukses');
+        $this->assertSame('UPDATE25', $promo->fresh()->kode);
+        $this->assertSame(25, (int) $promo->fresh()->nilai_diskon);
+
+        $musik = MusikLatar::create([
+            'judul' => 'Lagu Awal',
+            'artis' => 'Artis A',
+            'kategori' => 'Romantis',
+            'path_file' => 'musik/demo.mp3',
+            'aktif' => true,
+            'urutan' => 1,
+        ]);
+
+        $this->actingAs($admin)
+            ->put("/admin/musik/{$musik->id}", [
+                'judul' => 'Lagu Diperbarui',
+                'artis' => 'Artis B',
+                'kategori' => 'Adat Jawa',
+            ])
+            ->assertRedirect()
+            ->assertSessionHas('sukses');
+        $this->assertSame('Lagu Diperbarui', $musik->fresh()->judul);
+        $this->assertSame('Adat Jawa', $musik->fresh()->kategori);
+
+        // 5. Profil & Ganti Kata Sandi Admin Sendiri
+        $this->actingAs($admin)
+            ->put('/admin/profil', [
+                'nama' => 'Admin Utama Baru',
+                'email' => $admin->email,
+                'nomor_wa' => '081999888777',
+            ])
+            ->assertRedirect()
+            ->assertSessionHas('sukses');
+        $this->assertSame('Admin Utama Baru', $admin->fresh()->nama);
+
+        // Sandi lama salah ditolak
+        $this->actingAs($admin)
+            ->put('/admin/profil/sandi', [
+                'sandi_saat_ini' => 'salahbanget',
+                'sandi_baru' => 'sandibaru999',
+                'sandi_baru_confirmation' => 'sandibaru999',
+            ])
+            ->assertSessionHasErrors('sandi_saat_ini', null, 'sandiAdmin');
+
+        // Sandi lama benar berhasil diubah
+        $this->actingAs($admin)
+            ->put('/admin/profil/sandi', [
+                'sandi_saat_ini' => 'sandilama123',
+                'sandi_baru' => 'sandibaru999',
+                'sandi_baru_confirmation' => 'sandibaru999',
+            ])
+            ->assertRedirect()
+            ->assertSessionHas('sukses');
+        $this->assertTrue(\Illuminate\Support\Facades\Hash::check('sandibaru999', $admin->fresh()->kata_sandi));
+
+        // 6. Log Aktivitas Admin mencatat seluruh aksi dan dapat difilter
+        $this->actingAs($admin)
+            ->get('/admin/aktivitas')
+            ->assertOk()
+            ->assertSee('Log Aktivitas Admin')
+            ->assertSee('INV-OPS-ADMIN-777')
+            ->assertSee('UPDATE25')
+            ->assertSee('Lagu Diperbarui');
+
+        $this->actingAs($admin)
+            ->get('/admin/aktivitas?entitas=promo')
+            ->assertOk()
+            ->assertSee('UPDATE25')
+            ->assertDontSee('INV-OPS-ADMIN-777');
+    }
 }
