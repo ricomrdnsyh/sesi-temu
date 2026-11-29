@@ -1,4 +1,3 @@
-{{-- SEKSI 1: HERO ROYAL IVORY FINE-STATIONERY LETTERPRESS & EMBOSSED WAX SEAL (TANPA FOTO) --}}
 <div data-kartu-tumpuk class="bg-[#EFE7DA]">
 <section
     data-diorama-3d="{{ $tierAktif }}"
@@ -7,7 +6,6 @@
 >
     <div class="relative w-full min-h-[calc(96dvh-1.75rem)] rounded-t-[10.5rem] rounded-b-3xl border border-[#9E7B4F]/45 ring-1 ring-[#FBF8F3]/80 overflow-hidden shadow-[0_24px_54px_-18px_rgba(59,46,37,0.34)] bg-[#FBF8F3]">
         <div class="relative w-full h-full flex flex-col justify-between diorama-kamera-3d">
-            {{-- Lapisan Latar Lukisan Lengkungan Katedral & Taman Gading dengan Gerak Lensa Halus --}}
             <div class="absolute inset-0 pointer-events-none overflow-hidden">
                 <img
                     src="{{ $urlFotoLatar }}"
@@ -15,7 +13,6 @@
                     :class="undanganTerbuka ? 'royal-hero-lensa-masuk' : 'scale-110'"
                     class="w-full h-full object-cover object-center scale-[1.01]"
                 >
-                {{-- Sapuan Cahaya Gading-Sampanye Hangat (Menjaga Mawar Cat Air & Balustrade Taman Tetap Cerah) --}}
                 <div
                     aria-hidden="true"
                     class="absolute inset-0"
@@ -28,7 +25,6 @@
                 ></div>
             </div>
 
-            {{-- Bingkai Garis Halus Dalam Mengikuti Lengkungan Katedral --}}
             <div
                 aria-hidden="true"
                 :class="undanganTerbuka ? 'royal-arch-masuk' : 'opacity-0'"
@@ -37,9 +33,7 @@
 
             @include('komponen-undangan.lapisan-motion', ['efekMotion' => 'katedral-cahaya', 'konteks' => 'utama'])
 
-            {{-- Konten Utama Hero Royal Letterpress --}}
             <div class="relative z-20 flex-1 flex flex-col justify-between items-center px-7 pt-14 sm:pt-16 pb-20 text-center text-[#3B2E25]">
-                {{-- Blok Atas: Mahkota Crest & Tajuk Royal --}}
                 <div :class="undanganTerbuka ? 'royal-hero-baris-1' : 'opacity-0'" class="space-y-2">
                     <img
                         src="{{ $asetRoyal['katedral'] }}"
@@ -59,9 +53,7 @@
                     </p>
                 </div>
 
-                {{-- Blok Tengah: Tipografi Agung Mempelai di Atas Watermark Monogram & Pita Tanggal Berkolom --}}
                 <div class="relative my-auto py-4 w-full max-w-[296px] flex flex-col items-center space-y-5">
-                    {{-- Watermark Monogram Emboss Halus di Balik Nama --}}
                     <span
                         aria-hidden="true"
                         class="pointer-events-none select-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-[58%] font-serif text-[6.5rem] sm:text-[7.2rem] font-bold tracking-[0.06em] text-[#9E7B4F]/[0.11] leading-none whitespace-nowrap"
@@ -81,7 +73,6 @@
                         </h2>
                     </div>
 
-                    {{-- Tanggal Bersih & Minimalis --}}
                     <div :class="undanganTerbuka ? 'royal-hero-kameo' : 'opacity-0'" class="relative z-10 pt-1 space-y-1">
                         <p class="font-serif text-[13.5px] sm:text-sm font-semibold tracking-[0.14em] text-[#58432B]">
                             {{ $tanggalLengkap }}
@@ -92,7 +83,6 @@
                     </div>
                 </div>
 
-                {{-- Blok Bawah: Segel Lilin Perunggu Timbul & Hashtag Pasangan --}}
                 <div :class="undanganTerbuka ? 'royal-hero-bawah' : 'opacity-0'" class="w-full max-w-[290px] flex flex-col items-center space-y-2.5">
                     <div class="flex items-center justify-center gap-3 w-full">
                         <span aria-hidden="true" class="h-px flex-1 bg-gradient-to-r from-transparent to-[#9E7B4F]/55"></span>
@@ -116,7 +106,6 @@
     </div>
 </section>
 
-{{-- MARQUEE LETTERPRESS --}}
 <div class="py-2.5 bg-[#58432B] border-y border-[#E5C99B]/40 overflow-hidden">
     <div class="animasi-marquee flex items-center gap-6 text-[10px] font-semibold uppercase tracking-[0.34em] text-[#E5C99B]">
         @for ($i = 0; $i < 4; $i++)
@@ -133,7 +122,6 @@
 </div>
 </div>
 
-{{-- SEKSI 2: PRELUDE KARTU SURAT GANDA + FOTO PEMBUKA ROYAL IVORY --}}
 @if ($undangan->fiturAktif('ayat_pembuka'))
 <section
     data-kartu-tumpuk

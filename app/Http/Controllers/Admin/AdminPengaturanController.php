@@ -4,12 +4,15 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\LogAktivitasAdmin;
+use App\Rules\BerkasUnggahanAman;
+use App\Services\PengolahGambarService;
 use App\Support\MediaPublik;
 use App\Support\PengaturanSesiTemu;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Storage;
+use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
+use Throwable;
 
 class AdminPengaturanController extends Controller
 {
@@ -24,7 +27,7 @@ class AdminPengaturanController extends Controller
         ]);
     }
 
-    public function update(Request $request): RedirectResponse
+    public function update(Request $request, PengolahGambarService $pengolahGambar): RedirectResponse
     {
         $tervalidasi = $request->validate([
             'nomor_wa_admin' => ['required', 'string', 'min:9', 'max:20'],
@@ -34,7 +37,7 @@ class AdminPengaturanController extends Controller
             'nomor_rekening_pembayaran' => ['required', 'string', 'max:80'],
             'atas_nama_rekening' => ['required', 'string', 'max:120'],
             'catatan_pembayaran' => ['nullable', 'string', 'max:500'],
-            'qris_pembayaran' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
+            'qris_pembayaran' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048', BerkasUnggahanAman::gambar(2048)],
             'hapus_qris' => ['nullable', 'boolean'],
         ], [
             'nomor_wa_admin.required' => 'Nomor WhatsApp admin wajib diisi.',
@@ -50,30 +53,46 @@ class AdminPengaturanController extends Controller
 
         unset($tervalidasi['qris_pembayaran'], $tervalidasi['hapus_qris']);
 
-        $waBersih = preg_replace('/[^0-9]/', '', (string) $tervalidasi['nomor_wa_admin']);
-        if ($waBersih && str_starts_with($waBersih, '0')) {
+        $waBersih = preg_replace('/[^0-9]/', '', (string) $tervalidasi['nomor_wa_admin']) ?? '';
+        if (str_starts_with($waBersih, '0')) {
             $waBersih = '62'.substr($waBersih, 1);
+        } elseif (str_starts_with($waBersih, '8')) {
+            $waBersih = '62'.$waBersih;
         }
 
-        $tervalidasi['nomor_wa_admin'] = $waBersih ?: PengaturanSesiTemu::BAWAAN['nomor_wa_admin'];
+        if (strlen($waBersih) < 8 || strlen($waBersih) > 16) {
+            throw ValidationException::withMessages([
+                'nomor_wa_admin' => 'Nomor WhatsApp admin harus terdiri dari 8 hingga 16 digit angka yang valid.',
+            ]);
+        }
+
+        $tervalidasi['nomor_wa_admin'] = $waBersih;
 
         $qrisLama = PengaturanSesiTemu::ambil('qris_pembayaran');
-        if ($request->hasFile('qris_pembayaran')) {
-            $pathBaru = $request->file('qris_pembayaran')->store('pengaturan', 'public');
-            $tervalidasi['qris_pembayaran'] = $pathBaru;
+        $qrisBaru = null;
+        $hapusQrisLama = false;
 
-            if ($qrisLama !== '' && ! str_starts_with($qrisLama, 'http')) {
-                Storage::disk('public')->delete(ltrim($qrisLama, '/'));
-            }
+        if ($request->hasFile('qris_pembayaran')) {
+            $qrisBaru = $pengolahGambar->simpanQris($request->file('qris_pembayaran'));
+            $tervalidasi['qris_pembayaran'] = $qrisBaru;
+            $hapusQrisLama = $qrisLama !== '' && $qrisLama !== $qrisBaru;
         } elseif ($request->boolean('hapus_qris')) {
             $tervalidasi['qris_pembayaran'] = '';
-
-            if ($qrisLama !== '' && ! str_starts_with($qrisLama, 'http')) {
-                Storage::disk('public')->delete(ltrim($qrisLama, '/'));
-            }
+            $hapusQrisLama = $qrisLama !== '';
         }
 
-        PengaturanSesiTemu::simpanBulk($tervalidasi);
+        try {
+            PengaturanSesiTemu::simpanBulk($tervalidasi);
+        } catch (Throwable $e) {
+            if ($qrisBaru !== null) {
+                $pengolahGambar->hapusBerkasJikaAda($qrisBaru);
+            }
+            throw $e;
+        }
+
+        if ($hapusQrisLama) {
+            $pengolahGambar->hapusBerkasJikaAda($qrisLama);
+        }
 
         LogAktivitasAdmin::catat(
             'ubah',

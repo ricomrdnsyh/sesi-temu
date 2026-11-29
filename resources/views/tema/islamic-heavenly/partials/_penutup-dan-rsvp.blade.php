@@ -1,4 +1,3 @@
-{{-- SEKSI 9: AMPLOP DIGITAL CELESTIAL (BRANKAS KACA SAFIR MODERN & LACI KARTU BANK GLOSSY) --}}
 @if ($undangan->fiturAktif('amplop_digital') && ($undangan->daftarAmplop->isNotEmpty() || $alamatKado !== ''))
     <section data-layout-amplop x-data="{ amplopTerbuka: false }"
         class="relative bg-[#08101E] celestial-pola-bintang px-5 py-12 overflow-hidden">
@@ -54,7 +53,6 @@
                     </button>
                 </div>
 
-                {{-- Daftar Kartu Bank Glossy & Alamat Kado --}}
                 <div x-show="amplopTerbuka" x-cloak x-transition:enter="transition ease-out duration-300"
                     x-transition:enter-start="opacity-0 -translate-y-2 scale-[0.98]"
                     x-transition:enter-end="opacity-100 translate-y-0 scale-100"
@@ -90,7 +88,6 @@
     </section>
 @endif
 
-{{-- SEKSI 10: RSVP & WISHES (PANEL BUKU TAMU MALAM BERSIH) --}}
 <section id="buku-tamu"
     class="relative bg-gradient-to-b from-[#08101E] via-[#0A1628] to-[#08101E] py-14 px-5 overflow-hidden">
     <div class="max-w-md mx-auto">
@@ -264,9 +261,14 @@
                     </form>
                 @endif
 
-                <div class="pt-4 border-t border-[#D9B664]/20 space-y-3">
+                @php
+                    $totalUcapanTampil = (int) ($totalBukuTamu ?? $undangan->buku_tamu_count ?? $undangan->bukuTamu->count());
+                    $urlEndpointUcapan = $undangan->slug ? route('undangan.ucapan.index', $undangan->slug) : '';
+                @endphp
+                <div x-data="bukuTamuPublik(@js($urlEndpointUcapan), @js(!empty($adaLebihBanyakUcapan)), {{ $totalUcapanTampil }})"
+                    class="pt-4 border-t border-[#D9B664]/20 space-y-3">
                     <h3 class="font-serif text-base font-semibold text-[#F3E5AB]">
-                        Doa &amp; Ucapan ({{ $undangan->bukuTamu->count() }})
+                        Doa &amp; Ucapan (<span x-text="totalUcapan">{{ $totalUcapanTampil }}</span>)
                     </h3>
                     <div data-lenis-prevent class="buku-tamu-scroll max-h-80 overflow-y-auto pr-1.5 space-y-2.5">
                         @forelse ($undangan->bukuTamu as $ucapan)
@@ -288,17 +290,37 @@
                             <p class="text-xs text-[#E6EEF8]/60 text-center">Jadilah yang pertama menuliskan doa
                                 restu.</p>
                         @endforelse
+                        <template x-for="ucapan in daftarTambahan" :key="ucapan.id">
+                            <div class="rounded-xl bg-[#07101E]/85 border border-[#D9B664]/20 p-3.5 space-y-1">
+                                <div class="flex items-center justify-between gap-2">
+                                    <p class="font-semibold text-xs text-[#F3E5AB] flex items-center gap-1.5">
+                                        <span class="h-1.5 w-1.5 rounded-full bg-[#D9B664]" aria-hidden="true"></span>
+                                        <span x-text="ucapan.nama_tamu"></span>
+                                    </p>
+                                    <span class="shrink-0 rounded-full px-2.5 py-0.5 text-[10px] font-semibold"
+                                        :class="kelasStatus(ucapan.status_kehadiran, true, 'bg-[#D9B664]/15 text-[#D9B664]')"
+                                        x-text="labelStatus(ucapan.status_kehadiran)"></span>
+                                </div>
+                                <p class="text-xs text-[#E6EEF8]/82 leading-relaxed pl-3" x-text="ucapan.ucapan_doa"></p>
+                                <p class="text-[10px] text-[#D9B664]/65 pl-3" x-text="ucapan.waktu"></p>
+                            </div>
+                        </template>
                     </div>
+                    <div x-show="adaLebihBanyak" x-cloak class="pt-1 text-center">
+                        <button type="button" @click="muatLebihBanyak()" :disabled="sedangMemuat"
+                            class="inline-flex items-center justify-center rounded-full border border-[#D9B664]/45 bg-[#07101E] px-4 py-1.5 text-[11px] font-semibold text-[#F3E5AB] hover:bg-[#D9B664] hover:text-[#07101E] transition cursor-pointer disabled:opacity-50">
+                            <span x-text="sedangMemuat ? 'Memuat...' : 'Muat Lebih Banyak'"></span>
+                        </button>
+                    </div>
+                    <p x-show="galatMuat" x-cloak x-text="galatMuat" class="text-[11px] text-rose-300 text-center"></p>
                 </div>
             @endif
         </div>
     </div>
 </section>
 
-{{-- SEKSI 11: DOA UNTUK PENGANTIN (PITA EDITORIAL TERBUKA) & TURUT MENGUNDANG --}}
 @if ($undangan->fiturAktif('doa_pengantin') || $adaTurutMengundang)
     <section class="relative bg-[#08101E] celestial-pola-bintang px-5 py-12 space-y-8 overflow-hidden">
-        {{-- Pita Doa Pengantin Terbuka Tanpa Kotak Kaku --}}
         @if ($undangan->fiturAktif('doa_pengantin'))
             @php $doaPengantin = $undangan->doaPengantin(); @endphp
             <div data-section-doa-pengantin="celestial"
@@ -334,7 +356,6 @@
             </div>
         @endif
 
-        {{-- Turut Mengundang (Panel Kolom Minimalis Berpemisah Garis Halus) --}}
         @if ($adaTurutMengundang)
             <div data-section-turut-mengundang="celestial"
                 class="max-w-md mx-auto rounded-2xl bg-[#0D1B2E]/85 border border-[#D9B664]/35 p-6 text-center shadow-xl space-y-4">
@@ -373,10 +394,8 @@
     </section>
 @endif
 
-{{-- SEKSI 12: POSTER PENUTUP FULL-BLEED CELESTIAL FINALE (BERSIH TANPA ORNAMEN MENUMPUK FOTO) & FOOTER --}}
 <section data-layout-penutup="celestial" class="relative bg-[#060E1B] border-t border-[#D9B664]/25 overflow-hidden">
     @if ($urlFotoPenutup)
-        {{-- Foto Penutup Penuh Lebar Menyatu Halus Ke Gelap Malam --}}
         <div data-gsap="potret" class="relative w-full h-[23rem] sm:h-[25rem] overflow-hidden bg-[#060E1B]">
             <img src="{{ $urlFotoPenutup }}"
                 alt="Foto Penutup {{ $undangan->nama_panggilan_pria }} &amp; {{ $undangan->nama_panggilan_wanita }}"
@@ -399,7 +418,6 @@
         </div>
     @endif
 
-    {{-- Pesan Penutup Editorial Melayang Rapi Di Bawah Foto --}}
     <div
         class="relative z-10 max-w-md mx-auto px-6 {{ $urlFotoPenutup ? 'pt-3' : 'pt-6' }} pb-14 text-center space-y-4">
         <div data-gsap="garis" class="flex items-center justify-center gap-3 px-10" aria-hidden="true">

@@ -14,7 +14,6 @@
 @endphp
 
 <footer class="relative overflow-hidden {{ $kelasLatar ?? 'bg-gradient-to-b from-[#F5EDE1] to-[#EBE0CF] border-t border-[#BFA15F]/35' }} {{ $kelasPadding ?? 'pt-7 pb-8 px-5' }} text-center">
-    {{-- Garis Kilau Tipis & Permata Tunggal di Tepi Atas (Bersih Tanpa Kotak / Pola Ramai) --}}
     <div
         aria-hidden="true"
         class="pointer-events-none absolute inset-x-0 top-0 h-px opacity-75"
@@ -26,16 +25,13 @@
         style="background-color: {{ $warnaOrnamenFooter }}; box-shadow: 0 0 12px {{ $warnaOrnamenFooter }};"
     ></span>
 
-    {{-- Pendar Ambien Sangat Lembut di Belakang Logo --}}
     <div
         aria-hidden="true"
         class="pointer-events-none absolute -top-12 left-1/2 -translate-x-1/2 h-36 w-72 rounded-full blur-3xl {{ $footerGelap ? 'opacity-[0.13]' : 'opacity-[0.18]' }}"
         style="background: radial-gradient(circle, {{ $warnaOrnamenFooter }} 0%, transparent 72%);"
     ></div>
 
-    {{-- Konten Footer Kolofon Minimalis & Elegan --}}
     <div class="fx-rise relative z-10 max-w-xs mx-auto py-2.5 flex flex-col items-center">
-        {{-- Logo Resmi SesiTemu --}}
         <a
             href="{{ $urlWebFooter }}"
             target="_blank"
@@ -52,14 +48,11 @@
             >
         </a>
 
-        {{-- Tagline Studio Tipis --}}
         <p class="mt-2 text-[9px] font-medium uppercase tracking-[0.34em] opacity-60 {{ $kelasTeks ?? 'text-[#1F2937]/80' }}">
             Digital Invitation Website
         </p>
 
-        {{-- Bar Ikon Kanal Resmi --}}
         <nav aria-label="Kanal Resmi Sesi Temu" class="mt-4 flex items-center justify-center gap-2.5">
-            {{-- WhatsApp --}}
             <a
                 href="{{ $urlWaFooter }}"
                 target="_blank"
@@ -73,7 +66,6 @@
                 </svg>
             </a>
 
-            {{-- Instagram --}}
             <a
                 href="{{ $urlIgFooter }}"
                 target="_blank"
@@ -89,7 +81,6 @@
                 </svg>
             </a>
 
-            {{-- TikTok --}}
             <a
                 href="{{ $urlTiktokFooter }}"
                 target="_blank"
@@ -103,7 +94,6 @@
                 </svg>
             </a>
 
-            {{-- Website --}}
             <a
                 href="{{ $urlWebFooter }}"
                 target="_blank"
@@ -120,7 +110,6 @@
             </a>
         </nav>
 
-        {{-- Garis Pembatas Halus & Kredit Penutup --}}
         <div
             aria-hidden="true"
             class="mt-4 mb-3 h-px w-28 opacity-40"

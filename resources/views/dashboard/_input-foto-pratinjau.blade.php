@@ -321,7 +321,6 @@
                 </template>
             </label>
 
-            {{-- Tombol aksi melayang di luar <label> --}}
             <div x-show="gambarTampil" x-cloak class="absolute top-3 right-3 z-20 flex items-center gap-1.5">
                 <button
                     type="button"
@@ -359,7 +358,6 @@
         </div>
 
     @else
-        {{-- Varian Terpadu: Sampul, Pembuka, Penutup, serta Mempelai Pria & Wanita --}}
         <div
             @dragover.prevent="sedangTarik = true"
             @dragleave.prevent="if (!$el.contains($event.relatedTarget)) sedangTarik = false"
@@ -462,7 +460,6 @@
                 </template>
             </label>
 
-            {{-- Tombol aksi melayang (di luar <label> agar klik tidak membuka dialog berkas) --}}
             <div x-show="gambarTampil" x-cloak class="absolute top-3 right-3 z-20 flex items-center gap-1.5">
                 <button
                     type="button"
@@ -506,7 +503,6 @@
                 @endif
             </div>
 
-            {{-- Umpan balik seret berkas --}}
             <div
                 x-show="sedangTarik"
                 x-cloak

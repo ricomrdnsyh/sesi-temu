@@ -26,13 +26,10 @@
             @include('dashboard._top-nav', ['halamanAktif' => 'profil'])
 
             <main class="flex-1 w-full px-4 sm:px-6 lg:px-8 xl:px-10 pt-4 sm:pt-6 pb-28 md:py-8 space-y-5 sm:space-y-6">
-                {{-- Kartu Profil Rata Tengah Bergaya Editorial Forest-Sage & Champagne --}}
                 <section
                     class="relative overflow-hidden rounded-[1.75rem] bg-white shadow-[0_18px_42px_-24px_rgba(24,38,31,0.35)] ring-1 ring-champagne/30">
-                    {{-- Bagian Atas: Hero Forest-Sage Rata Tengah dengan Ornamen Simetris --}}
                     <div
                         class="relative overflow-hidden bg-gradient-to-br from-[#1F3129] via-[#2F463C] to-[#3E584C] px-5 sm:px-8 pt-7 pb-6 sm:pt-8 sm:pb-7 text-center">
-                        {{-- Efek Cahaya Ambient & Garis Arsitektural Simetris --}}
                         <div aria-hidden="true"
                             class="pointer-events-none absolute left-1/2 top-6 -translate-x-1/2 h-44 w-72 rounded-full bg-champagne/22 blur-3xl">
                         </div>
@@ -53,7 +50,6 @@
                     </div>
 
                                         <div class="relative z-10 flex flex-col items-center">
-                                            {{-- Avatar Medallion Ivory-Champagne Bersih --}}
                                             <div class="relative inline-flex">
                                                 <div
                                                     class="h-20 w-20 sm:h-[5.25rem] sm:w-[5.25rem] rounded-full bg-gradient-to-br from-[#FFFDF9] via-[#FAF3E3] to-[#EFE0BC] text-[#273B32] font-logo text-2xl sm:text-3xl font-bold tracking-wide flex items-center justify-center border border-white/90 ring-4 ring-white/15 shadow-[0_14px_30px_-10px_rgba(0,0,0,0.4)] select-none">
@@ -64,7 +60,6 @@
                                                     title="Akun Aktif"></span>
                                             </div>
 
-                                                    {{-- Nama, Peran & Email --}}
                                                     <div class="mt-4 space-y-1 max-w-xl">
                                                         <div class="flex flex-wrap items-center justify-center gap-2">
                                                             <h1
@@ -77,7 +72,6 @@
                                                         </p>
                                                     </div>
 
-                                                        {{-- Chip Info Kontak & Tanggal Bergabung Bergaya Kaca Lembut --}}
                                                         <div
                                                             class="mt-4 flex flex-wrap items-center justify-center gap-2 text-xs">
                                                             @if ($pengguna->nomor_wa)
@@ -130,7 +124,6 @@
                                                 </div>
                                             </div>
 
-                                            {{-- Bagian Bawah: Strip 3 Metrik Akun Seimbang Rata Tengah --}}
                                             <div class="grid grid-cols-3 divide-x divide-champagne/20 bg-white">
                                                 <div
                                                     class="flex flex-col sm:flex-row items-center justify-center gap-1.5 sm:gap-3 px-3 py-4 sm:py-4.5 text-center sm:text-left">
@@ -207,9 +200,7 @@
                                             </div>
                 </section>
 
-                {{-- Grid 2x2 Sejajar Penuh (Row 1: Data Profil + Menu Akun, Row 2: Keamanan + Transaksi) --}}
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-stretch">
-                    {{-- Kartu 1 (Kiri Atas): Form Data Profil --}}
                     <section
                         class="order-1 lg:col-span-7 h-full rounded-[1.5rem] bg-white p-5 sm:p-6 shadow-xs ring-1 ring-champagne/25 flex flex-col justify-between">
                         <div class="flex items-center gap-3 pb-4 border-b border-champagne/15">
@@ -316,7 +307,6 @@
                         </form>
                     </section>
 
-                    {{-- Kartu 2 (Kanan Atas di Web, Urutan 3 di Mobile): Menu Akun & Bantuan --}}
                     <section
                         class="order-3 lg:order-2 lg:col-span-5 h-full rounded-[1.5rem] bg-white shadow-xs ring-1 ring-champagne/25 overflow-hidden flex flex-col">
                         <div class="px-5 py-4 border-b border-champagne/15 flex items-center gap-3">
@@ -501,7 +491,6 @@
                         </div>
                     </section>
 
-                    {{-- Kartu 3 (Kiri Bawah di Web, Urutan 2 di Mobile): Keamanan & Kata Sandi --}}
                     <section
                         class="order-2 lg:order-3 lg:col-span-7 h-full rounded-[1.5rem] bg-white p-5 sm:p-6 shadow-xs ring-1 ring-champagne/25 flex flex-col justify-between">
                         <div class="flex items-center gap-3 pb-4 border-b border-champagne/15">
@@ -605,7 +594,6 @@
                         </form>
                     </section>
 
-                    {{-- Kartu 4 (Kanan Bawah): Riwayat Transaksi Terbaru --}}
                     <section
                         class="order-4 lg:col-span-5 h-full rounded-[1.5rem] bg-white p-5 sm:p-6 shadow-xs ring-1 ring-champagne/25 flex flex-col">
                         <div class="flex items-center justify-between pb-4 border-b border-champagne/15">
@@ -732,7 +720,6 @@
 
         @include('dashboard._bottom-nav', ['halamanAktif' => 'profil', 'modalBuatOnPage' => false])
 
-        {{-- Modal Detail Pembayaran (Tampil Langsung di Halaman Profil Tanpa Redirect) --}}
         <div
             data-modal-detail-pembayaran
             x-show="detailTransaksi !== null"
@@ -749,7 +736,6 @@
                 x-transition.scale.95.duration.150ms
                 class="relative w-full max-w-lg rounded-2xl bg-white shadow-2xl ring-1 ring-champagne/30 overflow-hidden my-auto"
             >
-                {{-- Header Modal --}}
                 <div class="px-5 py-4 border-b border-champagne/20 flex items-start justify-between gap-3 bg-ivory/40">
                     <div class="flex items-start gap-3 min-w-0">
                         <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-sage text-white shrink-0 shadow-xs">
@@ -793,9 +779,7 @@
                     </button>
                 </div>
 
-                {{-- Isi Modal --}}
                 <div class="p-5 space-y-4 max-h-[75vh] overflow-y-auto">
-                    {{-- Info Status / Catatan Admin --}}
                     <template x-if="detailTransaksi?.status === 'ditolak'">
                         <div class="rounded-xl bg-rose-50 border border-rose-200 px-3.5 py-3 text-xs text-rose-800 space-y-1">
                             <p class="font-bold">Pembayaran Belum Dapat Diverifikasi</p>
@@ -820,7 +804,6 @@
                         </div>
                     </template>
 
-                    {{-- Ringkasan Undangan & Rincian Biaya --}}
                     <div class="rounded-xl bg-ivory/75 p-4 ring-1 ring-champagne/25 space-y-2.5 text-xs">
                         <div class="flex items-start justify-between gap-3">
                             <span class="text-charcoal/60">Undangan</span>
@@ -861,7 +844,6 @@
                         </div>
                     </div>
 
-                    {{-- Pratinjau Bukti Pembayaran --}}
                     <template x-if="detailTransaksi?.url_bukti">
                         <div class="rounded-xl border border-champagne/25 bg-white p-3 space-y-2">
                             <div class="flex items-center justify-between gap-2">
@@ -896,7 +878,6 @@
                     </template>
                 </div>
 
-                {{-- Footer Modal --}}
                 <div class="px-5 py-3.5 border-t border-champagne/20 bg-ivory/35 flex flex-wrap items-center justify-end gap-2">
                     <a
                         x-show="detailTransaksi?.url_kuitansi"

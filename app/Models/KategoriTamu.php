@@ -49,6 +49,16 @@ class KategoriTamu extends Model
         'urutan',
     ];
 
+    /**
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return [
+            'urutan' => 'integer',
+        ];
+    }
+
     public function undangan(): BelongsTo
     {
         return $this->belongsTo(Undangan::class, 'undangan_id');

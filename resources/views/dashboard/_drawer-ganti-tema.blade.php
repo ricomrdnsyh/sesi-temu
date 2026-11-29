@@ -6,7 +6,6 @@
     ])->values()->all();
 @endphp
 
-{{-- Studio Modal Terpusat Ganti Tema (Filter Kategori Gaya + Live Try-On Preview) --}}
 <div
     x-data="{ indeksTemaStudio: @js($indeksTemaStudio) }"
     x-show="drawerTemaTerbuka"
@@ -19,7 +18,6 @@
     aria-modal="true"
     aria-label="Studio Pilih dan Ganti Tema Undangan"
 >
-    {{-- Backdrop Gelap Blur --}}
     <div
         x-show="drawerTemaTerbuka"
         x-transition:enter="transition ease-out duration-200"
@@ -32,7 +30,6 @@
         class="fixed inset-0 bg-charcoal/60 backdrop-blur-xs"
     ></div>
 
-    {{-- Panel Modal Tengah Split-Stage --}}
     <div
         x-show="drawerTemaTerbuka"
         x-transition:enter="transition ease-out duration-200"
@@ -44,7 +41,6 @@
         @click.stop
         class="relative z-10 w-full max-w-7xl h-[92dvh] sm:h-[94dvh] max-h-[880px] rounded-xl bg-[#FDFBF7] shadow-[0_30px_90px_-18px_rgba(20,32,26,0.48)] ring-1 ring-champagne/40 overflow-hidden flex flex-col"
     >
-        {{-- Header Modal + Filter Kategori Gaya --}}
         <div class="bg-white border-b border-champagne/25 px-3.5 sm:px-5 pt-3 pb-2.5 space-y-2.5 shrink-0">
             <div class="flex items-center justify-between gap-2.5">
                 <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
@@ -75,7 +71,6 @@
                 </div>
 
                 <div class="flex items-center gap-2 shrink-0">
-                    {{-- Pencarian Cepat Tablet & Desktop --}}
                     <div class="relative hidden sm:block sm:w-48 md:w-56">
                         <svg class="h-3.5 w-3.5 text-charcoal/45 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                             <circle cx="11" cy="11" r="8"/>
@@ -117,7 +112,6 @@
                 </div>
             </div>
 
-            {{-- Filter Kategori Gaya: 1 Baris Scroll Horizontal di Mobile/Tablet, 6 Kolom Rapi di Desktop --}}
             <div data-filter-kategori-studio class="flex items-center gap-1.5 overflow-x-auto pb-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:grid lg:grid-cols-6 lg:gap-2 lg:overflow-visible lg:pb-0">
                 <button
                     type="button"
@@ -240,7 +234,6 @@
                 @endforeach
             </div>
 
-            {{-- Tab Mobile & Tablet: Koleksi Tema vs Pratinjau Live --}}
             <div class="lg:hidden grid grid-cols-2 gap-1.5 rounded-lg bg-ivory p-1 ring-1 ring-champagne/25">
                 <button
                     type="button"
@@ -262,14 +255,11 @@
             </div>
         </div>
 
-        {{-- Body Split-Stage: Kiri Galeri Tema | Kanan Live Try-On Phone Preview --}}
         <div class="flex-1 min-h-0 flex flex-col lg:flex-row overflow-hidden">
-            {{-- PANEL KIRI: Grid Kartu Tema Visual --}}
             <div
                 :class="tabMobileStudio === 'daftar' ? 'flex' : 'hidden lg:flex'"
                 class="flex-1 min-w-0 min-h-0 flex-col overflow-y-auto p-3 sm:p-4 lg:p-5 space-y-3 bg-[#FDFBF7]"
             >
-                {{-- Pencarian Mobile --}}
                 <div class="relative sm:hidden">
                     <svg class="h-4 w-4 text-charcoal/45 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <circle cx="11" cy="11" r="8"/>
@@ -333,13 +323,11 @@
                                 : '{{ $sedangDipakai ? 'ring-2 ring-champagne/75 shadow-sm' : 'ring-1 ring-champagne/30 hover:ring-sage/65 hover:shadow-md hover:-translate-y-0.5' }}'"
                             class="group relative flex flex-col rounded-xl overflow-hidden bg-white text-left transition-all duration-200 cursor-pointer focus:outline-none"
                         >
-                            {{-- Poster Pratinjau Visual --}}
                             <div class="relative overflow-hidden bg-ivory w-full">
                                 <div class="transition-transform duration-300 group-hover:scale-[1.03]">
                                     <x-poster-sampul-tema :tema="$itemTema" />
                                 </div>
 
-                                {{-- Indikator Sedang Dipratinjau (Kanan Atas) --}}
                                 <span
                                     x-show="temaPreviewStudio?.id === {{ $itemTema->id }}"
                                     x-cloak
@@ -352,7 +340,6 @@
                                     <span>Dipilih</span>
                                 </span>
 
-                                {{-- Badge Status Dipakai / Kategori (Kiri Bawah) --}}
                                 @if ($sedangDipakai)
                                     <span class="pointer-events-none absolute bottom-2 left-2 z-20 inline-flex items-center gap-1 rounded-md bg-sage px-2 py-0.5 text-[10px] font-bold text-white shadow-sm ring-1 ring-white/40">
                                         <svg class="h-2.5 w-2.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -367,7 +354,6 @@
                                 @endif
                             </div>
 
-                            {{-- Detail Singkat Kartu --}}
                             <div class="p-2.5 sm:p-3 flex-1 flex flex-col justify-between gap-1.5 w-full bg-white">
                                 <div>
                                     <p class="font-sans text-xs sm:text-[13px] font-bold text-charcoal leading-snug line-clamp-1">
@@ -400,7 +386,6 @@
                     @endforeach
                 </div>
 
-                {{-- Status Kosong Saat Filter Tidak Cocok --}}
                 <div
                     x-show="!indeksTemaStudio.some((item) => temaCocokDrawer(item.kategori, item.teks))"
                     x-cloak
@@ -417,12 +402,10 @@
                 </div>
             </div>
 
-            {{-- PANEL KANAN: Live Interactive Try-On Phone Stage --}}
             <div
                 :class="tabMobileStudio === 'pratinjau' ? 'flex' : 'hidden lg:flex'"
                 class="flex-1 lg:flex-none w-full lg:w-[330px] xl:w-[375px] 2xl:w-[410px] lg:shrink-0 bg-[#F2F1EC] lg:border-l border-champagne/30 flex-col min-h-0"
             >
-                {{-- Kontrol Sumber Preview (Data Anda vs Contoh Penuh) + Buka Tab Baru --}}
                 <div class="px-3.5 pt-2.5 pb-1.5 flex items-center justify-between gap-2 shrink-0">
                     <div class="inline-flex items-center gap-1 rounded-lg bg-white p-1 shadow-xs ring-1 ring-champagne/30">
                         <button
@@ -459,7 +442,6 @@
                     </a>
                 </div>
 
-                {{-- Bingkai HP Pratinjau Langsung (Skala Proporsional 390x780, Dijamin Tidak Terpotong) --}}
                 <div data-stage-preview-studio class="flex-1 min-h-0 flex items-center justify-center p-2 overflow-hidden">
                     <div
                         :style="`width: ${Math.round(390 * previewStudioScale) + 12}px; height: ${Math.round(780 * previewStudioScale) + 12}px;`"
@@ -488,7 +470,6 @@
                     </div>
                 </div>
 
-                {{-- Footer Aksi Terapkan Tema --}}
                 <div class="bg-white border-t border-champagne/25 px-3.5 py-2.5 pb-[calc(0.625rem+env(safe-area-inset-bottom))] lg:pb-2.5 space-y-2 shrink-0">
                     <div class="flex items-center justify-between gap-2.5">
                         <div class="min-w-0">
@@ -538,7 +519,6 @@
             </div>
         </div>
 
-        {{-- Sticky Footer Mobile saat sedang di tab Koleksi Tema --}}
         <div
             x-show="tabMobileStudio === 'daftar' && temaPreviewStudio"
             class="lg:hidden bg-white border-t border-champagne/25 px-3.5 py-2.5 pb-[calc(0.625rem+env(safe-area-inset-bottom))] flex items-center justify-between gap-2.5 shrink-0"
@@ -568,7 +548,6 @@
     </div>
 </div>
 
-{{-- Modal Konfirmasi Ganti Tema --}}
 <div
     x-show="temaKonfirmasi !== null"
     x-cloak

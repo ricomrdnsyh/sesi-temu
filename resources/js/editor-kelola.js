@@ -14,11 +14,22 @@ export function editorKelolaUndangan(cfgMasuk = null) {
     let cropSourceFile = null;
     let cropTempUrl = '';
     let cropCallbacks = {};
+    let cropLoadSeq = 0;
     const cropPointers = new Map();
     let cropLastPos = null;
     let cropPinchDist = 0;
-    const ceritaAsliMap = new WeakMap();
-    const ceritaHasilMap = new WeakMap();
+    const ceritaAsliMap = new Map();
+    const ceritaHasilMap = new Map();
+    let ceritaUidCounter = 0;
+    const buatItemCerita = (item = {}) => ({
+        uid: item?.uid || `crt-${++ceritaUidCounter}`,
+        judul: item?.judul || '',
+        tanggal: item?.tanggal || '',
+        cerita: item?.cerita || '',
+        foto: item?.foto || '',
+        foto_url: item?.foto_url || '',
+        hapus_foto: Boolean(item?.hapus_foto),
+    });
     const hitungMundurAsliMap = new Map();
     const hitungMundurHasilMap = new Map();
     let hitungMundurUidCounter = 0;
@@ -38,6 +49,9 @@ export function editorKelolaUndangan(cfgMasuk = null) {
         keterangan: item?.keterangan || '',
     });
     let antreanSimpanFitur = Promise.resolve();
+    let previewTimer = null;
+    let previewStudioTimer = null;
+    let previewStudioSkalaTimer = null;
     const buatFormAcaraKosong = () => ({
         id: '',
         nama_acara: '',
@@ -52,7 +66,6 @@ export function editorKelolaUndangan(cfgMasuk = null) {
 
     return {
         tab: cfg.tab === 'aktivasi' ? '' : cfg.tab,
-        urutanTab: ['tema', 'ayat', 'mempelai', 'hitung_mundur', 'acara', 'dress_code', 'live_streaming', 'cerita', 'galeri', 'amplop', 'buku_tamu', 'doa_pengantin', 'turut_mengundang', 'penutup'],
         urlPublikPreview: cfg.urlPublikPreview,
         urlPublikSalin: cfg.urlPublikSalin || '',
         urlSimpanFitur: cfg.urlSimpanFitur,
@@ -147,7 +160,9 @@ export function editorKelolaUndangan(cfgMasuk = null) {
             .map((item) => buatItemGaleri(item)),
         sedangTarikGaleri: false,
         pesanGalatGaleri: '',
-        daftarCerita: cfg.daftarCerita,
+        daftarCerita: (Array.isArray(cfg.daftarCerita) && cfg.daftarCerita.length > 0
+            ? cfg.daftarCerita
+            : [{}]).map((item) => buatItemCerita(item)),
         liveAktifLive: cfg.liveAktifLive,
         daftarAmplop: Array.isArray(cfg.daftarAmplop) ? cfg.daftarAmplop : [],
         formAmplop: {
@@ -221,12 +236,22 @@ export function editorKelolaUndangan(cfgMasuk = null) {
             });
             window.addEventListener('keydown', (event) => {
                 if ((event.ctrlKey || event.metaKey) && event.key?.toLowerCase() === 's') {
+                    if (this.cropTerbuka || this.modalAktivasiTerbuka || this.drawerTemaTerbuka || window.Swal?.isVisible()) {
+                        return;
+                    }
                     event.preventDefault();
                     this.simpanSemuaPerubahan();
                 }
             });
-            setTimeout(() => {
+            window.addEventListener('beforeunload', (event) => {
+                if (this.adaPerubahanBelumDisimpan && !this.sedangMenyimpanSemua) {
+                    event.preventDefault();
+                    event.returnValue = '';
+                }
+            });
+            previewTimer = window.setTimeout(() => {
                 this.previewMemuat = false;
+                previewTimer = null;
             }, 2500);
         },
         tandaiPerubahan() {
@@ -274,8 +299,12 @@ export function editorKelolaUndangan(cfgMasuk = null) {
             }
             this.previewMemuat = true;
             this.previewKey++;
-            setTimeout(() => {
+            if (previewTimer) {
+                window.clearTimeout(previewTimer);
+            }
+            previewTimer = window.setTimeout(() => {
                 this.previewMemuat = false;
+                previewTimer = null;
             }, 2500);
         },
         perbaruiFotoLive(detail) {
@@ -429,7 +458,14 @@ export function editorKelolaUndangan(cfgMasuk = null) {
                     },
                     body: JSON.stringify(this.kumpulkanPayloadLive(fokusBagian)),
                 });
-                if (!respon.ok) return;
+                if (!respon.ok) {
+                    if (respon.status === 419) {
+                        this.tampilkanToast('Sesi editor kedaluwarsa. Muat ulang halaman untuk melanjutkan.', 'Sesi Berakhir', 'warning');
+                    } else if (respon.status === 429) {
+                        this.tampilkanToast('Pratinjau terlalu cepat diperbarui, tunggu sebentar ya.', 'Terlalu Banyak Permintaan', 'info');
+                    }
+                    return;
+                }
                 const html = await respon.text();
                 if (controller.signal.aborted) return;
                 this.livePreviewAktif = true;
@@ -621,9 +657,17 @@ export function editorKelolaUndangan(cfgMasuk = null) {
                 }
             });
 
+            this.daftarCerita.forEach((item, idx) => {
+                const berkasCerita = ceritaHasilMap.get(item.uid);
+                if (berkasCerita) {
+                    fd.append(`cerita_cinta[${idx}][foto_file]`, berkasCerita);
+                }
+            });
+
             root.querySelectorAll('input, select, textarea').forEach((el) => {
                 if (!el.name || el.disabled) return;
                 if (el.closest('form')) return;
+                if (el.type === 'file' && el.name.startsWith('cerita_cinta[')) return;
                 if ([
                     '_token', '_method', 'bagian', 'doa_disertakan', 'dress_code_disertakan',
                     'foto_hitung_mundur_disertakan', 'foto_hitung_mundur[]',
@@ -723,9 +767,15 @@ export function editorKelolaUndangan(cfgMasuk = null) {
                     this.pesanGalatGaleri = '';
                 }
                 if (Array.isArray(data?.cerita_cinta)) {
-                    this.daftarCerita = data.cerita_cinta.length > 0
-                        ? data.cerita_cinta
-                        : [{ judul: '', tanggal: '', cerita: '', foto: '', foto_url: '', hapus_foto: false }];
+                    this.daftarCerita.forEach((item) => {
+                        if (item?.foto_url && item.foto_url.startsWith('blob:')) {
+                            URL.revokeObjectURL(item.foto_url);
+                        }
+                    });
+                    ceritaAsliMap.clear();
+                    ceritaHasilMap.clear();
+                    this.daftarCerita = (data.cerita_cinta.length > 0 ? data.cerita_cinta : [{}])
+                        .map((item) => buatItemCerita(item));
                     root.querySelectorAll('input[name^="cerita_cinta["][type="file"]').forEach((inp) => {
                         inp.value = '';
                     });
@@ -1117,9 +1167,19 @@ export function editorKelolaUndangan(cfgMasuk = null) {
                     requestAnimationFrame(() => this.hitungSkalaPreviewStudio());
                 }
             });
-            setTimeout(() => this.hitungSkalaPreviewStudio(), 230);
-            setTimeout(() => {
+            if (previewStudioSkalaTimer) {
+                window.clearTimeout(previewStudioSkalaTimer);
+            }
+            previewStudioSkalaTimer = window.setTimeout(() => {
+                this.hitungSkalaPreviewStudio();
+                previewStudioSkalaTimer = null;
+            }, 230);
+            if (previewStudioTimer) {
+                window.clearTimeout(previewStudioTimer);
+            }
+            previewStudioTimer = window.setTimeout(() => {
                 this.previewStudioMemuat = false;
+                previewStudioTimer = null;
             }, 2500);
         },
         tutupDrawerTema() {
@@ -1130,8 +1190,12 @@ export function editorKelolaUndangan(cfgMasuk = null) {
             if (!payload) return;
             if (this.temaPreviewStudio?.id !== payload.id) {
                 this.previewStudioMemuat = true;
-                setTimeout(() => {
+                if (previewStudioTimer) {
+                    window.clearTimeout(previewStudioTimer);
+                }
+                previewStudioTimer = window.setTimeout(() => {
                     this.previewStudioMemuat = false;
+                    previewStudioTimer = null;
                 }, 2500);
             }
             this.temaPreviewStudio = payload;
@@ -1140,8 +1204,12 @@ export function editorKelolaUndangan(cfgMasuk = null) {
             if (this.sumberPreviewStudio === sumber) return;
             this.sumberPreviewStudio = sumber;
             this.previewStudioMemuat = true;
-            setTimeout(() => {
+            if (previewStudioTimer) {
+                window.clearTimeout(previewStudioTimer);
+            }
+            previewStudioTimer = window.setTimeout(() => {
                 this.previewStudioMemuat = false;
+                previewStudioTimer = null;
             }, 2500);
         },
         urlPreviewStudio() {
@@ -1287,8 +1355,13 @@ export function editorKelolaUndangan(cfgMasuk = null) {
                 return;
             }
 
-            if (audio.src !== url) {
-                audio.src = url;
+            let urlAbsolut = url;
+            try {
+                urlAbsolut = new URL(url, window.location.href).href;
+            } catch (_) {}
+
+            if (audio.src !== urlAbsolut) {
+                audio.src = urlAbsolut;
             }
             audio.play().then(() => {
                 this.audioSedangPutar = true;
@@ -1297,23 +1370,29 @@ export function editorKelolaUndangan(cfgMasuk = null) {
             });
         },
         tambahCerita() {
-            this.daftarCerita.push({ judul: '', tanggal: '', cerita: '', foto: '', foto_url: '', hapus_foto: false });
+            this.daftarCerita.push(buatItemCerita());
             this.tandaiPerubahan();
             this.jadwalkanLivePreview();
         },
         tambahCeritaPreset(judul, tanggal, cerita) {
             const barisKosong = this.daftarCerita.length === 1 &&
                 !this.daftarCerita[0].judul?.trim() &&
-                !this.daftarCerita[0].cerita?.trim();
+                !this.daftarCerita[0].cerita?.trim() &&
+                !this.daftarCerita[0].foto_url;
 
             if (barisKosong) {
-                this.daftarCerita[0] = { judul, tanggal, cerita, foto: '', foto_url: '', hapus_foto: false };
+                this.daftarCerita[0] = buatItemCerita({
+                    uid: this.daftarCerita[0].uid,
+                    judul,
+                    tanggal,
+                    cerita,
+                });
                 this.tandaiPerubahan();
                 this.jadwalkanLivePreview(true);
                 return;
             }
 
-            this.daftarCerita.push({ judul, tanggal, cerita, foto: '', foto_url: '', hapus_foto: false });
+            this.daftarCerita.push(buatItemCerita({ judul, tanggal, cerita }));
             this.tandaiPerubahan();
             this.jadwalkanLivePreview(true);
         },
@@ -1692,23 +1771,28 @@ export function editorKelolaUndangan(cfgMasuk = null) {
                 bentuk: meta.bentuk,
                 namaAsli: file.name,
                 onSelesai: (fileHasil) => {
-                    ceritaAsliMap.set(item, file);
-                    ceritaHasilMap.set(item, fileHasil);
-                    const dt = new DataTransfer();
-                    dt.items.add(fileHasil);
-                    inputEl.files = dt.files;
+                    if (item.foto_url && item.foto_url.startsWith('blob:')) {
+                        URL.revokeObjectURL(item.foto_url);
+                    }
+                    ceritaAsliMap.set(item.uid, file);
+                    ceritaHasilMap.set(item.uid, fileHasil);
+                    if (inputEl && typeof DataTransfer !== 'undefined') {
+                        const dt = new DataTransfer();
+                        dt.items.add(fileHasil);
+                        inputEl.files = dt.files;
+                    }
                     item.foto_url = URL.createObjectURL(fileHasil);
                     item.hapus_foto = false;
                     this.tandaiPerubahan();
                     this.jadwalkanLivePreview(true);
                 },
                 onBatal: () => {
-                    const sebelumnya = ceritaHasilMap.get(item);
-                    if (sebelumnya) {
+                    const sebelumnya = ceritaHasilMap.get(item.uid);
+                    if (sebelumnya && inputEl && typeof DataTransfer !== 'undefined') {
                         const dt = new DataTransfer();
                         dt.items.add(sebelumnya);
                         inputEl.files = dt.files;
-                    } else {
+                    } else if (inputEl) {
                         inputEl.value = '';
                     }
                 },
@@ -1718,7 +1802,7 @@ export function editorKelolaUndangan(cfgMasuk = null) {
             const item = this.daftarCerita[index];
             if (!item || !item.foto_url) return;
             const inputEl = this.$refs.panelKiri?.querySelector(`input[name="cerita_cinta[${index}][foto_file]"]`);
-            const fileAsli = ceritaAsliMap.get(item) || null;
+            const fileAsli = ceritaAsliMap.get(item.uid) || null;
             const meta = this.rasioFotoTema?.foto_cerita || { rasio: 1.6, label: '16:10 Cerita', bentuk: 'rect' };
             this.bukaCropperFoto({
                 file: fileAsli,
@@ -1729,8 +1813,11 @@ export function editorKelolaUndangan(cfgMasuk = null) {
                 bentuk: meta.bentuk,
                 namaAsli: fileAsli?.name || `foto-bab-${index + 1}.jpg`,
                 onSelesai: (fileHasil) => {
-                    ceritaHasilMap.set(item, fileHasil);
-                    if (inputEl) {
+                    if (item.foto_url && item.foto_url.startsWith('blob:')) {
+                        URL.revokeObjectURL(item.foto_url);
+                    }
+                    ceritaHasilMap.set(item.uid, fileHasil);
+                    if (inputEl && typeof DataTransfer !== 'undefined') {
                         const dt = new DataTransfer();
                         dt.items.add(fileHasil);
                         inputEl.files = dt.files;
@@ -1747,8 +1834,11 @@ export function editorKelolaUndangan(cfgMasuk = null) {
                 return;
             }
             const item = this.daftarCerita[index];
-            ceritaAsliMap.delete(item);
-            ceritaHasilMap.delete(item);
+            if (item.foto_url && item.foto_url.startsWith('blob:')) {
+                URL.revokeObjectURL(item.foto_url);
+            }
+            ceritaAsliMap.delete(item.uid);
+            ceritaHasilMap.delete(item.uid);
             const inputEl = this.$refs.panelKiri?.querySelector(`input[name="cerita_cinta[${index}][foto_file]"]`);
             if (inputEl) {
                 inputEl.value = '';
@@ -1806,11 +1896,15 @@ export function editorKelolaUndangan(cfgMasuk = null) {
                 return;
             }
 
+            const seqSaatIni = ++cropLoadSeq;
             const img = new Image();
             if (!src.startsWith('blob:') && !src.startsWith('data:')) {
                 img.crossOrigin = 'anonymous';
             }
             img.onload = () => {
+                if (seqSaatIni !== cropLoadSeq || !this.cropTerbuka) {
+                    return;
+                }
                 cropImg = img;
                 this.cropMemuat = false;
                 this.$nextTick(() => {
@@ -1818,12 +1912,16 @@ export function editorKelolaUndangan(cfgMasuk = null) {
                 });
             };
             img.onerror = () => {
+                if (seqSaatIni !== cropLoadSeq || !this.cropTerbuka) {
+                    return;
+                }
                 this.cropMemuat = false;
                 this.cropGalat = 'Gagal memuat gambar untuk dipotong. Silakan pilih berkas gambar lain.';
             };
             img.src = src;
         },
         tutupCropperFoto(panggilBatal = true) {
+            cropLoadSeq += 1;
             const cbBatal = cropCallbacks.onBatal;
             this.cropTerbuka = false;
             this.cropMemuat = false;
@@ -2121,11 +2219,21 @@ export function editorKelolaUndangan(cfgMasuk = null) {
             const salinan = [...this.daftarCerita];
             [salinan[index], salinan[target]] = [salinan[target], salinan[index]];
             this.daftarCerita = salinan;
+            this.tandaiPerubahan();
             this.jadwalkanLivePreview(true);
         },
         hapusCerita(index) {
             if (this.daftarCerita.length > 1) {
+                const dihapus = this.daftarCerita[index];
+                if (dihapus?.foto_url && dihapus.foto_url.startsWith('blob:')) {
+                    URL.revokeObjectURL(dihapus.foto_url);
+                }
+                if (dihapus?.uid) {
+                    ceritaAsliMap.delete(dihapus.uid);
+                    ceritaHasilMap.delete(dihapus.uid);
+                }
                 this.daftarCerita.splice(index, 1);
+                this.tandaiPerubahan();
                 this.jadwalkanLivePreview(true);
             }
         },

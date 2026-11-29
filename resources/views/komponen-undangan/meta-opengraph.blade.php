@@ -235,9 +235,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="{{ $gayaFont['google_fonts_url'] }}" rel="stylesheet" />
-<link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css" />
 @vite(['resources/css/app.css', 'resources/js/app.js'])
-@if (! empty($livePreviewState['bukaSampul']))
+@if (! empty($livePreviewState['bukaSampul']) || (empty($modeDemo) && (session()->has('sukses_ucapan') || $errors->hasAny(['nama_tamu', 'status_kehadiran', 'jumlah_tamu', 'ucapan_doa']))))
 <style>
     [data-transisi-sampul],
     [data-selendang-transisi] {
@@ -275,12 +274,11 @@
         --s2-option-selected-text: {{ $paletSelect['option_selected_text'] }};
     }
 
-    /* Sinkronisasi Select2 Dropdown & Trigger Dengan Palet Footer Masing-Masing Tema */
     .select2-container--sesitemu {
         font-family: var(--font-tema-isi);
     }
 
-    .select2-container--sesitemu .select2-selection--single:not(.s2-variant-dark-compact),
+    .select2-container--sesitemu .select2-selection--single,
     .select2-container--sesitemu .select2-selection--single.s2-variant-white,
     .select2-container--sesitemu .select2-selection--single.s2-variant-inherit {
         border-radius: var(--s2-radius);
@@ -289,12 +287,12 @@
         color: var(--s2-text);
     }
 
-    .select2-container--sesitemu .select2-selection--single:not(.s2-variant-dark-compact):hover {
+    .select2-container--sesitemu .select2-selection--single:hover {
         border-color: var(--s2-border-hover);
     }
 
-    .select2-container--sesitemu.select2-container--focus .select2-selection--single:not(.s2-variant-dark-compact),
-    .select2-container--sesitemu.select2-container--open .select2-selection--single:not(.s2-variant-dark-compact),
+    .select2-container--sesitemu.select2-container--focus .select2-selection--single,
+    .select2-container--sesitemu.select2-container--open .select2-selection--single,
     .select2-container--sesitemu.select2-container--focus .select2-selection--single.s2-variant-white,
     .select2-container--sesitemu.select2-container--open .select2-selection--single.s2-variant-white,
     .select2-container--sesitemu.select2-container--focus .select2-selection--single.s2-variant-inherit,
@@ -305,54 +303,54 @@
         box-shadow: 0 0 0 3px var(--s2-focus-ring);
     }
 
-    .select2-container--sesitemu .select2-selection--single:not(.s2-variant-dark-compact) .select2-selection__arrow b,
+    .select2-container--sesitemu .select2-selection--single .select2-selection__arrow b,
     .select2-container--sesitemu .select2-selection--single.s2-variant-inherit .select2-selection__arrow b {
         border-color: var(--s2-arrow);
         opacity: 1;
     }
 
-    .select2-container--sesitemu.select2-container--open .select2-selection--single:not(.s2-variant-dark-compact) .select2-selection__arrow b {
+    .select2-container--sesitemu.select2-container--open .select2-selection--single .select2-selection__arrow b {
         border-color: var(--s2-arrow-open);
     }
 
-    .select2-container--sesitemu .select2-dropdown:not(.s2-dropdown-dark-compact),
-    .select2-container--sesitemu.select2-container--open .select2-dropdown--below:not(.s2-dropdown-dark-compact),
-    .select2-container--sesitemu.select2-container--open .select2-dropdown--above:not(.s2-dropdown-dark-compact) {
+    .select2-container--sesitemu .select2-dropdown,
+    .select2-container--sesitemu.select2-container--open .select2-dropdown--below,
+    .select2-container--sesitemu.select2-container--open .select2-dropdown--above {
         background: var(--s2-dropdown-bg);
         border: 1px solid var(--s2-dropdown-border);
         border-radius: var(--s2-radius);
         box-shadow: var(--s2-dropdown-shadow);
     }
 
-    .select2-container--sesitemu .select2-dropdown:not(.s2-dropdown-dark-compact) .select2-search--dropdown {
+    .select2-container--sesitemu .select2-dropdown .select2-search--dropdown {
         background-color: var(--s2-search-bg);
         border-bottom-color: var(--s2-dropdown-border);
     }
 
-    .select2-container--sesitemu .select2-dropdown:not(.s2-dropdown-dark-compact) .select2-search--dropdown .select2-search__field {
+    .select2-container--sesitemu .select2-dropdown .select2-search--dropdown .select2-search__field {
         background-color: rgba(255, 255, 255, 0.08);
         border-color: var(--s2-dropdown-border);
         border-radius: var(--s2-option-radius);
         color: var(--s2-option-text);
     }
 
-    .select2-container--sesitemu .select2-dropdown:not(.s2-dropdown-dark-compact) .select2-results__option {
+    .select2-container--sesitemu .select2-dropdown .select2-results__option {
         border-radius: var(--s2-option-radius);
         color: var(--s2-option-text);
     }
 
-    .select2-container--sesitemu .select2-dropdown:not(.s2-dropdown-dark-compact) .select2-results__option--highlighted.select2-results__option--selectable {
+    .select2-container--sesitemu .select2-dropdown .select2-results__option--highlighted.select2-results__option--selectable {
         background-color: var(--s2-option-hover-bg);
         color: var(--s2-option-hover-text);
     }
 
-    .select2-container--sesitemu .select2-dropdown:not(.s2-dropdown-dark-compact) .select2-results__option--selected {
+    .select2-container--sesitemu .select2-dropdown .select2-results__option--selected {
         background-color: var(--s2-option-selected-bg) !important;
         color: var(--s2-option-selected-text) !important;
         font-weight: 700;
     }
 
-    .select2-container--sesitemu .select2-dropdown:not(.s2-dropdown-dark-compact) .select2-results__message {
+    .select2-container--sesitemu .select2-dropdown .select2-results__message {
         color: var(--s2-option-text);
         opacity: 0.75;
     }
@@ -685,7 +683,6 @@
         animation: shimmerSweep 6s ease-in-out infinite;
     }
 
-    /* === ENGINE DIORAMA & PERGERAKAN 3D (RINGAN & RESPONSIF DI SEMUA BROWSER) === */
     .panggung-3d {
         perspective: 1600px;
     }
@@ -718,7 +715,6 @@
             inset 0 1px 0 0 rgba(255, 255, 255, 0.34);
     }
 
-    /* Jeda seluruh animasi di balik tirai sampul yang sudah terbuka dan hero yang sudah terlewat gulir */
     .tirai-fade-halus.tirai-terbuka,
     .tirai-fade-halus.tirai-terbuka *,
     .tirai-fade-halus.tirai-terbuka *::before,
@@ -729,7 +725,6 @@
         animation-play-state: paused !important;
     }
 
-    /* Pastikan tombol & tautan selalu responsif instan saat di-hover/klik */
     [data-transisi-sampul] button,
     main[data-panggung-3d] a,
     main[data-panggung-3d] button {
@@ -916,7 +911,6 @@
         transform: scale(1.025);
     }
 
-    /* === KOREOGRAFI DIORAMA 3D MULTI-LAPIS ADAT JAWA KERATON (60FPS GPU-COMPOSITED) === */
     @keyframes sapuGununganKiri {
         0% {
             opacity: 0.98;
@@ -1161,7 +1155,6 @@
         transform: rotate(32deg);
     }
 
-    /* === DIORAMA 3D PEMBUKAAN BERTINGKAT SESUAI TIER (BASIC / PREMIUM / EKSKLUSIF) === */
     @keyframes kameraDiorama3D {
 
         0%,
@@ -1396,7 +1389,6 @@
         animation: sayapKupu 0.38s ease-in-out infinite;
     }
 
-    /* === ENGINE SINEMA 3D SCROLL-REVEAL, SWAY & PARALAKS (TERINSPIRASI 2.5D/3D MOTION) === */
     html.mode-autoscroll {
         scroll-behavior: auto !important;
     }
@@ -1463,7 +1455,6 @@
         transform: translate3d(calc(var(--scrub, 0) * 22px), 0, 0);
     }
 
-    /* Kit Reveal 60fps Berbasis Scroll Dua Arah (Aktif Saat Scroll Bawah & Kembali Scroll Atas, Reset Instan di Luar Layar) */
     html.lenis,
     html.lenis body {
         height: auto;
@@ -1678,7 +1669,6 @@
         background: rgba(191, 161, 95, 0.72);
     }
 
-    /* === KUNCI SKALA ANTI-ZOOM KOLOM UNDANGAN TENGAH (TAMPILAN WEB/DESKTOP) === */
     html.desktop-triptych [data-tata-letak-tema] {
         display: flex !important;
     }
@@ -1696,7 +1686,6 @@
         padding-top: var(--tinggi-bar-demo-viewport, 0px) !important;
     }
 
-    /* Kolom luar tidak memakai zoom agar elemen position:fixed di dalamnya tidak terkena bug koordinat Chrome 128+ */
     html.desktop-triptych [data-kolom-undangan] {
         box-sizing: content-box !important;
         width: var(--lebar-kolom-viewport, 460px) !important;
@@ -1755,7 +1744,6 @@
         padding-top: var(--tinggi-bar-demo-inv, 0px) !important;
     }
 
-    /* Jaga tinggi hero diorama tetap proporsional 1 layar normal saat browser di-zoom in/out */
     html.desktop-triptych [data-kolom-undangan] section[data-diorama-3d].h-dvh {
         height: var(--tinggi-layar-inv, 100dvh) !important;
     }
@@ -1768,7 +1756,6 @@
         min-height: calc(var(--tinggi-layar-inv, 100dvh) * 0.96 - 2rem) !important;
     }
 
-    /* === TATA LETAK PANGGUNG TABLET (KOLOM PORTRAIT TERPUSAT + SAYAP ARTWORK KIRI & KANAN) === */
     @media (min-width: 680px) and (max-width: 1023px) {
         html:not(.desktop-triptych):not(.tablet-stage) [data-tata-letak-tema] {
             display: flex !important;
@@ -1811,7 +1798,6 @@
         }
     }
 
-    /* === KUNCI SKALA ANTI-ZOOM MODE TABLET (KUNJUNGAN LANGSUNG) === */
     html.tablet-stage [data-tata-letak-tema] {
         display: flex !important;
     }
@@ -1896,7 +1882,6 @@
         min-height: var(--tinggi-tirai-dalam-inv, 100dvh) !important;
     }
 
-    /* === INTRO PEMBUKA SERAGAM CLEAN & SLOW FADE (SELURUH TEMA, 60FPS GPU-COMPOSITED) === */
     @keyframes introBingkaiMasuk {
         0% { opacity: 0; transform: scale(0.96); }
         100% { opacity: 1; transform: scale(1); }
@@ -1938,7 +1923,6 @@
         animation: introPendarNafas 4s ease-in-out infinite;
     }
 
-    /* Tahan seluruh elemen pada opacity 0 hingga .intro-mulai aktif (setelah layar siap/spinner hilang) */
     .intro-pembuka-tirai .intro-bingkai,
     .intro-pembuka-tirai .intro-tahap-1,
     .intro-pembuka-tirai .intro-tahap-2,
@@ -1980,7 +1964,6 @@
         animation: introElemenNaik 0.7s ease 1.68s both;
     }
 
-    /* Transisi Keluar Seragam: Fade-Out Lambat & Halus Menuju Sampul (1.35s) */
     .intro-pembuka-tirai[data-intro-keluar="fade-halus"] {
         transition: opacity 1.35s cubic-bezier(0.22, 1, 0.36, 1);
     }

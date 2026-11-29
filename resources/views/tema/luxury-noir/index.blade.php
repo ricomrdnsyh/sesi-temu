@@ -151,7 +151,6 @@
             filter: brightness(1.12);
         }
 
-        /* Pastikan kontainer <main> bebas transform/overflow agar position: sticky kartu bertumpuk mengunci mulus */
         main[data-sinema-gsap="luxury-noir"] {
             transform: none !important;
             perspective: none !important;
@@ -167,7 +166,6 @@
             will-change: transform;
         }
 
-        /* Transisi Tirai Beludru Malam Melengkung + Sapuan Cahaya Emas Sampanye 60fps */
         .tirai-fade-halus.tirai-gulir-atas {
             opacity: 1;
             clip-path: inset(0% 0% 0% 0% round 0 0 0% 0%);
@@ -249,21 +247,17 @@
     @include('komponen-undangan.bar-pratinjau-demo')
 
     <div data-tata-letak-tema class="min-h-screen w-full lg:flex">
-        {{-- PANGGUNG VISUAL DESKTOP KIRI (BLACK-TIE ART DECO GALA) --}}
         @include('tema.luxury-noir.partials._panggung-desktop')
 
-        {{-- KOLOM UNDANGAN PORTRAIT MOBILE-FIRST (TERPUSAT DI TENGAH WEB) --}}
         <div
             data-kolom-undangan
             class="w-full lg:w-[460px] xl:w-[490px] shrink-0 min-h-screen relative overflow-x-clip shadow-[0_0_70px_rgba(0,0,0,0.65)] lg:border-x border-[#D4AF37]/40 bg-[#0B0B0F]">
-            {{-- Progres Baca Emas Art Deco --}}
             <div data-progres-undangan aria-hidden="true" x-show="undanganTerbuka" x-cloak
                 class="fixed top-0 inset-x-0 mx-auto w-full lg:w-[460px] xl:w-[490px] z-[60] h-[3px] bg-black/50">
                 <div class="h-full transition-all duration-150 bg-gradient-to-r from-[#B88928] via-[#F3E5AB] to-[#D4AF37]"
                     :style="'width: ' + scrollPersen + '%'"></div>
             </div>
 
-            {{-- Jendela Latar Marmer Hitam Terpin --}}
             <div data-latar-undangan aria-hidden="true"
                 class="pointer-events-none fixed inset-y-0 inset-x-0 mx-auto w-full lg:w-[460px] xl:w-[490px] z-0 overflow-hidden bg-[#09090D]">
                 <img src="{{ $urlFotoLatar }}" alt=""
@@ -271,13 +265,10 @@
                 <div class="absolute inset-0 bg-gradient-to-b from-[#09090D]/80 via-[#0B0B0F]/65 to-[#09090D]/90"></div>
             </div>
 
-            {{-- INTRO PEMBUKA BESPOKE SEBELUM SAMPUL --}}
             @include('komponen-undangan.intro-pembuka')
 
-            {{-- SAMPUL PEMBUKA FADE HALUS --}}
             @include('tema.luxury-noir.partials._sampul')
 
-            {{-- KONTEN UTAMA LUXURY NOIR --}}
             <main data-panggung-3d data-sinema-gsap="luxury-noir" class="panggung-3d relative z-10 {{ $tampilBarDemo ? 'pt-14' : '' }}">
                 @include('tema.luxury-noir.partials._hero-dan-pembuka')
                 @include('tema.luxury-noir.partials._konten-utama')
@@ -285,7 +276,6 @@
             </main>
         </div>
 
-        {{-- PANGGUNG VISUAL DESKTOP KANAN (BLACK-TIE ART DECO KEEPSAKE) --}}
         @include('tema.luxury-noir.partials._panggung-desktop-kanan')
     </div>
 

@@ -13,7 +13,6 @@
     style="--warna-bank: {{ $gayaBank['warna_utama'] }};"
     class="group relative aspect-[1.68/1] w-full rounded-2xl p-4 sm:p-5 font-sans not-italic tracking-normal normal-case text-[#1F2937] bg-gradient-to-br from-[#FAFAFB] via-[#FFFFFF] to-[#F1F3F5] shadow-[0_14px_30px_-12px_rgba(15,23,42,0.28),0_2px_6px_-1px_rgba(15,23,42,0.08)] ring-1 ring-black/[0.08] overflow-hidden flex flex-col justify-between text-left kartu-3d transition-all duration-300 {{ $kelasTambahan ?? '' }}"
 >
-    {{-- Tekstur titik halus & kurva pita satin perak ala kartu ATM modern --}}
     <div
         aria-hidden="true"
         class="pointer-events-none absolute inset-0 opacity-75"
@@ -27,7 +26,6 @@
         <path d="M326 -10 C346 58, 378 96, 412 116 L412 -10 Z" fill="#F1F5F9" fill-opacity="0.7"/>
     </svg>
 
-    {{-- Baris Atas: Jenis Kartu (Kiri) + Logo Bank Resmi (Kanan) --}}
     <div class="relative z-10 flex items-start justify-between gap-2 min-h-[28px]">
         <span class="pt-0.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#6B7280] leading-none">
             {{ $gayaBank['label_jenis'] }}
@@ -50,7 +48,6 @@
         </div>
     </div>
 
-    {{-- Baris Tengah: Chip EMV Emas Realistis --}}
     <div class="relative z-10 flex items-center">
         <div
             class="w-9 h-[26px] rounded-[5px] border border-[#B78B36]/65 shadow-[inset_0_1px_1px_rgba(255,255,255,0.7),0_1px_2px_rgba(15,23,42,0.12)] overflow-hidden"
@@ -69,7 +66,6 @@
         </div>
     </div>
 
-    {{-- Baris Bawah: Nomor Rekening & Nama Pemilik (Kiri) + Tombol Copy Gelap (Kanan) --}}
     <div class="relative z-10 flex items-end justify-between gap-2.5">
         <div class="min-w-0 flex-1">
             <p

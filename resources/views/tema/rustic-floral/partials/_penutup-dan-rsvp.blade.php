@@ -1,4 +1,3 @@
-{{-- SEKSI 9: AMPLOP DIGITAL RUSTIC LINEN (INTERAKTIF BUKA-TUTUP) --}}
 @if ($undangan->fiturAktif('amplop_digital') && ($undangan->daftarAmplop->isNotEmpty() || $alamatKado !== ''))
     <section data-layout-amplop class="relative px-4 pt-12 pb-6 overflow-hidden">
         <div x-data="{ amplopTerbuka: false }"
@@ -46,7 +45,6 @@
     </section>
 @endif
 
-{{-- SEKSI 10: BUKU TAMU & RSVP --}}
     <section id="buku-tamu" class="relative px-4 py-6 overflow-hidden">
         <div
             class="max-w-md mx-auto rounded-3xl bg-white/95 border border-[#BFA15F]/50 p-6 shadow-[0_18px_42px_-16px_rgba(47,64,55,0.2)] space-y-5">
@@ -59,6 +57,15 @@
                     Konfirmasikan kehadiran serta sampaikan doa terbaik bagi kami.
                 </p>
             </div>
+
+            @if (session('sukses_ucapan'))
+                <div data-swal-success="{{ session('sukses_ucapan') }}" hidden aria-hidden="true"></div>
+            @endif
+
+            @if ($errors->any())
+                <div data-swal-errors="{{ json_encode($errors->all(), JSON_UNESCAPED_UNICODE) }}" hidden
+                    aria-hidden="true"></div>
+            @endif
 
             @if (!empty($modeDemo))
                 <div x-data="bukuTamuDemo(@js($daftarUcapanAwal), @js($namaTamu))" class="space-y-5">
@@ -190,9 +197,14 @@
                     </form>
                 @endif
 
-                <div class="pt-4 border-t border-[#BFA15F]/25 space-y-3">
+                @php
+                    $totalUcapanTampil = (int) ($totalBukuTamu ?? $undangan->buku_tamu_count ?? $undangan->bukuTamu->count());
+                    $urlEndpointUcapan = $undangan->slug ? route('undangan.ucapan.index', $undangan->slug) : '';
+                @endphp
+                <div x-data="bukuTamuPublik(@js($urlEndpointUcapan), @js(!empty($adaLebihBanyakUcapan)), {{ $totalUcapanTampil }})"
+                    class="pt-4 border-t border-[#BFA15F]/25 space-y-3">
                     <h3 class="font-serif text-base font-bold text-[#1F2937]">Doa &amp; Ucapan
-                        ({{ $undangan->bukuTamu->count() }})</h3>
+                        (<span x-text="totalUcapan">{{ $totalUcapanTampil }}</span>)</h3>
                     <div data-lenis-prevent class="buku-tamu-scroll max-h-80 overflow-y-auto pr-1.5 space-y-2.5">
                         @forelse ($undangan->bukuTamu as $ucapan)
                             <div class="rounded-2xl bg-[#FDFBF7] border border-[#BFA15F]/25 p-3.5 space-y-1">
@@ -209,16 +221,33 @@
                             <p class="text-xs text-[#1F2937]/60 text-center">Jadilah yang pertama memberikan doa restu.
                             </p>
                         @endforelse
+                        <template x-for="ucapan in daftarTambahan" :key="ucapan.id">
+                            <div class="rounded-2xl bg-[#FDFBF7] border border-[#BFA15F]/25 p-3.5 space-y-1">
+                                <div class="flex items-center justify-between gap-2">
+                                    <p class="font-bold text-xs text-[#1F2937]" x-text="ucapan.nama_tamu"></p>
+                                    <span class="shrink-0 rounded-full px-2.5 py-0.5 text-[10px] font-semibold"
+                                        :class="kelasStatus(ucapan.status_kehadiran, false, 'bg-[#4B6358]/10 text-[#4B6358]')"
+                                        x-text="labelStatus(ucapan.status_kehadiran)"></span>
+                                </div>
+                                <p class="text-xs text-[#1F2937]/80 leading-relaxed" x-text="ucapan.ucapan_doa"></p>
+                                <p class="text-[10px] text-[#4B6358]/65" x-text="ucapan.waktu"></p>
+                            </div>
+                        </template>
                     </div>
+                    <div x-show="adaLebihBanyak" x-cloak class="pt-1 text-center">
+                        <button type="button" @click="muatLebihBanyak()" :disabled="sedangMemuat"
+                            class="inline-flex items-center justify-center rounded-full border border-[#4B6358]/30 bg-[#FDFBF7] px-4 py-1.5 text-[11px] font-semibold text-[#4B6358] hover:bg-[#4B6358] hover:text-white transition cursor-pointer disabled:opacity-50">
+                            <span x-text="sedangMemuat ? 'Memuat...' : 'Muat Lebih Banyak'"></span>
+                        </button>
+                    </div>
+                    <p x-show="galatMuat" x-cloak x-text="galatMuat" class="text-[11px] text-rose-700 text-center"></p>
                 </div>
             @endif
         </div>
     </section>
 
-{{-- SEKSI 11: DOA UNTUK PENGANTIN & TURUT MENGUNDANG --}}
 @if ($undangan->fiturAktif('doa_pengantin') || $adaTurutMengundang)
     <section class="relative px-4 py-6 space-y-6 overflow-hidden">
-        {{-- Kartu Doa Untuk Pengantin --}}
         @if ($undangan->fiturAktif('doa_pengantin'))
             @php
                 $doaPengantin = $undangan->doaPengantin([
@@ -261,7 +290,6 @@
             </div>
         @endif
 
-        {{-- Kartu Turut Mengundang (Harmoni Forest-Sage) --}}
         @if ($adaTurutMengundang)
             <div data-section-turut-mengundang="klasik"
                 class="max-w-md mx-auto rounded-3xl bg-gradient-to-b from-[#3E5349] to-[#2C3D35] border border-[#E5D5C0]/35 p-6 text-center text-[#FDFBF7] shadow-lg kartu-3d space-y-4">
@@ -302,12 +330,10 @@
     </section>
 @endif
 
-{{-- SEKSI 12: PENUTUP LINEN RUSTIC BERBINGKAI HAMPARAN BUNGA DI ATAS FOOTER --}}
 <section data-layout-penutup="klasik"
     class="relative bg-gradient-to-b from-[#F4ECE1] via-[#EFE5D6] to-[#E7D9C4] px-4 pt-6 pb-5 overflow-hidden">
     <div
         class="relative z-10 max-w-md mx-auto rounded-t-[10.5rem] rounded-b-[2rem] bg-[#FDFBF7] border-2 border-[#BFA15F]/60 px-6 pt-12 pb-32 sm:pb-36 text-center shadow-[0_24px_52px_-16px_rgba(47,64,55,0.26)] space-y-4 overflow-hidden kartu-3d">
-        {{-- Garis Lengkung Halus Bingkai Dalam Kartu Penutup --}}
         <div aria-hidden="true"
             class="pointer-events-none absolute inset-2.5 rounded-t-[9.75rem] rounded-b-[1.45rem] border border-[#BFA15F]/35">
         </div>
@@ -372,7 +398,6 @@
         </div>
     </div>
 
-    {{-- Hamparan Frame Bunga Cat Air Menyatukan Tepi Bawah Ucapan Penutup Tepat Di Atas Footer --}}
     <img src="{{ $asetRustic['bungaPenutup'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
         class="pointer-events-none absolute -bottom-1 inset-x-0 w-full z-20 drop-shadow-[0_-8px_18px_rgba(35,51,43,0.28)]">
 </section>

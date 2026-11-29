@@ -1,4 +1,3 @@
-{{-- PANGGUNG VISUAL DESKTOP KANAN: ARCHITECTURAL SEAL & EDITION TELEMETRY --}}
 <aside
     data-panggung-3d
     class="hidden lg:flex lg:flex-1 min-w-0 lg:sticky lg:top-0 lg:h-screen relative overflow-hidden select-none panggung-3d items-center justify-center bg-[#0E0E11] {{ $tampilBarDemo ? 'pt-14' : '' }}"
@@ -25,7 +24,6 @@
     @include('komponen-undangan.lapisan-motion', ['efekMotion' => 'halus', 'konteks' => 'panggung'])
 
     <div class="lapis-3d relative z-20 w-full max-w-[270px] xl:max-w-[330px] mx-auto px-6 flex flex-col items-center justify-center text-center text-white" style="--depth: 8px; --pz: 20px;">
-        {{-- Segel Monogram Arsitektural Berputar --}}
         <div class="relative w-40 h-40 xl:w-48 xl:h-48 flex items-center justify-center">
             <svg aria-hidden="true" viewBox="0 0 120 120" class="ed-putar-lambat absolute inset-0 w-full h-full text-white/65">
                 <defs>

@@ -230,7 +230,7 @@
         </div>
 
         <div class="w-full overflow-x-auto">
-            <table data-datatable data-page-length="10" data-empty-message="Belum ada kode promo atau voucher terdaftar." class="w-full text-sm">
+            <table data-datatable data-server-paginated="{{ $daftarPromo->hasPages() ? 'true' : 'false' }}" data-page-length="10" data-empty-message="Belum ada kode promo atau voucher terdaftar." class="w-full text-sm">
                 <thead>
                     <tr class="border-b border-champagne/20 text-left text-xs uppercase text-charcoal/60">
                         <th data-no-sort class="py-3 dt-center text-center">Aksi</th>
@@ -339,9 +339,13 @@
                 </tbody>
             </table>
         </div>
+        @if (method_exists($daftarPromo, 'hasPages') && $daftarPromo->hasPages())
+            <div class="mt-4 pt-4 border-t border-champagne/20">
+                {{ $daftarPromo->links() }}
+            </div>
+        @endif
     </div>
 
-    {{-- Modal Tambah & Edit Kode Promo --}}
     <div
         x-show="modalPromoTerbuka"
         x-cloak
@@ -495,7 +499,6 @@
                     </div>
                 </div>
 
-                {{-- Berlaku Sampai: 1 Kotak + Kalender Kustom Tema Select2 SesiTemu --}}
                 <div
                     class="relative"
                     @click.outside="tutupPickerTanggal()"
@@ -532,7 +535,6 @@
                         </svg>
                     </button>
 
-                    {{-- Popover Kalender SesiTemu --}}
                     <div
                         x-show="pickerTanggalTerbuka"
                         x-cloak
@@ -569,7 +571,6 @@
                             </button>
                         </div>
 
-                        {{-- Mode Pilih Cepat Bulan --}}
                         <div x-show="modePilihBulan" x-cloak class="p-2.5 grid grid-cols-3 gap-1.5">
                             <template x-for="(namaBln, idxBln) in namaBulanKalender" :key="idxBln">
                                 <button
@@ -582,7 +583,6 @@
                             </template>
                         </div>
 
-                        {{-- Grid Hari Kalender --}}
                         <div x-show="!modePilihBulan" class="p-2.5">
                             <div class="grid grid-cols-7 gap-1 mb-1 text-center">
                                 @foreach (['Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab'] as $hariSingkat)

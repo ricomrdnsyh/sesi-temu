@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Support\PengaturanSesiTemu;
 use Illuminate\Database\Eloquent\Model;
 
 class PengaturanPlatform extends Model
@@ -16,4 +17,10 @@ class PengaturanPlatform extends Model
         'nilai',
         'keterangan',
     ];
+
+    protected static function booted(): void
+    {
+        static::saved(static fn (): null => tap(null, static fn () => PengaturanSesiTemu::bersihkanCache()));
+        static::deleted(static fn (): null => tap(null, static fn () => PengaturanSesiTemu::bersihkanCache()));
+    }
 }

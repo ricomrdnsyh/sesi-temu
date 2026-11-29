@@ -17,6 +17,10 @@ class AdminProfilController extends Controller
         /** @var Pengguna $admin */
         $admin = $request->user();
 
+        if ($request->has('email')) {
+            $request->merge(['email' => strtolower(trim((string) $request->input('email')))]);
+        }
+
         $tervalidasi = $request->validateWithBag('profilAdmin', [
             'nama' => ['required', 'string', 'max:100'],
             'email' => ['required', 'email', 'max:255', Rule::unique('pengguna', 'email')->ignore($admin->id)],
@@ -29,7 +33,7 @@ class AdminProfilController extends Controller
         ]);
 
         $admin->update([
-            'nama' => $tervalidasi['nama'],
+            'nama' => trim($tervalidasi['nama']),
             'email' => $tervalidasi['email'],
             'nomor_wa' => Pengguna::normalisasiNomorWa($tervalidasi['nomor_wa'] ?? null),
         ]);
@@ -61,13 +65,14 @@ class AdminProfilController extends Controller
 
         if (! Hash::check($tervalidasi['sandi_saat_ini'], $admin->kata_sandi)) {
             return back()
-                ->withErrors(['sandi_saat_ini' => 'Kata sandi saat ini tidak sesuai.'], 'sandiAdmin')
-                ->withInput();
+                ->withErrors(['sandi_saat_ini' => 'Kata sandi saat ini tidak sesuai.'], 'sandiAdmin');
         }
 
         $admin->update([
-            'kata_sandi' => Hash::make($tervalidasi['sandi_baru']),
+            'kata_sandi' => $tervalidasi['sandi_baru'],
         ]);
+
+        $request->session()->regenerate();
 
         LogAktivitasAdmin::catat(
             'ganti_sandi',

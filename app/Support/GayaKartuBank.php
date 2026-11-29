@@ -6,6 +6,8 @@ use Illuminate\Support\Str;
 
 class GayaKartuBank
 {
+    private const MEMO_BINDING = 'sesitemu.gaya_kartu_bank.katalog';
+
     /**
      * Definisi tampilan kartu bank & e-wallet populer di Indonesia.
      * Urutan disusun dari kata kunci paling spesifik agar pencocokan akurat.
@@ -27,6 +29,14 @@ class GayaKartuBank
      */
     public static function katalog(): array
     {
+        $app = app();
+        if ($app->bound(self::MEMO_BINDING)) {
+            /** @var list<array<string, mixed>> $memo */
+            $memo = $app->make(self::MEMO_BINDING);
+
+            return $memo;
+        }
+
         $daftar = [
             [
                 'kode' => 'bca-syariah',
@@ -368,11 +378,15 @@ class GayaKartuBank
             ],
         ];
 
-        return array_map(static function (array $item): array {
+        $hasil = array_map(static function (array $item): array {
             $item['logo_url'] = asset("aset-bank/{$item['kode']}.svg");
 
             return $item;
         }, $daftar);
+
+        $app->instance(self::MEMO_BINDING, $hasil);
+
+        return $hasil;
     }
 
     /**
@@ -433,9 +447,22 @@ class GayaKartuBank
         $teks = Str::lower(trim((string) $namaBank));
 
         if ($teks !== '') {
-            foreach (self::katalog() as $item) {
+            $katalog = self::katalog();
+
+            // Prioritas 1: kecocokan batas kata utuh agar kata kunci pendek (misal 'dana'/'ovo'/'blu') tidak salah cocok di dalam kata lain
+            foreach ($katalog as $item) {
                 foreach ($item['kata_kunci'] as $kataKunci) {
-                    if (str_contains($teks, $kataKunci)) {
+                    $pola = '/(?<![a-z0-9])'.preg_quote($kataKunci, '/').'(?![a-z0-9])/i';
+                    if (preg_match($pola, $teks) === 1) {
+                        return $item;
+                    }
+                }
+            }
+
+            // Prioritas 2: fallback substring untuk nama gabungan tanpa spasi (misal 'bcasyariah', 'bankbca')
+            foreach ($katalog as $item) {
+                foreach ($item['kata_kunci'] as $kataKunci) {
+                    if (strlen($kataKunci) >= 4 && str_contains($teks, $kataKunci)) {
                         return $item;
                     }
                 }
@@ -443,14 +470,6 @@ class GayaKartuBank
         }
 
         return self::gayaBawaan($namaBank);
-    }
-
-    /**
-     * @return list<string>
-     */
-    public static function pilihanCepat(): array
-    {
-        return ['BCA', 'Mandiri', 'BRI', 'BNI', 'BSI', 'SeaBank', 'Bank Jago', 'GoPay', 'OVO', 'DANA', 'ShopeePay'];
     }
 
     /**

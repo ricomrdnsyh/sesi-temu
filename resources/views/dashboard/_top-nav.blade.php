@@ -18,13 +18,11 @@
     };
 @endphp
 
-{{-- Header Mobile (< md) + Header Floating Desktop (md+ untuk Dashboard & Buat Baru) --}}
 <header
     aria-label="Header Dashboard Client"
     data-client-header
     class="{{ $tampilHeaderDesktop ? 'sticky top-0 z-30 md:px-6 lg:px-8 xl:px-10 md:pt-3 md:pb-1 md:bg-gradient-to-b md:from-ivory md:via-ivory/90 md:to-transparent' : 'md:hidden sticky top-0 z-30' }}"
 >
-    {{-- Header Ringkas Mobile (< md) --}}
     <div class="md:hidden bg-white/95 backdrop-blur-md border-b border-champagne/20 px-4 h-14 flex items-center justify-between gap-3">
         <div class="flex items-center gap-3 min-w-0">
             <a href="{{ route('beranda') }}" class="flex items-center text-charcoal shrink-0 group">
@@ -76,7 +74,6 @@
     </div>
 
     @if ($tampilHeaderDesktop)
-        {{-- Header Floating Desktop (md+) — Seragam dengan Workspace Header Tamu & RSVP --}}
         <div class="hidden md:flex items-center justify-between gap-4 rounded-2xl bg-white/95 backdrop-blur-md px-5 py-2.5 ring-1 ring-champagne/25 shadow-[0_10px_28px_-16px_rgba(20,32,26,0.18)]">
             <div class="flex items-center gap-3 min-w-0">
                 <span class="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-sage/12 text-sage ring-1 ring-sage/15 shrink-0">

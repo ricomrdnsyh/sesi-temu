@@ -1,4 +1,3 @@
-{{-- SAMPUL PEMBUKA VELVET GARDEN (GULIR ATAS HALUS) --}}
 <section
     data-transisi-sampul="fade-halus"
     class="tirai-fade-halus tirai-gulir-atas fixed inset-0 mx-auto h-dvh w-full lg:w-[460px] xl:w-[490px] z-40 {{ $tampilBarDemo ? 'pt-28 sm:pt-20 lg:pt-14' : '' }}"
@@ -75,7 +74,6 @@
                 </p>
             </div>
         @else
-            {{-- Mode Tanpa Foto: Kartu Konservatori Botani Terpusat --}}
             <div class="relative z-20 w-full max-w-[360px]">
                 <div class="kartu-3d efek-shimmer-kartu rounded-t-[10rem] rounded-b-[2rem] bg-[#FDFBF7]/94 backdrop-blur-md border-2 border-[#C8A464]/70 p-2 shadow-[0_28px_70px_-16px_rgba(0,0,0,0.7)]">
                     <div class="rounded-t-[9.3rem] rounded-b-[1.5rem] border border-[#C8A464]/35 px-6 pt-9 pb-7 text-center text-[#1F3431] space-y-4">

@@ -1,6 +1,16 @@
-<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
 <script>
     window.__SESITEMU_LIVE_PREVIEW__ = @js($livePreviewState ?? null);
+    window.__SESITEMU_BUKA_LANGSUNG_RSVP__ = @js(
+        empty($modeDemo) && (
+            session()->has('sukses_ucapan')
+            || $errors->hasAny(['nama_tamu', 'status_kehadiran', 'jumlah_tamu', 'ucapan_doa'])
+        )
+    );
+    window.__SESITEMU_UCAPAN_AWAL_IDS__ = @js(
+        empty($modeDemo) && isset($undangan) && $undangan->relationLoaded('bukuTamu')
+            ? $undangan->bukuTamu->pluck('id')->map(static fn ($id): int => (int) $id)->values()->all()
+            : []
+    );
     window.__SESITEMU_PRATINJAU_NON_SIMPAN__ = @js(
         empty($modeDemo) && (
             ! empty($modePratinjauIframe)
@@ -84,9 +94,10 @@
     function temaUndangan() {
         const livePreviewState = window.__SESITEMU_LIVE_PREVIEW__ || null;
         return {
-            undanganTerbuka: Boolean(livePreviewState?.bukaSampul),
+            undanganTerbuka: Boolean(livePreviewState?.bukaSampul || window.__SESITEMU_BUKA_LANGSUNG_RSVP__),
             musikBerputar: false,
             musikDijedaManual: false,
+            musikJedaKarenaTabHidden: false,
             galeriModalTerbuka: false,
             galeriAktifUrl: '',
             galeriAktifKeterangan: '',
@@ -161,7 +172,6 @@
                 });
                 perbaruiScroll();
 
-                // Jeda auto-scroll secara sopan bila tamu menggulir manual (wheel/sentuh)
                 const jedaKarenaInteraksi = () => {
                     if (this.autoScrollAktif) {
                         this.hentikanAutoScroll(true);
@@ -175,19 +185,20 @@
                 });
                 window.addEventListener('sesitemu:lompat-seksi', jedaKarenaInteraksi);
 
-                // Jeda audio & auto-scroll otomatis saat pindah tab
                 document.addEventListener('visibilitychange', () => {
                     if (document.hidden) {
                         if (this.autoScrollAktif) {
                             this.hentikanAutoScroll(false);
                         }
                         if (this.$refs.pemutarAudio && this.musikBerputar) {
+                            this.musikJedaKarenaTabHidden = true;
                             this.$refs.pemutarAudio.pause();
                         }
                         if (this.$refs.heroVideo && !this.$refs.heroVideo.paused) {
                             this.$refs.heroVideo.pause();
                         }
-                    } else if (this.$refs.pemutarAudio && this.musikBerputar && this.undanganTerbuka) {
+                    } else if (this.$refs.pemutarAudio && this.musikJedaKarenaTabHidden && !this.musikDijedaManual && this.undanganTerbuka) {
+                        this.musikJedaKarenaTabHidden = false;
                         this.$refs.pemutarAudio.play().catch(() => {});
                     }
                     if (!document.hidden && this.$refs.heroVideo && this.undanganTerbuka && this.videoHeroSedangIntro && !this.videoHeroSelesai) {
@@ -251,6 +262,26 @@
                         };
                         window.requestAnimationFrame(() => window.requestAnimationFrame(terapkanPosisiLive));
                     }
+                } else if (window.__SESITEMU_BUKA_LANGSUNG_RSVP__) {
+                    document.querySelectorAll('.masuk-3d').forEach((el) => el.classList.add('terlihat'));
+                    document.querySelectorAll(
+                        '.fx-rise, .fx-rise-down, .fx-scale-in, .fx-scale-out, .fx-slide-left, .fx-slide-right, .fx-flip-in'
+                    ).forEach((el) => el.classList.add('active', 'fx-selesai'));
+                    window.requestAnimationFrame(() => {
+                        if (window.SesiTemuSinema) {
+                            window.SesiTemuSinema.aktifkanLenis();
+                        }
+                        window.requestAnimationFrame(() => {
+                            if (window.SesiTemuSinema?.gulirKeSeksi) {
+                                window.SesiTemuSinema.gulirKeSeksi('#buku-tamu');
+                                return;
+                            }
+                            const targetRsvp = document.getElementById('buku-tamu');
+                            if (targetRsvp) {
+                                targetRsvp.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                            }
+                        });
+                    });
                 }
 
                 this.$watch('galeriModalTerbuka', (terbuka) => {
@@ -270,7 +301,6 @@
                     return;
                 }
 
-                // Hanya panel samping desktop yang memakai paralaks kursor (--px/--py); hindari mutasi variabel CSS di <main> agar hover tombol tetap instan
                 document.querySelectorAll('aside[data-panggung-3d]').forEach((panggung) => {
                     let rafMove = null;
                     let rectTersimpan = null;
@@ -334,7 +364,6 @@
                     return;
                 }
 
-                // Dual-observer histeresis: muncul halus dari bawah/atas, reset otomatis hanya saat 100% keluar layar
                 const observerMasuk = new IntersectionObserver((entries) => {
                     entries.forEach((entry) => {
                         if (entry.isIntersecting) {
@@ -371,7 +400,6 @@
                 const selektor =
                     '.fx-rise:not([data-gsap]), .fx-rise-down:not([data-gsap]), .fx-scale-in:not([data-gsap]), .fx-scale-out:not([data-gsap]), .fx-slide-left:not([data-gsap]), .fx-slide-right:not([data-gsap]), .fx-flip-in:not([data-gsap])';
 
-                // Pastikan seluruh bagian tema (termasuk Amplop, Turut Mengundang, Buku Tamu & RSVP) ikut memiliki animasi scroll
                 if (!document.querySelector('main[data-sinema-gsap]')) {
                     document.querySelectorAll('main[data-panggung-3d] > section:not([data-diorama-3d])').forEach((seksi) => {
                         if (!seksi.matches(selektor) && !seksi.querySelector(selektor) && !seksi.querySelector('.masuk-3d')) {
@@ -407,7 +435,6 @@
                     petaSelesai.set(el, idSelesai);
                 };
 
-                // Observer A: picu animasi masuk saat elemen muncul baik dari scroll bawah maupun kembali scroll atas
                 const observerMasuk = new IntersectionObserver((entries) => {
                     entries.forEach((entry) => {
                         if (!entry.isIntersecting) {
@@ -434,7 +461,6 @@
                     rootMargin: '-28px 0px -28px 0px'
                 });
 
-                // Observer B: reset diam-diam hanya ketika elemen benar-benar 100% keluar viewport (+24px buffer anti-kedip)
                 const observerReset = new IntersectionObserver((entries) => {
                     entries.forEach((entry) => {
                         if (entry.isIntersecting) {
@@ -509,7 +535,6 @@
                             return;
                         }
                         try {
-                            // Pemanasan 1-frame decoder GPU saat masih di balik sampul agar langsung jalan tanpa jeda ketika diklik
                             const janjiWarm = vid.play();
                             if (janjiWarm && typeof janjiWarm.then === 'function') {
                                 janjiWarm.then(() => {
@@ -572,7 +597,6 @@
                 this.undanganTerbuka = true;
                 this.autoScrollJedaManual = false;
 
-                // Prioritas utama: putar video motion hero serentak di frame klik agar menyatu mulus dengan animasi sampul naik
                 const kurangiGerak = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
                 const modeEmbed = new URLSearchParams(window.location.search).get('embed') === '1' || Boolean(window.__SESITEMU_LIVE_PREVIEW__);
 
@@ -599,7 +623,6 @@
                         const mulaiDetik = this.videoHeroMulaiDetik || Number.parseFloat(vid.dataset.startAt || '0') || 0;
                         const sudahDiTitikAwal = vid.currentTime >= Math.max(0, mulaiDetik - 0.05) && vid.currentTime <= mulaiDetik + 0.12;
 
-                        // Hindari seek ulang jika sudah pre-warmed agar decoder tidak flush / terjeda
                         if (!sudahDiTitikAwal && !vid.seeking) {
                             if (vid.readyState >= 1) {
                                 try {
@@ -711,7 +734,6 @@
                     }
                 }
 
-                // Tunda pemindaian DOM reveal/AOS hingga animasi transisi sampul selesai agar tidak memicu layout spike di tengah transisi
                 const jedaReveal = document.querySelector('.tirai-gulir-atas') ? 960 : 820;
                 window.setTimeout(() => {
                     document.querySelectorAll('.masuk-3d').forEach((el) => {
@@ -735,9 +757,6 @@
                     });
                     if (window.SesiTemuSinema) {
                         window.SesiTemuSinema.aktifkanLenis();
-                    }
-                    if (window.AOS && document.querySelector('[data-aos]')) {
-                        window.AOS.refreshHard();
                     }
                 }, jedaReveal);
             },
@@ -847,7 +866,6 @@
                 document.documentElement.classList.add('mode-autoscroll');
                 this.tampilkanToastAutoScroll();
 
-                // Kecepatan dalam piksel per detik (bebas jitter di layar 60Hz, 120Hz, maupun 144Hz)
                 const kecepatanPxPerDetik = {
                     1: 38,
                     2: 68,
@@ -865,7 +883,6 @@
                     const dt = Math.min(0.05, Math.max(0.001, (sekarang - this.autoScrollWaktuLalu) / 1000));
                     this.autoScrollWaktuLalu = sekarang;
 
-                    // Ease-in lembut 650ms agar awal gerakan terasa sinematik tanpa hentakan
                     const ramp = Math.min(1, (sekarang - this.autoScrollMulaiMs) / 650);
                     const faktorHalus = ramp * ramp * (3 - 2 * ramp);
 
@@ -941,10 +958,12 @@
                 }
                 if (this.musikBerputar) {
                     this.musikDijedaManual = true;
+                    this.musikJedaKarenaTabHidden = false;
                     this.$refs.pemutarAudio.pause();
                     this.musikBerputar = false;
                 } else {
                     this.musikDijedaManual = false;
+                    this.musikJedaKarenaTabHidden = false;
                     try {
                         this.$refs.pemutarAudio.volume = 0.82;
                     } catch (e) {}
@@ -958,9 +977,21 @@
                 this.galeriAktifKeterangan = keterangan || '';
                 this.galeriModalTerbuka = true;
             },
-            salinRekening(nomor, id) {
-                if (navigator.clipboard && navigator.clipboard.writeText) {
-                    navigator.clipboard.writeText(String(nomor || ''));
+            async salinRekening(nomor, id) {
+                const teks = String(nomor || '');
+                let berhasil = false;
+                if (window.SesiTemuSalinTeks) {
+                    berhasil = await window.SesiTemuSalinTeks(teks);
+                } else if (navigator.clipboard && navigator.clipboard.writeText) {
+                    try {
+                        await navigator.clipboard.writeText(teks);
+                        berhasil = true;
+                    } catch {
+                        berhasil = false;
+                    }
+                }
+                if (!berhasil) {
+                    return;
                 }
                 this.rekeningTersalin = id;
                 window.setTimeout(() => {
@@ -1001,7 +1032,6 @@
                     jumlahKilau: opsi.jumlahKilau ?? 26,
                 };
 
-                // Pre-render 1 sprite pendar emas di memori sekali saja (hindari createRadialGradient 28x setiap frame)
                 const spriteKilau = document.createElement('canvas');
                 spriteKilau.width = 24;
                 spriteKilau.height = 24;
@@ -1059,7 +1089,6 @@
                     cekAktif();
                 };
 
-                // Inisialisasi kupu-kupu emas yang terbang anggun melengkung dari bawah ke atas
                 const kupuList = Array.from({ length: palet.jumlahKupu }, (_, idx) => ({
                     fase: (idx / Math.max(1, palet.jumlahKupu)) * Math.PI * 2,
                     progres: (idx * 0.23) % 1,
@@ -1071,7 +1100,6 @@
                     arah: idx % 2 === 0 ? 1 : -1,
                 }));
 
-                // Kelopak melati melayang lembut di 3 lapis kedalaman
                 const kelopakList = Array.from({ length: palet.jumlahKelopak }, (_, idx) => ({
                     x: Math.random(),
                     y: Math.random(),
@@ -1086,7 +1114,6 @@
                     warna: palet.kelopak[idx % palet.kelopak.length],
                 }));
 
-                // Partikel kilau emas naik perlahan
                 const kilauList = Array.from({ length: palet.jumlahKilau }, () => ({
                     x: Math.random(),
                     y: Math.random(),
@@ -1096,7 +1123,6 @@
                     kecepatanKedip: 1.4 + Math.random() * 2.2,
                 }));
 
-                // Kawanan kecil burung di langit fajar
                 const burungList = [
                     { progres: 0.12, y: 0.19, skala: 0.95, kec: 0.024, offset: 0 },
                     { progres: 0.06, y: 0.22, skala: 0.72, kec: 0.024, offset: 1.2 },
@@ -1115,7 +1141,6 @@
 
                     ctx.clearRect(0, 0, w, h);
 
-                    // 1. Burung melintas pelan di langit atas
                     ctx.strokeStyle = palet.burung;
                     ctx.lineCap = 'round';
                     for (let i = 0; i < burungList.length; i++) {
@@ -1133,7 +1158,6 @@
                         ctx.stroke();
                     }
 
-                    // 2. Kilau debu emas berpendar halus (drawImage sprite ter-cache, 0 alokasi per frame)
                     for (let i = 0; i < kilauList.length; i++) {
                         const k = kilauList[i];
                         k.y -= k.vy * dt;
@@ -1149,7 +1173,6 @@
                         ctx.drawImage(spriteKilau, kx - ukuran * 0.5, ky - ukuran * 0.5, ukuran, ukuran);
                     }
 
-                    // 3. Kelopak melati melayang
                     for (let i = 0; i < kelopakList.length; i++) {
                         const p = kelopakList[i];
                         p.y += p.vy * dt;
@@ -1172,7 +1195,6 @@
                         ctx.restore();
                     }
 
-                    // 4. Kupu-kupu emas mengepak anggun naik dari bunga depan ke sekeliling bingkai
                     for (let i = 0; i < kupuList.length; i++) {
                         const kp = kupuList[i];
                         kp.progres = (kp.progres + kp.kecepatan * dt) % 1;
@@ -1190,7 +1212,6 @@
                         ctx.rotate(sudutGerak * 0.45);
                         ctx.globalAlpha = Math.max(0, Math.min(0.92, fade * 0.9));
 
-                        // Sayap kiri & kanan dengan skala kepak perspektif
                         for (const sisi of [-1, 1]) {
                             ctx.save();
                             ctx.scale(sisi * kepak, 1);
@@ -1198,7 +1219,6 @@
                             ctx.strokeStyle = palet.kupuTepi;
                             ctx.lineWidth = 0.7;
 
-                            // Sayap atas
                             ctx.beginPath();
                             ctx.moveTo(0, 0);
                             ctx.bezierCurveTo(s * 0.75, -s * 1.15, s * 1.65, -s * 0.55, s * 1.15, s * 0.18);
@@ -1206,7 +1226,6 @@
                             ctx.fill();
                             ctx.stroke();
 
-                            // Sayap bawah
                             ctx.beginPath();
                             ctx.moveTo(0, s * 0.08);
                             ctx.bezierCurveTo(s * 0.9, s * 0.25, s * 1.05, s * 1.05, s * 0.35, s * 0.95);
@@ -1216,7 +1235,6 @@
                             ctx.restore();
                         }
 
-                        // Tubuh kupu-kupu mungil
                         ctx.fillStyle = palet.kupuTepi;
                         ctx.beginPath();
                         ctx.ellipse(0, s * 0.18, s * 0.12, s * 0.42, 0, 0, Math.PI * 2);
@@ -1246,53 +1264,84 @@
         };
     }
 
-    function galeriPanggung(daftarFoto = []) {
+    function bukuTamuPublik(urlEndpoint, adaLebihBanyak = false, totalAwal = 0) {
         return {
-            daftar: Array.isArray(daftarFoto) ? daftarFoto : [],
-            indeks: 0,
-            init() {
-                if (this.daftar.length > 1) {
-                    window.setInterval(() => {
-                        if (!document.hidden) {
-                            this.indeks = (this.indeks + 1) % this.daftar.length;
-                        }
-                    }, 5500);
-                }
+            urlEndpoint: String(urlEndpoint || ''),
+            halamanBerikutnya: 2,
+            adaLebihBanyak: Boolean(adaLebihBanyak),
+            totalUcapan: Number(totalAwal || 0),
+            sedangMemuat: false,
+            galatMuat: '',
+            daftarTambahan: [],
+            labelStatus(kode) {
+                const peta = {
+                    hadir: 'Hadir',
+                    ragu: 'Masih Ragu',
+                    tidak_hadir: 'Tidak Hadir',
+                };
+                return peta[kode] || String(kode || 'Hadir').replaceAll('_', ' ');
             },
-            pilih(i) {
-                if (i >= 0 && i < this.daftar.length) {
-                    this.indeks = i;
+            kelasStatus(kode, gelap = false, defaultKelas = '') {
+                if (kode === 'tidak_hadir') {
+                    return gelap
+                        ? 'bg-red-500/20 text-red-300 border border-red-400/45'
+                        : 'bg-red-100 text-red-700 border border-red-200';
                 }
+                if (kode === 'ragu') {
+                    return gelap
+                        ? 'bg-amber-400/20 text-amber-300 border border-amber-400/45'
+                        : 'bg-amber-100 text-amber-800 border border-amber-200';
+                }
+                return defaultKelas || (gelap
+                    ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-400/40'
+                    : 'bg-emerald-100 text-emerald-800 border border-emerald-200');
             },
-            aktif() {
-                return this.daftar[this.indeks] || null;
-            }
-        };
-    }
-
-    function hitungMundurPanggung(isoTarget) {
-        return {
-            targetMs: isoTarget ? new Date(isoTarget).getTime() : 0,
-            hari: '00',
-            jam: '00',
-            menit: '00',
-            detik: '00',
-            perbarui() {
-                if (!this.targetMs || Number.isNaN(this.targetMs)) {
+            async muatLebihBanyak() {
+                if (!this.urlEndpoint || !this.adaLebihBanyak || this.sedangMemuat) {
                     return;
                 }
-                const selisih = Math.max(0, this.targetMs - Date.now());
-                this.hari = String(Math.floor(selisih / 86400000)).padStart(2, '0');
-                this.jam = String(Math.floor((selisih % 86400000) / 3600000)).padStart(2, '0');
-                this.menit = String(Math.floor((selisih % 3600000) / 60000)).padStart(2, '0');
-                this.detik = String(Math.floor((selisih % 60000) / 1000)).padStart(2, '0');
-            },
-            init() {
-                this.perbarui();
-                if (this.targetMs && !Number.isNaN(this.targetMs)) {
-                    window.setInterval(() => this.perbarui(), 1000);
+                this.sedangMemuat = true;
+                this.galatMuat = '';
+                try {
+                    const pemisah = this.urlEndpoint.includes('?') ? '&' : '?';
+                    const res = await fetch(`${this.urlEndpoint}${pemisah}page=${this.halamanBerikutnya}`, {
+                        headers: {
+                            'Accept': 'application/json',
+                            'X-Requested-With': 'XMLHttpRequest',
+                        },
+                    });
+                    if (!res.ok) {
+                        throw new Error('Gagal memuat ucapan');
+                    }
+                    const data = await res.json();
+                    const baru = Array.isArray(data.items) ? data.items : [];
+                    if (baru.length > 0) {
+                        const idAwal = Array.isArray(window.__SESITEMU_UCAPAN_AWAL_IDS__)
+                            ? window.__SESITEMU_UCAPAN_AWAL_IDS__.map((id) => Number(id))
+                            : [];
+                        const sudahAda = new Set([
+                            ...idAwal,
+                            ...this.daftarTambahan.map((item) => Number(item.id)),
+                        ]);
+                        for (const item of baru) {
+                            const idItem = Number(item.id);
+                            if (!sudahAda.has(idItem)) {
+                                sudahAda.add(idItem);
+                                this.daftarTambahan.push(item);
+                            }
+                        }
+                    }
+                    this.halamanBerikutnya += 1;
+                    this.adaLebihBanyak = Boolean(data.has_more);
+                    if (typeof data.total === 'number') {
+                        this.totalUcapan = data.total;
+                    }
+                } catch (e) {
+                    this.galatMuat = 'Gagal memuat ucapan lainnya. Silakan coba lagi.';
+                } finally {
+                    this.sedangMemuat = false;
                 }
-            }
+            },
         };
     }
 
@@ -1370,16 +1419,4 @@
             },
         };
     }
-
-    document.addEventListener('DOMContentLoaded', () => {
-        if (window.AOS && document.querySelector('[data-aos]')) {
-            window.AOS.init({
-                duration: 850,
-                easing: 'ease-out-cubic',
-                once: false,
-                mirror: true,
-                offset: 36,
-            });
-        }
-    });
 </script>

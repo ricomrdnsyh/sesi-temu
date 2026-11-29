@@ -13,8 +13,6 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        $middleware->trustProxies(at: '*');
-
         $middleware->alias([
             'admin' => PastikanAdmin::class,
         ]);
@@ -32,6 +30,20 @@ return Application::configure(basePath: dirname(__DIR__))
         });
     })
     ->withExceptions(function (Exceptions $exceptions): void {
+        $exceptions->dontFlash([
+            'current_password',
+            'password',
+            'password_confirmation',
+            'kata_sandi',
+            'kata_sandi_confirmation',
+            'kata_sandi_lama',
+            'kata_sandi_baru',
+            'kata_sandi_baru_confirmation',
+            'sandi_saat_ini',
+            'sandi_baru',
+            'sandi_baru_confirmation',
+        ]);
+
         $exceptions->shouldRenderJsonWhen(
             fn (Request $request) => $request->is('api/*') || $request->expectsJson(),
         );

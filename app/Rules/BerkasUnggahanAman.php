@@ -235,7 +235,9 @@ class BerkasUnggahanAman implements ValidationRule
                 || (strlen($header) >= 2 && ord($header[0]) === 0xFF && (ord($header[1]) & 0xE0) === 0xE0),
             'wav' => strlen($header) >= 12 && substr($header, 0, 4) === 'RIFF' && substr($header, 8, 4) === 'WAVE',
             'ogg' => str_starts_with($header, 'OggS'),
-            'm4a' => strlen($header) >= 8 && substr($header, 4, 4) === 'ftyp',
+            'm4a' => strlen($header) >= 12
+                && substr($header, 4, 4) === 'ftyp'
+                && in_array(substr($header, 8, 4), ['M4A ', 'M4B ', 'mp42', 'isom', 'iso2', 'qt  '], true),
             default => false,
         };
 
@@ -246,7 +248,7 @@ class BerkasUnggahanAman implements ValidationRule
         }
 
         $cuplikan = $this->bacaPotonganAwal($realPath, 65536).$this->bacaPotonganAkhir($realPath, 8192);
-        if ($this->mengandungSkripBerbahaya($cuplikan)) {
+        if ($this->mengandungSkripBerbahaya($cuplikan, true)) {
             $fail('Berkas musik mengandung pola skrip berbahaya dan ditolak.');
         }
     }
@@ -264,31 +266,57 @@ class BerkasUnggahanAman implements ValidationRule
             'application/octet-stream',
         ];
 
-        if ($mime !== '' && ! in_array($mime, $mimeDiizinkan, true)) {
+        if ($mime === '' || ! in_array($mime, $mimeDiizinkan, true)) {
             $fail('Isi berkas bukan file teks CSV yang valid.');
 
             return;
         }
 
-        $awal = $this->bacaPotonganAwal($realPath, 65536);
-        $akhir = $this->bacaPotonganAkhir($realPath, 8192);
-
-        if (str_contains($awal, "\0") || str_contains($akhir, "\0")) {
-            $fail('Berkas CSV mengandung data biner tidak valid dan ditolak.');
+        $handle = @fopen($realPath, 'rb');
+        if ($handle === false) {
+            $fail('Berkas CSV tidak dapat dibaca oleh server.');
 
             return;
         }
 
-        foreach (['MZ', "\x7FELF", '%PDF-', "PK\x03\x04", "\x89PNG", "\xFF\xD8\xFF", 'GIF8', 'Rar!', "\x1F\x8B"] as $sigBiner) {
-            if (str_starts_with($awal, $sigBiner)) {
-                $fail('Berkas yang diunggah bukan file CSV murni dan ditolak.');
+        try {
+            $potonganPertama = true;
+            $ekorSebelumnya = '';
 
-                return;
+            while (! feof($handle)) {
+                $potongan = fread($handle, 65536);
+                if (! is_string($potongan) || $potongan === '') {
+                    break;
+                }
+
+                if ($potonganPertama) {
+                    $potonganPertama = false;
+                    foreach (['MZ', "\x7FELF", '%PDF-', "PK\x03\x04", "\x89PNG", "\xFF\xD8\xFF", 'GIF8', 'Rar!', "\x1F\x8B"] as $sigBiner) {
+                        if (str_starts_with($potongan, $sigBiner)) {
+                            $fail('Berkas yang diunggah bukan file CSV murni dan ditolak.');
+
+                            return;
+                        }
+                    }
+                }
+
+                if (str_contains($potongan, "\0")) {
+                    $fail('Berkas CSV mengandung data biner tidak valid dan ditolak.');
+
+                    return;
+                }
+
+                $gabungan = $ekorSebelumnya.$potongan;
+                if ($this->mengandungSkripBerbahaya($gabungan)) {
+                    $fail('Berkas CSV mengandung kode skrip tidak diizinkan dan ditolak.');
+
+                    return;
+                }
+
+                $ekorSebelumnya = substr($potongan, -64);
             }
-        }
-
-        if ($this->mengandungSkripBerbahaya($awal.$akhir)) {
-            $fail('Berkas CSV mengandung kode skrip tidak diizinkan dan ditolak.');
+        } finally {
+            fclose($handle);
         }
     }
 
@@ -335,8 +363,12 @@ class BerkasUnggahanAman implements ValidationRule
         return null;
     }
 
-    private function mengandungSkripBerbahaya(string $teks): bool
+    private function mengandungSkripBerbahaya(string $teks, bool $modeBiner = false): bool
     {
+        if ($modeBiner) {
+            return preg_match('/<\?php\b|\<\s*(?:script|iframe|svg)\b|<!doctype\s+html/i', $teks) === 1;
+        }
+
         return preg_match('/<\?(?:php|=)|\<\s*(?:script|iframe|svg|html)\b|<!doctype\s+html/i', $teks) === 1;
     }
 

@@ -1025,7 +1025,10 @@ class TierDanHargaTemaTest extends TestCase
             ->assertSessionHasErrors('file_musik_kustom');
 
         // 4. Customer mengunggah musik sendiri -> tersimpan, aktif di undangan publik, dan bisa diputar
-        $audioKustom = UploadedFile::fake()->create('lagu-favorit-kami.mp3', 512, 'audio/mpeg');
+        $audioKustom = UploadedFile::fake()->createWithContent(
+            'lagu-favorit-kami.mp3',
+            "ID3\x03\x00\x00\x00\x00\x00\x10".str_repeat("\x00", 256)
+        );
 
         $this->actingAs($client)
             ->put("/dashboard/undangan/{$undangan->id}", [

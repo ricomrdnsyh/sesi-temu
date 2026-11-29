@@ -182,17 +182,14 @@
 
     <script id="editor-kelola-config" type="application/json">{!! json_encode($configEditor, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP) !!}</script>
     <div x-data="editorKelolaUndangan()" x-on:buka-cropper-foto="bukaCropperFoto($event.detail)" class="relative min-h-screen lg:h-screen lg:overflow-hidden flex bg-[#F2F1EC]">
-        {{-- 1. Sidebar Vertikal Ramping Desktop + Bottom Bar Mobile --}}
         @include('dashboard._workspace-sidebar', ['undangan' => $undangan, 'menuAktif' => 'undangan'])
 
-        {{-- 2. Panel Kiri: Studio Editor Accordion --}}
         <div
             class="relative w-full lg:w-[44%] xl:w-[42%] lg:min-w-[440px] lg:max-w-[960px] shrink-0 bg-white lg:my-3 lg:ml-3 lg:rounded-3xl lg:border lg:border-champagne/25 lg:shadow-[0_14px_34px_-16px_rgba(20,32,26,0.14)] lg:overflow-hidden flex flex-col lg:h-[calc(100vh-1.5rem)] min-h-0">
             @php
                 $penggunaAktifKelola = auth()->user();
             @endphp
 
-            {{-- Header Mobile & Tablet (< lg) — Seragam dengan Dashboard Awal --}}
             <header class="lg:hidden bg-white/95 backdrop-blur-md border-b border-champagne/20 px-4 h-14 flex items-center justify-between gap-3 shrink-0 sticky top-0 z-30">
                 <a href="{{ route('beranda') }}" class="flex items-center text-charcoal shrink-0 group">
                     <img
@@ -204,7 +201,7 @@
                 </a>
 
                 <div class="flex items-center gap-2 shrink-0">
-                    <a :href="urlPublikSalin || @js($urlPublik)" href="{{ $urlPublik }}" target="_blank"
+                    <a :href="urlPublikSalin || @js($urlPublik)" href="{{ $urlPublik }}" target="_blank" rel="noopener"
                         class="inline-flex items-center gap-1.5 rounded-xl bg-ivory px-3 py-1.5 text-xs font-semibold text-charcoal ring-1 ring-champagne/35 hover:bg-champagne/15 active:scale-95 transition shrink-0">
                         <svg class="h-3.5 w-3.5 text-sage shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                             stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -226,7 +223,6 @@
                 </div>
             </header>
 
-            {{-- Header Panel Kiri Desktop (lg+) --}}
             <div
                 class="hidden lg:flex px-4 sm:px-5 py-3.5 border-b border-champagne/20 bg-white items-center justify-between gap-3 shrink-0">
                 <div class="min-w-0">
@@ -243,11 +239,9 @@
                 </div>
             </div>
 
-            {{-- Body Scrollable Panel Kiri --}}
             <div x-ref="panelKiri" x-on:input="saatInputLive($event)"
                 x-on:change="saatInputLive($event)" x-on:foto-live-berubah="perbaruiFotoLive($event.detail)"
                 class="relative flex-1 min-h-0 lg:overflow-y-auto px-4 sm:px-5 py-4 pb-44 lg:pb-6 space-y-3.5">
-                {{-- Kartu Status / Aktivasi Ringkas --}}
                 @if ($statusKodeEditor === 'aktif')
                     <div
                         class="rounded-2xl bg-emerald-50/80 px-4 py-3 ring-1 ring-emerald-200/80 flex items-center justify-between gap-2.5">
@@ -348,7 +342,6 @@
                     </div>
                 @endif
 
-                {{-- Baris Link Undangan Cepat --}}
                 <div class="px-1 py-1.5 border-b border-champagne/20 space-y-1">
                     <div class="flex items-center justify-between gap-2">
                         <div class="flex items-center gap-1.5 min-w-0">
@@ -376,7 +369,6 @@
                     </p>
                 </div>
 
-                {{-- Daftar Bagian Editor Accordion (Urutan Mengikuti Alur Undangan dari Atas ke Bawah) --}}
                 <div class="space-y-2.5">
                     <p class="px-1 pt-0.5 text-[10px] font-bold uppercase tracking-[0.18em] text-charcoal/45">
                         Urutan Isi Undangan (Atas &rarr; Bawah)
@@ -386,7 +378,6 @@
                     @include('dashboard._kelola-acara-cerita-galeri')
                     @include('dashboard._kelola-amplop-penutup')
 
-                    {{-- Aksi Hapus Draft (Khusus Undangan Belum Aktif / Belum Diverifikasi) --}}
                     @if ($undangan->bolehDihapusClient())
                         <div class="pt-2">
                         <form action="{{ route('dashboard.undangan.hapus', $undangan) }}" method="POST"
@@ -424,7 +415,6 @@
                 </div>
             </div>
 
-            {{-- Footer Sticky Panel Kiri: Satu Tombol Simpan Semua (Tanpa Refresh Halaman) --}}
             <div class="fixed bottom-16 inset-x-0 z-30 lg:static lg:inset-auto border-t border-champagne/25 bg-white/95 backdrop-blur-md px-4 sm:px-5 py-3 flex items-center justify-between gap-3 shrink-0 shadow-[0_-6px_20px_-12px_rgba(0,0,0,0.12)] lg:shadow-none">
                 <div class="min-w-0 flex items-center gap-2">
                     <span
@@ -463,13 +453,10 @@
             </div>
         </div>
 
-        {{-- 3. Panel Kanan: Kanvas Live Preview Interaktif + Drawer Tema + Lightbox --}}
         @include('dashboard._kelola-panel-kanan')
 
-        {{-- 4. Modal Checkout Pembayaran & Aktivasi (2 Kolom Terpusat) --}}
         @include('dashboard._kelola-aktivasi')
 
-        {{-- 5. Modal Crop Foto Interaktif Sesuai Rasio Template --}}
         @include('dashboard._modal-crop-foto')
     </div>
 @endsection

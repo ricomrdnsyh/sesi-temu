@@ -5,26 +5,23 @@
 @section('konten')
     @php
         $pengguna = auth()->user();
-        $jumlahSemua = $daftarUndangan->count();
-        $jumlahAktif = $daftarUndangan->filter(fn($u) => $u->statusKode() === 'aktif')->count();
-        $jumlahDraft = $daftarUndangan->filter(fn($u) => $u->statusKode() === 'draft')->count();
-        $jumlahKedaluwarsa = $daftarUndangan->filter(fn($u) => $u->statusKode() === 'kedaluwarsa')->count();
-        $totalDaftarTamu = $daftarUndangan->sum(fn($u) => $u->daftarTamu->count());
-        $totalTamuDibuka = $daftarUndangan->sum(fn($u) => $u->daftarTamu->filter(fn($t) => $t->sudahDibuka())->count());
-        $totalTamuHadir = $daftarUndangan->sum(fn($u) => $u->bukuTamu->where('status_kehadiran', 'hadir')->count());
-        $totalUcapan = $daftarUndangan->sum(fn($u) => $u->bukuTamu->count());
+        $koleksiUndangan = method_exists($daftarUndangan, 'getCollection')
+            ? $daftarUndangan->getCollection()
+            : $daftarUndangan;
+        $jumlahSemua = $ringkasanDashboard['jumlah_semua'] ?? (method_exists($daftarUndangan, 'total') ? $daftarUndangan->total() : $koleksiUndangan->count());
+        $jumlahAktif = $ringkasanDashboard['jumlah_aktif'] ?? $koleksiUndangan->filter(fn($u) => $u->statusKode() === 'aktif')->count();
+        $jumlahDraft = $ringkasanDashboard['jumlah_draft'] ?? $koleksiUndangan->filter(fn($u) => $u->statusKode() === 'draft')->count();
+        $jumlahKedaluwarsa = $ringkasanDashboard['jumlah_kedaluwarsa'] ?? $koleksiUndangan->filter(fn($u) => $u->statusKode() === 'kedaluwarsa')->count();
+        $totalDaftarTamu = $ringkasanDashboard['total_daftar_tamu'] ?? $koleksiUndangan->sum(fn($u) => (int) ($u->daftar_tamu_count ?? 0));
+        $totalTamuDibuka = $ringkasanDashboard['total_tamu_dibuka'] ?? $koleksiUndangan->sum(fn($u) => (int) ($u->tamu_dibuka_count ?? 0));
+        $totalTamuHadir = $ringkasanDashboard['total_tamu_hadir'] ?? $koleksiUndangan->sum(fn($u) => (int) ($u->buku_tamu_hadir_count ?? 0));
+        $totalUcapan = $ringkasanDashboard['total_ucapan'] ?? $koleksiUndangan->sum(fn($u) => (int) ($u->buku_tamu_count ?? 0));
         $temaDefaultId = (string) old('tema_id', (string) ($daftarTema->first()?->id ?? ''));
 
-        $jamSekarang = now()->hour;
-        $sapaanWaktu = match (true) {
-            $jamSekarang >= 4 && $jamSekarang < 11 => 'Selamat Pagi',
-            $jamSekarang >= 11 && $jamSekarang < 15 => 'Selamat Siang',
-            $jamSekarang >= 15 && $jamSekarang < 18 => 'Selamat Sore',
-            default => 'Selamat Malam',
-        };
+        $sapaanWaktu = 'Selamat '.ucfirst(\App\Support\PengaturanSesiTemu::sapaanWaktu());
         $namaTampilAkun = trim((string) $pengguna->nama);
 
-        $daftarFilterJson = $daftarUndangan
+        $daftarFilterJson = $koleksiUndangan
             ->map(
                 fn($u) => [
                     'status' => $u->statusKode(),
@@ -45,7 +42,7 @@
         $bukaModalBuatAwal = request()->boolean('buat')
             || $errors->hasAny(['tema_id', 'slug', 'nama_panggilan_pria', 'nama_lengkap_pria', 'nama_panggilan_wanita', 'nama_lengkap_wanita']);
         $aktivasiUndanganAwal = (int) session('buka_aktivasi_undangan_id', request()->integer('aktivasi', 0));
-        if ($aktivasiUndanganAwal > 0 && ! $daftarUndangan->contains('id', $aktivasiUndanganAwal)) {
+        if ($aktivasiUndanganAwal > 0 && ! $koleksiUndangan->contains('id', $aktivasiUndanganAwal)) {
             $aktivasiUndanganAwal = 0;
         }
     @endphp
@@ -85,11 +82,9 @@
 
             <main id="halaman-undangan-saya"
                 class="flex-1 w-full px-4 sm:px-6 lg:px-8 xl:px-10 pt-4 sm:pt-6 pb-28 md:py-8 md:pt-4 space-y-5 md:space-y-6">
-            {{-- Hero Banner Forest-Sage & 4 Bento KPI Cards --}}
             <section class="space-y-4">
                 <div
-                    class="relative overflow-hidden rounded-[1.75rem] bg-gradient-to-br from-[#23362E] via-[#344C41] to-[#435D51] text-ivory px-5 sm:px-7 py-5 sm:py-6 shadow-[0_18px_40px_-24px_rgba(24,38,31,0.55)] ring-1 ring-sage/35">
-                    {{-- Dekorasi Ambient & Geometris Halus --}}
+                    class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#23362E] via-[#344C41] to-[#435D51] text-ivory px-5 sm:px-7 py-5 sm:py-6 shadow-[0_18px_40px_-24px_rgba(24,38,31,0.55)] ring-1 ring-sage/35">
                     <div aria-hidden="true"
                         class="pointer-events-none absolute -right-14 -top-20 h-60 w-60 rounded-full bg-champagne/25 blur-3xl">
                     </div>
@@ -131,7 +126,7 @@
                         </div>
 
                         <a href="{{ route('dashboard.katalog') }}"
-                            class="hidden sm:inline-flex items-center justify-center gap-2 rounded-2xl bg-[#E2C27D] px-5 py-3 text-sm font-bold text-[#1D2B24] shadow-[0_10px_24px_-10px_rgba(0,0,0,0.45)] ring-1 ring-white/30 hover:bg-[#ebd092] active:scale-95 transition shrink-0">
+                            class="hidden sm:inline-flex items-center justify-center gap-2 rounded-xl bg-[#E2C27D] px-5 py-3 text-sm font-bold text-[#1D2B24] shadow-[0_10px_24px_-10px_rgba(0,0,0,0.45)] ring-1 ring-white/30 hover:bg-[#ebd092] active:scale-95 transition shrink-0">
                             <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                                 stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                 <path d="M22 13V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v12c0 1.1.9 2 2 2h8" />
@@ -144,7 +139,6 @@
                     </div>
                 </div>
 
-                {{-- 4 Bento KPI Cards (Seragam dengan Workspace Tamu & RSVP) --}}
                 <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3">
                     <button type="button" @click="statusFilter = 'semua'"
                         :class="statusFilter === 'semua' ? 'ring-2 ring-sage shadow-sm -translate-y-0.5' : 'ring-1 ring-champagne/25 hover:ring-champagne/55 shadow-2xs'"
@@ -243,7 +237,6 @@
             </section>
 
             @if ($daftarUndangan->isNotEmpty())
-                {{-- Filter Status Segmented & Pencarian Cepat --}}
                 <section class="flex flex-col md:flex-row md:items-center justify-between gap-3">
                     <div
                         class="inline-flex items-center gap-1 rounded-xl bg-white p-1 ring-1 ring-champagne/25 shadow-2xs overflow-x-auto no-scrollbar max-w-full">
@@ -290,7 +283,6 @@
                     </div>
                 </section>
 
-                {{-- Grid Kartu Undangan --}}
                 <section class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 sm:gap-5">
                     @foreach ($daftarUndangan as $undangan)
                         @php
@@ -308,8 +300,9 @@
                                             ? 'Hari Ini'
                                             : $acaraTerdekat->tanggal_acara->translatedFormat('d M Y'));
                             }
-                            $jumlahHadir = $undangan->bukuTamu->where('status_kehadiran', 'hadir')->count();
-                            $jumlahUcapan = $undangan->bukuTamu->count();
+                            $jumlahHadir = (int) ($undangan->buku_tamu_hadir_count ?? 0);
+                            $jumlahUcapan = (int) ($undangan->buku_tamu_count ?? 0);
+                            $jumlahAcaraKartu = (int) ($undangan->daftar_acara_count ?? $undangan->daftarAcara->count());
                             $urlPublik = Route::has('undangan.tampil')
                                 ? route('undangan.tampil', $undangan->slug)
                                 : url('/' . $undangan->slug);
@@ -332,8 +325,7 @@
 
                         <article x-show="cocok('{{ $statusKode }}', @js($kataKunciKartu))" x-transition
                             x-data="{ tersalin: false }"
-                            class="group rounded-[1.5rem] bg-white overflow-hidden shadow-2xs ring-1 ring-champagne/25 hover:ring-champagne/60 hover:shadow-[0_18px_40px_-24px_rgba(28,42,35,0.28)] hover:-translate-y-0.5 flex flex-col justify-between transition-all">
-                            {{-- Banner Visual (Tinggi & Rasio Konsisten untuk Semua Foto) --}}
+                            class="group rounded-2xl bg-white overflow-hidden shadow-2xs ring-1 ring-champagne/25 hover:ring-champagne/60 hover:shadow-[0_18px_40px_-24px_rgba(28,42,35,0.28)] hover:-translate-y-0.5 flex flex-col justify-between transition-all">
                             <div
                                 class="relative h-48 overflow-hidden bg-gradient-to-br from-[#23362E] via-sage to-[#3b5047]">
                                 @if ($thumbnail)
@@ -356,7 +348,6 @@
                                     </div>
                                 @endif
 
-                                {{-- Baris Badge Atas --}}
                                 <div class="absolute top-3.5 inset-x-3.5 flex items-center justify-between gap-2">
                                     <div class="flex flex-wrap items-center gap-1.5">
                                         @if ($statusKode === 'kedaluwarsa')
@@ -430,7 +421,6 @@
                                     </div>
                                 </div>
 
-                                {{-- Nama Pasangan & Info Masa Aktif --}}
                                 <div class="absolute bottom-3.5 inset-x-4 text-white">
                                     <h2
                                         class="font-sans text-lg sm:text-xl font-bold tracking-tight leading-snug truncate drop-shadow-xs">
@@ -452,10 +442,8 @@
                                 </div>
                             </div>
 
-                            {{-- Konten Detail + Aksi --}}
                             <div class="p-4 flex-1 flex flex-col justify-between gap-3">
                                 <div class="space-y-3">
-                                    {{-- Link Publik Ringkas + Tombol Salin 1-Klik --}}
                                     <div
                                         class="flex items-center justify-between gap-2 rounded-xl bg-ivory/90 px-2.5 py-1.5 ring-1 ring-champagne/25">
                                         <div class="flex items-center gap-1.5 min-w-0">
@@ -490,13 +478,12 @@
                                         </button>
                                     </div>
 
-                                    {{-- 3 Mini-Metrik --}}
                                     <div
-                                        class="grid grid-cols-3 gap-2 rounded-2xl bg-ivory/85 p-3 text-center ring-1 ring-champagne/20">
+                                        class="grid grid-cols-3 gap-2 rounded-xl bg-ivory/85 p-3 text-center ring-1 ring-champagne/20">
                                         <div class="px-1">
                                             <p
                                                 class="font-sans tabular-nums font-bold text-base sm:text-lg text-charcoal leading-none">
-                                                {{ $undangan->daftarAcara->count() }}</p>
+                                                {{ $jumlahAcaraKartu }}</p>
                                             <p class="mt-1 text-[11px] text-charcoal/60">Acara</p>
                                         </div>
                                         <div class="px-1 border-x border-champagne/20">
@@ -514,7 +501,6 @@
                                     </div>
                                 </div>
 
-                                {{-- Bar Aksi Bawah Kartu --}}
                                 <div
                                     class="pt-3 border-t border-champagne/15 grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2">
                                     <a href="{{ route('dashboard.undangan.kelola', $undangan) }}"
@@ -528,7 +514,7 @@
                                         <span>{{ $statusKode === 'aktif' ? 'Kelola Undangan' : 'Lanjut Kelola' }}</span>
                                     </a>
 
-                                    <a href="{{ $urlPublik }}" target="_blank"
+                                    <a href="{{ $urlPublik }}" target="_blank" rel="noopener"
                                         class="inline-flex items-center justify-center gap-1.5 rounded-xl border border-champagne/35 bg-white px-3.5 py-2.5 text-xs sm:text-sm font-semibold text-charcoal whitespace-nowrap hover:bg-ivory hover:border-sage/40 active:scale-[0.98] transition">
                                         <svg class="h-4 w-4 text-sage shrink-0" viewBox="0 0 24 24" fill="none"
                                             stroke="currentColor" stroke-width="2" stroke-linecap="round"
@@ -571,11 +557,10 @@
                         </article>
                     @endforeach
 
-                    {{-- Empty State Hasil Filter / Pencarian --}}
                     <div x-show="!adaHasilFilter" x-cloak
-                        class="col-span-full rounded-[1.5rem] bg-white p-8 text-center shadow-xs ring-1 ring-champagne/25 space-y-3">
+                        class="col-span-full rounded-2xl bg-white p-8 text-center shadow-xs ring-1 ring-champagne/25 space-y-3">
                         <div
-                            class="mx-auto inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-ivory text-sage ring-1 ring-champagne/30">
+                            class="mx-auto inline-flex h-12 w-12 items-center justify-center rounded-xl bg-ivory text-sage ring-1 ring-champagne/30">
                             <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                                 stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                 <circle cx="11" cy="11" r="8" />
@@ -593,12 +578,16 @@
                         </button>
                     </div>
                 </section>
+                @if (method_exists($daftarUndangan, 'hasPages') && $daftarUndangan->hasPages())
+                    <div class="pt-2">
+                        {{ $daftarUndangan->links() }}
+                    </div>
+                @endif
             @else
-                {{-- Empty State Belum Ada Undangan --}}
                 <section
-                    class="rounded-[1.5rem] bg-white p-6 sm:p-12 shadow-xs ring-1 ring-champagne/25 text-center space-y-5">
+                    class="rounded-2xl bg-white p-6 sm:p-12 shadow-xs ring-1 ring-champagne/25 text-center space-y-5">
                     <div
-                        class="mx-auto inline-flex h-16 w-16 items-center justify-center rounded-2xl bg-sage/10 text-sage ring-1 ring-sage/20">
+                        class="mx-auto inline-flex h-16 w-16 items-center justify-center rounded-xl bg-sage/10 text-sage ring-1 ring-sage/20">
                         <svg class="h-8 w-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
                             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                             <rect width="20" height="16" x="2" y="4" rx="2" />
@@ -653,7 +642,6 @@
                 @endif
             @endforeach
 
-            {{-- Lightbox Pratinjau Bukti Pembayaran --}}
             <div
                 x-show="galeriLightbox"
                 x-cloak

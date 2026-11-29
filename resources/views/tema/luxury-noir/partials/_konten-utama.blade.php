@@ -1,4 +1,3 @@
-{{-- SEKSI 3: PROFIL MEMPELAI — GRAND BALLROOM SPOTLIGHT DOSSIER (URUTAN SERAGAM SEMUA KATEGORI) --}}
 <section id="elegan-mempelai" data-kartu-tumpuk data-layout-mempelai="artdeco"
     class="noir-kartu-tumpuk relative bg-gradient-to-b from-[#0E0D15] via-[#0B0B0F] to-[#0E0D14] px-4 py-14 overflow-hidden">
     <div class="max-w-md mx-auto space-y-7">
@@ -17,7 +16,6 @@
             </p>
         </div>
 
-        {{-- KARTU MEMPELAI PRIA (PANGGUNG POTRET ART DECO + SUDUT EMAS) --}}
         <article
             class="group relative rounded-2xl bg-[#15141B] border border-[#D4AF37]/55 shadow-[0_26px_54px_-18px_rgba(0,0,0,0.88)] overflow-hidden kartu-3d efek-shimmer-kartu">
             <span aria-hidden="true"
@@ -106,7 +104,6 @@
             </div>
         </article>
 
-        {{-- PEMISAH BERLIAN ART DECO --}}
         <div class="flex items-center justify-center gap-4 px-6" aria-hidden="true">
             <span data-gsap="garis" class="h-px flex-1 bg-gradient-to-r from-transparent to-[#D4AF37]/75"></span>
             <span data-gsap="mekar" class="relative w-10 h-10 flex items-center justify-center">
@@ -116,7 +113,6 @@
             <span data-gsap="garis" class="h-px flex-1 bg-gradient-to-l from-transparent to-[#D4AF37]/75"></span>
         </div>
 
-        {{-- KARTU MEMPELAI WANITA (PANGGUNG POTRET ART DECO + SUDUT EMAS) --}}
         <article
             class="group relative rounded-2xl bg-[#15141B] border border-[#D4AF37]/55 shadow-[0_26px_54px_-18px_rgba(0,0,0,0.88)] overflow-hidden kartu-3d efek-shimmer-kartu">
             <span aria-hidden="true"
@@ -207,7 +203,7 @@
     </div>
 </section>
 
-{{-- SEKSI 4A: SLIDESHOW SINEMATIK BALLROOM TRANSISI KE SAVE THE DATE --}}
+@if ($fotoGaleriSlideshow->isNotEmpty() || ($undangan->fiturAktif('hitung_mundur') && $isoTarget))
 <div id="elegan-tanggal" data-kartu-tumpuk class="noir-kartu-tumpuk bg-[#0E0D14] overflow-hidden">
     @if ($fotoGaleriSlideshow->isNotEmpty())
         <div data-slideshow-noir data-gsap="potret" x-data="{
@@ -236,7 +232,6 @@
         </div>
     @endif
 
-    {{-- SEKSI 4B: SAVE THE DATE & HITUNG MUNDUR — BEVELED GOLD-PLATE CHRONOGRAPH --}}
     @if ($undangan->fiturAktif('hitung_mundur') && $isoTarget)
         <section data-layout-countdown="artdeco" x-data="{
             targetMs: new Date(@js($isoTarget)).getTime(),
@@ -312,8 +307,8 @@
         </section>
     @endif
 </div>
+@endif
 
-{{-- SEKSI 5: RANGKAIAN ACARA — GRAND BALLROOM GALA PROGRAMME --}}
 @if ($undangan->fiturAktif('acara') && $undangan->daftarAcara->isNotEmpty())
     <section id="elegan-acara" data-kartu-tumpuk data-layout-acara="artdeco"
         class="noir-kartu-tumpuk relative bg-[#0B0B0F] px-4 py-14 overflow-hidden">
@@ -332,7 +327,7 @@
                     {{ $undangan->teksKustom('judul_acara', 'Rangkaian Acara') }}</h2>
                 <p data-gsap="teks" data-gsap-delay="0.08"
                     class="text-xs text-[#F5EFE6]/75 max-w-xs mx-auto leading-relaxed">
-                    {{ $undangan->teksKustom('pengantar_hitung_mundur', 'Dengan penuh suka cita, kami mengundang Bapak/Ibu/Saudara/i pada rangkaian acara pernikahan kami:') }}
+                    Dengan penuh suka cita, kami mengundang Bapak/Ibu/Saudara/i pada rangkaian acara pernikahan kami:
                 </p>
             </div>
 
@@ -352,7 +347,6 @@
                         <span aria-hidden="true"
                             class="pointer-events-none absolute bottom-2.5 right-2.5 h-4 w-4 border-b-2 border-r-2 border-[#D4AF37] z-20"></span>
 
-                        {{-- Header Pita Obsidian-Emas --}}
                         <div
                             class="bg-gradient-to-b from-[#1E1C26] to-[#121118] border-b border-[#D4AF37]/45 px-6 py-5 text-center space-y-1.5">
                             <p data-gsap="turun"
@@ -366,7 +360,6 @@
                             </h3>
                         </div>
 
-                        {{-- Detail Tanggal, Waktu & Lokasi --}}
                         <div class="px-6 py-6 text-center space-y-4">
                             <div class="flex items-center justify-center gap-5">
                                 <div data-gsap="kiri" class="flex items-center gap-2.5 text-left">
@@ -440,7 +433,6 @@
     </section>
 @endif
 
-{{-- SEKSI 6: PANDUAN BUSANA (DRESS CODE) & LIVE STREAMING --}}
 @if ($adaDressCode || (!empty($live['aktif']) && !empty($live['link'])))
     <section data-kartu-tumpuk class="noir-kartu-tumpuk relative bg-[#0E0D14] px-4 py-12 space-y-5 overflow-hidden">
         @if ($adaDressCode)
@@ -499,7 +491,6 @@
     </section>
 @endif
 
-{{-- SEKSI 7: CERITA CINTA — GOLD-DIAMOND VERTICAL TIMELINE --}}
 @if ($undangan->fiturAktif('cerita_cinta') && !empty($ceritaList))
     <section data-kartu-tumpuk data-layout-cerita="artdeco"
         class="noir-kartu-tumpuk relative bg-[#0B0B0F] px-4 py-13 overflow-hidden">
@@ -557,7 +548,6 @@
     </section>
 @endif
 
-{{-- SEKSI 8: GRAND BALLROOM GALLERY (MODE GESER + GRID KOTAK BORDER TIPIS 1PX, FEATURED col-span-2 aspect-[16/10]) --}}
 @if (!$tanpaFoto && $undangan->fiturAktif('galeri') && $undangan->daftarGaleri->isNotEmpty())
     <section id="elegan-galeri" data-kartu-tumpuk data-layout-galeri="artdeco" data-galeri-reel-elegan="noir"
         x-data="{
@@ -591,7 +581,6 @@
                 x-text="modeGrid ? 'Mode Geser' : 'Lihat Semua'">Lihat Semua</button>
         </div>
 
-        {{-- Mode Utama: Swipeable Horizontal Kotak Rapi Border Emas Tipis 1px --}}
         <div x-show="!modeGrid" class="max-w-md mx-auto space-y-4">
             <div x-ref="jalurReel" @scroll.passive="perbaruiIndeksReel()" data-horizontal-editorial
                 class="flex items-stretch gap-3 overflow-x-auto snap-x snap-mandatory no-scrollbar pb-1 cursor-grab">
@@ -631,7 +620,6 @@
             </div>
         </div>
 
-        {{-- Mode Lihat Semua: Grid Kotak Rapi Border Tipis 1px --}}
         <div x-show="modeGrid" x-cloak x-transition.opacity.duration.250ms
             class="max-w-md mx-auto grid grid-cols-2 items-stretch gap-2.5">
             @foreach ($undangan->daftarGaleri as $galeri)

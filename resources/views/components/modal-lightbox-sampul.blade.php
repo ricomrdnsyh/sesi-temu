@@ -20,7 +20,6 @@
     aria-label="Pratinjau sampul tema"
     class="fixed inset-0 z-50 flex items-center justify-center bg-black/85 backdrop-blur-xs p-4 sm:p-6 overflow-y-auto"
 >
-    {{-- Tombol Tutup Kanan Atas --}}
     <button
         type="button"
         @click.stop="tutupLightboxSampul()"
@@ -33,7 +32,6 @@
         </svg>
     </button>
 
-    {{-- Poster Sampul Diperbesar + Bar Aksi Langsung --}}
     <div @click.stop class="w-full max-w-[440px] sm:max-w-[520px] my-auto">
         @foreach ($daftarTema as $temaLightbox)
             <template x-if="sampulLightboxSlug === '{{ $temaLightbox->slug }}'">

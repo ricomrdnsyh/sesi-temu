@@ -102,7 +102,6 @@
     @click.window="if (menuTerbuka && !$event.target.closest('[data-menu-aksi-transaksi]') && !$event.target.closest('[data-buka-menu-transaksi]')) tutupMenuAksi()"
     class="min-w-0 max-w-full space-y-5 sm:space-y-6"
 >
-    {{-- 4 KPI Transaksi --}}
     <div class="grid grid-cols-2 xl:grid-cols-4 gap-3 sm:gap-4">
         <div class="min-w-0 rounded-xl bg-white p-3.5 sm:p-5 shadow-sm ring-1 ring-champagne/25">
             <p class="text-[11px] sm:text-xs font-semibold text-charcoal/60 truncate">Total Omzet Lunas</p>
@@ -122,7 +121,6 @@
         </div>
     </div>
 
-    {{-- DataTables Daftar Transaksi --}}
     <div class="min-w-0 overflow-hidden rounded-2xl bg-white p-4 sm:p-6 shadow-sm ring-1 ring-champagne/20">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 mb-5 border-b border-champagne/20">
             <div>
@@ -143,7 +141,6 @@
             </button>
         </div>
 
-        {{-- Kotak Filter Data --}}
         <form action="{{ route('admin.transaksi.index') }}" method="GET" class="rounded-xl border border-dashed border-sage/50 bg-ivory/50 p-4 mb-5">
             <div class="flex items-center gap-1.5 text-xs font-bold text-sage mb-3">
                 <svg class="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -169,7 +166,7 @@
         </form>
 
         <div class="w-full overflow-x-auto">
-        <table data-datatable data-page-length="10" data-empty-message="Belum ada data transaksi tercatat." class="w-full text-sm">
+        <table data-datatable data-server-paginated="{{ $daftarTransaksi->hasPages() ? 'true' : 'false' }}" data-page-length="10" data-empty-message="Belum ada data transaksi tercatat." class="w-full text-sm">
             <thead>
                 <tr class="border-b border-champagne/20 text-left text-xs uppercase text-charcoal/60">
                     <th data-no-sort class="py-3 dt-center text-center">Aksi</th>
@@ -325,7 +322,6 @@
                                     </a>
                                 @endif
 
-                                {{-- Tombol Menu Lainnya (Titik Tiga, Delegated untuk Stabilitas DataTables) --}}
                                 <button
                                     type="button"
                                     data-buka-menu-transaksi
@@ -383,9 +379,13 @@
             </tbody>
         </table>
         </div>
+        @if (method_exists($daftarTransaksi, 'hasPages') && $daftarTransaksi->hasPages())
+            <div class="mt-4 pt-4 border-t border-champagne/20">
+                {{ $daftarTransaksi->links() }}
+            </div>
+        @endif
     </div>
 
-    {{-- Dropdown Menu Aksi Transaksi (Di Luar DataTables agar Bebas Konflik DOM) --}}
     <div
         data-menu-aksi-transaksi
         x-show="menuTerbuka && menuAksi !== null"
@@ -508,7 +508,6 @@
         </form>
     </div>
 
-    {{-- Modal Catat Order / Transaksi Manual --}}
     <div
         x-show="modalOrderTerbuka"
         x-cloak
@@ -689,7 +688,6 @@
         </div>
     </div>
 
-    {{-- Modal Tolak Pembayaran dengan Alasan --}}
     <div
         x-show="modalTolakTerbuka"
         x-cloak

@@ -14,6 +14,15 @@
         ? 'tema.rustic-floral.index'
         : (array_key_first($daftarLokasiView) ?? 'tema.rustic-floral.index');
 
+    $totalTema = $daftarTema->count();
+    $hitungPerKategori = $daftarTema->groupBy(fn ($t) => $t->kategoriKode())->map->count();
+    $daftarFilterTemaJs = $daftarTema->map(fn ($t) => [
+        'kategori' => $t->kategoriKode(),
+        'aktif' => (bool) $t->aktif,
+        'diskon' => $t->adaDiskon(),
+        'teks' => strtolower(trim($t->nama_tema.' '.$t->slug.' '.$t->kategoriLabel())),
+    ])->values()->all();
+
     $modalInit = [
         'modalTerbuka' => $galatDariModalTema || request()->boolean('tambah'),
         'modalDiskonMassalTerbuka' => $galatDariDiskonMassal,
@@ -42,6 +51,10 @@
         modalTerbuka: false,
         modalDiskonMassalTerbuka: false,
         sampulLightboxSlug: null,
+        filterKategori: 'semua',
+        filterStatus: 'semua',
+        kataCariTema: '',
+        daftarFilterTema: @js($daftarFilterTemaJs),
         modeEdit: false,
         editId: null,
         sedangSeretFile: false,
@@ -135,6 +148,38 @@
             this.modalTerbuka = false;
             this.modalDiskonMassalTerbuka = false;
         },
+        temaCocokFilter(kategori, aktif, diskon, teks) {
+            if (this.filterKategori !== 'semua' && kategori !== this.filterKategori) {
+                return false;
+            }
+            if (this.filterStatus === 'aktif' && !aktif) {
+                return false;
+            }
+            if (this.filterStatus === 'nonaktif' && aktif) {
+                return false;
+            }
+            if (this.filterStatus === 'promo' && !diskon) {
+                return false;
+            }
+            const q = this.kataCariTema.trim().toLowerCase();
+            if (q !== '' && !String(teks || '').toLowerCase().includes(q)) {
+                return false;
+            }
+            return true;
+        },
+        jumlahTemaTampil() {
+            return this.daftarFilterTema.filter((item) =>
+                this.temaCocokFilter(item.kategori, item.aktif, item.diskon, item.teks)
+            ).length;
+        },
+        adaFilterAktif() {
+            return this.filterKategori !== 'semua' || this.filterStatus !== 'semua' || this.kataCariTema.trim() !== '';
+        },
+        resetFilterTema() {
+            this.filterKategori = 'semua';
+            this.filterStatus = 'semua';
+            this.kataCariTema = '';
+        },
         hargaAkhirEstimasi() {
             const hargaDasar = Math.max(0, Number(this.form.harga || 0));
             const nilai = Math.max(0, Number(this.form.diskon_nilai || 0));
@@ -200,80 +245,157 @@
         },
     }"
     @keydown.escape.window="if (!window.Swal?.isVisible()) { if (sampulLightboxSlug !== null) { tutupLightboxSampul(); } else { tutupModal(); } }"
-    class="space-y-6"
 >
     <script type="application/json" id="tema-modal-init">{!! json_encode($modalInit, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_AMP | JSON_HEX_QUOT) !!}</script>
 
-    <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-4">
-        <div>
-            <h1 class="font-serif text-3xl font-bold text-charcoal">Manajemen Katalog Tema</h1>
-            <p class="text-sm text-charcoal/70 mt-1">Kelola desain tema, harga, diskon satuan/massal, thumbnail, dan status aktif.</p>
-        </div>
+    <div class="min-w-0 overflow-hidden rounded-2xl bg-white p-4 sm:p-6 shadow-sm ring-1 ring-champagne/20">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3.5 sm:gap-4 pb-4 sm:pb-5 border-b border-champagne/20">
+            <div class="min-w-0">
+                <h1 class="text-base sm:text-lg font-bold text-charcoal tracking-tight">Manajemen Katalog Tema</h1>
+                <p class="text-xs text-charcoal/60 mt-0.5">Kelola desain tema, harga, diskon satuan/massal, thumbnail, dan status aktif.</p>
+            </div>
 
-        <div class="flex flex-wrap items-center gap-2.5">
-            @if ($jumlahTemaDiskon > 0)
-                <form
-                    action="{{ route('admin.tema.reset-diskon') }}"
-                    method="POST"
-                    data-swal-title="Reset Semua Diskon Katalog?"
-                    data-swal-confirm="Kembalikan harga seluruh tema yang sedang promo ({{ $jumlahTemaDiskon }} tema) ke harga normal?"
-                    data-swal-icon="warning"
-                    data-swal-confirm-button="Ya, Reset Diskon"
-                    data-swal-confirm-color="#D97706"
-                    data-swal-loading-title="Mereset Diskon Katalog..."
-                    data-swal-loading-text="Sedang mengembalikan seluruh harga tema ke harga normal..."
+            <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 w-full lg:w-auto shrink-0">
+                @if ($jumlahTemaDiskon > 0)
+                    <form
+                        action="{{ route('admin.tema.reset-diskon') }}"
+                        method="POST"
+                        class="w-full sm:w-auto"
+                        data-swal-title="Reset Semua Diskon Katalog?"
+                        data-swal-confirm="Kembalikan harga seluruh tema yang sedang promo ({{ $jumlahTemaDiskon }} tema) ke harga normal?"
+                        data-swal-icon="warning"
+                        data-swal-confirm-button="Ya, Reset Diskon"
+                        data-swal-confirm-color="#D97706"
+                        data-swal-loading-title="Mereset Diskon Katalog..."
+                        data-swal-loading-text="Sedang mengembalikan seluruh harga tema ke harga normal..."
+                    >
+                        @csrf
+                        <button type="submit" class="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 h-9 sm:h-8 rounded-xl sm:rounded-lg px-3 text-xs border border-amber-300/90 bg-amber-50 font-semibold text-amber-800 hover:bg-amber-100 cursor-pointer transition whitespace-nowrap">
+                            <svg class="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+                                <path d="M3 3v5h5"/>
+                            </svg>
+                            <span>Reset Diskon ({{ $jumlahTemaDiskon }})</span>
+                        </button>
+                    </form>
+                @endif
+
+                <button
+                    type="button"
+                    @click="bukaModalDiskonMassal()"
+                    data-buka-modal-diskon-massal
+                    class="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 h-9 sm:h-8 rounded-xl sm:rounded-lg px-3 text-xs border border-champagne/70 bg-champagne/15 font-semibold text-charcoal hover:bg-champagne/25 cursor-pointer transition whitespace-nowrap"
                 >
-                    @csrf
-                    <button type="submit" class="inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-sm sm:rounded-lg sm:px-3 sm:py-1.5 sm:text-xs border border-amber-300 bg-amber-50 font-semibold text-amber-800 hover:bg-amber-100 cursor-pointer transition">
-                        <span>Reset Diskon ({{ $jumlahTemaDiskon }})</span>
-                    </button>
-                </form>
-            @endif
+                    <svg class="h-3.5 w-3.5 text-amber-700 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M19 5 5 19"/>
+                        <circle cx="6.5" cy="6.5" r="2.5"/>
+                        <circle cx="17.5" cy="17.5" r="2.5"/>
+                    </svg>
+                    <span>Diskon Massal</span>
+                </button>
 
-            <button
-                type="button"
-                @click="bukaModalDiskonMassal()"
-                data-buka-modal-diskon-massal
-                class="inline-flex items-center justify-center gap-1.5 rounded-xl px-4 py-2 text-sm sm:rounded-lg sm:px-3 sm:py-1.5 sm:text-xs border border-champagne bg-champagne/15 font-semibold text-charcoal hover:bg-champagne/25 cursor-pointer transition"
-            >
-                <svg class="h-4 w-4 sm:h-3.5 sm:w-3.5 text-amber-700 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M19 5 5 19"/>
-                    <circle cx="6.5" cy="6.5" r="2.5"/>
-                    <circle cx="17.5" cy="17.5" r="2.5"/>
-                </svg>
-                <span>Diskon Massal</span>
-            </button>
-
-            <button
-                type="button"
-                @click="bukaModalTambah()"
-                data-buka-modal-tambah-tema
-                class="inline-flex items-center justify-center gap-1.5 rounded-xl px-4 py-2 text-sm sm:rounded-lg sm:px-3.5 sm:py-1.5 sm:text-xs bg-sage font-semibold text-white hover:bg-sage/90 cursor-pointer transition text-center"
-            >
-                <span>+ Tambah Tema Baru</span>
-            </button>
+                <button
+                    type="button"
+                    @click="bukaModalTambah()"
+                    data-buka-modal-tambah-tema
+                    class="{{ $jumlahTemaDiskon > 0 ? 'col-span-2 sm:col-span-1' : '' }} w-full sm:w-auto inline-flex items-center justify-center gap-1.5 h-9 sm:h-8 rounded-xl sm:rounded-lg px-3.5 text-xs bg-sage font-semibold text-white hover:bg-[#3b5047] shadow-xs cursor-pointer transition text-center whitespace-nowrap"
+                >
+                    <svg class="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <line x1="12" x2="12" y1="5" y2="19"/>
+                        <line x1="5" x2="19" y1="12" y2="12"/>
+                    </svg>
+                    <span>Tambah Tema Baru</span>
+                </button>
+            </div>
         </div>
-    </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 gap-6">
-        @foreach ($daftarTema as $tema)
-            @php
-                $infoKategori = $tema->infoKategori();
-                $payloadTema = json_encode([
-                    'id' => $tema->id,
-                    'nama_tema' => $tema->nama_tema,
-                    'slug' => $tema->slug,
-                    'kategori' => $tema->kategoriKode(),
-                    'lokasi_view' => $tema->lokasi_view,
-                    'harga' => $tema->hargaAsliNominal(),
-                    'diskon_tipe' => $tema->diskonTipe() ?? '',
-                    'diskon_nilai' => $tema->diskonNilai(),
-                    'aktif' => (bool) $tema->aktif,
-                    'gambar_url' => $tema->urlGambarPratinjau() ?? '',
-                ], JSON_UNESCAPED_UNICODE);
-            @endphp
-            <div class="group rounded-2xl bg-white overflow-hidden shadow-sm border border-champagne/30 {{ $infoKategori['card_ring'] }} flex flex-col transition duration-300 hover:shadow-lg hover:-translate-y-0.5">
-                {{-- Poster Sampul Tema Dual-iPhone (Sama dengan Halaman Landing) --}}
+        <div class="rounded-xl border border-dashed border-sage/45 bg-ivory/55 p-3 sm:px-3.5 sm:py-3 mt-4 sm:mt-5 mb-5 sm:mb-6">
+            <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-2.5 xl:gap-3">
+                <div class="flex flex-wrap items-center gap-1.5">
+                    <button
+                        type="button"
+                        @click="filterKategori = 'semua'"
+                        :class="filterKategori === 'semua' ? 'bg-sage text-white border-sage shadow-xs' : 'bg-white text-charcoal/75 border-charcoal/12 hover:border-sage/40 hover:text-sage'"
+                        class="grow basis-[30%] sm:grow-0 sm:basis-auto inline-flex items-center justify-center gap-1.5 h-8 rounded-lg border px-2 sm:px-2.5 text-xs font-semibold leading-none whitespace-nowrap cursor-pointer transition"
+                    >
+                        <span>Semua</span>
+                        <span :class="filterKategori === 'semua' ? 'bg-white/20 text-white' : 'bg-ivory text-charcoal/60'" class="inline-flex items-center justify-center min-w-[1.125rem] h-[1.125rem] rounded-full px-1.5 text-[10px] font-bold leading-none tabular-nums">{{ $totalTema }}</span>
+                    </button>
+                    @foreach (\App\Models\Tema::KATEGORI_TERSEDIA as $kodeKat => $labelKat)
+                        @php $jmlKat = (int) ($hitungPerKategori[$kodeKat] ?? 0); @endphp
+                        @if ($jmlKat > 0)
+                            <button
+                                type="button"
+                                @click="filterKategori = @js($kodeKat)"
+                                :class="filterKategori === @js($kodeKat) ? 'bg-sage text-white border-sage shadow-xs' : 'bg-white text-charcoal/75 border-charcoal/12 hover:border-sage/40 hover:text-sage'"
+                                class="grow basis-[30%] sm:grow-0 sm:basis-auto inline-flex items-center justify-center gap-1.5 h-8 rounded-lg border px-2 sm:px-2.5 text-xs font-semibold leading-none whitespace-nowrap cursor-pointer transition"
+                            >
+                                <span>{{ $labelKat }}</span>
+                                <span :class="filterKategori === @js($kodeKat) ? 'bg-white/20 text-white' : 'bg-ivory text-charcoal/60'" class="inline-flex items-center justify-center min-w-[1.125rem] h-[1.125rem] rounded-full px-1.5 text-[10px] font-bold leading-none tabular-nums">{{ $jmlKat }}</span>
+                            </button>
+                        @endif
+                    @endforeach
+                </div>
+
+                <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 shrink-0">
+                    <div class="grid grid-cols-4 w-full sm:inline-flex sm:w-auto items-center h-9 sm:h-8 rounded-lg bg-white p-0.5 ring-1 ring-charcoal/12 text-xs">
+                        <button type="button" @click="filterStatus = 'semua'" :class="filterStatus === 'semua' ? 'bg-charcoal text-white font-semibold' : 'text-charcoal/65 hover:text-charcoal'" class="inline-flex items-center justify-center h-full rounded-md px-2.5 leading-none cursor-pointer transition whitespace-nowrap">Semua</button>
+                        <button type="button" @click="filterStatus = 'aktif'" :class="filterStatus === 'aktif' ? 'bg-sage text-white font-semibold' : 'text-charcoal/65 hover:text-charcoal'" class="inline-flex items-center justify-center h-full rounded-md px-2.5 leading-none cursor-pointer transition whitespace-nowrap">Aktif</button>
+                        <button type="button" @click="filterStatus = 'promo'" :class="filterStatus === 'promo' ? 'bg-rose-600 text-white font-semibold' : 'text-charcoal/65 hover:text-charcoal'" class="inline-flex items-center justify-center h-full rounded-md px-2.5 leading-none cursor-pointer transition whitespace-nowrap">Promo</button>
+                        <button type="button" @click="filterStatus = 'nonaktif'" :class="filterStatus === 'nonaktif' ? 'bg-charcoal/75 text-white font-semibold' : 'text-charcoal/65 hover:text-charcoal'" class="inline-flex items-center justify-center h-full rounded-md px-2.5 leading-none cursor-pointer transition whitespace-nowrap">Nonaktif</button>
+                    </div>
+
+                    <div class="relative w-full sm:flex-1 xl:flex-none xl:w-56">
+                        <svg class="pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-charcoal/45" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="11" cy="11" r="8"/>
+                            <path d="m21 21-4.3-4.3"/>
+                        </svg>
+                        <input
+                            type="search"
+                            x-model="kataCariTema"
+                            placeholder="Cari nama tema atau slug..."
+                            aria-label="Cari tema katalog"
+                            class="h-9 sm:h-8 w-full rounded-lg border border-charcoal/15 bg-white pl-8 pr-7 text-xs text-charcoal placeholder:text-charcoal/45 focus:border-sage focus:outline-none"
+                        >
+                        <button
+                            type="button"
+                            x-show="kataCariTema.trim() !== ''"
+                            x-cloak
+                            @click="kataCariTema = ''"
+                            aria-label="Hapus pencarian"
+                            class="absolute right-1.5 top-1/2 -translate-y-1/2 inline-flex h-5 w-5 items-center justify-center rounded text-charcoal/45 hover:text-charcoal cursor-pointer text-sm leading-none"
+                        >&times;</button>
+                    </div>
+                </div>
+            </div>
+
+            <div x-show="adaFilterAktif()" x-cloak class="mt-3 flex flex-wrap items-center justify-between gap-2 pt-2.5 border-t border-champagne/25 text-xs text-charcoal/65">
+                <span>Menampilkan <strong class="text-charcoal tabular-nums" x-text="jumlahTemaTampil()"></strong> dari <strong class="text-charcoal tabular-nums">{{ $totalTema }}</strong> tema</span>
+                <button type="button" @click="resetFilterTema()" class="font-semibold text-sage hover:underline cursor-pointer">Reset Filter</button>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 gap-5">
+            @foreach ($daftarTema as $tema)
+                @php
+                    $infoKategori = $tema->infoKategori();
+                    $payloadTema = json_encode([
+                        'id' => $tema->id,
+                        'nama_tema' => $tema->nama_tema,
+                        'slug' => $tema->slug,
+                        'kategori' => $tema->kategoriKode(),
+                        'lokasi_view' => $tema->lokasi_view,
+                        'harga' => $tema->hargaAsliNominal(),
+                        'diskon_tipe' => $tema->diskonTipe() ?? '',
+                        'diskon_nilai' => $tema->diskonNilai(),
+                        'aktif' => (bool) $tema->aktif,
+                        'gambar_url' => $tema->urlGambarPratinjau() ?? '',
+                    ], JSON_UNESCAPED_UNICODE);
+                @endphp
+                <div
+                    x-show="temaCocokFilter(@js($tema->kategoriKode()), @js((bool) $tema->aktif), @js($tema->adaDiskon()), @js($tema->nama_tema . ' ' . $tema->slug . ' ' . $infoKategori['label']))"
+                    class="group rounded-2xl bg-white overflow-hidden shadow-sm border border-champagne/30 {{ $infoKategori['card_ring'] }} flex flex-col transition duration-300 hover:shadow-lg hover:-translate-y-0.5"
+                >
                 <button
                     type="button"
                     @click="bukaLightboxSampul('{{ $tema->slug }}')"
@@ -357,10 +479,18 @@
                     </div>
                 </div>
             </div>
-        @endforeach
+            @endforeach
+        </div>
+
+        <div x-show="jumlahTemaTampil() === 0" x-cloak class="rounded-xl border border-dashed border-champagne/50 bg-ivory/50 px-6 py-10 text-center">
+            <p class="text-sm font-semibold text-charcoal">Tidak ada tema yang cocok dengan filter saat ini.</p>
+            <p class="mt-1 text-xs text-charcoal/60">Coba ubah kategori, status, atau kata kunci pencarian.</p>
+            <button type="button" @click="resetFilterTema()" class="mt-3 inline-flex items-center gap-1.5 rounded-lg bg-sage px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-[#3b5047] cursor-pointer transition">
+                Reset Filter
+            </button>
+        </div>
     </div>
 
-    {{-- Modal Form Tambah & Edit Katalog Tema --}}
     <div
         x-show="modalTerbuka"
         x-cloak
@@ -407,7 +537,6 @@
                 <input type="hidden" name="_edit_id" :value="editId ?? ''">
 
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-                    {{-- Kolom Kiri: Dropzone Gambar Pratinjau Modern --}}
                     <div class="lg:col-span-5 space-y-3">
                         <div class="flex items-center justify-between">
                             <span class="block text-xs font-semibold text-charcoal/80">Gambar Pratinjau (WebP Otomatis)</span>
@@ -488,7 +617,6 @@
                             </div>
                         </template>
 
-                        {{-- Ringkasan Estimasi Harga Jual Akhir --}}
                         <div class="rounded-xl bg-ivory/80 border border-champagne/25 p-3.5 text-xs space-y-1">
                             <div class="flex items-center justify-between text-charcoal/70">
                                 <span>Harga Jual Katalog:</span>
@@ -501,7 +629,6 @@
                         </div>
                     </div>
 
-                    {{-- Kolom Kanan: Pengaturan Metadata, Kategori, Harga, & Diskon --}}
                     <div class="lg:col-span-7 space-y-4">
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                             <div>
@@ -574,7 +701,6 @@
                             </div>
                         </div>
 
-                        {{-- Pengaturan Diskon Tema (Opsional) --}}
                         <div class="rounded-xl border border-champagne/25 bg-ivory/50 p-4 space-y-3">
                             <p class="text-xs font-bold text-charcoal">Diskon Tema (Opsional — Tampil sebagai Harga Coret di Beranda)</p>
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -648,7 +774,6 @@
         </div>
     </div>
 
-    {{-- Modal Diskon Massal Katalog Tema --}}
     <div
         x-show="modalDiskonMassalTerbuka"
         x-cloak

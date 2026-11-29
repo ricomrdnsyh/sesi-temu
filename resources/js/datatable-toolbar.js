@@ -129,7 +129,7 @@ const buatArsipZip = (daftarFile) => {
     return hasil;
 };
 
-export const rakitXlsxBytes = (headers, rows, namaSheet = 'Data') => {
+const rakitXlsxBytes = (headers, rows, namaSheet = 'Data') => {
     const namaAman = String(namaSheet || 'Data')
         .replace(/[\\/*?:[\]]/g, '')
         .trim()
@@ -359,7 +359,10 @@ const picuUnduhan = (blob, namaFile) => {
 };
 
 const escapeSelCsv = (nilai) => {
-    const teks = String(nilai ?? '');
+    let teks = String(nilai ?? '');
+    if (/^[\s\t\r]*[=+\-@]/.test(teks) || /^[\t\r]/.test(teks)) {
+        teks = `'${teks}`;
+    }
     if (/[",\r\n]/.test(teks)) {
         return `"${teks.replace(/"/g, '""')}"`;
     }
@@ -397,7 +400,13 @@ const eksporExcel = (dt, table) => {
 
 const bukaModalVisibilitasKolom = (dt) => {
     const lama = document.getElementById('sesitemu-colvis-modal');
-    if (lama) lama.remove();
+    if (lama) {
+        if (typeof lama._tutupColvis === 'function') {
+            lama._tutupColvis();
+        } else {
+            lama.remove();
+        }
+    }
 
     const headerAsli = dt.columns().header().toArray();
     const overlay = document.createElement('div');
@@ -411,6 +420,7 @@ const bukaModalVisibilitasKolom = (dt) => {
         document.removeEventListener('keydown', onEsc);
         overlay.remove();
     };
+    overlay._tutupColvis = tutup;
     const onEsc = (e) => {
         if (e.key === 'Escape') tutup();
     };

@@ -23,21 +23,35 @@
     x-data="{
         babAktif: 'ed-bab-01',
         daftarId: @js(array_column($babEditorial, 'id')),
+        daftarAda: {},
         init() {
+            const cekSeksi = () => {
+                const peta = {};
+                const tersedia = [];
+                for (const id of this.daftarId) {
+                    const ada = Boolean(document.getElementById(id));
+                    peta[id] = ada;
+                    if (ada) tersedia.push(id);
+                }
+                this.daftarAda = peta;
+                return tersedia;
+            };
             const pantau = () => {
                 const batas = (window.innerHeight || 760) * 0.42;
-                let terpilih = this.daftarId[0] || '';
+                let terpilih = '';
                 for (const id of this.daftarId) {
                     const el = document.getElementById(id);
                     if (!el) continue;
+                    if (!terpilih) terpilih = id;
                     if (el.getBoundingClientRect().top <= batas) {
                         terpilih = id;
                     }
                 }
-                this.babAktif = terpilih;
+                if (terpilih) this.babAktif = terpilih;
             };
+            cekSeksi();
             window.addEventListener('scroll', pantau, { passive: true });
-            setTimeout(pantau, 400);
+            setTimeout(() => { cekSeksi(); pantau(); }, 400);
         },
         lompat(id) {
             this.babAktif = id;
@@ -62,6 +76,7 @@
         @foreach ($babEditorial as $bab)
             <button
                 type="button"
+                x-show="daftarAda[@js($bab['id'])] !== false"
                 @click="lompat(@js($bab['id']))"
                 :title="@js($bab['no'] . ' / ' . $bab['judul'])"
                 :class="babAktif === @js($bab['id'])

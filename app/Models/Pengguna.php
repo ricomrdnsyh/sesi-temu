@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Database\Factories\PenggunaFactory;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
@@ -44,6 +45,13 @@ class Pengguna extends Authenticatable
         ];
     }
 
+    protected function email(): Attribute
+    {
+        return Attribute::make(
+            set: static fn (?string $nilai): ?string => $nilai === null ? null : strtolower(trim($nilai)),
+        );
+    }
+
     public function getAuthPasswordName(): string
     {
         return 'kata_sandi';
@@ -57,6 +65,16 @@ class Pengguna extends Authenticatable
     public function transaksi(): HasMany
     {
         return $this->hasMany(Transaksi::class, 'pengguna_id')->latest();
+    }
+
+    public function transaksiDiverifikasi(): HasMany
+    {
+        return $this->hasMany(Transaksi::class, 'diverifikasi_oleh');
+    }
+
+    public function logAktivitas(): HasMany
+    {
+        return $this->hasMany(LogAktivitasAdmin::class, 'admin_id');
     }
 
     public function adalahAdmin(): bool
@@ -88,14 +106,16 @@ class Pengguna extends Authenticatable
     public static function normalisasiNomorWa(?string $nomorWa): ?string
     {
         $bersih = preg_replace('/[^0-9]/', '', (string) ($nomorWa ?? ''));
-        if ($bersih === '') {
+        if (! is_string($bersih) || $bersih === '') {
             return null;
         }
 
         if (str_starts_with($bersih, '0')) {
-            return '62'.substr($bersih, 1);
+            $bersih = '62'.substr($bersih, 1);
+        } elseif (str_starts_with($bersih, '8')) {
+            $bersih = '62'.$bersih;
         }
 
-        return $bersih;
+        return substr($bersih, 0, 16);
     }
 }

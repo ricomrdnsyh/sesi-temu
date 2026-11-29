@@ -7,65 +7,135 @@ use App\Models\AmplopDigital;
 use App\Models\BukuTamu;
 use App\Models\GaleriUndangan;
 use App\Models\KategoriTamu;
-use App\Models\MusikLatar;
 use App\Models\Pengguna;
 use App\Models\TamuUndangan;
 use App\Models\Tema;
 use App\Models\Transaksi;
 use App\Models\Undangan;
 use App\Rules\BerkasUnggahanAman;
+use App\Services\ImporTamuService;
 use App\Services\LayananTransaksiService;
 use App\Services\PengolahGambarService;
+use App\Services\SanitasiPengaturanUndangan;
 use App\Support\EksporSpreadsheetTamu;
 use App\Support\GayaKartuBank;
 use App\Support\MediaPublik;
 use App\Support\PengaturanSesiTemu;
+use DomainException;
 use Illuminate\Database\Eloquent\Collection as EloquentCollection;
+use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Route;
-use Illuminate\Support\Facades\Schema;
-use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
+use Symfony\Component\HttpFoundation\BinaryFileResponse;
 use Symfony\Component\HttpFoundation\StreamedResponse;
+use Throwable;
 
 class DashboardUndanganController extends Controller
 {
-    /**
-     * @var list<string>
-     */
-    private const SLUG_TERCADANG = [
-        'masuk',
-        'daftar',
-        'keluar',
-        'dashboard',
-        'admin',
-        'demo',
-        'cek-link',
-        'up',
-    ];
+    public const BATAS_TAMU_INLINE = 250;
+
+    public function __construct(
+        private readonly SanitasiPengaturanUndangan $sanitasi,
+        private readonly ImporTamuService $imporTamu,
+    ) {}
 
     public function index(Request $request): View
     {
         $daftarUndangan = $request->user()
             ->undangan()
-            ->with(['tema', 'bukuTamu', 'daftarTamu', 'daftarAcara', 'daftarGaleri', 'daftarAmplop', 'transaksi.tema', 'transaksi.promo'])
+            ->with([
+                'tema',
+                'daftarAcara',
+                'daftarGaleri',
+                'daftarAmplop',
+                'transaksi.tema',
+                'transaksi.promo',
+            ])
+            ->withCount([
+                'daftarTamu',
+                'daftarTamu as tamu_dibuka_count' => static fn ($q) => $q->whereNotNull('dibuka_pada'),
+                'bukuTamu',
+                'bukuTamu as buku_tamu_hadir_count' => static fn ($q) => $q->where('status_kehadiran', 'hadir'),
+                'daftarAcara',
+            ])
             ->latest()
-            ->get();
+            ->paginate(24)
+            ->withQueryString();
 
-        $daftarTema = Tema::where('aktif', true)->orderBy('id')->get();
+        $daftarTema = Tema::daftarAktifTercache();
+
+        $koleksiHalaman = $daftarUndangan->getCollection();
+        if ($daftarUndangan->hasPages()) {
+            $sekarangSql = now()->format('Y-m-d H:i:s');
+            $penggunaId = (int) $request->user()->id;
+
+            $statUndangan = DB::table('undangan')
+                ->where('pengguna_id', $penggunaId)
+                ->selectRaw(
+                    'SUM(CASE WHEN berlaku_sampai IS NOT NULL AND berlaku_sampai < ? THEN 1 ELSE 0 END) as jumlah_kedaluwarsa, '
+                    .'SUM(CASE WHEN status_publikasi = 1 AND (berlaku_sampai IS NULL OR berlaku_sampai >= ?) THEN 1 ELSE 0 END) as jumlah_aktif, '
+                    .'SUM(CASE WHEN status_publikasi = 0 AND (berlaku_sampai IS NULL OR berlaku_sampai >= ?) THEN 1 ELSE 0 END) as jumlah_draft',
+                    [$sekarangSql, $sekarangSql, $sekarangSql]
+                )
+                ->first();
+
+            $statTamu = DB::table('tamu_undangan')
+                ->join('undangan', 'undangan.id', '=', 'tamu_undangan.undangan_id')
+                ->where('undangan.pengguna_id', $penggunaId)
+                ->selectRaw(
+                    'COUNT(*) as total_tamu, '
+                    .'SUM(CASE WHEN tamu_undangan.dibuka_pada IS NOT NULL THEN 1 ELSE 0 END) as tamu_dibuka'
+                )
+                ->first();
+
+            $statUcapan = DB::table('buku_tamu')
+                ->join('undangan', 'undangan.id', '=', 'buku_tamu.undangan_id')
+                ->where('undangan.pengguna_id', $penggunaId)
+                ->selectRaw(
+                    'COUNT(*) as total_ucapan, '
+                    .'SUM(CASE WHEN buku_tamu.status_kehadiran = ? THEN 1 ELSE 0 END) as tamu_hadir',
+                    ['hadir']
+                )
+                ->first();
+
+            $ringkasanDashboard = [
+                'jumlah_semua' => $daftarUndangan->total(),
+                'jumlah_aktif' => (int) ($statUndangan->jumlah_aktif ?? 0),
+                'jumlah_draft' => (int) ($statUndangan->jumlah_draft ?? 0),
+                'jumlah_kedaluwarsa' => (int) ($statUndangan->jumlah_kedaluwarsa ?? 0),
+                'total_daftar_tamu' => (int) ($statTamu->total_tamu ?? 0),
+                'total_tamu_dibuka' => (int) ($statTamu->tamu_dibuka ?? 0),
+                'total_tamu_hadir' => (int) ($statUcapan->tamu_hadir ?? 0),
+                'total_ucapan' => (int) ($statUcapan->total_ucapan ?? 0),
+            ];
+        } else {
+            $ringkasanDashboard = [
+                'jumlah_semua' => $daftarUndangan->total(),
+                'jumlah_aktif' => $koleksiHalaman->filter(static fn (Undangan $u): bool => $u->sudahAktifPublik())->count(),
+                'jumlah_draft' => $koleksiHalaman->filter(static fn (Undangan $u): bool => ! $u->status_publikasi && ! $u->sudahKedaluwarsa())->count(),
+                'jumlah_kedaluwarsa' => $koleksiHalaman->filter(static fn (Undangan $u): bool => $u->sudahKedaluwarsa())->count(),
+                'total_daftar_tamu' => (int) $koleksiHalaman->sum('daftar_tamu_count'),
+                'total_tamu_dibuka' => (int) $koleksiHalaman->sum('tamu_dibuka_count'),
+                'total_tamu_hadir' => (int) $koleksiHalaman->sum('buku_tamu_hadir_count'),
+                'total_ucapan' => (int) $koleksiHalaman->sum('buku_tamu_count'),
+            ];
+        }
 
         return view('dashboard.undangan', [
             'daftarUndangan' => $daftarUndangan,
             'daftarTema' => $daftarTema,
+            'ringkasanDashboard' => $ringkasanDashboard,
             'infoRekening' => PengaturanSesiTemu::infoRekening(),
             'biayaTerimaBeres' => PengaturanSesiTemu::biayaTerimaBeres(),
             'durasiAktifBulan' => PengaturanSesiTemu::masaAktifBulan(),
@@ -105,9 +175,8 @@ class DashboardUndanganController extends Controller
             return redirect()->route($namaRute, $undangan);
         }
 
-        $daftarUndangan = $pengguna->undangan()->latest()->get();
-        $target = $daftarUndangan->first(fn (Undangan $item): bool => $item->sudahAktifPublik())
-            ?? $daftarUndangan->first();
+        $target = $pengguna->undangan()->aktifPublik()->latest()->first()
+            ?? $pengguna->undangan()->latest()->first();
 
         if (! $target) {
             return redirect()
@@ -136,11 +205,187 @@ class DashboardUndanganController extends Controller
         }
 
         $undangan->pastikanKategoriTamuBawaan();
-        $undangan->load(['tema', 'daftarTamu.kategori', 'daftarKategoriTamu', 'bukuTamu', 'transaksi']);
+        $undangan->load(['tema', 'daftarKategoriTamu', 'transaksi'])->loadCount(['bukuTamu', 'daftarTamu']);
+
+        [$statServer, $hitungPerKategori] = $this->hitungStatistikTamu($undangan);
+        $modeServerPaginasi = $statServer['total'] > self::BATAS_TAMU_INLINE;
+
+        // Untuk undangan berskala besar (>250 tamu), kirim 50 data awal lalu lanjutkan via AJAX paginasi
+        $daftarTamuAwal = $undangan->daftarTamu()
+            ->with('kategori')
+            ->when($modeServerPaginasi, static fn ($q) => $q->limit(50))
+            ->get();
+
+        $undangan->setRelation('daftarTamu', $daftarTamuAwal);
 
         return view('dashboard.tamu', [
             'undangan' => $undangan,
+            'statServer' => $statServer,
+            'hitungPerKategori' => $hitungPerKategori,
+            'modeServerPaginasi' => $modeServerPaginasi,
+            'urlDataTamu' => route('dashboard.tamu.data', $undangan, false),
         ]);
+    }
+
+    /**
+     * Endpoint JSON terpaginasi untuk pencarian, filter, dan sorting ribuan data tamu secara server-side.
+     */
+    public function dataTamu(Request $request, Undangan $undangan): JsonResponse
+    {
+        Gate::authorize('kelola', $undangan);
+
+        if ($terkunci = $this->responsJikaTamuRsvpTerkunci($request, $undangan, true)) {
+            return $terkunci;
+        }
+
+        $pencarian = trim((string) $request->query('q', ''));
+        $filter = (string) $request->query('filter', 'semua');
+        $kategori = (string) $request->query('kategori', 'semua');
+        $urutan = (string) $request->query('urutan', 'terbaru');
+        $perHalaman = min(100, max(10, (int) $request->query('per_page', 50)));
+        $halaman = max(1, (int) $request->query('page', 1));
+
+        $query = TamuUndangan::where('undangan_id', $undangan->id);
+
+        if ($pencarian !== '') {
+            $digitCari = preg_replace('/[^0-9]/', '', $pencarian) ?: '';
+            $waAlternatif = $digitCari !== '' && str_starts_with($digitCari, '0')
+                ? '62'.substr($digitCari, 1)
+                : null;
+
+            $query->where(static function ($sub) use ($pencarian, $waAlternatif): void {
+                $sub->where('nama_tamu', 'like', "%{$pencarian}%")
+                    ->orWhere('nomor_wa', 'like', "%{$pencarian}%")
+                    ->orWhereHas('kategori', static function ($q) use ($pencarian): void {
+                        $q->where('nama', 'like', "%{$pencarian}%");
+                    });
+
+                if ($waAlternatif !== null && strlen($waAlternatif) >= 4) {
+                    $sub->orWhere('nomor_wa', 'like', "%{$waAlternatif}%");
+                }
+            });
+        }
+
+        match ($filter) {
+            'belum_dikirim' => $query->whereNull('dikirim_pada'),
+            'sudah_dikirim' => $query->whereNotNull('dikirim_pada'),
+            'sudah_dibuka' => $query->whereNotNull('dibuka_pada'),
+            'belum_dibuka' => $query->whereNull('dibuka_pada'),
+            'ada_wa' => $query->whereNotNull('nomor_wa')->where('nomor_wa', '!=', ''),
+            'tanpa_wa' => $query->where(static fn ($q) => $q->whereNull('nomor_wa')->orWhere('nomor_wa', '')),
+            default => null,
+        };
+
+        if ($kategori === 'tanpa') {
+            $query->whereNull('kategori_tamu_id');
+        } elseif ($kategori !== 'semua' && ctype_digit($kategori)) {
+            $query->where('kategori_tamu_id', (int) $kategori);
+        }
+
+        match ($urutan) {
+            'nama_az', 'nama_asc' => $query->orderBy('nama_tamu')->orderBy('id'),
+            'nama_za', 'nama_desc' => $query->orderByDesc('nama_tamu')->orderByDesc('id'),
+            'sering_dibuka' => $query->orderByDesc('jumlah_dibuka')->orderByDesc('id'),
+            default => $query->latest()->orderByDesc('id'),
+        };
+
+        $paginasi = $query->paginate($perHalaman, ['*'], 'page', $halaman);
+
+        $items = $paginasi->getCollection()->map(static function (TamuUndangan $tamu) use ($undangan): array {
+            return [
+                'id' => (int) $tamu->id,
+                'kode_tamu' => (string) $tamu->kode_tamu,
+                'nama_tamu' => (string) $tamu->nama_tamu,
+                'nomor_wa' => $tamu->nomor_wa,
+                'kategori_tamu_id' => $tamu->kategori_tamu_id !== null ? (int) $tamu->kategori_tamu_id : null,
+                'sudah_dikirim' => $tamu->sudahDikirim(),
+                'dikirim_pada_label' => $tamu->dikirim_pada
+                    ? $tamu->dikirim_pada->locale('id')->translatedFormat('d M, H:i')
+                    : null,
+                'sudah_dibuka' => $tamu->sudahDibuka(),
+                'dibuka_pada_label' => $tamu->dibuka_pada
+                    ? $tamu->dibuka_pada->locale('id')->translatedFormat('d M, H:i')
+                    : null,
+                'terakhir_dibuka_label' => $tamu->terakhir_dibuka_pada
+                    ? $tamu->terakhir_dibuka_pada->locale('id')->translatedFormat('d M, H:i')
+                    : null,
+                'jumlah_dibuka' => (int) $tamu->jumlah_dibuka,
+                'url_status_kirim' => route('dashboard.tamu.status-kirim', [$undangan, $tamu]),
+                'url_perbarui' => route('dashboard.tamu.perbarui', [$undangan, $tamu]),
+                'url_hapus' => route('dashboard.tamu.hapus', [$undangan, $tamu]),
+                'tersalin' => false,
+                'sedang_proses_kirim' => false,
+            ];
+        })->values()->all();
+
+        [$statServer, $hitungPerKategori] = $this->hitungStatistikTamu($undangan);
+
+        return response()->json([
+            'ok' => true,
+            'items' => $items,
+            'meta' => [
+                'page' => $paginasi->currentPage(),
+                'last_page' => $paginasi->lastPage(),
+                'per_page' => $paginasi->perPage(),
+                'total' => $paginasi->total(),
+                'from' => $paginasi->firstItem() ?? 0,
+                'to' => $paginasi->lastItem() ?? 0,
+            ],
+            'stat' => $statServer,
+            'hitungPerKategori' => $hitungPerKategori,
+        ]);
+    }
+
+    /**
+     * @return array{
+     *     0: array{total: int, sudahDikirim: int, belumDikirim: int, sudahDibuka: int, adaWa: int, persenKirim: int, persenBuka: int},
+     *     1: array<string, int>
+     * }
+     */
+    private function hitungStatistikTamu(Undangan $undangan): array
+    {
+        $ringkas = DB::table('tamu_undangan')
+            ->where('undangan_id', $undangan->id)
+            ->selectRaw(
+                'COUNT(*) as total, '
+                .'SUM(CASE WHEN dikirim_pada IS NOT NULL THEN 1 ELSE 0 END) as dikirim, '
+                .'SUM(CASE WHEN dibuka_pada IS NOT NULL THEN 1 ELSE 0 END) as dibuka, '
+                .'SUM(CASE WHEN nomor_wa IS NOT NULL AND nomor_wa != ? THEN 1 ELSE 0 END) as ada_wa',
+                ['']
+            )
+            ->first();
+
+        $total = (int) ($ringkas->total ?? 0);
+        $dikirim = (int) ($ringkas->dikirim ?? 0);
+        $dibuka = (int) ($ringkas->dibuka ?? 0);
+        $adaWa = (int) ($ringkas->ada_wa ?? 0);
+
+        $stat = [
+            'total' => $total,
+            'sudahDikirim' => $dikirim,
+            'belumDikirim' => max(0, $total - $dikirim),
+            'sudahDibuka' => $dibuka,
+            'adaWa' => $adaWa,
+            'persenKirim' => $total > 0 ? (int) round(($dikirim / $total) * 100) : 0,
+            'persenBuka' => $total > 0 ? (int) round(($dibuka / $total) * 100) : 0,
+        ];
+
+        $perKategori = DB::table('tamu_undangan')
+            ->where('undangan_id', $undangan->id)
+            ->select('kategori_tamu_id', DB::raw('COUNT(*) as jumlah'))
+            ->groupBy('kategori_tamu_id')
+            ->get();
+
+        $hitungPerKategori = ['tanpa' => 0];
+        foreach ($perKategori as $baris) {
+            if ($baris->kategori_tamu_id === null) {
+                $hitungPerKategori['tanpa'] = (int) $baris->jumlah;
+            } else {
+                $hitungPerKategori[(string) $baris->kategori_tamu_id] = (int) $baris->jumlah;
+            }
+        }
+
+        return [$stat, $hitungPerKategori];
     }
 
     public function rsvpUndangan(Request $request, Undangan $undangan): View|RedirectResponse
@@ -151,22 +396,52 @@ class DashboardUndanganController extends Controller
             return $terkunci;
         }
 
-        $undangan->load(['tema', 'daftarTamu', 'bukuTamu', 'transaksi']);
+        $undangan->load(['tema', 'transaksi'])->loadCount(['daftarTamu', 'bukuTamu']);
+
+        $statusFilter = (string) $request->query('status', 'semua');
+        $pencarian = trim((string) $request->query('q', ''));
+
+        $agregatRsvp = DB::table('buku_tamu')
+            ->where('undangan_id', $undangan->id)
+            ->selectRaw(
+                'SUM(CASE WHEN status_kehadiran = ? THEN 1 ELSE 0 END) as hadir, '
+                .'SUM(CASE WHEN status_kehadiran = ? THEN 1 ELSE 0 END) as tidak_hadir, '
+                .'SUM(CASE WHEN status_kehadiran = ? THEN 1 ELSE 0 END) as ragu, '
+                .'COALESCE(SUM(CASE WHEN status_kehadiran = ? THEN jumlah_tamu ELSE 0 END), 0) as total_orang_hadir',
+                ['hadir', 'tidak_hadir', 'ragu', 'hadir']
+            )
+            ->first();
 
         $rekapRsvp = [
-            'hadir' => $undangan->bukuTamu->where('status_kehadiran', 'hadir')->count(),
-            'tidak_hadir' => $undangan->bukuTamu->where('status_kehadiran', 'tidak_hadir')->count(),
-            'ragu' => $undangan->bukuTamu->where('status_kehadiran', 'ragu')->count(),
-            'total_orang_hadir' => (int) $undangan->bukuTamu->where('status_kehadiran', 'hadir')->sum('jumlah_tamu'),
+            'hadir' => (int) ($agregatRsvp->hadir ?? 0),
+            'tidak_hadir' => (int) ($agregatRsvp->tidak_hadir ?? 0),
+            'ragu' => (int) ($agregatRsvp->ragu ?? 0),
+            'total_orang_hadir' => (int) ($agregatRsvp->total_orang_hadir ?? 0),
         ];
+
+        $queryUcapan = $undangan->bukuTamu();
+        if (in_array($statusFilter, ['hadir', 'tidak_hadir', 'ragu'], true)) {
+            $queryUcapan->where('status_kehadiran', $statusFilter);
+        }
+        if ($pencarian !== '') {
+            $queryUcapan->where(static function ($sub) use ($pencarian): void {
+                $sub->where('nama_tamu', 'like', "%{$pencarian}%")
+                    ->orWhere('ucapan_doa', 'like', "%{$pencarian}%");
+            });
+        }
+
+        $daftarUcapan = $queryUcapan->paginate(50)->withQueryString();
 
         return view('dashboard.rsvp', [
             'undangan' => $undangan,
             'rekapRsvp' => $rekapRsvp,
+            'daftarUcapan' => $daftarUcapan,
+            'statusFilter' => $statusFilter,
+            'pencarian' => $pencarian,
         ]);
     }
 
-    private function responsJikaTamuRsvpTerkunci(Request $request, Undangan $undangan): RedirectResponse|JsonResponse|null
+    private function responsJikaTamuRsvpTerkunci(Request $request, Undangan $undangan, bool $paksaJson = false): RedirectResponse|JsonResponse|null
     {
         if ($undangan->sudahAktifPublik()) {
             return null;
@@ -178,7 +453,7 @@ class DashboardUndanganController extends Controller
                 ? 'Bukti pembayaran sedang diverifikasi Admin. Menu Tamu & RSVP otomatis terbuka setelah aktivasi selesai.'
                 : 'Menu Tamu & RSVP dikunci sebelum pembayaran & aktivasi undangan selesai.');
 
-        if ($request->expectsJson()) {
+        if ($paksaJson || $request->expectsJson()) {
             return response()->json([
                 'ok' => false,
                 'pesan' => $pesan,
@@ -192,12 +467,13 @@ class DashboardUndanganController extends Controller
 
     public function katalog(Request $request): View
     {
-        $daftarTema = Tema::where('aktif', true)->orderBy('id')->get();
+        $daftarTema = Tema::daftarAktifTercache();
         $ringkasanKategori = Tema::ringkasanKategori($daftarTema);
         $daftarUndanganSaya = $request->user()
             ->undangan()
             ->with(['tema', 'transaksi'])
             ->latest()
+            ->limit(100)
             ->get();
 
         $idPrepilih = (int) ($request->old('tema_id') ?: $request->query('pakai') ?: $request->query('tema', 0));
@@ -249,7 +525,12 @@ class DashboardUndanganController extends Controller
             abort(404);
         }
 
-        $undangan->load(['daftarAcara', 'daftarGaleri', 'daftarAmplop', 'bukuTamu']);
+        $undangan->load([
+            'daftarAcara',
+            'daftarGaleri',
+            'daftarAmplop',
+            'bukuTamu' => static fn ($q) => $q->limit(15),
+        ])->loadCount('bukuTamu');
 
         $pratinjau = clone $undangan;
         $pratinjau->tema_id = $tema->id;
@@ -263,6 +544,8 @@ class DashboardUndanganController extends Controller
             'modeDemo' => false,
             'modePratinjau' => false,
             'modePratinjauIframe' => true,
+            'totalBukuTamu' => (int) $undangan->buku_tamu_count,
+            'adaLebihBanyakUcapan' => false,
         ]);
     }
 
@@ -270,7 +553,13 @@ class DashboardUndanganController extends Controller
     {
         Gate::authorize('kelola', $undangan);
 
-        $undangan->load(['tema', 'daftarAcara', 'daftarGaleri', 'daftarAmplop', 'bukuTamu']);
+        $undangan->load([
+            'tema',
+            'daftarAcara',
+            'daftarGaleri',
+            'daftarAmplop',
+            'bukuTamu' => static fn ($q) => $q->limit(15),
+        ])->loadCount('bukuTamu');
 
         $pratinjau = clone $undangan;
         $pengaturan = array_replace_recursive(Undangan::pengaturanBawaan(), $pratinjau->pengaturan ?? []);
@@ -314,96 +603,53 @@ class DashboardUndanganController extends Controller
         }
 
         if (is_array($request->input('fitur_aktif'))) {
+            $fiturMasuk = $request->input('fitur_aktif', []);
             foreach (Undangan::KUNCI_FITUR_AKTIF as $kunciFitur) {
-                if (array_key_exists($kunciFitur, $request->input('fitur_aktif', []))) {
-                    $pengaturan['fitur_aktif'][$kunciFitur] = (bool) $request->input("fitur_aktif.{$kunciFitur}");
+                if (array_key_exists($kunciFitur, $fiturMasuk)) {
+                    $pengaturan['fitur_aktif'][$kunciFitur] = (bool) $fiturMasuk[$kunciFitur];
                 }
             }
-            if (array_key_exists('live_streaming', $request->input('fitur_aktif', []))) {
-                $pengaturan['live_streaming']['aktif'] = (bool) $request->input('fitur_aktif.live_streaming');
+            if (array_key_exists('live_streaming', $fiturMasuk)) {
+                $pengaturan['live_streaming']['aktif'] = (bool) $fiturMasuk['live_streaming'];
             }
         }
 
         if (is_array($request->input('teks'))) {
-            $kunciTeksDiizinkan = [
-                'sampul_judul', 'sampul_tombol', 'sampul_sapaan', 'sampul_catatan',
-                'judul_mempelai', 'pengantar_mempelai', 'label_pria', 'label_wanita',
-                'judul_hitung_mundur', 'pengantar_hitung_mundur', 'judul_acara',
-                'judul_cerita', 'judul_galeri', 'judul_amplop', 'pengantar_amplop',
-                'judul_buku_tamu', 'doa_judul', 'doa_arab', 'doa_latin', 'doa_isi',
-                'judul_turut_mengundang', 'judul_penutup', 'ucapan_penutup', 'label_penutup',
-            ];
-            $teksBawaanTema = $pratinjau->teksBawaanTema();
-            $teksTersimpan = (array) ($pengaturan['teks'] ?? []);
-            foreach ($kunciTeksDiizinkan as $kunciTeks) {
-                if (array_key_exists($kunciTeks, $request->input('teks', []))) {
-                    $nilaiBaru = Str::limit(trim((string) $request->input("teks.{$kunciTeks}", '')), 1000, '');
-                    $bawaanKunci = $teksBawaanTema[$kunciTeks] ?? null;
-                    $teksTersimpan[$kunciTeks] = ($bawaanKunci !== null && $nilaiBaru === $bawaanKunci)
-                        ? ''
-                        : $nilaiBaru;
-                }
-            }
-            if ($request->boolean('doa_disertakan')) {
-                $doaBawaan = [
-                    'doa_judul' => 'Doa Untuk Pengantin',
-                    'doa_arab' => 'بَارَكَ اللّٰهُ لَكَ وَبَارَكَ عَلَيْكَ وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ',
-                    'doa_latin' => 'Baarakallahu laka wa baaraka ‘alaika wa jama‘a bainakuma fii khair.',
-                    'doa_isi' => 'Semoga Allah memberkahimu di waktu bahagia dan memberkahimu di waktu susah, serta semoga Allah mempersatukan kalian berdua dalam kebaikan. (HR. Abu Daud)',
-                ];
-                $doaBerubah = false;
-                foreach ($doaBawaan as $kunciDoa => $nilaiBawaanDoa) {
-                    if (array_key_exists($kunciDoa, $request->input('teks', []))
-                        && trim((string) ($teksTersimpan[$kunciDoa] ?? '')) !== $nilaiBawaanDoa) {
-                        $doaBerubah = true;
-                        break;
-                    }
-                }
-                if ($doaBerubah || ! empty($teksTersimpan['doa_kustom'])) {
-                    $teksTersimpan['doa_kustom'] = true;
-                }
-            }
-            $pengaturan['teks'] = $teksTersimpan;
+            $pengaturan['teks'] = $this->sanitasi->gabungkanTeksKustom(
+                $pratinjau,
+                (array) ($pengaturan['teks'] ?? []),
+                $request->input('teks', []),
+                $request->boolean('doa_disertakan')
+            );
         }
 
         if ($request->has('instagram_pria') || $request->has('instagram_wanita')) {
-            $pengaturan['sosial_media'] = [
-                'instagram_pria' => Undangan::bersihkanUsernameInstagram((string) $request->input('instagram_pria', data_get($pengaturan, 'sosial_media.instagram_pria', ''))),
-                'instagram_wanita' => Undangan::bersihkanUsernameInstagram((string) $request->input('instagram_wanita', data_get($pengaturan, 'sosial_media.instagram_wanita', ''))),
-            ];
+            $pengaturan['sosial_media'] = $this->sanitasi->sanitasiSosialMedia(
+                (string) $request->input('instagram_pria', data_get($pengaturan, 'sosial_media.instagram_pria', '')),
+                (string) $request->input('instagram_wanita', data_get($pengaturan, 'sosial_media.instagram_wanita', ''))
+            );
         }
 
         if ($request->has('hashtag')) {
-            $hashtagBersih = ltrim(trim((string) $request->input('hashtag', '')), '# ');
-            $pengaturan['hashtag'] = $hashtagBersih !== '' ? '#'.Str::limit($hashtagBersih, 79, '') : '';
+            $pengaturan['hashtag'] = $this->sanitasi->sanitasiHashtag((string) $request->input('hashtag', ''));
         }
 
         if ($request->has('dress_code_catatan') || $request->has('dress_code_warna')) {
-            $warnaBersih = [];
-            foreach ((array) $request->input('dress_code_warna', []) as $hex) {
-                $kode = strtoupper(trim((string) $hex));
-                if (preg_match('/^#[0-9A-F]{6}$/', $kode) === 1 && ! in_array($kode, $warnaBersih, true)) {
-                    $warnaBersih[] = $kode;
-                }
-                if (count($warnaBersih) >= 5) {
-                    break;
-                }
-            }
-            $pengaturan['dress_code'] = [
-                'catatan' => Str::limit(trim((string) $request->input('dress_code_catatan', '')), 300, ''),
-                'warna' => $warnaBersih,
-            ];
+            $pengaturan['dress_code'] = $this->sanitasi->sanitasiDressCode(
+                (string) $request->input('dress_code_catatan', ''),
+                (array) $request->input('dress_code_warna', [])
+            );
         }
 
         if ($request->has('live_aktif') || $request->has('live_platform') || $request->has('live_link')) {
             $liveAktifPratinjau = $request->has('live_aktif')
                 ? $request->boolean('live_aktif')
                 : (bool) data_get($pengaturan, 'fitur_aktif.live_streaming', data_get($pengaturan, 'live_streaming.aktif', false));
-            $pengaturan['live_streaming'] = [
-                'aktif' => $liveAktifPratinjau,
-                'platform' => Str::limit(trim((string) $request->input('live_platform', 'Instagram / YouTube')), 100, ''),
-                'link' => Str::limit(trim((string) $request->input('live_link', '')), 500, ''),
-            ];
+            $pengaturan['live_streaming'] = $this->sanitasi->sanitasiLiveStreaming(
+                $liveAktifPratinjau,
+                (string) $request->input('live_platform', 'Instagram / YouTube'),
+                (string) $request->input('live_link', '')
+            );
             $pengaturan['fitur_aktif']['live_streaming'] = $liveAktifPratinjau;
         }
 
@@ -412,48 +658,14 @@ class DashboardUndanganController extends Controller
         }
 
         if ($request->has('turut_mengundang_wanita') || $request->has('turut_mengundang_pria')) {
-            $pengaturan['turut_mengundang'] = [
-                'pihak_wanita' => Str::limit(trim((string) $request->input('turut_mengundang_wanita', '')), 1500, ''),
-                'pihak_pria' => Str::limit(trim((string) $request->input('turut_mengundang_pria', '')), 1500, ''),
-            ];
+            $pengaturan['turut_mengundang'] = $this->sanitasi->sanitasiTurutMengundang(
+                (string) $request->input('turut_mengundang_wanita', ''),
+                (string) $request->input('turut_mengundang_pria', '')
+            );
         }
 
         if (is_array($request->input('cerita_cinta'))) {
-            $fotoCeritaLama = collect((array) data_get($pengaturan, 'cerita_cinta', []))
-                ->pluck('foto')
-                ->filter(static fn ($path): bool => is_string($path) && $path !== '')
-                ->all();
-            $ceritaBersih = [];
-            foreach ((array) $request->input('cerita_cinta', []) as $item) {
-                if (! is_array($item)) {
-                    continue;
-                }
-                $judul = Str::limit(trim((string) ($item['judul'] ?? '')), 100, '');
-                $tanggal = Str::limit(trim((string) ($item['tanggal'] ?? '')), 50, '');
-                $cerita = Str::limit(trim((string) ($item['cerita'] ?? '')), 1000, '');
-                $fotoPath = trim((string) ($item['foto'] ?? ''));
-                $fotoUrlBlob = trim((string) ($item['foto_url'] ?? ''));
-                $hapusFoto = ! empty($item['hapus_foto']);
-
-                if ($hapusFoto) {
-                    $fotoFinal = '';
-                } elseif (preg_match('/^blob:https?:\/\/[^\s"\'<>]+$/', $fotoUrlBlob) === 1) {
-                    $fotoFinal = $fotoUrlBlob;
-                } elseif ($fotoPath !== '' && in_array($fotoPath, $fotoCeritaLama, true)) {
-                    $fotoFinal = $fotoPath;
-                } else {
-                    $fotoFinal = '';
-                }
-
-                if ($judul !== '' || $cerita !== '' || $fotoFinal !== '') {
-                    $entri = ['judul' => $judul, 'tanggal' => $tanggal, 'cerita' => $cerita];
-                    if ($fotoFinal !== '') {
-                        $entri['foto'] = $fotoFinal;
-                    }
-                    $ceritaBersih[] = $entri;
-                }
-            }
-            $pengaturan['cerita_cinta'] = $ceritaBersih;
+            $pengaturan['cerita_cinta'] = $this->sanitasi->sanitasiCeritaPratinjau($request, $pengaturan);
         }
 
         $fotoLive = (array) $request->input('foto_live', []);
@@ -547,7 +759,7 @@ class DashboardUndanganController extends Controller
         }
 
         $fokusBagian = (string) $request->input('fokus_bagian', '');
-        if (! in_array($fokusBagian, ['tema', 'ayat', 'mempelai', 'hitung_mundur', 'acara', 'dress_code', 'live_streaming', 'cerita', 'galeri', 'amplop', 'buku_tamu', 'doa_pengantin', 'turut_mengundang', 'penutup'], true)) {
+        if (! in_array($fokusBagian, SanitasiPengaturanUndangan::FOKUS_BAGIAN_VALID, true)) {
             $fokusBagian = '';
         }
 
@@ -559,6 +771,8 @@ class DashboardUndanganController extends Controller
             'modeDemo' => false,
             'modePratinjau' => ! $pratinjau->status_publikasi,
             'modePratinjauIframe' => true,
+            'totalBukuTamu' => (int) $undangan->buku_tamu_count,
+            'adaLebihBanyakUcapan' => false,
             'livePreviewState' => [
                 'bukaSampul' => $request->boolean('buka_sampul'),
                 'scrollY' => max(0, (int) $request->input('scroll_y', 0)),
@@ -572,7 +786,7 @@ class DashboardUndanganController extends Controller
         Gate::authorize('kelola', $undangan);
 
         $tabKembali = (string) $request->input('tab_kembali', 'tema');
-        if (! in_array($tabKembali, ['', 'tema', 'ayat', 'mempelai', 'hitung_mundur', 'acara', 'dress_code', 'live_streaming', 'cerita', 'galeri', 'amplop', 'buku_tamu', 'doa_pengantin', 'turut_mengundang', 'penutup', 'aktivasi'], true)) {
+        if ($tabKembali !== '' && ! in_array($tabKembali, SanitasiPengaturanUndangan::TAB_EDITOR_VALID, true)) {
             $tabKembali = 'tema';
         }
 
@@ -605,17 +819,11 @@ class DashboardUndanganController extends Controller
     {
         $pengguna = $request->user();
         $totalUndangan = $pengguna->undangan()->count();
-        $totalUndanganAktif = $pengguna->undangan()
-            ->where('status_publikasi', true)
-            ->where(function ($query): void {
-                $query->whereNull('berlaku_sampai')
-                    ->orWhere('berlaku_sampai', '>', now());
-            })
-            ->count();
+        $totalUndanganAktif = $pengguna->undangan()->aktifPublik()->count();
 
         $totalTransaksi = $pengguna->transaksi()->count();
         $riwayatTransaksi = $pengguna->transaksi()
-            ->with(['undangan', 'tema', 'promo'])
+            ->with(['undangan:id,slug,nama_panggilan_pria,nama_panggilan_wanita', 'tema:id,nama_tema', 'promo:id,kode'])
             ->take(5)
             ->get();
 
@@ -650,12 +858,18 @@ class DashboardUndanganController extends Controller
             }
 
             $pengguna->update([
-                'kata_sandi' => Hash::make($tervalidasi['kata_sandi_baru']),
+                'kata_sandi' => $tervalidasi['kata_sandi_baru'],
             ]);
+
+            $request->session()->regenerate();
 
             return redirect()
                 ->route('dashboard.profil.tampil')
                 ->with('sukses', 'Kata sandi akun berhasil diperbarui.');
+        }
+
+        if ($request->has('email')) {
+            $request->merge(['email' => strtolower(trim((string) $request->input('email')))]);
         }
 
         $tervalidasi = $request->validate([
@@ -670,7 +884,7 @@ class DashboardUndanganController extends Controller
         ]);
 
         $pengguna->update([
-            'nama' => $tervalidasi['nama'],
+            'nama' => trim($tervalidasi['nama']),
             'email' => $tervalidasi['email'],
             'nomor_wa' => Pengguna::normalisasiNomorWa($tervalidasi['nomor_wa'] ?? null),
         ]);
@@ -683,7 +897,7 @@ class DashboardUndanganController extends Controller
     public function simpanUndanganBaru(Request $request): RedirectResponse
     {
         $tervalidasi = $request->validate([
-            'tema_id' => ['required', 'exists:tema,id'],
+            'tema_id' => ['required', 'integer', Rule::exists('tema', 'id')->where('aktif', true)],
             'slug' => ['required', 'string', 'max:100'],
             'nama_panggilan_pria' => ['required', 'string', 'max:80'],
             'nama_lengkap_pria' => ['required', 'string', 'max:150'],
@@ -691,12 +905,13 @@ class DashboardUndanganController extends Controller
             'nama_lengkap_wanita' => ['required', 'string', 'max:150'],
         ], [
             'tema_id.required' => 'Tema wajib dipilih.',
+            'tema_id.exists' => 'Tema tidak valid atau sedang tidak aktif.',
             'slug.required' => 'Slug link undangan wajib diisi.',
         ]);
 
         $slug = Str::slug($tervalidasi['slug']);
 
-        if ($slug === '' || in_array($slug, self::SLUG_TERCADANG, true)) {
+        if ($slug === '' || Undangan::adalahSlugTercadang($slug)) {
             return back()->withErrors(['slug' => 'Nama link tidak valid atau merupakan kata yang dicadangkan sistem.'])->withInput();
         }
 
@@ -710,10 +925,10 @@ class DashboardUndanganController extends Controller
             'pengguna_id' => $request->user()->id,
             'tema_id' => $temaDipilih->id,
             'slug' => $slug,
-            'nama_panggilan_pria' => $tervalidasi['nama_panggilan_pria'],
-            'nama_lengkap_pria' => $tervalidasi['nama_lengkap_pria'],
-            'nama_panggilan_wanita' => $tervalidasi['nama_panggilan_wanita'],
-            'nama_lengkap_wanita' => $tervalidasi['nama_lengkap_wanita'],
+            'nama_panggilan_pria' => trim($tervalidasi['nama_panggilan_pria']),
+            'nama_lengkap_pria' => trim($tervalidasi['nama_lengkap_pria']),
+            'nama_panggilan_wanita' => trim($tervalidasi['nama_panggilan_wanita']),
+            'nama_lengkap_wanita' => trim($tervalidasi['nama_lengkap_wanita']),
             'musik_latar' => Tema::musikBawaanUntukSlug($temaDipilih->slug),
             'pengaturan' => Undangan::pengaturanBawaan(),
             'status_publikasi' => false,
@@ -731,66 +946,38 @@ class DashboardUndanganController extends Controller
     ): RedirectResponse {
         Gate::authorize('hapus', $undangan);
 
-        if (! $undangan->bolehDihapusClient()) {
+        $hasil = DB::transaction(static function () use ($undangan, $pengolahGambar): ?array {
+            /** @var Undangan|null $terkunci */
+            $terkunci = Undangan::with(['daftarGaleri', 'transaksi'])
+                ->lockForUpdate()
+                ->find($undangan->id);
+
+            if ($terkunci === null || ! $terkunci->bolehDihapusClient()) {
+                return null;
+            }
+
+            $slugDihapus = $terkunci->slug;
+            $aset = $pengolahGambar->kumpulkanJalurAsetUndangan($terkunci);
+            $terkunci->delete();
+
+            return [
+                'slug' => $slugDihapus,
+                'aset' => $aset,
+            ];
+        });
+
+        if ($hasil === null) {
             return back()->withErrors([
                 'undangan' => 'Undangan yang sudah aktif atau sedang diverifikasi tidak dapat dihapus.',
             ]);
         }
 
-        $undangan->loadMissing(['daftarGaleri', 'transaksi']);
-
-        $slugDihapus = $undangan->slug;
-        $undanganId = $undangan->id;
-        $fotoPria = $undangan->foto_pria;
-        $fotoWanita = $undangan->foto_wanita;
-        $fotoSampul = data_get($undangan->pengaturan, 'foto_sampul');
-        $fotoPembuka = data_get($undangan->pengaturan, 'foto_pembuka');
-        $fotoHitungMundurList = $undangan->daftarPathFotoHitungMundur();
-        $fotoPenutup = data_get($undangan->pengaturan, 'foto_penutup');
-        $fotoLatar = data_get($undangan->pengaturan, 'foto_latar_tema');
-        $musikKustom = data_get($undangan->pengaturan, 'musik_kustom.path');
-        $fotoCerita = collect((array) data_get($undangan->pengaturan, 'cerita_cinta', []))
-            ->pluck('foto')
-            ->filter(static fn ($path): bool => is_string($path) && $path !== '')
-            ->all();
-        $jalurGaleri = $undangan->daftarGaleri->pluck('lokasi_foto')->filter()->all();
-        $jalurBuktiTransaksi = $undangan->transaksi->pluck('bukti_pembayaran')->filter()->all();
-
-        $undangan->delete();
-
-        $pengolahGambar->hapusBerkasJikaAda($fotoPria);
-        $pengolahGambar->hapusBerkasJikaAda($fotoWanita);
-        foreach ([$fotoSampul, $fotoPembuka, $fotoPenutup, $fotoLatar, ...$fotoHitungMundurList, ...$fotoCerita] as $jalurTambahan) {
-            if (is_string($jalurTambahan)) {
-                $pengolahGambar->hapusBerkasJikaAda($jalurTambahan);
-            }
-        }
-
-        foreach ($jalurGaleri as $jalurFoto) {
-            $pengolahGambar->hapusBerkasJikaAda($jalurFoto);
-        }
-
-        foreach ($jalurBuktiTransaksi as $jalurBukti) {
-            if (Storage::disk('public')->exists($jalurBukti)) {
-                Storage::disk('public')->delete($jalurBukti);
-            }
-        }
-
-        if (is_string($musikKustom) && str_starts_with($musikKustom, 'storage/')) {
-            $relatifMusik = substr($musikKustom, 8);
-            if ($relatifMusik !== '' && Storage::disk('public')->exists($relatifMusik)) {
-                Storage::disk('public')->delete($relatifMusik);
-            }
-        }
-
-        $direktoriUndangan = "undangan/{$undanganId}";
-        if (Storage::disk('public')->exists($direktoriUndangan)) {
-            Storage::disk('public')->deleteDirectory($direktoriUndangan);
-        }
+        Cache::forget(Transaksi::CACHE_ANTREAN_KEY);
+        $pengolahGambar->hapusKumpulanAsetUndangan($hasil['aset']);
 
         return redirect()
             ->route('dashboard.index')
-            ->with('sukses', "Draft undangan sesitemu.id/{$slugDihapus} berhasil dihapus.");
+            ->with('sukses', "Draft undangan sesitemu.id/{$hasil['slug']} berhasil dihapus.");
     }
 
     public function kelola(Request $request, Undangan $undangan): View|RedirectResponse
@@ -820,14 +1007,21 @@ class DashboardUndanganController extends Controller
             };
         }
 
-        if ($tabAktif !== '' && ! in_array($tabAktif, ['tema', 'ayat', 'mempelai', 'hitung_mundur', 'acara', 'dress_code', 'live_streaming', 'cerita', 'galeri', 'amplop', 'buku_tamu', 'doa_pengantin', 'turut_mengundang', 'penutup', 'aktivasi'], true)) {
+        if ($tabAktif !== '' && ! in_array($tabAktif, SanitasiPengaturanUndangan::TAB_EDITOR_VALID, true)) {
             $tabAktif = '';
         }
 
-        $undangan->load(['tema', 'daftarAcara', 'daftarGaleri', 'daftarAmplop', 'bukuTamu', 'daftarTamu', 'transaksi.tema', 'transaksi.promo']);
+        $undangan->load([
+            'tema',
+            'daftarAcara',
+            'daftarGaleri',
+            'daftarAmplop',
+            'transaksi.tema',
+            'transaksi.promo',
+        ])->loadCount(['bukuTamu', 'daftarTamu']);
 
-        $daftarTema = Tema::where('aktif', true)->orderBy('id')->get();
-        $daftarMusik = $this->ambilDaftarMusik();
+        $daftarTema = Tema::daftarAktifTercache();
+        $daftarMusik = $this->sanitasi->ambilDaftarMusikTersedia();
 
         return view('dashboard.kelola', [
             'undangan' => $undangan,
@@ -851,7 +1045,6 @@ class DashboardUndanganController extends Controller
         Gate::authorize('kelola', $undangan);
 
         $bagian = (string) $request->input('bagian', 'semua');
-        $pengaturan = array_replace_recursive(Undangan::pengaturanBawaan(), $undangan->pengaturan ?? []);
 
         if ($bagian === 'fitur') {
             $tervalidasiFitur = $request->validate([
@@ -884,73 +1077,18 @@ class DashboardUndanganController extends Controller
             return back()->with('sukses', 'Status fitur undangan berhasil diperbarui.');
         }
 
+        // Tahap 1: Validasi seluruh bagian yang relevan terlebih dahulu SEBELUM menyentuh disk / database
+        $aturanGambar = ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120', BerkasUnggahanAman::gambar(5120)];
+        $aturanValidasi = [];
+        $pesanValidasi = [];
+
         if ($request->has('teks') && is_array($request->input('teks'))) {
-            $request->validate([
-                'teks' => ['array'],
-                'teks.*' => ['nullable', 'string', 'max:1000'],
-            ]);
-            $kunciTeksDiizinkan = [
-                'sampul_judul',
-                'sampul_tombol',
-                'sampul_sapaan',
-                'sampul_catatan',
-                'judul_mempelai',
-                'pengantar_mempelai',
-                'label_pria',
-                'label_wanita',
-                'judul_hitung_mundur',
-                'pengantar_hitung_mundur',
-                'judul_acara',
-                'judul_cerita',
-                'judul_galeri',
-                'judul_amplop',
-                'pengantar_amplop',
-                'judul_buku_tamu',
-                'doa_judul',
-                'doa_arab',
-                'doa_latin',
-                'doa_isi',
-                'judul_turut_mengundang',
-                'judul_penutup',
-                'ucapan_penutup',
-                'label_penutup',
-            ];
-            $undangan->loadMissing('tema');
-            $teksBawaanTema = $undangan->teksBawaanTema();
-            $teksTersimpan = (array) ($pengaturan['teks'] ?? []);
-            foreach ($kunciTeksDiizinkan as $kunciTeks) {
-                if (array_key_exists($kunciTeks, $request->input('teks', []))) {
-                    $nilaiBaru = trim((string) $request->input("teks.{$kunciTeks}", ''));
-                    $bawaanKunci = $teksBawaanTema[$kunciTeks] ?? null;
-                    $teksTersimpan[$kunciTeks] = ($bawaanKunci !== null && $nilaiBaru === $bawaanKunci)
-                        ? ''
-                        : $nilaiBaru;
-                }
-            }
-            if ($request->boolean('doa_disertakan')) {
-                $doaBawaan = [
-                    'doa_judul' => 'Doa Untuk Pengantin',
-                    'doa_arab' => 'بَارَكَ اللّٰهُ لَكَ وَبَارَكَ عَلَيْكَ وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ',
-                    'doa_latin' => 'Baarakallahu laka wa baaraka ‘alaika wa jama‘a bainakuma fii khair.',
-                    'doa_isi' => 'Semoga Allah memberkahimu di waktu bahagia dan memberkahimu di waktu susah, serta semoga Allah mempersatukan kalian berdua dalam kebaikan. (HR. Abu Daud)',
-                ];
-                $doaBerubah = false;
-                foreach ($doaBawaan as $kunciDoa => $nilaiBawaanDoa) {
-                    if (array_key_exists($kunciDoa, $request->input('teks', []))
-                        && trim((string) ($teksTersimpan[$kunciDoa] ?? '')) !== $nilaiBawaanDoa) {
-                        $doaBerubah = true;
-                        break;
-                    }
-                }
-                if ($doaBerubah || ! empty($teksTersimpan['doa_kustom'])) {
-                    $teksTersimpan['doa_kustom'] = true;
-                }
-            }
-            $pengaturan['teks'] = $teksTersimpan;
+            $aturanValidasi['teks'] = ['array'];
+            $aturanValidasi['teks.*'] = ['nullable', 'string', 'max:1000'];
         }
 
         if ($bagian === 'tema' || $bagian === 'semua') {
-            $tervalidasi = $request->validate([
+            $aturanValidasi += [
                 'tema_id' => ['nullable', 'integer', 'exists:tema,id'],
                 'slug' => ['nullable', 'string', 'max:100'],
                 'musik_latar' => ['nullable', 'string', 'max:255'],
@@ -958,204 +1096,34 @@ class DashboardUndanganController extends Controller
                 'file_musik_kustom' => ['nullable', 'file', 'mimes:mp3,wav,ogg,m4a', 'max:15360', BerkasUnggahanAman::musik(15360)],
                 'hapus_musik_kustom' => ['nullable', 'boolean'],
                 'gaya_font' => ['nullable', Rule::in(array_keys(Undangan::GAYA_FONT_TERSEDIA))],
-            ], [
+            ];
+            $pesanValidasi += [
                 'file_musik_kustom.file' => 'Berkas musik kustom tidak valid.',
                 'file_musik_kustom.mimes' => 'Format musik harus MP3, WAV, OGG, atau M4A.',
                 'file_musik_kustom.max' => 'Ukuran file musik maksimal 15 MB.',
-            ]);
-
-            if ($request->filled('slug')) {
-                $slugBaru = Str::slug((string) $tervalidasi['slug']);
-
-                if ($slugBaru !== $undangan->slug) {
-                    if ($undangan->status_publikasi && ! $request->user()->adalahAdmin()) {
-                        if ($request->expectsJson()) {
-                            throw ValidationException::withMessages([
-                                'slug' => 'Slug undangan yang sudah aktif tidak dapat diubah oleh client.',
-                            ]);
-                        }
-
-                        return back()
-                            ->withErrors(['slug' => 'Slug undangan yang sudah aktif tidak dapat diubah oleh client.'])
-                            ->with('tab_aktif', 'tema');
-                    }
-
-                    if ($slugBaru === '' || in_array($slugBaru, self::SLUG_TERCADANG, true)) {
-                        if ($request->expectsJson()) {
-                            throw ValidationException::withMessages([
-                                'slug' => 'Format slug tidak valid atau dicadangkan oleh sistem.',
-                            ]);
-                        }
-
-                        return back()
-                            ->withErrors(['slug' => 'Format slug tidak valid atau dicadangkan oleh sistem.'])
-                            ->with('tab_aktif', 'tema')
-                            ->withInput();
-                    }
-
-                    $request->merge(['slug_normalisasi' => $slugBaru]);
-                    $request->validate([
-                        'slug_normalisasi' => [Rule::unique('undangan', 'slug')->ignore($undangan->id)],
-                    ], [
-                        'slug_normalisasi.unique' => "Link sesitemu.id/{$slugBaru} sudah dipakai pasangan lain.",
-                    ]);
-
-                    $undangan->slug = $slugBaru;
-                }
-            }
-
-            if (isset($tervalidasi['tema_id'])) {
-                $temaBaruId = (int) $tervalidasi['tema_id'];
-
-                if ($temaBaruId !== (int) $undangan->tema_id) {
-                    if (! $undangan->bolehGantiTemaOleh($request->user())) {
-                        $pesanKunciTema = $undangan->alasanTemaTerkunci() ?? 'Tema undangan yang sudah aktif tidak dapat diubah oleh client.';
-                        if ($request->expectsJson()) {
-                            throw ValidationException::withMessages(['tema_id' => $pesanKunciTema]);
-                        }
-
-                        return back()
-                            ->withErrors(['tema_id' => $pesanKunciTema])
-                            ->with('tab_aktif', 'tema');
-                    }
-
-                    if (! Tema::where('id', $temaBaruId)->where('aktif', true)->exists()) {
-                        if ($request->expectsJson()) {
-                            throw ValidationException::withMessages(['tema_id' => 'Tema yang dipilih sedang tidak aktif.']);
-                        }
-
-                        return back()
-                            ->withErrors(['tema_id' => 'Tema yang dipilih sedang tidak aktif.'])
-                            ->with('tab_aktif', 'tema');
-                    }
-
-                    $undangan->tema_id = $temaBaruId;
-                }
-            }
-            $musikKustomLama = is_array($pengaturan['musik_kustom'] ?? null)
-                ? $pengaturan['musik_kustom']
-                : null;
-            $pathKustomLama = is_string($musikKustomLama['path'] ?? null)
-                ? trim($musikKustomLama['path'])
-                : '';
-
-            if ($request->boolean('hapus_musik_kustom')) {
-                if ($pathKustomLama !== '' && str_starts_with($pathKustomLama, 'storage/')) {
-                    Storage::disk('public')->delete(substr($pathKustomLama, 8));
-                }
-                $pengaturan['musik_kustom'] = null;
-                if ($undangan->musik_latar === $pathKustomLama) {
-                    $undangan->musik_latar = null;
-                }
-                $pathKustomLama = '';
-            }
-
-            if ($request->hasFile('file_musik_kustom')) {
-                if ($pathKustomLama !== '' && str_starts_with($pathKustomLama, 'storage/')) {
-                    Storage::disk('public')->delete(substr($pathKustomLama, 8));
-                }
-
-                $fileMusik = $request->file('file_musik_kustom');
-                $extMusikAman = strtolower((string) $fileMusik->getClientOriginalExtension());
-                if (! in_array($extMusikAman, ['mp3', 'wav', 'ogg', 'm4a'], true)) {
-                    $extMusikAman = 'mp3';
-                }
-                $namaAcakMusik = 'musik-'.Str::lower(Str::random(16)).'.'.$extMusikAman;
-                $pathRelatif = $fileMusik->storeAs("undangan/{$undangan->id}/musik", $namaAcakMusik, 'public');
-                $pathPublik = 'storage/'.$pathRelatif;
-                $namaAsli = Str::limit(trim((string) $fileMusik->getClientOriginalName()), 120, '');
-
-                $pengaturan['musik_kustom'] = [
-                    'path' => $pathPublik,
-                    'nama' => $namaAsli !== '' ? $namaAsli : 'Musik Kustom',
-                ];
-                $undangan->musik_latar = $pathPublik;
-            } elseif ($request->input('sumber_musik') === 'kustom') {
-                $pathKustomAktif = is_string(data_get($pengaturan, 'musik_kustom.path'))
-                    ? trim((string) data_get($pengaturan, 'musik_kustom.path'))
-                    : '';
-                $undangan->musik_latar = $pathKustomAktif !== '' ? $pathKustomAktif : null;
-            } elseif ($request->has('musik_latar')) {
-                $undangan->musik_latar = ($tervalidasi['musik_latar'] ?? null) ?: null;
-            }
-
-            if ($bagian === 'tema' || $bagian === 'semua') {
-                if ($bagian === 'tema' || $request->has('gaya_font')) {
-                    $pengaturan['gaya_font'] = $tervalidasi['gaya_font'] ?? ($pengaturan['gaya_font'] ?? 'bawaan');
-                }
-                if ($bagian === 'tema' || $request->has('tanpa_foto')) {
-                    $pengaturan['tanpa_foto'] = $request->boolean('tanpa_foto');
-                }
-                // Pertahankan sakelar fitur bila form tidak mengirim input fitur_*
-                foreach (Undangan::KUNCI_FITUR_AKTIF as $kunciFitur) {
-                    if ($request->has("fitur_{$kunciFitur}")) {
-                        $pengaturan['fitur_aktif'][$kunciFitur] = $request->boolean("fitur_{$kunciFitur}");
-                    }
-                }
-                if ($request->has('fitur_live_streaming')) {
-                    $pengaturan['live_streaming']['aktif'] = $request->boolean('fitur_live_streaming');
-                }
-            }
+            ];
         }
 
         if ($bagian === 'mempelai' || $bagian === 'semua') {
-            $tervalidasiMempelai = $request->validate([
+            $aturanValidasi += [
                 'nama_panggilan_pria' => ['required', 'string', 'max:80'],
                 'nama_lengkap_pria' => ['required', 'string', 'max:150'],
                 'nama_ayah_pria' => ['nullable', 'string', 'max:150'],
                 'nama_ibu_pria' => ['nullable', 'string', 'max:150'],
-                'foto_pria' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120', BerkasUnggahanAman::gambar(5120)],
+                'foto_pria' => $aturanGambar,
                 'nama_panggilan_wanita' => ['required', 'string', 'max:80'],
                 'nama_lengkap_wanita' => ['required', 'string', 'max:150'],
                 'nama_ayah_wanita' => ['nullable', 'string', 'max:150'],
                 'nama_ibu_wanita' => ['nullable', 'string', 'max:150'],
-                'foto_wanita' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120', BerkasUnggahanAman::gambar(5120)],
+                'foto_wanita' => $aturanGambar,
                 'instagram_pria' => ['nullable', 'string', 'max:120'],
                 'instagram_wanita' => ['nullable', 'string', 'max:120'],
                 'kutipan_ayat' => ['nullable', 'string', 'max:2000'],
-            ]);
-
-            $undangan->fill([
-                'nama_panggilan_pria' => $tervalidasiMempelai['nama_panggilan_pria'],
-                'nama_lengkap_pria' => $tervalidasiMempelai['nama_lengkap_pria'],
-                'nama_ayah_pria' => $tervalidasiMempelai['nama_ayah_pria'] ?? null,
-                'nama_ibu_pria' => $tervalidasiMempelai['nama_ibu_pria'] ?? null,
-                'nama_panggilan_wanita' => $tervalidasiMempelai['nama_panggilan_wanita'],
-                'nama_lengkap_wanita' => $tervalidasiMempelai['nama_lengkap_wanita'],
-                'nama_ayah_wanita' => $tervalidasiMempelai['nama_ayah_wanita'] ?? null,
-                'nama_ibu_wanita' => $tervalidasiMempelai['nama_ibu_wanita'] ?? null,
-                'kutipan_ayat' => $tervalidasiMempelai['kutipan_ayat'] ?? null,
-            ]);
-
-            if ($request->hasFile('foto_pria')) {
-                $pengolahGambar->hapusBerkasJikaAda($undangan->foto_pria);
-                $undangan->foto_pria = $pengolahGambar->simpanGambarUndangan(
-                    $request->file('foto_pria'),
-                    $undangan->id,
-                    'mempelai-pria'
-                );
-            }
-
-            if ($request->hasFile('foto_wanita')) {
-                $pengolahGambar->hapusBerkasJikaAda($undangan->foto_wanita);
-                $undangan->foto_wanita = $pengolahGambar->simpanGambarUndangan(
-                    $request->file('foto_wanita'),
-                    $undangan->id,
-                    'mempelai-wanita'
-                );
-            }
-
-            if ($request->has('instagram_pria') || $request->has('instagram_wanita')) {
-                $pengaturan['sosial_media'] = [
-                    'instagram_pria' => Undangan::bersihkanUsernameInstagram((string) $request->input('instagram_pria', data_get($pengaturan, 'sosial_media.instagram_pria', ''))),
-                    'instagram_wanita' => Undangan::bersihkanUsernameInstagram((string) $request->input('instagram_wanita', data_get($pengaturan, 'sosial_media.instagram_wanita', ''))),
-                ];
-            }
+            ];
         }
 
         if (in_array($bagian, ['tema', 'mempelai', 'acara_teks', 'acara_tambahan', 'penutup', 'semua'], true)) {
-            $aturanGambar = ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120', BerkasUnggahanAman::gambar(5120)];
-            $aturanFotoTambahan = [
+            $aturanValidasi += [
                 'foto_sampul' => $aturanGambar,
                 'hapus_foto_sampul' => ['nullable', 'boolean'],
                 'foto_pembuka' => $aturanGambar,
@@ -1172,306 +1140,602 @@ class DashboardUndanganController extends Controller
 
             if ($request->hasFile('foto_hitung_mundur')) {
                 if (is_array($request->file('foto_hitung_mundur'))) {
-                    $aturanFotoTambahan['foto_hitung_mundur'] = ['array', 'max:'.Undangan::MAKS_FOTO_HITUNG_MUNDUR];
-                    $aturanFotoTambahan['foto_hitung_mundur.*'] = ['image', 'mimes:jpg,jpeg,png,webp', 'max:5120', BerkasUnggahanAman::gambar(5120)];
+                    $aturanValidasi['foto_hitung_mundur'] = ['array', 'max:'.Undangan::MAKS_FOTO_HITUNG_MUNDUR];
+                    $aturanValidasi['foto_hitung_mundur.*'] = ['image', 'mimes:jpg,jpeg,png,webp', 'max:5120', BerkasUnggahanAman::gambar(5120)];
                 } else {
-                    $aturanFotoTambahan['foto_hitung_mundur'] = ['image', 'mimes:jpg,jpeg,png,webp', 'max:5120', BerkasUnggahanAman::gambar(5120)];
+                    $aturanValidasi['foto_hitung_mundur'] = ['image', 'mimes:jpg,jpeg,png,webp', 'max:5120', BerkasUnggahanAman::gambar(5120)];
                 }
-            }
-
-            $request->validate($aturanFotoTambahan);
-
-            foreach ([
-                'foto_sampul' => ['hapus' => 'hapus_foto_sampul', 'awalan' => 'foto-sampul'],
-                'foto_pembuka' => ['hapus' => 'hapus_foto_pembuka', 'awalan' => 'foto-pembuka'],
-                'foto_penutup' => ['hapus' => 'hapus_foto_penutup', 'awalan' => 'foto-penutup'],
-            ] as $kunciFoto => $metaFoto) {
-                $fotoLama = data_get($pengaturan, $kunciFoto);
-                if ($request->boolean($metaFoto['hapus']) && is_string($fotoLama) && $fotoLama !== '') {
-                    $pengolahGambar->hapusBerkasJikaAda($fotoLama);
-                    $pengaturan[$kunciFoto] = null;
-                }
-
-                if ($request->hasFile($kunciFoto)) {
-                    $pengolahGambar->hapusBerkasJikaAda(is_string($fotoLama) ? $fotoLama : null);
-                    $pengaturan[$kunciFoto] = $pengolahGambar->simpanGambarUndangan(
-                        $request->file($kunciFoto),
-                        $undangan->id,
-                        $metaFoto['awalan']
-                    );
-                }
-            }
-
-            // Slideshow Foto Hitung Mundur (hingga 4 foto)
-            $fotoHitungMundurLama = $undangan->daftarPathFotoHitungMundur();
-            if ($request->boolean('foto_hitung_mundur_disertakan') || $request->has('foto_hitung_mundur_items') || $request->hasFile('foto_hitung_mundur_items')) {
-                $inputItems = (array) $request->input('foto_hitung_mundur_items', []);
-                $fileItems = (array) $request->file('foto_hitung_mundur_items', []);
-                $daftarIndeks = array_values(array_unique(array_merge(array_keys($inputItems), array_keys($fileItems))));
-                usort($daftarIndeks, static fn ($a, $b): int => (int) $a <=> (int) $b);
-
-                $daftarFinal = [];
-                foreach ($daftarIndeks as $idx) {
-                    if (count($daftarFinal) >= Undangan::MAKS_FOTO_HITUNG_MUNDUR) {
-                        break;
-                    }
-
-                    if ($request->hasFile("foto_hitung_mundur_items.{$idx}.file")) {
-                        $daftarFinal[] = $pengolahGambar->simpanGambarUndangan(
-                            $request->file("foto_hitung_mundur_items.{$idx}.file"),
-                            $undangan->id,
-                            'foto-hitung-mundur-'.(count($daftarFinal) + 1)
-                        );
-                        continue;
-                    }
-
-                    $jalurPertahankan = trim((string) data_get($inputItems, "{$idx}.path", ''));
-                    if (
-                        $jalurPertahankan !== ''
-                        && in_array($jalurPertahankan, $fotoHitungMundurLama, true)
-                        && ! in_array($jalurPertahankan, $daftarFinal, true)
-                    ) {
-                        $daftarFinal[] = $jalurPertahankan;
-                    }
-                }
-
-                foreach ($fotoHitungMundurLama as $jalurLama) {
-                    if (! in_array($jalurLama, $daftarFinal, true)) {
-                        $pengolahGambar->hapusBerkasJikaAda($jalurLama);
-                    }
-                }
-
-                $pengaturan['foto_hitung_mundur'] = $daftarFinal;
-            } else {
-                if ($request->boolean('hapus_foto_hitung_mundur') && ! empty($fotoHitungMundurLama)) {
-                    foreach ($fotoHitungMundurLama as $jalurLama) {
-                        $pengolahGambar->hapusBerkasJikaAda($jalurLama);
-                    }
-                    $fotoHitungMundurLama = [];
-                    $pengaturan['foto_hitung_mundur'] = [];
-                }
-
-                if ($request->hasFile('foto_hitung_mundur')) {
-                    $berkasMasuk = $request->file('foto_hitung_mundur');
-                    $daftarBerkas = is_array($berkasMasuk) ? array_values($berkasMasuk) : [$berkasMasuk];
-                    $daftarBerkas = array_slice($daftarBerkas, 0, Undangan::MAKS_FOTO_HITUNG_MUNDUR);
-
-                    foreach ($fotoHitungMundurLama as $jalurLama) {
-                        $pengolahGambar->hapusBerkasJikaAda($jalurLama);
-                    }
-
-                    $daftarFinal = [];
-                    foreach ($daftarBerkas as $idx => $berkas) {
-                        $daftarFinal[] = $pengolahGambar->simpanGambarUndangan(
-                            $berkas,
-                            $undangan->id,
-                            'foto-hitung-mundur-'.($idx + 1)
-                        );
-                    }
-                    $pengaturan['foto_hitung_mundur'] = $daftarFinal;
-                }
-            }
-
-            if ($request->has('hashtag')) {
-                $hashtagBersih = ltrim(trim((string) $request->input('hashtag', '')), '# ');
-                $hashtagFinal = $hashtagBersih !== '' ? '#'.$hashtagBersih : '';
-                $pengaturan['hashtag'] = $hashtagFinal === $undangan->hashtagBawaan() ? '' : $hashtagFinal;
             }
         }
 
-        if (in_array($bagian, ['cerita', 'acara_tambahan', 'penutup', 'cerita_streaming', 'semua'], true)) {
-            $request->validate([
-                'cerita_cinta' => ['nullable', 'array'],
+        if (in_array($bagian, ['cerita', 'acara_tambahan', 'penutup', 'cerita_streaming', 'live_streaming', 'dress_code', 'turut_mengundang', 'semua'], true)) {
+            $aturanValidasi += [
+                'cerita_cinta' => ['nullable', 'array', 'max:'.SanitasiPengaturanUndangan::MAKS_BAB_CERITA],
                 'cerita_cinta.*.judul' => ['nullable', 'string', 'max:100'],
                 'cerita_cinta.*.tanggal' => ['nullable', 'string', 'max:50'],
                 'cerita_cinta.*.cerita' => ['nullable', 'string', 'max:1000'],
                 'cerita_cinta.*.foto' => ['nullable', 'string', 'max:255'],
                 'cerita_cinta.*.hapus_foto' => ['nullable', 'boolean'],
-                'cerita_cinta.*.foto_file' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120', BerkasUnggahanAman::gambar(5120)],
+                'cerita_cinta.*.foto_file' => $aturanGambar,
                 'live_platform' => ['nullable', 'string', 'max:100'],
-                'live_link' => ['nullable', 'string', 'max:500'],
+                'live_link' => ['nullable', 'url:http,https', 'max:500'],
                 'dress_code_catatan' => ['nullable', 'string', 'max:300'],
                 'dress_code_warna' => ['nullable', 'array', 'max:5'],
                 'dress_code_warna.*' => ['nullable', 'string', 'regex:/^#[0-9A-Fa-f]{6}$/'],
                 'turut_mengundang_wanita' => ['nullable', 'string', 'max:1500'],
                 'turut_mengundang_pria' => ['nullable', 'string', 'max:1500'],
-            ]);
-
-            if ($bagian === 'cerita' || $request->has('cerita_cinta')) {
-                $fotoCeritaLama = collect((array) data_get($pengaturan, 'cerita_cinta', []))
-                    ->pluck('foto')
-                    ->filter(static fn ($path): bool => is_string($path) && $path !== '')
-                    ->values()
-                    ->all();
-
-                $ceritaBersih = [];
-                $fotoCeritaDipertahankan = [];
-                foreach ((array) $request->input('cerita_cinta', []) as $idx => $item) {
-                    $judul = trim((string) ($item['judul'] ?? ''));
-                    $tanggal = trim((string) ($item['tanggal'] ?? ''));
-                    $cerita = trim((string) ($item['cerita'] ?? ''));
-                    $fotoPath = trim((string) ($item['foto'] ?? ''));
-                    $hapusFotoBab = ! empty($item['hapus_foto']);
-
-                    // Keamanan: hanya pertahankan jalur foto yang memang berasal dari undangan ini sebelumnya
-                    if ($fotoPath !== '' && ! in_array($fotoPath, $fotoCeritaLama, true)) {
-                        $fotoPath = '';
-                    }
-
-                    if ($hapusFotoBab) {
-                        $fotoPath = '';
-                    }
-
-                    if ($request->hasFile("cerita_cinta.{$idx}.foto_file")) {
-                        $fotoPath = $pengolahGambar->simpanGambarUndangan(
-                            $request->file("cerita_cinta.{$idx}.foto_file"),
-                            $undangan->id,
-                            'cerita-'.($idx + 1)
-                        );
-                    }
-
-                    if ($judul !== '' || $cerita !== '' || $fotoPath !== '') {
-                        $entriCerita = [
-                            'judul' => $judul,
-                            'tanggal' => $tanggal,
-                            'cerita' => $cerita,
-                        ];
-                        if ($fotoPath !== '') {
-                            $entriCerita['foto'] = $fotoPath;
-                            $fotoCeritaDipertahankan[] = $fotoPath;
-                        }
-                        $ceritaBersih[] = $entriCerita;
-                    }
-                }
-
-                foreach ($fotoCeritaLama as $jalurLama) {
-                    if (! in_array($jalurLama, $fotoCeritaDipertahankan, true)) {
-                        $pengolahGambar->hapusBerkasJikaAda($jalurLama);
-                    }
-                }
-                $pengaturan['cerita_cinta'] = $ceritaBersih;
-            }
-
-            if ($bagian === 'acara_tambahan' || $request->has('live_aktif') || $request->has('live_platform') || $request->has('live_link')) {
-                $liveAktifFinal = $request->has('live_aktif')
-                    ? $request->boolean('live_aktif')
-                    : (bool) data_get($pengaturan, 'fitur_aktif.live_streaming', data_get($pengaturan, 'live_streaming.aktif', false));
-                $pengaturan['live_streaming'] = [
-                    'aktif' => $liveAktifFinal,
-                    'platform' => (string) $request->input('live_platform', 'Instagram / YouTube'),
-                    'link' => (string) $request->input('live_link', ''),
-                ];
-                $pengaturan['fitur_aktif']['live_streaming'] = $liveAktifFinal;
-            }
-
-            if ($bagian === 'acara_tambahan' || $request->has('dress_code_catatan') || $request->has('dress_code_warna') || $request->has('dress_code_disertakan')) {
-                $warnaBersih = [];
-                foreach ((array) $request->input('dress_code_warna', []) as $hex) {
-                    $kode = strtoupper(trim((string) $hex));
-                    if (preg_match('/^#[0-9A-F]{6}$/', $kode) === 1 && ! in_array($kode, $warnaBersih, true)) {
-                        $warnaBersih[] = $kode;
-                    }
-                    if (count($warnaBersih) >= 5) {
-                        break;
-                    }
-                }
-
-                $pengaturan['dress_code'] = [
-                    'catatan' => trim((string) $request->input('dress_code_catatan', '')),
-                    'warna' => $warnaBersih,
-                ];
-            }
-
-            if ($bagian === 'penutup' || $request->has('turut_mengundang_wanita') || $request->has('turut_mengundang_pria')) {
-                $pengaturan['turut_mengundang'] = [
-                    'pihak_wanita' => trim((string) $request->input('turut_mengundang_wanita', '')),
-                    'pihak_pria' => trim((string) $request->input('turut_mengundang_pria', '')),
-                ];
-            }
+            ];
+            $pesanValidasi['live_link.url'] = 'Tautan live streaming harus diawali http:// atau https:// yang valid.';
         }
 
         if ($bagian === 'kado_fisik' || $bagian === 'semua') {
-            $request->validate([
-                'alamat_kado_fisik' => ['nullable', 'string', 'max:500'],
-            ]);
-
-            if ($request->has('alamat_kado_fisik')) {
-                $pengaturan['alamat_kado_fisik'] = (string) $request->input('alamat_kado_fisik', '');
-            }
+            $aturanValidasi['alamat_kado_fisik'] = ['nullable', 'string', 'max:500'];
         }
 
-        if (in_array($bagian, ['galeri', 'semua'], true) && (
+        $sertakanGaleri = in_array($bagian, ['galeri', 'semua'], true) && (
             $request->boolean('galeri_disertakan')
             || $request->has('galeri_items')
             || $request->hasFile('galeri_items')
-        )) {
-            $request->validate([
+        );
+        if ($sertakanGaleri) {
+            $aturanValidasi += [
                 'galeri_disertakan' => ['nullable', 'boolean'],
                 'galeri_items' => ['nullable', 'array', 'max:10'],
                 'galeri_items.*.id' => ['nullable', 'integer'],
                 'galeri_items.*.keterangan' => ['nullable', 'string', 'max:255'],
-                'galeri_items.*.file' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120', BerkasUnggahanAman::gambar(5120)],
-            ]);
+                'galeri_items.*.file' => $aturanGambar,
+            ];
+        }
 
-            $galeriLama = $undangan->daftarGaleri()->get()->keyBy('id');
-            $inputGaleri = (array) $request->input('galeri_items', []);
-            $fileGaleri = (array) $request->file('galeri_items', []);
-            $daftarIndeksGaleri = array_values(array_unique(array_merge(array_keys($inputGaleri), array_keys($fileGaleri))));
-            usort($daftarIndeksGaleri, static fn ($a, $b): int => (int) $a <=> (int) $b);
+        $tervalidasi = $aturanValidasi !== []
+            ? $request->validate($aturanValidasi, $pesanValidasi)
+            : [];
 
-            $idDipertahankan = [];
-            $urutanGaleri = 1;
+        // Tahap 2: Validasi aturan bisnis slug & tema sebelum mengunggah berkas ke disk
+        $slugBaruTervalidasi = null;
+        $temaBaruIdTervalidasi = null;
 
-            foreach ($daftarIndeksGaleri as $idx) {
-                if ($urutanGaleri > 10) {
-                    break;
-                }
+        if ($bagian === 'tema' || $bagian === 'semua') {
+            if ($request->filled('slug')) {
+                $slugBaru = Str::slug((string) ($tervalidasi['slug'] ?? ''));
 
-                $idLama = (int) data_get($inputGaleri, "{$idx}.id", 0);
-                $ketBersih = trim((string) data_get($inputGaleri, "{$idx}.keterangan", ''));
-                $ketFinal = $ketBersih !== '' ? Str::limit($ketBersih, 255, '') : null;
-                $adaBerkasBaru = $request->hasFile("galeri_items.{$idx}.file");
+                if ($slugBaru !== $undangan->slug) {
+                    $slugTerkunci = ($undangan->status_publikasi || $undangan->transaksiMenungguVerifikasi() !== null)
+                        && ! $request->user()->adalahAdmin();
 
-                if ($idLama > 0 && $galeriLama->has($idLama) && ! in_array($idLama, $idDipertahankan, true)) {
-                    $baris = $galeriLama->get($idLama);
-                    if ($adaBerkasBaru) {
-                        $pathBaru = $pengolahGambar->simpanGambarUndangan(
-                            $request->file("galeri_items.{$idx}.file"),
-                            $undangan->id,
-                            'galeri'
-                        );
-                        $pengolahGambar->hapusBerkasJikaAda($baris->lokasi_foto);
-                        $baris->lokasi_foto = $pathBaru;
+                    if ($slugTerkunci) {
+                        $pesanSlugTerkunci = $undangan->status_publikasi
+                            ? 'Slug undangan yang sudah aktif tidak dapat diubah oleh client.'
+                            : 'Slug undangan sedang dikunci sementara selama pembayaran menunggu verifikasi Admin.';
+
+                        if ($request->expectsJson()) {
+                            throw ValidationException::withMessages(['slug' => $pesanSlugTerkunci]);
+                        }
+
+                        return back()->withErrors(['slug' => $pesanSlugTerkunci])->with('tab_aktif', 'tema');
                     }
-                    $baris->keterangan = $ketFinal;
-                    $baris->urutan = $urutanGaleri++;
-                    $baris->save();
-                    $idDipertahankan[] = $baris->id;
-                } elseif ($adaBerkasBaru) {
-                    $pathBaru = $pengolahGambar->simpanGambarUndangan(
-                        $request->file("galeri_items.{$idx}.file"),
-                        $undangan->id,
-                        'galeri'
-                    );
-                    $barisBaru = GaleriUndangan::create([
-                        'undangan_id' => $undangan->id,
-                        'lokasi_foto' => $pathBaru,
-                        'keterangan' => $ketFinal,
-                        'urutan' => $urutanGaleri++,
-                    ]);
-                    $idDipertahankan[] = $barisBaru->id;
+
+                    if ($slugBaru === '' || Undangan::adalahSlugTercadang($slugBaru)) {
+                        $pesanSlug = 'Format slug tidak valid atau dicadangkan oleh sistem.';
+                        if ($request->expectsJson()) {
+                            throw ValidationException::withMessages(['slug' => $pesanSlug]);
+                        }
+
+                        return back()->withErrors(['slug' => $pesanSlug])->with('tab_aktif', 'tema')->withInput();
+                    }
+
+                    if (Undangan::where('slug', $slugBaru)->whereKeyNot($undangan->id)->exists()) {
+                        $pesanDuplikat = "Link sesitemu.id/{$slugBaru} sudah dipakai pasangan lain.";
+                        if ($request->expectsJson()) {
+                            throw ValidationException::withMessages(['slug_normalisasi' => $pesanDuplikat, 'slug' => $pesanDuplikat]);
+                        }
+
+                        return back()->withErrors(['slug_normalisasi' => $pesanDuplikat])->with('tab_aktif', 'tema')->withInput();
+                    }
+
+                    $slugBaruTervalidasi = $slugBaru;
                 }
             }
 
-            foreach ($galeriLama as $barisLama) {
-                if (! in_array($barisLama->id, $idDipertahankan, true)) {
-                    $barisLama->delete();
+            if (isset($tervalidasi['tema_id'])) {
+                $temaBaruId = (int) $tervalidasi['tema_id'];
+                if ($temaBaruId !== (int) $undangan->tema_id) {
+                    if (! $undangan->bolehGantiTemaOleh($request->user())) {
+                        $pesanKunciTema = $undangan->alasanTemaTerkunci() ?? 'Tema undangan yang sudah aktif tidak dapat diubah oleh client.';
+                        if ($request->expectsJson()) {
+                            throw ValidationException::withMessages(['tema_id' => $pesanKunciTema]);
+                        }
+
+                        return back()->withErrors(['tema_id' => $pesanKunciTema])->with('tab_aktif', 'tema');
+                    }
+
+                    if (! Tema::where('id', $temaBaruId)->where('aktif', true)->exists()) {
+                        if ($request->expectsJson()) {
+                            throw ValidationException::withMessages(['tema_id' => 'Tema yang dipilih sedang tidak aktif.']);
+                        }
+
+                        return back()->withErrors(['tema_id' => 'Tema yang dipilih sedang tidak aktif.'])->with('tab_aktif', 'tema');
+                    }
+
+                    $temaBaruIdTervalidasi = $temaBaruId;
                 }
             }
         }
 
-        $undangan->pengaturan = $pengaturan;
-        $undangan->save();
+        // Tahap 3: Proses unggahan berkas baru di luar lock DB; hapus berkas lama HANYA setelah commit sukses
+        $berkasBaruDiunggah = [];
+        $berkasLamaUntukDihapus = [];
+
+        try {
+            $undangan->loadMissing('tema');
+            $pengaturanAwal = array_replace_recursive(Undangan::pengaturanBawaan(), $undangan->pengaturan ?? []);
+            $pengaturan = $pengaturanAwal;
+            $kolomUpdate = [];
+
+            if ($request->has('teks') && is_array($request->input('teks'))) {
+                $pengaturan['teks'] = $this->sanitasi->gabungkanTeksKustom(
+                    $undangan,
+                    (array) ($pengaturan['teks'] ?? []),
+                    $request->input('teks', []),
+                    $request->boolean('doa_disertakan')
+                );
+            }
+
+            if ($bagian === 'tema' || $bagian === 'semua') {
+                if ($slugBaruTervalidasi !== null) {
+                    $kolomUpdate['slug'] = $slugBaruTervalidasi;
+                }
+                if ($temaBaruIdTervalidasi !== null) {
+                    $kolomUpdate['tema_id'] = $temaBaruIdTervalidasi;
+                }
+
+                $musikKustomLama = is_array($pengaturan['musik_kustom'] ?? null) ? $pengaturan['musik_kustom'] : null;
+                $pathKustomLama = is_string($musikKustomLama['path'] ?? null) ? trim($musikKustomLama['path']) : '';
+
+                if ($request->boolean('hapus_musik_kustom')) {
+                    if ($pathKustomLama !== '' && str_starts_with($pathKustomLama, 'storage/')) {
+                        $berkasLamaUntukDihapus[] = $pathKustomLama;
+                    }
+                    $pengaturan['musik_kustom'] = null;
+                    if ($undangan->musik_latar === $pathKustomLama) {
+                        $kolomUpdate['musik_latar'] = null;
+                    }
+                    $pathKustomLama = '';
+                }
+
+                if ($request->hasFile('file_musik_kustom')) {
+                    if ($pathKustomLama !== '' && str_starts_with($pathKustomLama, 'storage/')) {
+                        $berkasLamaUntukDihapus[] = $pathKustomLama;
+                    }
+
+                    $fileMusik = $request->file('file_musik_kustom');
+                    $extMusikAman = strtolower((string) $fileMusik->getClientOriginalExtension());
+                    if (! in_array($extMusikAman, ['mp3', 'wav', 'ogg', 'm4a'], true)) {
+                        $extMusikAman = 'mp3';
+                    }
+                    $namaAcakMusik = 'musik-'.Str::lower(Str::random(16)).'.'.$extMusikAman;
+                    $pathRelatif = $fileMusik->storeAs("undangan/{$undangan->id}/musik", $namaAcakMusik, 'public');
+                    $pathPublik = 'storage/'.$pathRelatif;
+                    $berkasBaruDiunggah[] = $pathPublik;
+
+                    $namaAsli = Str::limit(trim((string) $fileMusik->getClientOriginalName()), 120, '');
+                    $pengaturan['musik_kustom'] = [
+                        'path' => $pathPublik,
+                        'nama' => $namaAsli !== '' ? $namaAsli : 'Musik Kustom',
+                    ];
+                    $kolomUpdate['musik_latar'] = $pathPublik;
+                } elseif ($request->input('sumber_musik') === 'kustom') {
+                    $pathKustomAktif = is_string(data_get($pengaturan, 'musik_kustom.path'))
+                        ? trim((string) data_get($pengaturan, 'musik_kustom.path'))
+                        : '';
+                    $kolomUpdate['musik_latar'] = $pathKustomAktif !== '' ? $pathKustomAktif : null;
+                } elseif ($request->has('musik_latar')) {
+                    $pathKustomAktif = is_string(data_get($pengaturan, 'musik_kustom.path'))
+                        ? trim((string) data_get($pengaturan, 'musik_kustom.path'))
+                        : null;
+                    $kolomUpdate['musik_latar'] = $this->sanitasi->musikLatarDiizinkan(
+                        $tervalidasi['musik_latar'] ?? null,
+                        $undangan,
+                        $pathKustomAktif
+                    );
+                }
+
+                if ($bagian === 'tema' || $request->has('gaya_font')) {
+                    $pengaturan['gaya_font'] = $tervalidasi['gaya_font'] ?? ($pengaturan['gaya_font'] ?? 'bawaan');
+                }
+                if ($bagian === 'tema' || $request->has('tanpa_foto')) {
+                    $pengaturan['tanpa_foto'] = $request->boolean('tanpa_foto');
+                }
+                foreach (Undangan::KUNCI_FITUR_AKTIF as $kunciFitur) {
+                    if ($request->has("fitur_{$kunciFitur}")) {
+                        $pengaturan['fitur_aktif'][$kunciFitur] = $request->boolean("fitur_{$kunciFitur}");
+                    }
+                }
+                if ($request->has('fitur_live_streaming')) {
+                    $pengaturan['live_streaming']['aktif'] = $request->boolean('fitur_live_streaming');
+                }
+            }
+
+            if ($bagian === 'mempelai' || $bagian === 'semua') {
+                $kolomUpdate += [
+                    'nama_panggilan_pria' => $tervalidasi['nama_panggilan_pria'],
+                    'nama_lengkap_pria' => $tervalidasi['nama_lengkap_pria'],
+                    'nama_ayah_pria' => $tervalidasi['nama_ayah_pria'] ?? null,
+                    'nama_ibu_pria' => $tervalidasi['nama_ibu_pria'] ?? null,
+                    'nama_panggilan_wanita' => $tervalidasi['nama_panggilan_wanita'],
+                    'nama_lengkap_wanita' => $tervalidasi['nama_lengkap_wanita'],
+                    'nama_ayah_wanita' => $tervalidasi['nama_ayah_wanita'] ?? null,
+                    'nama_ibu_wanita' => $tervalidasi['nama_ibu_wanita'] ?? null,
+                    'kutipan_ayat' => $tervalidasi['kutipan_ayat'] ?? null,
+                ];
+
+                if ($request->hasFile('foto_pria')) {
+                    $pathBaru = $pengolahGambar->simpanGambarUndangan($request->file('foto_pria'), $undangan->id, 'mempelai-pria');
+                    $berkasBaruDiunggah[] = $pathBaru;
+                    if (is_string($undangan->foto_pria) && $undangan->foto_pria !== '') {
+                        $berkasLamaUntukDihapus[] = $undangan->foto_pria;
+                    }
+                    $kolomUpdate['foto_pria'] = $pathBaru;
+                }
+
+                if ($request->hasFile('foto_wanita')) {
+                    $pathBaru = $pengolahGambar->simpanGambarUndangan($request->file('foto_wanita'), $undangan->id, 'mempelai-wanita');
+                    $berkasBaruDiunggah[] = $pathBaru;
+                    if (is_string($undangan->foto_wanita) && $undangan->foto_wanita !== '') {
+                        $berkasLamaUntukDihapus[] = $undangan->foto_wanita;
+                    }
+                    $kolomUpdate['foto_wanita'] = $pathBaru;
+                }
+
+                if ($request->has('instagram_pria') || $request->has('instagram_wanita')) {
+                    $pengaturan['sosial_media'] = $this->sanitasi->sanitasiSosialMedia(
+                        (string) $request->input('instagram_pria', data_get($pengaturan, 'sosial_media.instagram_pria', '')),
+                        (string) $request->input('instagram_wanita', data_get($pengaturan, 'sosial_media.instagram_wanita', ''))
+                    );
+                }
+            }
+
+            if (in_array($bagian, ['tema', 'mempelai', 'acara_teks', 'acara_tambahan', 'penutup', 'semua'], true)) {
+                foreach ([
+                    'foto_sampul' => ['hapus' => 'hapus_foto_sampul', 'awalan' => 'foto-sampul'],
+                    'foto_pembuka' => ['hapus' => 'hapus_foto_pembuka', 'awalan' => 'foto-pembuka'],
+                    'foto_penutup' => ['hapus' => 'hapus_foto_penutup', 'awalan' => 'foto-penutup'],
+                ] as $kunciFoto => $metaFoto) {
+                    $fotoLama = data_get($pengaturan, $kunciFoto);
+                    if ($request->boolean($metaFoto['hapus']) && is_string($fotoLama) && $fotoLama !== '') {
+                        $berkasLamaUntukDihapus[] = $fotoLama;
+                        $pengaturan[$kunciFoto] = null;
+                    }
+
+                    if ($request->hasFile($kunciFoto)) {
+                        $pathBaru = $pengolahGambar->simpanGambarUndangan($request->file($kunciFoto), $undangan->id, $metaFoto['awalan']);
+                        $berkasBaruDiunggah[] = $pathBaru;
+                        if (is_string($fotoLama) && $fotoLama !== '') {
+                            $berkasLamaUntukDihapus[] = $fotoLama;
+                        }
+                        $pengaturan[$kunciFoto] = $pathBaru;
+                    }
+                }
+
+                // Slideshow Foto Hitung Mundur (hingga 4 foto)
+                $fotoHitungMundurLama = $undangan->daftarPathFotoHitungMundur();
+                if ($request->boolean('foto_hitung_mundur_disertakan') || $request->has('foto_hitung_mundur_items') || $request->hasFile('foto_hitung_mundur_items')) {
+                    $inputItems = (array) $request->input('foto_hitung_mundur_items', []);
+                    $fileItems = (array) $request->file('foto_hitung_mundur_items', []);
+                    $daftarIndeks = array_values(array_unique(array_merge(array_keys($inputItems), array_keys($fileItems))));
+                    usort($daftarIndeks, static fn ($a, $b): int => (int) $a <=> (int) $b);
+
+                    $daftarFinal = [];
+                    foreach ($daftarIndeks as $idx) {
+                        if (count($daftarFinal) >= Undangan::MAKS_FOTO_HITUNG_MUNDUR) {
+                            break;
+                        }
+
+                        if ($request->hasFile("foto_hitung_mundur_items.{$idx}.file")) {
+                            $pathBaru = $pengolahGambar->simpanGambarUndangan(
+                                $request->file("foto_hitung_mundur_items.{$idx}.file"),
+                                $undangan->id,
+                                'foto-hitung-mundur-'.(count($daftarFinal) + 1)
+                            );
+                            $berkasBaruDiunggah[] = $pathBaru;
+                            $daftarFinal[] = $pathBaru;
+                            continue;
+                        }
+
+                        $jalurPertahankan = trim((string) data_get($inputItems, "{$idx}.path", ''));
+                        if (
+                            $jalurPertahankan !== ''
+                            && in_array($jalurPertahankan, $fotoHitungMundurLama, true)
+                            && ! in_array($jalurPertahankan, $daftarFinal, true)
+                        ) {
+                            $daftarFinal[] = $jalurPertahankan;
+                        }
+                    }
+
+                    foreach ($fotoHitungMundurLama as $jalurLama) {
+                        if (! in_array($jalurLama, $daftarFinal, true)) {
+                            $berkasLamaUntukDihapus[] = $jalurLama;
+                        }
+                    }
+
+                    $pengaturan['foto_hitung_mundur'] = $daftarFinal;
+                } else {
+                    if ($request->boolean('hapus_foto_hitung_mundur') && ! empty($fotoHitungMundurLama)) {
+                        array_push($berkasLamaUntukDihapus, ...$fotoHitungMundurLama);
+                        $fotoHitungMundurLama = [];
+                        $pengaturan['foto_hitung_mundur'] = [];
+                    }
+
+                    if ($request->hasFile('foto_hitung_mundur')) {
+                        $berkasMasuk = $request->file('foto_hitung_mundur');
+                        $daftarBerkas = is_array($berkasMasuk) ? array_values($berkasMasuk) : [$berkasMasuk];
+                        $daftarBerkas = array_slice($daftarBerkas, 0, Undangan::MAKS_FOTO_HITUNG_MUNDUR);
+
+                        array_push($berkasLamaUntukDihapus, ...$fotoHitungMundurLama);
+
+                        $daftarFinal = [];
+                        foreach ($daftarBerkas as $idx => $berkas) {
+                            $pathBaru = $pengolahGambar->simpanGambarUndangan(
+                                $berkas,
+                                $undangan->id,
+                                'foto-hitung-mundur-'.($idx + 1)
+                            );
+                            $berkasBaruDiunggah[] = $pathBaru;
+                            $daftarFinal[] = $pathBaru;
+                        }
+                        $pengaturan['foto_hitung_mundur'] = $daftarFinal;
+                    }
+                }
+
+                if ($request->has('hashtag')) {
+                    $pengaturan['hashtag'] = $this->sanitasi->sanitasiHashtag(
+                        (string) $request->input('hashtag', ''),
+                        $undangan
+                    );
+                }
+            }
+
+            if (in_array($bagian, ['cerita', 'acara_tambahan', 'penutup', 'cerita_streaming', 'live_streaming', 'dress_code', 'turut_mengundang', 'semua'], true)) {
+                if ($bagian === 'cerita' || $request->has('cerita_cinta')) {
+                    $fotoCeritaLama = collect((array) data_get($pengaturan, 'cerita_cinta', []))
+                        ->pluck('foto')
+                        ->filter(static fn ($path): bool => is_string($path) && $path !== '')
+                        ->values()
+                        ->all();
+
+                    $ceritaBersih = [];
+                    $fotoCeritaDipertahankan = [];
+                    $urutanBab = 0;
+
+                    foreach (array_slice((array) $request->input('cerita_cinta', []), 0, SanitasiPengaturanUndangan::MAKS_BAB_CERITA, true) as $idx => $item) {
+                        if (! is_array($item)) {
+                            continue;
+                        }
+                        $urutanBab++;
+                        $judul = trim((string) ($item['judul'] ?? ''));
+                        $tanggal = trim((string) ($item['tanggal'] ?? ''));
+                        $cerita = trim((string) ($item['cerita'] ?? ''));
+                        $fotoPath = trim((string) ($item['foto'] ?? ''));
+                        $hapusFotoBab = ! empty($item['hapus_foto']);
+
+                        if ($fotoPath !== '' && ! in_array($fotoPath, $fotoCeritaLama, true)) {
+                            $fotoPath = '';
+                        }
+
+                        if ($hapusFotoBab) {
+                            $fotoPath = '';
+                        }
+
+                        if ($request->hasFile("cerita_cinta.{$idx}.foto_file")) {
+                            $fotoPath = $pengolahGambar->simpanGambarUndangan(
+                                $request->file("cerita_cinta.{$idx}.foto_file"),
+                                $undangan->id,
+                                'cerita-'.$urutanBab
+                            );
+                            $berkasBaruDiunggah[] = $fotoPath;
+                        }
+
+                        if ($judul !== '' || $cerita !== '' || $fotoPath !== '') {
+                            $entriCerita = [
+                                'judul' => $judul,
+                                'tanggal' => $tanggal,
+                                'cerita' => $cerita,
+                            ];
+                            if ($fotoPath !== '') {
+                                $entriCerita['foto'] = $fotoPath;
+                                $fotoCeritaDipertahankan[] = $fotoPath;
+                            }
+                            $ceritaBersih[] = $entriCerita;
+                        }
+                    }
+
+                    foreach ($fotoCeritaLama as $jalurLama) {
+                        if (! in_array($jalurLama, $fotoCeritaDipertahankan, true)) {
+                            $berkasLamaUntukDihapus[] = $jalurLama;
+                        }
+                    }
+                    $pengaturan['cerita_cinta'] = $ceritaBersih;
+                }
+
+                if ($bagian === 'acara_tambahan' || $bagian === 'live_streaming' || $request->has('live_aktif') || $request->has('live_platform') || $request->has('live_link')) {
+                    $liveAktifFinal = $request->has('live_aktif')
+                        ? $request->boolean('live_aktif')
+                        : (bool) data_get($pengaturan, 'fitur_aktif.live_streaming', data_get($pengaturan, 'live_streaming.aktif', false));
+                    $pengaturan['live_streaming'] = $this->sanitasi->sanitasiLiveStreaming(
+                        $liveAktifFinal,
+                        (string) $request->input('live_platform', 'Instagram / YouTube'),
+                        (string) $request->input('live_link', '')
+                    );
+                    $pengaturan['fitur_aktif']['live_streaming'] = $liveAktifFinal;
+                }
+
+                if ($bagian === 'acara_tambahan' || $bagian === 'dress_code' || $request->has('dress_code_catatan') || $request->has('dress_code_warna') || $request->has('dress_code_disertakan')) {
+                    $pengaturan['dress_code'] = $this->sanitasi->sanitasiDressCode(
+                        (string) $request->input('dress_code_catatan', ''),
+                        (array) $request->input('dress_code_warna', [])
+                    );
+                }
+
+                if ($bagian === 'penutup' || $bagian === 'turut_mengundang' || $request->has('turut_mengundang_wanita') || $request->has('turut_mengundang_pria')) {
+                    $pengaturan['turut_mengundang'] = $this->sanitasi->sanitasiTurutMengundang(
+                        (string) $request->input('turut_mengundang_wanita', ''),
+                        (string) $request->input('turut_mengundang_pria', '')
+                    );
+                }
+            }
+
+            if ($bagian === 'kado_fisik' || $bagian === 'semua') {
+                if ($request->has('alamat_kado_fisik')) {
+                    $pengaturan['alamat_kado_fisik'] = trim((string) $request->input('alamat_kado_fisik', ''));
+                }
+            }
+
+            // Siapkan unggahan galeri sebelum membuka transaksi DB
+            $galeriOperasi = null;
+            if ($sertakanGaleri) {
+                $galeriLama = $undangan->daftarGaleri()->get()->keyBy('id');
+                $inputGaleri = (array) $request->input('galeri_items', []);
+                $fileGaleri = (array) $request->file('galeri_items', []);
+                $daftarIndeksGaleri = array_values(array_unique(array_merge(array_keys($inputGaleri), array_keys($fileGaleri))));
+                usort($daftarIndeksGaleri, static fn ($a, $b): int => (int) $a <=> (int) $b);
+
+                $barisTerproses = [];
+                $urutanGaleri = 1;
+                foreach ($daftarIndeksGaleri as $idx) {
+                    if ($urutanGaleri > 10) {
+                        break;
+                    }
+
+                    $idLama = (int) data_get($inputGaleri, "{$idx}.id", 0);
+                    $ketBersih = trim((string) data_get($inputGaleri, "{$idx}.keterangan", ''));
+                    $ketFinal = $ketBersih !== '' ? Str::limit($ketBersih, 255, '') : null;
+                    $adaBerkasBaru = $request->hasFile("galeri_items.{$idx}.file");
+
+                    if ($idLama > 0 && $galeriLama->has($idLama) && ! isset($barisTerproses['id_'.$idLama])) {
+                        $pathBaru = null;
+                        if ($adaBerkasBaru) {
+                            $pathBaru = $pengolahGambar->simpanGambarUndangan($request->file("galeri_items.{$idx}.file"), $undangan->id, 'galeri');
+                            $berkasBaruDiunggah[] = $pathBaru;
+                            $berkasLamaUntukDihapus[] = (string) $galeriLama->get($idLama)->lokasi_foto;
+                        }
+                        $barisTerproses['id_'.$idLama] = [
+                            'aksi' => 'update',
+                            'id' => $idLama,
+                            'lokasi_foto' => $pathBaru,
+                            'keterangan' => $ketFinal,
+                            'urutan' => $urutanGaleri++,
+                        ];
+                    } elseif ($adaBerkasBaru) {
+                        $pathBaru = $pengolahGambar->simpanGambarUndangan($request->file("galeri_items.{$idx}.file"), $undangan->id, 'galeri');
+                        $berkasBaruDiunggah[] = $pathBaru;
+                        $barisTerproses['baru_'.$urutanGaleri] = [
+                            'aksi' => 'create',
+                            'lokasi_foto' => $pathBaru,
+                            'keterangan' => $ketFinal,
+                            'urutan' => $urutanGaleri++,
+                        ];
+                    }
+                }
+
+                $galeriOperasi = $barisTerproses;
+            }
+
+            // Hitung hanya kunci pengaturan yang benar-benar berubah agar penulisan paralel tidak saling menimpa
+            $perubahanPengaturan = [];
+            foreach ($pengaturan as $kunci => $nilai) {
+                if (! array_key_exists($kunci, $pengaturanAwal)) {
+                    $perubahanPengaturan[$kunci] = $nilai;
+                } elseif ($nilai !== $pengaturanAwal[$kunci]) {
+                    if (in_array($kunci, ['teks', 'fitur_aktif'], true) && is_array($nilai) && is_array($pengaturanAwal[$kunci])) {
+                        $subBerubah = [];
+                        foreach ($nilai as $subKunci => $subNilai) {
+                            if (! array_key_exists($subKunci, $pengaturanAwal[$kunci]) || $subNilai !== $pengaturanAwal[$kunci][$subKunci]) {
+                                $subBerubah[$subKunci] = $subNilai;
+                            }
+                        }
+                        if ($subBerubah !== []) {
+                            $perubahanPengaturan[$kunci] = ['__merge_sub__' => $subBerubah];
+                        }
+                    } else {
+                        $perubahanPengaturan[$kunci] = $nilai;
+                    }
+                }
+            }
+
+            // Tahap 4: Simpan seluruh perubahan secara atomik dengan lock baris undangan
+            DB::transaction(static function () use ($undangan, $kolomUpdate, $perubahanPengaturan, $galeriOperasi, &$berkasLamaUntukDihapus): void {
+                /** @var Undangan $terkunci */
+                $terkunci = Undangan::whereKey($undangan->id)->lockForUpdate()->firstOrFail();
+
+                foreach ($kolomUpdate as $kolom => $nilai) {
+                    $terkunci->{$kolom} = $nilai;
+                }
+
+                $pengaturanTerkunci = array_replace_recursive(
+                    Undangan::pengaturanBawaan(),
+                    is_array($terkunci->pengaturan) ? $terkunci->pengaturan : []
+                );
+                foreach ($perubahanPengaturan as $kunci => $nilai) {
+                    if (is_array($nilai) && array_key_exists('__merge_sub__', $nilai)) {
+                        $pengaturanTerkunci[$kunci] = array_merge(
+                            is_array($pengaturanTerkunci[$kunci] ?? null) ? $pengaturanTerkunci[$kunci] : [],
+                            $nilai['__merge_sub__']
+                        );
+                    } else {
+                        $pengaturanTerkunci[$kunci] = $nilai;
+                    }
+                }
+                $terkunci->pengaturan = $pengaturanTerkunci;
+                $terkunci->save();
+
+                if ($galeriOperasi !== null) {
+                    $galeriLamaDb = $terkunci->daftarGaleri()->get()->keyBy('id');
+                    $idDipertahankan = [];
+
+                    foreach ($galeriOperasi as $op) {
+                        if ($op['aksi'] === 'update' && $galeriLamaDb->has($op['id'])) {
+                            $baris = $galeriLamaDb->get($op['id']);
+                            if ($op['lokasi_foto'] !== null) {
+                                $baris->lokasi_foto = $op['lokasi_foto'];
+                            }
+                            $baris->keterangan = $op['keterangan'];
+                            $baris->urutan = $op['urutan'];
+                            $baris->save();
+                            $idDipertahankan[] = $baris->id;
+                        } elseif ($op['aksi'] === 'create') {
+                            $barisBaru = GaleriUndangan::create([
+                                'undangan_id' => $terkunci->id,
+                                'lokasi_foto' => $op['lokasi_foto'],
+                                'keterangan' => $op['keterangan'],
+                                'urutan' => $op['urutan'],
+                            ]);
+                            $idDipertahankan[] = $barisBaru->id;
+                        }
+                    }
+
+                    foreach ($galeriLamaDb as $barisLama) {
+                        if (! in_array($barisLama->id, $idDipertahankan, true)) {
+                            if (is_string($barisLama->lokasi_foto) && $barisLama->lokasi_foto !== '') {
+                                $berkasLamaUntukDihapus[] = $barisLama->lokasi_foto;
+                            }
+                            $barisLama->deleteQuietly();
+                        }
+                    }
+                }
+            });
+        } catch (Throwable $e) {
+            foreach (array_unique($berkasBaruDiunggah) as $jalurBaru) {
+                $pengolahGambar->hapusBerkasJikaAda($jalurBaru);
+            }
+            throw $e;
+        }
+
+        // Tahap 5: Bersihkan berkas lama hanya setelah transaksi DB berhasil di-commit
+        foreach (array_unique($berkasLamaUntukDihapus) as $jalurLama) {
+            if (! in_array($jalurLama, $berkasBaruDiunggah, true)) {
+                $pengolahGambar->hapusBerkasJikaAda($jalurLama);
+            }
+        }
 
         if ($request->expectsJson()) {
             $undangan->refresh();
@@ -1563,38 +1827,37 @@ class DashboardUndanganController extends Controller
             'acara_id' => ['nullable', 'integer'],
             'nama_acara' => ['required', 'string', 'max:120'],
             'tanggal_acara' => ['required', 'date'],
-            'waktu_mulai' => ['required', 'string', 'max:20'],
-            'waktu_selesai' => ['nullable', 'string', 'max:20'],
+            'waktu_mulai' => ['required', 'string', 'regex:/^\d{2}:\d{2}(:\d{2})?$/'],
+            'waktu_selesai' => ['nullable', 'string', 'regex:/^\d{2}:\d{2}(:\d{2})?$/'],
             'zona_waktu' => ['required', Rule::in(['WIB', 'WITA', 'WIT'])],
             'nama_tempat' => ['required', 'string', 'max:180'],
             'alamat_lengkap' => ['required', 'string', 'max:1000'],
-            'link_maps' => ['nullable', 'url', 'max:500'],
+            'link_maps' => ['nullable', 'url:http,https', 'max:500'],
+        ], [
+            'waktu_mulai.regex' => 'Format waktu mulai harus HH:MM (contoh: 08:00).',
+            'waktu_selesai.regex' => 'Format waktu selesai harus HH:MM (contoh: 10:00).',
+            'link_maps.url' => 'Tautan Google Maps harus diawali http:// atau https:// yang valid.',
         ]);
+
+        $payloadAcara = [
+            'nama_acara' => trim($tervalidasi['nama_acara']),
+            'tanggal_acara' => $tervalidasi['tanggal_acara'],
+            'waktu_mulai' => $tervalidasi['waktu_mulai'],
+            'waktu_selesai' => $tervalidasi['waktu_selesai'] ?? null,
+            'zona_waktu' => $tervalidasi['zona_waktu'],
+            'nama_tempat' => trim($tervalidasi['nama_tempat']),
+            'alamat_lengkap' => trim($tervalidasi['alamat_lengkap']),
+            'link_maps' => $tervalidasi['link_maps'] ?? null,
+        ];
 
         if (! empty($tervalidasi['acara_id'])) {
             $acara = $undangan->daftarAcara()->findOrFail((int) $tervalidasi['acara_id']);
-            $acara->update([
-                'nama_acara' => $tervalidasi['nama_acara'],
-                'tanggal_acara' => $tervalidasi['tanggal_acara'],
-                'waktu_mulai' => $tervalidasi['waktu_mulai'],
-                'waktu_selesai' => $tervalidasi['waktu_selesai'] ?? null,
-                'zona_waktu' => $tervalidasi['zona_waktu'],
-                'nama_tempat' => $tervalidasi['nama_tempat'],
-                'alamat_lengkap' => $tervalidasi['alamat_lengkap'],
-                'link_maps' => $tervalidasi['link_maps'] ?? null,
-            ]);
+            $acara->update($payloadAcara);
             $pesan = 'Data acara berhasil diperbarui.';
         } else {
             AcaraUndangan::create([
                 'undangan_id' => $undangan->id,
-                'nama_acara' => $tervalidasi['nama_acara'],
-                'tanggal_acara' => $tervalidasi['tanggal_acara'],
-                'waktu_mulai' => $tervalidasi['waktu_mulai'],
-                'waktu_selesai' => $tervalidasi['waktu_selesai'] ?? null,
-                'zona_waktu' => $tervalidasi['zona_waktu'],
-                'nama_tempat' => $tervalidasi['nama_tempat'],
-                'alamat_lengkap' => $tervalidasi['alamat_lengkap'],
-                'link_maps' => $tervalidasi['link_maps'] ?? null,
+                ...$payloadAcara,
             ]);
             $pesan = 'Jadwal acara baru berhasil ditambahkan.';
         }
@@ -1710,14 +1973,26 @@ class DashboardUndanganController extends Controller
         ]);
 
         $pathWebp = $pengolahGambar->simpanGambarUndangan($request->file('foto'), $undangan->id, 'galeri');
-        $urutanBerikut = ((int) $undangan->daftarGaleri()->max('urutan')) + 1;
 
-        GaleriUndangan::create([
-            'undangan_id' => $undangan->id,
-            'lokasi_foto' => $pathWebp,
-            'keterangan' => $tervalidasi['keterangan'] ?? null,
-            'urutan' => $urutanBerikut,
-        ]);
+        try {
+            DB::transaction(static function () use ($undangan, $pathWebp, $tervalidasi): void {
+                Undangan::whereKey($undangan->id)->lockForUpdate()->firstOrFail();
+                if ($undangan->daftarGaleri()->count() >= 10) {
+                    throw ValidationException::withMessages(['foto' => 'Maksimal 10 foto galeri per undangan.']);
+                }
+                $urutanBerikut = ((int) $undangan->daftarGaleri()->max('urutan')) + 1;
+
+                GaleriUndangan::create([
+                    'undangan_id' => $undangan->id,
+                    'lokasi_foto' => $pathWebp,
+                    'keterangan' => $tervalidasi['keterangan'] ?? null,
+                    'urutan' => $urutanBerikut,
+                ]);
+            });
+        } catch (Throwable $e) {
+            $pengolahGambar->hapusBerkasJikaAda($pathWebp);
+            throw $e;
+        }
 
         return redirect()
             ->route('dashboard.undangan.kelola', $undangan)
@@ -1753,9 +2028,9 @@ class DashboardUndanganController extends Controller
 
         AmplopDigital::create([
             'undangan_id' => $undangan->id,
-            'nama_bank' => $tervalidasi['nama_bank'],
-            'nomor_rekening' => $tervalidasi['nomor_rekening'],
-            'atas_nama' => $tervalidasi['atas_nama'],
+            'nama_bank' => trim($tervalidasi['nama_bank']),
+            'nomor_rekening' => trim($tervalidasi['nomor_rekening']),
+            'atas_nama' => trim($tervalidasi['atas_nama']),
         ]);
 
         if ($request->expectsJson()) {
@@ -1845,177 +2120,41 @@ class DashboardUndanganController extends Controller
             ]);
 
             $fileCsv = $request->file('file_csv');
-            $ekstensi = Str::lower((string) $fileCsv?->getClientOriginalExtension());
-            if ($ekstensi !== 'csv') {
+            if ($fileCsv === null || Str::lower((string) $fileCsv->getClientOriginalExtension()) !== 'csv') {
                 return redirect()
                     ->route('dashboard.undangan.tamu', $undangan)
                     ->withErrors(['file_csv' => 'Format file harus .csv (Comma Separated Values).'])
                     ->withInput();
             }
 
-            $kontenCsv = $fileCsv ? (string) file_get_contents($fileCsv->getRealPath()) : '';
-            $laporanCsv = EksporSpreadsheetTamu::bacaCsvTamuDenganLaporan($kontenCsv, 500);
-            $tamuDariCsv = $laporanCsv['valid'];
-            $barisGagalCsv = $laporanCsv['gagal'];
-            $jumlahBerhasil = count($tamuDariCsv);
-            $jumlahGagal = count($barisGagalCsv);
+            $kategoriDefaultId = $this->ambilKategoriTamuValidId($undangan, $request->input('kategori_tamu_id'));
+            $hasil = $this->imporTamu->imporDariCsv($undangan, $fileCsv, $kategoriDefaultId);
 
-            if ($jumlahBerhasil === 0 && $jumlahGagal === 0) {
+            if ($hasil['status'] === 'kosong') {
                 return redirect()
                     ->route('dashboard.undangan.tamu', $undangan)
                     ->withErrors(['file_csv' => 'File CSV kosong atau belum memiliki baris data tamu.'])
                     ->withInput();
             }
 
-            $ringkasGagal = array_map(
-                static fn (array $item): string => $item['alasan'],
-                array_slice($barisGagalCsv, 0, 5)
-            );
-            if ($jumlahGagal > 5) {
-                $sisaGagal = $jumlahGagal - 5;
-                $ringkasGagal[] = "...dan {$sisaGagal} data gagal lainnya.";
-            }
-
-            if ($jumlahBerhasil === 0) {
+            if ($hasil['status'] === 'gagal') {
                 return redirect()
                     ->route('dashboard.undangan.tamu', $undangan)
-                    ->withErrors([
-                        'file_csv' => array_merge(
-                            ["Impor CSV gagal: 0 data berhasil, {$jumlahGagal} data gagal."],
-                            $ringkasGagal
-                        ),
-                    ])
+                    ->withErrors(['file_csv' => $hasil['ringkas_gagal']])
                     ->withInput();
             }
 
-            $idTamuBaru = [];
-            $idTamuDiperbarui = [];
-            $kategoriDefaultId = $this->ambilKategoriTamuValidId($undangan, $request->input('kategori_tamu_id'));
-
-            DB::transaction(static function () use ($undangan, $tamuDariCsv, $kategoriDefaultId, &$idTamuBaru, &$idTamuDiperbarui): void {
-                $tamuEksisting = TamuUndangan::where('undangan_id', $undangan->id)->get();
-                $petaByWa = [];
-                $petaByNama = [];
-
-                foreach ($tamuEksisting as $tamuLama) {
-                    if ($tamuLama->nomor_wa !== null && $tamuLama->nomor_wa !== '') {
-                        $petaByWa[$tamuLama->nomor_wa] ??= $tamuLama;
-                    }
-                    $kunciNama = Str::lower(trim((string) $tamuLama->nama_tamu));
-                    if ($kunciNama !== '') {
-                        $petaByNama[$kunciNama] ??= $tamuLama;
-                    }
-                }
-
-                $petaKategoriByNama = [];
-                $urutanKategori = 0;
-                foreach ($undangan->daftarKategoriTamu()->get() as $katEksisting) {
-                    $kunciKat = Str::lower(trim((string) $katEksisting->nama));
-                    if ($kunciKat !== '') {
-                        $petaKategoriByNama[$kunciKat] ??= (int) $katEksisting->id;
-                    }
-                    $urutanKategori = max($urutanKategori, (int) $katEksisting->urutan);
-                }
-
-                foreach ($tamuDariCsv as $item) {
-                    $waBaru = $item['nomor_wa'];
-                    $namaBaru = $item['nama_tamu'];
-                    $kunciNamaBaru = Str::lower(trim($namaBaru));
-
-                    $kategoriBarisId = $kategoriDefaultId;
-                    $namaKatCsv = trim(Str::limit(trim((string) ($item['kategori'] ?? '')), 60, ''));
-                    if ($namaKatCsv !== '') {
-                        $kunciKatCsv = Str::lower($namaKatCsv);
-                        if (isset($petaKategoriByNama[$kunciKatCsv])) {
-                            $kategoriBarisId = $petaKategoriByNama[$kunciKatCsv];
-                        } elseif (count($petaKategoriByNama) < 30) {
-                            $urutanKategori++;
-                            $warnaBaru = KategoriTamu::WARNA_BAWAAN[count($petaKategoriByNama) % count(KategoriTamu::WARNA_BAWAAN)];
-                            $katBaru = KategoriTamu::create([
-                                'undangan_id' => $undangan->id,
-                                'nama' => $namaKatCsv,
-                                'warna' => $warnaBaru,
-                                'urutan' => $urutanKategori,
-                            ]);
-                            $petaKategoriByNama[$kunciKatCsv] = (int) $katBaru->id;
-                            $kategoriBarisId = (int) $katBaru->id;
-                        }
-                    }
-
-                    $tamuCocok = ($waBaru !== null ? ($petaByWa[$waBaru] ?? null) : null)
-                        ?? ($petaByNama[$kunciNamaBaru] ?? null);
-
-                    if ($tamuCocok !== null) {
-                        $waLama = $tamuCocok->nomor_wa;
-                        $kunciNamaLama = Str::lower(trim((string) $tamuCocok->nama_tamu));
-
-                        if ($waBaru !== null && $waLama !== null && ($petaByWa[$waLama] ?? null)?->id === $tamuCocok->id) {
-                            unset($petaByWa[$waLama]);
-                        }
-                        if (($petaByNama[$kunciNamaLama] ?? null)?->id === $tamuCocok->id) {
-                            unset($petaByNama[$kunciNamaLama]);
-                        }
-
-                        $tamuCocok->nama_tamu = $namaBaru;
-                        if ($waBaru !== null) {
-                            $tamuCocok->nomor_wa = $waBaru;
-                        }
-                        if ($kategoriBarisId !== null) {
-                            $tamuCocok->kategori_tamu_id = $kategoriBarisId;
-                        }
-                        if ($tamuCocok->isDirty()) {
-                            $tamuCocok->save();
-                        }
-
-                        if ($tamuCocok->nomor_wa !== null && $tamuCocok->nomor_wa !== '') {
-                            $petaByWa[$tamuCocok->nomor_wa] = $tamuCocok;
-                        }
-                        $petaByNama[$kunciNamaBaru] = $tamuCocok;
-
-                        if (! isset($idTamuBaru[$tamuCocok->id])) {
-                            $idTamuDiperbarui[$tamuCocok->id] = true;
-                        }
-
-                        continue;
-                    }
-
-                    $tamuBaru = TamuUndangan::create([
-                        'undangan_id' => $undangan->id,
-                        'kode_tamu' => TamuUndangan::buatKodeUnik(),
-                        'nama_tamu' => $namaBaru,
-                        'nomor_wa' => $waBaru,
-                        'kategori_tamu_id' => $kategoriBarisId,
-                    ]);
-
-                    if ($waBaru !== null) {
-                        $petaByWa[$waBaru] = $tamuBaru;
-                    }
-                    $petaByNama[$kunciNamaBaru] = $tamuBaru;
-                    $idTamuBaru[$tamuBaru->id] = true;
-                }
-            });
-
-            $jumlahBaru = count($idTamuBaru);
-            $jumlahDiperbarui = count($idTamuDiperbarui);
-            $jumlahDiproses = $jumlahBaru + $jumlahDiperbarui;
-
-            $ringkasBerhasil = match (true) {
-                $jumlahBaru > 0 && $jumlahDiperbarui > 0 => "{$jumlahDiproses} data berhasil ({$jumlahBaru} baru, {$jumlahDiperbarui} diperbarui)",
-                $jumlahDiperbarui > 0 => "{$jumlahDiperbarui} data berhasil diperbarui",
-                default => "{$jumlahBaru} data baru berhasil diimpor",
-            };
-
-            if ($jumlahGagal > 0) {
+            if ($hasil['status'] === 'sebagian') {
                 return redirect()
                     ->route('dashboard.undangan.tamu', $undangan)
                     ->with('peringatan_judul', 'Impor CSV Selesai Sebagian')
-                    ->with('peringatan', "{$ringkasBerhasil}, {$jumlahGagal} data gagal dilewati.")
-                    ->with('peringatan_detail', $ringkasGagal);
+                    ->with('peringatan', "{$hasil['ringkas_berhasil']}, {$hasil['gagal']} data gagal dilewati.")
+                    ->with('peringatan_detail', $hasil['ringkas_gagal']);
             }
 
             return redirect()
                 ->route('dashboard.undangan.tamu', $undangan)
-                ->with('sukses', "{$ringkasBerhasil}, 0 data gagal.");
+                ->with('sukses', "{$hasil['ringkas_berhasil']}, 0 data gagal.");
         }
 
         if ($mode === 'massal') {
@@ -2025,131 +2164,19 @@ class DashboardUndanganController extends Controller
                 'daftar_bulk.required' => 'Masukkan minimal satu nama tamu pada kolom daftar tamu.',
             ]);
 
-            $barisDaftar = preg_split('/\r\n|\r|\n/', $tervalidasi['daftar_bulk']) ?: [];
-            $tamuBaru = [];
-            $galatBaris = [];
-            $jumlahBarisTerisi = 0;
-
-            foreach ($barisDaftar as $indeks => $baris) {
-                $barisBersih = trim($baris);
-                if ($barisBersih === '') {
-                    continue;
-                }
-
-                $noBaris = $indeks + 1;
-                $jumlahBarisTerisi++;
-
-                if ($jumlahBarisTerisi > 200) {
-                    $galatBaris[] = 'Maksimal 200 tamu per sekali simpan. Kurangi jumlah baris atau gunakan Import CSV (hingga 500 tamu).';
-                    break;
-                }
-
-                if (preg_match('/^(.*)\s*[,|;\t]\s*([^,|;\t]*)$/', $barisBersih, $cocokPemisah) === 1) {
-                    $namaTamu = trim($cocokPemisah[1]);
-                    $nomorMentah = trim($cocokPemisah[2]);
-
-                    if ($namaTamu === '') {
-                        $galatBaris[] = "Baris {$noBaris}: Nama tamu kosong sebelum tanda pemisah.";
-                        continue;
-                    }
-
-                    $nomorNormal = null;
-                    if ($nomorMentah !== '') {
-                        if (preg_match('/^[\d\s+\-().]+$/', $nomorMentah) !== 1) {
-                            $galatBaris[] = "Baris {$noBaris}: Format nomor WA \"{$nomorMentah}\" tidak valid. Pisahkan nama & nomor WA dengan koma (,).";
-                            continue;
-                        }
-
-                        $nomorNormal = TamuUndangan::normalisasiNomorWa($nomorMentah);
-                        if ($nomorNormal === null) {
-                            $galatBaris[] = "Baris {$noBaris}: Nomor WA \"{$nomorMentah}\" tidak valid (minimal 8–16 digit, contoh: 081234567890).";
-                            continue;
-                        }
-                    }
-
-                    $tamuBaru[] = [
-                        'nama_tamu' => Str::limit($namaTamu, 120, ''),
-                        'nomor_wa' => $nomorNormal,
-                    ];
-
-                    continue;
-                }
-
-                // Cek jika baris hanya berupa nomor WA tanpa nama tamu
-                if (preg_match('/^(?:\+?62|0|8)[\d\s\-().]{6,}$/', $barisBersih) === 1) {
-                    $galatBaris[] = "Baris {$noBaris}: Hanya berisi nomor WA tanpa nama tamu (\"{$barisBersih}\"). Tulis nama tamu lalu koma dan nomor WA.";
-                    continue;
-                }
-
-                // Cek salah ketik pemisah (titik, titik dua, garis miring, atau strip) sebelum nomor WA
-                if (preg_match('/^(.+?)\s*([.:\/\-])\s*((?:\+?62|0|8)[\d\s\-().]{6,})$/', $barisBersih, $cocokSalahPemisah) === 1) {
-                    $namaSaran = trim($cocokSalahPemisah[1]);
-                    $pemisahSalah = $cocokSalahPemisah[2];
-                    $nomorSaran = trim($cocokSalahPemisah[3]);
-                    $labelPemisah = match ($pemisahSalah) {
-                        '.' => 'titik (.)',
-                        ':' => 'titik dua (:)',
-                        '/' => 'garis miring (/)',
-                        '-' => 'tanda hubung (-)',
-                        default => "karakter ({$pemisahSalah})",
-                    };
-                    $galatBaris[] = "Baris {$noBaris}: Terdeteksi {$labelPemisah} sebelum nomor WA. Gunakan koma (,) → {$namaSaran}, {$nomorSaran}.";
-                    continue;
-                }
-
-                // Cek nomor WA yang menempel tanpa pemisah koma (hanya spasi)
-                if (preg_match('/^(.+?)\s+((?:\+?62|08)[\d\s\-().]{6,})$/', $barisBersih, $cocokTanpaKoma) === 1) {
-                    $namaSaran = trim($cocokTanpaKoma[1]);
-                    $nomorSaran = trim($cocokTanpaKoma[2]);
-                    $galatBaris[] = "Baris {$noBaris}: Nomor WA belum dipisahkan koma (,) → {$namaSaran}, {$nomorSaran}.";
-                    continue;
-                }
-
-                $tamuBaru[] = [
-                    'nama_tamu' => Str::limit($barisBersih, 120, ''),
-                    'nomor_wa' => null,
-                ];
-            }
-
-            if ($galatBaris !== []) {
-                $ringkasGalat = array_slice($galatBaris, 0, 4);
-                if (count($galatBaris) > 4) {
-                    $sisa = count($galatBaris) - 4;
-                    $ringkasGalat[] = "...dan {$sisa} baris lainnya perlu diperbaiki.";
-                }
-
-                return redirect()
-                    ->route('dashboard.undangan.tamu', $undangan)
-                    ->withErrors(['daftar_bulk' => implode(' ', $ringkasGalat)])
-                    ->withInput();
-            }
-
-            if ($tamuBaru === []) {
-                return redirect()
-                    ->route('dashboard.undangan.tamu', $undangan)
-                    ->withErrors(['daftar_bulk' => 'Tidak ada nama tamu yang valid untuk disimpan.'])
-                    ->withInput();
-            }
-
             $kategoriMassalId = $this->ambilKategoriTamuValidId($undangan, $request->input('kategori_tamu_id'));
+            $hasil = $this->imporTamu->imporDariTeksMassal($undangan, $tervalidasi['daftar_bulk'], $kategoriMassalId);
 
-            DB::transaction(static function () use ($undangan, $tamuBaru, $kategoriMassalId): void {
-                foreach ($tamuBaru as $item) {
-                    TamuUndangan::create([
-                        'undangan_id' => $undangan->id,
-                        'kode_tamu' => TamuUndangan::buatKodeUnik(),
-                        'nama_tamu' => $item['nama_tamu'],
-                        'nomor_wa' => $item['nomor_wa'],
-                        'kategori_tamu_id' => $kategoriMassalId,
-                    ]);
-                }
-            });
-
-            $jumlah = count($tamuBaru);
+            if (! $hasil['ok']) {
+                return redirect()
+                    ->route('dashboard.undangan.tamu', $undangan)
+                    ->withErrors(['daftar_bulk' => $hasil['pesan_galat']])
+                    ->withInput();
+            }
 
             return redirect()
                 ->route('dashboard.undangan.tamu', $undangan)
-                ->with('sukses', "{$jumlah} tamu undangan berhasil ditambahkan ke daftar sebar.");
+                ->with('sukses', "{$hasil['jumlah']} tamu undangan berhasil ditambahkan ke daftar sebar.");
         }
 
         $tervalidasi = $request->validate([
@@ -2266,38 +2293,55 @@ class DashboardUndanganController extends Controller
         ]);
 
         $namaBersih = trim((string) $tervalidasi['nama']);
+        $galatKategori = null;
+        $kategori = null;
+
         if ($namaBersih === '') {
-            return response()->json([
-                'ok' => false,
-                'pesan' => 'Nama kategori tidak boleh kosong.',
-            ], 422);
+            $galatKategori = 'Nama kategori tidak boleh kosong.';
+        } else {
+            try {
+                DB::transaction(static function () use ($undangan, $namaBersih, $tervalidasi, &$galatKategori, &$kategori): void {
+                    Undangan::whereKey($undangan->id)->lockForUpdate()->first();
+                    $kategoriEksisting = $undangan->daftarKategoriTamu()->get();
+
+                    if ($kategoriEksisting->count() >= 30) {
+                        $galatKategori = 'Maksimal 30 kategori tamu per undangan.';
+
+                        return;
+                    }
+
+                    if ($kategoriEksisting->contains(static fn (KategoriTamu $k): bool => Str::lower(trim((string) $k->nama)) === Str::lower($namaBersih))) {
+                        $galatKategori = "Kategori \"{$namaBersih}\" sudah ada.";
+
+                        return;
+                    }
+
+                    $urutanBaru = ((int) ($kategoriEksisting->max('urutan') ?? 0)) + 1;
+                    $kategori = KategoriTamu::create([
+                        'undangan_id' => $undangan->id,
+                        'nama' => $namaBersih,
+                        'warna' => KategoriTamu::warnaAman($tervalidasi['warna'] ?? null),
+                        'urutan' => $urutanBaru,
+                    ]);
+                });
+            } catch (UniqueConstraintViolationException) {
+                $galatKategori = "Kategori \"{$namaBersih}\" sudah ada.";
+            }
         }
 
-        $kategoriEksisting = $undangan->daftarKategoriTamu()->get();
-        if ($kategoriEksisting->count() >= 30) {
-            return response()->json([
-                'ok' => false,
-                'pesan' => 'Maksimal 30 kategori tamu per undangan.',
-            ], 422);
-        }
+        if ($galatKategori !== null || $kategori === null) {
+            $galatFinal = $galatKategori ?? 'Gagal menyimpan kategori tamu.';
+            if ($request->expectsJson()) {
+                return response()->json([
+                    'ok' => false,
+                    'pesan' => $galatFinal,
+                ], 422);
+            }
 
-        $sudahAda = $kategoriEksisting->contains(
-            static fn (KategoriTamu $k): bool => Str::lower(trim((string) $k->nama)) === Str::lower($namaBersih)
-        );
-        if ($sudahAda) {
-            return response()->json([
-                'ok' => false,
-                'pesan' => "Kategori \"{$namaBersih}\" sudah ada.",
-            ], 422);
+            return redirect()
+                ->route('dashboard.undangan.tamu', $undangan)
+                ->withErrors(['nama' => $galatFinal]);
         }
-
-        $urutanBaru = ((int) ($kategoriEksisting->max('urutan') ?? 0)) + 1;
-        $kategori = KategoriTamu::create([
-            'undangan_id' => $undangan->id,
-            'nama' => $namaBersih,
-            'warna' => KategoriTamu::warnaAman($tervalidasi['warna'] ?? null),
-            'urutan' => $urutanBaru,
-        ]);
 
         if ($request->expectsJson()) {
             return response()->json([
@@ -2397,10 +2441,15 @@ class DashboardUndanganController extends Controller
                 ->withErrors(['template_pesan_wa' => $pesanGalat]);
         }
 
-        $pengaturan = array_replace_recursive(Undangan::pengaturanBawaan(), $undangan->pengaturan ?? []);
-        $pengaturan['template_pesan_wa'] = $isiBersih;
-        $undangan->pengaturan = $pengaturan;
-        $undangan->save();
+        DB::transaction(static function () use ($undangan, $isiBersih): void {
+            $terkunci = Undangan::whereKey($undangan->id)->lockForUpdate()->firstOrFail();
+            $pengaturan = array_replace_recursive(Undangan::pengaturanBawaan(), $terkunci->pengaturan ?? []);
+            $pengaturan['template_pesan_wa'] = $isiBersih;
+            $terkunci->pengaturan = $pengaturan;
+            $terkunci->save();
+        });
+
+        $undangan->refresh();
 
         if ($request->expectsJson()) {
             return response()->json([
@@ -2429,7 +2478,7 @@ class DashboardUndanganController extends Controller
         ]);
     }
 
-    public function eksporTamu(Request $request, Undangan $undangan): Response|StreamedResponse|RedirectResponse|JsonResponse
+    public function eksporTamu(Request $request, Undangan $undangan): Response|StreamedResponse|BinaryFileResponse|RedirectResponse|JsonResponse
     {
         Gate::authorize('kelola', $undangan);
 
@@ -2442,85 +2491,7 @@ class DashboardUndanganController extends Controller
             $format = 'csv';
         }
 
-        $urlPublik = Route::has('undangan.tampil')
-            ? route('undangan.tampil', $undangan->slug)
-            : url('/'.$undangan->slug);
-
-        $daftarTamu = $undangan->daftarTamu()->with('kategori')->get();
-
-        $headers = [
-            'No',
-            'Nama Tamu',
-            'Nomor WhatsApp',
-            'Kategori',
-            'Status Kirim',
-            'Waktu Dikirim',
-            'Status Buka',
-            'Jumlah Dibuka',
-            'Terakhir Dibuka',
-            'Link Undangan Personal',
-        ];
-
-        $barisData = [];
-        foreach ($daftarTamu as $idx => $tamu) {
-            $urlPersonal = $urlPublik
-                .'?to='.rawurlencode((string) $tamu->nama_tamu)
-                .'&g='.rawurlencode((string) $tamu->kode_tamu);
-
-            $barisData[] = [
-                $idx + 1,
-                (string) $tamu->nama_tamu,
-                (string) ($tamu->nomor_wa ?? ''),
-                (string) ($tamu->kategori?->nama ?? ''),
-                $tamu->sudahDikirim() ? 'Sudah Dikirim' : 'Belum Dikirim',
-                $tamu->dikirim_pada ? $tamu->dikirim_pada->locale('id')->translatedFormat('d M Y, H:i') : '-',
-                $tamu->sudahDibuka() ? 'Sudah Dibuka' : 'Belum Dibuka',
-                (int) $tamu->jumlah_dibuka,
-                $tamu->terakhir_dibuka_pada ? $tamu->terakhir_dibuka_pada->locale('id')->translatedFormat('d M Y, H:i') : '-',
-                $urlPersonal,
-            ];
-        }
-
-        $slugAman = preg_replace('/[^a-z0-9-]+/i', '-', (string) $undangan->slug) ?: 'undangan';
-        $tanggal = now()->format('Y-m-d');
-
-        if ($format === 'xlsx') {
-            $namaFile = "daftar-tamu-{$slugAman}-{$tanggal}.xlsx";
-            $binerXlsx = EksporSpreadsheetTamu::buatXlsx(
-                $headers,
-                $barisData,
-                [6, 28, 18, 18, 16, 20, 16, 15, 20, 52],
-                [2],
-                'Daftar Tamu'
-            );
-
-            return response($binerXlsx, 200, [
-                'Content-Type' => 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
-                'Content-Disposition' => "attachment; filename=\"{$namaFile}\"",
-                'Content-Length' => (string) strlen($binerXlsx),
-            ]);
-        }
-
-        $namaFile = "daftar-tamu-{$slugAman}-{$tanggal}.csv";
-
-        return response()->streamDownload(static function () use ($headers, $barisData): void {
-            $handle = fopen('php://output', 'w');
-            if ($handle === false) {
-                return;
-            }
-
-            fwrite($handle, "\xEF\xBB\xBF");
-            fputcsv($handle, $headers);
-            foreach ($barisData as $baris) {
-                fputcsv($handle, array_map(
-                    static fn ($sel): string => is_int($sel) ? (string) $sel : EksporSpreadsheetTamu::amankanSelCsv((string) $sel),
-                    $baris
-                ));
-            }
-            fclose($handle);
-        }, $namaFile, [
-            'Content-Type' => 'text/csv; charset=UTF-8',
-        ]);
+        return $this->imporTamu->ekspor($undangan, $format);
     }
 
     public function tandaiStatusKirimTamu(Request $request, Undangan $undangan, TamuUndangan $tamu): RedirectResponse|JsonResponse
@@ -2607,7 +2578,7 @@ class DashboardUndanganController extends Controller
 
         $tervalidasi = $request->validate([
             'paket' => ['required', Rule::in(['mandiri', 'terima_beres'])],
-            'tema_id' => ['nullable', 'exists:tema,id'],
+            'tema_id' => ['nullable', 'integer', Rule::exists('tema', 'id')->where('aktif', true)],
             'kode_promo' => ['nullable', 'string', 'max:40'],
         ]);
 
@@ -2668,11 +2639,12 @@ class DashboardUndanganController extends Controller
 
         $tervalidasi = $request->validate([
             'paket' => ['required', Rule::in(['mandiri', 'terima_beres'])],
-            'tema_id' => ['nullable', 'exists:tema,id'],
+            'tema_id' => ['nullable', 'integer', Rule::exists('tema', 'id')->where('aktif', true)],
             'kode_promo' => ['nullable', 'string', 'max:40'],
             'bukti_pembayaran' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:4096', BerkasUnggahanAman::gambar(4096)],
         ], [
             'paket.required' => 'Silakan pilih paket aktivasi undangan.',
+            'tema_id.exists' => 'Tema yang dipilih sedang tidak aktif.',
             'bukti_pembayaran.image' => 'Bukti pembayaran harus berupa file gambar (JPG/PNG/WebP).',
             'bukti_pembayaran.max' => 'Ukuran gambar bukti pembayaran maksimal 4 MB.',
         ]);
@@ -2692,13 +2664,20 @@ class DashboardUndanganController extends Controller
                 ->with('tab_aktif', 'aktivasi');
         }
 
+        $undangan->loadMissing('pengguna');
+        $pemilikUndangan = $undangan->pengguna ?? $request->user();
+
         $transaksi = $layanan->buatTransaksi(
             $undangan,
-            $request->user(),
+            $pemilikUndangan,
             $penawaran['tema'],
             $tervalidasi['paket'],
             $penawaran['promo'],
-            $request->file('bukti_pembayaran')
+            $request->file('bukti_pembayaran'),
+            false,
+            null,
+            null,
+            true
         );
 
         $pesanSukses = "Order {$transaksi->kode_invoice} berhasil diajukan dengan total ".Tema::formatRupiah($transaksi->total_bayar).' dan menunggu verifikasi Admin.';
@@ -2758,6 +2737,7 @@ class DashboardUndanganController extends Controller
         Transaksi $transaksi,
         LayananTransaksiService $layanan
     ): RedirectResponse {
+        abort_if($transaksi->undangan === null, 404);
         Gate::authorize('kelola', $transaksi->undangan);
 
         $dariDashboard = $request->input('asal_halaman') === 'dashboard';
@@ -2780,7 +2760,13 @@ class DashboardUndanganController extends Controller
             'bukti_pembayaran.image' => 'Bukti pembayaran harus berupa gambar.',
         ]);
 
-        $layanan->unggahBukti($transaksi, $request->file('bukti_pembayaran'));
+        try {
+            $layanan->unggahBukti($transaksi, $request->file('bukti_pembayaran'));
+        } catch (DomainException $e) {
+            return back()
+                ->withErrors(['bukti_pembayaran' => $e->getMessage()])
+                ->with('tab_aktif', 'aktivasi');
+        }
 
         $pesanSukses = "Bukti pembayaran untuk invoice {$transaksi->kode_invoice} berhasil diunggah.";
 
@@ -2795,47 +2781,5 @@ class DashboardUndanganController extends Controller
             ->route('dashboard.undangan.kelola', $transaksi->undangan)
             ->with('tab_aktif', 'aktivasi')
             ->with('sukses', $pesanSukses);
-    }
-
-    /**
-     * @return list<array{path: string, label: string}>
-     */
-    private function ambilDaftarMusik(): array
-    {
-        if (Schema::hasTable('musik_latar')) {
-            $musikDb = MusikLatar::where('aktif', true)
-                ->orderBy('urutan')
-                ->orderBy('judul')
-                ->get();
-
-            if ($musikDb->isNotEmpty()) {
-                return $musikDb->map(function (MusikLatar $musik): array {
-                    $label = $musik->artis ? "{$musik->judul} — {$musik->artis}" : $musik->judul;
-
-                    return [
-                        'path' => $musik->path_file,
-                        'label' => $label,
-                    ];
-                })->all();
-            }
-        }
-
-        $direktori = public_path('musik');
-        if (! is_dir($direktori)) {
-            return [];
-        }
-
-        $daftar = [];
-        $files = glob($direktori.DIRECTORY_SEPARATOR.'*.mp3') ?: [];
-
-        foreach ($files as $file) {
-            $namaFile = basename($file);
-            $daftar[] = [
-                'path' => 'musik/'.$namaFile,
-                'label' => Str::title(str_replace(['-', '.mp3'], [' ', ''], $namaFile)),
-            ];
-        }
-
-        return $daftar;
     }
 }

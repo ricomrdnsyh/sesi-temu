@@ -89,7 +89,6 @@ class Tahap3LandingDemoTest extends TestCase
             ->assertSee('font-logo text-2xl sm:text-3xl font-bold text-charcoal tracking-tight">Paket Mandiri</h3>', false)
             ->assertSee('font-logo text-2xl sm:text-3xl font-bold text-white tracking-tight">Paket Terima Beres</h3>', false)
             ->assertSee('font-logo text-2xl sm:text-4xl font-bold text-charcoal tracking-tight">Pertanyaan Seputar Undangan Digital</h2>', false)
-            ->assertSee('font-logo text-2xl font-bold text-charcoal tracking-tight">Pratinjau Tema</h3>', false)
             ->assertSee('font-sans tabular-nums text-3xl sm:text-4xl font-bold tracking-tight text-charcoal', false)
             ->assertSee('Semua Fitur Unggulan Sudah Termasuk')
             ->assertSee('Lihat 12 Fitur Lainnya')

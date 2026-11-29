@@ -14,7 +14,6 @@
         || filled(data_get($pengaturan, 'hashtag', ''));
 @endphp
 
-{{-- ACCORDION 6: Amplop & Kado (Seksi 9 Undangan) --}}
 <div
     :class="tab === 'amplop' ? 'border-sage/45 ring-1 ring-sage/15 shadow-xs' : 'border-champagne/30 hover:border-champagne/60'"
     class="rounded-2xl border bg-white overflow-hidden transition"
@@ -68,7 +67,6 @@
             Bagian <strong>Amplop Digital</strong> sedang disembunyikan. Nyalakan sakelar di kanan atas untuk menampilkannya.
         </div>
 
-        {{-- 6A. Judul & Pengantar Amplop (Tampil di Atas Kartu Rekening) --}}
         <div x-data="{ buka: false }" class="rounded-2xl border border-champagne/30 bg-ivory/50 overflow-hidden">
             <button
                 type="button"
@@ -111,7 +109,6 @@
             </div>
         </div>
 
-        {{-- 6B. Tambah Rekening Bank / E-Wallet --}}
         <div class="rounded-2xl bg-ivory/75 p-4 ring-1 ring-champagne/25">
             <form
                 action="{{ route('dashboard.amplop.simpan', $undangan) }}"
@@ -199,7 +196,6 @@
             </form>
         </div>
 
-        {{-- Daftar Kartu Tersimpan (Ukuran Ringkas & Reaktif Tanpa Refresh) --}}
         <div x-show="daftarAmplop.length > 0" x-cloak class="space-y-2.5">
             <h3 class="font-sans text-xs font-bold uppercase tracking-wider text-charcoal/65">Koleksi Kartu Rekening Tersimpan</h3>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -223,7 +219,6 @@
                             <path d="M326 -10 C346 58, 378 96, 412 116 L412 -10 Z" fill="#F1F5F9" fill-opacity="0.7"/>
                         </svg>
 
-                        {{-- Baris Atas: Hapus (Kiri) + Logo Resmi (Kanan) --}}
                         <div class="relative z-10 flex items-start justify-between gap-2 min-h-[24px]">
                             <button
                                 type="button"
@@ -253,7 +248,6 @@
                             </div>
                         </div>
 
-                        {{-- Baris Tengah: Chip EMV Emas --}}
                         <div class="relative z-10 flex items-center">
                             <div
                                 class="w-9 h-[26px] rounded-[5px] border border-[#B78B36]/65 shadow-[inset_0_1px_1px_rgba(255,255,255,0.7),0_1px_2px_rgba(15,23,42,0.12)] overflow-hidden"
@@ -272,7 +266,6 @@
                             </div>
                         </div>
 
-                        {{-- Baris Bawah: Nomor Rekening & Atas Nama + Tombol Copy --}}
                         <div class="relative z-10 flex items-end justify-between gap-2">
                             <div class="min-w-0 flex-1">
                                 <p
@@ -301,7 +294,6 @@
             </div>
         </div>
 
-        {{-- 6C. Alamat Pengiriman Kado Fisik (Tampil di Bawah Kartu Rekening) --}}
         <div x-data="{ buka: false }" class="rounded-2xl border border-champagne/30 bg-ivory/50 overflow-hidden">
             <button
                 type="button"
@@ -337,7 +329,6 @@
     </section>
 </div>
 
-{{-- ACCORDION 11: Buku Tamu & RSVP (Seksi 10 Undangan) --}}
 <div
     :class="tab === 'buku_tamu' ? 'border-sage/45 ring-1 ring-sage/15 shadow-xs' : 'border-champagne/30 hover:border-champagne/60'"
     class="rounded-2xl border bg-white overflow-hidden transition"
@@ -408,7 +399,6 @@
     </section>
 </div>
 
-{{-- ACCORDION 12: Doa Untuk Pengantin (Seksi 11A Undangan) --}}
 <div
     :class="tab === 'doa_pengantin' ? 'border-sage/45 ring-1 ring-sage/15 shadow-xs' : 'border-champagne/30 hover:border-champagne/60'"
     class="rounded-2xl border bg-white overflow-hidden transition"
@@ -480,7 +470,6 @@
     </section>
 </div>
 
-{{-- ACCORDION 13: Daftar Turut Mengundang (Seksi 11B Undangan) --}}
 <div
     :class="tab === 'turut_mengundang' ? 'border-sage/45 ring-1 ring-sage/15 shadow-xs' : 'border-champagne/30 hover:border-champagne/60'"
     class="rounded-2xl border bg-white overflow-hidden transition"
@@ -550,7 +539,6 @@
     </section>
 </div>
 
-{{-- ACCORDION 14: Foto, Teks Penutup & Hashtag (Seksi 12 Undangan) --}}
 <div
     :class="tab === 'penutup' ? 'border-sage/45 ring-1 ring-sage/15 shadow-xs' : 'border-champagne/30 hover:border-champagne/60'"
     class="rounded-2xl border bg-white overflow-hidden transition"

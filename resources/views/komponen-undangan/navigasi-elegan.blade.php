@@ -26,8 +26,7 @@
         ['id' => 'elegan-amplop', 'label' => 'Amplop', 'ikon' => 'amplop'],
         ['id' => 'buku-tamu', 'label' => 'RSVP', 'ikon' => 'rsvp'],
     ]));
-
-    $kelasGridKolom = count($daftarMenu) === 5 ? 'grid-cols-5' : 'grid-cols-6';
+    $kelasKolom = count($daftarMenu) === 5 ? 'grid-cols-5' : 'grid-cols-6';
 @endphp
 
 <nav
@@ -43,17 +42,33 @@
         sedangLompat: false,
         timerLompat: null,
         daftarId: @js(array_column($daftarMenu, 'id')),
+        daftarAda: {},
+        gayaKolom() {
+            const jumlah = this.daftarId.filter((id) => this.daftarAda[id] !== false).length;
+            if (jumlah > 0 && jumlah < this.daftarId.length) {
+                return { gridTemplateColumns: `repeat(${jumlah}, minmax(0, 1fr))` };
+            }
+            return {};
+        },
+        cekSeksi() {
+            const peta = {};
+            for (const id of this.daftarId) {
+                peta[id] = Boolean(document.getElementById(id));
+            }
+            this.daftarAda = peta;
+        },
         pantau() {
             if (this.sedangLompat) {
                 return;
             }
             const vh = window.innerHeight || 760;
             const yBaca = (window.scrollY || window.pageYOffset || 0) + vh * 0.38;
-            let terpilih = this.daftarId[0] || '';
+            let terpilih = '';
 
             for (const id of this.daftarId) {
                 const el = document.getElementById(id);
                 if (!el) continue;
+                if (!terpilih) terpilih = id;
 
                 const yAlami = Number(el.dataset.yAlami || '');
                 if (Number.isFinite(yAlami) && el.dataset.yAlami !== undefined && el.dataset.yAlami !== '') {
@@ -67,11 +82,12 @@
                     }
                 }
             }
-            this.aktifId = terpilih;
+            if (terpilih) this.aktifId = terpilih;
         },
         init() {
+            this.cekSeksi();
             window.addEventListener('scroll', () => this.pantau(), { passive: true });
-            window.setTimeout(() => this.pantau(), 450);
+            window.setTimeout(() => { this.cekSeksi(); this.pantau(); }, 450);
         },
         lompatKe(id) {
             this.aktifId = id;
@@ -96,10 +112,11 @@
     }"
     class="fixed bottom-3 inset-x-0 mx-auto w-[calc(100%-1.5rem)] max-w-[388px] z-40 pointer-events-auto select-none"
 >
-    <div class="grid {{ $kelasGridKolom }} items-center gap-0.5 rounded-2xl border backdrop-blur-md p-1 {{ $kelasKapsul }}">
+    <div :style="gayaKolom()" class="grid {{ $kelasKolom }} gap-0.5 rounded-2xl border backdrop-blur-md p-1 {{ $kelasKapsul }}">
         @foreach ($daftarMenu as $menu)
             <button
                 type="button"
+                x-show="daftarAda[@js($menu['id'])] !== false"
                 @click="lompatKe(@js($menu['id']))"
                 :class="aktifId === @js($menu['id']) ? @js($kelasAktif) : @js($kelasNonAktif)"
                 class="min-w-0 flex flex-col items-center justify-center gap-0.5 rounded-xl px-1 py-1.5 text-[9.5px] leading-tight font-semibold tracking-tight transition-all duration-200 cursor-pointer"

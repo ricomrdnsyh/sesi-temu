@@ -1,4 +1,3 @@
-{{-- SEKSI 3: KARTU PAVILIUN BOTANI MEMPELAI (BINGKAI BUNGA CAT AIR + PAMPAS & MAWAR TERAKOTA) --}}
 <section
     data-layout-mempelai="klasik"
     class="relative px-4 py-12 overflow-hidden"
@@ -15,9 +14,7 @@
             </p>
         </div>
 
-        {{-- MEMPELAI PRIA (BINGKAI KARANGAN BUNGA CAT AIR 780x960) --}}
         <article class="group relative rounded-[2rem] bg-[#FDFBF7] border-2 border-[#BFA15F]/55 shadow-[0_22px_50px_-16px_rgba(47,64,55,0.26)] overflow-hidden kartu-3d">
-            {{-- Panggung Atas Potret + Bingkai Bunga Pampas & Mawar Terakota --}}
             <div class="relative bg-gradient-to-b from-[#F5EFE2] via-[#FAF6ED] to-[#FDFBF7] px-5 pt-7 pb-4 overflow-hidden">
                 <img
                     src="{{ $asetRustic['latar'] }}"
@@ -57,7 +54,6 @@
                 </div>
             </div>
 
-            {{-- Biografi Mempelai Pria --}}
             <div class="relative z-10 px-6 pb-7 pt-1 text-center space-y-2.5">
                 <div data-gsap="turun">
                     <span class="inline-block rounded-full bg-[#B86B4B]/12 border border-[#B86B4B]/30 px-4 py-0.5 text-[10px] font-bold uppercase tracking-widest text-[#B86B4B]">Mempelai Pria</span>
@@ -93,9 +89,7 @@
             <span data-gsap="garis" class="h-px w-14 bg-[#BFA15F]/55"></span>
         </div>
 
-        {{-- MEMPELAI WANITA (BINGKAI KARANGAN BUNGA CAT AIR 780x960) --}}
         <article class="group relative rounded-[2rem] bg-[#FDFBF7] border-2 border-[#BFA15F]/55 shadow-[0_22px_50px_-16px_rgba(47,64,55,0.26)] overflow-hidden kartu-3d">
-            {{-- Panggung Atas Potret + Bingkai Bunga Pampas & Mawar Terakota --}}
             <div class="relative bg-gradient-to-b from-[#F5EFE2] via-[#FAF6ED] to-[#FDFBF7] px-5 pt-7 pb-4 overflow-hidden">
                 <img
                     src="{{ $asetRustic['latar'] }}"
@@ -135,7 +129,6 @@
                 </div>
             </div>
 
-            {{-- Biografi Mempelai Wanita --}}
             <div class="relative z-10 px-6 pb-7 pt-1 text-center space-y-2.5">
                 <div data-gsap="turun">
                     <span class="inline-block rounded-full bg-[#4B6358]/12 border border-[#4B6358]/30 px-4 py-0.5 text-[10px] font-bold uppercase tracking-widest text-[#4B6358]">Mempelai Wanita</span>
@@ -167,7 +160,6 @@
     </div>
 </section>
 
-{{-- SEKSI 4A: SLIDESHOW BOTANICAL GARDEN TRANSISI KE COUNTDOWN (TERSEMBUNYI SAAT MODE TANPA FOTO) --}}
 @if ($fotoGaleriSlideshow->isNotEmpty())
 <div
     data-slideshow-rustic
@@ -197,19 +189,16 @@
         >
     @endforeach
 
-    {{-- Gradasi Halus Menyatu Ke Seksi Hitung Mundur Forest-Sage --}}
     <div
         aria-hidden="true"
         class="pointer-events-none absolute inset-0"
         style="background: linear-gradient(180deg, rgba(253,251,247,0.34) 0%, rgba(47,64,55,0.06) 28%, rgba(57,77,68,0.28) 62%, #4B6358 100%);"
     ></div>
 
-    {{-- Bingkai Lengkung Tipis Fine-Art Sampanye --}}
     <div aria-hidden="true" class="pointer-events-none absolute inset-x-4 top-4 bottom-0 rounded-t-[9rem] border-x border-t border-[#E5D5C0]/45 z-10"></div>
 </div>
 @endif
 
-{{-- SEKSI 4B: HITUNG MUNDUR STEMPEL SAGE --}}
 @if ($undangan->fiturAktif('hitung_mundur') && $isoTarget)
 <section
     data-layout-countdown="klasik"
@@ -265,7 +254,6 @@
 </section>
 @endif
 
-{{-- SEKSI 5: PAVILIUN LENGKUNG TAMAN & MEDALI TANGGAL RANGKAIAN ACARA --}}
 @if ($undangan->fiturAktif('acara') && $undangan->daftarAcara->isNotEmpty())
 <section
     data-layout-acara="klasik"
@@ -290,7 +278,6 @@
                 @endphp
 
                 <article class="relative rounded-t-[8.5rem] rounded-b-[1.75rem] bg-[#FDFBF7] border border-[#BFA15F]/60 shadow-[0_22px_50px_-18px_rgba(47,64,55,0.26)] overflow-hidden kartu-3d">
-                    {{-- Kubah Lengkung Paviliun Taman (Bergantian Hijau Sage & Terakota Hangat) --}}
                     <div class="relative px-6 pt-11 pb-13 text-center text-[#FDFBF7] overflow-hidden {{ $adalahGenap ? 'bg-gradient-to-b from-[#8F5239] via-[#A15E43] to-[#74402C]' : 'bg-gradient-to-b from-[#34483E] via-[#465E53] to-[#2C3D34]' }}">
                         <img
                             src="{{ $asetRustic['latar'] }}"
@@ -305,7 +292,6 @@
                             class="pointer-events-none absolute inset-2.5 bottom-0 rounded-t-[7.8rem] border-x border-t border-[#F3E5AB]/40"
                         ></div>
 
-                        {{-- Puncak Ornamen Berlian Botani --}}
                         <div aria-hidden="true" class="pointer-events-none absolute top-5 left-1/2 -translate-x-1/2 flex items-center gap-2">
                             <span class="h-px w-6 bg-gradient-to-r from-transparent to-[#F3E5AB]/75"></span>
                             <span class="w-1.5 h-1.5 rotate-45 bg-[#F3E5AB]"></span>
@@ -322,7 +308,6 @@
                         </div>
                     </div>
 
-                    {{-- Medali Segel Tanggal Botani Melayang Di Pertemuan Kubah & Kartu Linen --}}
                     <div class="relative z-20 -mt-10 flex items-center justify-center px-6">
                         <span aria-hidden="true" class="h-px flex-1 bg-gradient-to-r from-transparent via-[#BFA15F]/55 to-[#BFA15F]"></span>
                         <div
@@ -340,12 +325,10 @@
                         <span aria-hidden="true" class="h-px flex-1 bg-gradient-to-l from-transparent via-[#BFA15F]/55 to-[#BFA15F]"></span>
                     </div>
 
-                    {{-- Panel Isi Kartu Linen Hangat --}}
                     <div class="relative px-6 pt-5 pb-7 text-center space-y-4 overflow-hidden">
                         <img src="{{ $asetRustic['sudut'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async" class="pointer-events-none absolute -bottom-7 -left-7 w-24 opacity-[0.14]">
                         <img src="{{ $asetRustic['sudut'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async" class="pointer-events-none absolute -bottom-7 -right-7 w-24 opacity-[0.14] -scale-x-100">
 
-                        {{-- Kapsul Waktu --}}
                         <div data-gsap="teks" class="relative z-10 inline-flex items-center gap-2 rounded-full bg-[#F5EFE4] border border-[#BFA15F]/45 px-4 py-1.5 text-xs font-semibold text-[#35493F]">
                             <svg class="w-3.5 h-3.5 text-[#B86B4B] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                 <circle cx="12" cy="12" r="10"/>
@@ -358,7 +341,6 @@
                             </span>
                         </div>
 
-                        {{-- Detail Tempat & Alamat --}}
                         <div class="relative z-10 space-y-1.5 pt-0.5">
                             <div class="mx-auto w-8 h-8 rounded-full {{ $adalahGenap ? 'bg-[#B86B4B]/12 border-[#B86B4B]/30 text-[#B86B4B]' : 'bg-[#4B6358]/10 border-[#4B6358]/25 text-[#4B6358]' }} border flex items-center justify-center" aria-hidden="true">
                                 <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -393,7 +375,6 @@
                     </div>
                 </article>
 
-                {{-- Tangkai Penghubung Botani Antar Prosesi --}}
                 @if (! $loop->last)
                     <div aria-hidden="true" class="flex flex-col items-center py-2">
                         <span class="h-5 w-px border-l border-dashed border-[#BFA15F]/80"></span>
@@ -409,7 +390,6 @@
 </section>
 @endif
 
-{{-- SEKSI 6: DRESS CODE & LIVE STREAMING --}}
 @if ($adaDressCode || (! empty($live['aktif']) && ! empty($live['link'])))
 <section class="relative bg-[#F4ECE1] px-4 py-9 space-y-4 overflow-hidden">
     @if ($adaDressCode)
@@ -449,7 +429,6 @@
 </section>
 @endif
 
-{{-- SEKSI 7: JURNAL HERBARIUM CERITA CINTA INTERAKTIF (BUKU KISAH BERHALAMAN) --}}
 @if ($undangan->fiturAktif('cerita_cinta') && ! empty($ceritaList))
 @php
     $jumlahBabCerita = count($ceritaList);
@@ -465,7 +444,6 @@
     }"
     class="relative bg-gradient-to-b from-[#2F4138] via-[#283830] to-[#223029] text-[#FDFBF7] px-4 py-14 overflow-hidden"
 >
-    {{-- Pendar Cahaya Hangat Latar Herbarium --}}
     <div
         aria-hidden="true"
         class="pointer-events-none absolute inset-0"
@@ -473,7 +451,6 @@
     ></div>
 
     <div class="relative z-10 max-w-md mx-auto">
-        {{-- Tajuk Seksi --}}
         <div data-scroll-scrub class="text-center mb-7 space-y-1.5 overflow-hidden">
             <img src="{{ $asetRustic['garland'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async" data-gsap="turun" class="w-36 mx-auto pb-0.5 drop-shadow">
             <div data-gsap="kiri">
@@ -487,7 +464,6 @@
             </p>
         </div>
 
-        {{-- Pemilih Bab Linimasa Botani Interaktif --}}
         @if ($jumlahBabCerita > 1)
             <div data-gsap="mekar" class="relative mb-7 px-2">
                 <span aria-hidden="true" class="pointer-events-none absolute left-8 right-8 top-4 h-px bg-gradient-to-r from-[#E5D5C0]/20 via-[#E5D5C0]/55 to-[#E5D5C0]/20"></span>
@@ -518,21 +494,16 @@
             </div>
         @endif
 
-        {{-- Buku Jurnal Linen Bertumpuk 3D --}}
         <div data-gsap="naik" class="relative pb-4">
-            {{-- Efek Tumpukan Lembar Kertas Di Bawah Halaman Aktif --}}
             <div aria-hidden="true" class="pointer-events-none absolute bottom-2 inset-x-3 h-8 rounded-b-[1.5rem] bg-[#E8DEC9] border border-[#BFA15F]/45 shadow-md"></div>
             <div aria-hidden="true" class="pointer-events-none absolute bottom-0 inset-x-6 h-8 rounded-b-[1.4rem] bg-[#D6C7AA] border border-[#BFA15F]/35 shadow-sm"></div>
 
-            {{-- Halaman Aktif Jurnal Herbarium --}}
             <div class="relative z-10 rounded-[1.75rem] bg-[#FDFBF7] text-[#1F2937] border border-[#BFA15F]/65 shadow-[0_26px_54px_-16px_rgba(10,18,14,0.65)] overflow-hidden kartu-3d">
-                {{-- Lipatan Jilid Buku Linen Sisi Kiri --}}
                 <div
                     aria-hidden="true"
                     class="pointer-events-none absolute inset-y-0 left-0 w-3.5 bg-gradient-to-r from-[#E4D5BC]/85 via-[#F4ECDD]/45 to-transparent border-r border-[#BFA15F]/25"
                 ></div>
 
-                {{-- Watermark Bunga Sudut Halus Di Pojok Kanan Bawah Halaman --}}
                 <img
                     src="{{ $asetRustic['sudut'] }}"
                     alt=""
@@ -557,7 +528,6 @@
                             x-transition:enter-end="opacity-100 translate-y-0"
                             class="space-y-4 text-left"
                         >
-                            {{-- Kepala Bab: Segel Nomor + Tanggal --}}
                             <div class="flex items-center justify-between gap-2 pb-2 border-b border-dashed border-[#BFA15F]/45">
                                 <div class="flex items-center gap-2.5">
                                     <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#3A4E45] text-[#F3E5AB] font-serif text-xs font-bold shadow-xs">
@@ -575,7 +545,6 @@
                                 @endif
                             </div>
 
-                            {{-- Foto Album Berpojok Emas Antik (Opsional) --}}
                             @if ($urlFotoBab)
                                 <div class="relative p-1.5 rounded-2xl bg-[#F6EFE2]/80 border border-[#BFA15F]/35">
                                     <span aria-hidden="true" class="pointer-events-none absolute top-1 left-1 h-3 w-3 border-t-2 border-l-2 border-[#BFA15F] rounded-tl-md z-10"></span>
@@ -594,7 +563,6 @@
                                 </div>
                             @endif
 
-                            {{-- Judul & Narasi Editorial --}}
                             <div class="space-y-2.5">
                                 <h3 class="font-serif text-[1.4rem] font-bold text-[#223029] leading-snug">
                                     {{ $cerita['judul'] ?? '' }}
@@ -611,7 +579,6 @@
                         </article>
                     @endforeach
 
-                    {{-- Navigasi Balik Halaman Jurnal --}}
                     @if ($jumlahBabCerita > 1)
                         <div class="mt-6 pt-4 border-t border-[#BFA15F]/30 flex items-center justify-between gap-2">
                             <button
@@ -648,7 +615,6 @@
 </section>
 @endif
 
-{{-- SEKSI 8: GALERI KOLASE BOTANI PRESISI RAPI & BORDER TIPIS ELEGAN --}}
 @if (! $tanpaFoto && $undangan->fiturAktif('galeri') && $undangan->daftarGaleri->isNotEmpty())
 <section
     data-layout-galeri="klasik"

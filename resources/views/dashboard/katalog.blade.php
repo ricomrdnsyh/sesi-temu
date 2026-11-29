@@ -4,15 +4,6 @@
 
 @section('konten')
     @php
-        $adaGalatModalPakai = $errors->hasAny([
-            'slug',
-            'tema_id',
-            'undangan_id',
-            'nama_panggilan_pria',
-            'nama_lengkap_pria',
-            'nama_panggilan_wanita',
-            'nama_lengkap_wanita',
-        ]);
         $punyaUndanganSebelumnya = $daftarUndanganSaya->isNotEmpty();
         $daftarUndanganBolehGanti = $daftarUndanganSaya->filter(
             fn (\App\Models\Undangan $item): bool => $item->bolehGantiTemaOleh(auth()->user())
@@ -37,13 +28,6 @@
         kataCariTema: '',
         previewTerbukaId: null,
         sampulLightboxSlug: null,
-        modalDemoTerbuka: false,
-        temaDemoSlug: '',
-        temaDemoNama: '',
-        temaDemoInfo: '',
-        namaTamuDemo: 'Budi Santoso',
-        fontDemo: 'bawaan',
-        tanpaFotoDemo: false,
         modalPakaiTerbuka: {{ $temaInitial !== null ? 'true' : 'false' }},
         alurPakai: '{{ old('undangan_id') ? 'terapkan' : 'buat' }}',
         temaDipilih: @js(
@@ -57,26 +41,6 @@
         'gambar_url' => null,
     ],
 ),
-        bukaModalDemo(slug, nama, info) {
-            this.temaDemoSlug = slug;
-            this.temaDemoNama = nama;
-            this.temaDemoInfo = info;
-            this.tanpaFotoDemo = false;
-            this.fontDemo = 'bawaan';
-            this.modalDemoTerbuka = true;
-        },
-        bukaUrlDemo() {
-            const url = new URL('{{ url('/demo') }}/' + this.temaDemoSlug, window.location.origin);
-            url.searchParams.set('to', this.namaTamuDemo.trim() || 'Tamu Spesial');
-            url.searchParams.set('dari', 'katalog');
-            if (this.fontDemo && this.fontDemo !== 'bawaan') {
-                url.searchParams.set('font', this.fontDemo);
-            }
-            if (this.tanpaFotoDemo) {
-                url.searchParams.set('tf', '1');
-            }
-            window.location.href = url.toString();
-        },
         bukaModalPakai(payload) {
             this.temaDipilih = payload;
             this.alurPakai = 'buat';
@@ -106,7 +70,6 @@
             @include('dashboard._top-nav', ['halamanAktif' => 'katalog'])
 
             <main class="flex-1 w-full px-4 sm:px-6 lg:px-8 xl:px-10 pt-4 sm:pt-6 pb-28 md:py-8 md:pt-4 space-y-5 md:space-y-6">
-            {{-- Header & Filter Katalog Terpadu (Light Surface Command Bar + Filter Kategori Gaya) --}}
             <section class="rounded-[1.5rem] bg-white p-4 sm:p-5 shadow-xs ring-1 ring-champagne/25 space-y-4">
                 <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3.5">
                     <div class="flex items-start sm:items-center gap-3.5 min-w-0">
@@ -159,7 +122,6 @@
                     </div>
                 </div>
 
-                {{-- Pilihan Kategori Gaya Tema: Semua, Adat, Islami, Floral, Elegan, Modern --}}
                 <div data-filter-kategori-katalog class="pt-3.5 border-t border-champagne/15 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
                     <button type="button" data-filter-kategori="semua" @click="kategoriAktif = 'semua'"
                         :class="kategoriAktif === 'semua'
@@ -277,7 +239,6 @@
                 </div>
             </section>
 
-            {{-- Daftar Kartu Tema --}}
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 gap-4 sm:gap-6">
                 @forelse ($daftarTema as $tema)
                     @php
@@ -293,7 +254,7 @@
                             'gambar_url' => $tema->urlGambarPratinjau(),
                         ];
                     @endphp
-                    <div x-show="temaCocok('{{ $infoKategori['kode'] }}', '{{ e($tema->nama_tema . ' ' . $tema->kategoriLabel()) }}')"
+                    <div x-show="temaCocok(@js($infoKategori['kode']), @js($tema->nama_tema . ' ' . $tema->kategoriLabel()))"
                         x-transition
                         class="group rounded-2xl bg-white {{ $infoKategori['card_ring'] }} flex flex-col transition duration-300 hover:shadow-xl hover:-translate-y-0.5 relative">
                         <button type="button" @click="bukaLightboxSampul('{{ $tema->slug }}')"
@@ -364,7 +325,6 @@
                                 <div class="relative"
                                     @click.away="if (previewTerbukaId === {{ $tema->id }}) previewTerbukaId = null"
                                     @keydown.escape.window="if (previewTerbukaId === {{ $tema->id }}) previewTerbukaId = null">
-                                    {{-- Menu 2 Pilihan Muncul di Atas Tombol Preview --}}
                                     <div x-show="previewTerbukaId === {{ $tema->id }}" x-cloak
                                         x-transition:enter="transition ease-out duration-150"
                                         x-transition:enter-start="opacity-0 translate-y-2 scale-95"
@@ -463,61 +423,6 @@
 
         @include('dashboard._bottom-nav', ['halamanAktif' => 'katalog', 'modalBuatOnPage' => false])
 
-        {{-- Modal Demo Pratinjau (Tetap di Portal Client) --}}
-        <div x-show="modalDemoTerbuka" x-cloak
-            class="fixed inset-0 z-50 flex items-center justify-center bg-charcoal/60 backdrop-blur-sm p-4"
-            @keydown.escape.window="modalDemoTerbuka = false">
-            <div @click.away="modalDemoTerbuka = false"
-                class="w-full max-w-md rounded-xl bg-white p-5 sm:p-6 shadow-2xl ring-1 ring-champagne/30 max-h-[88dvh] overflow-y-auto">
-                <h3 class="font-logo text-xl sm:text-2xl font-bold text-charcoal tracking-tight">Pratinjau Tema</h3>
-                <p class="mt-1 text-xs sm:text-sm text-charcoal/70">
-                    Uji tampilan tema <span class="font-semibold text-sage" x-text="temaDemoNama"></span><span
-                        x-show="temaDemoInfo"
-                        class="ml-1 inline-block rounded-full bg-champagne/15 px-2 py-0.5 text-[11px] font-semibold text-charcoal"
-                        x-text="temaDemoInfo"></span>.
-                </p>
-
-                <div class="mt-4 space-y-4">
-                    <div>
-                        <label for="katalog_nama_tamu_demo" class="block text-sm font-medium text-charcoal">Nama Tamu
-                            Undangan</label>
-                        <input id="katalog_nama_tamu_demo" type="text" x-model="namaTamuDemo"
-                            class="mt-1.5 w-full rounded-xl border border-charcoal/15 bg-ivory/70 px-4 py-2.5 text-sm text-charcoal focus:border-champagne focus:bg-white focus:outline-none">
-                    </div>
-
-                    <div>
-                        <label for="katalog_font_demo" class="block text-sm font-medium text-charcoal">Desain Tipografi
-                            (Font)</label>
-                        <select id="katalog_font_demo" x-model="fontDemo"
-                            class="mt-1.5 w-full rounded-xl border border-charcoal/15 bg-ivory/70 px-4 py-2.5 text-sm text-charcoal focus:border-champagne focus:bg-white focus:outline-none">
-                            @foreach (\App\Models\Undangan::GAYA_FONT_TERSEDIA as $kodeFont => $infoFont)
-                                <option value="{{ $kodeFont }}">{{ $infoFont['label'] }}</option>
-                            @endforeach
-                        </select>
-                    </div>
-
-                    <label
-                        class="flex items-center gap-2.5 rounded-xl border border-champagne/30 bg-ivory/60 px-3.5 py-2.5 text-sm text-charcoal cursor-pointer">
-                        <input type="checkbox" x-model="tanpaFotoDemo"
-                            class="rounded border-charcoal/25 text-sage focus:ring-sage">
-                        <span>Pratinjau Mode Tanpa Foto (TF / Monogram)</span>
-                    </label>
-                </div>
-
-                <div class="mt-6 flex items-center justify-end gap-2.5">
-                    <button type="button" @click="modalDemoTerbuka = false"
-                        class="rounded-lg border border-charcoal/20 bg-charcoal/[0.06] px-4 py-2 text-sm font-semibold text-charcoal/85 hover:bg-charcoal/[0.11] hover:border-charcoal/30 active:scale-95 transition cursor-pointer">
-                        Batal
-                    </button>
-                    <button type="button" @click="bukaUrlDemo()"
-                        class="rounded-lg bg-sage px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#3b5047] active:scale-95 transition cursor-pointer">
-                        Buka Preview
-                    </button>
-                </div>
-            </div>
-        </div>
-
-        {{-- Modal Floating Lanjut Pakai Tema Ini --}}
         <div x-show="modalPakaiTerbuka" x-cloak data-modal-pakai-tema
             class="fixed inset-0 z-50 flex items-center justify-center bg-charcoal/60 backdrop-blur-sm p-4"
             @keydown.escape.window="if (!window.Swal?.isVisible()) modalPakaiTerbuka = false">
@@ -537,7 +442,6 @@
                     </button>
                 </div>
 
-                {{-- Kartu Ringkas Tema Terpilih --}}
                 <div class="flex items-center gap-3.5 rounded-lg bg-ivory p-3.5 ring-1 ring-champagne/25">
                     <template x-if="temaDipilih.gambar_url">
                         <img :src="temaDipilih.gambar_url" :alt="temaDipilih.nama_tema"
@@ -568,7 +472,6 @@
                 </div>
 
                 @if ($punyaUndanganSebelumnya)
-                    {{-- Switcher Lanjut ke Undangan Ada vs Buat Undangan Baru --}}
                     <div class="grid grid-cols-2 gap-2 rounded-xl bg-ivory p-1.5 border border-champagne/20">
                         <button type="button" @click="alurPakai = 'terapkan'"
                             :class="alurPakai === 'terapkan' ?
@@ -586,7 +489,6 @@
                         </button>
                     </div>
 
-                    {{-- Alur 1: Terapkan ke Undangan yang Sudah Ada --}}
                     <form x-show="alurPakai === 'terapkan'" action="{{ route('dashboard.katalog.terapkan') }}"
                         method="POST" class="space-y-4" data-swal-loading data-swal-loading-title="Menerapkan Tema..."
                         data-swal-loading-text="Sedang memperbarui tema &amp; membuka editor undangan...">
@@ -641,7 +543,6 @@
                     </form>
                 @endif
 
-                {{-- Alur 2: Buat Draft Undangan Baru dengan Tema Ini --}}
                 <form x-show="alurPakai === 'buat'" action="{{ route('dashboard.undangan.simpan') }}" method="POST"
                     class="space-y-4" data-swal-loading data-swal-loading-title="Membuat Draft Undangan..."
                     data-swal-loading-text="Menyiapkan editor undangan dengan tema pilihan Anda...">

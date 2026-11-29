@@ -1,9 +1,7 @@
-{{-- PANGGUNG VISUAL DESKTOP KIRI: EMERALD & GOLD ALHAMBRA SANCTUARY --}}
 <aside
     data-panggung-3d
     class="hidden lg:flex lg:flex-1 min-w-0 lg:sticky lg:top-0 lg:h-screen relative overflow-hidden select-none panggung-3d items-center justify-center bg-[#092623] {{ $tampilBarDemo ? 'pt-14' : '' }}"
 >
-    {{-- Latar Lukisan Courtyard Andalusia Di Balik Kabut Zamrud --}}
     <div class="lapis-3d absolute -inset-4 pointer-events-none" style="--depth: -12px; --pz: -36px;">
         <img src="{{ $urlFotoLatar }}" alt="Islami Syar'i Andalusia" class="w-full h-full object-cover object-center scale-105 opacity-32 animasi-nafas">
     </div>
@@ -14,11 +12,9 @@
     ></div>
     <div aria-hidden="true" class="pointer-events-none absolute inset-y-0 right-0 w-10 bg-gradient-to-l from-black/35 to-transparent z-30"></div>
 
-    {{-- Bingkai Kubah Moorish Ganda Emas --}}
     <div aria-hidden="true" class="pointer-events-none absolute inset-6 xl:inset-8 {{ $tampilBarDemo ? 'top-20 xl:top-22' : '' }} rounded-t-[11rem] rounded-b-3xl border border-[#E6D19C]/38 z-10"></div>
     <div aria-hidden="true" class="pointer-events-none absolute inset-8 xl:inset-10 {{ $tampilBarDemo ? 'top-22 xl:top-24' : '' }} rounded-t-[10.2rem] rounded-b-2xl border border-dashed border-[#E6D19C]/20 z-10"></div>
 
-    {{-- Lentera Fanous Menggantung Halus Di Sudut Atas --}}
     <svg aria-hidden="true" viewBox="0 0 60 130" class="pointer-events-none absolute top-0 left-10 w-9 text-[#E6D19C]/65 z-10 animasi-ayun-3d" fill="none" stroke="currentColor" stroke-width="1.2">
         <line x1="30" y1="0" x2="30" y2="48" stroke-opacity="0.7"/>
         <circle cx="30" cy="51" r="2.8" fill="currentColor"/>
@@ -38,7 +34,6 @@
 
     @include('komponen-undangan.lapisan-motion', ['efekMotion' => 'zaitun-kilau', 'konteks' => 'panggung'])
 
-    {{-- Plakat Tipografi Sanctuary Di Tengah --}}
     <div class="lapis-3d relative z-20 w-full max-w-[280px] xl:max-w-[330px] mx-auto px-6 flex flex-col items-center justify-center text-center text-[#F7FBF8]" style="--depth: 8px; --pz: 20px;">
         <div class="relative flex h-16 w-16 xl:h-18 xl:w-18 items-center justify-center">
             <span aria-hidden="true" class="absolute inset-1 rotate-45 border border-[#E6D19C]/65 bg-[#12453F]/60"></span>

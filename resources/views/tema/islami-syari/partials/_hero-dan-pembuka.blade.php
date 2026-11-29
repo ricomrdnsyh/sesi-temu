@@ -1,4 +1,3 @@
-{{-- SEKSI 1: PANGGUNG VIDEO MOTION HD ALHAMBRA SANCTUARY (+ FALLBACK COURTYARD OTOMATIS) --}}
 @php
     $pakaiVideoHeroSyari = ! empty($asetSyari['videoHero']) && empty($urlFotoLatarCustom);
 @endphp
@@ -16,7 +15,6 @@
             :class="!videoHeroGagal ? 'syari-kamera-video-aktif' : ''"
         @endif
     >
-        {{-- LAPISAN FALLBACK ALHAMBRA SANCTUARY (AKTIF SAAT LATAR KUSTOM / VIDEO GAGAL) --}}
         <div
             class="absolute inset-0 w-full h-full flex flex-col justify-between {{ $pakaiVideoHeroSyari ? 'z-0' : 'z-10' }}"
             @if ($pakaiVideoHeroSyari)
@@ -39,12 +37,10 @@
                 ></div>
             </div>
 
-            {{-- Bingkai Kubah Lengkung Mihrab Tipis Menyatu dengan Layar --}}
             <div aria-hidden="true" class="pointer-events-none absolute inset-3 rounded-t-[10.5rem] rounded-b-3xl border border-[#E6D19C]/55 z-10"></div>
 
             @include('komponen-undangan.lapisan-motion', ['efekMotion' => 'zaitun-kilau', 'konteks' => 'utama'])
 
-            {{-- Kanopi Tajuk Zamrud-Emas Atas --}}
             <div class="syari-hero-stagger-1 relative z-20 px-7 pt-10 sm:pt-12 text-center text-[#F7FBF8] space-y-1.5">
                 <div class="relative mx-auto flex h-14 w-14 items-center justify-center">
                     <span aria-hidden="true" class="absolute inset-1 rotate-45 border border-[#E6D19C]/65 bg-[#0A2B28]/55"></span>
@@ -61,7 +57,6 @@
                 </p>
             </div>
 
-            {{-- Kartus Manuskrip Mempelai Di Tengah --}}
             <div class="syari-hero-stagger-2 relative z-20 px-6 my-auto py-4">
                 <div class="relative mx-auto max-w-[340px] rounded-3xl bg-[#F8FCF9]/94 backdrop-blur-md border-2 border-[#C5A059]/75 px-6 py-6 text-center shadow-[0_22px_50px_-14px_rgba(11,45,42,0.45)]">
                     <span aria-hidden="true" class="pointer-events-none absolute top-2.5 left-2.5 h-3 w-3 border-t-2 border-l-2 border-[#C5A059]"></span>
@@ -87,7 +82,6 @@
                 </div>
             </div>
 
-            {{-- Pita Tanggal 3-Kolom & Hashtag Bawah --}}
             <div class="syari-hero-stagger-3 relative z-20 px-6 pb-7 sm:pb-8 text-center text-[#F7FBF8] space-y-3">
                 <div class="mx-auto max-w-[320px] grid grid-cols-3 items-center divide-x divide-[#C5A059]/45 rounded-2xl bg-[#0A2B28]/75 backdrop-blur-md border border-[#C5A059]/45 py-2.5 px-2 shadow-lg">
                     <div>
@@ -102,7 +96,6 @@
             </div>
         </div>
 
-        {{-- LAPISAN VIDEO MOTION HD ISLAMI SYAR'I (00:00 TIRAI MIHRAB -> 00:08 PAVILIUN KUBAH -> 00:20 BINGKAI MIHRAB ZAMRUD) --}}
         @if ($pakaiVideoHeroSyari)
             <video
                 x-ref="heroVideo"
@@ -123,7 +116,6 @@
                 class="absolute inset-0 z-10 w-full h-full object-cover object-center bg-[#0E3A36] pointer-events-none select-none"
             ></video>
 
-            {{-- OVERLAY TIPOGRAFI MEMPELAI — MUNCUL SINKRON TEPAT DI DALAM BINGKAI MIHRAB ZAMRUD VIDEO (DETIK 20.2) --}}
             <div
                 x-show="!videoHeroGagal"
                 class="absolute inset-x-[22%] top-[18%] bottom-[50.5%] z-20 flex flex-col items-center justify-center text-center px-2 syari-video-teks"
@@ -171,7 +163,6 @@
             </div>
         @endif
 
-        {{-- Tombol Putar Ulang Animasi Video Pembuka (Halus di Pojok Kiri Bawah) --}}
         @if ($pakaiVideoHeroSyari)
             <button
                 type="button"
@@ -190,7 +181,6 @@
             </button>
         @endif
 
-        {{-- Gradasi Halus Penyatu Tepi Bawah Hero Ke Seksi Prelude Zamrud --}}
         <div
             aria-hidden="true"
             class="pointer-events-none absolute inset-x-0 bottom-0 h-14 z-40"
@@ -199,13 +189,11 @@
     </div>
 </section>
 
-{{-- SEKSI 2: PRELUDE SANCTUARY ZAMRUD — SALAM, POTRET PEMBUKA, SEGEL RUB EL HIZB & KALAM AYAT --}}
 @if ($undangan->fiturAktif('ayat_pembuka'))
 <section
     data-section-pembuka="mihrab"
     class="relative bg-gradient-to-b from-[#0E3A36] via-[#0B2E2A] to-[#08221F] shadow-[0_-2px_0_0_#0E3A36] text-[#F7FBF8] px-5 pt-11 pb-14 overflow-hidden"
 >
-    {{-- Pola Geometri Halus & Pendar Cahaya Emas di Latar Zamrud --}}
     <svg aria-hidden="true" class="pointer-events-none absolute inset-0 h-full w-full opacity-[0.06] text-[#E6D19C]">
         <defs>
             <pattern id="syari-prelude-lattice" width="36" height="36" patternUnits="userSpaceOnUse">
@@ -222,7 +210,6 @@
     ></div>
 
     <div class="relative z-10 max-w-md mx-auto text-center space-y-7">
-        {{-- Pembuka Salam & We Are Getting Married --}}
         <div class="space-y-1.5">
             <p data-gsap="turun" class="text-xl sm:text-2xl text-[#F3E5AB]" style="font-family: 'Amiri', serif;">
                 بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ
@@ -235,7 +222,6 @@
             </p>
         </div>
 
-        {{-- Potret Pembuka Berbingkai Kubah Mihrab Emas Ganda (Tersembunyi Pada Mode Tanpa Foto) --}}
         @if ($urlFotoPembuka)
             <div data-gsap="potret" class="relative mx-auto w-56 sm:w-60">
                 <span aria-hidden="true" class="pointer-events-none absolute -inset-2 rounded-t-[9rem] rounded-b-[1.5rem] border border-dashed border-[#E6D19C]/35"></span>
@@ -261,7 +247,6 @@
             </div>
         @endif
 
-        {{-- Segel Bintang 8 Sudut (Rub el Hizb) & Monogram Pasangan Bertemu Kiri <-> Kanan --}}
         <div class="flex items-center justify-center gap-4 px-4">
             <span data-gsap="garis" aria-hidden="true" class="h-px flex-1 max-w-[60px] bg-gradient-to-r from-transparent to-[#E6D19C]/65"></span>
             <div data-gsap="mekar" class="relative h-24 w-24 flex items-center justify-center">
@@ -277,7 +262,6 @@
             <span data-gsap="garis" aria-hidden="true" class="h-px flex-1 max-w-[60px] bg-gradient-to-l from-transparent to-[#E6D19C]/65"></span>
         </div>
 
-        {{-- Kartu Manuskrip Ayat Suci & Doa Zamrud-Emas --}}
         @if ($undangan->kutipan_ayat)
             <div class="pt-3">
                 <blockquote class="relative rounded-[1.75rem] bg-gradient-to-b from-[#134640]/88 via-[#0E3934]/82 to-[#092724]/94 backdrop-blur-sm border border-[#E6D19C]/45 px-6 sm:px-7 pt-9 pb-7 shadow-[0_22px_48px_-16px_rgba(4,16,14,0.75),inset_0_1px_0_rgba(243,229,171,0.2)] kartu-3d">
@@ -286,7 +270,6 @@
                     <span aria-hidden="true" class="pointer-events-none absolute bottom-2.5 left-2.5 h-3.5 w-3.5 border-b border-l border-[#E6D19C]/65 rounded-bl-md"></span>
                     <span aria-hidden="true" class="pointer-events-none absolute bottom-2.5 right-2.5 h-3.5 w-3.5 border-b border-r border-[#E6D19C]/65 rounded-br-md"></span>
 
-                    {{-- Medali Arabesque Bertengger Di Tepi Atas Kartu Ayat --}}
                     <div data-gsap="turun" class="absolute -top-6 inset-x-0 mx-auto w-fit rounded-full bg-[#0E3A36] border border-[#E6D19C]/65 px-3 py-1.5 shadow-[0_8px_18px_rgba(4,16,14,0.65)]">
                         <img
                             src="{{ $asetSyari['arabesque'] }}"

@@ -105,14 +105,14 @@ class LogoBrandingTest extends TestCase
             ->assertSee('favicon.png', false)
             ->assertSee('logo/logo-gelap.webp', false)
             ->assertSee('data-workspace-sidebar', false)
-            ->assertSee('font-sans text-xl sm:text-2xl font-bold text-charcoal tracking-tight', false)
+            ->assertSee('font-sans tabular-nums text-xl sm:text-2xl font-bold text-charcoal leading-none', false)
             ->assertSee('Daftar Tamu');
 
         $this->actingAs($client)
             ->get(route('dashboard.undangan.rsvp', $undangan))
             ->assertOk()
             ->assertSee('RSVP &amp; Ucapan', false)
-            ->assertSee('font-sans tabular-nums text-2xl font-bold text-sage', false);
+            ->assertSee('font-sans tabular-nums text-xl sm:text-2xl font-bold text-sage leading-none', false);
 
         $this->actingAs($client)
             ->get('/dashboard/katalog')
@@ -242,7 +242,8 @@ class LogoBrandingTest extends TestCase
             ->assertSee('Dashboard Admin — SesiTemu')
             ->assertSee('Total Client')
             ->assertSee('Draft Aktivasi')
-            ->assertSee('Ucapan &amp; RSVP', false)
+            ->assertSee('Omzet Bulan Ini')
+            ->assertSee('Menunggu Verifikasi')
             ->assertSee('Pintasan Cepat');
     }
 

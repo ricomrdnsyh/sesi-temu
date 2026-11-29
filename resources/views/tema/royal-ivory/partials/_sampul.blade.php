@@ -1,4 +1,3 @@
-{{-- SELENDANG CAHAYA MUTIARA-SAMPANYE PENYINGKAP TIRAI GADING (SAAT BUKA UNDANGAN) --}}
 <div aria-hidden="true" data-selendang-transisi="ivory" :class="undanganTerbuka ? 'royal-selendang-aktif' : 'opacity-0'"
     class="pointer-events-none fixed inset-0 mx-auto h-dvh w-full lg:w-[460px] xl:w-[490px] z-[45] overflow-hidden">
     <div class="w-full h-full"
@@ -6,7 +5,6 @@
     </div>
 </div>
 
-{{-- SAMPUL PEMBUKA ROYAL IVORY (TIRAI SUTRA GADING MELENGKUNG + SEGEL LILIN) --}}
 <section data-transisi-sampul="fade-halus"
     class="tirai-fade-halus tirai-gulir-atas fixed inset-0 mx-auto h-dvh w-full lg:w-[460px] xl:w-[490px] z-40 {{ $tampilBarDemo ? 'pt-28 sm:pt-20 lg:pt-14' : '' }}"
     style="height: 100dvh;" :class="undanganTerbuka ? 'tirai-terbuka pointer-events-none' : ''">
@@ -24,7 +22,6 @@
                 class="pointer-events-none absolute inset-3.5 rounded-t-[10rem] rounded-b-[1.75rem] border border-[#E5C99B]/45 z-10">
             </div>
         @else
-            {{-- Fade Kabut Gading Hangat di Tengah Lengkungan Katedral --}}
             <div aria-hidden="true" class="pointer-events-none absolute inset-0"
                 style="background: radial-gradient(ellipse 78% 60% at 50% 50%, rgba(251,248,243,0.94) 0%, rgba(251,248,243,0.8) 44%, rgba(251,248,243,0.34) 72%, rgba(251,248,243,0.05) 92%, transparent 100%);">
             </div>
@@ -84,7 +81,6 @@
                 </p>
             </div>
         @else
-            {{-- Mode Tanpa Foto: Tipografi & Tombol Melayang Halus di Dalam Fade Lengkungan Katedral --}}
             <div
                 class="royal-isi-sampul relative z-20 w-full max-w-[330px] px-4 py-6 text-center text-[#3B2E25] space-y-5">
                 <div class="space-y-1.5">

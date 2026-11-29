@@ -4,19 +4,12 @@
 
 @section('isi_admin')
 @php
-    $jamWib = (int) now()->format('H');
-    $sapaanWaktu = match (true) {
-        $jamWib >= 4 && $jamWib < 11 => 'Selamat Pagi,',
-        $jamWib >= 11 && $jamWib < 15 => 'Selamat Siang,',
-        $jamWib >= 15 && $jamWib < 18 => 'Selamat Sore,',
-        default => 'Selamat Malam,',
-    };
+    $sapaanWaktu = 'Selamat '.ucfirst(\App\Support\PengaturanSesiTemu::sapaanWaktu()).',';
 
     $namaPengguna = auth()->user()?->nama ?? 'Administrator';
     $hurufAwal = strtoupper(mb_substr($namaPengguna, 0, 1));
 @endphp
 
-{{-- Welcome Banner --}}
 <div class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#23362E] via-[#344C41] to-[#435D51] p-6 sm:p-8 text-white shadow-sm border border-champagne/25">
     <div aria-hidden="true" class="pointer-events-none absolute -right-12 -top-12 w-56 h-56 rounded-full bg-champagne/10 blur-3xl"></div>
 
@@ -61,7 +54,6 @@
     </div>
 </div>
 
-{{-- Kartu Statistik Utama (5 KPI: Hero + 2x2 di Mobile, 2+3 di Laptop, 5 Sejajar di Desktop) --}}
 <div class="grid grid-cols-2 lg:grid-cols-6 xl:grid-cols-5 gap-3 sm:gap-4">
     <a href="{{ route('admin.laporan.index') }}" class="group col-span-2 lg:col-span-3 xl:col-span-1 min-w-0 rounded-2xl bg-gradient-to-br from-sage/[0.09] via-white to-white p-4 sm:p-5 shadow-sm ring-1 ring-sage/25 hover:ring-sage/55 hover:-translate-y-0.5 hover:shadow-md transition-all duration-200 flex flex-col justify-between gap-3">
         <div class="flex items-center justify-between gap-2">
@@ -162,7 +154,6 @@
     </a>
 </div>
 
-{{-- Antrean Verifikasi Pembayaran & Log Aktivitas Admin Terbaru --}}
 <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6">
     <div class="lg:col-span-7 min-w-0 rounded-2xl bg-white p-4 sm:p-6 shadow-sm ring-1 ring-champagne/20 flex flex-col justify-between">
         <div>
@@ -243,7 +234,6 @@
     </div>
 </div>
 
-{{-- Pintasan Cepat --}}
 <div class="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-champagne/20 space-y-4">
     <div class="flex items-center gap-3">
         <span class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-champagne/15 text-champagne">
@@ -308,7 +298,6 @@
     </div>
 </div>
 
-{{-- Undangan Terbaru --}}
 <div class="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-champagne/20">
     <div class="flex items-center justify-between mb-4">
         <div>

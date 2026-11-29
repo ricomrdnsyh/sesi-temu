@@ -1,4 +1,3 @@
-{{-- SEKSI 9: AMPLOP DIGITAL SYAR'I (PLAKAT ALABASTER MIHRAB & LACI KARTU BANK GLOSSY) --}}
 @if ($undangan->fiturAktif('amplop_digital') && ($undangan->daftarAmplop->isNotEmpty() || $alamatKado !== ''))
     <section data-layout-amplop x-data="{ amplopTerbuka: false }"
         class="relative bg-[#F7FBF8] syari-pola-zellige px-4 py-12 overflow-hidden">
@@ -56,7 +55,6 @@
                     </button>
                 </div>
 
-                {{-- Daftar Kartu Bank Glossy & Alamat Kado --}}
                 <div x-show="amplopTerbuka" x-cloak x-transition:enter="transition ease-out duration-300"
                     x-transition:enter-start="opacity-0 -translate-y-2 scale-[0.98]"
                     x-transition:enter-end="opacity-100 translate-y-0 scale-100"
@@ -95,7 +93,6 @@
     </section>
 @endif
 
-{{-- SEKSI 10: RSVP & WISHES (BLOK ZAMRUD ELEGAN) --}}
 <section id="buku-tamu"
     class="relative bg-[#0E3A36] shadow-[0_0_0_2px_#0E3A36] text-[#F7FBF8] py-14 px-5 overflow-hidden">
     <div class="max-w-md mx-auto">
@@ -258,9 +255,14 @@
                     </form>
                 @endif
 
-                <div class="pt-4 border-t border-[#C5A059]/30 space-y-3">
+                @php
+                    $totalUcapanTampil = (int) ($totalBukuTamu ?? $undangan->buku_tamu_count ?? $undangan->bukuTamu->count());
+                    $urlEndpointUcapan = $undangan->slug ? route('undangan.ucapan.index', $undangan->slug) : '';
+                @endphp
+                <div x-data="bukuTamuPublik(@js($urlEndpointUcapan), @js(!empty($adaLebihBanyakUcapan)), {{ $totalUcapanTampil }})"
+                    class="pt-4 border-t border-[#C5A059]/30 space-y-3">
                     <h3 class="font-serif text-base font-bold text-[#0E3A36]">
-                        Doa &amp; Ucapan ({{ $undangan->bukuTamu->count() }})
+                        Doa &amp; Ucapan (<span x-text="totalUcapan">{{ $totalUcapanTampil }}</span>)
                     </h3>
                     <div data-lenis-prevent class="buku-tamu-scroll max-h-80 overflow-y-auto pr-1.5 space-y-2.5">
                         @forelse ($undangan->bukuTamu as $ucapan)
@@ -279,17 +281,34 @@
                             <p class="text-xs text-[#0E3A36]/60 text-center">Jadilah yang pertama menuliskan doa
                                 restu.</p>
                         @endforelse
+                        <template x-for="ucapan in daftarTambahan" :key="ucapan.id">
+                            <div class="rounded-xl bg-[#F7FBF8] border border-[#0E3A36]/12 border-l-[3px] border-l-[#C5A059] p-3.5 space-y-1">
+                                <div class="flex items-center justify-between gap-2">
+                                    <p class="font-bold text-xs text-[#0E3A36]" x-text="ucapan.nama_tamu"></p>
+                                    <span class="shrink-0 rounded-full px-2.5 py-0.5 text-[10px] font-semibold"
+                                        :class="kelasStatus(ucapan.status_kehadiran, false, 'bg-[#0E3A36]/10 text-[#0E3A36]')"
+                                        x-text="labelStatus(ucapan.status_kehadiran)"></span>
+                                </div>
+                                <p class="text-xs text-[#0E3A36]/82 leading-relaxed" x-text="ucapan.ucapan_doa"></p>
+                                <p class="text-[10px] text-[#9E7D40]/90" x-text="ucapan.waktu"></p>
+                            </div>
+                        </template>
                     </div>
+                    <div x-show="adaLebihBanyak" x-cloak class="pt-1 text-center">
+                        <button type="button" @click="muatLebihBanyak()" :disabled="sedangMemuat"
+                            class="inline-flex items-center justify-center rounded-full border border-[#0E3A36]/30 bg-[#F7FBF8] px-4 py-1.5 text-[11px] font-semibold text-[#0E3A36] hover:bg-[#0E3A36] hover:text-[#F3E5AB] transition cursor-pointer disabled:opacity-50">
+                            <span x-text="sedangMemuat ? 'Memuat...' : 'Muat Lebih Banyak'"></span>
+                        </button>
+                    </div>
+                    <p x-show="galatMuat" x-cloak x-text="galatMuat" class="text-[11px] text-rose-700 text-center"></p>
                 </div>
             @endif
         </div>
     </div>
 </section>
 
-{{-- SEKSI 11: DOA UNTUK PENGANTIN & TURUT MENGUNDANG --}}
 @if ($undangan->fiturAktif('doa_pengantin') || $adaTurutMengundang)
     <section class="relative bg-[#F7FBF8] syari-pola-zellige px-4 py-12 space-y-6 overflow-hidden">
-        {{-- Kartu Doa Untuk Pengantin --}}
         @if ($undangan->fiturAktif('doa_pengantin'))
             @php $doaPengantin = $undangan->doaPengantin(); @endphp
             <div data-section-doa-pengantin="mihrab"
@@ -328,7 +347,6 @@
             </div>
         @endif
 
-        {{-- Kartu Turut Mengundang (Opsional) --}}
         @if ($adaTurutMengundang)
             <div data-section-turut-mengundang="mihrab"
                 class="max-w-md mx-auto rounded-[1.75rem] bg-[#0E3A36] text-[#F7FBF8] border-2 border-[#C5A059]/65 p-6 text-center shadow-xl space-y-4 kartu-3d">
@@ -365,12 +383,10 @@
     </section>
 @endif
 
-{{-- SEKSI 12: KAPSUL PENUTUP KUBAH ALHAMBRA & FOOTER --}}
 <section data-layout-penutup="mihrab"
     class="relative bg-[#F7FBF8] syari-pola-zellige px-4 pt-4 pb-14 overflow-hidden">
     <div
         class="relative z-10 max-w-md mx-auto rounded-t-[10.5rem] rounded-b-[2rem] bg-gradient-to-b from-[#134640] via-[#0D332F] to-[#08221F] text-[#F7FBF8] border-2 border-[#C5A059]/80 shadow-[0_26px_58px_-16px_rgba(14,58,54,0.48)] overflow-hidden kartu-3d">
-        {{-- Potret Penutup Besar Mengisi Lengkungan Kubah Penuh (Konsetris Dengan Bingkai Emas) --}}
         @if ($urlFotoPenutup)
             <div data-gsap="potret" class="relative p-2.5 sm:p-3 pb-0">
                 <div
@@ -397,7 +413,6 @@
             </div>
         @endif
 
-        {{-- Medali Arabesque & Panel Terima Kasih Syar'i --}}
         <div class="relative z-10 px-6 {{ $urlFotoPenutup ? '-mt-7 pt-0' : 'pt-4' }} pb-10 text-center space-y-4">
             <span aria-hidden="true"
                 class="pointer-events-none absolute bottom-3 left-3 h-4 w-4 border-b border-l border-[#E6D19C]/60 rounded-bl-md"></span>

@@ -4,7 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Illuminate\Support\Facades\Schema;
+use Illuminate\Support\Facades\Log;
 
 class LogAktivitasAdmin extends Model
 {
@@ -41,6 +41,7 @@ class LogAktivitasAdmin extends Model
     protected function casts(): array
     {
         return [
+            'entitas_id' => 'integer',
             'metadata' => 'array',
             'created_at' => 'datetime',
         ];
@@ -65,23 +66,25 @@ class LogAktivitasAdmin extends Model
         ?Pengguna $admin = null
     ): ?self {
         try {
-            if (! Schema::hasTable('log_aktivitas_admin')) {
-                return null;
-            }
-
             $pelaku = $admin ?? auth()->user();
 
             return self::create([
                 'admin_id' => $pelaku?->id,
-                'aksi' => $aksi,
-                'entitas' => $entitas,
+                'aksi' => mb_substr(trim($aksi), 0, 60),
+                'entitas' => mb_substr(trim($entitas), 0, 50),
                 'entitas_id' => $entitasId,
                 'ringkasan' => mb_substr($ringkasan, 0, 255),
                 'metadata' => $metadata,
                 'ip_address' => request()?->ip(),
                 'created_at' => now(),
             ]);
-        } catch (\Throwable) {
+        } catch (\Throwable $e) {
+            Log::warning('Gagal mencatat log aktivitas admin.', [
+                'aksi' => $aksi,
+                'entitas' => $entitas,
+                'pesan' => $e->getMessage(),
+            ]);
+
             return null;
         }
     }

@@ -85,7 +85,6 @@
 >
     <script type="application/json" id="pengguna-modal-init">{!! json_encode($modalInit, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_AMP | JSON_HEX_QUOT) !!}</script>
 
-    {{-- 3 KPI Ringkas Pengguna --}}
     <div class="grid grid-cols-3 gap-3 sm:gap-4">
         <div class="min-w-0 rounded-xl bg-white p-3.5 sm:p-5 shadow-sm ring-1 ring-champagne/25">
             <p class="text-[11px] sm:text-xs font-semibold text-charcoal/60 truncate">Total Pengguna</p>
@@ -124,7 +123,6 @@
             </button>
         </div>
 
-        {{-- Kotak Filter Data --}}
         <form action="{{ route('admin.pengguna.index') }}" method="GET" class="rounded-xl border border-dashed border-sage/50 bg-ivory/50 p-4 mb-5">
             <div class="flex items-center gap-1.5 text-xs font-bold text-sage mb-3">
                 <svg class="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -149,7 +147,7 @@
         </form>
 
         <div class="w-full overflow-x-auto">
-        <table data-datatable data-page-length="10" data-empty-message="Belum ada pengguna yang cocok dengan filter." class="w-full text-sm">
+        <table data-datatable data-server-paginated="{{ $daftarPengguna->hasPages() ? 'true' : 'false' }}" data-page-length="10" data-empty-message="Belum ada pengguna yang cocok dengan filter." class="w-full text-sm">
             <thead>
                 <tr class="border-b border-champagne/20 text-left text-xs uppercase text-charcoal/60">
                     <th data-no-sort class="py-3 dt-center text-center">Aksi</th>
@@ -310,9 +308,13 @@
             </tbody>
         </table>
         </div>
+        @if (method_exists($daftarPengguna, 'hasPages') && $daftarPengguna->hasPages())
+            <div class="mt-4 pt-4 border-t border-champagne/20">
+                {{ $daftarPengguna->links() }}
+            </div>
+        @endif
     </div>
 
-    {{-- Modal Form Tambah & Edit Pengguna --}}
     <div
         x-show="modalTerbuka"
         x-cloak
@@ -442,6 +444,7 @@
                             <path d="m6 6 12 12" />
                         </svg>
                         <span>Batal</span>
+                        <span>+ Tambah Pengguna</span>
                     </button>
                     <button
                         type="submit"

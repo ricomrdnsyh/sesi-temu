@@ -42,7 +42,6 @@
             filter: brightness(1.06);
         }
 
-        /* Hero Sinema Video Penuh 1 Layar HP, Tablet & Desktop Anti-Zoom */
         .syari-hero-layar-penuh {
             height: 100svh;
             height: 100dvh;
@@ -54,7 +53,6 @@
             min-height: var(--tinggi-tirai-dalam-inv, 100dvh) !important;
         }
 
-        /* Transisi Sampul Scroll-Ke-Atas 60fps Khusus Islami Syar'i */
         .tirai-fade-halus.tirai-gulir-atas {
             opacity: 1;
             transform: translate3d(0, 0, 0);
@@ -77,14 +75,12 @@
                 visibility 0s linear 0.92s;
         }
 
-        /* Stabilisasi Kamera Video Hero Tanpa Transform 3D Agar Teks Tetap Tajam */
         .diorama-kamera-3d.syari-kamera-video-aktif {
             animation: none !important;
             transform-style: flat !important;
             transform: none !important;
         }
 
-        /* Kemunculan Tipografi Mempelai Sinkron Tepat Di Dalam Bingkai Mihrab Zamrud Video */
         .syari-video-teks {
             transition:
                 opacity 1.15s cubic-bezier(0.22, 1, 0.36, 1),
@@ -92,7 +88,6 @@
             will-change: opacity, transform;
         }
 
-        /* Gerak Naik Sinkron Hero Fallback Saat Sampul Digulir Ke Atas */
         .syari-hero-stagger-1,
         .syari-hero-stagger-2,
         .syari-hero-stagger-3 {
@@ -108,7 +103,6 @@
             transform: translate3d(0, 0, 0);
         }
 
-        /* Pola Geometri Islami Halus untuk Permukaan Sanctuary Alabaster */
         .syari-pola-zellige {
             background-image: radial-gradient(rgba(197, 160, 89, 0.22) 1px, transparent 1px),
                 radial-gradient(rgba(14, 58, 54, 0.08) 1px, transparent 1px);
@@ -140,34 +134,27 @@
     @include('komponen-undangan.bar-pratinjau-demo')
 
     <div data-tata-letak-tema class="min-h-screen w-full lg:flex">
-        {{-- PANGGUNG VISUAL DESKTOP KIRI (ALABASTER ANDALUSIAN COURTYARD) --}}
         @include('tema.islami-syari.partials._panggung-desktop')
 
-        {{-- KOLOM UNDANGAN PORTRAIT MOBILE-FIRST (TERPUSAT DI TENGAH WEB) --}}
         <div
             data-kolom-undangan
             class="w-full lg:w-[460px] xl:w-[490px] shrink-0 min-h-screen relative overflow-x-clip shadow-[0_0_70px_rgba(8,34,31,0.45)] lg:border-x-2 border-[#C5A059]/45 bg-[#F7FBF8]"
         >
-            {{-- Progres Baca Emas-Zamrud --}}
             <div data-progres-undangan aria-hidden="true" x-show="undanganTerbuka" x-cloak
                 class="fixed top-0 inset-x-0 mx-auto w-full lg:w-[460px] xl:w-[490px] z-[60] h-[3px] bg-[#0A2B28]/30">
                 <div class="h-full transition-all duration-150 bg-gradient-to-r from-[#16524C] via-[#C5A059] to-[#F3E5AB]"
                     :style="'width: ' + scrollPersen + '%'"></div>
             </div>
 
-            {{-- Jendela Latar Alabaster Zellige Terpin --}}
             <div data-latar-undangan aria-hidden="true" class="pointer-events-none fixed inset-y-0 inset-x-0 mx-auto w-full lg:w-[460px] xl:w-[490px] z-0 overflow-hidden bg-[#F7FBF8]">
                 <img src="{{ $urlFotoLatar }}" alt="" class="w-full h-full object-cover object-center opacity-[0.14]">
                 <div class="absolute inset-0 bg-gradient-to-b from-[#F7FBF8]/82 via-[#F7FBF8]/62 to-[#EAF3ED]/88"></div>
             </div>
 
-            {{-- INTRO PEMBUKA BESPOKE SEBELUM SAMPUL --}}
             @include('komponen-undangan.intro-pembuka')
 
-            {{-- SAMPUL PEMBUKA ISLAMI SYAR'I --}}
             @include('tema.islami-syari.partials._sampul')
 
-            {{-- KONTEN UTAMA ANDALUSIAN SANCTUARY --}}
             <main data-panggung-3d data-sinema-gsap="islami-syari" class="panggung-3d relative z-10 {{ $tampilBarDemo ? 'pt-14' : '' }}">
                 @include('tema.islami-syari.partials._hero-dan-pembuka')
                 @include('tema.islami-syari.partials._konten-utama')
@@ -175,7 +162,6 @@
             </main>
         </div>
 
-        {{-- PANGGUNG VISUAL DESKTOP KANAN (RUB EL HIZB SEAL KEEPSAKE) --}}
         @include('tema.islami-syari.partials._panggung-desktop-kanan')
     </div>
 

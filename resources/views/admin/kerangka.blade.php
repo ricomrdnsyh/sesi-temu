@@ -55,14 +55,7 @@
     $galatSandiAdmin = $errors->getBag('sandiAdmin')->any();
     $tabProfilAdminAwal = $galatSandiAdmin ? 'sandi' : 'profil';
 
-    $jumlahTransaksiPending = 0;
-    try {
-        if (\Illuminate\Support\Facades\Schema::hasTable('transaksi')) {
-            $jumlahTransaksiPending = \App\Models\Transaksi::where('status', 'menunggu_verifikasi')->count();
-        }
-    } catch (\Throwable) {
-        $jumlahTransaksiPending = 0;
-    }
+    $jumlahTransaksiPending = (int) ($jumlahAntreanVerifikasi ?? 0);
 @endphp
 
 <div
@@ -86,7 +79,6 @@
     data-admin-panel
     class="min-h-screen w-full bg-ivory flex overflow-x-clip"
 >
-    {{-- Backdrop Mobile Drawer --}}
     <div
         x-show="sidebarTerbuka"
         x-cloak
@@ -95,14 +87,12 @@
         class="fixed inset-0 z-30 bg-black/50 backdrop-blur-xs md:hidden"
     ></div>
 
-    {{-- Sidebar Admin --}}
     <aside
         aria-label="Navigasi Panel Admin"
         data-admin-sidebar
         :class="sidebarTerbuka ? 'translate-x-0 shadow-2xl' : '-translate-x-full md:translate-x-0'"
         class="fixed inset-y-0 left-0 z-40 w-64 xl:w-72 shrink-0 bg-gradient-to-b from-[#2A3E35] to-[#203029] text-ivory border-r border-champagne/25 flex flex-col justify-between transition-[transform,width] duration-200 ease-in-out md:sticky md:top-0 md:h-screen md:translate-x-0"
     >
-        {{-- Tombol Minimize/Expand Sidebar (Mengambang di Batas Hijau & Putih) --}}
         <button
             type="button"
             data-sidebar-toggle
@@ -128,7 +118,6 @@
         </button>
 
         <div class="flex flex-col flex-1 min-h-0">
-            {{-- Brand Sidebar (Logo + SesiTemu Rata Tengah, Garis Sejajar Header) --}}
             <div data-sidebar-brand class="h-16 shrink-0 px-5 border-b border-champagne/25 flex items-center justify-center relative">
                 <a href="{{ route('admin.ringkasan') }}" title="Dashboard Admin SesiTemu" class="inline-flex items-center justify-center gap-2.5 leading-none">
                     <img
@@ -155,7 +144,6 @@
                 </button>
             </div>
 
-            {{-- Kartu Profil Pengguna Sidebar --}}
             <div data-sidebar-profil title="{{ $namaAdmin }} — Administrator" class="mx-4 mt-4 rounded-xl bg-white/[0.04] border border-white/10 px-4 py-3.5 text-center shrink-0">
                 <div data-sidebar-avatar class="relative mx-auto w-12 h-12 rounded-full bg-white/15 flex items-center justify-center text-ivory/80">
                     <svg class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -167,7 +155,6 @@
                 <p data-sidebar-label class="mt-0.5 text-xs text-ivory/60">Administrator</p>
             </div>
 
-            {{-- Navigasi Vertikal --}}
             <nav class="admin-sidebar-scroll flex-1 px-4 pt-6 pb-4 space-y-1 overflow-y-auto text-[13px]">
                 <p data-sidebar-label class="px-3 pb-0.5 text-[10px] font-semibold uppercase tracking-[0.2em] text-ivory/45">
                     MAIN
@@ -322,7 +309,6 @@
             </nav>
         </div>
 
-        {{-- Tombol Keluar --}}
         <div data-sidebar-footer class="p-3.5 border-t border-white/10 bg-black/15">
             <form action="{{ route('keluar') }}" method="POST">
                 @csrf
@@ -340,7 +326,6 @@
         </div>
     </aside>
 
-    {{-- Konten Utama + Header Panel Admin --}}
     <div class="flex-1 min-w-0 flex flex-col">
         <header aria-label="Header Panel Admin" class="sticky top-0 z-20 h-16 shrink-0 bg-white/95 backdrop-blur-md border-b border-champagne/25">
             <div class="w-full h-full px-4 sm:px-6 lg:px-8 xl:px-10 flex items-center justify-between gap-4">
@@ -467,7 +452,6 @@
         </main>
     </div>
 
-    {{-- Modal Profil & Ganti Kata Sandi Admin --}}
     <div
         x-show="modalProfilAdminTerbuka"
         x-cloak
@@ -499,7 +483,6 @@
                 </button>
             </div>
 
-            {{-- Switcher Tab --}}
             <div class="mt-4 grid grid-cols-2 rounded-lg bg-ivory p-1 ring-1 ring-champagne/25">
                 <button
                     type="button"
@@ -519,7 +502,6 @@
                 </button>
             </div>
 
-            {{-- Tab 1: Edit Profil --}}
             <form
                 x-show="tabProfilAdmin === 'profil'"
                 action="{{ route('admin.profil.update') }}"
@@ -602,7 +584,6 @@
                 </div>
             </form>
 
-            {{-- Tab 2: Ganti Kata Sandi --}}
             <form
                 x-show="tabProfilAdmin === 'sandi'"
                 x-cloak

@@ -1,4 +1,3 @@
-{{-- PANGGUNG VISUAL DESKTOP KIRI: ROYAL IVORY CATHEDRAL (BERSIH & SEJAJAR TENGAH) --}}
 <aside
     data-panggung-3d
     class="hidden lg:flex lg:flex-1 min-w-0 lg:sticky lg:top-0 lg:h-screen relative overflow-hidden select-none panggung-3d items-center justify-center bg-[#3B2E25] {{ $tampilBarDemo ? 'pt-14' : '' }}"

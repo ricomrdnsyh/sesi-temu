@@ -1,4 +1,4 @@
-@if (! request()->boolean('embed') && empty($livePreviewState))
+@if (! request()->boolean('embed') && empty($livePreviewState) && ! (empty($modeDemo) && (session()->has('sukses_ucapan') || $errors->hasAny(['nama_tamu', 'status_kehadiran', 'jumlah_tamu', 'ucapan_doa']))))
 @php
     $slugIntro = $undangan->tema?->slug ?? 'rustic-floral';
     $inisialPriaIntro = $undangan->inisialPria();
@@ -124,26 +124,21 @@
     class="intro-pembuka-tirai fixed inset-0 mx-auto h-dvh w-full {{ $lebarKolomIntro }} z-[45] cursor-pointer select-none overflow-hidden {{ !empty($tampilBarDemo) ? 'pt-28 sm:pt-20 lg:pt-14' : '' }}"
     style="height: 100dvh; --intro-aksen: {{ $gayaIntro['aksen'] }}; --intro-aksen-lembut: {{ $gayaIntro['aksen_lembut'] }}; color: {{ $gayaIntro['teks'] }};"
 >
-    {{-- INTRO SERAGAM CLEAN & ELEGAN UNTUK SELURUH TEMA --}}
     <div
         class="intro-seragam-panggung relative w-full h-full flex flex-col items-center justify-center overflow-hidden"
         style="background: {{ $gayaIntro['bg'] }};"
     >
-        {{-- Pendar Cahaya Ambient Lembut Di Tengah --}}
         <div
             class="intro-pendar pointer-events-none absolute inset-0"
             style="background: radial-gradient(circle at 50% 46%, {{ $gayaIntro['pendar'] }} 0%, transparent 62%);"
         ></div>
 
-        {{-- Bingkai Garis Tipis Minimalis Tunggal --}}
         <div
             class="intro-bingkai pointer-events-none absolute inset-5 {{ $gayaIntro['tajam'] ? 'rounded-none' : 'rounded-[1.5rem]' }} border"
             style="border-color: var(--intro-aksen-lembut);"
         ></div>
 
-        {{-- Konten Tipografi Tengah Yang Tenang & Bersih --}}
         <div class="intro-pusat relative z-20 px-8 text-center flex flex-col items-center justify-center max-w-[330px]">
-            {{-- Tahap 1: Aksen Garis Berlian + Basmalah (Tema Islami) + Eyebrow --}}
             <div class="intro-tahap-1 flex flex-col items-center space-y-2">
                 <div class="flex items-center justify-center gap-2.5" aria-hidden="true">
                     <span class="h-px w-8" style="background: linear-gradient(90deg, transparent, var(--intro-aksen));"></span>
@@ -162,7 +157,6 @@
                 </p>
             </div>
 
-            {{-- Tahap 2: Medali Monogram Garis Tipis Timeless --}}
             <div class="intro-tahap-2 my-6 flex items-center justify-center">
                 <div
                     class="relative h-24 w-24 {{ $gayaIntro['tajam'] ? 'rounded-none' : 'rounded-full' }} border flex items-center justify-center"
@@ -181,7 +175,6 @@
                 </div>
             </div>
 
-            {{-- Tahap 3: Nama Mempelai (Pria dari Kiri, & Mekar, Wanita dari Kanan) + Garis Halus + Tanggal --}}
             <div class="space-y-2.5">
                 <p class="{{ $gayaIntro['nama_class'] }} leading-tight flex flex-wrap items-baseline justify-center gap-x-1.5">
                     <span class="intro-nama-pria inline-block">{{ $undangan->nama_panggilan_pria }}</span>
@@ -200,7 +193,6 @@
             </div>
         </div>
 
-        {{-- Petunjuk Halus Lewati --}}
         <span class="intro-petunjuk pointer-events-none absolute bottom-7 z-20 text-[9px] uppercase tracking-[0.28em]">
             <span class="opacity-45">Ketuk untuk melewati</span>
         </span>
@@ -264,7 +256,6 @@
         el.addEventListener('click', tutupIntro, { once: true });
 
         if (dalamIframe) {
-            // Tunggu iframe selesai dimuat + jeda singkat agar overlay spinner pratinjau memudar dulu
             const jadwalkanSetelahLoad = () => window.setTimeout(mulaiIntro, 260);
             if (document.readyState === 'complete') {
                 jadwalkanSetelahLoad();
@@ -273,7 +264,6 @@
             }
             timerMulaiFallback = window.setTimeout(mulaiIntro, 1400);
         } else {
-            // Kunjungan langsung: mulai segera setelah font/DOM siap agar setiap tahap terlihat utuh dari awal
             const jalankanLangsung = () => mulaiIntro();
             if (document.fonts && document.fonts.ready) {
                 document.fonts.ready.then(jalankanLangsung).catch(jalankanLangsung);

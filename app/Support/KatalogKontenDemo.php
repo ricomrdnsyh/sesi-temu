@@ -6,6 +6,9 @@ use App\Models\Tema;
 
 class KatalogKontenDemo
 {
+    /** @var array<string, array<string, mixed>>|null */
+    private static ?array $memoSemuaData = null;
+
     /**
      * Katalog konten demo unik untuk setiap tema agar isi demo berbeda sesuai karakter dan budaya tema,
      * lengkap dengan 10 foto galeri (sesuai kuota riil undangan), foto mempelai konsisten, serta foto pembuka & penutup.
@@ -24,7 +27,11 @@ class KatalogKontenDemo
      */
     private static function semuaData(): array
     {
-        return [
+        if (self::$memoSemuaData !== null) {
+            return self::$memoSemuaData;
+        }
+
+        return self::$memoSemuaData = [
             'rustic-floral' => [
                 'pria' => [
                     'panggilan' => 'Dimas',

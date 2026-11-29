@@ -1,27 +1,21 @@
-{{-- SAMPUL PEMBUKA ISLAMIC HEAVENLY: EDITORIAL FULL-BLEED CELESTIAL NIGHT & MIHRAB TANPA FOTO --}}
 <section data-transisi-sampul="fade-halus"
     class="tirai-fade-halus tirai-gulir-atas fixed inset-0 mx-auto h-dvh w-full lg:w-[460px] xl:w-[490px] z-40 {{ $tampilBarDemo ? 'pt-28 sm:pt-20 lg:pt-14' : '' }}"
     style="height: 100dvh;" :class="undanganTerbuka ? 'tirai-terbuka pointer-events-none' : ''">
     @if ($pakaiFotoSampul)
-        {{-- MODE FOTO: EDITORIAL FULL-BLEED BERSIH (FOTO MEMPELAI LEGA TANPA ORNAMEN MENGHALANGI + LOWER-THIRD MELAYANG) --}}
         <div class="relative w-full h-full flex flex-col justify-between overflow-hidden bg-[#060E1B]">
-            {{-- Foto Prewedding Penuh Layar --}}
             <img src="{{ $urlFotoSampul }}"
                 alt="Sampul {{ $undangan->nama_panggilan_pria }} &amp; {{ $undangan->nama_panggilan_wanita }}"
                 fetchpriority="high" decoding="sync"
                 class="absolute inset-0 w-full h-full object-cover object-top scale-[1.02] animasi-nafas">
 
-            {{-- Gradasi Editorial Safir Malam (Jernih Penuh di Tengah/Wajah Mempelai, Kontras Rapi di Atas & Bawah) --}}
             <div aria-hidden="true" class="pointer-events-none absolute inset-0"
                 style="background: linear-gradient(180deg, rgba(6,14,27,0.84) 0%, rgba(6,14,27,0.50) 16%, rgba(6,14,27,0.08) 30%, rgba(6,14,27,0.0) 40%, rgba(6,14,27,0.0) 54%, rgba(6,14,27,0.62) 70%, rgba(5,12,24,0.93) 84%, rgba(4,9,18,0.99) 100%);">
             </div>
 
-            {{-- Bingkai Tunggal Garis Tipis Mihrab Emas (Clean Stationery Frame) --}}
             <div aria-hidden="true"
                 class="pointer-events-none absolute inset-3.5 rounded-t-[10.5rem] rounded-b-[1.5rem] border border-[#E5C474]/30 z-10">
             </div>
 
-            {{-- Kilau Bintang Mikro Sangat Halus Di Tepi Luar (Tidak Menghalangi Foto) --}}
             <div aria-hidden="true" class="pointer-events-none absolute inset-0 overflow-hidden z-[12] opacity-70">
                 @foreach ([['top: 22%; left: 9%;', 'w-1 h-1 bg-[#F3E5AB]', '0.2s'], ['top: 30%; right: 9%;', 'w-1.5 h-1.5 bg-[#E5C474]', '1.4s'], ['bottom: 32%; left: 10%;', 'w-1 h-1 bg-white/90', '2.1s'], ['bottom: 26%; right: 10%;', 'w-1 h-1 bg-[#F3E5AB]', '0.9s']] as [$posisi, $ukuran, $jeda])
                     <span
@@ -30,7 +24,6 @@
                 @endforeach
             </div>
 
-            {{-- 1. MASTHEAD ATAS BERSIH: IKON SABIT MINIMALIS, BASMALAH, NAMA MEMPELAI & TANGGAL --}}
             <header
                 class="relative z-20 shrink-0 px-7 {{ $tampilBarDemo ? 'pt-5 sm:pt-6' : 'pt-7 sm:pt-8' }} text-center">
                 <svg aria-hidden="true" viewBox="0 0 24 24"
@@ -58,12 +51,9 @@
                 </p>
             </header>
 
-            {{-- Ruang Lega Penuh Untuk Potret Mempelai --}}
             <div class="flex-1 min-h-0"></div>
 
-            {{-- 2. KOMPOSISI EDITORIAL BAWAH: SAPAAN TAMU & TOMBOL MELAYANG BERSIH TANPA KOTAK --}}
             <div class="relative z-20 shrink-0 px-7 pb-7 sm:pb-8 text-center text-[#E6EEF8]">
-                {{-- Garis Pemisah Tipis Celestial --}}
                 <div aria-hidden="true" class="mx-auto mb-3.5 flex items-center justify-center gap-2.5 w-28">
                     <span class="h-px flex-1 bg-gradient-to-r from-transparent to-[#E5C474]/60"></span>
                     <svg class="h-2.5 w-2.5 text-[#F3E5AB]/85 shrink-0" viewBox="0 0 16 16" fill="currentColor">
@@ -103,21 +93,17 @@
             </div>
         </div>
     @else
-        {{-- MODE TANPA FOTO: TIPOGRAFI EDITORIAL MELAYANG BERSIH DI DALAM GERBANG LANGIT BINTANG & TERATAI --}}
         <div
             class="relative w-full h-full flex flex-col justify-center items-center px-9 pt-24 pb-24 overflow-hidden bg-[#060E1B]">
-            {{-- Karya Latar Penuh: Gerbang Emas, Bulan Sabit, Lentera Tepi & Kolam Teratai Putih --}}
             <img src="{{ $urlFotoLatar }}"
                 alt="Sampul {{ $undangan->nama_panggilan_pria }} &amp; {{ $undangan->nama_panggilan_wanita }}"
                 fetchpriority="high" decoding="sync"
                 class="absolute inset-0 w-full h-full object-cover object-center scale-[1.02] animasi-nafas">
 
-            {{-- Kabut Safir Lembut Terpusat Agar Teks Tajam Tanpa Menutupi Lengkung Atas, Bulan & Teratai Bawah --}}
             <div aria-hidden="true" class="pointer-events-none absolute inset-0"
                 style="background: radial-gradient(ellipse 68% 54% at 50% 52%, rgba(6,14,27,0.74) 0%, rgba(6,14,27,0.46) 48%, rgba(6,14,27,0.12) 78%, rgba(4,10,19,0.28) 100%);">
             </div>
 
-            {{-- Kilau Bintang Mikro Halus Di Sisi Tepi --}}
             <div aria-hidden="true" class="pointer-events-none absolute inset-0 overflow-hidden z-10 opacity-75">
                 @foreach ([['top: 26%; left: 16%;', 'w-1 h-1 bg-[#F3E5AB]', '0.2s'], ['top: 34%; right: 16%;', 'w-1.5 h-1.5 bg-[#E5C474]', '1.3s'], ['bottom: 28%; left: 18%;', 'w-1 h-1 bg-white/90', '2.1s'], ['bottom: 32%; right: 18%;', 'w-1 h-1 bg-[#F3E5AB]', '0.8s']] as [$posisi, $ukuran, $jeda])
                     <span
@@ -126,7 +112,6 @@
                 @endforeach
             </div>
 
-            {{-- Komposisi Tipografi Editorial Bersih Tanpa Kotak Kartu --}}
             <div class="relative z-20 w-full max-w-[300px] text-center text-[#F4F8FF] space-y-5">
                 <div class="space-y-1.5">
                     <p class="text-[1.05rem] sm:text-lg text-[#F3E5AB] drop-shadow-[0_2px_10px_rgba(0,0,0,0.75)]"
@@ -157,7 +142,6 @@
                     </p>
                 </div>
 
-                {{-- Garis Bintang Tipis Pemisah --}}
                 <div aria-hidden="true" class="mx-auto flex items-center justify-center gap-2.5 w-24">
                     <span class="h-px flex-1 bg-gradient-to-r from-transparent to-[#E5C474]/60"></span>
                     <svg class="h-2.5 w-2.5 text-[#F3E5AB]/90 shrink-0" viewBox="0 0 16 16" fill="currentColor">
@@ -166,7 +150,6 @@
                     <span class="h-px flex-1 bg-gradient-to-l from-transparent to-[#E5C474]/60"></span>
                 </div>
 
-                {{-- Sapaan Tamu & Tombol Melayang Bersih --}}
                 <div class="space-y-2.5">
                     <div class="space-y-0.5">
                         <span class="sr-only">Kepada Yth. {{ $namaTamu }}</span>

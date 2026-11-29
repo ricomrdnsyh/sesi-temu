@@ -5,10 +5,13 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\LogAktivitasAdmin;
 use App\Models\Pengguna;
+use App\Models\Transaksi;
+use App\Services\PengolahGambarService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 
@@ -19,7 +22,7 @@ class AdminPenggunaController extends Controller
         $pencarian = trim((string) $request->query('q', ''));
         $peran = (string) $request->query('peran', 'semua');
 
-        $query = Pengguna::withCount(['undangan', 'transaksi'])->latest();
+        $query = Pengguna::withCount('undangan')->latest();
 
         if (in_array($peran, ['admin', 'client'], true)) {
             $query->where('peran', $peran);
@@ -33,7 +36,15 @@ class AdminPenggunaController extends Controller
             });
         }
 
-        $daftarPengguna = $query->get();
+        $daftarPengguna = $query->paginate(50)->withQueryString();
+
+        $rekapPeran = DB::table('pengguna')
+            ->select('peran', DB::raw('COUNT(*) as jumlah'))
+            ->groupBy('peran')
+            ->pluck('jumlah', 'peran');
+
+        $totalAdmin = (int) ($rekapPeran['admin'] ?? 0);
+        $totalClient = (int) ($rekapPeran['client'] ?? 0);
 
         $editId = (int) $request->query('edit', 0);
         $penggunaEditAwal = $editId > 0 ? Pengguna::find($editId) : null;
@@ -42,9 +53,9 @@ class AdminPenggunaController extends Controller
             'daftarPengguna' => $daftarPengguna,
             'pencarian' => $pencarian,
             'peran' => $peran,
-            'totalSemua' => Pengguna::count(),
-            'totalAdmin' => Pengguna::where('peran', 'admin')->count(),
-            'totalClient' => Pengguna::where('peran', 'client')->count(),
+            'totalSemua' => $totalAdmin + $totalClient,
+            'totalAdmin' => $totalAdmin,
+            'totalClient' => $totalClient,
             'penggunaEditAwal' => $penggunaEditAwal,
         ]);
     }
@@ -59,6 +70,10 @@ class AdminPenggunaController extends Controller
 
     public function store(Request $request): RedirectResponse
     {
+        if ($request->has('email')) {
+            $request->merge(['email' => strtolower(trim((string) $request->input('email')))]);
+        }
+
         $tervalidasi = $request->validate([
             'nama' => ['required', 'string', 'max:100'],
             'email' => ['required', 'email', 'max:255', 'unique:pengguna,email'],
@@ -75,11 +90,11 @@ class AdminPenggunaController extends Controller
         ]);
 
         $pengguna = Pengguna::create([
-            'nama' => $tervalidasi['nama'],
+            'nama' => trim($tervalidasi['nama']),
             'email' => $tervalidasi['email'],
             'nomor_wa' => Pengguna::normalisasiNomorWa($tervalidasi['nomor_wa'] ?? null),
             'peran' => $tervalidasi['peran'],
-            'kata_sandi' => Hash::make($tervalidasi['kata_sandi']),
+            'kata_sandi' => $tervalidasi['kata_sandi'],
         ]);
 
         LogAktivitasAdmin::catat(
@@ -99,8 +114,8 @@ class AdminPenggunaController extends Controller
     public function show(Pengguna $pengguna): View
     {
         $pengguna->load([
-            'undangan' => fn ($query) => $query->with('tema')->latest(),
-            'transaksi' => fn ($query) => $query->with(['undangan', 'tema', 'promo'])->latest(),
+            'undangan' => static fn ($query) => $query->with('tema:id,nama_tema')->latest(),
+            'transaksi' => static fn ($query) => $query->with(['undangan:id,slug', 'tema:id,nama_tema', 'promo:id,kode']),
         ]);
 
         return view('admin.pengguna.show', [
@@ -118,6 +133,10 @@ class AdminPenggunaController extends Controller
 
     public function update(Request $request, Pengguna $pengguna): RedirectResponse
     {
+        if ($request->has('email')) {
+            $request->merge(['email' => strtolower(trim((string) $request->input('email')))]);
+        }
+
         $tervalidasi = $request->validate([
             'nama' => ['required', 'string', 'max:100'],
             'email' => ['required', 'email', 'max:255', Rule::unique('pengguna', 'email')->ignore($pengguna->id)],
@@ -137,29 +156,42 @@ class AdminPenggunaController extends Controller
                 ->withInput();
         }
 
-        if (
-            $pengguna->peran === 'admin'
-            && $tervalidasi['peran'] !== 'admin'
-            && Pengguna::where('peran', 'admin')->count() <= 1
-        ) {
-            return back()
-                ->withErrors(['peran' => 'Platform minimal harus memiliki 1 akun Admin aktif.'])
-                ->withInput();
-        }
-
         $dataUpdate = [
-            'nama' => $tervalidasi['nama'],
+            'nama' => trim($tervalidasi['nama']),
             'email' => $tervalidasi['email'],
             'nomor_wa' => Pengguna::normalisasiNomorWa($tervalidasi['nomor_wa'] ?? null),
             'peran' => $tervalidasi['peran'],
         ];
 
         if ($request->filled('kata_sandi')) {
-            $dataUpdate['kata_sandi'] = Hash::make((string) $tervalidasi['kata_sandi']);
+            $dataUpdate['kata_sandi'] = (string) $tervalidasi['kata_sandi'];
         }
 
-        $pengguna->update($dataUpdate);
+        $gagalTurunAdmin = false;
+        DB::transaction(static function () use ($pengguna, $dataUpdate, &$gagalTurunAdmin): void {
+            /** @var Pengguna $terkunci */
+            $terkunci = Pengguna::lockForUpdate()->findOrFail($pengguna->id);
 
+            if (
+                $terkunci->peran === 'admin'
+                && $dataUpdate['peran'] !== 'admin'
+                && Pengguna::where('peran', 'admin')->lockForUpdate()->count() <= 1
+            ) {
+                $gagalTurunAdmin = true;
+
+                return;
+            }
+
+            $terkunci->update($dataUpdate);
+        });
+
+        if ($gagalTurunAdmin) {
+            return back()
+                ->withErrors(['peran' => 'Platform minimal harus memiliki 1 akun Admin aktif.'])
+                ->withInput();
+        }
+
+        $pengguna->refresh();
         $pesanSandi = $request->filled('kata_sandi') ? ' beserta kata sandi baru' : '';
 
         LogAktivitasAdmin::catat(
@@ -176,20 +208,72 @@ class AdminPenggunaController extends Controller
             ->with('sukses', "Data {$pengguna->nama} berhasil diperbarui{$pesanSandi}.");
     }
 
-    public function destroy(Request $request, Pengguna $pengguna): RedirectResponse
-    {
+    public function destroy(
+        Request $request,
+        Pengguna $pengguna,
+        PengolahGambarService $pengolahGambar
+    ): RedirectResponse {
         if ($request->user()->id === $pengguna->id) {
             return back()->withErrors(['pengguna' => 'Anda tidak dapat menghapus akun Anda sendiri yang sedang login.']);
         }
 
-        if ($pengguna->peran === 'admin' && Pengguna::where('peran', 'admin')->count() <= 1) {
-            return back()->withErrors(['pengguna' => 'Tidak dapat menghapus satu-satunya akun Admin yang tersisa.']);
+        if ($pengguna->transaksi()->where('status', 'lunas')->exists()) {
+            return back()->withErrors(['pengguna' => 'Akun ini memiliki riwayat transaksi berstatus Lunas dan tidak dapat dihapus demi integritas keuangan.']);
         }
 
+        $daftarAset = [];
+        $buktiLepas = [];
+        $galatHapus = null;
         $nama = $pengguna->nama;
         $email = $pengguna->email;
         $penggunaId = $pengguna->id;
-        $pengguna->delete();
+
+        DB::transaction(static function () use ($pengguna, $pengolahGambar, &$daftarAset, &$buktiLepas, &$galatHapus): void {
+            /** @var Pengguna|null $terkunci */
+            $terkunci = Pengguna::with(['undangan.daftarGaleri', 'undangan.transaksi', 'transaksi'])
+                ->lockForUpdate()
+                ->find($pengguna->id);
+
+            if ($terkunci === null) {
+                return;
+            }
+
+            if ($terkunci->peran === 'admin' && Pengguna::where('peran', 'admin')->lockForUpdate()->count() <= 1) {
+                $galatHapus = 'Tidak dapat menghapus satu-satunya akun Admin yang tersisa.';
+
+                return;
+            }
+
+            if ($terkunci->transaksi->contains(static fn ($trx): bool => $trx->status === 'lunas')) {
+                $galatHapus = 'Akun ini memiliki riwayat transaksi berstatus Lunas dan tidak dapat dihapus demi integritas keuangan.';
+
+                return;
+            }
+
+            foreach ($terkunci->undangan as $undangan) {
+                $daftarAset[] = $pengolahGambar->kumpulkanJalurAsetUndangan($undangan);
+            }
+            foreach ($terkunci->transaksi as $trx) {
+                if (is_string($trx->bukti_pembayaran) && $trx->bukti_pembayaran !== '') {
+                    $buktiLepas[] = $trx->bukti_pembayaran;
+                }
+            }
+
+            $terkunci->delete();
+        });
+
+        if ($galatHapus !== null) {
+            return back()->withErrors(['pengguna' => $galatHapus]);
+        }
+
+        Cache::forget(Transaksi::CACHE_ANTREAN_KEY);
+
+        foreach ($daftarAset as $aset) {
+            $pengolahGambar->hapusKumpulanAsetUndangan($aset);
+        }
+        foreach (array_unique($buktiLepas) as $jalurBukti) {
+            $pengolahGambar->hapusBerkasJikaAda($jalurBukti);
+        }
 
         LogAktivitasAdmin::catat(
             'hapus',
@@ -220,10 +304,9 @@ class AdminPenggunaController extends Controller
             $admin
         );
 
-        $request->session()->put('admin_impersonator_id', $admin->id);
-        $request->session()->put('admin_impersonator_nama', $admin->nama);
-
         Auth::login($pengguna);
+        $request->session()->regenerate();
+        $request->session()->put('admin_impersonator_id', $admin->id);
 
         return redirect()
             ->route('dashboard.index')
@@ -232,20 +315,30 @@ class AdminPenggunaController extends Controller
 
     public function kembaliKeAdmin(Request $request): RedirectResponse
     {
+        $clientAktif = $request->user();
         $adminId = (int) $request->session()->get('admin_impersonator_id', 0);
         $admin = $adminId > 0
             ? Pengguna::where('id', $adminId)->where('peran', 'admin')->first()
             : null;
 
         if (! $admin) {
-            $request->session()->forget(['admin_impersonator_id', 'admin_impersonator_nama']);
+            $request->session()->forget('admin_impersonator_id');
             abort(403, 'Sesi impersonate administrator tidak valid.');
         }
 
-        $request->session()->forget(['admin_impersonator_id', 'admin_impersonator_nama']);
+        $request->session()->forget('admin_impersonator_id');
 
         Auth::login($admin);
         $request->session()->regenerate();
+
+        LogAktivitasAdmin::catat(
+            'kembali_admin',
+            'pengguna',
+            'Kembali ke sesi Administrator dari impersonate '.($clientAktif?->email ?? '-'),
+            $clientAktif?->id,
+            null,
+            $admin
+        );
 
         return redirect()
             ->route('admin.pengguna.index')

@@ -4,7 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Illuminate\Support\Str;
+use Illuminate\Support\Facades\DB;
 
 class TamuUndangan extends Model
 {
@@ -51,10 +51,56 @@ class TamuUndangan extends Model
     public static function buatKodeUnik(): string
     {
         do {
-            $kode = Str::lower(Str::random(8));
+            $kode = bin2hex(random_bytes(5));
         } while (self::where('kode_tamu', $kode)->exists());
 
         return $kode;
+    }
+
+    /**
+     * Membuat banyak kode tamu unik sekaligus dalam 1-2 kueri batch untuk impor skala besar.
+     *
+     * @return list<string>
+     */
+    public static function buatBanyakKodeUnik(int $jumlah): array
+    {
+        if ($jumlah <= 0) {
+            return [];
+        }
+
+        $terkumpul = [];
+
+        while (count($terkumpul) < $jumlah) {
+            $kurang = $jumlah - count($terkumpul);
+            $kandidat = [];
+
+            while (count($kandidat) < $kurang) {
+                $kode = bin2hex(random_bytes(5));
+                if (! isset($terkumpul[$kode])) {
+                    $kandidat[$kode] = true;
+                }
+            }
+
+            $daftarKandidat = array_keys($kandidat);
+            $sudahAda = [];
+
+            foreach (array_chunk($daftarKandidat, 500) as $potongan) {
+                $terpakai = self::whereIn('kode_tamu', $potongan)
+                    ->pluck('kode_tamu')
+                    ->all();
+                foreach ($terpakai as $kodeLama) {
+                    $sudahAda[(string) $kodeLama] = true;
+                }
+            }
+
+            foreach ($daftarKandidat as $kode) {
+                if (! isset($sudahAda[$kode])) {
+                    $terkumpul[$kode] = true;
+                }
+            }
+        }
+
+        return array_keys($terkumpul);
     }
 
     /**
@@ -93,6 +139,15 @@ class TamuUndangan extends Model
     public function catatkanDibuka(): void
     {
         $sekarang = now();
+        $waktuSql = $sekarang->format('Y-m-d H:i:s');
+        $waktuQuoted = $this->getConnection()->getPdo()->quote($waktuSql);
+
+        self::whereKey($this->id)->update([
+            'dibuka_pada' => DB::raw("COALESCE(dibuka_pada, {$waktuQuoted})"),
+            'terakhir_dibuka_pada' => $waktuSql,
+            'jumlah_dibuka' => DB::raw('COALESCE(jumlah_dibuka, 0) + 1'),
+            'updated_at' => $waktuSql,
+        ]);
 
         if ($this->dibuka_pada === null) {
             $this->dibuka_pada = $sekarang;
@@ -100,6 +155,6 @@ class TamuUndangan extends Model
 
         $this->terakhir_dibuka_pada = $sekarang;
         $this->jumlah_dibuka = ((int) $this->jumlah_dibuka) + 1;
-        $this->save();
+        $this->syncOriginalAttributes(['dibuka_pada', 'terakhir_dibuka_pada', 'jumlah_dibuka']);
     }
 }

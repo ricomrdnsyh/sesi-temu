@@ -1,4 +1,3 @@
-{{-- PANGGUNG VISUAL DESKTOP KIRI: VOGUE EXHIBITION SPREAD & VIEWFINDER --}}
 <aside
     data-panggung-3d
     class="hidden lg:flex lg:flex-1 min-w-0 lg:sticky lg:top-0 lg:h-screen relative overflow-hidden select-none panggung-3d items-center justify-center bg-[#0E0E11] {{ $tampilBarDemo ? 'pt-14' : '' }}"
@@ -15,7 +14,6 @@
     <div aria-hidden="true" class="pointer-events-none absolute inset-0 ed-film-grain opacity-35"></div>
     <div aria-hidden="true" class="pointer-events-none absolute inset-y-0 right-0 w-10 bg-gradient-to-l from-black/65 to-transparent z-30"></div>
 
-    {{-- Bingkai Viewfinder Siku Tajam --}}
     <div aria-hidden="true" class="pointer-events-none absolute inset-5 xl:inset-7 {{ $tampilBarDemo ? 'top-18 xl:top-20' : '' }} rounded-none border border-white/20 z-10">
         <span class="absolute -top-px -left-px h-4 w-4 border-t-2 border-l-2 border-white/80"></span>
         <span class="absolute -top-px -right-px h-4 w-4 border-t-2 border-r-2 border-white/80"></span>

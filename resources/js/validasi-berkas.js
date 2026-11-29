@@ -121,13 +121,19 @@ function cocokSignatureMusik(bytes, ext) {
             && bytes[0] === 0x4F && bytes[1] === 0x67 && bytes[2] === 0x67 && bytes[3] === 0x53;
     }
     if (ext === 'm4a') {
-        return bytes.length >= 8
-            && bytes[4] === 0x66 && bytes[5] === 0x74 && bytes[6] === 0x79 && bytes[7] === 0x70;
+        if (bytes.length < 12) return false;
+        const ftyp = bytes[4] === 0x66 && bytes[5] === 0x74 && bytes[6] === 0x79 && bytes[7] === 0x70;
+        if (!ftyp) return false;
+        const brand = String.fromCharCode(bytes[8], bytes[9], bytes[10], bytes[11]);
+        return ['M4A ', 'M4B ', 'mp42', 'isom', 'iso2', 'M4V '].includes(brand);
     }
     return false;
 }
 
-function mengandungSkripBerbahaya(teks) {
+function mengandungSkripBerbahaya(teks, biner = false) {
+    if (biner) {
+        return /<\?php\b|<\s*(?:script|iframe|svg)\b|<!doctype\s+html/i.test(teks);
+    }
     return /<\?(?:php|=)|<\s*(?:script|iframe|svg|html)\b|<!doctype\s+html/i.test(teks);
 }
 
@@ -188,7 +194,10 @@ export async function validasiBerkasKetat(file, jenis, opsi = {}) {
 
     const bytes = await bacaHeaderBytes(file, jenis === 'gambar' ? 32 : 8192);
     if (!bytes || bytes.length === 0) {
-        return { valid: true, pesan: '' };
+        return {
+            valid: false,
+            pesan: 'Tidak dapat memverifikasi isi berkas. Coba pilih ulang berkas yang valid.',
+        };
     }
 
     if (jenis === 'gambar') {
@@ -210,7 +219,7 @@ export async function validasiBerkasKetat(file, jenis, opsi = {}) {
                 pesan: 'Isi berkas musik tidak sesuai dengan format ekstensinya dan ditolak.',
             };
         }
-        if (mengandungSkripBerbahaya(bytesKeAscii(bytes))) {
+        if (mengandungSkripBerbahaya(bytesKeAscii(bytes), true)) {
             return {
                 valid: false,
                 pesan: 'Berkas musik mengandung pola skrip berbahaya dan ditolak.',

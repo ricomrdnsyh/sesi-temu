@@ -4,14 +4,16 @@ namespace App\Http\Controllers;
 
 use App\Models\LogAktivitasAdmin;
 use App\Models\Tema;
+use App\Rules\BerkasUnggahanAman;
 use App\Services\PengolahGambarService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\View as ViewFacade;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
+use Throwable;
 
 class AdminTemaController extends Controller
 {
@@ -56,10 +58,15 @@ class AdminTemaController extends Controller
             $pathGambar = $pengolahGambar->simpanGambarTema($request->file('gambar_pratinjau'), $data['slug']);
         }
 
-        $temaBaru = Tema::create([
-            ...$data,
-            'gambar_pratinjau' => $pathGambar,
-        ]);
+        try {
+            $temaBaru = Tema::create([
+                ...$data,
+                'gambar_pratinjau' => $pathGambar,
+            ]);
+        } catch (Throwable $e) {
+            $pengolahGambar->hapusBerkasJikaAda($pathGambar);
+            throw $e;
+        }
 
         LogAktivitasAdmin::catat(
             'buat',
@@ -88,16 +95,25 @@ class AdminTemaController extends Controller
     {
         $data = $this->validasiDataTema($request, $tema);
 
-        $pathGambar = $tema->gambar_pratinjau;
+        $gambarLama = $tema->gambar_pratinjau;
+        $gambarBaru = null;
         if ($request->hasFile('gambar_pratinjau')) {
-            $pengolahGambar->hapusBerkasJikaAda($tema->gambar_pratinjau);
-            $pathGambar = $pengolahGambar->simpanGambarTema($request->file('gambar_pratinjau'), $data['slug']);
+            $gambarBaru = $pengolahGambar->simpanGambarTema($request->file('gambar_pratinjau'), $data['slug']);
         }
 
-        $tema->update([
-            ...$data,
-            'gambar_pratinjau' => $pathGambar,
-        ]);
+        try {
+            $tema->update([
+                ...$data,
+                'gambar_pratinjau' => $gambarBaru ?? $gambarLama,
+            ]);
+        } catch (Throwable $e) {
+            $pengolahGambar->hapusBerkasJikaAda($gambarBaru);
+            throw $e;
+        }
+
+        if ($gambarBaru !== null && $gambarLama !== $gambarBaru) {
+            $pengolahGambar->hapusBerkasJikaAda($gambarLama);
+        }
 
         LogAktivitasAdmin::catat(
             'ubah',
@@ -130,6 +146,8 @@ class AdminTemaController extends Controller
      */
     private function validasiDataTema(Request $request, ?Tema $tema = null): array
     {
+        $daftarViewValid = array_keys(Tema::daftarLokasiViewTersedia());
+
         $tervalidasi = $request->validate([
             'nama_tema' => ['required', 'string', 'max:120'],
             'slug' => ['nullable', 'string', 'max:120'],
@@ -142,23 +160,29 @@ class AdminTemaController extends Controller
                 'required',
                 'string',
                 'max:150',
-                function (string $attribute, mixed $value, \Closure $fail): void {
-                    $namaView = trim((string) $value);
-                    if (! Str::startsWith($namaView, 'tema.') || ! ViewFacade::exists($namaView)) {
-                        $fail("Template Blade \"{$namaView}\" tidak ditemukan di folder resources/views/tema/.");
-                    }
-                },
+                Rule::in($daftarViewValid),
             ],
-            'gambar_pratinjau' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120'],
+            'gambar_pratinjau' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120', BerkasUnggahanAman::gambar(5120)],
+        ], [
+            'lokasi_view.in' => 'Template Blade tema tidak valid atau tidak ditemukan di folder resources/views/tema/.',
         ]);
 
-        $slug = Str::slug((string) ($tervalidasi['slug'] ?: $tervalidasi['nama_tema']));
-        $request->merge(['slug_normalisasi' => $slug]);
-        $request->validate([
-            'slug_normalisasi' => ['required', Rule::unique('tema', 'slug')->ignore($tema?->id)],
-        ], [
-            'slug_normalisasi.unique' => "Slug tema {$slug} sudah terdaftar.",
-        ]);
+        $slugMentah = trim((string) ($tervalidasi['slug'] ?? ''));
+        $slug = Str::slug($slugMentah !== '' ? $slugMentah : $tervalidasi['nama_tema']);
+        if ($slug === '') {
+            throw ValidationException::withMessages([
+                'slug' => 'Slug tema tidak valid.',
+            ]);
+        }
+
+        $duplikat = Tema::where('slug', $slug)
+            ->when($tema !== null, static fn ($q) => $q->whereKeyNot($tema->id))
+            ->exists();
+        if ($duplikat) {
+            throw ValidationException::withMessages([
+                'slug' => "Slug tema {$slug} sudah terdaftar.",
+            ]);
+        }
 
         $tier = $tervalidasi['tier'] ?? ($tema?->tierKode() ?? 'basic');
         $harga = array_key_exists('harga', $tervalidasi) && $tervalidasi['harga'] !== null
@@ -218,6 +242,7 @@ class AdminTemaController extends Controller
             'diskon_tipe' => $tervalidasi['diskon_tipe'],
             'diskon_nilai' => (int) $tervalidasi['diskon_nilai'],
         ]);
+        Cache::forget(Tema::CACHE_AKTIF_KEY);
 
         $labelTarget = $tervalidasi['target_kategori'] === 'semua'
             ? 'semua tema katalog'
@@ -239,7 +264,10 @@ class AdminTemaController extends Controller
 
     public function resetDiskonMassal(Request $request): RedirectResponse
     {
-        $targetKategori = (string) $request->input('target_kategori', 'semua');
+        $tervalidasi = $request->validate([
+            'target_kategori' => ['nullable', Rule::in(['semua', ...array_keys(Tema::KATEGORI_TERSEDIA)])],
+        ]);
+        $targetKategori = (string) ($tervalidasi['target_kategori'] ?? 'semua');
 
         $query = Tema::query();
         if (array_key_exists($targetKategori, Tema::KATEGORI_TERSEDIA)) {
@@ -250,6 +278,7 @@ class AdminTemaController extends Controller
             'diskon_tipe' => null,
             'diskon_nilai' => 0,
         ]);
+        Cache::forget(Tema::CACHE_AKTIF_KEY);
 
         LogAktivitasAdmin::catat(
             'reset_diskon',
@@ -271,10 +300,16 @@ class AdminTemaController extends Controller
             return back()->withErrors(['tema' => 'Tema tidak dapat dihapus karena masih digunakan oleh undangan client.']);
         }
 
+        if ($tema->transaksi()->exists()) {
+            return back()->withErrors(['tema' => 'Tema tidak dapat dihapus karena tercatat pada riwayat transaksi.']);
+        }
+
         $namaTema = $tema->nama_tema;
         $temaId = $tema->id;
-        $pengolahGambar->hapusBerkasJikaAda($tema->gambar_pratinjau);
+        $gambarPratinjau = $tema->gambar_pratinjau;
+
         $tema->delete();
+        $pengolahGambar->hapusBerkasJikaAda($gambarPratinjau);
 
         LogAktivitasAdmin::catat(
             'hapus',

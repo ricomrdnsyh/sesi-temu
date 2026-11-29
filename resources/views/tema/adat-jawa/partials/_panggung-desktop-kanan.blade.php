@@ -1,9 +1,7 @@
-{{-- PANGGUNG VISUAL DESKTOP KANAN: ADAT JAWA KERATON (MONOGRAM BERSIH & SEJAJAR TENGAH) --}}
 <aside
     data-panggung-3d
     class="hidden lg:flex lg:flex-1 min-w-0 lg:sticky lg:top-0 lg:h-screen relative overflow-hidden select-none panggung-3d items-center justify-center bg-[#2B180F] {{ $tampilBarDemo ? 'pt-14' : '' }}"
 >
-    {{-- Latar Atmosferik Simetris --}}
     <div class="lapis-3d absolute -inset-4 pointer-events-none" style="--depth: -12px; --pz: -36px;">
         <img
             src="{{ $urlFotoLatar }}"
@@ -17,7 +15,6 @@
 
     @include('komponen-undangan.lapisan-motion', ['efekMotion' => 'wayang-flora', 'konteks' => 'panggung'])
 
-    {{-- Medali Monogram Keraton Rata Tengah Vertikal & Horizontal --}}
     <div class="lapis-3d relative z-20 w-full max-w-[270px] xl:max-w-[330px] mx-auto px-6 flex flex-col items-center justify-center text-center text-[#FAF3E6]" style="--depth: 8px; --pz: 20px;">
         <div class="relative w-40 h-40 xl:w-48 xl:h-48 flex items-center justify-center">
             <span aria-hidden="true" class="absolute inset-0 rounded-full border border-dashed border-[#D7BB83]/50 animasi-orbit"></span>

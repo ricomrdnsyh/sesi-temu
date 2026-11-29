@@ -8,10 +8,12 @@ use App\Models\Pengguna;
 use App\Models\Tema;
 use App\Models\Transaksi;
 use App\Models\Undangan;
+use App\Support\EksporSpreadsheetTamu;
 use App\Support\PembuatPdfLaporan;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\DB;
 use Illuminate\View\View;
 use Symfony\Component\HttpFoundation\StreamedResponse;
 
@@ -21,15 +23,15 @@ class AdminLaporanController extends Controller
     {
         $bulanTerpilih = $this->parseBulanFilter($request);
 
-        return view('admin.laporan.index', $this->kumpulkanDataLaporan($bulanTerpilih));
+        return view('admin.laporan.index', $this->kumpulkanDataLaporan($bulanTerpilih, false));
     }
 
     public function eksporPdf(Request $request): Response
     {
         $bulanTerpilih = $this->parseBulanFilter($request);
-        $dataLaporan = $this->kumpulkanDataLaporan($bulanTerpilih);
+        $dataLaporan = $this->kumpulkanDataLaporan($bulanTerpilih, true);
 
-        $queryTransaksi = Transaksi::with(['pengguna', 'undangan', 'tema', 'promo'])->latest();
+        $queryTransaksi = Transaksi::query();
         if ($bulanTerpilih !== null) {
             $queryTransaksi->whereBetween('created_at', [
                 $bulanTerpilih->copy()->startOfMonth(),
@@ -37,7 +39,14 @@ class AdminLaporanController extends Controller
             ]);
         }
 
-        $kontenPdf = PembuatPdfLaporan::buat($dataLaporan, $queryTransaksi->get());
+        $dataLaporan['totalTransaksiPdf'] = (clone $queryTransaksi)->count();
+        $daftarTransaksi = $queryTransaksi
+            ->with(['pengguna:id,nama', 'tema:id,nama_tema'])
+            ->latest()
+            ->limit(PembuatPdfLaporan::MAKS_BARIS_TRANSAKSI)
+            ->get(['id', 'kode_invoice', 'pengguna_id', 'tema_id', 'paket', 'total_bayar', 'status', 'created_at']);
+
+        $kontenPdf = PembuatPdfLaporan::buat($dataLaporan, $daftarTransaksi);
         $namaFile = $bulanTerpilih
             ? 'laporan-sesitemu-'.$bulanTerpilih->format('Y-m').'.pdf'
             : 'laporan-sesitemu-'.now()->format('Y-m-d').'.pdf';
@@ -52,45 +61,61 @@ class AdminLaporanController extends Controller
     /**
      * @return array<string, mixed>
      */
-    private function kumpulkanDataLaporan(?Carbon $bulanTerpilih): array
+    private function kumpulkanDataLaporan(?Carbon $bulanTerpilih, bool $untukPdf = false): array
     {
         $sedangFilterBulan = $bulanTerpilih !== null;
         $bulanAcuan = $bulanTerpilih ? $bulanTerpilih->copy() : now()->startOfMonth();
         $awalBulanAcuan = $bulanAcuan->copy()->startOfMonth();
         $akhirBulanAcuan = $bulanAcuan->copy()->endOfMonth();
+        $awalSql = $awalBulanAcuan->format('Y-m-d H:i:s');
+        $akhirSql = $akhirBulanAcuan->format('Y-m-d H:i:s');
 
-        $totalOmzetSemua = (int) Transaksi::where('status', 'lunas')->sum('total_bayar');
-        $transaksiLunasSemuaCount = Transaksi::where('status', 'lunas')->count();
+        // 1 kueri agregat tunggal untuk seluruh KPI transaksi (semua waktu + periode terpilih)
+        $agregatTrx = DB::table('transaksi')
+            ->selectRaw(
+                'COALESCE(SUM(CASE WHEN status = ? THEN total_bayar ELSE 0 END), 0) as omzet_semua, '
+                .'SUM(CASE WHEN status = ? THEN 1 ELSE 0 END) as lunas_semua, '
+                .'COALESCE(SUM(CASE WHEN status = ? AND created_at BETWEEN ? AND ? THEN total_bayar ELSE 0 END), 0) as omzet_periode, '
+                .'SUM(CASE WHEN status = ? AND created_at BETWEEN ? AND ? THEN 1 ELSE 0 END) as lunas_periode, '
+                .'COALESCE(SUM(CASE WHEN status IN (?, ?)'.($sedangFilterBulan ? ' AND created_at BETWEEN ? AND ?' : '').' THEN total_bayar ELSE 0 END), 0) as nominal_pending, '
+                .'SUM(CASE WHEN status = ? AND paket = ?'.($sedangFilterBulan ? ' AND created_at BETWEEN ? AND ?' : '').' THEN 1 ELSE 0 END) as jumlah_mandiri, '
+                .'SUM(CASE WHEN status = ? AND paket = ?'.($sedangFilterBulan ? ' AND created_at BETWEEN ? AND ?' : '').' THEN 1 ELSE 0 END) as jumlah_terima_beres',
+                $sedangFilterBulan
+                    ? [
+                        'lunas', 'lunas',
+                        'lunas', $awalSql, $akhirSql,
+                        'lunas', $awalSql, $akhirSql,
+                        'menunggu_pembayaran', 'menunggu_verifikasi', $awalSql, $akhirSql,
+                        'lunas', 'mandiri', $awalSql, $akhirSql,
+                        'lunas', 'terima_beres', $awalSql, $akhirSql,
+                    ]
+                    : [
+                        'lunas', 'lunas',
+                        'lunas', $awalSql, $akhirSql,
+                        'lunas', $awalSql, $akhirSql,
+                        'menunggu_pembayaran', 'menunggu_verifikasi',
+                        'lunas', 'mandiri',
+                        'lunas', 'terima_beres',
+                    ]
+            )
+            ->first();
 
-        $omzetBulanIni = (int) Transaksi::where('status', 'lunas')
-            ->whereBetween('created_at', [$awalBulanAcuan, $akhirBulanAcuan])
-            ->sum('total_bayar');
-        $transaksiLunasPeriodeCount = Transaksi::where('status', 'lunas')
-            ->whereBetween('created_at', [$awalBulanAcuan, $akhirBulanAcuan])
-            ->count();
+        $totalOmzetSemua = (int) ($agregatTrx->omzet_semua ?? 0);
+        $transaksiLunasSemuaCount = (int) ($agregatTrx->lunas_semua ?? 0);
+        $omzetBulanIni = (int) ($agregatTrx->omzet_periode ?? 0);
+        $transaksiLunasPeriodeCount = (int) ($agregatTrx->lunas_periode ?? 0);
 
-        // Saat filter bulan aktif, seluruh kartu KPI mengikuti bulan terpilih
         $totalOmzet = $sedangFilterBulan ? $omzetBulanIni : $totalOmzetSemua;
         $transaksiLunasCount = $sedangFilterBulan ? $transaksiLunasPeriodeCount : $transaksiLunasSemuaCount;
         $rataRataOrder = $transaksiLunasCount > 0 ? (int) round($totalOmzet / $transaksiLunasCount) : 0;
 
-        $queryPending = Transaksi::whereIn('status', ['menunggu_pembayaran', 'menunggu_verifikasi']);
-        $queryMandiri = Transaksi::where('status', 'lunas')->where('paket', 'mandiri');
-        $queryTerimaBeres = Transaksi::where('status', 'lunas')->where('paket', 'terima_beres');
-
-        if ($sedangFilterBulan) {
-            $queryPending->whereBetween('created_at', [$awalBulanAcuan, $akhirBulanAcuan]);
-            $queryMandiri->whereBetween('created_at', [$awalBulanAcuan, $akhirBulanAcuan]);
-            $queryTerimaBeres->whereBetween('created_at', [$awalBulanAcuan, $akhirBulanAcuan]);
-        }
-
-        $nominalPending = (int) $queryPending->sum('total_bayar');
-        $transaksiMandiri = $queryMandiri->count();
-        $transaksiTerimaBeres = $queryTerimaBeres->count();
+        $nominalPending = (int) ($agregatTrx->nominal_pending ?? 0);
+        $transaksiMandiri = (int) ($agregatTrx->jumlah_mandiri ?? 0);
+        $transaksiTerimaBeres = (int) ($agregatTrx->jumlah_terima_beres ?? 0);
 
         $temaTerlaris = $sedangFilterBulan
             ? Tema::withCount([
-                'undangan' => fn ($query) => $query->whereBetween('created_at', [$awalBulanAcuan, $akhirBulanAcuan]),
+                'undangan' => static fn ($query) => $query->whereBetween('created_at', [$awalBulanAcuan, $akhirBulanAcuan]),
             ])->orderByDesc('undangan_count')->orderBy('id')->get()
             : Tema::withCount('undangan')->orderByDesc('undangan_count')->orderBy('id')->get();
 
@@ -105,33 +130,34 @@ class AdminLaporanController extends Controller
             ];
         });
 
+        // Tren 6 bulan menggunakan SQL GROUP BY langsung di database (skala ratusan ribu baris tanpa muat ke PHP)
         $batasAwal6Bulan = $bulanAcuan->copy()->subMonths(5)->startOfMonth();
         $batasAkhir6Bulan = $bulanAcuan->copy()->endOfMonth();
+        $ekspresiBulan = $this->ekspresiFormatBulanSql('created_at');
 
-        $undangan6Bulan = Undangan::whereBetween('created_at', [$batasAwal6Bulan, $batasAkhir6Bulan])
-            ->get(['id', 'created_at']);
-        $transaksi6Bulan = Transaksi::where('status', 'lunas')
+        $undanganPerBulan = DB::table('undangan')
+            ->selectRaw("{$ekspresiBulan} as bulan, COUNT(*) as total")
             ->whereBetween('created_at', [$batasAwal6Bulan, $batasAkhir6Bulan])
-            ->get(['id', 'total_bayar', 'created_at']);
+            ->groupByRaw($ekspresiBulan)
+            ->pluck('total', 'bulan');
+
+        $omzetPerBulan = DB::table('transaksi')
+            ->selectRaw("{$ekspresiBulan} as bulan, COALESCE(SUM(total_bayar), 0) as total")
+            ->where('status', 'lunas')
+            ->whereBetween('created_at', [$batasAwal6Bulan, $batasAkhir6Bulan])
+            ->groupByRaw($ekspresiBulan)
+            ->pluck('total', 'bulan');
 
         $rekapBulanan = [];
         for ($i = 5; $i >= 0; $i--) {
             $bulan = $bulanAcuan->copy()->subMonths($i);
             $kunciBulan = $bulan->format('Y-m');
 
-            $jumlahUndangan = $undangan6Bulan->filter(
-                fn (Undangan $u): bool => $u->created_at?->format('Y-m') === $kunciBulan
-            )->count();
-
-            $omzet = (int) $transaksi6Bulan->filter(
-                fn (Transaksi $t): bool => $t->created_at?->format('Y-m') === $kunciBulan
-            )->sum('total_bayar');
-
             $rekapBulanan[] = [
                 'kode' => $kunciBulan,
                 'label' => $bulan->translatedFormat('M Y'),
-                'undangan' => $jumlahUndangan,
-                'omzet' => $omzet,
+                'undangan' => (int) ($undanganPerBulan[$kunciBulan] ?? 0),
+                'omzet' => (int) ($omzetPerBulan[$kunciBulan] ?? 0),
             ];
         }
 
@@ -145,22 +171,28 @@ class AdminLaporanController extends Controller
             ? BukuTamu::whereBetween('created_at', [$awalBulanAcuan, $akhirBulanAcuan])->count()
             : BukuTamu::count();
 
-        $undanganAkanKedaluwarsa = Undangan::with(['pengguna', 'tema'])
-            ->where('status_publikasi', true)
-            ->whereNotNull('berlaku_sampai')
-            ->where('berlaku_sampai', '<=', now()->addDays(14))
-            ->orderBy('berlaku_sampai')
-            ->get();
+        $undanganAkanKedaluwarsa = $untukPdf
+            ? collect()
+            : Undangan::with(['pengguna:id,nama,nomor_wa', 'tema:id,nama_tema'])
+                ->where('status_publikasi', true)
+                ->whereNotNull('berlaku_sampai')
+                ->where('berlaku_sampai', '<=', now()->addDays(14))
+                ->orderBy('berlaku_sampai')
+                ->limit(100)
+                ->get(['id', 'pengguna_id', 'tema_id', 'slug', 'nama_panggilan_pria', 'nama_panggilan_wanita', 'berlaku_sampai']);
 
-        $tahunSekarang = (int) now()->year;
-        $tahunTertua = collect([
-            Transaksi::min('created_at'),
-            Undangan::min('created_at'),
-        ])->filter()->map(fn ($tanggal): int => (int) Carbon::parse($tanggal)->year)->min() ?? $tahunSekarang;
+        $daftarTahun = [];
+        if (! $untukPdf) {
+            $tahunSekarang = (int) now()->year;
+            $tahunTertua = collect([
+                Transaksi::min('created_at'),
+                Undangan::min('created_at'),
+            ])->filter()->map(fn ($tanggal): int => (int) Carbon::parse($tanggal)->year)->min() ?? $tahunSekarang;
 
-        $tahunAwal = min($tahunTertua, $tahunSekarang - 2, (int) $bulanAcuan->year);
-        $tahunAkhir = max($tahunSekarang, (int) $bulanAcuan->year);
-        $daftarTahun = range($tahunAkhir, $tahunAwal);
+            $tahunAwal = min($tahunTertua, $tahunSekarang - 2, (int) $bulanAcuan->year);
+            $tahunAkhir = max($tahunSekarang, (int) $bulanAcuan->year);
+            $daftarTahun = range($tahunAkhir, $tahunAwal);
+        }
 
         return [
             'totalOmzet' => $totalOmzet,
@@ -220,7 +252,13 @@ class AdminLaporanController extends Controller
                 'Status',
             ]);
 
-            $query = Transaksi::with(['pengguna', 'undangan', 'tema', 'promo'])->latest();
+            $query = Transaksi::with([
+                'pengguna:id,nama,email',
+                'undangan:id,slug',
+                'tema:id,nama_tema',
+                'promo:id,kode',
+            ]);
+
             if ($bulanTerpilih !== null) {
                 $query->whereBetween('created_at', [
                     $bulanTerpilih->copy()->startOfMonth(),
@@ -228,25 +266,23 @@ class AdminLaporanController extends Controller
                 ]);
             }
 
-            $query->chunk(200, function ($daftarTransaksi) use ($handle): void {
-                foreach ($daftarTransaksi as $transaksi) {
-                    fputcsv($handle, [
-                        $transaksi->kode_invoice,
-                        $transaksi->created_at?->format('Y-m-d H:i:s') ?? '-',
-                        $transaksi->pengguna?->nama ?? '-',
-                        $transaksi->pengguna?->email ?? '-',
-                        $transaksi->undangan?->slug ?? '-',
-                        $transaksi->tema?->nama_tema ?? '-',
-                        $transaksi->labelPaket(),
-                        $transaksi->harga_tema,
-                        $transaksi->biaya_jasa,
-                        $transaksi->promo?->kode ?? '-',
-                        $transaksi->potongan_promo,
-                        $transaksi->total_bayar,
-                        $transaksi->labelStatus(),
-                    ]);
-                }
-            });
+            foreach ($query->lazyByIdDesc(500) as $transaksi) {
+                fputcsv($handle, [
+                    EksporSpreadsheetTamu::amankanSelCsv((string) $transaksi->kode_invoice),
+                    $transaksi->created_at?->format('Y-m-d H:i:s') ?? '-',
+                    EksporSpreadsheetTamu::amankanSelCsv((string) ($transaksi->pengguna?->nama ?? '-')),
+                    EksporSpreadsheetTamu::amankanSelCsv((string) ($transaksi->pengguna?->email ?? '-')),
+                    EksporSpreadsheetTamu::amankanSelCsv((string) ($transaksi->undangan?->slug ?? '-')),
+                    EksporSpreadsheetTamu::amankanSelCsv((string) ($transaksi->tema?->nama_tema ?? '-')),
+                    EksporSpreadsheetTamu::amankanSelCsv($transaksi->labelPaket()),
+                    (int) $transaksi->harga_tema,
+                    (int) $transaksi->biaya_jasa,
+                    EksporSpreadsheetTamu::amankanSelCsv((string) ($transaksi->promo?->kode ?? '-')),
+                    (int) $transaksi->potongan_promo,
+                    (int) $transaksi->total_bayar,
+                    EksporSpreadsheetTamu::amankanSelCsv($transaksi->labelStatus()),
+                ]);
+            }
 
             fclose($handle);
         }, $namaFile, [
@@ -254,11 +290,26 @@ class AdminLaporanController extends Controller
         ]);
     }
 
+    private function ekspresiFormatBulanSql(string $kolom): string
+    {
+        return match (DB::connection()->getDriverName()) {
+            'sqlite' => "strftime('%Y-%m', {$kolom})",
+            'pgsql' => "to_char({$kolom}, 'YYYY-MM')",
+            default => "DATE_FORMAT({$kolom}, '%Y-%m')",
+        };
+    }
+
     private function parseBulanFilter(Request $request): ?Carbon
     {
         $nilai = trim((string) $request->query('bulan', ''));
 
-        if (preg_match('/^\d{4}-(0[1-9]|1[0-2])$/', $nilai) !== 1) {
+        if (preg_match('/^(\d{4})-(0[1-9]|1[0-2])$/', $nilai, $cocok) !== 1) {
+            return null;
+        }
+
+        $tahun = (int) $cocok[1];
+        $tahunMaks = (int) now()->year + 2;
+        if ($tahun < 2020 || $tahun > $tahunMaks) {
             return null;
         }
 

@@ -1,4 +1,3 @@
-{{-- SAMPUL PEMBUKA SUNDA SIGER HERITAGE (GULIR KE ATAS 60FPS) --}}
 <section
     data-transisi-sampul="fade-halus"
     class="tirai-fade-halus tirai-gulir-atas fixed inset-0 mx-auto h-dvh w-full lg:w-[460px] xl:w-[490px] z-40 {{ $tampilBarDemo ? 'pt-28 sm:pt-20 lg:pt-14' : '' }}"
@@ -21,7 +20,6 @@
             ></div>
             <div aria-hidden="true" class="pointer-events-none absolute inset-3.5 rounded-t-[10rem] rounded-b-[1.75rem] border border-[#E7C87D]/45 z-10"></div>
         @else
-            {{-- Latar Kertas Gading Priangan & Bingkai Arch Penuh Berhiaskan Bunga Kamelia-Anggrek Atas & Bawah --}}
             <img
                 src="{{ $urlFotoLatar }}"
                 alt="Sampul Sunda Siger Heritage"
@@ -35,7 +33,6 @@
                 style="background: linear-gradient(180deg, rgba(243,236,225,0.86) 0%, rgba(250,244,232,0.78) 48%, rgba(243,236,225,0.62) 100%);"
             ></div>
 
-            {{-- Kanvas Arch Emas Penuh Tinggi Layar dengan Siluet Rumah Panggung Halus di Bawah --}}
             <div
                 aria-hidden="true"
                 class="pointer-events-none absolute inset-x-3.5 top-5 bottom-4 rounded-t-[13rem] rounded-b-[2rem] border-[2px] border-[#C59B43]/85 bg-[#FAF4E8]/90 shadow-[0_24px_60px_-20px_rgba(74,23,23,0.28)] overflow-hidden z-[8]"
@@ -52,7 +49,6 @@
                 <div class="absolute inset-2 rounded-t-[12.4rem] rounded-b-[1.6rem] border border-[#C59B43]/35"></div>
             </div>
 
-            {{-- Rangkaian Bunga Kamelia Marun & Anggrek Bulan Membingkai Tepi Atas & Bawah --}}
             <img
                 src="{{ $asetSunda['bungaDepan'] }}"
                 alt=""
@@ -118,7 +114,6 @@
                 </p>
             </div>
         @else
-            {{-- Mode Tanpa Foto: Tipografi Editorial Bersih di Dalam Arch Emas Berhiaskan Kamelia & Anggrek --}}
             <div class="relative z-20 flex-1 flex flex-col items-center justify-center px-9 pt-20 pb-28 text-center text-[#4A2020]">
                 <div class="w-full max-w-[300px] space-y-5">
                     <div class="space-y-2">

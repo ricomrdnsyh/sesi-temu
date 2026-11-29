@@ -6,6 +6,7 @@ use App\Support\MediaPublik;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 
 class GaleriUndangan extends Model
 {
@@ -33,9 +34,15 @@ class GaleriUndangan extends Model
 
     protected static function booted(): void
     {
-        static::deleting(function (GaleriUndangan $galeri): void {
-            if ($galeri->lokasi_foto && Storage::disk('public')->exists($galeri->lokasi_foto)) {
-                Storage::disk('public')->delete($galeri->lokasi_foto);
+        static::deleted(function (GaleriUndangan $galeri): void {
+            $path = trim((string) $galeri->lokasi_foto);
+            if ($path === '' || Str::startsWith($path, ['http://', 'https://', 'aset-demo/', 'aset-tema/'])) {
+                return;
+            }
+
+            $relatif = Str::startsWith($path, 'storage/') ? substr($path, 8) : ltrim($path, '/');
+            if ($relatif !== '') {
+                Storage::disk('public')->delete($relatif);
             }
         });
     }

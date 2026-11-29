@@ -354,7 +354,7 @@ class TamuUndanganPelacakanTest extends TestCase
         $this->assertSame($jumlahTamuSebelumReimport + 1, TamuUndangan::where('undangan_id', $undangan->id)->count());
         $this->assertSame('Rani Putri Wijaya', $tamuRani->fresh()->nama_tamu);
         $this->assertSame($tamuRani->kode_tamu, $tamuRani->fresh()->kode_tamu);
-        $this->assertSame('628137778888', $tamuHendraCsv->fresh()->nomor_wa);
+        $this->assertSame('6281377778888', $tamuHendraCsv->fresh()->nomor_wa);
         $this->assertSame($tamuHendraCsv->kode_tamu, $tamuHendraCsv->fresh()->kode_tamu);
         $this->assertDatabaseHas('tamu_undangan', [
             'undangan_id' => $undangan->id,
@@ -402,7 +402,7 @@ class TamuUndanganPelacakanTest extends TestCase
         );
 
         $tmpXlsx = tempnam(sys_get_temp_dir(), 'uji_xlsx_');
-        file_put_contents($tmpXlsx, (string) $resEksporXlsx->getContent());
+        file_put_contents($tmpXlsx, $resEksporXlsx->streamedContent());
         $zip = new \ZipArchive();
         $this->assertTrue($zip->open($tmpXlsx) === true, 'File ekspor Excel wajib berupa arsip XLSX valid.');
         $sheetXml = (string) $zip->getFromName('xl/worksheets/sheet1.xml');

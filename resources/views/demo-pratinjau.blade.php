@@ -33,7 +33,6 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 
     <style>
-        /* Latar Galeri Studio SesiTemu (Beda dari latar polos biasa: grid titik champagne + pendar lembut) */
         .studio-kanvas-sesitemu {
             background-color: #F5F1E8;
             background-image:
@@ -44,7 +43,6 @@
             background-position: 0 0, 0 0, 12px 12px;
         }
 
-        /* Default Mobile Asli (< 768px tanpa zoom): langsung layar penuh tanpa bingkai & header */
         [data-shell-pratinjau] {
             position: fixed;
             inset: 0;
@@ -112,7 +110,6 @@
             display: none;
         }
 
-        /* === STUDIO ANTI-ZOOM (TABLET & DESKTOP >= 768px — KEBAL ZOOM IN / ZOOM OUT BROWSER) === */
         html.pratinjau-anti-zoom [data-shell-pratinjau] {
             inset: auto;
             top: 0;
@@ -144,7 +141,6 @@
             transform-origin: top left;
         }
 
-        /* 1. Mode Handphone: Chassis Obsidian Titanium + Aksen Speaker Rim + Layar 390px */
         html.pratinjau-anti-zoom [data-slot-bingkai][data-mode="handphone"] {
             width: var(--pz-phone-vis-w, 408px);
             height: var(--pz-phone-vis-h, 820px);
@@ -172,7 +168,6 @@
             display: flex;
         }
 
-        /* 2. Mode Tablet: Chassis Slate-Champagne + Layar 768px (Portrait Tengah + Sayap Artwork) */
         html.pratinjau-anti-zoom [data-slot-bingkai][data-mode="tablet"] {
             width: var(--pz-tablet-vis-w, 790px);
             height: var(--pz-tablet-vis-h, 860px);
@@ -200,7 +195,6 @@
             display: flex;
         }
 
-        /* 3. Mode Desktop: Jendela Studio Browser SesiTemu Berbingkai Elegan (Triptych 3-Kolom) */
         html.pratinjau-anti-zoom [data-slot-bingkai][data-mode="desktop"] {
             width: var(--pz-desktop-vis-w, 1280px);
             height: var(--pz-desktop-vis-h, 780px);
@@ -307,7 +301,6 @@
                         };
                     }
 
-                    // Pertahankan rasio perangkat sejati (HP 390px, Tablet 768px, Desktop >=1280px) lalu skalakan proporsional di layar pendek (laptop)
                     const phone = hitungDimensiPerangkat(408, 800, 844);
                     const tablet = hitungDimensiPerangkat(790, 840, 920);
                     const lebarDesktopLogis = Math.min(1320, Math.max(1280, Math.round(lebarTanpaZoom - 88)));
@@ -429,12 +422,10 @@
     class="h-dvh w-screen overflow-hidden bg-[#F5F1E8] text-charcoal antialiased select-none"
 >
     <div data-shell-pratinjau class="studio-kanvas-sesitemu">
-        {{-- STUDIO TOP BAR KHAS SESITEMU (BERSIH, ELEGAN, ANTI-ZOOM) --}}
         <header
             data-bar-pratinjau-perangkat
             class="shrink-0 h-16 items-center justify-between gap-4 border-b border-[#BFA15F]/22 bg-[#FDFBF7]/98 px-6 lg:px-8 z-30 shadow-[0_1px_0_rgba(255,255,255,0.75)]"
         >
-            {{-- Kiri: Identitas SesiTemu + Nama Tema & Tier --}}
             <div class="flex items-center gap-3 min-w-0">
                 <span class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-charcoal ring-1 ring-[#BFA15F]/45 shadow-xs">
                     <img src="{{ asset('logo/logo-ikon-gelap.webp') }}" alt="SesiTemu" class="h-5 w-5 object-contain brightness-0 invert opacity-95">
@@ -455,7 +446,6 @@
                 </div>
             </div>
 
-            {{-- Tengah: Pengalih Perangkat Kapsul Charcoal-Champagne Khas SesiTemu --}}
             <nav
                 aria-label="Pilih ukuran tampilan pratinjau"
                 class="inline-flex items-center gap-1 rounded-full bg-[#EFEAE0] p-1 border border-[#BFA15F]/25 shadow-inner"
@@ -510,7 +500,6 @@
                 </button>
             </nav>
 
-            {{-- Kanan: Lencana Dimensi Ringkas + Tombol Muat Ulang Pratinjau --}}
             <div class="flex items-center gap-2 shrink-0">
                 <span
                     class="inline-flex items-center gap-1.5 rounded-full border border-[#BFA15F]/28 bg-white/80 px-3 py-1 text-[11px] font-medium tabular-nums text-charcoal/70"
@@ -534,7 +523,6 @@
             </div>
         </header>
 
-        {{-- PANGGUNG PRATINJAU BERBINGKAI PERANGKAT (HANDPHONE / TABLET / DESKTOP) --}}
         <main data-stage-pratinjau>
             <div
                 data-slot-bingkai
@@ -546,7 +534,6 @@
                     data-mode="{{ $modePerangkat ?? 'handphone' }}"
                     :data-mode="perangkat"
                 >
-                {{-- Aksen Speaker Halus Di Tepi Atas Bezel Handphone --}}
                 <div
                     data-aksen-bezel-hp
                     aria-hidden="true"
@@ -556,7 +543,6 @@
                     <span class="h-[4px] w-[4px] rounded-full bg-[#BFA15F]/45"></span>
                 </div>
 
-                {{-- Aksen Kamera Halus Di Tepi Atas Bezel Tablet --}}
                 <div
                     data-aksen-bezel-tablet
                     aria-hidden="true"
@@ -565,7 +551,6 @@
                     <span class="h-[4px] w-[4px] rounded-full bg-[#BFA15F]/50 ring-1 ring-white/15"></span>
                 </div>
 
-                {{-- Titlebar Jendela Browser Studio Khusus Mode Desktop --}}
                 <div
                     data-chrome-desktop
                     aria-hidden="true"
@@ -591,7 +576,6 @@
                     </div>
                 </div>
 
-                {{-- Layar Kanvas Undangan Interaktif --}}
                 <div data-layar-bingkai>
                     <div
                         x-show="!kanvasSiap"

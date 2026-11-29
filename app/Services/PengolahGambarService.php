@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Models\Undangan;
 use GdImage;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
@@ -42,18 +43,106 @@ class PengolahGambarService
         return $this->prosesDanSimpanWebp($berkas, $jalurTujuan);
     }
 
+    public function simpanQris(UploadedFile $berkas): string
+    {
+        $namaBerkas = 'qris-'.Str::lower(Str::random(12)).'.webp';
+        $jalurTujuan = "pengaturan/{$namaBerkas}";
+
+        return $this->prosesDanSimpanWebp($berkas, $jalurTujuan);
+    }
+
     public function hapusBerkasJikaAda(?string $jalur): void
     {
-        if (! $jalur) {
+        if (! is_string($jalur)) {
             return;
         }
 
-        if (Str::startsWith($jalur, ['http://', 'https://', 'aset-demo/', 'aset-tema/'])) {
+        $bersih = ltrim(trim($jalur), '/');
+        if ($bersih === '' || Str::startsWith($bersih, ['http://', 'https://', 'aset-demo/', 'aset-tema/'])) {
             return;
         }
 
-        if (Storage::disk('public')->exists($jalur)) {
-            Storage::disk('public')->delete($jalur);
+        if (Str::startsWith($bersih, 'storage/')) {
+            $bersih = substr($bersih, 8);
+        }
+
+        if ($bersih !== '' && Storage::disk('public')->exists($bersih)) {
+            Storage::disk('public')->delete($bersih);
+        }
+    }
+
+    /**
+     * Mengumpulkan seluruh jalur berkas milik undangan (foto, galeri, cerita, musik kustom, bukti transaksi)
+     * untuk dihapus secara aman setelah catatan database terhapus.
+     *
+     * @return array{berkas: list<string>, direktori: string}
+     */
+    public function kumpulkanJalurAsetUndangan(Undangan $undangan): array
+    {
+        $daftar = [];
+        $pengaturan = is_array($undangan->pengaturan) ? $undangan->pengaturan : [];
+
+        foreach ([
+            $undangan->foto_pria,
+            $undangan->foto_wanita,
+            data_get($pengaturan, 'foto_sampul'),
+            data_get($pengaturan, 'foto_pembuka'),
+            data_get($pengaturan, 'foto_penutup'),
+            data_get($pengaturan, 'musik_kustom.path'),
+        ] as $jalur) {
+            if (is_string($jalur) && $jalur !== '') {
+                $daftar[] = $jalur;
+            }
+        }
+
+        foreach ($undangan->daftarPathFotoHitungMundur() as $jalur) {
+            $daftar[] = $jalur;
+        }
+
+        foreach ((array) data_get($pengaturan, 'cerita_cinta', []) as $cerita) {
+            if (is_array($cerita) && is_string($cerita['foto'] ?? null) && $cerita['foto'] !== '') {
+                $daftar[] = $cerita['foto'];
+            }
+        }
+
+        $galeriPaths = $undangan->relationLoaded('daftarGaleri')
+            ? $undangan->daftarGaleri->pluck('lokasi_foto')->all()
+            : $undangan->daftarGaleri()->pluck('lokasi_foto')->all();
+        foreach ($galeriPaths as $jalur) {
+            if (is_string($jalur) && $jalur !== '') {
+                $daftar[] = $jalur;
+            }
+        }
+
+        $buktiPaths = $undangan->relationLoaded('transaksi')
+            ? $undangan->transaksi->pluck('bukti_pembayaran')->all()
+            : $undangan->transaksi()->pluck('bukti_pembayaran')->all();
+        foreach ($buktiPaths as $jalur) {
+            if (is_string($jalur) && $jalur !== '') {
+                $daftar[] = $jalur;
+            }
+        }
+
+        return [
+            'berkas' => array_values(array_unique($daftar)),
+            'direktori' => "undangan/{$undangan->id}",
+        ];
+    }
+
+    /**
+     * Menghapus aset berkas & direktori undangan dari array yang dikumpulkan sebelum hapus DB.
+     *
+     * @param  array{berkas: list<string>, direktori: string}  $aset
+     */
+    public function hapusKumpulanAsetUndangan(array $aset): void
+    {
+        foreach ($aset['berkas'] as $jalur) {
+            $this->hapusBerkasJikaAda($jalur);
+        }
+
+        $direktori = $aset['direktori'];
+        if ($direktori !== '' && Storage::disk('public')->exists($direktori)) {
+            Storage::disk('public')->deleteDirectory($direktori);
         }
     }
 
@@ -65,9 +154,11 @@ class PengolahGambarService
 
         $kanvas = $sumber;
 
-        if ($lebarAsli > self::LEBAR_MAKSIMAL) {
-            $lebarBaru = self::LEBAR_MAKSIMAL;
-            $tinggiBaru = max(1, (int) round(($lebarBaru * $tinggiAsli) / $lebarAsli));
+        $dimensiTerbesar = max($lebarAsli, $tinggiAsli);
+        if ($dimensiTerbesar > self::LEBAR_MAKSIMAL) {
+            $skala = self::LEBAR_MAKSIMAL / $dimensiTerbesar;
+            $lebarBaru = max(1, (int) round($lebarAsli * $skala));
+            $tinggiBaru = max(1, (int) round($tinggiAsli * $skala));
 
             $kanvasBaru = imagecreatetruecolor($lebarBaru, $tinggiBaru);
             imagealphablending($kanvasBaru, false);
@@ -157,7 +248,7 @@ class PengolahGambarService
 
     private function muatJpegDenganOrientasi(string $path): GdImage|false
     {
-        $gambar = imagecreatefromjpeg($path);
+        $gambar = @imagecreatefromjpeg($path);
         if (! $gambar instanceof GdImage) {
             return false;
         }
@@ -169,11 +260,24 @@ class PengolahGambarService
         $exif = @exif_read_data($path);
         $orientasi = $exif['Orientation'] ?? null;
 
-        return match ($orientasi) {
-            3 => imagerotate($gambar, 180, 0) ?: $gambar,
-            6 => imagerotate($gambar, -90, 0) ?: $gambar,
-            8 => imagerotate($gambar, 90, 0) ?: $gambar,
-            default => $gambar,
+        $sudut = match ($orientasi) {
+            3 => 180,
+            6 => -90,
+            8 => 90,
+            default => 0,
         };
+
+        if ($sudut === 0) {
+            return $gambar;
+        }
+
+        $diputar = @imagerotate($gambar, $sudut, 0);
+        if ($diputar instanceof GdImage) {
+            imagedestroy($gambar);
+
+            return $diputar;
+        }
+
+        return $gambar;
     }
 }

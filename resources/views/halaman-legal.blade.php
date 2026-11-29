@@ -4,7 +4,6 @@
 
 @section('konten')
     <div class="min-h-screen flex flex-col bg-ivory text-charcoal pb-20 md:pb-0">
-        {{-- Header Minimalis --}}
         <header class="sticky top-0 z-40 bg-ivory/95 backdrop-blur-md border-b border-champagne/20">
             <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 h-14 md:h-16 flex items-center justify-between gap-3">
                 <a href="{{ route('beranda') }}" class="flex items-center group shrink-0">
@@ -25,10 +24,8 @@
             </div>
         </header>
 
-        {{-- Konten Dokumen Legal --}}
         <main class="flex-1 py-10 sm:py-14 px-4 sm:px-6 lg:px-8">
             <div class="max-w-3xl mx-auto">
-                {{-- Switcher Kebijakan Privasi & Syarat Ketentuan --}}
                 <div class="inline-flex items-center rounded-xl bg-white p-1 ring-1 ring-champagne/30 shadow-2xs mb-7">
                     <a href="{{ route('halaman.kebijakan-privasi') }}"
                         class="rounded-lg px-4 py-2 text-xs sm:text-sm font-semibold transition {{ $halamanAktif === 'privasi' ? 'bg-sage text-white shadow-xs' : 'text-charcoal/70 hover:text-charcoal' }}">
@@ -79,7 +76,6 @@
             </div>
         </main>
 
-        {{-- Footer Ringkas --}}
         <footer class="border-t border-champagne/20 bg-white/70 py-6 px-4 sm:px-6 lg:px-8">
             <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
                 <p class="text-xs text-charcoal/55">

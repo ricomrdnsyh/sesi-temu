@@ -5,12 +5,14 @@ namespace App\Support;
 use App\Models\PengaturanPlatform;
 use App\Models\Tema;
 use Illuminate\Support\Facades\Cache;
-use Illuminate\Support\Facades\Schema;
+use Illuminate\Support\Facades\DB;
 use Throwable;
 
 class PengaturanSesiTemu
 {
     private const CACHE_KEY = 'sesitemu.pengaturan_platform';
+
+    private const MEMO_BINDING = 'sesitemu.pengaturan_platform.memo';
 
     /**
      * Nilai bawaan platform bila belum ada baris konfigurasi di database.
@@ -33,23 +35,31 @@ class PengaturanSesiTemu
      */
     public static function semua(): array
     {
-        try {
-            if (! Schema::hasTable('pengaturan_platform')) {
-                return self::BAWAAN;
-            }
+        $app = app();
+        if ($app->bound(self::MEMO_BINDING)) {
+            /** @var array<string, string> $memo */
+            $memo = $app->make(self::MEMO_BINDING);
 
+            return $memo;
+        }
+
+        try {
             /** @var array<string, string> $tersimpan */
             $tersimpan = Cache::remember(self::CACHE_KEY, now()->addHours(12), function (): array {
                 return PengaturanPlatform::query()
                     ->pluck('nilai', 'kunci')
-                    ->map(fn ($nilai): string => (string) ($nilai ?? ''))
+                    ->map(static fn ($nilai): string => (string) ($nilai ?? ''))
                     ->all();
             });
 
-            return array_merge(self::BAWAAN, array_filter(
+            $hasil = array_merge(self::BAWAAN, array_filter(
                 $tersimpan,
                 static fn (string $nilai): bool => $nilai !== ''
             ));
+
+            $app->instance(self::MEMO_BINDING, $hasil);
+
+            return $hasil;
         } catch (Throwable) {
             return self::BAWAAN;
         }
@@ -71,18 +81,31 @@ class PengaturanSesiTemu
      */
     public static function simpanBulk(array $pasangan): void
     {
-        foreach ($pasangan as $kunci => $nilai) {
-            PengaturanPlatform::updateOrCreate(
-                ['kunci' => $kunci],
-                ['nilai' => (string) ($nilai ?? '')]
-            );
+        if ($pasangan === []) {
+            return;
         }
 
-        Cache::forget(self::CACHE_KEY);
+        $sekarang = now();
+        $baris = [];
+        foreach ($pasangan as $kunci => $nilai) {
+            $baris[] = [
+                'kunci' => (string) $kunci,
+                'nilai' => (string) ($nilai ?? ''),
+                'created_at' => $sekarang,
+                'updated_at' => $sekarang,
+            ];
+        }
+
+        DB::transaction(static function () use ($baris): void {
+            PengaturanPlatform::upsert($baris, ['kunci'], ['nilai', 'updated_at']);
+        });
+
+        self::bersihkanCache();
     }
 
     public static function bersihkanCache(): void
     {
+        app()->forgetInstance(self::MEMO_BINDING);
         Cache::forget(self::CACHE_KEY);
     }
 

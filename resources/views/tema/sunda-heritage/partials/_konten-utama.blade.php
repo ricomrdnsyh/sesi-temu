@@ -1,10 +1,8 @@
-{{-- SEKSI 4: PASANGAN PANGANTEN PRIANGAN (GALERI POTRET BINGKAI EMAS & ANGGREK BULAN) --}}
 <section
     data-layout-mempelai="priangan"
     class="relative px-4 py-14 overflow-hidden"
 >
     <div class="max-w-md mx-auto space-y-7">
-        {{-- Tajuk Seksi Bermahkota Siger Sunda (Animasi Rinci Per Komponen) --}}
         <div class="text-center space-y-2 px-2">
             <div data-gsap="turun">
                 <img
@@ -35,9 +33,7 @@
             </svg>
         </div>
 
-        {{-- KARTU PANGANTEN ISTRI (PAVILIUN POTRET MARUN-EMAS PRIANGAN — ANIMASI RINCI PER KOMPONEN) --}}
         <article class="group relative rounded-[2rem] bg-[#FFFBF4] border-2 border-[#C59B43]/75 shadow-[0_24px_52px_-16px_rgba(74,23,23,0.34)] overflow-hidden kartu-3d">
-            {{-- Panggung Atas Beludru Marun + Bingkai Ukiran Priangan + Bunga Kamelia & Anggrek --}}
             <div class="relative bg-gradient-to-b from-[#5F2222] via-[#4A1717] to-[#3B1414] px-5 pt-7 pb-11 overflow-hidden">
                 <img
                     src="{{ $asetSunda['gapura'] }}"
@@ -53,7 +49,6 @@
                     style="background: radial-gradient(circle at 50% 45%, rgba(231,200,125,0.24) 0%, rgba(90,30,30,0.08) 48%, rgba(43,14,14,0.62) 100%);"
                 ></div>
 
-                {{-- Untaian Ronce Melati Sudut Kiri & Kanan --}}
                 <svg aria-hidden="true" viewBox="0 0 48 130" class="pointer-events-none absolute top-0 left-3 w-8 opacity-80 ayun-kiri">
                     <path d="M16 0 C14 38 20 80 15 118" stroke="#E7C87D" stroke-width="1" fill="none"/>
                     <g fill="#FFFDF8" stroke="#C59B43" stroke-width="0.5">
@@ -69,7 +64,6 @@
                     <path d="M12 115 L15 127 L18 115 Z" fill="#E7C87D"/>
                 </svg>
 
-                {{-- Potret Besar Panganten Istri di Dalam Bingkai Emas Priangan (780x1043) --}}
                 <div data-gsap="potret" class="relative z-10 mx-auto w-[220px] sm:w-[238px] aspect-[780/1043] flex items-center justify-center">
                     <div class="absolute inset-x-[13.5%] inset-y-[8.5%] rounded-[50%] overflow-hidden bg-[#2E0E0E] shadow-[0_14px_30px_rgba(16,4,4,0.65)]">
                         @if (! $tanpaFoto && $undangan->urlFotoWanita())
@@ -99,7 +93,6 @@
                     >
                 </div>
 
-                {{-- Hamparan Bunga Kamelia Marun & Anggrek Bulan Memeluk Bagian Bawah Bingkai --}}
                 <img
                     src="{{ $asetSunda['bungaDepan'] }}"
                     alt=""
@@ -111,7 +104,6 @@
                 >
             </div>
 
-            {{-- Pita Gelar Panganten Emas Bertengger di Sambungan Panggung --}}
             <div data-gsap="mekar" class="relative z-30 -mt-4 flex justify-center">
                 <span class="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#DFC078] via-[#C59B43] to-[#DFC078] px-4 py-1 text-[10px] font-bold uppercase tracking-[0.26em] text-[#3B1414] border border-[#FFF7E2]/70 shadow-[0_8px_20px_-6px_rgba(59,20,20,0.55)]">
                     <span aria-hidden="true" class="w-1 h-1 rotate-45 bg-[#5A1E1E]"></span>
@@ -120,7 +112,6 @@
                 </span>
             </div>
 
-            {{-- Panel Biografi Gading Hangat Priangan --}}
             <div class="relative px-6 pt-5 pb-7 text-center space-y-2">
                 <span aria-hidden="true" class="pointer-events-none absolute bottom-3 left-3 h-4 w-4 border-b border-l border-[#C59B43]/60 rounded-bl-md"></span>
                 <span aria-hidden="true" class="pointer-events-none absolute bottom-3 right-3 h-4 w-4 border-b border-r border-[#C59B43]/60 rounded-br-md"></span>
@@ -168,7 +159,6 @@
             </div>
         </article>
 
-        {{-- SEGEL MEDALI PENGHUBUNG "&" EMAS-MARUN BERORBIT --}}
         <div class="flex items-center justify-center gap-4 py-1" aria-hidden="true">
             <span data-gsap="garis" class="h-px flex-1 max-w-[82px] bg-gradient-to-r from-transparent via-[#C59B43]/70 to-[#C59B43]"></span>
             <div data-gsap="mekar" class="relative w-14 h-14 flex items-center justify-center">
@@ -180,11 +170,8 @@
             <span data-gsap="garis" class="h-px flex-1 max-w-[82px] bg-gradient-to-l from-transparent via-[#C59B43]/70 to-[#C59B43]"></span>
         </div>
 
-        {{-- KARTU PANGANTEN PAMEGET (PAVILIUN POTRET MARUN-EMAS PRIANGAN — ANIMASI RINCI PER KOMPONEN) --}}
         <article class="group relative rounded-[2rem] bg-[#FFFBF4] border-2 border-[#C59B43]/75 shadow-[0_24px_52px_-16px_rgba(74,23,23,0.34)] overflow-hidden kartu-3d">
-            {{-- Panggung Atas Beludru Marun + Bingkai Ukiran Priangan + Bunga Kamelia & Anggrek --}}
             <div class="relative bg-gradient-to-b from-[#5F2222] via-[#4A1717] to-[#3B1414] px-5 pt-7 pb-11 overflow-hidden">
-                {{-- Siluet Tipis Gapura Priangan & Pendar Emas Hangat di Latar --}}
                 <img
                     src="{{ $asetSunda['gapura'] }}"
                     alt=""
@@ -199,7 +186,6 @@
                     style="background: radial-gradient(circle at 50% 45%, rgba(231,200,125,0.24) 0%, rgba(90,30,30,0.08) 48%, rgba(43,14,14,0.62) 100%);"
                 ></div>
 
-                {{-- Untaian Ronce Melati Sudut Kiri & Kanan --}}
                 <svg aria-hidden="true" viewBox="0 0 48 130" class="pointer-events-none absolute top-0 left-3 w-8 opacity-80 ayun-kiri">
                     <path d="M16 0 C14 38 20 80 15 118" stroke="#E7C87D" stroke-width="1" fill="none"/>
                     <g fill="#FFFDF8" stroke="#C59B43" stroke-width="0.5">
@@ -215,7 +201,6 @@
                     <path d="M12 115 L15 127 L18 115 Z" fill="#E7C87D"/>
                 </svg>
 
-                {{-- Potret Besar Panganten Pameget di Dalam Bingkai Emas Priangan (780x1043) --}}
                 <div data-gsap="potret" class="relative z-10 mx-auto w-[220px] sm:w-[238px] aspect-[780/1043] flex items-center justify-center">
                     <div class="absolute inset-x-[13.5%] inset-y-[8.5%] rounded-[50%] overflow-hidden bg-[#2E0E0E] shadow-[0_14px_30px_rgba(16,4,4,0.65)]">
                         @if (! $tanpaFoto && $undangan->urlFotoPria())
@@ -245,7 +230,6 @@
                     >
                 </div>
 
-                {{-- Hamparan Bunga Kamelia Marun & Anggrek Bulan Memeluk Bagian Bawah Bingkai --}}
                 <img
                     src="{{ $asetSunda['bungaDepan'] }}"
                     alt=""
@@ -257,7 +241,6 @@
                 >
             </div>
 
-            {{-- Pita Gelar Panganten Emas Bertengger di Sambungan Panggung --}}
             <div data-gsap="mekar" class="relative z-30 -mt-4 flex justify-center">
                 <span class="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#DFC078] via-[#C59B43] to-[#DFC078] px-4 py-1 text-[10px] font-bold uppercase tracking-[0.26em] text-[#3B1414] border border-[#FFF7E2]/70 shadow-[0_8px_20px_-6px_rgba(59,20,20,0.55)]">
                     <span aria-hidden="true" class="w-1 h-1 rotate-45 bg-[#5A1E1E]"></span>
@@ -266,7 +249,6 @@
                 </span>
             </div>
 
-            {{-- Panel Biografi Gading Hangat Priangan --}}
             <div class="relative px-6 pt-5 pb-7 text-center space-y-2">
                 <span aria-hidden="true" class="pointer-events-none absolute bottom-3 left-3 h-4 w-4 border-b border-l border-[#C59B43]/60 rounded-bl-md"></span>
                 <span aria-hidden="true" class="pointer-events-none absolute bottom-3 right-3 h-4 w-4 border-b border-r border-[#C59B43]/60 rounded-br-md"></span>
@@ -316,7 +298,6 @@
     </div>
 </section>
 
-{{-- SEKSI 5A: SLIDESHOW FOTO TRANSISI KE BLOK MARUN (BERSIH TANPA BULLET) --}}
 @if ($fotoGaleriSlideshow->isNotEmpty())
 <div
     data-slideshow-sunda
@@ -353,7 +334,6 @@
 </div>
 @endif
 
-{{-- SEKSI 5B: SAVE THE DATE & HITUNG MUNDUR (BLOK MARUN PRIANGAN) --}}
 @if ($undangan->fiturAktif('hitung_mundur') && $isoTarget)
 <section
     data-layout-countdown="priangan"
@@ -428,14 +408,12 @@
 </section>
 @endif
 
-{{-- SEKSI 6: RANGKAIAN ACARA — PIAGAM ELEGAN PRIANGAN (BERSIH, BERSAHAJA & MEWAH) --}}
 @if ($undangan->fiturAktif('acara') && $undangan->daftarAcara->isNotEmpty())
 <section
     data-layout-acara="priangan"
     class="relative px-4 py-14 overflow-hidden"
 >
     <div class="max-w-md mx-auto space-y-6">
-        {{-- Tajuk Seksi Bersih & Terukur --}}
         <div class="text-center space-y-1.5">
             <div data-gsap="turun" class="flex items-center justify-center gap-2.5">
                 <span aria-hidden="true" class="h-px w-8 bg-gradient-to-r from-transparent to-[#C59B43]"></span>
@@ -456,7 +434,6 @@
                 @endphp
 
                 <article class="relative rounded-[1.75rem] bg-[#FFFBF4] border border-[#C59B43]/70 overflow-hidden shadow-[0_18px_42px_-16px_rgba(74,23,23,0.24)] kartu-3d">
-                    {{-- Header Pita Marun Rapi & Berkelas --}}
                     <div class="relative bg-gradient-to-b from-[#602121] to-[#4A1717] px-6 py-5 text-center text-[#FAF4E8] border-b border-[#C59B43]/65">
                         <span aria-hidden="true" class="pointer-events-none absolute top-2.5 left-2.5 h-3 w-3 border-t border-l border-[#E7C87D]/55 rounded-tl-sm"></span>
                         <span aria-hidden="true" class="pointer-events-none absolute top-2.5 right-2.5 h-3 w-3 border-t border-r border-[#E7C87D]/55 rounded-tr-sm"></span>
@@ -469,9 +446,7 @@
                         </h3>
                     </div>
 
-                    {{-- Badan Piagam Lega & Rapi — Animasi Masuk & Keluar Per Komponen --}}
                     <div class="px-6 py-7 text-center text-[#4A2020] space-y-5">
-                        {{-- Baris Tanggal & Waktu 2 Kolom Simetris --}}
                         <div class="flex items-center justify-center gap-5">
                             <div data-gsap="kiri" class="flex items-center gap-2.5 text-left">
                                 <span class="font-serif text-[2.45rem] font-bold leading-none text-[#5A1E1E]">
@@ -505,14 +480,12 @@
                             </div>
                         </div>
 
-                        {{-- Garis Pemisah Emas Halus --}}
                         <div data-gsap="garis" class="flex items-center justify-center gap-3 px-10" aria-hidden="true">
                             <span class="h-px flex-1 bg-gradient-to-r from-transparent to-[#C59B43]/55"></span>
                             <span class="w-1.5 h-1.5 rotate-45 bg-[#C59B43]"></span>
                             <span class="h-px flex-1 bg-gradient-to-l from-transparent to-[#C59B43]/55"></span>
                         </div>
 
-                        {{-- Lokasi Acara Bersih --}}
                         <div class="space-y-1.5">
                             <svg data-gsap="turun" class="w-4 h-4 mx-auto text-[#B58931]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                                 <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7Zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5Z"/>
@@ -548,7 +521,6 @@
 </section>
 @endif
 
-{{-- SEKSI 7: DRESS CODE & LIVE STREAMING (OPSIONAL) --}}
 @if ($adaDressCode || (! empty($live['aktif']) && ! empty($live['link'])))
 <section class="relative bg-[#5A1E1E] text-[#FAF4E8] px-5 py-11 space-y-5 overflow-hidden">
     @if ($adaDressCode)
@@ -592,7 +564,6 @@
 </section>
 @endif
 
-{{-- SEKSI 8: LALAKON TRESNA / CERITA CINTA (KARTU ZIG-ZAG KIRI-KANAN + FOTO PER-BAB) --}}
 @if ($undangan->fiturAktif('cerita_cinta') && ! empty($ceritaList))
 <section
     data-layout-cerita="priangan"
@@ -641,7 +612,6 @@
 </section>
 @endif
 
-{{-- SEKSI 9: OUR GALLERY (GRID & HOVER SELARAS ADAT JAWA, PALET MARUN-EMAS PRIANGAN) --}}
 @if (! $tanpaFoto && $undangan->fiturAktif('galeri') && $undangan->daftarGaleri->isNotEmpty())
 <section
     data-layout-galeri="priangan"

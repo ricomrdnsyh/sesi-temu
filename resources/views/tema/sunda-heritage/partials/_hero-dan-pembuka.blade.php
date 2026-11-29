@@ -1,4 +1,3 @@
-{{-- SEKSI 1: PANGGUNG SINEMA 2.5D 60FPS PRIANGAN HERITAGE (+ SLOT VIDEO MP4 OTOMATIS) --}}
 @php
     $pakaiVideoHeroSunda = ! empty($asetSunda['videoHero']) && empty($urlFotoLatarCustom);
 @endphp
@@ -16,7 +15,6 @@
             :class="!videoHeroGagal ? 'sunda-kamera-video-aktif' : ''"
         @endif
     >
-        {{-- LAPISAN SINEMA 2.5D BERLAPIS 60FPS (AKTIF DEFAULT & FALLBACK OTOMATIS) --}}
         <div
             class="absolute inset-0 w-full h-full {{ $pakaiVideoHeroSunda ? 'z-0' : 'z-10' }}"
             @if ($pakaiVideoHeroSunda)
@@ -24,7 +22,6 @@
                 x-cloak
             @endif
         >
-            {{-- Z-0: Panorama Lembah Parahyangan & Rumah Panggung Priangan (Dolly Kamera Halus) --}}
             <div class="lapis-paralaks-scroll absolute -inset-4 pointer-events-none" style="--sp: 0.05; --pz: 0px;">
                 <img
                     src="{{ $urlFotoLatar }}"
@@ -32,7 +29,6 @@
                     @if ($pakaiVideoHeroSunda) loading="lazy" decoding="async" @endif
                     class="w-full h-full object-cover object-center sunda-latar-dolly"
                 >
-                {{-- Pendar Fajar Hangat & Vignette Tepi Atas-Bawah --}}
                 <div
                     aria-hidden="true"
                     class="absolute inset-0"
@@ -40,13 +36,11 @@
                 ></div>
             </div>
 
-            {{-- Z-1: Sinar Fajar Parahyangan Menyapu Lembut --}}
             <div aria-hidden="true" class="pointer-events-none absolute inset-0 overflow-hidden z-10">
                 <div class="absolute -top-24 left-[12%] w-44 h-[125%] bg-gradient-to-b from-[#FFF5D6]/26 via-[#E7C87D]/10 to-transparent blur-xl sunda-sinar-pagi"></div>
                 <div class="absolute -top-20 right-[14%] w-32 h-[115%] bg-gradient-to-b from-[#FFF8E7]/18 via-[#D5B05C]/6 to-transparent blur-2xl sunda-sinar-pagi" style="animation-delay: 4.5s;"></div>
             </div>
 
-            {{-- Z-2: Gapura Ukiran Priangan Memeluk Panggung --}}
             <div class="pointer-events-none absolute -inset-x-2 top-0 bottom-[8%] flex items-start justify-center z-10 sunda-gapura-masuk">
                 <img
                     src="{{ $asetSunda['gapura'] }}"
@@ -56,7 +50,6 @@
                 >
             </div>
 
-            {{-- Z-3: Ronce Melati Kiri & Kanan Turun Dari Lengkungan Gapura Lalu Bergoyang Organik --}}
             <svg aria-hidden="true" viewBox="0 0 80 240" class="pointer-events-none absolute top-[10%] left-4 w-11 z-20 sunda-melati-kiri">
                 <path d="M22 0 C20 65 26 140 20 215" stroke="#E7C87D" stroke-width="1.2" fill="none"/>
                 <path d="M48 0 C52 55 44 120 48 180" stroke="#E7C87D" stroke-width="1" fill="none"/>
@@ -76,7 +69,6 @@
                 <path d="M16 212 L20 232 L24 212 Z" fill="#C59B43"/>
             </svg>
 
-            {{-- Partikel Melati & Burung Bawaan + Kanvas 60fps Kupu-Kupu Emas & Kelopak Hidup --}}
             @include('komponen-undangan.lapisan-motion', ['efekMotion' => 'melati-burung', 'konteks' => 'utama'])
             <canvas
                 aria-hidden="true"
@@ -93,16 +85,13 @@
                 class="pointer-events-none absolute inset-0 z-20 h-full w-full"
             ></canvas>
 
-            {{-- Z-5: Bingkai Ukiran Emas Priangan + Mahkota Siger & Anggrek Bulan Mekar Di Tengah --}}
             <div class="absolute inset-x-5 top-[15%] bottom-[20%] z-30 flex items-center justify-center">
                 <div class="relative w-full max-w-[298px] max-h-full aspect-[780/1043] flex items-center justify-center sunda-bingkai-mekar">
-                    {{-- Lapisan Beludru Marun Halus di Dalam Oval agar Tipografi Emas-Putih Sangat Kontras --}}
                     <div
                         aria-hidden="true"
                         class="absolute inset-x-[14%] inset-y-[10%] rounded-[50%] bg-gradient-to-b from-[#3A1212]/88 via-[#4B1919]/82 to-[#2E0E0E]/92 backdrop-blur-[2px] shadow-[inset_0_0_42px_rgba(231,200,125,0.28),0_20px_50px_rgba(20,5,5,0.55)]"
                     ></div>
 
-                    {{-- Bingkai Emas Priangan Transparan --}}
                     <img
                         src="{{ $asetSunda['bingkaiPriangan'] }}"
                         alt=""
@@ -111,7 +100,6 @@
                         class="pointer-events-none absolute inset-0 w-full h-full object-contain z-10 drop-shadow-[0_12px_28px_rgba(26,7,7,0.55)]"
                     >
 
-                    {{-- Mahkota Siger Sunda & Anggrek Bulan Di Puncak Bingkai --}}
                     <img
                         src="{{ $asetSunda['siger'] }}"
                         alt=""
@@ -119,7 +107,6 @@
                         class="pointer-events-none absolute -top-9 left-1/2 -translate-x-1/2 w-24 sm:w-28 z-20 drop-shadow-[0_8px_18px_rgba(26,7,7,0.6)] sunda-siger-mahkota"
                     >
 
-                    {{-- Tipografi Mempelai Bertahap Di Dalam Bingkai Emas --}}
                     <div class="relative z-20 px-9 pt-7 pb-5 text-center text-white flex flex-col items-center justify-center space-y-1.5">
                         <div class="sunda-teks-1 space-y-0.5">
                             <p class="text-[9.5px] font-bold uppercase tracking-[0.34em] text-[#F3E5AB]">
@@ -149,7 +136,6 @@
                             </p>
                         </div>
 
-                        {{-- Gelombang Mega Mendung Emas + Indikator Gulir --}}
                         <div class="sunda-teks-4 pt-2 flex flex-col items-center gap-1.5" aria-hidden="true">
                             <svg viewBox="0 0 360 44" class="w-28 opacity-85 animasi-awan">
                                 <path d="M10 34 C35 12 72 12 96 26 C115 8 156 6 180 22 C204 6 245 8 264 26 C288 12 325 12 350 34" fill="none" stroke="#E7C87D" stroke-width="2.4" stroke-linecap="round"/>
@@ -162,7 +148,6 @@
                 </div>
             </div>
 
-            {{-- Z-6: Hamparan Bunga Kamelia Marun, Anggrek Bulan & Melati Foreground Bawah --}}
             <img
                 src="{{ $asetSunda['bungaDepan'] }}"
                 alt=""
@@ -171,7 +156,6 @@
                 class="pointer-events-none absolute -bottom-1 inset-x-0 w-full z-40 drop-shadow-[0_-10px_24px_rgba(32,10,10,0.45)] sunda-bunga-masuk"
             >
 
-            {{-- Z-7: Sepasang Sayap Gerbang Ukiran Kujang & Mega Mendung Menyapu Terbuka Melewati Kamera --}}
             <img
                 src="{{ $asetSunda['tiraiKujang'] }}"
                 alt=""
@@ -188,7 +172,6 @@
             >
         </div>
 
-        {{-- LAPISAN VIDEO MOTION HD SUNDA SIGER HERITAGE (24s @ 1.2x = ~20s: 00:00 GERBANG KUJANG -> 00:08 RUMAH PANGGUNG -> 00:20.4 BINGKAI SIGER) --}}
         @if ($pakaiVideoHeroSunda)
             <video
                 x-ref="heroVideo"
@@ -209,7 +192,6 @@
                 class="absolute inset-0 z-10 w-full h-full object-cover object-center bg-[#3B1414] pointer-events-none select-none"
             ></video>
 
-            {{-- OVERLAY TIPOGRAFI MEMPELAI — MUNCUL SINKRON TEPAT DI DALAM BINGKAI OVAL MARUN-EMAS VIDEO (DETIK 20.4 / ~17s NYATA) --}}
             <div
                 x-show="!videoHeroGagal"
                 class="absolute inset-x-[18%] top-[18%] bottom-[38%] z-20 flex flex-col items-center justify-center text-center px-3 sunda-video-teks"
@@ -252,7 +234,6 @@
             </div>
         @endif
 
-        {{-- Tombol Putar Ulang Animasi Pembuka Sinema (Halus di Pojok Kiri Bawah) --}}
         <button
             type="button"
             x-show="undanganTerbuka && ({{ $pakaiVideoHeroSunda ? 'videoHeroSelesai' : 'cinema25dSelesai' }})"
@@ -269,7 +250,6 @@
             </svg>
         </button>
 
-        {{-- Gradasi Halus Penyatu Tepi Bawah Hero Ke Seksi Pembuka Marun --}}
         <div
             aria-hidden="true"
             class="pointer-events-none absolute inset-x-0 bottom-0 h-14 z-40"
@@ -278,13 +258,11 @@
     </div>
 </section>
 
-{{-- SEKSI 3: PRELUDE PRIANGAN, FOTO PEMBUKA, MONOGRAM BERTEMU & KUTIPAN AYAT --}}
 @if ($undangan->fiturAktif('ayat_pembuka'))
 <section
     data-section-pembuka="priangan"
     class="relative bg-gradient-to-b from-[#5A1E1E] via-[#4A1717] to-[#3B1414] shadow-[0_-2px_0_0_#5A1E1E] text-[#FAF4E8] px-5 pt-11 pb-14 overflow-hidden"
 >
-    {{-- Siluet Halus Gapura & Pendar Hangat Latar Beludru Marun --}}
     <img
         src="{{ $asetSunda['gapura'] }}"
         alt=""
@@ -300,7 +278,6 @@
     ></div>
 
     <div class="relative z-10 max-w-md mx-auto text-center space-y-7">
-        {{-- Foto Pembuka Berbingkai Oval Filigree Emas Ganda (Tersembunyi pada Mode Tanpa Foto) --}}
         @if ($urlFotoPembuka)
             <div data-gsap="potret" class="relative mx-auto w-56 sm:w-60">
                 <span aria-hidden="true" class="pointer-events-none absolute -inset-2 rounded-[999px] border border-[#E7C87D]/30"></span>
@@ -318,7 +295,6 @@
             </div>
         @endif
 
-        {{-- Monogram Pasangan Bertemu Kiri <-> Kanan dengan Garis Emas --}}
         <div class="flex items-center justify-center gap-4 px-4">
             <span data-gsap="garis" aria-hidden="true" class="h-px flex-1 max-w-[54px] bg-gradient-to-r from-transparent to-[#E7C87D]/65"></span>
             <div class="grid grid-cols-3 items-center gap-2 min-w-[140px]">
@@ -333,17 +309,14 @@
             <span data-gsap="garis" aria-hidden="true" class="h-px flex-1 max-w-[54px] bg-gradient-to-l from-transparent to-[#E7C87D]/65"></span>
         </div>
 
-        {{-- Petuah / Kutipan Ayat Bergaya Editorial Beludru-Emas Menyatu (Animasi Rinci Per Komponen) --}}
         @if ($undangan->kutipan_ayat)
             <div class="pt-4">
                 <blockquote class="relative rounded-[1.75rem] bg-gradient-to-b from-[#3B1414]/88 via-[#441717]/78 to-[#310F0F]/92 backdrop-blur-sm border border-[#E7C87D]/45 px-6 sm:px-7 pt-9 pb-7 shadow-[0_20px_46px_-14px_rgba(14,4,4,0.7),inset_0_1px_0_rgba(243,229,171,0.22)] kartu-3d">
-                    {{-- Aksen Sudut Halus Emas --}}
                     <span aria-hidden="true" class="pointer-events-none absolute top-2.5 left-2.5 h-3.5 w-3.5 border-t border-l border-[#E7C87D]/65 rounded-tl-md"></span>
                     <span aria-hidden="true" class="pointer-events-none absolute top-2.5 right-2.5 h-3.5 w-3.5 border-t border-r border-[#E7C87D]/65 rounded-tr-md"></span>
                     <span aria-hidden="true" class="pointer-events-none absolute bottom-2.5 left-2.5 h-3.5 w-3.5 border-b border-l border-[#E7C87D]/65 rounded-bl-md"></span>
                     <span aria-hidden="true" class="pointer-events-none absolute bottom-2.5 right-2.5 h-3.5 w-3.5 border-b border-r border-[#E7C87D]/65 rounded-br-md"></span>
 
-                    {{-- Mahkota Siger Bertengger Anggun di Tepi Atas Bingkai Kutipan --}}
                     <div data-gsap="turun" class="absolute -top-6 inset-x-0 mx-auto w-fit rounded-full bg-[#4A1717] border border-[#E7C87D]/60 px-3 py-1.5 shadow-[0_8px_18px_rgba(16,4,4,0.65)]">
                         <img
                             src="{{ $asetSunda['siger'] }}"

@@ -29,7 +29,6 @@
         <p class="text-xs text-charcoal/60 mt-0.5">Pantau ucapan tamu dari seluruh undangan dan bersihkan komentar spam atau tidak pantas.</p>
     </div>
 
-    {{-- Kotak Filter Data --}}
     <form action="{{ route('admin.buku-tamu.index') }}" method="GET" class="rounded-xl border border-dashed border-sage/50 bg-ivory/50 p-4 mb-5">
         <div class="flex items-center gap-1.5 text-xs font-bold text-sage mb-3">
             <svg class="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -74,7 +73,7 @@
     </form>
 
     <div class="w-full overflow-x-auto">
-    <table data-datatable data-page-length="10" data-empty-message="Belum ada ucapan tamu atau RSVP yang cocok dengan filter." class="w-full text-sm">
+    <table data-datatable data-server-paginated="{{ $daftarUcapan->hasPages() ? 'true' : 'false' }}" data-page-length="10" data-empty-message="Belum ada ucapan tamu atau RSVP yang cocok dengan filter." class="w-full text-sm">
         <thead>
             <tr class="border-b border-champagne/20 text-left text-xs uppercase text-charcoal/60">
                 <th data-no-sort class="py-3 dt-center text-center">Aksi</th>
@@ -166,6 +165,11 @@
         </tbody>
     </table>
     </div>
+    @if (method_exists($daftarUcapan, 'hasPages') && $daftarUcapan->hasPages())
+        <div class="mt-4 pt-4 border-t border-champagne/20">
+            {{ $daftarUcapan->links() }}
+        </div>
+    @endif
 </div>
 </div>
 @endsection

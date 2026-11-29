@@ -1,4 +1,3 @@
-{{-- SEKSI 3: ASYMMETRIC MAGAZINE DOSSIER SPREADS (01 / WHITE SHEET GROOM & 02 / OBSIDIAN NOIR BRIDE) --}}
 <section id="ed-bab-02" data-layout-mempelai="editorial" class="relative bg-[#FAF9F6] px-5 pb-14 pt-4 overflow-x-clip">
     <div class="max-w-md mx-auto space-y-9">
         <div data-masthead-lengket
@@ -13,7 +12,6 @@
             </p>
         @endif
 
-        {{-- 01 / THE GROOM — GALLERY IVORY SHEET --}}
         <article class="relative bg-white border border-[#18181B] p-5 ed-bayangan-tajam kartu-3d space-y-4">
             <div data-gsap="turun" class="flex items-center justify-between border-b border-[#18181B]/15 pb-2.5">
                 <div class="flex items-baseline gap-2.5">
@@ -68,7 +66,6 @@
             </div>
         </article>
 
-        {{-- 02 / THE BRIDE — INVERTED OBSIDIAN NOIR SPREAD --}}
         <article
             class="relative bg-[#141417] text-[#FAF9F6] border border-[#18181B] p-5 shadow-[-6px_6px_0_0_#71717A] kartu-3d space-y-4">
             <div data-gsap="turun" class="flex items-center justify-between border-b border-white/15 pb-2.5">
@@ -126,7 +123,6 @@
     </div>
 </section>
 
-{{-- SEKSI 4A: 35MM FILMSTRIP CONTACT-SHEET SLIDESHOW (TERSEMBUNYI SAAT MODE TANPA FOTO) --}}
 @if ($fotoGaleriSlideshow->isNotEmpty())
     <div data-slideshow-editorial data-gsap="potret" x-data="{
         slideAktif: 0,
@@ -144,7 +140,6 @@
         }
     }"
         class="relative w-full bg-[#0B0B0E] border-t border-[#18181B] select-none overflow-hidden">
-        {{-- Lubang Sprocket Film 35mm Atas --}}
         <div aria-hidden="true"
             class="px-3 py-1.5 bg-[#09090B] border-b border-white/15 flex items-center justify-between gap-2">
             @for ($s = 0; $s < 12; $s++)
@@ -169,7 +164,6 @@
                 style="background: linear-gradient(180deg, rgba(11,11,14,0.45) 0%, rgba(11,11,14,0.04) 30%, rgba(17,17,20,0.22) 66%, #18181B 100%);">
             </div>
 
-            {{-- Telemetri Frame Film & Kontrol Geser Manual --}}
             <div
                 class="absolute inset-x-4 top-3 z-20 flex items-center justify-between ed-mono text-[9px] uppercase tracking-[0.24em] text-white/85">
                 <span class="bg-black/65 backdrop-blur-xs border border-white/25 px-2.5 py-1">
@@ -188,7 +182,6 @@
             </div>
         </div>
 
-        {{-- Lubang Sprocket Film 35mm Bawah --}}
         <div aria-hidden="true"
             class="px-3 py-1.5 bg-[#09090B] border-y border-white/15 flex items-center justify-between gap-2">
             @for ($s = 0; $s < 12; $s++)
@@ -198,7 +191,6 @@
     </div>
 @endif
 
-{{-- SEKSI 4B: MECHANICAL SPLIT-FLAP ARCHITECTURAL COUNTDOWN --}}
 @if ($undangan->fiturAktif('hitung_mundur') && $isoTarget)
     <section id="ed-bab-03" data-layout-countdown="editorial" x-data="{
         targetMs: new Date(@js($isoTarget)).getTime(),
@@ -239,12 +231,10 @@
                 @endif
             </div>
 
-            {{-- Kotak Split-Flap Mekanis Arsitektural --}}
             <div class="grid grid-cols-4 gap-2.5 text-center">
                 @foreach (['hari' => 'DAYS', 'jam' => 'HRS', 'menit' => 'MIN', 'detik' => 'SEC'] as $var => $label)
                     <div data-gsap="mekar" data-gsap-delay="{{ number_format($loop->index * 0.06, 2, '.', '') }}"
                         class="relative bg-[#0D0D10] border border-white/30 pt-3.5 pb-3 px-1 shadow-[4px_4px_0_0_rgba(255,255,255,0.14)]">
-                        {{-- Garis Belah Tengah Split-Flap --}}
                         <span aria-hidden="true"
                             class="pointer-events-none absolute inset-x-0 top-[44%] h-px bg-white/15"></span>
                         <div class="relative z-10 ed-serif text-3xl sm:text-4xl text-white leading-none tabular-nums"
@@ -269,7 +259,6 @@
     </section>
 @endif
 
-{{-- SEKSI 5: DIE-CUT PERFORATED EXHIBITION / BOARDING-PASS EVENT TICKETS --}}
 @if ($undangan->fiturAktif('acara') && $undangan->daftarAcara->isNotEmpty())
     <section id="ed-bab-04" data-layout-acara="editorial"
         class="relative bg-[#FAF9F6] px-5 pt-4 pb-14 overflow-x-clip">
@@ -282,7 +271,6 @@
 
             @foreach ($undangan->daftarAcara as $idx => $acara)
                 <article class="relative bg-white border border-[#18181B] text-left ed-bayangan-tajam kartu-3d">
-                    {{-- Header Tiket Hitam --}}
                     <div data-gsap="turun"
                         class="bg-[#18181B] text-white px-5 py-3 flex items-center justify-between ed-mono text-[9.5px] font-bold uppercase tracking-[0.24em]">
                         <span class="inline-flex items-center gap-2">
@@ -292,7 +280,6 @@
                         <span>{{ $acara->tanggal_acara->format('d.m.Y') }}</span>
                     </div>
 
-                    {{-- Bagian Atas Tiket: Judul & Jadwal --}}
                     <div class="px-5 pt-5 pb-4 space-y-3">
                         <div class="flex items-start justify-between gap-3">
                             <h3 data-gsap="mekar" data-gsap-delay="0.05"
@@ -325,7 +312,6 @@
                         </div>
                     </div>
 
-                    {{-- Garis Sobekan Tiket + Lekukan Setengah Lingkaran Kiri & Kanan --}}
                     <div class="relative py-1 flex items-center" aria-hidden="true">
                         <span
                             class="absolute -left-[9px] h-4 w-4 rounded-full bg-[#FAF9F6] border-r border-[#18181B]"></span>
@@ -334,7 +320,6 @@
                             class="absolute -right-[9px] h-4 w-4 rounded-full bg-[#FAF9F6] border-l border-[#18181B]"></span>
                     </div>
 
-                    {{-- Bagian Bawah Tiket: Lokasi + Barcode + Peta --}}
                     <div class="px-5 pt-3.5 pb-5 space-y-4">
                         <div class="flex items-start justify-between gap-3">
                             <div class="space-y-1 min-w-0">
@@ -372,7 +357,6 @@
     </section>
 @endif
 
-{{-- SEKSI 6: PANTONE-STYLE DRESS CODE SWATCHES & LIVE BROADCAST --}}
 @if ($adaDressCode || (!empty($live['aktif']) && !empty($live['link'])))
     <section class="relative bg-[#FAF9F6] px-5 pb-10 space-y-6 overflow-hidden">
         @if ($adaDressCode)
@@ -429,7 +413,6 @@
     </section>
 @endif
 
-{{-- SEKSI 7: 03 / STORYLINE — HORIZONTAL DRAG & SWIPE MAGAZINE LOOKBOOK SPREAD --}}
 @if ($undangan->fiturAktif('cerita_cinta') && !empty($ceritaList))
     <section id="ed-bab-05" data-layout-cerita="editorial" x-data="{
         babAktifLokal: 0,
@@ -485,7 +468,6 @@
                 </div>
             </div>
 
-            {{-- Baris Indeks Bab + Jalur Horizontal Lookbook (Default) --}}
             <div x-show="!semuaBabCerita" class="space-y-3.5">
                 @if (count($ceritaList) > 1)
                     <div class="flex items-stretch border border-[#18181B] bg-[#18181B] overflow-x-auto no-scrollbar">
@@ -568,7 +550,6 @@
                 @endif
             </div>
 
-            {{-- Mode Lihat Semua (Vertikal Penuh) --}}
             <div x-show="semuaBabCerita" x-cloak x-transition.opacity.duration.250ms
                 class="bg-white border border-[#18181B] ed-bayangan-tajam divide-y divide-[#18181B]/20">
                 @foreach ($ceritaList as $idx => $cerita)
@@ -614,7 +595,6 @@
     </section>
 @endif
 
-{{-- SEKSI 8: 04 / PORTRAITS — HORIZONTAL EXHIBITION LOOKBOOK + CONTACT SHEET TOGGLE --}}
 @if (!$tanpaFoto && $undangan->fiturAktif('galeri') && $undangan->daftarGaleri->isNotEmpty())
     <section id="ed-bab-06" data-layout-galeri="editorial" x-data="{
         modeContactSheet: false,
@@ -663,7 +643,6 @@
                 </div>
             </div>
 
-            {{-- Mode Default: Horizontal Exhibition Lookbook Strip --}}
             <div x-show="!modeContactSheet" class="space-y-4">
                 <div x-ref="jalurGaleriEditorial" data-horizontal-editorial data-lookbook-galeri="editorial"
                     @scroll.passive="sinkronLookbook()"
@@ -722,7 +701,6 @@
                 @endif
             </div>
 
-            {{-- Mode Contact Sheet 12-Kolom (Bebas data-gsap tersembunyi & tirai langsung terbuka agar tampil instan) --}}
             <div x-show="modeContactSheet" x-cloak x-transition.opacity.duration.250ms
                 class="grid grid-cols-12 items-stretch gap-3">
                 @foreach ($undangan->daftarGaleri as $galeri)

@@ -4,17 +4,14 @@
     $dashboardAktifSidebar = in_array($halamanAktif, ['dashboard', 'undangan', 'beranda'], true);
 @endphp
 
-{{-- Sidebar Mengambang Ramping Desktop (Identik dengan Studio Workspace Sidebar) --}}
 <aside aria-label="Navigasi Dashboard Client" data-client-sidebar
     class="hidden md:flex md:flex-col w-[74px] shrink-0 h-[calc(100vh-1.5rem)] sticky top-3 my-3 ml-3 rounded-3xl bg-gradient-to-b from-[#2A3E35] to-[#203029] text-ivory py-4 ring-1 ring-white/10 items-center justify-between select-none z-30 shadow-[0_14px_34px_-12px_rgba(16,28,22,0.38)]">
-    {{-- Logo --}}
     <a href="{{ route('beranda') }}" title="Beranda SesiTemu"
         class="flex items-center justify-center w-full px-2 py-0.5 hover:scale-105 transition">
         <img src="{{ asset('logo/logo-gelap.webp') }}" alt="Logo SesiTemu"
             class="w-14 max-h-14 object-contain drop-shadow-xs" />
     </a>
 
-    {{-- Menu Utama --}}
     <nav aria-label="Menu Dashboard Client" class="flex flex-col items-center gap-3 w-full px-2">
         <a href="{{ route('dashboard.index') }}" data-client-sidebar-menu="dashboard" title="Undangan Saya"
             class="group flex flex-col items-center gap-1 transition {{ $dashboardAktifSidebar ? 'text-white font-semibold' : 'text-ivory/65 hover:text-white font-medium' }}">
@@ -78,7 +75,6 @@
         @endif
     </nav>
 
-    {{-- Bawah: Keluar --}}
     <form action="{{ route('keluar') }}" method="POST" data-swal-confirm="Yakin ingin keluar dari akun SesiTemu Anda?"
         data-swal-title="Keluar dari Akun" data-swal-confirm-button="Ya, Keluar" data-swal-confirm-color="#DC2626"
         data-swal-loading-title="Keluar dari Akun..." data-swal-loading-text="Sedang mengakhiri sesi akun Anda...">

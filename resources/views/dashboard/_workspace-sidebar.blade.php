@@ -2,12 +2,16 @@
     $menuAktif = $menuAktif ?? 'undangan';
     $menuTamuRsvpTerkunci = !$undangan->sudahAktifPublik();
     $urlAktivasiTerkunci = route('dashboard.undangan.kelola', [$undangan, 'tab' => 'aktivasi']);
-    $jumlahTamuRail = $undangan->relationLoaded('daftarTamu')
-        ? $undangan->daftarTamu->count()
-        : $undangan->daftarTamu()->count();
-    $jumlahRsvpRail = $undangan->relationLoaded('bukuTamu')
-        ? $undangan->bukuTamu->count()
-        : $undangan->bukuTamu()->count();
+    $jumlahTamuRail = $undangan->daftar_tamu_count !== null
+        ? (int) $undangan->daftar_tamu_count
+        : ($undangan->relationLoaded('daftarTamu')
+            ? $undangan->daftarTamu->count()
+            : $undangan->daftarTamu()->count());
+    $jumlahRsvpRail = $undangan->buku_tamu_count !== null
+        ? (int) $undangan->buku_tamu_count
+        : ($undangan->relationLoaded('bukuTamu')
+            ? $undangan->bukuTamu->count()
+            : $undangan->bukuTamu()->count());
     $urlKembaliRail = auth()->user()->adalahAdmin() ? route('admin.undangan.index') : route('dashboard.index');
     $labelKembaliRail = auth()->user()->adalahAdmin() ? 'Admin' : 'Dashboard';
     $menuTamuRsvp = [
@@ -28,17 +32,14 @@
     ];
 @endphp
 
-{{-- Sidebar Mengambang Ramping Desktop --}}
 <aside aria-label="Navigasi Ruang Kerja Undangan" data-workspace-sidebar
     class="hidden lg:flex lg:flex-col w-[74px] shrink-0 h-[calc(100vh-1.5rem)] sticky top-3 my-3 ml-3 rounded-3xl bg-gradient-to-b from-[#2A3E35] to-[#203029] text-ivory py-4 ring-1 ring-white/10 items-center justify-between select-none z-30 shadow-[0_14px_34px_-12px_rgba(16,28,22,0.38)]">
-    {{-- Logo --}}
     <a href="{{ route('beranda') }}" title="Beranda SesiTemu"
         class="flex items-center justify-center w-full px-2 py-0.5 hover:scale-105 transition">
         <img src="{{ asset('logo/logo-gelap.webp') }}" alt="Logo SesiTemu"
             class="w-14 max-h-14 object-contain drop-shadow-xs" />
     </a>
 
-    {{-- Menu Utama --}}
     <nav aria-label="Menu Ruang Kerja" class="flex flex-col items-center gap-3 w-full px-2">
         <a href="{{ $urlKembaliRail }}" title="Kembali ke {{ $labelKembaliRail }}"
             class="group flex flex-col items-center gap-1 text-ivory/60 hover:text-white transition">
@@ -120,7 +121,6 @@
         @endforeach
     </nav>
 
-    {{-- Bawah: Keluar --}}
     <form action="{{ route('keluar') }}" method="POST" data-swal-confirm="Yakin ingin keluar dari akun SesiTemu Anda?"
         data-swal-title="Keluar dari Akun" data-swal-confirm-button="Ya, Keluar" data-swal-confirm-color="#DC2626"
         data-swal-loading-title="Keluar dari Akun..." data-swal-loading-text="Sedang mengakhiri sesi akun Anda...">
@@ -141,7 +141,6 @@
     </form>
 </aside>
 
-{{-- Navigasi Bottom Bar Ruang Kerja (Mobile & Tablet < lg) --}}
 <nav aria-label="Navigasi Ruang Kerja Mobile" data-client-bottom-nav
     class="lg:hidden fixed bottom-0 inset-x-0 z-40 rounded-t-2xl bg-white/96 backdrop-blur-lg border-t border-champagne/25 shadow-[0_-10px_30px_-12px_rgba(31,41,55,0.14)] pb-[env(safe-area-inset-bottom)]">
     <div class="max-w-lg mx-auto grid grid-cols-4 h-[66px] px-2 items-center">

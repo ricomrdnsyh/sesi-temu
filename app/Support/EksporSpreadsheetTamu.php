@@ -11,61 +11,100 @@ use ZipArchive;
 
 class EksporSpreadsheetTamu
 {
+    private const MAKS_DETAIL_GALAT = 50;
+
     /**
-     * Mem-parsing file CSV daftar tamu dengan deteksi otomatis pemisah (koma, titik koma, tab),
-     * dukungan UTF-8 BOM, dan deteksi otomatis baris header.
+     * Mem-parsing file CSV daftar tamu langsung dari path berkas secara streaming (hemat RAM).
      *
-     * @return list<array{nama_tamu: string, nomor_wa: ?string}>
+     * @return array{
+     *     valid: list<array{baris: int, nama_tamu: string, nomor_wa: ?string, kategori: ?string}>,
+     *     gagal: list<array{baris: int, alasan: string}>,
+     *     total_gagal: int
+     * }
      */
-    public static function bacaCsvTamu(string $kontenMentah, int $maksBaris = 500): array
+    public static function bacaCsvTamuDariFile(string $realPath, int $maksBaris = 500): array
     {
-        return array_map(
-            static fn (array $item): array => [
-                'nama_tamu' => $item['nama_tamu'],
-                'nomor_wa' => $item['nomor_wa'],
-            ],
-            self::bacaCsvTamuDenganLaporan($kontenMentah, $maksBaris)['valid']
-        );
+        $handle = @fopen($realPath, 'rb');
+        if ($handle === false) {
+            return ['valid' => [], 'gagal' => [], 'total_gagal' => 0];
+        }
+
+        try {
+            return self::bacaCsvDariStream($handle, $maksBaris);
+        } finally {
+            fclose($handle);
+        }
     }
 
     /**
-     * Mem-parsing file CSV daftar tamu sekaligus memisahkan baris valid dan baris gagal
+     * Mem-parsing string CSV daftar tamu sekaligus memisahkan baris valid dan baris gagal
      * (Nama Tamu wajib terisi; Nomor WhatsApp & Kategori opsional, namun jika Nomor WhatsApp diisi formatnya harus valid).
      *
      * @return array{
      *     valid: list<array{baris: int, nama_tamu: string, nomor_wa: ?string, kategori: ?string}>,
-     *     gagal: list<array{baris: int, alasan: string}>
+     *     gagal: list<array{baris: int, alasan: string}>,
+     *     total_gagal: int
      * }
      */
     public static function bacaCsvTamuDenganLaporan(string $kontenMentah, int $maksBaris = 500): array
     {
-        $konten = preg_replace('/^\xEF\xBB\xBF/', '', $kontenMentah) ?? $kontenMentah;
-        $konten = str_replace(["\r\n", "\r"], "\n", $konten);
-
-        if (trim($konten) === '') {
-            return ['valid' => [], 'gagal' => []];
+        $stream = fopen('php://temp', 'r+b');
+        if ($stream === false) {
+            return ['valid' => [], 'gagal' => [], 'total_gagal' => 0];
         }
 
+        try {
+            fwrite($stream, $kontenMentah);
+            rewind($stream);
+
+            return self::bacaCsvDariStream($stream, $maksBaris);
+        } finally {
+            fclose($stream);
+        }
+    }
+
+    /**
+     * @param  resource  $stream
+     * @return array{
+     *     valid: list<array{baris: int, nama_tamu: string, nomor_wa: ?string, kategori: ?string}>,
+     *     gagal: list<array{baris: int, alasan: string}>,
+     *     total_gagal: int
+     * }
+     */
+    private static function bacaCsvDariStream($stream, int $maksBaris): array
+    {
+        // Lewati UTF-8 BOM jika ada di awal stream
+        $bom = fread($stream, 3);
+        if ($bom !== "\xEF\xBB\xBF") {
+            rewind($stream);
+        }
+
+        $posisiData = ftell($stream) ?: 0;
         $barisContoh = '';
-        foreach (explode("\n", $konten) as $calon) {
-            if (trim($calon) !== '') {
-                $barisContoh = $calon;
+        while (($baris = fgets($stream)) !== false) {
+            if (trim($baris) !== '') {
+                $barisContoh = $baris;
                 break;
             }
         }
 
-        $pemisah = self::deteksiPemisahCsv($barisContoh);
-
-        $stream = fopen('php://temp', 'r+');
-        if ($stream === false) {
-            return ['valid' => [], 'gagal' => []];
+        if ($barisContoh === '') {
+            return ['valid' => [], 'gagal' => [], 'total_gagal' => 0];
         }
 
-        fwrite($stream, $konten);
-        rewind($stream);
+        $pemisah = self::deteksiPemisahCsv($barisContoh);
+        fseek($stream, $posisiData);
 
-        $barisAktif = [];
+        $indeksNama = 0;
+        $indeksWa = 1;
+        $indeksKategori = 2;
+        $barisPertamaSudahDicek = false;
+
+        $valid = [];
+        $gagal = [];
+        $totalGagal = 0;
         $nomorBaris = 0;
+
         while (($kolom = fgetcsv($stream, 0, $pemisah, '"', '\\')) !== false) {
             $nomorBaris++;
             $kosongMurni = $kolom === [null]
@@ -75,37 +114,19 @@ class EksporSpreadsheetTamu
                 continue;
             }
 
-            $barisAktif[] = [
-                'baris' => $nomorBaris,
-                'kolom' => array_map(static fn ($sel): string => trim((string) $sel), $kolom),
-            ];
-        }
+            $row = array_map(static fn ($sel): string => trim((string) $sel), $kolom);
 
-        fclose($stream);
+            if (! $barisPertamaSudahDicek) {
+                $barisPertamaSudahDicek = true;
+                $headerInfo = self::analisisHeaderCsv($row);
+                if ($headerInfo['adalah_header']) {
+                    $indeksNama = $headerInfo['indeks_nama'];
+                    $indeksWa = $headerInfo['indeks_wa'];
+                    $indeksKategori = $headerInfo['indeks_kategori'];
+                    continue;
+                }
+            }
 
-        if ($barisAktif === []) {
-            return ['valid' => [], 'gagal' => []];
-        }
-
-        $indeksNama = 0;
-        $indeksWa = 1;
-        $indeksKategori = 2;
-        $mulaiBaris = 0;
-
-        $headerInfo = self::analisisHeaderCsv($barisAktif[0]['kolom']);
-        if ($headerInfo['adalah_header']) {
-            $indeksNama = $headerInfo['indeks_nama'];
-            $indeksWa = $headerInfo['indeks_wa'];
-            $indeksKategori = $headerInfo['indeks_kategori'];
-            $mulaiBaris = 1;
-        }
-
-        $valid = [];
-        $gagal = [];
-        $total = count($barisAktif);
-        for ($i = $mulaiBaris; $i < $total; $i++) {
-            $noBaris = $barisAktif[$i]['baris'];
-            $row = $barisAktif[$i]['kolom'];
             $nama = trim((string) ($row[$indeksNama] ?? ''));
             $nomorMentah = $indeksWa !== null ? trim((string) ($row[$indeksWa] ?? '')) : '';
             if ($nomorMentah === '-' || $nomorMentah === '—') {
@@ -117,10 +138,13 @@ class EksporSpreadsheetTamu
             }
 
             if ($nama === '') {
-                $gagal[] = [
-                    'baris' => $noBaris,
-                    'alasan' => "Baris {$noBaris}: Nama tamu kosong.",
-                ];
+                $totalGagal++;
+                if (count($gagal) < self::MAKS_DETAIL_GALAT) {
+                    $gagal[] = [
+                        'baris' => $nomorBaris,
+                        'alasan' => "Baris {$nomorBaris}: Nama tamu kosong.",
+                    ];
+                }
                 continue;
             }
 
@@ -132,24 +156,30 @@ class EksporSpreadsheetTamu
                     : null;
 
                 if ($nomorNormal === null) {
-                    $gagal[] = [
-                        'baris' => $noBaris,
-                        'alasan' => "Baris {$noBaris}: Format Nomor WhatsApp \"{$nomorMentah}\" tidak valid (\"{$nama}\").",
-                    ];
+                    $totalGagal++;
+                    if (count($gagal) < self::MAKS_DETAIL_GALAT) {
+                        $gagal[] = [
+                            'baris' => $nomorBaris,
+                            'alasan' => "Baris {$nomorBaris}: Format Nomor WhatsApp \"{$nomorMentah}\" tidak valid (\"{$nama}\").",
+                        ];
+                    }
                     continue;
                 }
             }
 
             if (count($valid) >= $maksBaris) {
-                $gagal[] = [
-                    'baris' => $noBaris,
-                    'alasan' => "Baris {$noBaris}: Melebihi batas maksimal {$maksBaris} tamu per impor CSV (\"{$nama}\").",
-                ];
+                $totalGagal++;
+                if (count($gagal) < self::MAKS_DETAIL_GALAT) {
+                    $gagal[] = [
+                        'baris' => $nomorBaris,
+                        'alasan' => "Baris {$nomorBaris}: Melebihi batas maksimal {$maksBaris} tamu per impor CSV (\"{$nama}\").",
+                    ];
+                }
                 continue;
             }
 
             $valid[] = [
-                'baris' => $noBaris,
+                'baris' => $nomorBaris,
                 'nama_tamu' => Str::limit($nama, 120, ''),
                 'nomor_wa' => $nomorNormal,
                 'kategori' => $kategoriMentah !== '' ? Str::limit($kategoriMentah, 60, '') : null,
@@ -159,6 +189,7 @@ class EksporSpreadsheetTamu
         return [
             'valid' => $valid,
             'gagal' => $gagal,
+            'total_gagal' => $totalGagal,
         ];
     }
 
@@ -194,13 +225,19 @@ class EksporSpreadsheetTamu
             return '';
         }
 
-        // Biarkan nomor telepon format +62... tetap bersih
-        if (preg_match('/^\+\d[\d\s-]*$/', $nilai) === 1) {
+        // Biarkan nomor telepon murni angka berawalan + (mis. +628123456789) tanpa tanda hubung aritmetika
+        if (preg_match('/^\+\d+$/', $nilai) === 1) {
             return $nilai;
         }
 
         $awal = $nilai[0];
-        if (in_array($awal, ['=', '+', '-', '@', "\t", "\r"], true)) {
+        $tanpaSpasiAwal = ltrim($nilai, " \t\r\n");
+        $karakterAktif = $tanpaSpasiAwal !== '' ? $tanpaSpasiAwal[0] : '';
+
+        if (
+            in_array($awal, ['=', '+', '-', '@', '|', "\t", "\r", "\n"], true)
+            || in_array($karakterAktif, ['=', '+', '-', '@', '|'], true)
+        ) {
             return "'".$nilai;
         }
 
@@ -208,17 +245,18 @@ class EksporSpreadsheetTamu
     }
 
     /**
-     * Membuat file Excel (.xlsx) OOXML valid lengkap dengan header bergaya SesiTemu,
-     * freeze pane baris header, auto-filter, lebar kolom, dan format teks aman untuk nomor WA.
+     * Membuat file Excel (.xlsx) OOXML valid secara streaming ke file sementara di disk
+     * agar pemakaian memori tetap konstan meski puluhan ribu baris.
+     * Pemanggil bertanggung jawab menghapus berkas sementara setelah dikirim (mis. deleteFileAfterSend).
      *
      * @param  list<string>  $headers
-     * @param  list<list<int|string>>  $rows
+     * @param  iterable<int, list<int|string>>  $rows
      * @param  list<int|float>  $lebarKolom
      * @param  list<int>  $kolomTeks  Indeks kolom (0-based) yang dipaksa berformat teks (@)
      */
-    public static function buatXlsx(
+    public static function buatFileXlsxSementara(
         array $headers,
-        array $rows,
+        iterable $rows,
         array $lebarKolom = [],
         array $kolomTeks = [],
         string $namaSheet = 'Daftar Tamu'
@@ -232,38 +270,87 @@ class EksporSpreadsheetTamu
             throw new RuntimeException('Gagal membuat berkas sementara untuk ekspor Excel.');
         }
 
-        $zip = new ZipArchive();
-        if ($zip->open($tempPath, ZipArchive::CREATE | ZipArchive::OVERWRITE) !== true) {
+        $tempSheetPath = tempnam(sys_get_temp_dir(), 'st_sheet_');
+        if ($tempSheetPath === false) {
             @unlink($tempPath);
-            throw new RuntimeException('Gagal membuka arsip XLSX.');
+            throw new RuntimeException('Gagal membuat berkas lembar kerja sementara untuk ekspor Excel.');
         }
 
-        $sheetAman = self::bersihkanNamaSheet($namaSheet);
-        $zip->addFromString('[Content_Types].xml', self::xmlContentTypes());
-        $zip->addFromString('_rels/.rels', self::xmlRootRels());
-        $zip->addFromString('xl/workbook.xml', self::xmlWorkbook($sheetAman));
-        $zip->addFromString('xl/_rels/workbook.xml.rels', self::xmlWorkbookRels());
-        $zip->addFromString('xl/styles.xml', self::xmlStyles());
-        $zip->addFromString('xl/worksheets/sheet1.xml', self::xmlWorksheet($headers, $rows, $lebarKolom, $kolomTeks));
-        $zip->close();
+        try {
+            self::tulisWorksheetKeFile($tempSheetPath, $headers, $rows, $lebarKolom, $kolomTeks);
 
-        $konten = file_get_contents($tempPath);
-        @unlink($tempPath);
+            $zip = new ZipArchive;
+            if ($zip->open($tempPath, ZipArchive::CREATE | ZipArchive::OVERWRITE) !== true) {
+                throw new RuntimeException('Gagal membuka arsip XLSX.');
+            }
 
-        if ($konten === false) {
-            throw new RuntimeException('Gagal membaca hasil ekspor Excel.');
+            $sheetAman = self::bersihkanNamaSheet($namaSheet);
+            $zip->addFromString('[Content_Types].xml', self::xmlContentTypes());
+            $zip->addFromString('_rels/.rels', self::xmlRootRels());
+            $zip->addFromString('xl/workbook.xml', self::xmlWorkbook($sheetAman));
+            $zip->addFromString('xl/_rels/workbook.xml.rels', self::xmlWorkbookRels());
+            $zip->addFromString('xl/styles.xml', self::xmlStyles());
+            $zip->addFile($tempSheetPath, 'xl/worksheets/sheet1.xml');
+            if ($zip->close() !== true) {
+                throw new RuntimeException('Gagal menutup dan menulis arsip XLSX ke disk.');
+            }
+        } catch (\Throwable $e) {
+            @unlink($tempPath);
+            @unlink($tempSheetPath);
+            throw $e;
         }
 
-        return $konten;
+        @unlink($tempSheetPath);
+
+        return $tempPath;
+    }
+
+    /**
+     * Membuat file Excel (.xlsx) dalam bentuk string biner (untuk kompatibilitas pemanggil yang butuh string).
+     *
+     * @param  list<string>  $headers
+     * @param  iterable<int, list<int|string>>  $rows
+     * @param  list<int|float>  $lebarKolom
+     * @param  list<int>  $kolomTeks  Indeks kolom (0-based) yang dipaksa berformat teks (@)
+     */
+    public static function buatXlsx(
+        array $headers,
+        iterable $rows,
+        array $lebarKolom = [],
+        array $kolomTeks = [],
+        string $namaSheet = 'Daftar Tamu'
+    ): string {
+        $tempPath = self::buatFileXlsxSementara($headers, $rows, $lebarKolom, $kolomTeks, $namaSheet);
+
+        try {
+            $konten = file_get_contents($tempPath);
+            if ($konten === false) {
+                throw new RuntimeException('Gagal membaca hasil ekspor Excel.');
+            }
+
+            return $konten;
+        } finally {
+            @unlink($tempPath);
+        }
     }
 
     private static function deteksiPemisahCsv(string $barisContoh): string
     {
-        $kandidat = [
-            ',' => substr_count($barisContoh, ','),
-            ';' => substr_count($barisContoh, ';'),
-            "\t" => substr_count($barisContoh, "\t"),
-        ];
+        // Hitung pemisah hanya di luar tanda kutip ganda agar koma di dalam nama ("Budi, S.T.") tidak menipu deteksi
+        $kandidat = [',' => 0, ';' => 0, "\t" => 0];
+        $dalamKutip = false;
+        $panjang = strlen($barisContoh);
+
+        for ($i = 0; $i < $panjang; $i++) {
+            $ch = $barisContoh[$i];
+            if ($ch === '"') {
+                $dalamKutip = ! $dalamKutip;
+                continue;
+            }
+            if (! $dalamKutip && isset($kandidat[$ch])) {
+                $kandidat[$ch]++;
+            }
+        }
 
         arsort($kandidat);
         $teratas = (string) array_key_first($kandidat);
@@ -280,6 +367,7 @@ class EksporSpreadsheetTamu
         $indeksNama = null;
         $indeksWa = null;
         $indeksKategori = null;
+        $indeksKolomDikenali = [];
         $jumlahCocokHeader = 0;
 
         foreach ($barisPertama as $idx => $judul) {
@@ -288,20 +376,28 @@ class EksporSpreadsheetTamu
 
             if (in_array($norm, ['nama', 'nama tamu', 'tamu', 'name', 'guest', 'guest name', 'full name', 'nama lengkap'], true)) {
                 $indeksNama ??= $idx;
+                $indeksKolomDikenali[$idx] = true;
                 $jumlahCocokHeader++;
             } elseif (in_array($norm, ['wa', 'no wa', 'nomor wa', 'nomor whatsapp', 'whatsapp', 'no hp', 'hp', 'telepon', 'telp', 'phone', 'phone number', 'mobile'], true)) {
                 $indeksWa ??= $idx;
+                $indeksKolomDikenali[$idx] = true;
                 $jumlahCocokHeader++;
             } elseif (in_array($norm, ['kategori', 'kategori tamu', 'category', 'grup', 'group', 'kelompok'], true)) {
                 $indeksKategori ??= $idx;
+                $indeksKolomDikenali[$idx] = true;
                 $jumlahCocokHeader++;
-            } elseif (in_array($norm, ['no', 'nomor', 'status', 'status kirim', 'status buka', 'link', 'link undangan', 'link undangan personal'], true)) {
+            } elseif (in_array($norm, ['no', 'nomor', 'status', 'status kirim', 'status buka', 'waktu dikirim', 'jumlah dibuka', 'terakhir dibuka', 'link', 'link undangan', 'link undangan personal'], true)) {
+                $indeksKolomDikenali[$idx] = true;
                 $jumlahCocokHeader++;
             }
         }
 
         if ($jumlahCocokHeader > 0 && $indeksNama !== null) {
-            if ($indeksWa === null && $indeksKategori !== ($indeksNama + 1) && array_key_exists($indeksNama + 1, $barisPertama)) {
+            if (
+                $indeksWa === null
+                && ! isset($indeksKolomDikenali[$indeksNama + 1])
+                && array_key_exists($indeksNama + 1, $barisPertama)
+            ) {
                 $indeksWa = $indeksNama + 1;
             }
 
@@ -422,74 +518,105 @@ class EksporSpreadsheetTamu
     }
 
     /**
+     * Menulis XML worksheet langsung ke file sementara secara streaming agar hemat memori untuk puluhan ribu baris.
+     *
      * @param  list<string>  $headers
-     * @param  list<list<int|string>>  $rows
+     * @param  iterable<int, list<int|string>>  $rows
      * @param  list<int|float>  $lebarKolom
      * @param  list<int>  $kolomTeks
      */
-    private static function xmlWorksheet(
+    private static function tulisWorksheetKeFile(
+        string $pathTujuan,
         array $headers,
-        array $rows,
+        iterable $rows,
         array $lebarKolom,
         array $kolomTeks
-    ): string {
-        $jumlahKolom = max(1, count($headers));
-        $kolomAkhir = self::hurufKolom($jumlahKolom - 1);
-        $barisAkhir = count($rows) + 1;
-        $dimensi = "A1:{$kolomAkhir}{$barisAkhir}";
+    ): void {
+        $handle = @fopen($pathTujuan, 'wb');
+        if ($handle === false) {
+            throw new RuntimeException('Gagal membuka berkas lembar kerja sementara untuk ditulis.');
+        }
 
-        $xml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
-            .'<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">'
-            .'<dimension ref="'.$dimensi.'"/>'
-            .'<sheetViews><sheetView tabSelected="1" workbookViewId="0">'
-            .'<pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/>'
-            .'</sheetView></sheetViews>'
-            .'<sheetFormatPr defaultRowHeight="20"/>';
+        try {
+            $jumlahKolom = max(1, count($headers));
+            $kolomAkhir = self::hurufKolom($jumlahKolom - 1);
+            $petaKolomTeks = array_flip($kolomTeks);
 
-        if (! empty($lebarKolom)) {
-            $xml .= '<cols>';
-            foreach ($lebarKolom as $idx => $lebar) {
-                $colNo = $idx + 1;
-                $xml .= '<col min="'.$colNo.'" max="'.$colNo.'" width="'.number_format((float) $lebar, 2, '.', '').'" customWidth="1"/>';
+            fwrite(
+                $handle,
+                '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+                .'<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">'
+                .'<sheetViews><sheetView tabSelected="1" workbookViewId="0">'
+                .'<pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/>'
+                .'</sheetView></sheetViews>'
+                .'<sheetFormatPr defaultRowHeight="20"/>'
+            );
+
+            if (! empty($lebarKolom)) {
+                $colsXml = '<cols>';
+                foreach ($lebarKolom as $idx => $lebar) {
+                    $colNo = $idx + 1;
+                    $colsXml .= '<col min="'.$colNo.'" max="'.$colNo.'" width="'.number_format((float) $lebar, 2, '.', '').'" customWidth="1"/>';
+                }
+                $colsXml .= '</cols>';
+                fwrite($handle, $colsXml);
             }
-            $xml .= '</cols>';
-        }
 
-        $xml .= '<sheetData>';
+            fwrite($handle, '<sheetData>');
 
-        // Baris 1: Header
-        $xml .= '<row r="1" ht="26" customHeight="1">';
-        foreach ($headers as $cIdx => $judul) {
-            $ref = self::hurufKolom($cIdx).'1';
-            $xml .= '<c r="'.$ref.'" s="1" t="inlineStr"><is><t xml:space="preserve">'.self::escapeXml((string) $judul).'</t></is></c>';
-        }
-        $xml .= '</row>';
+            // Baris 1: Header
+            $headerXml = '<row r="1" ht="26" customHeight="1">';
+            $hurufPerKolom = [];
+            foreach ($headers as $cIdx => $judul) {
+                $huruf = self::hurufKolom($cIdx);
+                $hurufPerKolom[$cIdx] = $huruf;
+                $headerXml .= '<c r="'.$huruf.'1" s="1" t="inlineStr"><is><t xml:space="preserve">'.self::escapeXml((string) $judul).'</t></is></c>';
+            }
+            $headerXml .= '</row>';
+            fwrite($handle, $headerXml);
 
-        // Baris data
-        foreach ($rows as $rIdx => $row) {
-            $nomorBaris = $rIdx + 2;
-            $zebra = ($rIdx % 2) === 1;
-            $xml .= '<row r="'.$nomorBaris.'" ht="21" customHeight="1">';
-            foreach ($headers as $cIdx => $_) {
-                $ref = self::hurufKolom($cIdx).$nomorBaris;
-                $nilai = $row[$cIdx] ?? '';
-                $paksaTeks = in_array($cIdx, $kolomTeks, true);
+            // Baris data secara streaming dengan buffer kecil per 50 baris
+            $rIdx = 0;
+            $buffer = '';
+            foreach ($rows as $row) {
+                $nomorBaris = $rIdx + 2;
+                $zebra = ($rIdx % 2) === 1;
+                $barisXml = '<row r="'.$nomorBaris.'" ht="21" customHeight="1">';
 
-                if (! $paksaTeks && is_int($nilai)) {
-                    $gaya = $zebra ? 3 : 0;
-                    $xml .= '<c r="'.$ref.'" s="'.$gaya.'" t="n"><v>'.$nilai.'</v></c>';
-                } else {
-                    $gaya = $paksaTeks ? ($zebra ? 4 : 2) : ($zebra ? 3 : 0);
-                    $xml .= '<c r="'.$ref.'" s="'.$gaya.'" t="inlineStr"><is><t xml:space="preserve">'.self::escapeXml((string) $nilai).'</t></is></c>';
+                foreach ($hurufPerKolom as $cIdx => $huruf) {
+                    $ref = $huruf.$nomorBaris;
+                    $nilai = $row[$cIdx] ?? '';
+                    $paksaTeks = isset($petaKolomTeks[$cIdx]);
+
+                    if (! $paksaTeks && is_int($nilai)) {
+                        $gaya = $zebra ? 3 : 0;
+                        $barisXml .= '<c r="'.$ref.'" s="'.$gaya.'" t="n"><v>'.$nilai.'</v></c>';
+                    } else {
+                        $gaya = $paksaTeks ? ($zebra ? 4 : 2) : ($zebra ? 3 : 0);
+                        $barisXml .= '<c r="'.$ref.'" s="'.$gaya.'" t="inlineStr"><is><t xml:space="preserve">'.self::escapeXml((string) $nilai).'</t></is></c>';
+                    }
+                }
+
+                $barisXml .= '</row>';
+                $buffer .= $barisXml;
+                $rIdx++;
+
+                if (($rIdx % 50) === 0) {
+                    fwrite($handle, $buffer);
+                    $buffer = '';
                 }
             }
-            $xml .= '</row>';
+
+            if ($buffer !== '') {
+                fwrite($handle, $buffer);
+            }
+
+            $barisAkhir = $rIdx + 1;
+            $dimensi = "A1:{$kolomAkhir}{$barisAkhir}";
+
+            fwrite($handle, '</sheetData><autoFilter ref="'.$dimensi.'"/></worksheet>');
+        } finally {
+            fclose($handle);
         }
-
-        $xml .= '</sheetData>'
-            .'<autoFilter ref="'.$dimensi.'"/>'
-            .'</worksheet>';
-
-        return $xml;
     }
 }

@@ -5,11 +5,25 @@ namespace App\Models;
 use App\Support\MediaPublik;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\URL;
 
 class Transaksi extends Model
 {
+    public const CACHE_ANTREAN_KEY = 'sesitemu.admin_menunggu_verifikasi_count';
+
     protected $table = 'transaksi';
+
+    protected static function booted(): void
+    {
+        static::saved(static function (): void {
+            Cache::forget(self::CACHE_ANTREAN_KEY);
+        });
+
+        static::deleted(static function (): void {
+            Cache::forget(self::CACHE_ANTREAN_KEY);
+        });
+    }
 
     /**
      * @var array<string, string>

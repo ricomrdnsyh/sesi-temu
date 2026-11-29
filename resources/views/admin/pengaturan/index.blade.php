@@ -129,7 +129,6 @@
             >{{ old('catatan_pembayaran', $pengaturan['catatan_pembayaran']) }}</textarea>
         </div>
 
-        {{-- Upload Gambar QRIS Resmi (Opsional) --}}
         <div class="rounded-xl border border-dashed border-sage/45 bg-ivory/50 p-4 space-y-3">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <div>

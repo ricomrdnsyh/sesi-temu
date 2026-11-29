@@ -1,4 +1,3 @@
-{{-- SAMPUL PEMBUKA EDITORIAL MONOKROM: LEICA 35MM VIEWFINDER & VOGUE COLLECTOR ISSUE --}}
 <section
     data-transisi-sampul="fade-halus"
     class="tirai-fade-halus tirai-shutter-editorial fixed inset-0 mx-auto h-dvh w-full lg:w-[460px] xl:w-[490px] z-40 {{ $tampilBarDemo ? 'pt-28 sm:pt-20 lg:pt-14' : '' }}"
@@ -6,7 +5,6 @@
     :class="undanganTerbuka ? 'tirai-terbuka pointer-events-none' : ''"
 >
     <div class="relative w-full h-full flex flex-col justify-between overflow-hidden bg-[#0E0E11] text-white">
-        {{-- Latar Penuh Monokrom Kontras Tinggi --}}
         <img
             src="{{ $pakaiFotoSampul ? $urlFotoSampul : $urlFotoLatar }}"
             alt="Sampul {{ $undangan->nama_panggilan_pria }} &amp; {{ $undangan->nama_panggilan_wanita }}"
@@ -15,7 +13,6 @@
             class="absolute inset-0 w-full h-full object-cover grayscale contrast-[1.12] {{ $pakaiFotoSampul ? 'object-top scale-[1.03] animasi-nafas' : 'object-center scale-105 opacity-45 animasi-nafas' }}"
         >
 
-        {{-- Gradasi Editorial & Tekstur Film Grain 35mm --}}
         <div
             aria-hidden="true"
             class="pointer-events-none absolute inset-0"
@@ -25,7 +22,6 @@
         ></div>
         <div aria-hidden="true" class="pointer-events-none absolute inset-0 ed-film-grain opacity-45"></div>
 
-        {{-- Garis Scan Viewfinder Halus & Siku Pembidik Kamera (Crop Marks) --}}
         <div aria-hidden="true" class="pointer-events-none absolute inset-4 z-10 border border-white/20">
             <span class="absolute -top-px -left-px h-4 w-4 border-t-2 border-l-2 border-white"></span>
             <span class="absolute -top-px -right-px h-4 w-4 border-t-2 border-r-2 border-white"></span>
@@ -34,7 +30,6 @@
             <div class="ed-scanline absolute inset-x-0 top-12 h-px bg-gradient-to-r from-transparent via-white/45 to-transparent"></div>
         </div>
 
-        {{-- Label Punggung Majalah Vertikal di Tepi Kiri --}}
         <div aria-hidden="true" class="pointer-events-none absolute left-6 top-1/2 -translate-y-1/2 hidden sm:flex flex-col items-center gap-3 z-20">
             <span class="h-10 w-px bg-white/30"></span>
             <span class="ed-mono text-[8px] uppercase tracking-[0.34em] text-white/55 [writing-mode:vertical-rl] rotate-180">
@@ -45,7 +40,6 @@
 
         @include('komponen-undangan.lapisan-motion', ['efekMotion' => 'halus', 'konteks' => 'sampul'])
 
-        {{-- 1. MASTHEAD ATAS: TELEMETRI KAMERA + JUDUL MAJALAH VOGUE --}}
         <header class="relative z-20 px-7 pt-7 sm:pt-8 space-y-3">
             <div class="ed-mono flex items-center justify-between text-[9px] uppercase tracking-[0.22em] text-white/75 border-b border-white/25 pb-2.5">
                 <span class="inline-flex items-center gap-1.5">
@@ -71,7 +65,6 @@
             @endif
         </header>
 
-        {{-- 2. TENGAH: PLAKAT ARSITEKTURAL (KHUSUS MODE TANPA FOTO) ATAU RUANG POTRET BERSIH --}}
         @if (! $pakaiFotoSampul)
             <div class="relative z-20 px-7 my-auto">
                 <div class="kartu-3d bg-[#FAF9F6] text-[#18181B] border border-[#18181B] p-2 shadow-[8px_8px_0_0_rgba(255,255,255,0.22)]">
@@ -98,7 +91,6 @@
             </div>
         @else
             <div class="flex-1 min-h-0 flex items-center justify-center pointer-events-none" aria-hidden="true">
-                {{-- Crosshair Fokus Tengah Halus --}}
                 <div class="relative w-12 h-12 opacity-30">
                     <span class="absolute left-1/2 top-0 bottom-0 w-px bg-white/70"></span>
                     <span class="absolute top-1/2 left-0 right-0 h-px bg-white/70"></span>
@@ -106,7 +98,6 @@
             </div>
         @endif
 
-        {{-- 3. BAWAH: KARTU AKSES TAMU FRONT-ROW & TOMBOL SHUTTER --}}
         <div class="relative z-20 px-7 pb-8 sm:pb-9 space-y-3">
             <div class="bg-[#FAF9F6]/96 backdrop-blur-md text-[#18181B] border border-white p-4 shadow-2xl">
                 <div class="ed-mono flex items-center justify-between text-[8.5px] uppercase tracking-[0.24em] text-[#52525B] border-b border-[#18181B]/15 pb-2">
@@ -124,7 +115,6 @@
                             {{ $namaTamu }}
                         </p>
                     </div>
-                    {{-- Barcode Vertikal Mini --}}
                     <div aria-hidden="true" class="shrink-0 flex items-end gap-[2px] h-7 opacity-75">
                         <span class="w-[2px] h-full bg-[#18181B]"></span>
                         <span class="w-px h-5 bg-[#18181B]"></span>

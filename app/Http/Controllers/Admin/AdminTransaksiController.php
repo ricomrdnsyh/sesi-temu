@@ -9,11 +9,13 @@ use App\Models\Tema;
 use App\Models\Transaksi;
 use App\Models\Undangan;
 use App\Services\LayananTransaksiService;
+use App\Services\PengolahGambarService;
 use App\Support\PembuatPdfInvoice;
+use DomainException;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
-use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 
@@ -22,31 +24,62 @@ class AdminTransaksiController extends Controller
     public function index(Request $request): View
     {
         $status = (string) $request->query('status', 'semua');
+        $pencarian = trim((string) $request->query('q', ''));
 
-        $query = Transaksi::with(['undangan', 'pengguna', 'tema', 'promo', 'verifikator'])->latest();
+        $query = Transaksi::with([
+            'undangan:id,slug,nama_panggilan_pria,nama_panggilan_wanita,berlaku_sampai',
+            'pengguna:id,nama,email,nomor_wa',
+            'tema:id,nama_tema',
+            'promo:id,kode,nama_promo',
+        ])->latest();
 
         if (array_key_exists($status, Transaksi::STATUS_TERSEDIA)) {
             $query->where('status', $status);
         }
 
-        $daftarTransaksi = $query->get();
+        if ($pencarian !== '') {
+            $query->where(static function ($sub) use ($pencarian): void {
+                $sub->where('kode_invoice', 'like', "%{$pencarian}%")
+                    ->orWhereHas('pengguna', static function ($q) use ($pencarian): void {
+                        $q->where('nama', 'like', "%{$pencarian}%")
+                            ->orWhere('email', 'like', "%{$pencarian}%");
+                    })
+                    ->orWhereHas('undangan', static function ($q) use ($pencarian): void {
+                        $q->where('slug', 'like', "%{$pencarian}%");
+                    });
+            });
+        }
 
-        $totalOmzetLunas = (int) Transaksi::where('status', 'lunas')->sum('total_bayar');
-        $jumlahMenungguVerifikasi = Transaksi::where('status', 'menunggu_verifikasi')->count();
-        $jumlahMenungguBayar = Transaksi::where('status', 'menunggu_pembayaran')->count();
-        $jumlahLunas = Transaksi::where('status', 'lunas')->count();
+        $daftarTransaksi = $query->paginate(50)->withQueryString();
 
-        $daftarUndangan = Undangan::with(['pengguna', 'tema'])->latest()->get();
-        $daftarTema = Tema::where('aktif', true)->orderBy('id')->get();
-        $daftarPromo = Promo::where('aktif', true)->orderBy('kode')->get();
+        $ringkas = DB::table('transaksi')
+            ->selectRaw(
+                'COALESCE(SUM(CASE WHEN status = ? THEN total_bayar ELSE 0 END), 0) as total_omzet_lunas, '
+                .'SUM(CASE WHEN status = ? THEN 1 ELSE 0 END) as jumlah_menunggu_verifikasi, '
+                .'SUM(CASE WHEN status = ? THEN 1 ELSE 0 END) as jumlah_menunggu_bayar, '
+                .'SUM(CASE WHEN status = ? THEN 1 ELSE 0 END) as jumlah_lunas',
+                ['lunas', 'menunggu_verifikasi', 'menunggu_pembayaran', 'lunas']
+            )
+            ->first();
+
+        $daftarUndangan = Undangan::with('pengguna:id,nama')
+            ->latest()
+            ->limit(300)
+            ->get(['id', 'pengguna_id', 'tema_id', 'slug', 'nama_panggilan_pria', 'nama_panggilan_wanita']);
+        $daftarTema = Tema::daftarAktifTercache();
+        $daftarPromo = Promo::where('aktif', true)
+            ->orderBy('kode')
+            ->limit(200)
+            ->get(['id', 'kode', 'nama_promo', 'tipe_diskon', 'nilai_diskon', 'maksimal_diskon']);
 
         return view('admin.transaksi.index', [
             'daftarTransaksi' => $daftarTransaksi,
             'status' => $status,
-            'totalOmzetLunas' => $totalOmzetLunas,
-            'jumlahMenungguVerifikasi' => $jumlahMenungguVerifikasi,
-            'jumlahMenungguBayar' => $jumlahMenungguBayar,
-            'jumlahLunas' => $jumlahLunas,
+            'pencarian' => $pencarian,
+            'totalOmzetLunas' => (int) ($ringkas->total_omzet_lunas ?? 0),
+            'jumlahMenungguVerifikasi' => (int) ($ringkas->jumlah_menunggu_verifikasi ?? 0),
+            'jumlahMenungguBayar' => (int) ($ringkas->jumlah_menunggu_bayar ?? 0),
+            'jumlahLunas' => (int) ($ringkas->jumlah_lunas ?? 0),
             'daftarUndangan' => $daftarUndangan,
             'daftarTema' => $daftarTema,
             'daftarPromo' => $daftarPromo,
@@ -56,8 +89,8 @@ class AdminTransaksiController extends Controller
     public function store(Request $request, LayananTransaksiService $layanan): RedirectResponse
     {
         $tervalidasi = $request->validate([
-            'undangan_id' => ['required', 'exists:undangan,id'],
-            'tema_id' => ['required', 'exists:tema,id'],
+            'undangan_id' => ['required', 'integer', 'exists:undangan,id'],
+            'tema_id' => ['required', 'integer', Rule::exists('tema', 'id')->where('aktif', true)],
             'paket' => ['required', Rule::in(['mandiri', 'terima_beres'])],
             'kode_promo' => ['nullable', 'string', 'max:40'],
             'catatan_admin' => ['nullable', 'string', 'max:500'],
@@ -65,6 +98,7 @@ class AdminTransaksiController extends Controller
         ], [
             'undangan_id.required' => 'Pilih undangan client terlebih dahulu.',
             'tema_id.required' => 'Pilih tema undangan.',
+            'tema_id.exists' => 'Tema tidak valid atau sedang tidak aktif.',
         ]);
 
         $hasilPromo = $layanan->validasiKodePromo($tervalidasi['kode_promo'] ?? null);
@@ -130,11 +164,15 @@ class AdminTransaksiController extends Controller
         Transaksi $transaksi,
         LayananTransaksiService $layanan
     ): RedirectResponse {
-        $layanan->verifikasiLunas(
-            $transaksi,
-            $request->user(),
-            $request->input('catatan_admin') ? trim((string) $request->input('catatan_admin')) : null
-        );
+        $tervalidasi = $request->validate([
+            'catatan_admin' => ['nullable', 'string', 'max:500'],
+        ]);
+
+        $catatan = isset($tervalidasi['catatan_admin']) && trim((string) $tervalidasi['catatan_admin']) !== ''
+            ? trim((string) $tervalidasi['catatan_admin'])
+            : null;
+
+        $layanan->verifikasiLunas($transaksi, $request->user(), $catatan);
 
         LogAktivitasAdmin::catat(
             'verifikasi',
@@ -159,7 +197,11 @@ class AdminTransaksiController extends Controller
 
         $alasan = trim((string) ($tervalidasi['catatan_admin'] ?? '')) ?: 'Bukti pembayaran belum valid atau dana belum diterima.';
 
-        $layanan->tolakTransaksi($transaksi, $request->user(), $alasan);
+        try {
+            $layanan->tolakTransaksi($transaksi, $request->user(), $alasan);
+        } catch (DomainException $e) {
+            return back()->with('error', $e->getMessage());
+        }
 
         LogAktivitasAdmin::catat(
             'tolak',
@@ -173,33 +215,49 @@ class AdminTransaksiController extends Controller
         return back()->with('sukses', "Transaksi {$transaksi->kode_invoice} ditandai Ditolak.");
     }
 
-    public function destroy(Request $request, Transaksi $transaksi): RedirectResponse
-    {
-        if ($transaksi->status === 'lunas') {
+    public function destroy(
+        Request $request,
+        Transaksi $transaksi,
+        PengolahGambarService $pengolahGambar
+    ): RedirectResponse {
+        $hasil = DB::transaction(static function () use ($transaksi): ?array {
+            /** @var Transaksi|null $terkunci */
+            $terkunci = Transaksi::with('pengguna:id,nama')
+                ->lockForUpdate()
+                ->find($transaksi->id);
+
+            if ($terkunci === null || $terkunci->status === 'lunas') {
+                return null;
+            }
+
+            $info = [
+                'id' => $terkunci->id,
+                'kode_invoice' => (string) $terkunci->kode_invoice,
+                'nama_client' => $terkunci->pengguna?->nama ?? '-',
+                'total_bayar' => Tema::formatRupiah((int) $terkunci->total_bayar),
+                'bukti_path' => $terkunci->bukti_pembayaran,
+            ];
+
+            $terkunci->delete();
+
+            return $info;
+        });
+
+        if ($hasil === null) {
             return back()->with('error', 'Transaksi yang sudah lunas tidak dapat dihapus demi integritas laporan keuangan.');
         }
 
-        $kodeInvoice = (string) $transaksi->kode_invoice;
-        $namaClient = $transaksi->pengguna?->nama ?? '-';
-        $totalBayar = Tema::formatRupiah((int) $transaksi->total_bayar);
-        $transaksiId = $transaksi->id;
-        $buktiPath = $transaksi->bukti_pembayaran;
-
-        $transaksi->delete();
-
-        if ($buktiPath && ! str_starts_with($buktiPath, 'http')) {
-            Storage::disk('public')->delete(ltrim($buktiPath, '/'));
-        }
+        $pengolahGambar->hapusBerkasJikaAda($hasil['bukti_path']);
 
         LogAktivitasAdmin::catat(
             'hapus',
             'transaksi',
-            "Menghapus transaksi {$kodeInvoice} ({$namaClient}, {$totalBayar})",
-            $transaksiId,
-            ['kode_invoice' => $kodeInvoice],
+            "Menghapus transaksi {$hasil['kode_invoice']} ({$hasil['nama_client']}, {$hasil['total_bayar']})",
+            $hasil['id'],
+            ['kode_invoice' => $hasil['kode_invoice']],
             $request->user()
         );
 
-        return back()->with('sukses', "Transaksi {$kodeInvoice} berhasil dihapus.");
+        return back()->with('sukses', "Transaksi {$hasil['kode_invoice']} berhasil dihapus.");
     }
 }

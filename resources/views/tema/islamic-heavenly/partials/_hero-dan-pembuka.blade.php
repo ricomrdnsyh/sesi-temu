@@ -1,4 +1,3 @@
-{{-- SEKSI 1: PANGGUNG VIDEO MOTION HD CELESTIAL NIGHT SANCTUARY (+ FALLBACK DIORAMA MIHRAB OTOMATIS) --}}
 @php
     $pakaiVideoHeroCelestial = ! empty($asetCelestial['videoHero']) && empty($urlFotoLatarCustom);
 @endphp
@@ -15,7 +14,6 @@
             :class="!videoHeroGagal ? 'celestial-kamera-video-aktif' : ''"
         @endif
     >
-        {{-- LAPISAN FALLBACK DIORAMA GERBANG MIHRAB & LENTERA FANOUS (AKTIF SAAT LATAR KUSTOM / VIDEO GAGAL) --}}
         <div
             class="absolute inset-0 w-full h-full px-3.5 py-4 flex items-stretch {{ $pakaiVideoHeroCelestial ? 'z-0' : 'z-10' }}"
             @if ($pakaiVideoHeroCelestial)
@@ -24,7 +22,6 @@
             @endif
         >
             <div class="relative w-full h-full rounded-t-[10.5rem] rounded-b-3xl border-2 border-[#D9B664]/65 overflow-hidden shadow-2xl bg-[#0B1728] flex flex-col justify-between">
-                {{-- Z-0: Langit Berbintang --}}
                 <div class="absolute inset-0 pointer-events-none">
                     <img
                         src="{{ $urlFotoLatar }}"
@@ -35,7 +32,6 @@
                     <div class="absolute inset-0 bg-gradient-to-b from-[#091322]/72 via-[#0E1B2A]/35 to-[#060D18]/92"></div>
                 </div>
 
-                {{-- Z-1: Gerbang Mihrab Emas-Safir Transparan --}}
                 <div
                     class="pointer-events-none absolute inset-x-1 top-2 bottom-2 flex items-center justify-center z-10"
                     :class="undanganTerbuka ? 'celestial-mihrab-masuk' : 'opacity-0'"
@@ -48,7 +44,6 @@
                     >
                 </div>
 
-                {{-- Z-2: Lentera Fanous Gantung Kiri & Kanan --}}
                 <img
                     src="{{ $asetCelestial['lentera'] }}"
                     alt=""
@@ -62,10 +57,8 @@
                     class="pointer-events-none absolute -top-2 right-1 w-20 sm:w-24 z-20 opacity-95 celestial-lentera-kanan"
                 >
 
-                {{-- Lapisan Bintang Berkedip & Bintang Jatuh --}}
                 @include('komponen-undangan.lapisan-motion', ['efekMotion' => 'bintang', 'konteks' => 'utama'])
 
-                {{-- Z-3: Konten Tipografi Tengah Mihrab --}}
                 <div class="relative z-20 flex-1 flex flex-col justify-between px-11 pt-6 pb-6 text-center text-[#E6EEF8]">
                     <div class="space-y-1">
                         <p class="text-base text-[#F3E5AB]" style="font-family: 'Amiri', serif;">
@@ -93,7 +86,6 @@
                         </p>
                     </div>
 
-                    {{-- Siluet Kubah Masjid Emas-Safir + Emblem Orbit --}}
                     <div class="pt-4 space-y-3">
                         <div class="mx-auto w-14 h-14 relative flex items-center justify-center">
                             <span class="absolute inset-0 rounded-full border border-dashed border-[#D9B664]/70 animasi-orbit"></span>
@@ -107,7 +99,6 @@
             </div>
         </div>
 
-        {{-- LAPISAN VIDEO MOTION HD CELESTIAL NIGHT (00:00 PORTAL SABIT -> 00:06 KUBAH MASJID & TERATAI -> 00:16.8 BINGKAI SAFIR) --}}
         @if ($pakaiVideoHeroCelestial)
             <video
                 x-ref="heroVideo"
@@ -128,7 +119,6 @@
                 class="absolute inset-0 z-10 w-full h-full object-cover object-center bg-[#091322] pointer-events-none select-none"
             ></video>
 
-            {{-- OVERLAY TIPOGRAFI MEMPELAI — TERKALIBRASI TEPAT DI DALAM BINGKAI SAFIR #0E1728 VIDEO (DETIK 16.8) --}}
             <div
                 x-show="!videoHeroGagal"
                 class="absolute inset-x-[27.5%] top-[19.5%] bottom-[47%] z-20 flex flex-col items-center justify-center text-center px-2 celestial-video-teks"
@@ -176,7 +166,6 @@
             </div>
         @endif
 
-        {{-- Tombol Putar Ulang Animasi Video Pembuka (Halus di Pojok Kiri Bawah) --}}
         @if ($pakaiVideoHeroCelestial)
             <button
                 type="button"
@@ -195,7 +184,6 @@
             </button>
         @endif
 
-        {{-- Gradasi Halus Penyatu Tepi Bawah Hero Ke Seksi Prelude Celestial --}}
         <div
             aria-hidden="true"
             class="pointer-events-none absolute inset-x-0 bottom-0 h-14 z-40"
@@ -204,13 +192,11 @@
     </div>
 </section>
 
-{{-- SEKSI 2: PRELUDE EDITORIAL OBSERVATORIUM MALAM — SALAM, POTRET BERSIH, MONOGRAM & KALAM DOA --}}
 @if ($undangan->fiturAktif('ayat_pembuka'))
 <section
     data-section-pembuka="celestial"
     class="relative bg-gradient-to-b from-[#091322] via-[#0B172A] to-[#0A1526] shadow-[0_-2px_0_0_#091322] celestial-pola-bintang px-5 pt-12 pb-14 overflow-hidden"
 >
-    {{-- Pendar Cahaya Bulan Lembut Di Latar Prelude --}}
     <div
         aria-hidden="true"
         class="pointer-events-none absolute inset-0"
@@ -218,7 +204,6 @@
     ></div>
 
     <div class="relative z-10 max-w-md mx-auto space-y-8">
-        {{-- Salam Pembuka & Tajuk Editorial --}}
         <div class="text-center space-y-2">
             <svg
                 data-gsap="turun"
@@ -245,10 +230,8 @@
             </div>
         </div>
 
-        {{-- Potret Pembuka Bergaya Editorial Galeri Malam (Tanpa Ornamen Menghalangi Foto) --}}
         @if ($urlFotoPembuka)
             <div data-gsap="potret" class="relative mx-auto max-w-[300px] sm:max-w-[320px]">
-                {{-- Garis Bingkai Offset Arsitektural Emas --}}
                 <div
                     aria-hidden="true"
                     class="pointer-events-none absolute -inset-2 translate-x-1.5 translate-y-1.5 rounded-[1.6rem] border border-[#D9B664]/28"
@@ -277,7 +260,6 @@
             </div>
         @endif
 
-        {{-- Pita Monogram Pasangan Minimalis Bergaya Astrolab --}}
         <div class="flex items-center justify-center gap-4 px-4">
             <span data-gsap="garis" aria-hidden="true" class="h-px flex-1 bg-gradient-to-r from-transparent to-[#D9B664]/55"></span>
             <div data-gsap="mekar" class="inline-flex items-center gap-2 rounded-full border border-[#D9B664]/45 bg-[#0F1E33]/85 px-5 py-2 shadow-[0_10px_28px_-10px_rgba(0,0,0,0.75)]">
@@ -288,7 +270,6 @@
             <span data-gsap="garis" aria-hidden="true" class="h-px flex-1 bg-gradient-to-l from-transparent to-[#D9B664]/55"></span>
         </div>
 
-        {{-- Kalam & Cahaya Doa: Panel Editorial Terbuka Berbingkai Garis Emas Tipis (Tanpa Ornamen Menutupi Teks) --}}
         @if ($undangan->kutipan_ayat)
             <blockquote class="relative rounded-2xl bg-gradient-to-b from-[#112238]/78 to-[#091425]/88 border border-[#D9B664]/35 px-6 sm:px-7 py-7 text-center shadow-[0_22px_48px_-18px_rgba(0,0,0,0.82)] kartu-3d">
                 <div data-gsap="turun" class="inline-flex items-center gap-2 rounded-full border border-[#D9B664]/35 bg-[#091322]/75 px-3.5 py-1">

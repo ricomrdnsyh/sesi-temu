@@ -1,4 +1,3 @@
-{{-- SEKSI 1: PANGGUNG VIDEO MOTION HD VELVET GARDEN CONSERVATORY (+ FALLBACK DIORAMA OTOMATIS) --}}
 @php
     $pakaiVideoHeroVelvet = ! empty($asetGarden['videoHero']) && empty($urlFotoLatarCustom);
 @endphp
@@ -15,7 +14,6 @@
             :class="!videoHeroGagal ? 'velvet-kamera-video-aktif' : ''"
         @endif
     >
-        {{-- LAPISAN FALLBACK DIORAMA KONSERVATORI KACA VICTORIAN (AKTIF SAAT LATAR KUSTOM / VIDEO GAGAL) --}}
         <div
             class="absolute inset-0 w-full h-full flex flex-col px-3.5 py-4 bg-[#132623] {{ $pakaiVideoHeroVelvet ? 'z-0' : 'z-10' }}"
             @if ($pakaiVideoHeroVelvet)
@@ -24,13 +22,11 @@
             @endif
         >
             <div class="relative flex-1 w-full rounded-t-[10.5rem] rounded-b-3xl border-2 border-[#C8A464]/65 overflow-hidden shadow-2xl bg-[#0E1E18] flex flex-col justify-between">
-                {{-- Z-0: Latar Taman Senja --}}
                 <div class="absolute inset-0 pointer-events-none">
                     <img src="{{ $urlFotoLatar }}" alt="Velvet Garden" @if ($pakaiVideoHeroVelvet) loading="lazy" decoding="async" @endif class="w-full h-full object-cover object-center">
                     <div class="absolute inset-0 bg-gradient-to-b from-[#0E1E18]/75 via-[#132623]/32 to-[#0A1712]/90"></div>
                 </div>
 
-                {{-- Z-1: Lengkungan Konservatori Kuningan & Mawar Gading --}}
                 <div
                     class="pointer-events-none absolute inset-x-1 top-2 bottom-2 flex items-center justify-center z-10"
                     :class="undanganTerbuka ? 'garden-arch-masuk' : 'opacity-0'"
@@ -38,7 +34,6 @@
                     <img src="{{ $asetGarden['konservatori'] }}" alt="" @if ($pakaiVideoHeroVelvet) loading="lazy" decoding="async" @endif class="w-full h-full object-contain opacity-96">
                 </div>
 
-                {{-- Z-2: Ranting Pakis Botani Kiri & Kanan Bawah --}}
                 <svg aria-hidden="true" viewBox="0 0 110 130" class="pointer-events-none absolute -bottom-2 -left-2 w-24 z-20 opacity-85 garden-daun-kiri">
                     <path d="M10 126 C24 84 48 48 92 16" fill="none" stroke="#C8A464" stroke-width="1.6"/>
                     <g fill="#2C5248" stroke="#C8A464" stroke-width="0.7">
@@ -62,10 +57,8 @@
                     </g>
                 </svg>
 
-                {{-- Partikel Kelopak 3D & Kunang-kunang --}}
                 @include('komponen-undangan.lapisan-motion', ['efekMotion' => 'kelopak-kunang', 'konteks' => 'utama'])
 
-                {{-- Z-3: Tipografi Tengah Rumah Kaca --}}
                 <div class="relative z-20 flex-1 flex flex-col justify-between px-10 pt-24 pb-8 text-center text-[#F4F8F6]">
                     <div class="my-auto rounded-3xl bg-[#0E1E18]/66 border border-[#C8A464]/45 px-4 py-6 shadow-xl space-y-2.5">
                         <img src="{{ $asetGarden['botani'] }}" alt="" @if ($pakaiVideoHeroVelvet) loading="lazy" decoding="async" @endif class="w-11 mx-auto opacity-95 animasi-ayun-3d">
@@ -98,7 +91,6 @@
             </div>
         </div>
 
-        {{-- LAPISAN VIDEO MOTION HD VELVET GARDEN CONSERVATORY (15s @ 1.0x: GERBANG EMAS -> KUPU-KUPU -> BINGKAI KACA EMERALD) --}}
         @if ($pakaiVideoHeroVelvet)
             <video
                 x-ref="heroVideo"
@@ -119,13 +111,11 @@
                 class="absolute inset-0 z-10 w-full h-full object-cover object-center bg-[#0E1E18] pointer-events-none select-none"
             ></video>
 
-            {{-- OVERLAY TIPOGRAFI KONSERVATORI KACA EMERALD — TERPUSAT SIMETRIS TEPAT DI DALAM LENGKUNGAN KACA VIDEO (DETIK 10.4) --}}
             <div
                 x-show="!videoHeroGagal"
                 class="absolute inset-x-[11%] top-[14%] bottom-[21.5%] z-20 flex flex-col items-center justify-center text-center px-3 velvet-video-teks"
                 :class="teksHeroTampil ? 'opacity-100 scale-100 translate-y-0' : 'opacity-0 scale-95 translate-y-3 pointer-events-none'"
             >
-                {{-- Pendar Kaca Zamrud Lembut Agar Tipografi Putih-Emas Sangat Tajam Namun Konservatori Tetap Tampak --}}
                 <div
                     aria-hidden="true"
                     class="pointer-events-none absolute -inset-3 rounded-t-[10rem] rounded-b-3xl"
@@ -191,7 +181,6 @@
             </div>
         @endif
 
-        {{-- Tombol Putar Ulang Animasi Video Pembuka (Halus di Pojok Kiri Bawah) --}}
         @if ($pakaiVideoHeroVelvet)
             <button
                 type="button"
@@ -210,7 +199,6 @@
             </button>
         @endif
 
-        {{-- Gradasi Halus Penyatu Tepi Bawah Hero Ke Marquee & Prelude Zamrud --}}
         <div
             aria-hidden="true"
             class="pointer-events-none absolute inset-x-0 bottom-0 h-14 z-40"
@@ -219,7 +207,6 @@
     </div>
 </section>
 
-{{-- BOTANICAL MARQUEE --}}
 <div class="py-2.5 bg-[#0E1E18] border-y border-[#C8A464]/45 overflow-hidden">
     <div class="animasi-marquee flex items-center gap-6 text-[10px] font-semibold uppercase tracking-[0.32em] text-[#EEDAD4]">
         @for ($i = 0; $i < 4; $i++)
@@ -235,7 +222,6 @@
     </div>
 </div>
 
-{{-- SEKSI 2: PRELUDE GREENHOUSE SANCTUARY — MONOGRAM, POTRET LENGKUNG & KALAM DOA --}}
 @if ($undangan->fiturAktif('ayat_pembuka'))
 <section
     data-section-pembuka="taman"

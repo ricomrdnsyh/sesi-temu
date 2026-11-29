@@ -1,4 +1,3 @@
-{{-- SEKSI 3: PAVILIUN MEMPELAI KONSERVATORI (PANGGUNG ZAMRUD + BINGKAI LENGKUNG EMAS ANTIK) --}}
 <section
     data-layout-mempelai="taman"
     class="relative bg-gradient-to-b from-[#162C28] via-[#132623] to-[#11221F] px-4 py-12 overflow-hidden"
@@ -15,9 +14,7 @@
             </p>
         </div>
 
-        {{-- MEMPELAI PRIA (PANGGUNG ZAMRUD GELAP + BINGKAI LENGKUNG KUNINGAN ANTIK) --}}
         <article class="group relative rounded-[2rem] bg-[#FDFBF7] text-[#1F3431] border-2 border-[#C8A464]/70 shadow-[0_24px_54px_-16px_rgba(4,12,9,0.75)] overflow-hidden kartu-3d efek-shimmer-kartu">
-            {{-- Panggung Atas Potret Zamrud Senja --}}
             <div class="relative bg-gradient-to-b from-[#0E201C] via-[#152E28] to-[#1C3B34] px-5 pt-7 pb-6 overflow-hidden">
                 <img
                     src="{{ $asetGarden['latar'] }}"
@@ -62,7 +59,6 @@
                 </div>
             </div>
 
-            {{-- Pita Gelar Mempelai Pria --}}
             <div data-gsap="mekar" class="relative z-20 -mt-3.5 flex justify-center">
                 <span class="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#213B35] via-[#172D28] to-[#213B35] border border-[#C8A464]/75 px-4 py-1 text-[10px] font-bold uppercase tracking-[0.24em] text-[#F3DFA2] shadow-md">
                     <span aria-hidden="true" class="w-1 h-1 rotate-45 bg-[#DFC285]"></span>
@@ -71,7 +67,6 @@
                 </span>
             </div>
 
-            {{-- Biografi Mempelai Pria --}}
             <div class="relative z-10 px-6 pb-7 pt-4 text-center space-y-2">
                 <h3 data-gsap="kiri" class="font-kaligrafi text-5xl text-[#132623] leading-tight">{{ $undangan->nama_panggilan_pria }}</h3>
                 <p data-gsap="teks" data-gsap-delay="0.06" class="font-serif text-base font-bold text-[#1F3431]">{{ $undangan->nama_lengkap_pria }}</p>
@@ -100,16 +95,13 @@
             </div>
         </article>
 
-        {{-- Penghubung Medali & Zamrud Emas --}}
         <div class="flex items-center justify-center gap-4 text-[#C8A464]" aria-hidden="true">
             <span data-gsap="garis" class="h-px w-16 bg-gradient-to-r from-transparent to-[#C8A464]"></span>
             <span data-gsap="mekar" class="font-kaligrafi text-4xl text-[#F3DFA2]">&amp;</span>
             <span data-gsap="garis" class="h-px w-16 bg-gradient-to-l from-transparent to-[#C8A464]"></span>
         </div>
 
-        {{-- MEMPELAI WANITA (PANGGUNG ZAMRUD GELAP + BINGKAI LENGKUNG KUNINGAN CERMIN) --}}
         <article class="group relative rounded-[2rem] bg-[#FDFBF7] text-[#1F3431] border-2 border-[#C8A464]/70 shadow-[0_24px_54px_-16px_rgba(4,12,9,0.75)] overflow-hidden kartu-3d efek-shimmer-kartu">
-            {{-- Panggung Atas Potret Zamrud Senja --}}
             <div class="relative bg-gradient-to-b from-[#0E201C] via-[#152E28] to-[#1C3B34] px-5 pt-7 pb-6 overflow-hidden">
                 <img
                     src="{{ $asetGarden['latar'] }}"
@@ -154,7 +146,6 @@
                 </div>
             </div>
 
-            {{-- Pita Gelar Mempelai Wanita --}}
             <div data-gsap="mekar" class="relative z-20 -mt-3.5 flex justify-center">
                 <span class="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#DFC285] via-[#C8A464] to-[#DFC285] border border-[#FFF7E2]/70 px-4 py-1 text-[10px] font-bold uppercase tracking-[0.24em] text-[#132623] shadow-md">
                     <span aria-hidden="true" class="w-1 h-1 rotate-45 bg-[#132623]"></span>
@@ -163,7 +154,6 @@
                 </span>
             </div>
 
-            {{-- Biografi Mempelai Wanita --}}
             <div class="relative z-10 px-6 pb-7 pt-4 text-center space-y-2">
                 <h3 data-gsap="kanan" class="font-kaligrafi text-5xl text-[#132623] leading-tight">{{ $undangan->nama_panggilan_wanita }}</h3>
                 <p data-gsap="teks" data-gsap-delay="0.06" class="font-serif text-base font-bold text-[#1F3431]">{{ $undangan->nama_lengkap_wanita }}</p>
@@ -194,7 +184,6 @@
     </div>
 </section>
 
-{{-- SEKSI 4A: SLIDESHOW KONSERVATORI SENJA TRANSISI KE SAVE THE DATE (TERSEMBUNYI SAAT MODE TANPA FOTO) --}}
 @if ($fotoGaleriSlideshow->isNotEmpty())
 <div
     data-slideshow-velvet
@@ -234,7 +223,6 @@
 </div>
 @endif
 
-{{-- SEKSI 4B: HITUNG MUNDUR — 4 KAPSUL PIL BOTANI TINGGI (rounded-full) --}}
 @if ($undangan->fiturAktif('hitung_mundur') && $isoTarget)
 <section
     data-layout-countdown="taman"
@@ -260,7 +248,6 @@
             <p data-gsap="teks" data-gsap-delay="0.06" class="text-xs text-[#F3DFA2]/90">{{ $tanggalLengkap }}</p>
         </div>
 
-        {{-- 4 Kapsul Pil Botani Tinggi Khas Velvet Garden --}}
         <div class="grid grid-cols-4 gap-2.5 pt-2">
             @foreach (['hari' => 'Hari', 'jam' => 'Jam', 'menit' => 'Menit', 'detik' => 'Detik'] as $var => $label)
                 <div data-gsap="mekar" data-gsap-delay="{{ number_format($loop->index * 0.07, 2, '.', '') }}" class="rounded-full bg-[#FDFBF7] text-[#1F3431] border-2 border-[#C8A464]/75 py-5 px-1.5 shadow-xl flex flex-col items-center justify-center">
@@ -291,7 +278,6 @@
 </section>
 @endif
 
-{{-- SEKSI 5: RANGKAIAN ACARA — KARTU LENTERA KONSERVATORI KACA ZAMRUD & PITA KUNINGAN --}}
 @if ($undangan->fiturAktif('acara') && $undangan->daftarAcara->isNotEmpty())
 <section
     data-layout-acara="taman"
@@ -315,20 +301,17 @@
                 @endphp
 
                 <article class="relative rounded-[1.85rem] bg-gradient-to-b from-[#17302B] via-[#112420] to-[#0C1B18] border border-[#C8A464]/65 text-[#F4F8F6] shadow-[0_24px_54px_-16px_rgba(3,10,8,0.85)] overflow-hidden kartu-3d">
-                    {{-- Bingkai Sudut Filigree Kuningan Victorian --}}
                     <span aria-hidden="true" class="pointer-events-none absolute top-3 left-3 h-4 w-4 border-t-2 border-l-2 border-[#DFC285]/70 rounded-tl-md z-20"></span>
                     <span aria-hidden="true" class="pointer-events-none absolute top-3 right-3 h-4 w-4 border-t-2 border-r-2 border-[#DFC285]/70 rounded-tr-md z-20"></span>
                     <span aria-hidden="true" class="pointer-events-none absolute bottom-3 left-3 h-4 w-4 border-b-2 border-l-2 border-[#DFC285]/70 rounded-bl-md z-20"></span>
                     <span aria-hidden="true" class="pointer-events-none absolute bottom-3 right-3 h-4 w-4 border-b-2 border-r-2 border-[#DFC285]/70 rounded-br-md z-20"></span>
 
-                    {{-- Pendar Cahaya Lentera Konservatori --}}
                     <div
                         aria-hidden="true"
                         class="pointer-events-none absolute inset-x-0 top-0 h-36"
                         style="background: radial-gradient(ellipse 75% 85% at 50% 0%, rgba(223,194,133,0.18) 0%, transparent 72%);"
                     ></div>
 
-                    {{-- Tajuk Acara --}}
                     <div class="relative z-10 px-6 pt-7 pb-5 text-center space-y-1.5">
                         <p data-gsap="turun" class="inline-flex items-center gap-2 text-[9.5px] font-bold uppercase tracking-[0.3em] text-[#DFC285]">
                             <span aria-hidden="true" class="h-px w-4 bg-[#C8A464]/70"></span>
@@ -340,7 +323,6 @@
                         </h3>
                     </div>
 
-                    {{-- Pita Tanggal & Waktu Kuningan 3-Kolom Khas Velvet Garden --}}
                     <div data-gsap="naik" class="relative z-10 mx-5 rounded-2xl bg-[#0B1815]/75 border border-[#C8A464]/45 px-3 py-3.5">
                         <div class="grid grid-cols-3 items-center divide-x divide-[#C8A464]/30 text-center">
                             <div class="px-1.5">
@@ -368,7 +350,6 @@
                         </div>
                     </div>
 
-                    {{-- Panel Lokasi Gading Hangat di Bawah Kartu --}}
                     <div class="relative z-10 mt-5 mx-5 mb-5 rounded-2xl bg-[#FDFBF7] text-[#1F3431] border border-[#C8A464]/55 px-5 py-5 text-center space-y-2.5 shadow-inner">
                         <div class="mx-auto w-8 h-8 rounded-full bg-[#132623]/10 border border-[#C8A464]/45 flex items-center justify-center text-[#8D6F3A]" aria-hidden="true">
                             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -412,7 +393,6 @@
 </section>
 @endif
 
-{{-- SEKSI 6: DRESS CODE & LIVE STREAMING --}}
 @if ($adaDressCode || (! empty($live['aktif']) && ! empty($live['link'])))
 <section class="relative bg-[#132623] px-4 py-9 space-y-5 overflow-hidden">
     @if ($adaDressCode)
@@ -452,7 +432,6 @@
 </section>
 @endif
 
-{{-- SEKSI 7: CERITA CINTA — LINIMASA LENTERA SULUR EMAS KONSERVATORI --}}
 @if ($undangan->fiturAktif('cerita_cinta') && ! empty($ceritaList))
 <section
     data-layout-cerita="taman"
@@ -470,7 +449,6 @@
     </div>
 
     <div class="max-w-md mx-auto relative pl-8 space-y-6">
-        {{-- Sulur Emas Vertikal Berpendar --}}
         <span aria-hidden="true" class="pointer-events-none absolute left-3 top-2 bottom-2 w-0.5 bg-gradient-to-b from-[#DFC285] via-[#C8A464]/65 to-transparent"></span>
 
         @foreach ($ceritaList as $idx => $cerita)
@@ -480,7 +458,6 @@
                     : null;
             @endphp
             <article class="relative">
-                {{-- Simpul Lentera Kunang-kunang Emas --}}
                 <span
                     data-gsap="mekar"
                     aria-hidden="true"
@@ -523,7 +500,6 @@
 </section>
 @endif
 
-{{-- SEKSI 8: GALERI KONSERVATORI PRESISI RAPI & BORDER EMAS TIPIS 1PX --}}
 @if (! $tanpaFoto && $undangan->fiturAktif('galeri') && $undangan->daftarGaleri->isNotEmpty())
 <section
     data-layout-galeri="taman"

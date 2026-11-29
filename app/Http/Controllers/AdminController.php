@@ -12,73 +12,68 @@ use App\Support\PengaturanSesiTemu;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Artisan;
-use Illuminate\Support\Facades\Hash;
-use Illuminate\Support\Facades\Schema;
-use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 
 class AdminController extends Controller
 {
-    /**
-     * @var list<string>
-     */
-    private const SLUG_TERCADANG = [
-        'masuk',
-        'daftar',
-        'keluar',
-        'dashboard',
-        'admin',
-        'demo',
-        'cek-link',
-        'up',
-    ];
     public function ringkasan(): View
     {
+        $sekarang = now();
+        $sekarangSql = $sekarang->format('Y-m-d H:i:s');
+        $awalBulanSql = $sekarang->copy()->startOfMonth()->format('Y-m-d H:i:s');
+        $akhirBulanSql = $sekarang->copy()->endOfMonth()->format('Y-m-d H:i:s');
+
         $totalClient = Pengguna::where('peran', 'client')->count();
 
-        $totalUndanganAktif = Undangan::where('status_publikasi', true)
-            ->where(function ($query): void {
-                $query->whereNull('berlaku_sampai')
-                    ->orWhere('berlaku_sampai', '>=', now());
-            })
-            ->count();
+        $ringkasUndangan = DB::table('undangan')
+            ->selectRaw(
+                'SUM(CASE WHEN status_publikasi = 1 AND (berlaku_sampai IS NULL OR berlaku_sampai >= ?) THEN 1 ELSE 0 END) as total_aktif, '
+                .'SUM(CASE WHEN status_publikasi = 0 AND (berlaku_sampai IS NULL OR berlaku_sampai >= ?) THEN 1 ELSE 0 END) as total_draft, '
+                .'SUM(CASE WHEN berlaku_sampai IS NOT NULL AND berlaku_sampai < ? THEN 1 ELSE 0 END) as total_kedaluwarsa',
+                [$sekarangSql, $sekarangSql, $sekarangSql]
+            )
+            ->first();
 
-        $totalDraft = Undangan::where('status_publikasi', false)->count();
+        $ringkasTransaksi = DB::table('transaksi')
+            ->selectRaw(
+                'COALESCE(SUM(CASE WHEN status = ? AND created_at BETWEEN ? AND ? THEN total_bayar ELSE 0 END), 0) as omzet_bulan_ini, '
+                .'SUM(CASE WHEN status = ? THEN 1 ELSE 0 END) as jumlah_menunggu',
+                ['lunas', $awalBulanSql, $akhirBulanSql, 'menunggu_verifikasi']
+            )
+            ->first();
 
-        $totalKedaluwarsa = Undangan::whereNotNull('berlaku_sampai')
-            ->where('berlaku_sampai', '<', now())
-            ->count();
-
-        $omzetBulanIni = (int) Transaksi::where('status', 'lunas')
-            ->whereBetween('created_at', [now()->startOfMonth(), now()->endOfMonth()])
-            ->sum('total_bayar');
-
-        $jumlahMenungguVerifikasi = Transaksi::where('status', 'menunggu_verifikasi')->count();
-
-        $antreanVerifikasi = Transaksi::with(['undangan', 'pengguna', 'tema'])
+        $antreanVerifikasi = Transaksi::with([
+            'undangan:id,slug,nama_panggilan_pria,nama_panggilan_wanita',
+            'pengguna:id,nama,email',
+            'tema:id,nama_tema',
+        ])
             ->where('status', 'menunggu_verifikasi')
             ->latest()
             ->limit(5)
             ->get();
 
-        $aktivitasTerbaru = Schema::hasTable('log_aktivitas_admin')
-            ? LogAktivitasAdmin::with('admin')->latest('created_at')->latest('id')->limit(6)->get()
-            : collect();
+        $aktivitasTerbaru = LogAktivitasAdmin::with('admin:id,nama')
+            ->latest('created_at')
+            ->latest('id')
+            ->limit(6)
+            ->get();
 
-        $undanganTerbaru = Undangan::with(['pengguna', 'tema'])
+        $undanganTerbaru = Undangan::with(['pengguna:id,nama,email', 'tema:id,nama_tema'])
             ->latest()
             ->limit(5)
             ->get();
 
         return view('admin.ringkasan', [
             'totalClient' => $totalClient,
-            'totalUndanganAktif' => $totalUndanganAktif,
-            'totalDraft' => $totalDraft,
-            'totalKedaluwarsa' => $totalKedaluwarsa,
-            'omzetBulanIni' => $omzetBulanIni,
-            'jumlahMenungguVerifikasi' => $jumlahMenungguVerifikasi,
+            'totalUndanganAktif' => (int) ($ringkasUndangan->total_aktif ?? 0),
+            'totalDraft' => (int) ($ringkasUndangan->total_draft ?? 0),
+            'totalKedaluwarsa' => (int) ($ringkasUndangan->total_kedaluwarsa ?? 0),
+            'omzetBulanIni' => (int) ($ringkasTransaksi->omzet_bulan_ini ?? 0),
+            'jumlahMenungguVerifikasi' => (int) ($ringkasTransaksi->jumlah_menunggu ?? 0),
             'antreanVerifikasi' => $antreanVerifikasi,
             'aktivitasTerbaru' => $aktivitasTerbaru,
             'undanganTerbaru' => $undanganTerbaru,
@@ -90,7 +85,8 @@ class AdminController extends Controller
         $pencarian = trim((string) $request->query('q', ''));
         $status = (string) $request->query('status', 'semua');
 
-        $query = Undangan::with(['pengguna', 'tema'])->latest();
+        $query = Undangan::with(['pengguna:id,nama,email,nomor_wa', 'tema:id,nama_tema,kategori,tier,harga,diskon_tipe,diskon_nilai'])
+            ->latest();
 
         if ($pencarian !== '') {
             $query->where(function ($sub) use ($pencarian): void {
@@ -105,21 +101,16 @@ class AdminController extends Controller
         }
 
         if ($status === 'draft') {
-            $query->where('status_publikasi', false);
+            $query->draftMurni();
         } elseif ($status === 'aktif') {
-            $query->where('status_publikasi', true)
-                ->where(function ($sub): void {
-                    $sub->whereNull('berlaku_sampai')
-                        ->orWhere('berlaku_sampai', '>=', now());
-                });
+            $query->aktifPublik();
         } elseif ($status === 'kedaluwarsa') {
-            $query->whereNotNull('berlaku_sampai')
-                ->where('berlaku_sampai', '<', now());
+            $query->kedaluwarsa();
         }
 
-        $daftarUndangan = $query->get();
-        $daftarClient = Pengguna::where('peran', 'client')->orderBy('nama')->get(['id', 'nama', 'email']);
-        $daftarTema = Tema::where('aktif', true)->orderBy('id')->get();
+        $daftarUndangan = $query->paginate(50)->withQueryString();
+        $daftarClient = Pengguna::where('peran', 'client')->orderBy('nama')->limit(500)->get(['id', 'nama', 'email']);
+        $daftarTema = Tema::daftarAktifTercache();
 
         return view('admin.undangan.index', [
             'daftarUndangan' => $daftarUndangan,
@@ -150,7 +141,7 @@ class AdminController extends Controller
 
         $slug = Str::slug($tervalidasi['slug']);
 
-        if ($slug === '' || in_array($slug, self::SLUG_TERCADANG, true)) {
+        if ($slug === '' || Undangan::adalahSlugTercadang($slug)) {
             return back()->withErrors(['slug' => 'Nama link tidak valid atau merupakan kata yang dicadangkan sistem.'])->withInput();
         }
 
@@ -191,10 +182,14 @@ class AdminController extends Controller
     public function aktifkanUndangan(Request $request, Undangan $undangan): RedirectResponse
     {
         $durasiBulan = PengaturanSesiTemu::masaAktifBulan();
+        $batasBaru = now()->addMonths($durasiBulan);
+        $berlakuSampai = ($undangan->berlaku_sampai !== null && $undangan->berlaku_sampai->greaterThan($batasBaru))
+            ? $undangan->berlaku_sampai
+            : $batasBaru;
 
         $undangan->update([
             'status_publikasi' => true,
-            'berlaku_sampai' => now()->addMonths($durasiBulan),
+            'berlaku_sampai' => $berlakuSampai,
         ]);
 
         LogAktivitasAdmin::catat(
@@ -260,44 +255,52 @@ class AdminController extends Controller
 
     public function hapusUndangan(Request $request, Undangan $undangan, PengolahGambarService $pengolahGambar): RedirectResponse
     {
-        $undangan->loadMissing(['daftarGaleri', 'transaksi']);
+        $hasil = DB::transaction(static function () use ($undangan, $pengolahGambar): ?array {
+            /** @var Undangan|null $terkunci */
+            $terkunci = Undangan::whereKey($undangan->id)->lockForUpdate()->first();
+            if ($terkunci === null) {
+                return null;
+            }
 
-        $slugDihapus = $undangan->slug;
-        $undanganId = $undangan->id;
-        $pasangan = trim($undangan->nama_panggilan_pria.' & '.$undangan->nama_panggilan_wanita);
+            if ($terkunci->transaksi()->where('status', 'lunas')->lockForUpdate()->exists()) {
+                return ['ditolak' => true, 'slug' => $terkunci->slug];
+            }
 
-        $semuaPathBerkas = array_filter([
-            $undangan->foto_pria,
-            $undangan->foto_wanita,
-            data_get($undangan->pengaturan, 'foto_sampul'),
-            data_get($undangan->pengaturan, 'foto_pembuka'),
-            data_get($undangan->pengaturan, 'foto_penutup'),
-            data_get($undangan->pengaturan, 'foto_latar_tema'),
-            data_get($undangan->pengaturan, 'musik_kustom.path'),
-            ...$undangan->daftarPathFotoHitungMundur(),
-            ...collect((array) data_get($undangan->pengaturan, 'cerita_cinta', []))->pluck('foto')->all(),
-            ...$undangan->daftarGaleri->pluck('lokasi_foto')->all(),
-            ...$undangan->transaksi->pluck('bukti_pembayaran')->all(),
-        ], static fn ($path): bool => is_string($path) && $path !== '');
+            $terkunci->load(['daftarGaleri', 'transaksi']);
+            $info = [
+                'ditolak' => false,
+                'id' => $terkunci->id,
+                'slug' => $terkunci->slug,
+                'pasangan' => trim($terkunci->nama_panggilan_pria.' & '.$terkunci->nama_panggilan_wanita),
+                'aset' => $pengolahGambar->kumpulkanJalurAsetUndangan($terkunci),
+            ];
 
-        $undangan->delete();
+            $terkunci->delete();
 
-        foreach ($semuaPathBerkas as $path) {
-            $pengolahGambar->hapusBerkasJikaAda($path);
+            return $info;
+        });
+
+        if ($hasil === null) {
+            return back()->with('error', 'Undangan tidak ditemukan atau sudah dihapus.');
         }
 
-        Storage::disk('public')->deleteDirectory("undangan/{$undanganId}");
+        if (! empty($hasil['ditolak'])) {
+            return back()->with('error', "Undangan sesitemu.id/{$hasil['slug']} memiliki transaksi berstatus Lunas dan tidak dapat dihapus demi menjaga riwayat keuangan.");
+        }
+
+        Cache::forget(Transaksi::CACHE_ANTREAN_KEY);
+        $pengolahGambar->hapusKumpulanAsetUndangan($hasil['aset']);
 
         LogAktivitasAdmin::catat(
             'hapus',
             'undangan',
-            "Menghapus undangan {$pasangan} (sesitemu.id/{$slugDihapus}) beserta aset terlampir",
-            $undanganId,
+            "Menghapus undangan {$hasil['pasangan']} (sesitemu.id/{$hasil['slug']}) beserta aset terlampir",
+            $hasil['id'],
             null,
             $request->user()
         );
 
-        return back()->with('sukses', "Undangan sesitemu.id/{$slugDihapus} berhasil dihapus permanen.");
+        return back()->with('sukses', "Undangan sesitemu.id/{$hasil['slug']} berhasil dihapus permanen.");
     }
 
     public function bersihkanKedaluwarsa(Request $request): RedirectResponse
@@ -327,7 +330,7 @@ class AdminController extends Controller
         ]);
 
         $pengguna->update([
-            'kata_sandi' => Hash::make($tervalidasi['kata_sandi_baru']),
+            'kata_sandi' => $tervalidasi['kata_sandi_baru'],
         ]);
 
         LogAktivitasAdmin::catat(

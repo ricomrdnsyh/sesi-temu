@@ -27,7 +27,6 @@
     @include('komponen-undangan.meta-opengraph')
     <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet">
     <style>
-        /* Hero Sinema 2.5D Penuh 1 Layar HP, Tablet & Desktop Anti-Zoom */
         .sunda-hero-layar-penuh {
             height: 100svh;
             height: 100dvh;
@@ -39,7 +38,6 @@
             min-height: var(--tinggi-tirai-dalam-inv, 100dvh) !important;
         }
 
-        /* Transisi Sampul Scroll-Ke-Atas 60fps (GPU-Composited) Menyatu Langsung Ke Sinema Priangan */
         .tirai-fade-halus.tirai-gulir-atas {
             opacity: 1;
             transform: translate3d(0, 0, 0);
@@ -62,7 +60,6 @@
                 visibility 0s linear 0.92s;
         }
 
-        /* === KOREOGRAFI SINEMA 2.5D 60FPS PRIANGAN HERITAGE (BERLAPIS 6 BIDANG KEDALAMAN) === */
         @keyframes sundaLatarDolly {
             0% {
                 transform: scale(1.26) translate3d(0, 16px, 0);
@@ -230,7 +227,6 @@
             }
         }
 
-        /* Kondisi Awal Sebelum Undangan Dibuka */
         .sunda-latar-dolly {
             transform: scale(1.26) translate3d(0, 16px, 0);
             will-change: transform;
@@ -265,7 +261,6 @@
             will-change: transform, opacity;
         }
 
-        /* Aktivasi Serentak 60fps Ketika Undangan Dibuka (.cinema-aktif) */
         .cinema-aktif .sunda-latar-dolly {
             animation:
                 sundaLatarDolly 4.5s cubic-bezier(0.22, 1, 0.36, 1) 0s forwards,
@@ -325,7 +320,6 @@
             transform: none !important;
         }
 
-        /* Kemunculan Tipografi Mempelai Tepat Di Dalam Bingkai Oval Emas Video Sunda */
         .sunda-video-teks {
             transition:
                 opacity 1.15s cubic-bezier(0.22, 1, 0.36, 1),
@@ -392,21 +386,17 @@
     @include('komponen-undangan.bar-pratinjau-demo')
 
     <div data-tata-letak-tema class="min-h-screen w-full lg:flex">
-        {{-- PANGGUNG VISUAL DESKTOP KIRI (PRIANGAN HERITAGE) --}}
         @include('tema.sunda-heritage.partials._panggung-desktop')
 
-        {{-- KOLOM UNDANGAN PORTRAIT MOBILE-FIRST (TERPUSAT DI TENGAH WEB) --}}
         <div
             data-kolom-undangan
             class="w-full lg:w-[460px] xl:w-[490px] shrink-0 min-h-screen relative overflow-x-clip shadow-[0_0_70px_rgba(0,0,0,0.5)] lg:border-x border-[#C59B43]/45 bg-[#FAF4E8]">
-            {{-- Progres Baca Emas-Marun --}}
             <div data-progres-undangan aria-hidden="true" x-show="undanganTerbuka" x-cloak
                 class="fixed top-0 inset-x-0 mx-auto w-full lg:w-[460px] xl:w-[490px] z-[60] h-[3px] bg-black/20">
                 <div class="h-full transition-all duration-150 bg-gradient-to-r from-[#6E2C2C] via-[#C59B43] to-[#F3E5AB]"
                     :style="'width: ' + scrollPersen + '%'"></div>
             </div>
 
-            {{-- Jendela Latar Terpin Priangan --}}
             <div data-latar-undangan aria-hidden="true"
                 class="pointer-events-none fixed inset-y-0 inset-x-0 mx-auto w-full lg:w-[460px] xl:w-[490px] z-0 overflow-hidden bg-[#F3E8D6]">
                 <img src="{{ $urlFotoLatar }}" alt=""
@@ -414,13 +404,10 @@
                 <div class="absolute inset-0 bg-gradient-to-b from-[#FAF4E8]/70 via-[#FAF4E8]/45 to-[#FAF4E8]/75"></div>
             </div>
 
-            {{-- INTRO PEMBUKA BESPOKE SEBELUM SAMPUL --}}
             @include('komponen-undangan.intro-pembuka')
 
-            {{-- SAMPUL PEMBUKA FADE HALUS --}}
             @include('tema.sunda-heritage.partials._sampul')
 
-            {{-- KONTEN UTAMA SUNDA SIGER HERITAGE --}}
             <main data-panggung-3d data-sinema-gsap="sunda" class="panggung-3d relative z-10 {{ $tampilBarDemo ? 'pt-14' : '' }}">
                 @include('tema.sunda-heritage.partials._hero-dan-pembuka')
                 @include('tema.sunda-heritage.partials._konten-utama')
@@ -428,7 +415,6 @@
             </main>
         </div>
 
-        {{-- PANGGUNG VISUAL DESKTOP KANAN (KEEPSAKE PRIANGAN HERITAGE) --}}
         @include('tema.sunda-heritage.partials._panggung-desktop-kanan')
     </div>
 

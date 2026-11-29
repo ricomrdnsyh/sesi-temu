@@ -1,4 +1,3 @@
-{{-- SEKSI 10: AMPLOP DIGITAL KERATON (BUKA-TUTUP KARTU BANK GLOSSY) --}}
 @if ($undangan->fiturAktif('amplop_digital') && ($undangan->daftarAmplop->isNotEmpty() || $alamatKado !== ''))
     <section data-layout-amplop x-data="{ amplopTerbuka: false }" class="relative py-12 px-5">
         <div
@@ -65,7 +64,6 @@
     </section>
 @endif
 
-{{-- SEKSI 11: RSVP & WISHES (BLOK SOGAN PADAT #472A1C) --}}
     <section id="buku-tamu" class="relative bg-[#472A1C] shadow-[0_0_0_2px_#472A1C] text-[#FFFAF5] py-14 px-5">
         <div class="max-w-md mx-auto">
             <div class="text-center space-y-2">
@@ -149,7 +147,6 @@
                                 </p>
                             </form>
 
-                            {{-- Daftar Ucapan Demo Scrollable --}}
                             <div class="pt-5 border-t border-[#472A1C]/15 space-y-3">
                                 <div class="flex items-center justify-between gap-2">
                                     <h3 class="font-serif text-lg font-bold text-[#472A1C]">
@@ -182,7 +179,7 @@
                                 </div>
                             </div>
                         @else
-                            @if (!$undangan->sudahAktifPublik())
+                            @if (!empty($modePratinjau) || !$undangan->sudahAktifPublik())
                                 <div
                                     class="rounded-2xl border border-amber-300/70 bg-amber-50/95 p-5 text-[#2B180F] space-y-3">
                                     <p class="text-sm font-bold">Mode Pratinjau — Buku Tamu &amp; RSVP Dikunci</p>
@@ -257,10 +254,14 @@
                                 </form>
                             @endif
 
-                            {{-- Daftar Ucapan --}}
-                            <div class="mt-7 pt-5 border-t border-[#472A1C]/15 space-y-3">
+                            @php
+                                $totalUcapanTampil = (int) ($totalBukuTamu ?? $undangan->buku_tamu_count ?? $undangan->bukuTamu->count());
+                                $urlEndpointUcapan = $undangan->slug ? route('undangan.ucapan.index', $undangan->slug) : '';
+                            @endphp
+                            <div x-data="bukuTamuPublik(@js($urlEndpointUcapan), @js(!empty($adaLebihBanyakUcapan)), {{ $totalUcapanTampil }})"
+                                class="mt-7 pt-5 border-t border-[#472A1C]/15 space-y-3">
                                 <h3 class="font-serif text-lg font-bold text-[#472A1C]">
-                                    Doa &amp; Ucapan ({{ $undangan->bukuTamu->count() }})
+                                    Doa &amp; Ucapan (<span x-text="totalUcapan">{{ $totalUcapanTampil }}</span>)
                                 </h3>
                                 <div data-lenis-prevent
                                     class="buku-tamu-scroll max-h-80 overflow-y-auto pr-1.5 space-y-2.5">
@@ -283,7 +284,26 @@
                                         <p class="text-xs text-[#472A1C]/65">Jadilah yang pertama memberikan doa restu.
                                         </p>
                                     @endforelse
+                                    <template x-for="ucapan in daftarTambahan" :key="ucapan.id">
+                                        <div class="rounded-2xl p-4 border border-[#D7BB83]/40 bg-white/80 space-y-1.5">
+                                            <div class="flex items-center justify-between gap-2">
+                                                <p class="font-semibold text-sm text-[#2B180F]" x-text="ucapan.nama_tamu"></p>
+                                                <span class="shrink-0 rounded-full px-2.5 py-0.5 text-[10px] font-semibold"
+                                                    :class="kelasStatus(ucapan.status_kehadiran, false, 'bg-[#472A1C]/10 text-[#472A1C]')"
+                                                    x-text="labelStatus(ucapan.status_kehadiran)"></span>
+                                            </div>
+                                            <p class="text-xs sm:text-sm text-[#472A1C]/85 leading-relaxed" x-text="ucapan.ucapan_doa"></p>
+                                            <p class="text-[10px] text-[#8C6823]/80" x-text="ucapan.waktu"></p>
+                                        </div>
+                                    </template>
                                 </div>
+                                <div x-show="adaLebihBanyak" x-cloak class="pt-1 text-center">
+                                    <button type="button" @click="muatLebihBanyak()" :disabled="sedangMemuat"
+                                        class="inline-flex items-center justify-center rounded-full border border-[#472A1C]/30 bg-white px-4 py-1.5 text-[11px] font-semibold text-[#472A1C] hover:bg-[#472A1C] hover:text-[#F3E5AB] transition cursor-pointer disabled:opacity-50">
+                                        <span x-text="sedangMemuat ? 'Memuat...' : 'Muat Lebih Banyak'"></span>
+                                    </button>
+                                </div>
+                                <p x-show="galatMuat" x-cloak x-text="galatMuat" class="text-[11px] text-rose-700 text-center"></p>
                             </div>
                     @endif
                 </div>
@@ -291,11 +311,9 @@
         </div>
     </section>
 
-{{-- SEKSI 12: DOA UNTUK PENGANTIN & TURUT MENGUNDANG (DI ATAS DIORAMA TERPIN) --}}
 @php $doaPengantin = $undangan->doaPengantin(); @endphp
 @if ($undangan->fiturAktif('doa_pengantin') || $adaTurutMengundang)
     <section class="relative py-12 px-5 space-y-6">
-        {{-- Kartu Doa Untuk Pengantin --}}
         @if ($undangan->fiturAktif('doa_pengantin'))
             <div data-section-doa-pengantin="keraton"
                 class="rounded-[22px] border-[4px] border-[#D7BB83] bg-[#FFFAF5]/93 px-6 py-10 text-center text-[#2B180F] shadow-xl space-y-4 kartu-3d">
@@ -322,7 +340,6 @@
             </div>
         @endif
 
-        {{-- Kartu Turut Mengundang (Opsional) --}}
         @if ($adaTurutMengundang)
             <div data-section-turut-mengundang="keraton"
                 class="rounded-[22px] border-[4px] border-[#D7BB83] bg-[#FFFAF5]/93 px-6 py-10 text-center text-[#2B180F] shadow-xl space-y-6 kartu-3d">
@@ -363,11 +380,9 @@
     </section>
 @endif
 
-{{-- SEKSI 13: PENUTUP KAPSUL SIMETRIS + ORNAMEN SUDUT MIRING & FOOTER SOGAN --}}
 <section data-layout-penutup="keraton" class="relative pt-8 pb-20 px-5 overflow-hidden">
     <div
         class="relative mx-auto max-w-[395px] rounded-[500px] border-[3px] border-[#D7BB83]/85 bg-[#FFFAF5]/92 px-7 pt-5 pb-36 text-center text-[#2B180F] shadow-2xl overflow-hidden kartu-3d">
-        {{-- Sepasang Ornamen Sudut Bawah Miring Simetris di Belakang Teks agar Nama Mempelai 100% Terbaca --}}
         <div data-gsap="kiri" class="pointer-events-none absolute -bottom-10 -left-9 w-32 z-0">
             <img src="{{ $asetJawa['bungaLili'] }}" alt="" aria-hidden="true" loading="lazy"
                 decoding="async" class="w-full opacity-75 jawa-potret-tutup-kiri">
@@ -408,11 +423,14 @@
                     class="font-serif text-2xl sm:text-3xl font-bold uppercase tracking-[0.14em] text-[#472A1C] drop-shadow-[0_1px_4px_rgba(255,250,245,0.95)]">
                     {{ $undangan->nama_panggilan_pria }} &amp; {{ $undangan->nama_panggilan_wanita }}
                 </p>
+                <p data-gsap="naik" data-gsap-delay="0.12"
+                    class="text-[10.5px] font-semibold uppercase tracking-[0.22em] text-[#8C6823]">
+                    {{ $hashtagPasangan }}
+                </p>
             </div>
         </div>
     </div>
 
-    {{-- Hamparan Bunga Mawar Menutup Tepi Bawah di Atas Footer --}}
     <img src="{{ $asetJawa['bungaDepan'] }}" alt="" aria-hidden="true"
         class="pointer-events-none absolute bottom-0 inset-x-0 w-full z-20">
 </section>

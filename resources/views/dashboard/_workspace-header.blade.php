@@ -10,7 +10,6 @@
     data-workspace-header
     class="sticky top-0 z-30 lg:px-8 xl:px-10 lg:pt-3 lg:pb-1 lg:bg-gradient-to-b lg:from-ivory lg:via-ivory/90 lg:to-transparent"
 >
-    {{-- Header Mobile & Tablet (< lg) — Seragam dengan Dashboard Awal --}}
     <div class="lg:hidden bg-white/95 backdrop-blur-md border-b border-champagne/20 px-4 h-14 flex items-center justify-between gap-3">
         <a href="{{ route('beranda') }}" class="flex items-center text-charcoal shrink-0 group">
             <img
@@ -40,7 +39,6 @@
         </div>
     </div>
 
-    {{-- Header Floating Desktop (lg+) --}}
     <div class="hidden lg:flex items-center justify-between gap-4 rounded-2xl bg-white/95 backdrop-blur-md px-5 py-2.5 ring-1 ring-champagne/25 shadow-[0_10px_28px_-16px_rgba(20,32,26,0.18)]">
         <div class="flex items-center gap-3 min-w-0">
             <span class="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-sage/12 text-sage ring-1 ring-sage/15 shrink-0">
@@ -52,10 +50,23 @@
             <div class="min-w-0 leading-tight">
                 <div class="flex items-center gap-2">
                     <p class="font-sans text-sm font-bold text-charcoal truncate">{{ $namaMempelaiHeader }}</p>
-                    <span class="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2 py-0.5 text-[10px] font-semibold text-emerald-700 ring-1 ring-emerald-200/80 shrink-0">
-                        <span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
-                        <span>Aktif</span>
-                    </span>
+                    @php $statusHeader = $undangan->statusKode(); @endphp
+                    @if ($statusHeader === 'aktif')
+                        <span class="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2 py-0.5 text-[10px] font-semibold text-emerald-700 ring-1 ring-emerald-200/80 shrink-0">
+                            <span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
+                            <span>Aktif</span>
+                        </span>
+                    @elseif ($statusHeader === 'kedaluwarsa')
+                        <span class="inline-flex items-center gap-1 rounded-full bg-rose-50 px-2 py-0.5 text-[10px] font-semibold text-rose-700 ring-1 ring-rose-200/80 shrink-0">
+                            <span class="h-1.5 w-1.5 rounded-full bg-rose-500"></span>
+                            <span>Kedaluwarsa</span>
+                        </span>
+                    @else
+                        <span class="inline-flex items-center gap-1 rounded-full bg-amber-50 px-2 py-0.5 text-[10px] font-semibold text-amber-800 ring-1 ring-amber-200/80 shrink-0">
+                            <span class="h-1.5 w-1.5 rounded-full bg-amber-500"></span>
+                            <span>Draft</span>
+                        </span>
+                    @endif
                 </div>
                 <p class="text-[11px] text-charcoal/55 truncate">
                     {{ $undangan->tema?->nama_tema ?? 'Tema Pilihan' }} &bull; sesitemu.id/{{ $undangan->slug }}

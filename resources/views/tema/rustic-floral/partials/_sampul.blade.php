@@ -1,4 +1,3 @@
-{{-- SAMPUL PEMBUKA RUSTIC FLORAL (GULIR KE ATAS) --}}
 <section
     data-transisi-sampul="fade-halus"
     class="tirai-fade-halus tirai-gulir-atas fixed inset-0 mx-auto h-dvh w-full lg:w-[460px] xl:w-[490px] z-40 {{ $tampilBarDemo ? 'pt-28 sm:pt-20 lg:pt-14' : '' }}"
@@ -13,16 +12,13 @@
         >
 
         @if ($pakaiFotoSampul)
-            {{-- Gradasi Sinematik Hangat-Zamrud (Jernih di Wajah, Lembut Menyatu di Atas & Bawah) --}}
             <div
                 aria-hidden="true"
                 class="pointer-events-none absolute inset-0"
                 style="background: linear-gradient(180deg, rgba(25,38,31,0.72) 0%, rgba(25,38,31,0.28) 22%, rgba(25,38,31,0.02) 45%, rgba(25,38,31,0.18) 64%, rgba(22,34,28,0.82) 86%, rgba(18,28,23,0.96) 100%);"
             ></div>
-            {{-- Bingkai Lengkung Tipis Fine-Art di Tepi Potret --}}
             <div aria-hidden="true" class="pointer-events-none absolute inset-3.5 rounded-t-[10rem] rounded-b-[1.75rem] border border-[#E5D5C0]/45 z-10"></div>
         @else
-            {{-- Fade Kabut Krem Lembut di Tengah (Menyatu Halus dengan Lukisan Pergola Botani) --}}
             <div
                 aria-hidden="true"
                 class="pointer-events-none absolute inset-0"
@@ -33,7 +29,6 @@
         @include('komponen-undangan.lapisan-motion', ['efekMotion' => 'kelopak', 'konteks' => 'sampul'])
 
         @if ($pakaiFotoSampul)
-            {{-- Mode Foto: Tajuk Editorial Botani di Atas, Potret Mempelai Utuh di Tengah, Sapaan Melayang Halus di Bawah --}}
             <div class="relative z-20 px-8 pt-8 sm:pt-10 text-center text-white space-y-1.5">
                 <svg aria-hidden="true" viewBox="0 0 64 20" class="w-14 h-4 mx-auto text-[#E5C99B] opacity-90" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round">
                     <path d="M32 14 C25 8, 17 6, 8 9 C15 13, 24 14, 32 14 Z" fill="currentColor" fill-opacity="0.25"/>
@@ -89,7 +84,6 @@
                 </p>
             </div>
         @else
-            {{-- Mode Tanpa Foto: Tipografi & Tombol Melayang Halus di Dalam Fade Cahaya Pergola --}}
             <div class="relative z-20 w-full max-w-[330px] px-4 py-6 text-center text-[#2B3732] space-y-5">
                 <div class="space-y-2">
                     <span aria-hidden="true" class="block w-8 h-[1.5px] mx-auto bg-[#BFA15F]"></span>

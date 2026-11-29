@@ -1,4 +1,3 @@
-{{-- SEKSI 2: PANGGUNG HERO VIDEO MOTION ADAT JAWA KERATON (+ DIORAMA 3D FALLBACK / LATAR CUSTOM) --}}
 @php
     $pakaiVideoHeroJawa = empty($urlFotoLatarCustom);
     $syaratFallbackAktif = $pakaiVideoHeroJawa ? '(undanganTerbuka && videoHeroGagal)' : 'undanganTerbuka';
@@ -14,7 +13,6 @@
             :class="!videoHeroGagal ? 'jawa-kamera-video-aktif' : ''"
         @endif
     >
-        {{-- LAPISAN FALLBACK DIORAMA 3D BERLAPIS (HANYA DIRENDER AKTIF BILA LATAR CUSTOM / VIDEO GAGAL) --}}
         <div
             class="absolute inset-0 w-full h-full {{ $pakaiVideoHeroJawa ? 'z-0' : 'z-10' }}"
             @if ($pakaiVideoHeroJawa)
@@ -22,7 +20,6 @@
                 x-cloak
             @endif
         >
-            {{-- Z-0: Lukisan Hutan & Pegunungan Vintage / Foto Latar Custom --}}
             <div class="lapis-paralaks-scroll absolute -inset-5 pointer-events-none" style="--sp: 0.05; --pz: 0px;">
                 <img
                     src="{{ $urlFotoLatar }}"
@@ -33,7 +30,6 @@
                 >
             </div>
 
-            {{-- Z-1: Sinar Hangat + Kawanan Burung Terbang + Kupu-Kupu Emas 3D --}}
             <div aria-hidden="true" class="pointer-events-none absolute inset-0 overflow-hidden z-10">
                 <div class="absolute -top-20 left-[15%] w-40 h-[120%] bg-gradient-to-b from-[#FFF6DF]/20 via-[#F3E5AB]/6 to-transparent blur-lg animasi-sinar"></div>
 
@@ -59,7 +55,6 @@
                 </div>
             </div>
 
-            {{-- Z-2: Bingkai Ukiran Emas Keraton --}}
             <div
                 class="absolute top-[4%] inset-x-3 sm:inset-x-5 h-[69%] z-20 flex items-center justify-center"
                 :class="{{ $syaratFallbackAktif }} ? 'jawa-bingkai-masuk' : 'opacity-0'"
@@ -79,7 +74,6 @@
                 </div>
             </div>
 
-            {{-- Z-3..Z-6: Janur Kuning, Pendopo Joglo, Mawar Depan & Gerbang Gunungan --}}
             <img
                 src="{{ $asetJawa['janur'] }}"
                 alt=""
@@ -128,7 +122,6 @@
             >
         </div>
 
-        {{-- LAPISAN VIDEO MOTION HD ADAT JAWA KERATON (PRE-WARMED DI DETIK 0.72 -> GUNUNGAN LANGSUNG MEMBUKA TANPA JEDA) --}}
         @if ($pakaiVideoHeroJawa)
             <video
                 x-ref="heroVideo"
@@ -148,7 +141,6 @@
             ></video>
         @endif
 
-        {{-- OVERLAY TIPOGRAFI MEMPELAI — MUNCUL SINKRON TEPAT DI DALAM BINGKAI EMAS VIDEO (DETIK 13.15) --}}
         <div
             class="absolute inset-x-[16%] top-[18.5%] bottom-[34.5%] z-20 flex flex-col items-center justify-center text-center px-3 jawa-video-teks"
             :class="({{ $pakaiVideoHeroJawa ? 'teksHeroTampil' : 'undanganTerbuka' }}) ? 'opacity-100 scale-100 translate-y-0' : 'opacity-0 scale-95 translate-y-3 pointer-events-none'"
@@ -175,7 +167,6 @@
                     {{ $hashtagPasangan }}
                 </p>
 
-                {{-- Indikator Gulir Mouse Animasi --}}
                 <div aria-hidden="true" class="pt-3 flex flex-col items-center gap-1">
                     <div class="w-4 h-7 rounded-full border-[1.5px] border-[#F3E5AB]/85 flex justify-center pt-1.5">
                         <span class="w-1 h-1.5 rounded-full bg-[#F3E5AB] animasi-gulir-roda"></span>
@@ -184,7 +175,6 @@
             </div>
         </div>
 
-        {{-- KONTROL HALUS: PUTAR ULANG ANIMASI PEMBUKA (SETELAH VIDEO SELESAI) --}}
         @if ($pakaiVideoHeroJawa)
             <button
                 type="button"
@@ -203,7 +193,6 @@
             </button>
         @endif
 
-        {{-- GRADASI HALUS PENYATU TEPI BAWAH HERO KE SEKSI SOGAN KAWUNG --}}
         <div
             aria-hidden="true"
             class="pointer-events-none absolute inset-x-0 bottom-0 h-14 z-20"

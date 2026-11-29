@@ -1,8 +1,6 @@
-{{-- SEKSI 3: PROFIL MEMPELAI — EDITORIAL POTRET MELT ASIMETRIS CELESTIAL NIGHT --}}
 <section data-layout-mempelai="celestial"
     class="relative bg-gradient-to-b from-[#0A1526] via-[#091322] to-[#08101E] celestial-pola-bintang px-5 py-14 overflow-hidden">
     <div class="relative z-10 max-w-md mx-auto space-y-8">
-        {{-- Tajuk Seksi Minimalis Astral --}}
         <div class="text-center space-y-2.5 px-2">
             <div data-gsap="turun" class="inline-flex items-center justify-center gap-2.5">
                 <span aria-hidden="true" class="h-px w-8 bg-gradient-to-r from-transparent to-[#D9B664]/70"></span>
@@ -23,7 +21,6 @@
             </p>
         </div>
 
-        {{-- KARTU MEMPELAI PRIA (POTRET FULL-BLEED MELT + TIPOGRAFI EDITORIAL RATA KIRI) --}}
         <article
             class="group relative rounded-[1.75rem] bg-[#0C192C] border border-[#D9B664]/42 shadow-[0_26px_54px_-18px_rgba(0,0,0,0.85)] overflow-hidden kartu-3d">
             @if (!$tanpaFoto && $undangan->urlFotoPria())
@@ -102,7 +99,6 @@
             </div>
         </article>
 
-        {{-- PEMISAH GARIS ORBIT CELESTIAL MINIMALIS --}}
         <div class="flex items-center justify-center gap-4 px-6" aria-hidden="true">
             <span data-gsap="garis"
                 class="h-px flex-1 bg-gradient-to-r from-transparent via-[#D9B664]/50 to-[#D9B664]/80"></span>
@@ -111,7 +107,6 @@
                 class="h-px flex-1 bg-gradient-to-l from-transparent via-[#D9B664]/50 to-[#D9B664]/80"></span>
         </div>
 
-        {{-- KARTU MEMPELAI WANITA (POTRET FULL-BLEED MELT + TIPOGRAFI EDITORIAL RATA KANAN) --}}
         <article
             class="group relative rounded-[1.75rem] bg-[#0C192C] border border-[#D9B664]/42 shadow-[0_26px_54px_-18px_rgba(0,0,0,0.85)] overflow-hidden kartu-3d">
             @if (!$tanpaFoto && $undangan->urlFotoWanita())
@@ -193,7 +188,6 @@
     </div>
 </section>
 
-{{-- SEKSI 4A: SLIDESHOW SINEMATIK TRANSISI KE KRONOGRAF HITUNG MUNDUR --}}
 @if ($fotoGaleriSlideshow->isNotEmpty())
     <div data-slideshow-heavenly data-gsap="potret" x-data="{
         slideAktif: 0,
@@ -221,7 +215,6 @@
     </div>
 @endif
 
-{{-- SEKSI 4B: HITUNG MUNDUR — KRONOGRAF KACA MALAM TERPADU (BERBEDA DARI UBIN KUBAH SYAR'I) --}}
 @if ($undangan->fiturAktif('hitung_mundur') && $isoTarget)
     <section data-layout-countdown="celestial" x-data="{
         targetMs: new Date(@js($isoTarget)).getTime(),
@@ -254,7 +247,6 @@
                 </p>
             </div>
 
-            {{-- Bar Kronograf Kaca Safir 4-Kolom Bersekat Garis Emas Tipis --}}
             <div data-gsap="mekar"
                 class="relative rounded-2xl bg-gradient-to-b from-[#13253E]/88 to-[#0B1729]/95 border border-[#D9B664]/45 px-2 py-5 shadow-[0_20px_44px_-16px_rgba(0,0,0,0.85)] overflow-hidden">
                 <span aria-hidden="true"
@@ -295,7 +287,6 @@
     </section>
 @endif
 
-{{-- SEKSI 5: JADWAL AKAD & WALIMAH — ROYAL CELESTIAL INVITATION PASS (GAYA TIKET EDITORIAL ARSITEKTURAL) --}}
 @if ($undangan->fiturAktif('acara') && $undangan->daftarAcara->isNotEmpty())
     <section data-layout-acara="celestial"
         class="relative bg-gradient-to-b from-[#0B1728] via-[#091322] to-[#08101E] celestial-pola-bintang px-5 py-14 overflow-hidden">
@@ -322,11 +313,9 @@
                     @endphp
                     <article
                         class="relative rounded-2xl bg-gradient-to-br from-[#13253E] via-[#0E1C31] to-[#091322] border border-[#D9B664]/45 shadow-[0_24px_50px_-18px_rgba(0,0,0,0.85)] overflow-hidden kartu-3d">
-                        {{-- Garis Aksen Atas Emas Tipis --}}
                         <span aria-hidden="true"
                             class="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-[#E5C474]/80 to-transparent"></span>
 
-                        {{-- Bagian Atas Tiket: Tajuk Prosesi Kiri + Blok Tanggal Besar Kanan --}}
                         <div class="px-5 sm:px-6 pt-6 pb-5 flex items-center justify-between gap-4">
                             <div class="text-left space-y-1 min-w-0">
                                 <span data-gsap="turun"
@@ -358,7 +347,6 @@
                             </div>
                         </div>
 
-                        {{-- Garis Perforasi Tiket Bintang Dengan Coakan Samping --}}
                         <div class="relative flex items-center" aria-hidden="true">
                             <span
                                 class=" -ml-2.5 h-5 w-5 rounded-full bg-[#091322] border-r border-[#D9B664]/45 shrink-0"></span>
@@ -369,7 +357,6 @@
                                 class="-mr-2.5 h-5 w-5 rounded-full bg-[#091322] border-l border-[#D9B664]/45 shrink-0"></span>
                         </div>
 
-                        {{-- Bagian Bawah Tiket: Rincian Waktu & Lokasi Rata Kiri + Tombol Maps --}}
                         <div class="px-5 sm:px-6 pt-4 pb-6 text-left space-y-4">
                             <div data-gsap="naik" class="flex items-start gap-3">
                                 <span
@@ -440,7 +427,6 @@
     </section>
 @endif
 
-{{-- SEKSI 6: ADAB & NUANSA BUSANA (SWATCH PALETTE) + LIVE STREAMING (BANNER HORIZONTAL) --}}
 @if ($adaDressCode || (!empty($live['aktif']) && !empty($live['link'])))
     <section class="relative bg-[#08101E] px-5 py-10 space-y-5 overflow-hidden">
         @if ($adaDressCode)
@@ -519,7 +505,6 @@
     </section>
 @endif
 
-{{-- SEKSI 7: LINIMASA KONSTELASI BINTANG — PERJALANAN TA'ARUF (LEFT-RAIL TIMELINE EDITORIAL) --}}
 @if ($undangan->fiturAktif('cerita_cinta') && !empty($ceritaList))
     <section data-layout-cerita="celestial"
         class="relative bg-gradient-to-b from-[#08101E] via-[#0B172A] to-[#08101E] celestial-pola-bintang px-5 py-14 overflow-hidden">
@@ -540,7 +525,6 @@
         </div>
 
         <div class="relative z-10 max-w-md mx-auto pl-8 space-y-6">
-            {{-- Garis Vertikal Konstelasi Di Sisi Kiri --}}
             <span aria-hidden="true"
                 class="pointer-events-none absolute left-[11px] top-3 bottom-3 w-px bg-gradient-to-b from-[#D9B664]/15 via-[#D9B664]/65 to-[#D9B664]/15"></span>
 
@@ -554,7 +538,6 @@
                 @endphp
 
                 <article class="relative">
-                    {{-- Simpul Bintang Bernomor Pada Rel Kiri --}}
                     <div data-gsap="mekar" aria-hidden="true"
                         class="absolute -left-8 top-4 flex h-6 w-6 items-center justify-center rounded-full bg-[#091322] border border-[#D9B664]/80 text-[9px] font-bold text-[#F3E5AB] shadow-[0_0_16px_rgba(217,182,100,0.45)]">
                         {{ $nomorBab }}
@@ -607,7 +590,6 @@
     </section>
 @endif
 
-{{-- SEKSI 8: GALERI KENANGAN — SPOTLIGHT SINEMA & PASANGAN 2-KOLOM SIMETRIS (SELALU GENAP DI BARIS BAWAH) --}}
 @if (!$tanpaFoto && $undangan->fiturAktif('galeri') && $undangan->daftarGaleri->isNotEmpty())
     @php
         $daftarFotoGaleri = $undangan->daftarGaleri->values();
@@ -634,9 +616,6 @@
                 'items' => [$daftarFotoGaleri[2], $daftarFotoGaleri[3]],
             ];
         } else {
-            // Jumlah ganjil (3,5,7,9...): 1 sorotan utama di atas + baris 2-kolom simetris hingga bawah.
-            // Jumlah genap >= 6 (6,8,10...): 1 sorotan utama + pasangan 2-kolom + 1 jeda sorotan tengah + pasangan 2-kolom,
-            // sehingga baris paling bawah SELALU 2 foto simetris tanpa foto sendirian.
             $barisGaleriCelestial[] = ['tipe' => 'sorotan', 'nomor' => 1, 'items' => [$daftarFotoGaleri[0]]];
             $sisaGaleri = $daftarFotoGaleri->slice(1)->values();
 

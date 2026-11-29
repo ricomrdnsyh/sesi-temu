@@ -1,4 +1,3 @@
-{{-- SEKSI 1: HERO DIORAMA ART DECO BALLROOM & CRYSTAL CHANDELIER --}}
 <div data-kartu-tumpuk class="bg-[#09090D]">
 <section
     data-diorama-3d="{{ $tierAktif }}"
@@ -6,7 +5,6 @@
 >
     <div class="relative w-full min-h-[calc(96dvh-2rem)] rounded-2xl border border-[#D4AF37]/60 overflow-hidden shadow-2xl bg-[#0B0B0F]">
         <div class="relative w-full h-full flex flex-col justify-between diorama-kamera-3d">
-            {{-- Z-0: Latar Ballroom dengan Gerak Lensa Halus Saat Tirai Terbuka --}}
             <div class="absolute inset-0 pointer-events-none overflow-hidden">
                 <img
                     src="{{ $urlFotoLatar }}"
@@ -17,7 +15,6 @@
                 <div class="absolute inset-0 bg-gradient-to-b from-black/80 via-black/45 to-black/92"></div>
             </div>
 
-            {{-- Z-1: Lampu Gantung Kristal Art Deco (Inline SVG) --}}
             <svg
                 aria-hidden="true"
                 viewBox="0 0 280 96"
@@ -40,7 +37,6 @@
                 </g>
             </svg>
 
-            {{-- Z-2: Bingkai Art Deco Emas-Obsidian --}}
             <div
                 class="pointer-events-none absolute inset-x-1.5 top-2 bottom-2 flex items-center justify-center z-10"
                 :class="undanganTerbuka ? 'noir-deco-masuk' : 'opacity-0'"
@@ -48,10 +44,8 @@
                 <img src="{{ $asetNoir['bingkai'] }}" alt="" class="w-full h-full object-contain opacity-95">
             </div>
 
-            {{-- Debu Emas Naik --}}
             @include('komponen-undangan.lapisan-motion', ['efekMotion' => 'debu-emas', 'konteks' => 'utama'])
 
-            {{-- Z-3: Tipografi Tengah Art Deco Bertahap (Tepat di Ruang Hitam Tengah di Bawah Kipas Sunburst Atas) --}}
             <div class="relative z-20 flex-1 flex flex-col justify-between px-11 pt-36 pb-20 text-center text-[#F5EFE6]">
                 <div class="my-auto space-y-2.5">
                     <div :class="undanganTerbuka ? 'noir-hero-baris-1' : 'opacity-0'" class="space-y-1.5">
@@ -81,7 +75,6 @@
                     </div>
                 </div>
 
-                {{-- Medallion Monogram Orbit + Indikator Gulir --}}
                 <div :class="undanganTerbuka ? 'noir-hero-bawah' : 'opacity-0'" class="pt-6 space-y-3">
                     <div aria-hidden="true" class="mx-auto w-5 h-8 rounded-full border border-[#D4AF37]/70 flex justify-center pt-1.5">
                         <span class="w-1 h-1.5 rounded-full bg-[#F3E5AB] animasi-gulir-roda"></span>
@@ -97,7 +90,6 @@
     </div>
 </section>
 
-{{-- GALA MARQUEE TICKER --}}
 <div class="py-2.5 bg-[#121118] border-y border-[#D4AF37]/45 overflow-hidden">
     <div class="animasi-marquee flex items-center gap-6 text-[10px] font-semibold uppercase tracking-[0.34em] text-[#F3E5AB]">
         @for ($i = 0; $i < 4; $i++)
@@ -114,7 +106,6 @@
 </div>
 </div>
 
-{{-- SEKSI 2: PRELUDE GALA & LANDSCAPE SPOTLIGHT FOTO PEMBUKA --}}
 @if ($undangan->fiturAktif('ayat_pembuka'))
 <section
     data-kartu-tumpuk
@@ -127,7 +118,6 @@
         <span aria-hidden="true" class="pointer-events-none absolute bottom-2 left-2 h-4 w-4 border-b border-l border-[#D4AF37]"></span>
         <span aria-hidden="true" class="pointer-events-none absolute bottom-2 right-2 h-4 w-4 border-b border-r border-[#D4AF37]"></span>
 
-        {{-- Monogram Bertemu --}}
         <div class="grid grid-cols-3 items-center max-w-[200px] mx-auto">
             <span data-gsap="kiri" class="fx-slide-left noir-font-judul text-4xl font-bold text-[#F3E5AB]">
                 {{ $undangan->inisialPria() }}

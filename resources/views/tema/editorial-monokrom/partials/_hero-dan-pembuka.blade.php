@@ -1,4 +1,3 @@
-{{-- SEKSI 1: HERO EDITORIAL EXHIBITION SPREAD (DARKROOM FOCUS + MASKED KINETIC TYPOGRAPHY) --}}
 <section
     id="ed-bab-01"
     data-diorama-3d="{{ $tierAktif }}"
@@ -7,7 +6,6 @@
 >
     <div class="relative w-full min-h-[calc(95dvh-1.75rem)] rounded-none border border-[#18181B] overflow-hidden bg-[#0E0E11] shadow-[6px_6px_0_0_#18181B]">
         <div class="relative w-full h-full flex flex-col justify-between diorama-kamera-3d">
-            {{-- Latar Foto Arsitektural Darkroom Pull-Focus + Toggle Filter B&W / Natural --}}
             <div class="absolute inset-0 pointer-events-none overflow-hidden">
                 <img
                     src="{{ $urlFotoLatar }}"
@@ -26,14 +24,12 @@
                 <div aria-hidden="true" class="absolute inset-0 ed-film-grain opacity-40"></div>
             </div>
 
-            {{-- Kilat Garis Horizon Shutter Saat Sampul Membuka --}}
             <div
                 aria-hidden="true"
                 :class="undanganTerbuka ? 'ed-kilat-shutter-aktif' : 'opacity-0'"
                 class="pointer-events-none absolute inset-x-0 top-1/2 -translate-y-1/2 h-[2px] bg-white shadow-[0_0_24px_rgba(255,255,255,0.95)] z-30"
             ></div>
 
-            {{-- Grid Arsitektural Tipis & Siku Pembidik --}}
             <div aria-hidden="true" class="pointer-events-none absolute inset-3.5 border border-white/18 z-10">
                 <span class="absolute -top-px -left-px h-3.5 w-3.5 border-t-2 border-l-2 border-white/85"></span>
                 <span class="absolute -top-px -right-px h-3.5 w-3.5 border-t-2 border-r-2 border-white/85"></span>
@@ -43,9 +39,7 @@
 
             @include('komponen-undangan.lapisan-motion', ['efekMotion' => 'halus', 'konteks' => 'utama'])
 
-            {{-- Konten Hero Kinetik --}}
             <div class="relative z-20 flex-1 flex flex-col justify-between p-5 sm:p-6 text-white">
-                {{-- Baris Atas: Telemetri + Saklar Interaktif Film 35mm B&W / Natural --}}
                 <div class="space-y-3">
                     <div class="flex items-center justify-between gap-2 pb-3 border-b border-white/25"
                         :class="undanganTerbuka ? 'ed-garis-hero-aktif' : 'opacity-0'">
@@ -76,7 +70,6 @@
                     </div>
                 </div>
 
-                {{-- Pusat Bawah: Masthead Nama Mempelai Bertingkat Masked Line-Reveal --}}
                 <div class="my-auto py-6 text-left space-y-2">
                     <h2 class="ed-serif uppercase tracking-[0.04em] leading-[0.94] text-white">
                         <span class="ed-mask-wrap">
@@ -109,7 +102,6 @@
                     </h2>
                 </div>
 
-                {{-- Footer Hero: Segel Kompas Berputar + Monogram + Indikator Scroll --}}
                 <div
                     :class="undanganTerbuka ? 'ed-garis-hero-aktif' : 'opacity-0'"
                     class="flex items-end justify-between gap-3 border-t border-white/25 pt-3.5"
@@ -139,9 +131,7 @@
     </div>
 </section>
 
-{{-- DUAL COUNTER-DIRECTIONAL KINETIC MARQUEE TICKER --}}
 <div class="bg-[#111114] border-y border-[#18181B] overflow-hidden select-none">
-    {{-- Pita 1: Bergerak ke Kiri (Solid Monospace) --}}
     <div class="py-2.5 border-b border-white/12 overflow-hidden">
         <div class="animasi-marquee flex ed-mono items-center gap-6 text-[9.5px] font-bold uppercase tracking-[0.32em] text-[#FAF9F6]">
             @for ($i = 0; $i < 4; $i++)
@@ -157,7 +147,6 @@
         </div>
     </div>
 
-    {{-- Pita 2: Bergerak Berlawanan ke Kanan (Hollow Stroke Serif) --}}
     <div aria-hidden="true" class="py-2 bg-[#0B0B0D] overflow-hidden">
         <div class="ed-marquee-kanan ed-serif ed-teks-garis flex items-center gap-8 text-xl sm:text-2xl uppercase tracking-[0.16em]">
             @for ($i = 0; $i < 4; $i++)
@@ -172,7 +161,6 @@
     </div>
 </div>
 
-{{-- SEKSI 2: 00 / PRELUDE SPREAD (SWISS GRID MONOGRAM + INK CURTAIN PHOTO WIPE) --}}
 @if ($undangan->fiturAktif('ayat_pembuka'))
 <section
     data-section-pembuka="editorial"
@@ -189,7 +177,6 @@
             <span>ARCHIVE &middot; {{ $tanggalTitik }}</span>
         </div>
 
-        {{-- Monogram Konvergen Arsitektural --}}
         <div class="grid grid-cols-3 items-center max-w-[230px] mx-auto text-center">
             <div data-gsap="kiri" class="fx-slide-left border border-white/30 bg-white/[0.03] py-3">
                 <span class="ed-serif text-4xl sm:text-5xl text-white leading-none">{{ $undangan->inisialPria() }}</span>

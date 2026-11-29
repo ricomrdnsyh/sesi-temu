@@ -1,4 +1,3 @@
-{{-- SAMPUL PEMBUKA ISLAMI SYAR'I: EDITORIAL FULL-BLEED ANDALUSIA & PLAKAT MIHRAB TANPA FOTO --}}
 <section
     data-transisi-sampul="fade-halus"
     class="tirai-fade-halus tirai-gulir-atas fixed inset-0 mx-auto h-dvh w-full lg:w-[460px] xl:w-[490px] z-40 {{ $tampilBarDemo ? 'pt-28 sm:pt-20 lg:pt-14' : '' }}"
@@ -6,9 +5,7 @@
     :class="undanganTerbuka ? 'tirai-terbuka pointer-events-none' : ''"
 >
     @if ($pakaiFotoSampul)
-        {{-- MODE FOTO: EDITORIAL FULL-BLEED BERSIH (POTRET LEGA TANPA KOTAK/ORNAMEN MENGHALANGI + LOWER-THIRD MELAYANG) --}}
         <div class="relative w-full h-full flex flex-col justify-between overflow-hidden bg-[#08221F]">
-            {{-- Foto Prewedding Penuh Layar --}}
             <img
                 src="{{ $urlFotoSampul }}"
                 alt="Sampul {{ $undangan->nama_panggilan_pria }} &amp; {{ $undangan->nama_panggilan_wanita }}"
@@ -17,20 +14,17 @@
                 class="absolute inset-0 w-full h-full object-cover object-top scale-[1.02] animasi-nafas"
             >
 
-            {{-- Gradasi Editorial Zamrud Andalusia (Jernih Penuh di Wajah Mempelai, Kontras Halus di Atas & Bawah) --}}
             <div
                 aria-hidden="true"
                 class="pointer-events-none absolute inset-0"
                 style="background: linear-gradient(180deg, rgba(7,31,28,0.82) 0%, rgba(7,31,28,0.50) 17%, rgba(7,31,28,0.08) 31%, rgba(7,31,28,0.0) 41%, rgba(7,31,28,0.0) 55%, rgba(7,31,28,0.62) 70%, rgba(6,26,24,0.92) 84%, rgba(4,19,17,0.98) 100%);"
             ></div>
 
-            {{-- Bingkai Tunggal Garis Tipis Kubah Emas (Clean Stationery Frame) --}}
             <div
                 aria-hidden="true"
                 class="pointer-events-none absolute inset-3.5 rounded-t-[10.5rem] rounded-b-[1.5rem] border border-[#E6D19C]/34 z-10"
             ></div>
 
-            {{-- Kilau Halus Di Tepi Luar (Menjaga Visual Tetap Bersih) --}}
             <div aria-hidden="true" class="pointer-events-none absolute inset-0 overflow-hidden z-[12] opacity-60">
                 @foreach ([
                     ['top: 24%; left: 9%;', 'w-1 h-1 bg-[#F3E5AB]', '0.3s'],
@@ -45,7 +39,6 @@
                 @endforeach
             </div>
 
-            {{-- 1. MASTHEAD ATAS BERSIH: RUB EL HIZB MINIMALIS, BASMALAH, NAMA MEMPELAI & TANGGAL --}}
             <header class="relative z-20 shrink-0 px-7 {{ $tampilBarDemo ? 'pt-5 sm:pt-6' : 'pt-7 sm:pt-8' }} text-center">
                 <svg
                     aria-hidden="true"
@@ -75,10 +68,8 @@
                 </p>
             </header>
 
-            {{-- Ruang Lega Penuh Untuk Potret Mempelai --}}
             <div class="flex-1 min-h-0"></div>
 
-            {{-- 2. KOMPOSISI EDITORIAL BAWAH: SAPAAN TAMU & TOMBOL MELAYANG BERSIH TANPA KOTAK --}}
             <div class="relative z-20 shrink-0 px-7 pb-7 sm:pb-8 text-center text-[#F7FBF8]">
                 <div aria-hidden="true" class="mx-auto mb-3.5 flex items-center justify-center gap-2.5 w-28">
                     <span class="h-px flex-1 bg-gradient-to-r from-transparent to-[#E6D19C]/60"></span>
@@ -118,9 +109,7 @@
             </div>
         </div>
     @else
-        {{-- MODE TANPA FOTO: STATIONERY CAT AIR ALHAMBRA BERSIH (TIPOGRAFI MELAYANG DI DALAM BINGKAI LUKISAN ZAMRUD) --}}
         <div class="relative w-full h-full flex flex-col justify-center items-center px-10 pt-24 pb-20 bg-[#EEF6F1] overflow-hidden">
-            {{-- Karya Latar Penuh: Bingkai Zamrud Alhambra, Bunga Melati Zaitun & Courtyard Cerah --}}
             <img
                 src="{{ $urlFotoLatar }}"
                 alt="Sampul {{ $undangan->nama_panggilan_pria }} &amp; {{ $undangan->nama_panggilan_wanita }}"
@@ -129,14 +118,12 @@
                 class="absolute inset-0 w-full h-full object-cover object-center scale-[1.01] animasi-nafas"
             >
 
-            {{-- Kabut Alabaster Cat Air Sangat Halus Di Pusat Agar Huruf Tajam Tanpa Menutupi Bingkai Bunga & Ornamen Tepi --}}
             <div
                 aria-hidden="true"
                 class="pointer-events-none absolute inset-0"
                 style="background: radial-gradient(ellipse 72% 56% at 50% 56%, rgba(250,253,251,0.90) 0%, rgba(245,250,247,0.70) 48%, rgba(245,250,247,0.14) 78%, transparent 100%);"
             ></div>
 
-            {{-- Kilau Zaitun Mikro Halus Di Tepi --}}
             <div aria-hidden="true" class="pointer-events-none absolute inset-0 overflow-hidden z-10 opacity-55">
                 @foreach ([
                     ['top: 28%; left: 16%;', 'w-1 h-1 bg-[#C5A059]', '0.3s'],
@@ -151,7 +138,6 @@
                 @endforeach
             </div>
 
-            {{-- Komposisi Letterpress Bersih Tanpa Kotak Kartu --}}
             <div class="relative z-20 w-full max-w-[295px] text-center text-[#0E3A36] space-y-5">
                 <div class="space-y-1.5">
                     <svg
@@ -189,14 +175,12 @@
                     </p>
                 </div>
 
-                {{-- Garis Berlian Tipis Pemisah --}}
                 <div aria-hidden="true" class="mx-auto flex items-center justify-center gap-2.5 w-24">
                     <span class="h-px flex-1 bg-gradient-to-r from-transparent to-[#C5A059]/75"></span>
                     <span class="h-1.5 w-1.5 rotate-45 bg-[#0E3A36]/80"></span>
                     <span class="h-px flex-1 bg-gradient-to-l from-transparent to-[#C5A059]/75"></span>
                 </div>
 
-                {{-- Sapaan Tamu & Tombol Zamrud Bersih --}}
                 <div class="space-y-2.5">
                     <div class="space-y-0.5">
                         <span class="sr-only">Kepada Yth. {{ $namaTamu }}</span>

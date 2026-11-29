@@ -8,18 +8,28 @@ class MediaPublik
 {
     public static function url(?string $path): ?string
     {
-        if (! $path) {
+        if (! is_string($path)) {
             return null;
         }
 
-        if (Str::startsWith($path, 'blob:')) {
-            return $path;
+        $bersih = trim($path);
+        if ($bersih === '') {
+            return null;
         }
 
-        if (Str::startsWith($path, ['http://', 'https://', 'aset-demo/', 'aset-tema/', 'storage/'])) {
-            return asset($path);
+        if (Str::startsWith($bersih, 'blob:')) {
+            return $bersih;
         }
 
-        return asset('storage/'.ltrim($path, '/'));
+        if (Str::startsWith($bersih, ['http://', 'https://'])) {
+            return $bersih;
+        }
+
+        $relatif = ltrim($bersih, '/');
+        if (Str::startsWith($relatif, ['aset-demo/', 'aset-tema/', 'musik/', 'logo/', 'storage/'])) {
+            return asset($relatif);
+        }
+
+        return asset('storage/'.$relatif);
     }
 }

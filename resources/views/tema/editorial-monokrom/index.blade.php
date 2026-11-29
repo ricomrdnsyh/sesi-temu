@@ -30,13 +30,11 @@
             font-family: 'Space Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
         }
 
-        /* Tekstur Film Grain 35mm Halus Ringan GPU */
         .ed-film-grain {
             background-image: radial-gradient(rgba(255, 255, 255, 0.09) 1px, transparent 0);
             background-size: 22px 22px;
         }
 
-        /* === TRANSISI BUKA SAMPUL: LEICA MECHANICAL HORIZONTAL SHUTTER APERTURE === */
         .tirai-fade-halus.tirai-shutter-editorial {
             clip-path: inset(0% 0% 0% 0%);
             opacity: 1;
@@ -57,7 +55,6 @@
             opacity: 0;
         }
 
-        /* === KOREOGRAFI DARKROOM FOCUS & MASKED TYPOGRAPHY REVEAL PADA HERO === */
         @keyframes edDarkroomFocus {
             0% {
                 transform: scale(1.22);
@@ -195,7 +192,6 @@
             animation: edPutarKompas 34s linear infinite;
         }
 
-        /* === TIRAI TINTA POTRET (INK SHUTTER WIPE ON SCROLL) === */
         .ed-tirai-foto {
             position: relative;
             overflow: hidden;
@@ -228,7 +224,6 @@
             transform: scale(1);
         }
 
-        /* Efek Tombol Slide-Invert Khas Editorial Arsitektural */
         .ed-btn-invert {
             position: relative;
             overflow: hidden;
@@ -250,7 +245,6 @@
             transform: translate3d(0, 0, 0);
         }
 
-        /* Bayangan Brutalis Arsitektural Halus */
         .ed-bayangan-tajam {
             box-shadow: 6px 6px 0 0 #18181B;
         }
@@ -259,7 +253,6 @@
             box-shadow: 6px 6px 0 0 rgba(250, 249, 246, 0.22);
         }
 
-        /* Nonaktifkan transform/perspective di panggung utama agar masthead sticky menempel presisi */
         main[data-sinema-gsap="editorial-monokrom"] {
             transform: none !important;
             perspective: none !important;
@@ -319,15 +312,12 @@
     @include('komponen-undangan.bar-pratinjau-demo')
 
     <div data-tata-letak-tema class="min-h-screen w-full lg:flex">
-        {{-- PANGGUNG VISUAL DESKTOP KIRI (VOGUE EXHIBITION BACKDROP) --}}
         @include('tema.editorial-monokrom.partials._panggung-desktop')
 
-        {{-- KOLOM UNDANGAN PORTRAIT MOBILE-FIRST (TERPUSAT DI TENGAH WEB — ZERO ROUNDED CORNERS) --}}
         <div
             data-kolom-undangan
             class="w-full lg:w-[460px] xl:w-[490px] shrink-0 min-h-screen relative overflow-x-clip shadow-[0_0_80px_rgba(0,0,0,0.78)] lg:border-x border-white/25 bg-[#FAF9F6]"
         >
-            {{-- Progres Baca Vernier Arsitektural --}}
             <div
                 data-progres-undangan
                 aria-hidden="true"
@@ -340,13 +330,10 @@
                 </div>
             </div>
 
-            {{-- INTRO PEMBUKA BESPOKE SEBELUM SAMPUL --}}
             @include('komponen-undangan.intro-pembuka')
 
-            {{-- SAMPUL PEMBUKA LEICA SHUTTER APERTURE (VOGUE ISSUE COVER) --}}
             @include('tema.editorial-monokrom.partials._sampul')
 
-            {{-- KONTEN UTAMA EDITORIAL MONOKROM --}}
             <main data-panggung-3d data-sinema-gsap="editorial-monokrom" class="panggung-3d relative z-10 {{ $tampilBarDemo ? 'pt-14' : '' }}">
                 @include('tema.editorial-monokrom.partials._hero-dan-pembuka')
                 @include('tema.editorial-monokrom.partials._konten-utama')
@@ -354,7 +341,6 @@
             </main>
         </div>
 
-        {{-- PANGGUNG VISUAL DESKTOP KANAN (EXHIBITION MONOGRAM & TELEMETRY) --}}
         @include('tema.editorial-monokrom.partials._panggung-desktop-kanan')
     </div>
 
@@ -364,7 +350,6 @@
     @include('komponen-undangan.modal-galeri')
     @include('komponen-undangan.skrip-tema')
 
-    {{-- Pengamat Tirai Tinta Potret (Ink Shutter Wipe Observer) --}}
     <script>
         (function () {
             const daftarFoto = document.querySelectorAll('.ed-tirai-foto');

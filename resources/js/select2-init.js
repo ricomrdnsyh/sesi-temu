@@ -60,10 +60,10 @@ const tentukanDropdownParent = (selectEl, varian) => {
         }
     }
 
-    // Jika berada di dalam modal fixed inset-0, tempelkan ke panel modal agar klik opsi tidak memicu @click.away.
-    const modalOverlay = selectEl.closest('.fixed.inset-0');
+    // Jika berada di dalam modal dialog / overlay fixed inset-0, tempelkan ke panel modal agar klik opsi tidak memicu @click.away.
+    const modalOverlay = selectEl.closest('[role="dialog"], .fixed.inset-0');
     const panelModal = modalOverlay?.firstElementChild;
-    if (panelModal && panelModal.contains(selectEl) && varian !== 'dark-compact') {
+    if (panelModal && panelModal.contains(selectEl)) {
         if (getComputedStyle(panelModal).position === 'static') {
             panelModal.style.position = 'relative';
         }
@@ -368,13 +368,39 @@ export const inisialisasiSemuaSelect2 = (akar = document) => {
     });
 };
 
-export const amatiSelect2Baru = () => {
-    if (typeof MutationObserver === 'undefined' || !document.body) {
+let observerSelect2Terpasang = false;
+
+const bersihkanSelect2Terlepas = (node) => {
+    if (!(node instanceof Element)) {
         return;
     }
+    const daftar = node.tagName === 'SELECT'
+        ? [node]
+        : Array.from(node.querySelectorAll('select.select2-hidden-accessible'));
+
+    daftar.forEach((selectEl) => {
+        if ($(selectEl).data('select2')) {
+            try {
+                $(selectEl).off('.sesitemu').select2('destroy');
+            } catch {
+                // Abaikan bila elemen sudah dibersihkan
+            }
+        }
+    });
+};
+
+export const amatiSelect2Baru = () => {
+    if (observerSelect2Terpasang || typeof MutationObserver === 'undefined' || !document.body) {
+        return;
+    }
+    observerSelect2Terpasang = true;
 
     const observer = new MutationObserver((mutasiDaftar) => {
         mutasiDaftar.forEach((mutasi) => {
+            mutasi.removedNodes.forEach((node) => {
+                bersihkanSelect2Terlepas(node);
+            });
+
             mutasi.addedNodes.forEach((node) => {
                 if (!(node instanceof Element)) {
                     return;

@@ -278,10 +278,8 @@
 
     <h1 class="sr-only">Laporan &amp; Analitik</h1>
 
-    {{-- Baris Filter Periode Bulan & Tombol Ekspor --}}
     <div class="flex flex-col sm:flex-row sm:flex-wrap sm:items-center sm:justify-between gap-2.5 sm:gap-3">
         <div class="flex items-stretch gap-2 w-full sm:w-auto">
-            {{-- Filter Bulan & Tahun --}}
             <div class="flex-1 sm:flex-none flex items-center gap-1.5 rounded-lg bg-white px-3 py-2 sm:px-2.5 sm:py-1.5 shadow-xs ring-1 ring-champagne/30 min-w-0">
                 <svg class="h-3.5 w-3.5 text-sage shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <rect width="18" height="18" x="3" y="4" rx="2" ry="2"/>
@@ -373,7 +371,6 @@
         </div>
     @endif
 
-    {{-- 4 KPI Keuangan & Platform --}}
     <div class="grid grid-cols-2 xl:grid-cols-4 gap-3 sm:gap-4">
         <div class="min-w-0 rounded-xl bg-white p-3.5 sm:p-5 shadow-sm ring-1 ring-champagne/25 flex flex-col justify-between gap-2.5 sm:gap-3">
             <div class="flex items-start justify-between gap-1.5">
@@ -462,9 +459,7 @@
         </div>
     </div>
 
-    {{-- Grafik Tren 6 Bulan & Distribusi Kategori --}}
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 items-stretch">
-        {{-- Kolom Kiri (7/12): Grafik Tren Bulanan Interaktif --}}
         <div class="lg:col-span-7 min-w-0 rounded-2xl bg-white p-4 sm:p-6 shadow-sm ring-1 ring-champagne/20 flex flex-col justify-between overflow-hidden">
             <div>
                 <div class="flex flex-wrap items-start justify-between gap-2.5 pb-3.5 sm:pb-4 border-b border-champagne/20">
@@ -493,7 +488,6 @@
                     </div>
                 </div>
 
-                {{-- Ringkasan Cepat 6 Bulan --}}
                 <div class="mt-3.5 sm:mt-4 grid grid-cols-3 gap-2 sm:gap-2.5">
                     <div class="min-w-0 rounded-lg bg-ivory/75 px-2.5 py-2 sm:px-3 ring-1 ring-champagne/20">
                         <p class="text-[10px] sm:text-[11px] text-charcoal/55 truncate">Total 6 Bulan</p>
@@ -509,12 +503,10 @@
                     </div>
                 </div>
 
-                {{-- Kanvas Grafik SVG Interaktif --}}
                 <div
                     class="relative mt-4 sm:mt-5 select-none w-full"
                     @mouseleave="indeksAktif = null"
                 >
-                    {{-- Tooltip Melayang Saat Hover / Tap Bulan --}}
                     <div
                         x-show="titikAktif() !== null"
                         x-cloak
@@ -552,7 +544,6 @@
                             </linearGradient>
                         </defs>
 
-                        {{-- Garis Grid Horizontal & Label Sumbu Y --}}
                         @for ($idxTick = 0; $idxTick < 4; $idxTick++)
                             <g>
                                 <line
@@ -576,7 +567,6 @@
                             </g>
                         @endfor
 
-                        {{-- Batang Latar Halus Per Bulan --}}
                         @foreach ($rekapBulanan as $idxB => $barisB)
                             <rect
                                 :x="titikDi({{ $idxB }}).x - 16"
@@ -591,7 +581,6 @@
                             />
                         @endforeach
 
-                        {{-- Area Gradien & Garis Tren Halus --}}
                         <path
                             :d="pathArea()"
                             :fill="modeGrafik === 'omzet' ? 'url(#gradAreaTrenSage)' : 'url(#gradAreaTrenChampagne)'"
@@ -605,7 +594,6 @@
                             stroke-linejoin="round"
                         />
 
-                        {{-- Garis Panduan Vertikal Saat Hover --}}
                         <line
                             x-show="indeksAktif !== null"
                             :x1="titikAktif()?.x ?? 0"
@@ -617,7 +605,6 @@
                             stroke-dasharray="3 3"
                         />
 
-                        {{-- Titik Data, Label Sumbu X, & Area Sentuh Hover --}}
                         @foreach ($rekapBulanan as $idxB => $barisB)
                             @php
                                 $labelPendekBulan = explode(' ', (string) ($barisB['label'] ?? ''))[0] ?: ($barisB['label'] ?? '');
@@ -678,7 +665,6 @@
             </div>
         </div>
 
-        {{-- Kolom Kanan (5/12): Distribusi Kategori Katalog Tema --}}
         <div class="lg:col-span-5 min-w-0 rounded-2xl bg-white p-4 sm:p-6 shadow-sm ring-1 ring-champagne/20 flex flex-col justify-between">
             <div>
                 <div class="flex items-start justify-between gap-3 pb-3.5 sm:pb-4 border-b border-champagne/20">
@@ -691,7 +677,6 @@
                     </span>
                 </div>
 
-                {{-- Mini Statistik Platform --}}
                 <div class="mt-3.5 sm:mt-4 grid grid-cols-3 gap-2 sm:gap-2.5">
                     <div class="min-w-0 rounded-lg bg-ivory/75 px-2.5 py-2 sm:px-3 text-center ring-1 ring-champagne/20">
                         <p class="font-sans tabular-nums text-sm sm:text-base font-bold text-charcoal">{{ $totalUndangan }}</p>
@@ -707,7 +692,6 @@
                     </div>
                 </div>
 
-                {{-- Daftar Proporsi Kategori --}}
                 <div class="mt-5 space-y-3.5">
                     @foreach ($distribusiKategori as $kategoriItem)
                         @php
@@ -745,7 +729,6 @@
         </div>
     </div>
 
-    {{-- Ranking Tema Terlaris --}}
     <div class="min-w-0 overflow-hidden rounded-2xl bg-white p-4 sm:p-6 shadow-sm ring-1 ring-champagne/20">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3.5 sm:pb-4 mb-4 sm:mb-5 border-b border-champagne/20">
             <div>
@@ -803,7 +786,6 @@
         </div>
     </div>
 
-    {{-- Undangan Mendekati / Lewat Kedaluwarsa --}}
     <div class="min-w-0 overflow-hidden rounded-2xl bg-white p-4 sm:p-6 shadow-sm ring-1 ring-champagne/20">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3.5 sm:pb-4 mb-4 sm:mb-5 border-b border-champagne/20">
             <div>

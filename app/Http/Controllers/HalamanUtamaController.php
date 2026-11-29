@@ -19,9 +19,7 @@ class HalamanUtamaController extends Controller
 {
     public function beranda(): View
     {
-        $daftarTema = Tema::where('aktif', true)
-            ->orderBy('id')
-            ->get();
+        $daftarTema = Tema::daftarAktifTercache();
 
         $ringkasanKategori = Tema::ringkasanKategori($daftarTema);
 
@@ -52,9 +50,9 @@ class HalamanUtamaController extends Controller
 
         $slug = Str::slug($tervalidasi['slug']);
 
-        if ($slug === '') {
+        if ($slug === '' || Undangan::adalahSlugTercadang($slug)) {
             return back()
-                ->withErrors(['slug' => 'Format link hanya dapat berisi huruf, angka, dan tanda hubung.'])
+                ->withErrors(['slug' => 'Nama link tidak valid atau merupakan kata yang dicadangkan sistem.'])
                 ->withInput();
         }
 
@@ -79,11 +77,10 @@ class HalamanUtamaController extends Controller
 
     public function demoTema(string $slugTema, Request $request): View
     {
-        $tema = Tema::where('slug', $slugTema)
-            ->where('aktif', true)
-            ->firstOrFail();
+        $tema = Tema::daftarAktifTercache()->firstWhere('slug', $slugTema)
+            ?? Tema::where('slug', $slugTema)->where('aktif', true)->firstOrFail();
 
-        $namaTamu = trim((string) $request->query('to', ''));
+        $namaTamu = Str::limit(trim((string) $request->query('to', '')), 100, '');
         if ($namaTamu === '') {
             $namaTamu = 'Budi Santoso & Partner';
         }
@@ -94,15 +91,26 @@ class HalamanUtamaController extends Controller
             $gayaFont = 'bawaan';
         }
 
-        $undangan = $this->buatUndanganDemoInMemory($tema, $tanpaFoto, $gayaFont);
-
         if (! $request->boolean('embed') && ! $request->boolean('kanvas')) {
+            $dataDemo = KatalogKontenDemo::untukTema($tema);
+            $undanganRingan = new Undangan([
+                'tema_id' => $tema->id,
+                'slug' => 'demo-'.$tema->slug,
+                'nama_panggilan_pria' => $dataDemo['pria']['panggilan'],
+                'nama_panggilan_wanita' => $dataDemo['wanita']['panggilan'],
+                'pengaturan' => [
+                    'tanpa_foto' => $tanpaFoto,
+                    'foto_sampul' => $tanpaFoto ? null : ($dataDemo['foto_sampul'] ?? null),
+                ],
+            ]);
+            $undanganRingan->setRelation('tema', $tema);
+            $undanganRingan->setRelation('daftarGaleri', collect());
+
             $parameterKanvas = array_filter([
                 'kanvas' => 1,
-                'to' => $request->query('to'),
+                'to' => $request->filled('to') ? $namaTamu : null,
                 'tf' => $request->has('tf') ? ($tanpaFoto ? '1' : '0') : null,
                 'font' => $request->query('font'),
-                'dari' => $request->query('dari'),
             ], static fn ($nilai): bool => $nilai !== null && $nilai !== '');
 
             $modePerangkat = in_array($request->query('perangkat'), ['handphone', 'tablet', 'desktop'], true)
@@ -111,12 +119,14 @@ class HalamanUtamaController extends Controller
 
             return view('demo-pratinjau', [
                 'tema' => $tema,
-                'undangan' => $undangan,
+                'undangan' => $undanganRingan,
                 'namaTamu' => $namaTamu,
                 'modePerangkat' => $modePerangkat,
                 'urlKanvas' => route('tema.demo', array_merge(['slugTema' => $tema->slug], $parameterKanvas)),
             ]);
         }
+
+        $undangan = $this->buatUndanganDemoInMemory($tema, $tanpaFoto, $gayaFont);
 
         return view($tema->lokasi_view, [
             'undangan' => $undangan,

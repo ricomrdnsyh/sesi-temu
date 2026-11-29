@@ -8,6 +8,7 @@ use App\Models\LogAktivitasAdmin;
 use App\Models\Undangan;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\View\View;
 
 class AdminBukuTamuController extends Controller
@@ -16,8 +17,9 @@ class AdminBukuTamuController extends Controller
     {
         $statusKehadiran = (string) $request->query('status', 'semua');
         $undanganId = (int) $request->query('undangan_id', 0);
+        $pencarian = trim((string) $request->query('q', ''));
 
-        $query = BukuTamu::with(['undangan.tema'])->latest();
+        $query = BukuTamu::with('undangan:id,slug,nama_panggilan_pria,nama_panggilan_wanita')->latest();
 
         if (in_array($statusKehadiran, ['hadir', 'tidak_hadir', 'ragu'], true)) {
             $query->where('status_kehadiran', $statusKehadiran);
@@ -27,18 +29,37 @@ class AdminBukuTamuController extends Controller
             $query->where('undangan_id', $undanganId);
         }
 
-        $daftarUcapan = $query->get();
-        $daftarUndangan = Undangan::orderBy('nama_panggilan_pria')->get();
+        if ($pencarian !== '') {
+            $query->where(static function ($sub) use ($pencarian): void {
+                $sub->where('nama_tamu', 'like', "%{$pencarian}%")
+                    ->orWhere('ucapan_doa', 'like', "%{$pencarian}%");
+            });
+        }
+
+        $daftarUcapan = $query->paginate(50)->withQueryString();
+        $daftarUndangan = Undangan::orderBy('nama_panggilan_pria')
+            ->limit(500)
+            ->get(['id', 'slug', 'nama_panggilan_pria', 'nama_panggilan_wanita']);
+
+        $rekap = DB::table('buku_tamu')
+            ->select('status_kehadiran', DB::raw('COUNT(*) as jumlah'))
+            ->groupBy('status_kehadiran')
+            ->pluck('jumlah', 'status_kehadiran');
+
+        $totalHadir = (int) ($rekap['hadir'] ?? 0);
+        $totalRagu = (int) ($rekap['ragu'] ?? 0);
+        $totalTidakHadir = (int) ($rekap['tidak_hadir'] ?? 0);
 
         return view('admin.buku-tamu.index', [
             'daftarUcapan' => $daftarUcapan,
             'daftarUndangan' => $daftarUndangan,
             'statusKehadiran' => $statusKehadiran,
             'undanganId' => $undanganId,
-            'totalUcapan' => BukuTamu::count(),
-            'totalHadir' => BukuTamu::where('status_kehadiran', 'hadir')->count(),
-            'totalRagu' => BukuTamu::where('status_kehadiran', 'ragu')->count(),
-            'totalTidakHadir' => BukuTamu::where('status_kehadiran', 'tidak_hadir')->count(),
+            'pencarian' => $pencarian,
+            'totalUcapan' => $totalHadir + $totalRagu + $totalTidakHadir,
+            'totalHadir' => $totalHadir,
+            'totalRagu' => $totalRagu,
+            'totalTidakHadir' => $totalTidakHadir,
         ]);
     }
 

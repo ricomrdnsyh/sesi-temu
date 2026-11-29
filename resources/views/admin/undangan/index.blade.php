@@ -137,7 +137,6 @@
         </button>
     </div>
 
-    {{-- Kotak Filter Data --}}
     <form action="{{ route('admin.undangan.index') }}" method="GET" class="rounded-xl border border-dashed border-sage/50 bg-ivory/50 p-4 mb-5">
         <div class="flex items-center gap-1.5 text-xs font-bold text-sage mb-3">
             <svg class="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -163,7 +162,7 @@
     </form>
 
     <div class="w-full overflow-x-auto">
-    <table data-datatable data-page-length="10" data-empty-message="Tidak ada undangan yang cocok dengan filter." class="w-full text-sm">
+    <table data-datatable data-server-paginated="{{ $daftarUndangan->hasPages() ? 'true' : 'false' }}" data-page-length="10" data-empty-message="Tidak ada undangan yang cocok dengan filter." class="w-full text-sm">
         <thead>
             <tr class="border-b border-champagne/20 text-left text-xs uppercase text-charcoal/60">
                 <th data-no-sort class="py-3 dt-center text-center">Aksi</th>
@@ -307,7 +306,6 @@
                                 </form>
                             @endif
 
-                            {{-- Tombol Menu Lainnya (Titik Tiga, Delegated untuk Stabilitas DataTables) --}}
                             <button
                                 type="button"
                                 data-buka-menu-undangan
@@ -326,7 +324,7 @@
                     </td>
                     <td class="py-3.5 pr-4">
                         <p class="font-semibold text-charcoal">{{ $undangan->nama_panggilan_pria }} &amp; {{ $undangan->nama_panggilan_wanita }}</p>
-                        <a href="{{ $urlPublik }}" target="_blank" class="text-xs font-mono text-sage hover:underline">sesitemu.id/{{ $undangan->slug }}</a>
+                        <a href="{{ $urlPublik }}" target="_blank" rel="noopener" class="text-xs font-mono text-sage hover:underline">sesitemu.id/{{ $undangan->slug }}</a>
                     </td>
                     <td class="py-3.5 pr-4">
                         <p class="font-medium text-charcoal">{{ $undangan->pengguna?->nama ?? '-' }}</p>
@@ -342,18 +340,23 @@
                             <span class="rounded-full bg-amber-100 px-2.5 py-0.5 text-xs font-semibold text-amber-800">Draft</span>
                         @endif
 
-                        @if ($undangan->berlaku_sampai)
-                            <p class="mt-1 text-xs text-charcoal/60">s.d. {{ $undangan->berlaku_sampai->translatedFormat('d M Y') }}</p>
-                        @endif
-                    </td>
-                </tr>
-            @endforeach
+            @if ($undangan->berlaku_sampai)
+                <p class="mt-1 text-xs text-charcoal/60">s.d. {{ $undangan->berlaku_sampai->translatedFormat('d M Y') }}
+                </p>
+            @endif
+        </td>
+        </tr>
+        @endforeach
         </tbody>
-    </table>
+        </table>
     </div>
+    @if (method_exists($daftarUndangan, 'hasPages') && $daftarUndangan->hasPages())
+        <div class="mt-4 pt-4 border-t border-champagne/20">
+            {{ $daftarUndangan->links() }}
+        </div>
+    @endif
 </div>
 
-{{-- Dropdown Menu Aksi Undangan (Di Luar DataTables agar Bebas Konflik DOM) --}}
 <div
     data-menu-aksi-undangan
     x-show="menuTerbuka && menuAksi !== null"
@@ -480,7 +483,6 @@
     </form>
 </div>
 
-{{-- Modal Buat Undangan untuk Client --}}
 <div
     x-show="modalBuatTerbuka"
     x-cloak
@@ -660,7 +662,6 @@
     </div>
 </div>
 
-{{-- Modal Perpanjang Masa Aktif Undangan (Durasi Custom) --}}
 <div
     x-show="modalPerpanjangTerbuka"
     x-cloak

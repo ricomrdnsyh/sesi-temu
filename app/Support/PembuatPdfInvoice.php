@@ -4,8 +4,10 @@ namespace App\Support;
 
 use App\Models\Tema;
 use App\Models\Transaksi;
+use App\Support\Pdf\DokumenPdfDasar;
+use Illuminate\Support\Facades\Cache;
 
-class PembuatPdfInvoice
+class PembuatPdfInvoice extends DokumenPdfDasar
 {
     private const LEBAR = 595.28;
 
@@ -373,6 +375,7 @@ class PembuatPdfInvoice
 
     /**
      * Memuat logo horizontal resmi SesiTemu dan mengonversinya menjadi RGB lossless terkompresi FlateDecode.
+     * Hasil disimpan di Laravel Cache (dengan mtime berkas) + memori proses agar tidak mengulang pixel loop per request.
      *
      * @return array{lebar: int, tinggi: int, data: string}|null
      */
@@ -388,49 +391,69 @@ class PembuatPdfInvoice
             return null;
         }
 
-        $sumber = @imagecreatefromwebp($pathLogo);
-        if ($sumber === false) {
-            return null;
-        }
+        $mtime = (int) (@filemtime($pathLogo) ?: 0);
+        $cacheKey = "sesitemu.pdf_logo_horizontal_v1.{$mtime}";
 
-        $lebarAsli = imagesx($sumber);
-        $tinggiAsli = imagesy($sumber);
-        if ($lebarAsli <= 0 || $tinggiAsli <= 0) {
+        $tercache = Cache::remember($cacheKey, now()->addDays(7), static function () use ($pathLogo): ?array {
+            $sumber = @imagecreatefromwebp($pathLogo);
+            if ($sumber === false) {
+                return null;
+            }
+
+            $lebarAsli = imagesx($sumber);
+            $tinggiAsli = imagesy($sumber);
+            if ($lebarAsli <= 0 || $tinggiAsli <= 0) {
+                imagedestroy($sumber);
+
+                return null;
+            }
+
+            $lebarTarget = min(560, $lebarAsli);
+            $tinggiTarget = max(1, (int) round($tinggiAsli * ($lebarTarget / $lebarAsli)));
+
+            $kanvas = imagecreatetruecolor($lebarTarget, $tinggiTarget);
+            $putih = imagecolorallocate($kanvas, 255, 255, 255);
+            imagefilledrectangle($kanvas, 0, 0, $lebarTarget, $tinggiTarget, $putih);
+            imagealphablending($kanvas, true);
+            imagecopyresampled($kanvas, $sumber, 0, 0, 0, 0, $lebarTarget, $tinggiTarget, $lebarAsli, $tinggiAsli);
             imagedestroy($sumber);
 
+            $rgb = '';
+            for ($y = 0; $y < $tinggiTarget; $y++) {
+                $baris = '';
+                for ($x = 0; $x < $lebarTarget; $x++) {
+                    $warna = imagecolorat($kanvas, $x, $y);
+                    $baris .= chr(($warna >> 16) & 0xFF).chr(($warna >> 8) & 0xFF).chr($warna & 0xFF);
+                }
+                $rgb .= $baris;
+            }
+            imagedestroy($kanvas);
+
+            $terkompresi = gzcompress($rgb, 6);
+            if ($terkompresi === false) {
+                return null;
+            }
+
+            return [
+                'lebar' => $lebarTarget,
+                'tinggi' => $tinggiTarget,
+                'data' => base64_encode($terkompresi),
+            ];
+        });
+
+        if (! is_array($tercache) || ! isset($tercache['data'])) {
             return null;
         }
 
-        $lebarTarget = min(560, $lebarAsli);
-        $tinggiTarget = max(1, (int) round($tinggiAsli * ($lebarTarget / $lebarAsli)));
-
-        $kanvas = imagecreatetruecolor($lebarTarget, $tinggiTarget);
-        $putih = imagecolorallocate($kanvas, 255, 255, 255);
-        imagefilledrectangle($kanvas, 0, 0, $lebarTarget, $tinggiTarget, $putih);
-        imagealphablending($kanvas, true);
-        imagecopyresampled($kanvas, $sumber, 0, 0, 0, 0, $lebarTarget, $tinggiTarget, $lebarAsli, $tinggiAsli);
-        imagedestroy($sumber);
-
-        $rgb = '';
-        for ($y = 0; $y < $tinggiTarget; $y++) {
-            $baris = '';
-            for ($x = 0; $x < $lebarTarget; $x++) {
-                $warna = imagecolorat($kanvas, $x, $y);
-                $baris .= chr(($warna >> 16) & 0xFF).chr(($warna >> 8) & 0xFF).chr($warna & 0xFF);
-            }
-            $rgb .= $baris;
-        }
-        imagedestroy($kanvas);
-
-        $terkompresi = gzcompress($rgb, 6);
-        if ($terkompresi === false) {
+        $biner = base64_decode((string) $tercache['data'], true);
+        if ($biner === false) {
             return null;
         }
 
         self::$cacheLogoHorizontal = [
-            'lebar' => $lebarTarget,
-            'tinggi' => $tinggiTarget,
-            'data' => $terkompresi,
+            'lebar' => (int) $tercache['lebar'],
+            'tinggi' => (int) $tercache['tinggi'],
+            'data' => $biner,
         ];
 
         return self::$cacheLogoHorizontal;
@@ -584,18 +607,7 @@ class PembuatPdfInvoice
      */
     private function teks(float $x, float $y, string $teks, float $ukuran, bool $tebal = false, array $rgb = [0.125, 0.145, 0.133]): void
     {
-        $font = $tebal ? '/F2' : '/F1';
-        $this->stream .= sprintf(
-            "BT %s %.2f Tf %.3f %.3f %.3f rg 1 0 0 1 %.2f %.2f Tm (%s) Tj ET\n",
-            $font,
-            $ukuran,
-            $rgb[0],
-            $rgb[1],
-            $rgb[2],
-            $x,
-            $y,
-            $this->escapePdfString($teks)
-        );
+        $this->tulisTeks($this->stream, $x, $y, $teks, $ukuran, $tebal, $rgb);
     }
 
     /**
@@ -603,7 +615,7 @@ class PembuatPdfInvoice
      */
     private function teksKanan(float $xKanan, float $y, string $teks, float $ukuran, bool $tebal = false, array $rgb = [0.125, 0.145, 0.133]): void
     {
-        $this->teks($xKanan - $this->estimasiLebarTeks($teks, $ukuran, $tebal), $y, $teks, $ukuran, $tebal, $rgb);
+        $this->tulisTeksKanan($this->stream, $xKanan, $y, $teks, $ukuran, $tebal, $rgb);
     }
 
     /**
@@ -611,7 +623,7 @@ class PembuatPdfInvoice
      */
     private function teksTengah(float $xTengah, float $y, string $teks, float $ukuran, bool $tebal = false, array $rgb = [0.125, 0.145, 0.133]): void
     {
-        $this->teks($xTengah - ($this->estimasiLebarTeks($teks, $ukuran, $tebal) / 2), $y, $teks, $ukuran, $tebal, $rgb);
+        $this->tulisTeksTengah($this->stream, $xTengah, $y, $teks, $ukuran, $tebal, $rgb);
     }
 
     /**
@@ -619,7 +631,7 @@ class PembuatPdfInvoice
      */
     private function kotakIsi(float $x, float $y, float $w, float $h, array $rgb): void
     {
-        $this->stream .= sprintf('%.3f %.3f %.3f rg %.2f %.2f %.2f %.2f re f'."\n", $rgb[0], $rgb[1], $rgb[2], $x, $y, $w, $h);
+        $this->tulisKotakIsi($this->stream, $x, $y, $w, $h, $rgb);
     }
 
     /**
@@ -627,110 +639,7 @@ class PembuatPdfInvoice
      */
     private function garis(float $x1, float $y1, float $x2, float $y2, array $rgb, float $tebal = 0.6): void
     {
-        $this->stream .= sprintf(
-            "%.2f w %.3f %.3f %.3f RG %.2f %.2f m %.2f %.2f l S\n",
-            $tebal,
-            $rgb[0],
-            $rgb[1],
-            $rgb[2],
-            $x1,
-            $y1,
-            $x2,
-            $y2
-        );
-    }
-
-    /**
-     * Membungkus teks panjang menjadi beberapa baris sesuai batas lebar poin.
-     *
-     * @return array<int, string>
-     */
-    private function bungkusTeks(string $teks, float $lebarMaks, float $ukuran, bool $tebal): array
-    {
-        $bersih = trim(preg_replace('/\s+/', ' ', $teks) ?? $teks);
-        if ($bersih === '') {
-            return [];
-        }
-
-        $kata = explode(' ', $bersih);
-        $baris = [];
-        $barisAktif = '';
-
-        foreach ($kata as $k) {
-            $kandidat = $barisAktif === '' ? $k : $barisAktif.' '.$k;
-            if ($this->estimasiLebarTeks($kandidat, $ukuran, $tebal) <= $lebarMaks) {
-                $barisAktif = $kandidat;
-            } else {
-                if ($barisAktif !== '') {
-                    $baris[] = $barisAktif;
-                }
-                $barisAktif = $k;
-            }
-        }
-
-        if ($barisAktif !== '') {
-            $baris[] = $barisAktif;
-        }
-
-        return $baris;
-    }
-
-    private function potongTeks(string $teks, int $maks): string
-    {
-        $bersih = trim(preg_replace('/\s+/', ' ', $teks) ?? $teks);
-        if (mb_strlen($bersih) <= $maks) {
-            return $bersih;
-        }
-
-        return rtrim(mb_substr($bersih, 0, max(1, $maks - 3))).'...';
-    }
-
-    /**
-     * Estimasi lebar teks terkalibrasi terhadap metrik font Core14 Helvetica / Helvetica-Bold.
-     */
-    private function estimasiLebarTeks(string $teks, float $ukuran, bool $tebal): float
-    {
-        $ansi = $this->konversiWinAnsi($teks);
-        $total = 0.0;
-        $panjang = strlen($ansi);
-
-        for ($i = 0; $i < $panjang; $i++) {
-            $ch = $ansi[$i];
-            if ($ch === ' ') {
-                $total += 0.278;
-            } elseif (str_contains('ilI|!.,:;\'"', $ch)) {
-                $total += $tebal ? 0.278 : 0.250;
-            } elseif (str_contains('fjrt()-/', $ch)) {
-                $total += $tebal ? 0.345 : 0.320;
-            } elseif (str_contains('MW', $ch)) {
-                $total += $tebal ? 0.900 : 0.870;
-            } elseif (str_contains('mw@%', $ch)) {
-                $total += $tebal ? 0.820 : 0.780;
-            } elseif (str_contains('OQCGDU', $ch)) {
-                $total += $tebal ? 0.745 : 0.722;
-            } elseif (ctype_upper($ch)) {
-                $total += $tebal ? 0.675 : 0.650;
-            } elseif (ctype_digit($ch)) {
-                $total += 0.556;
-            } else {
-                $total += $tebal ? 0.556 : 0.525;
-            }
-        }
-
-        return $total * $ukuran;
-    }
-
-    private function konversiWinAnsi(string $teks): string
-    {
-        $normal = str_replace(['–', '—', '•', '“', '”', '‘', '’'], ['-', '-', '|', '"', '"', "'", "'"], $teks);
-        $hasil = @iconv('UTF-8', 'Windows-1252//TRANSLIT//IGNORE', $normal);
-
-        return $hasil !== false ? $hasil : preg_replace('/[^\x20-\x7E]/', '', $normal) ?? '';
-    }
-
-    private function escapePdfString(string $teks): string
-    {
-        return str_replace(['\\', '(', ')'], ['\\\\', '\\(', '\\)'], $this->konversiWinAnsi($teks));
+        $this->tulisGaris($this->stream, $x1, $y1, $x2, $y2, $rgb, $tebal);
     }
 
     private function rakitPdfSatuHalaman(): string
@@ -763,23 +672,6 @@ class PembuatPdfInvoice
             );
         }
 
-        $pdf = "%PDF-1.4\n%\xE2\xE3\xCF\xD3\n";
-        $offsets = [0 => 0];
-
-        foreach ($objek as $id => $isi) {
-            $offsets[$id] = strlen($pdf);
-            $pdf .= "{$id} 0 obj\n{$isi}\nendobj\n";
-        }
-
-        $posisiXref = strlen($pdf);
-        $jumlah = count($objek) + 1;
-
-        $pdf .= "xref\n0 {$jumlah}\n0000000000 65535 f \r\n";
-        for ($id = 1; $id < $jumlah; $id++) {
-            $pdf .= sprintf("%010d 00000 n \r\n", $offsets[$id]);
-        }
-        $pdf .= "trailer\n<< /Size {$jumlah} /Root 1 0 R >>\nstartxref\n{$posisiXref}\n%%EOF\n";
-
-        return $pdf;
+        return $this->rakitBerkasPdf($objek);
     }
 }

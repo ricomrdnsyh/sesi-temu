@@ -25,7 +25,7 @@
     <audio
         x-ref="pemutarAudio"
         loop
-        preload="auto"
+        preload="metadata"
         src="{{ $srcAudio }}"
         @play="musikBerputar = true"
         @pause="musikBerputar = false"

@@ -1,4 +1,3 @@
-{{-- Modal Atur Potongan Foto (Crop Interaktif Sesuai Rasio Template Tema) --}}
 <div
     x-show="cropTerbuka"
     x-cloak
@@ -13,7 +12,6 @@
         @click.stop
         class="w-full max-w-lg rounded-xl bg-white shadow-2xl ring-1 ring-champagne/30 overflow-hidden flex flex-col max-h-[92vh]"
     >
-        {{-- Header Modal --}}
         <div class="px-4 py-3 border-b border-champagne/25 flex items-center justify-between gap-3 bg-ivory/60 shrink-0">
             <div class="min-w-0">
                 <h3 class="text-sm font-bold text-charcoal truncate" x-text="cropJudul">Atur Potongan Foto</h3>
@@ -35,7 +33,6 @@
             </button>
         </div>
 
-        {{-- Area Kanvas Crop Interaktif --}}
         <div class="px-4 pt-3.5 pb-3 space-y-3 overflow-y-auto">
             <div
                 x-ref="wadahKanvasCrop"
@@ -69,7 +66,6 @@
 
             <p x-show="cropGalat" x-cloak x-text="cropGalat" class="rounded-lg bg-rose-50 border border-rose-200 px-3 py-2 text-xs font-medium text-rose-700"></p>
 
-            {{-- Kontrol Zoom & Rotasi --}}
             <div class="rounded-lg bg-ivory/75 p-3 ring-1 ring-champagne/25 space-y-2.5">
                 <div class="flex items-center gap-2.5">
                     <button
@@ -132,7 +128,6 @@
             </div>
         </div>
 
-        {{-- Footer Aksi Modal --}}
         <div class="px-4 py-3 border-t border-champagne/25 bg-white flex items-center justify-end gap-2 shrink-0">
             <button
                 type="button"

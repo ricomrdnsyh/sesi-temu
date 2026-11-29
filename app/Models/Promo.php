@@ -2,8 +2,10 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\Str;
 
 class Promo extends Model
 {
@@ -41,6 +43,13 @@ class Promo extends Model
         ];
     }
 
+    protected function kode(): Attribute
+    {
+        return Attribute::make(
+            set: static fn (?string $nilai): ?string => $nilai === null ? null : Str::upper(trim($nilai)),
+        );
+    }
+
     public function transaksi(): HasMany
     {
         return $this->hasMany(Transaksi::class, 'promo_id');
@@ -54,11 +63,11 @@ class Promo extends Model
 
         $hariIni = now()->startOfDay();
 
-        if ($this->berlaku_mulai !== null && $hariIni->lt($this->berlaku_mulai->startOfDay())) {
+        if ($this->berlaku_mulai !== null && $hariIni->lt($this->berlaku_mulai->copy()->startOfDay())) {
             return false;
         }
 
-        if ($this->berlaku_sampai !== null && $hariIni->gt($this->berlaku_sampai->endOfDay())) {
+        if ($this->berlaku_sampai !== null && $hariIni->gt($this->berlaku_sampai->copy()->endOfDay())) {
             return false;
         }
 
@@ -76,7 +85,7 @@ class Promo extends Model
         }
 
         if ($this->tipe_diskon === 'persen') {
-            $potongan = (int) floor($subtotal * min(100, max(0, $this->nilai_diskon)) / 100);
+            $potongan = intdiv($subtotal * min(100, max(0, $this->nilai_diskon)), 100);
             if ($this->maksimal_diskon !== null && $this->maksimal_diskon > 0) {
                 $potongan = min($potongan, $this->maksimal_diskon);
             }

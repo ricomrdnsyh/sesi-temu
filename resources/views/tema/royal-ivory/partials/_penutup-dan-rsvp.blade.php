@@ -1,4 +1,3 @@
-{{-- SEKSI 9: AMPLOP DIGITAL ROYAL (BUKA-TUTUP KARTU BANK GLOSSY + SALIN ALAMAT) --}}
 @if ($undangan->fiturAktif('amplop_digital') && ($undangan->daftarAmplop->isNotEmpty() || $alamatKado !== ''))
 <section id="elegan-amplop" data-layout-amplop data-kartu-tumpuk x-data="{ amplopTerbuka: false }" class="royal-kartu-tumpuk relative bg-[#FBF8F3] px-4 py-12 overflow-hidden">
     <div class="max-w-md mx-auto rounded-3xl bg-white border border-[#9E7B4F]/55 p-2 shadow-xl kartu-3d">
@@ -52,7 +51,7 @@
                         <p class="text-xs text-[#3B2E25]/85 leading-relaxed">{{ $alamatKado }}</p>
                         <button
                             type="button"
-                            @click="navigator.clipboard?.writeText(@js($alamatKado)); alamatTersalin = true; setTimeout(() => alamatTersalin = false, 2200)"
+                            @click="(window.SesiTemuSalinTeks ? window.SesiTemuSalinTeks(@js($alamatKado)) : Promise.resolve(navigator.clipboard?.writeText(@js($alamatKado)))).then(() => { alamatTersalin = true; setTimeout(() => alamatTersalin = false, 2200); })"
                             class="royal-tombol inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-[11px] font-semibold transition active:scale-95 cursor-pointer"
                         >
                             <span x-show="!alamatTersalin">Salin Alamat</span>
@@ -66,7 +65,6 @@
 </section>
 @endif
 
-{{-- SEKSI 10: BUKU TAMU — UCAPAN & RSVP --}}
 <section id="buku-tamu" data-kartu-tumpuk class="royal-kartu-tumpuk relative bg-[#EFE7DA] px-4 py-13 border-b border-[#9E7B4F]/25 overflow-hidden">
     <div class="max-w-md mx-auto">
         <div class="text-center space-y-2 mb-6">
@@ -179,8 +177,13 @@
                     </form>
                 @endif
 
-                <div class="pt-4 border-t border-[#9E7B4F]/30 space-y-3">
-                    <h3 class="font-serif text-base font-bold text-[#3B2E25]">Doa &amp; Ucapan ({{ $undangan->bukuTamu->count() }})</h3>
+                @php
+                    $totalUcapanTampil = (int) ($totalBukuTamu ?? $undangan->buku_tamu_count ?? $undangan->bukuTamu->count());
+                    $urlEndpointUcapan = $undangan->slug ? route('undangan.ucapan.index', $undangan->slug) : '';
+                @endphp
+                <div x-data="bukuTamuPublik(@js($urlEndpointUcapan), @js(!empty($adaLebihBanyakUcapan)), {{ $totalUcapanTampil }})"
+                    class="pt-4 border-t border-[#9E7B4F]/30 space-y-3">
+                    <h3 class="font-serif text-base font-bold text-[#3B2E25]">Doa &amp; Ucapan (<span x-text="totalUcapan">{{ $totalUcapanTampil }}</span>)</h3>
                     <div data-lenis-prevent class="buku-tamu-scroll max-h-80 overflow-y-auto pr-1.5 space-y-2.5">
                         @forelse ($undangan->bukuTamu as $ucapan)
                             <div class="rounded-2xl bg-[#FBF8F3] border border-[#9E7B4F]/25 p-3.5 space-y-1">
@@ -195,17 +198,34 @@
                         @empty
                             <p class="text-xs text-[#3B2E25]/60 text-center">Jadilah yang pertama memberikan doa restu.</p>
                         @endforelse
+                        <template x-for="ucapan in daftarTambahan" :key="ucapan.id">
+                            <div class="rounded-2xl bg-[#FBF8F3] border border-[#9E7B4F]/25 p-3.5 space-y-1">
+                                <div class="flex items-center justify-between gap-2">
+                                    <p class="font-bold text-xs text-[#3B2E25]" x-text="ucapan.nama_tamu"></p>
+                                    <span class="shrink-0 rounded-full px-2.5 py-0.5 text-[10px] font-semibold"
+                                        :class="kelasStatus(ucapan.status_kehadiran, false, 'bg-[#9E7B4F]/15 text-[#7B603F]')"
+                                        x-text="labelStatus(ucapan.status_kehadiran)"></span>
+                                </div>
+                                <p class="text-xs text-[#3B2E25]/80 leading-relaxed" x-text="ucapan.ucapan_doa"></p>
+                                <p class="text-[10px] text-[#9E7B4F]/80" x-text="ucapan.waktu"></p>
+                            </div>
+                        </template>
                     </div>
+                    <div x-show="adaLebihBanyak" x-cloak class="pt-1 text-center">
+                        <button type="button" @click="muatLebihBanyak()" :disabled="sedangMemuat"
+                            class="inline-flex items-center justify-center rounded-full border border-[#9E7B4F]/45 bg-[#FBF8F3] px-4 py-1.5 text-[11px] font-semibold text-[#58432B] hover:bg-[#58432B] hover:text-[#FAF6EE] transition cursor-pointer disabled:opacity-50">
+                            <span x-text="sedangMemuat ? 'Memuat...' : 'Muat Lebih Banyak'"></span>
+                        </button>
+                    </div>
+                    <p x-show="galatMuat" x-cloak x-text="galatMuat" class="text-[11px] text-rose-700 text-center"></p>
                 </div>
             @endif
         </div>
     </div>
 </section>
 
-{{-- SEKSI 11: DOA UNTUK PENGANTIN & TURUT MENGUNDANG (URUTAN SERAGAM SEMUA KATEGORI) --}}
 @if ($undangan->fiturAktif('doa_pengantin') || $adaTurutMengundang)
 <section data-kartu-tumpuk class="royal-kartu-tumpuk relative bg-[#FBF8F3] px-4 py-12 space-y-6 overflow-hidden">
-    {{-- Kartu Doa Untuk Pengantin --}}
     @if ($undangan->fiturAktif('doa_pengantin'))
         @php
             $doaPengantin = $undangan->doaPengantin([
@@ -241,7 +261,6 @@
         </div>
     @endif
 
-    {{-- Kartu Turut Mengundang --}}
     @if ($adaTurutMengundang)
         <div data-section-turut-mengundang="katedral" class="max-w-md mx-auto rounded-3xl bg-[#EFE7DA]/75 border border-[#9E7B4F]/45 p-6 text-center shadow-md kartu-3d space-y-4">
             <div class="space-y-1">
@@ -271,8 +290,6 @@
 </section>
 @endif
 
-{{-- SEKSI 12: KAPSUL PENUTUP ROYAL IVORY & FOOTER --}}
-{{-- SEKSI 12: PENUTUP FULL-BLEED CINEMATIC CURTAIN-CALL POSTCARD & FOOTER --}}
 <div data-kartu-tumpuk class="royal-kartu-tumpuk bg-[#2F241D]">
 <section
     data-layout-penutup="katedral"
@@ -281,7 +298,6 @@
 >
     @if ($urlFotoPenutup)
         <article class="relative max-w-md mx-auto min-h-[520px] rounded-2xl overflow-hidden border border-[#C5A46D]/45 shadow-[0_26px_54px_-16px_rgba(35,27,21,0.72)] flex flex-col justify-between bg-[#261D17] kartu-3d">
-            {{-- Foto Penutup Full-Bleed Bergradasi Senja Espresso-Sampanye --}}
             <img
                 src="{{ $urlFotoPenutup }}"
                 alt="Foto Penutup {{ $undangan->nama_panggilan_pria }} &amp; {{ $undangan->nama_panggilan_wanita }}"
@@ -295,10 +311,8 @@
                 style="background: linear-gradient(180deg, rgba(35,27,21,0.34) 0%, rgba(35,27,21,0.06) 34%, rgba(35,27,21,0.68) 64%, rgba(28,21,16,0.96) 100%);"
             ></div>
 
-            {{-- Garis Bingkai Dalam Tipis 1px Khas Kartu Undangan Hotel Bintang Lima --}}
             <span aria-hidden="true" class="pointer-events-none absolute inset-3 rounded-xl border border-[#F3E5AB]/30 z-10"></span>
 
-            {{-- Pita Monogram & Tanggal Melayang di Atas --}}
             <div data-gsap="turun" class="relative z-20 pt-6 px-6 flex items-center justify-between gap-2">
                 <span class="inline-flex items-center gap-2 rounded-full bg-[#231B15]/65 backdrop-blur-md border border-[#E5C99B]/40 px-3 py-1 text-[9.5px] font-semibold uppercase tracking-[0.26em] text-[#FAF6EE]">
                     <span class="h-1.5 w-1.5 rounded-full bg-[#E5C99B]"></span>
@@ -309,7 +323,6 @@
                 </span>
             </div>
 
-            {{-- Panel Bawah Overlaid: Ucapan Terima Kasih & Tanda Tangan Pasangan --}}
             <div class="relative z-20 mt-auto pt-24 pb-7 px-6 text-center space-y-4 text-[#FAF6EE]">
                 <div data-gsap="garis" class="flex items-center justify-center gap-3 px-6" aria-hidden="true">
                     <span class="h-px flex-1 bg-gradient-to-r from-transparent to-[#E5C99B]/65"></span>
@@ -336,7 +349,6 @@
             </div>
         </article>
     @else
-        {{-- Varian Tanpa Foto: Plakat Beludru Perunggu Persegi Panjang Modern --}}
         <article class="relative max-w-md mx-auto rounded-2xl bg-gradient-to-b from-[#3B2E25] via-[#2D221B] to-[#231B15] border border-[#E5C99B]/40 px-6 py-11 text-center shadow-2xl space-y-5 text-[#FAF6EE] kartu-3d">
             <span aria-hidden="true" class="pointer-events-none absolute inset-3 rounded-xl border border-[#E5C99B]/22"></span>
             <div data-gsap="potret" class="relative z-10 mx-auto w-20 h-20 rounded-full bg-[#9E7B4F]/25 border border-[#E5C99B]/65 shadow-lg flex items-center justify-center animasi-segel">

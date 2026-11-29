@@ -9,7 +9,6 @@
     class="md:hidden fixed bottom-0 inset-x-0 z-40 rounded-t-2xl bg-white/96 backdrop-blur-lg border-t border-champagne/25 shadow-[0_-10px_30px_-12px_rgba(31,41,55,0.14)] pb-[env(safe-area-inset-bottom)]"
 >
     <div class="max-w-lg mx-auto grid grid-cols-5 h-[66px] px-1.5 items-center">
-        {{-- 1. Beranda --}}
         @if ($dalamBeranda)
             <button
                 type="button"
@@ -47,7 +46,6 @@
             </a>
         @endif
 
-        {{-- 2. Tema --}}
         @if ($dalamBeranda)
             <button
                 type="button"
@@ -88,7 +86,6 @@
             </a>
         @endif
 
-        {{-- 3. Buat (Tombol Tengah Mengambang Identik dengan Dashboard Client) --}}
         @if ($dalamBeranda)
             <button
                 type="button"
@@ -118,7 +115,6 @@
             </a>
         @endif
 
-        {{-- 4. Paket (Harga & FAQ) --}}
         @if ($dalamBeranda)
             <button
                 type="button"
@@ -153,7 +149,6 @@
             </a>
         @endif
 
-        {{-- 5. Masuk / Akun --}}
         <a
             href="{{ auth()->check() ? (auth()->user()->adalahAdmin() ? '/admin' : '/dashboard') : route('login') }}"
             class="group relative flex flex-col items-center justify-center gap-1 py-1 active:scale-95 transition-all duration-200 {{ $halaman === 'masuk' ? 'text-sage font-bold' : 'text-charcoal/55 hover:text-sage font-medium' }}"

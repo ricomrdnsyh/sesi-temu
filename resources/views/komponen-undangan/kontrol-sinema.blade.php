@@ -8,7 +8,6 @@
     $ukuranPemicuSinema = $adalahEleganSinema ? 'h-9 w-9 sm:h-10 sm:w-10' : 'h-10 w-10';
 @endphp
 
-{{-- Toast Ringkas Status Auto-Scroll Cinema (Tengah Bawah) --}}
 <div
     x-show="undanganTerbuka && autoScrollToast && autoScrollAktif"
     x-cloak
@@ -32,7 +31,6 @@
     </button>
 </div>
 
-{{-- Dock Melayang Auto-Scroll Cinema (Pojok Kanan Bawah, Di Atas Tombol Musik) --}}
 <div
     x-show="undanganTerbuka"
     x-cloak
@@ -40,7 +38,6 @@
     data-autoscroll-dock
     class="fixed {{ $posisiDockSinema }} z-40 flex flex-col items-center gap-2"
 >
-    {{-- Panel Kontrol Vertikal Saat Dibuka --}}
     <div
         x-show="autoScrollPanelTerbuka"
         x-cloak
@@ -105,7 +102,6 @@
         >&minus;</button>
     </div>
 
-    {{-- Tombol Pemicu Dock Auto-Scroll --}}
     <button
         type="button"
         @click="autoScrollPanelTerbuka = !autoScrollPanelTerbuka"

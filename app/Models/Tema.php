@@ -8,12 +8,57 @@ use Illuminate\Database\Eloquent\Collection as EloquentCollection;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Str;
 
 class Tema extends Model
 {
+    public const CACHE_AKTIF_KEY = 'sesitemu.tema_aktif';
+
+    /** @var array<string, string>|null */
+    private static ?array $memoLokasiView = null;
+
     protected $table = 'tema';
+
+    protected static function booted(): void
+    {
+        static::saved(static function (): void {
+            Cache::forget(self::CACHE_AKTIF_KEY);
+        });
+
+        static::deleted(static function (): void {
+            Cache::forget(self::CACHE_AKTIF_KEY);
+        });
+    }
+
+    /**
+     * Daftar seluruh tema aktif terurut, disimpan di cache dan otomatis dibersihkan saat ada perubahan.
+     *
+     * @return EloquentCollection<int, Tema>
+     */
+    public static function daftarAktifTercache(): EloquentCollection
+    {
+        $baris = Cache::remember(
+            self::CACHE_AKTIF_KEY,
+            now()->addHours(2),
+            static fn (): array => DB::table('tema')
+                ->where('aktif', true)
+                ->orderBy('id')
+                ->get()
+                ->map(static fn (object $row): array => (array) $row)
+                ->all()
+        );
+
+        if (! is_array($baris)) {
+            Cache::forget(self::CACHE_AKTIF_KEY);
+
+            return self::where('aktif', true)->orderBy('id')->get();
+        }
+
+        return self::hydrate($baris);
+    }
 
     /**
      * Daftar kategori gaya tema undangan yang tersedia pada katalog.
@@ -237,7 +282,7 @@ class Tema extends Model
         }
 
         if ($tipe === 'persen') {
-            return min($hargaAsli, (int) floor($hargaAsli * min(100, $nilai) / 100));
+            return min($hargaAsli, intdiv($hargaAsli * min(100, $nilai), 100));
         }
 
         return min($hargaAsli, $nilai);
@@ -294,77 +339,6 @@ class Tema extends Model
     public static function hargaBawaanTier(?string $tier): int
     {
         return self::HARGA_BAWAAN_TIER[$tier ?? 'basic'] ?? self::HARGA_BAWAAN_TIER['basic'];
-    }
-
-    /**
-     * Menghitung ringkasan jumlah tema dan harga mulai per tingkatan tier.
-     *
-     * @param  EloquentCollection<int, Tema>|Collection<int, Tema>  $daftarTema
-     * @return Collection<string, array{kode: string, label: string, jumlah: int, harga_mulai: int}>
-     */
-    public static function ringkasanTier(EloquentCollection|Collection $daftarTema): Collection
-    {
-        return collect(self::TIER_TERSEDIA)->map(function (string $label, string $kode) use ($daftarTema): array {
-            $temaTier = $daftarTema->filter(fn (Tema $tema): bool => $tema->tierKode() === $kode);
-            $hargaMinimal = $temaTier->min(fn (Tema $tema): int => $tema->hargaNominal());
-
-            return [
-                'kode' => $kode,
-                'label' => $label,
-                'jumlah' => $temaTier->count(),
-                'harga_mulai' => $hargaMinimal ?? self::hargaBawaanTier($kode),
-            ];
-        });
-    }
-
-    /**
-     * Metadata tampilan badge dan ringkasan kualitas per tier tema.
-     *
-     * @return array{
-     *     kode: string,
-     *     label: string,
-     *     ringkasan: string,
-     *     fitur_singkat: string,
-     *     badge_class: string,
-     *     chip_class: string,
-     *     card_ring: string
-     * }
-     */
-    public function infoTier(): array
-    {
-        $kode = $this->tierKode();
-
-        $daftar = [
-            'basic' => [
-                'kode' => 'basic',
-                'label' => 'Basic',
-                'ringkasan' => 'Desain Elegan & Ringan',
-                'fitur_singkat' => 'Layout klasik rapi • Animasi lembut',
-                'badge_class' => 'bg-sage/95 text-white ring-1 ring-white/30',
-                'chip_class' => 'bg-sage/10 text-sage ring-1 ring-sage/25',
-                'card_ring' => 'ring-1 ring-champagne/25',
-            ],
-            'premium' => [
-                'kode' => 'premium',
-                'label' => 'Premium',
-                'ringkasan' => 'Detail Artistik & Adat',
-                'fitur_singkat' => 'Cover spesial • Timeline & marquee',
-                'badge_class' => 'bg-champagne text-charcoal ring-1 ring-white/40 shadow-sm',
-                'chip_class' => 'bg-champagne/15 text-charcoal ring-1 ring-champagne/40',
-                'card_ring' => 'ring-1 ring-champagne/50 shadow-sm',
-            ],
-            'eksklusif' => [
-                'kode' => 'eksklusif',
-                'label' => 'Eksklusif',
-                'ringkasan' => 'Motion & Luxury',
-                'fitur_singkat' => 'Tirai sinematik • Efek partikel & kilau',
-                'badge_class' => 'bg-charcoal text-champagne ring-1 ring-champagne/60 shadow-md',
-                'chip_class' => 'bg-charcoal text-champagne ring-1 ring-champagne/50',
-                'card_ring' => 'ring-2 ring-champagne/75 shadow-md',
-            ],
-        ];
-
-        return $daftar[$kode];
     }
 
     /**
@@ -782,21 +756,31 @@ class Tema extends Model
     }
 
     /**
-     * Memindai seluruh file Blade tema yang tersedia di resources/views/tema/.
+     * Memindai seluruh file Blade titik-masuk tema yang valid di resources/views/tema/
+     * (mengecualikan direktori partials/ dan berkas parsial berawalan "_").
      *
      * @return array<string, string>
      */
     public static function daftarLokasiViewTersedia(): array
     {
+        if (self::$memoLokasiView !== null) {
+            return self::$memoLokasiView;
+        }
+
         $direktori = resource_path('views/tema');
         if (! File::isDirectory($direktori)) {
-            return [];
+            return self::$memoLokasiView = [];
         }
 
         $daftar = [];
         foreach (File::allFiles($direktori) as $berkas) {
             $relatif = str_replace(['\\', '/'], '/', $berkas->getRelativePathname());
             if (! Str::endsWith($relatif, '.blade.php')) {
+                continue;
+            }
+
+            $namaBerkas = basename($relatif);
+            if (str_starts_with($namaBerkas, '_') || str_contains('/'.$relatif, '/partials/')) {
                 continue;
             }
 
@@ -817,6 +801,6 @@ class Tema extends Model
 
         ksort($daftar);
 
-        return $daftar;
+        return self::$memoLokasiView = $daftar;
     }
 }

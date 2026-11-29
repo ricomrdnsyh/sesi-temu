@@ -78,7 +78,6 @@
     </div>
 </div>
 
-{{-- Kartu Info Akun --}}
 <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
     <div class="lg:col-span-2 rounded-2xl bg-white p-6 shadow-sm ring-1 ring-champagne/20">
         <div class="flex flex-wrap items-start justify-between gap-4 pb-4 border-b border-champagne/20">
@@ -123,9 +122,9 @@
     </div>
 </div>
 
-{{-- Daftar Undangan Milik Pengguna --}}
-<div class="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-champagne/20">
+<div class="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-champagne/20 overflow-hidden">
     <h2 class="text-base font-bold text-charcoal mb-4">Undangan Milik {{ $pengguna->nama }}</h2>
+    <div class="w-full overflow-x-auto">
     <table data-datatable data-page-length="5" data-empty-message="Pengguna ini belum memiliki undangan." class="w-full text-sm">
         <thead>
             <tr class="border-b border-champagne/20 text-left text-xs uppercase text-charcoal/60">
@@ -172,11 +171,12 @@
             @endforeach
         </tbody>
     </table>
+    </div>
 </div>
 
-{{-- Riwayat Transaksi Milik Pengguna --}}
-<div class="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-champagne/20">
+<div class="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-champagne/20 overflow-hidden">
     <h2 class="text-base font-bold text-charcoal mb-4">Riwayat Transaksi {{ $pengguna->nama }}</h2>
+    <div class="w-full overflow-x-auto">
     <table data-datatable data-page-length="5" data-disable-last-sort="false" data-empty-message="Belum ada riwayat transaksi untuk pengguna ini." class="w-full text-sm">
         <thead>
             <tr class="border-b border-champagne/20 text-left text-xs uppercase text-charcoal/60">
@@ -204,5 +204,6 @@
             @endforeach
         </tbody>
     </table>
+    </div>
 </div>
 @endsection

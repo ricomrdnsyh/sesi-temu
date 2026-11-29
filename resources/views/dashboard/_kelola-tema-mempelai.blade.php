@@ -11,7 +11,6 @@
         || filled($teksKustom['label_wanita'] ?? '');
 @endphp
 
-{{-- ACCORDION 1: Sampul & Tampilan Tema (Seksi 1 Undangan) --}}
 <div
     :class="tab === 'tema' ? 'border-sage/45 ring-1 ring-sage/15 shadow-xs' : 'border-champagne/30 hover:border-champagne/60'"
     class="rounded-2xl border bg-white overflow-hidden transition"
@@ -45,7 +44,6 @@
         <div data-bagian-utama="tema" class="space-y-4">
             <audio x-ref="audioPreview" @ended="audioSedangPutar = false" class="hidden" preload="none"></audio>
 
-            {{-- Tema & Link --}}
             <div class="rounded-2xl bg-ivory/65 p-4 ring-1 ring-champagne/20 space-y-3.5">
                 <div>
                     <input type="hidden" name="tema_id" value="{{ $undangan->tema_id }}">
@@ -140,7 +138,6 @@
                 </div>
             </div>
 
-            {{-- Font & Musik Latar --}}
             <div class="rounded-2xl bg-ivory/65 p-4 ring-1 ring-champagne/20 space-y-3.5">
                 <div>
                     <label for="gaya_font" class="block text-xs font-semibold text-charcoal/80 mb-1">Gaya Huruf (Font)</label>
@@ -194,7 +191,6 @@
                         class="sr-only"
                     >
 
-                    {{-- Mode 1: Pilih dari Katalog Musik --}}
                     <div x-show="modeMusik === 'katalog'" class="space-y-2">
                         <select
                             id="musik_latar"
@@ -226,7 +222,6 @@
                         </div>
                     </div>
 
-                    {{-- Mode 2: Unggah & Gunakan Musik Sendiri --}}
                     <div x-show="modeMusik === 'kustom'" x-cloak class="space-y-2">
                         <div x-show="namaMusikKustomTampil()" class="rounded-xl bg-white p-3 ring-1 ring-champagne/30 space-y-2.5">
                             <div class="flex items-center justify-between gap-2.5">
@@ -316,7 +311,6 @@
                 </div>
             </div>
 
-            {{-- Mode Tanpa Foto --}}
             <div
                 :class="tanpaFotoAktif ? 'border-champagne bg-champagne/10' : 'border-champagne/25 bg-ivory/65'"
                 class="flex items-center justify-between gap-3 rounded-2xl border px-3.5 py-3 transition"
@@ -349,7 +343,6 @@
                 <input type="hidden" name="tanpa_foto" :value="tanpaFotoAktif ? '1' : '0'">
             </div>
 
-            {{-- Drawer Lipat 1: Foto Sampul Depan --}}
             <div x-data="{ buka: false }" class="rounded-2xl border border-champagne/30 bg-ivory/50 overflow-hidden">
                 <button
                     type="button"
@@ -386,7 +379,6 @@
                 </div>
             </div>
 
-            {{-- Drawer Lipat 2: Ubah Teks Sampul --}}
             <div x-data="{ buka: false }" class="rounded-2xl border border-champagne/30 bg-ivory/50 overflow-hidden">
                 <button
                     type="button"
@@ -462,7 +454,6 @@
     </section>
 </div>
 
-{{-- ACCORDION 2: Ayat Pembuka (Seksi 2 Undangan) --}}
 <div
     :class="tab === 'ayat' ? 'border-sage/45 ring-1 ring-sage/15 shadow-xs' : 'border-champagne/30 hover:border-champagne/60'"
     class="rounded-2xl border bg-white overflow-hidden transition"
@@ -517,7 +508,6 @@
             Bagian <strong>Ayat Pembuka</strong> sedang disembunyikan. Nyalakan sakelar di kanan atas untuk menampilkannya.
         </div>
         <div data-bagian-utama="ayat" class="rounded-2xl bg-ivory/75 p-4 ring-1 ring-champagne/25 space-y-4">
-            {{-- Foto Pembuka / Seksi Ayat (Langsung Tampil) --}}
             <div class="space-y-2">
                 <div class="flex items-center justify-between gap-2">
                     <span class="text-xs font-bold text-charcoal">Foto Pembuka / Seksi Ayat</span>
@@ -570,7 +560,6 @@
     </section>
 </div>
 
-{{-- ACCORDION 3: Profil Mempelai (Seksi 3 Undangan) --}}
 <div
     :class="tab === 'mempelai' ? 'border-sage/45 ring-1 ring-sage/15 shadow-xs' : 'border-champagne/30 hover:border-champagne/60'"
     class="rounded-2xl border bg-white overflow-hidden transition"
@@ -614,7 +603,6 @@
         @endif
 
         <div data-bagian-utama="mempelai" class="space-y-4">
-            {{-- Judul, Pengantar & Label Mempelai (Tampil di Atas Kartu Mempelai) --}}
             <div x-data="{ buka: false }" class="rounded-2xl border border-champagne/30 bg-ivory/50 overflow-hidden">
                 <button
                     type="button"
@@ -684,7 +672,6 @@
                 </div>
             </div>
 
-            {{-- Mempelai Pria --}}
             <div class="rounded-2xl bg-gradient-to-br from-ivory via-white to-sage/[0.04] p-4 ring-1 ring-champagne/25 space-y-4">
                 <div class="flex items-center justify-between border-b border-champagne/20 pb-2.5">
                     <div>
@@ -736,7 +723,6 @@
                 </div>
             </div>
 
-            {{-- Mempelai Wanita --}}
             <div class="rounded-2xl bg-gradient-to-br from-ivory via-white to-champagne/[0.06] p-4 ring-1 ring-champagne/25 space-y-4">
                 <div class="flex items-center justify-between border-b border-champagne/20 pb-2.5">
                     <div>

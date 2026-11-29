@@ -127,6 +127,11 @@ export function buatPengendaliSinemaScroll() {
     function inisialisasiDragHorizontal(panggung) {
         const semuaJalur = Array.from(panggung.querySelectorAll('[data-horizontal-editorial]'));
         semuaJalur.forEach((jalur) => {
+            if (jalur.dataset.dragBound === '1') {
+                return;
+            }
+            jalur.dataset.dragBound = '1';
+
             let sedangTarik = false;
             let mulaiX = 0;
             let awalScrollLeft = 0;
@@ -136,7 +141,7 @@ export function buatPengendaliSinemaScroll() {
                 if (e.button !== 0) return;
                 sedangTarik = true;
                 sudahGeser = false;
-                mulaiX = e.pageX - jalur.offsetLeft;
+                mulaiX = e.clientX - jalur.getBoundingClientRect().left;
                 awalScrollLeft = jalur.scrollLeft;
                 jalur.classList.add('cursor-grabbing');
             });
@@ -145,11 +150,16 @@ export function buatPengendaliSinemaScroll() {
                 if (!sedangTarik) return;
                 sedangTarik = false;
                 jalur.classList.remove('cursor-grabbing');
+                if (sudahGeser) {
+                    window.setTimeout(() => {
+                        sudahGeser = false;
+                    }, 0);
+                }
             });
 
             jalur.addEventListener('mousemove', (e) => {
                 if (!sedangTarik) return;
-                const x = e.pageX - jalur.offsetLeft;
+                const x = e.clientX - jalur.getBoundingClientRect().left;
                 const selisih = (x - mulaiX) * 1.35;
                 if (Math.abs(selisih) > 6) {
                     sudahGeser = true;
@@ -192,8 +202,6 @@ export function buatPengendaliSinemaScroll() {
                     easeMasuk: 'power3.out',
                     masukBawah: { opacity: 0, y: -26, x: 0, scale: 0.94, rotate: 0 },
                     masukAtas: { opacity: 0, y: -28, x: 0, scale: 0.94, rotate: 0 },
-                    keluarAtas: { opacity: 0, y: -22, x: 0, scale: 0.95, rotate: 0 },
-                    keluarBawah: { opacity: 0, y: 22, x: 0, scale: 0.95, rotate: 0 },
                 };
             case 'kiri':
                 return {
@@ -201,8 +209,6 @@ export function buatPengendaliSinemaScroll() {
                     easeMasuk: 'power3.out',
                     masukBawah: { opacity: 0, x: -38, y: 10, scale: 0.98, rotate: 0 },
                     masukAtas: { opacity: 0, x: -38, y: -10, scale: 0.98, rotate: 0 },
-                    keluarAtas: { opacity: 0, x: -28, y: -12, scale: 0.98, rotate: 0 },
-                    keluarBawah: { opacity: 0, x: -28, y: 12, scale: 0.98, rotate: 0 },
                 };
             case 'kanan':
                 return {
@@ -210,8 +216,6 @@ export function buatPengendaliSinemaScroll() {
                     easeMasuk: 'power3.out',
                     masukBawah: { opacity: 0, x: 38, y: 10, scale: 0.98, rotate: 0 },
                     masukAtas: { opacity: 0, x: 38, y: -10, scale: 0.98, rotate: 0 },
-                    keluarAtas: { opacity: 0, x: 28, y: -12, scale: 0.98, rotate: 0 },
-                    keluarBawah: { opacity: 0, x: 28, y: 12, scale: 0.98, rotate: 0 },
                 };
             case 'mekar':
                 return {
@@ -219,8 +223,6 @@ export function buatPengendaliSinemaScroll() {
                     easeMasuk: 'back.out(1.32)',
                     masukBawah: { opacity: 0, y: 18, x: 0, scale: 0.84, rotate: 0 },
                     masukAtas: { opacity: 0, y: -18, x: 0, scale: 0.84, rotate: 0 },
-                    keluarAtas: { opacity: 0, y: -16, x: 0, scale: 0.88, rotate: 0 },
-                    keluarBawah: { opacity: 0, y: 16, x: 0, scale: 0.88, rotate: 0 },
                 };
             case 'potret':
                 return {
@@ -228,8 +230,6 @@ export function buatPengendaliSinemaScroll() {
                     easeMasuk: 'power3.out',
                     masukBawah: { opacity: 0, y: 28, x: 0, scale: 0.91, rotate: 0 },
                     masukAtas: { opacity: 0, y: -26, x: 0, scale: 0.91, rotate: 0 },
-                    keluarAtas: { opacity: 0, y: -22, x: 0, scale: 0.94, rotate: 0 },
-                    keluarBawah: { opacity: 0, y: 24, x: 0, scale: 0.94, rotate: 0 },
                 };
             case 'garis':
                 return {
@@ -237,8 +237,6 @@ export function buatPengendaliSinemaScroll() {
                     easeMasuk: 'power3.out',
                     masukBawah: { opacity: 0, scaleX: 0, transformOrigin: 'center center' },
                     masukAtas: { opacity: 0, scaleX: 0, transformOrigin: 'center center' },
-                    keluarAtas: { opacity: 0, scaleX: 0, transformOrigin: 'center center' },
-                    keluarBawah: { opacity: 0, scaleX: 0, transformOrigin: 'center center' },
                     aktif: { opacity: 1, scaleX: 1, transformOrigin: 'center center' },
                 };
             case 'teks':
@@ -247,8 +245,6 @@ export function buatPengendaliSinemaScroll() {
                     easeMasuk: 'power3.out',
                     masukBawah: { opacity: 0, y: 20, x: 0, scale: 1, rotate: 0 },
                     masukAtas: { opacity: 0, y: -20, x: 0, scale: 1, rotate: 0 },
-                    keluarAtas: { opacity: 0, y: -16, x: 0, scale: 1, rotate: 0 },
-                    keluarBawah: { opacity: 0, y: 16, x: 0, scale: 1, rotate: 0 },
                 };
             case 'naik':
             default:
@@ -257,8 +253,6 @@ export function buatPengendaliSinemaScroll() {
                     easeMasuk: 'power3.out',
                     masukBawah: { opacity: 0, y: 30, x: 0, scale: 0.97, rotate: 0 },
                     masukAtas: { opacity: 0, y: -28, x: 0, scale: 0.97, rotate: 0 },
-                    keluarAtas: { opacity: 0, y: -22, x: 0, scale: 0.97, rotate: 0 },
-                    keluarBawah: { opacity: 0, y: 24, x: 0, scale: 0.97, rotate: 0 },
                 };
         }
     }

@@ -12,7 +12,6 @@
 @endphp
 
 <div class="min-h-screen w-full bg-ivory relative flex flex-col justify-between overflow-hidden">
-    {{-- Latar Atmosfer Editorial: Cahaya Lembut + Titik Kertas Halus + Siluet Lengkungan SesiTemu --}}
     <div aria-hidden="true"
         class="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_75%_55%_at_50%_-5%,rgba(191,161,95,0.18),transparent),radial-gradient(circle_at_12%_88%,rgba(75,99,88,0.10),transparent_44%),radial-gradient(circle_at_88%_82%,rgba(191,161,95,0.12),transparent_44%)]">
     </div>
@@ -28,10 +27,8 @@
         </div>
     </div>
 
-    {{-- Panggung Utama Terpusat dengan Aksen Kartu Kiri & Kanan --}}
     <main class="relative z-10 flex-1 flex items-center justify-center px-4 sm:px-6 pt-6 pb-24 md:py-8">
         <div class="w-full max-w-6xl mx-auto flex items-center justify-center gap-5 xl:gap-9">
-            {{-- Aksen Kartu Kiri (Desktop) --}}
             <aside aria-hidden="true" class="hidden lg:flex flex-col gap-4 w-[210px] xl:w-[255px] shrink-0 select-none">
                 @if ($adalahMasuk)
                     <div
@@ -113,17 +110,14 @@
                 @endif
             </aside>
 
-            {{-- Kartu Form Utama (Lebih Lebar & Berdiri Sendiri Tanpa Tab Gabungan) --}}
             <div
                 class="w-full {{ $adalahMasuk ? 'max-w-[465px] xl:max-w-[500px]' : 'max-w-[500px] xl:max-w-[540px]' }}">
                 <div
                     class="relative bg-white/95 backdrop-blur-md rounded-[1.85rem] p-6 sm:p-8 xl:px-10 shadow-[0_24px_70px_-20px_rgba(29,59,44,0.14),0_8px_24px_-10px_rgba(191,161,95,0.18)] ring-1 ring-champagne/30 overflow-hidden">
-                    {{-- Aksen Garis Champagne di Tepi Atas Kartu --}}
                     <div aria-hidden="true"
                         class="pointer-events-none absolute inset-x-14 top-0 h-[2px] bg-gradient-to-r from-transparent via-champagne/80 to-transparent">
                     </div>
 
-                    {{-- Logo + Tajuk Halaman Terpisah --}}
                     <div class="text-center">
                         <a href="{{ route('beranda') }}" class="inline-flex flex-col items-center justify-center group">
                             <img src="{{ asset('logo/logo-vertikal.webp') }}" alt="Logo SesiTemu"
@@ -168,7 +162,6 @@
                 </div>
             </div>
 
-            {{-- Aksen Kartu Kanan (Desktop) --}}
             <aside aria-hidden="true" class="hidden lg:flex flex-col gap-4 w-[210px] xl:w-[255px] shrink-0 select-none">
                 @if ($adalahMasuk)
                     <div

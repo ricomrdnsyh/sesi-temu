@@ -1,4 +1,3 @@
-{{-- SEKSI 3: PROFIL MEMPELAI — KARTU LETTERPRESS ROYAL IVORY + SEGEL LILIN --}}
 <section id="elegan-mempelai" data-kartu-tumpuk data-layout-mempelai="katedral"
     class="royal-kartu-tumpuk relative bg-[#FBF8F3] px-4 py-14 overflow-hidden">
     <div class="max-w-md mx-auto space-y-7">
@@ -15,7 +14,6 @@
             </p>
         </div>
 
-        {{-- MEMPELAI PRIA --}}
         <article class="group rounded-3xl bg-white border border-[#9E7B4F]/55 p-2 shadow-xl kartu-3d">
             <div class="rounded-[1.25rem] border border-dashed border-[#9E7B4F]/45 px-5 py-7 text-center space-y-3">
                 @if (!$tanpaFoto && $undangan->urlFotoPria())
@@ -82,7 +80,6 @@
             </div>
         </article>
 
-        {{-- SEGEL LILIN PEMISAH --}}
         <div class="flex items-center justify-center gap-4 px-6" aria-hidden="true">
             <span data-gsap="garis" class="h-px flex-1 bg-gradient-to-r from-transparent to-[#9E7B4F]"></span>
             <div data-gsap="mekar" data-gsap-delay="0.06">
@@ -92,7 +89,6 @@
             <span data-gsap="garis" class="h-px flex-1 bg-gradient-to-l from-transparent to-[#9E7B4F]"></span>
         </div>
 
-        {{-- MEMPELAI WANITA --}}
         <article class="group rounded-3xl bg-white border border-[#9E7B4F]/55 p-2 shadow-xl kartu-3d">
             <div class="rounded-[1.25rem] border border-dashed border-[#9E7B4F]/45 px-5 py-7 text-center space-y-3">
                 @if (!$tanpaFoto && $undangan->urlFotoWanita())
@@ -162,7 +158,7 @@
     </div>
 </section>
 
-{{-- SEKSI 4A: SLIDESHOW POTRET GADING TRANSISI KE HITUNG MUNDUR PERUNGGU ROYAL --}}
+@if ($fotoGaleriSlideshow->isNotEmpty() || ($undangan->fiturAktif('hitung_mundur') && $isoTarget))
 <div id="elegan-tanggal" data-kartu-tumpuk class="royal-kartu-tumpuk bg-[#7B603F] overflow-hidden">
     @if ($fotoGaleriSlideshow->isNotEmpty())
         <div data-slideshow-royal data-gsap="potret" x-data="{
@@ -191,7 +187,6 @@
         </div>
     @endif
 
-    {{-- SEKSI 4B: SAVE THE DATE & HITUNG MUNDUR PERUNGGU ROYAL --}}
     @if ($undangan->fiturAktif('hitung_mundur') && $isoTarget)
         <section data-layout-countdown="katedral" x-data="{
             targetMs: new Date(@js($isoTarget)).getTime(),
@@ -260,8 +255,8 @@
         </section>
     @endif
 </div>
+@endif
 
-{{-- SEKSI 5: RANGKAIAN ACARA — PIAGAM LETTERPRESS ROYAL IVORY --}}
 @if ($undangan->fiturAktif('acara') && $undangan->daftarAcara->isNotEmpty())
     <section id="elegan-acara" data-kartu-tumpuk data-layout-acara="katedral"
         class="royal-kartu-tumpuk relative bg-[#FBF8F3] px-4 py-14 overflow-hidden">
@@ -276,7 +271,7 @@
                     {{ $undangan->teksKustom('judul_acara', 'Rangkaian Acara') }}</h2>
                 <p data-gsap="teks" data-gsap-delay="0.08"
                     class="text-xs text-[#3B2E25]/74 max-w-xs mx-auto leading-relaxed">
-                    {{ $undangan->teksKustom('pengantar_hitung_mundur', 'Dengan penuh suka cita, kami mengundang Bapak/Ibu/Saudara/i pada rangkaian acara pernikahan kami:') }}
+                    Dengan penuh suka cita, kami mengundang Bapak/Ibu/Saudara/i pada rangkaian acara pernikahan kami:
                 </p>
             </div>
 
@@ -288,7 +283,6 @@
                     <article class="rounded-3xl bg-white border border-[#9E7B4F]/55 p-2 shadow-xl kartu-3d">
                         <div
                             class="rounded-[1.25rem] border border-dashed border-[#9E7B4F]/45 overflow-hidden text-center">
-                            {{-- Kubah Tajuk Prosesi Perunggu --}}
                             <div
                                 class="bg-gradient-to-b from-[#6E5436] to-[#58432B] px-5 py-5 text-[#FAF6EE] border-b border-[#E5C99B]/55 space-y-1">
                                 <p data-gsap="turun"
@@ -352,7 +346,6 @@
     </section>
 @endif
 
-{{-- SEKSI 6: DRESS CODE & LIVE STREAMING --}}
 @if ($adaDressCode || (!empty($live['aktif']) && !empty($live['link'])))
     <section data-kartu-tumpuk class="royal-kartu-tumpuk relative bg-[#EFE7DA] px-4 py-11 space-y-5 overflow-hidden">
         @if ($adaDressCode)
@@ -412,7 +405,6 @@
     </section>
 @endif
 
-{{-- SEKSI 7: CERITA CINTA — BAB SURAT ROMAWI I, II, III (URUTAN SERAGAM SEMUA KATEGORI) --}}
 @if ($undangan->fiturAktif('cerita_cinta') && !empty($ceritaList))
     <section data-kartu-tumpuk data-layout-cerita="katedral"
         class="royal-kartu-tumpuk relative bg-[#FBF8F3] px-4 py-13 overflow-hidden">
@@ -465,7 +457,6 @@
     </section>
 @endif
 
-{{-- SEKSI 8: GALERI MODE GESER + GRID KOTAK RAPI DENGAN BORDER TIPIS 1PX --}}
 @if (!$tanpaFoto && $undangan->fiturAktif('galeri') && $undangan->daftarGaleri->isNotEmpty())
     <section id="elegan-galeri" data-kartu-tumpuk data-layout-galeri="katedral" data-galeri-reel-elegan="ivory"
         x-data="{
@@ -499,7 +490,6 @@
                 x-text="modeGrid ? 'Mode Geser' : 'Lihat Semua'">Lihat Semua</button>
         </div>
 
-        {{-- Mode Utama: Swipeable Horizontal Kotak Rapi Border Tipis 1px --}}
         <div x-show="!modeGrid" class="max-w-md mx-auto space-y-4">
             <div x-ref="jalurReelRoyal" @scroll.passive="perbaruiIndeksReel()" data-horizontal-editorial
                 class="flex items-stretch gap-3 overflow-x-auto snap-x snap-mandatory no-scrollbar pb-1 cursor-grab">
@@ -539,7 +529,6 @@
             </div>
         </div>
 
-        {{-- Mode Lihat Semua: Grid Kotak Bento Rapi Border Tipis 1px --}}
         @php
             $totalGaleriRoyal = $undangan->daftarGaleri->count();
         @endphp

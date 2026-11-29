@@ -10,6 +10,26 @@ export function halamanTamuUndangan(cfgMasuk = null) {
     }
     cfg = cfg || {};
 
+    let timerDebounceCari = null;
+    let abortServerTamu = null;
+    let cacheStatVersi = -1;
+    let cacheStatNilai = null;
+    let cacheSaringKunci = '';
+    let cacheSaringHasil = [];
+    let cachePetaKatRef = null;
+    let cachePetaKatLen = -1;
+    let cachePetaKatMap = new Map();
+
+    const modeServerAwal = Boolean(cfg.modeServerPaginasi && cfg.urlDataTamu);
+    const statServerAwal = cfg.statServer && typeof cfg.statServer === 'object'
+        ? {
+            total: Number(cfg.statServer.total || 0),
+            belumDikirim: Number(cfg.statServer.belumDikirim || 0),
+            sudahDikirim: Number(cfg.statServer.sudahDikirim ?? cfg.statServer.dikirim ?? 0),
+            sudahDibuka: Number(cfg.statServer.sudahDibuka ?? cfg.statServer.dibuka ?? 0),
+        }
+        : null;
+
     return {
         urlPublikUndangan: cfg.urlPublikUndangan || '',
         namaPria: cfg.namaPria || '',
@@ -21,6 +41,22 @@ export function halamanTamuUndangan(cfgMasuk = null) {
         warnaKategoriPilihan: Array.isArray(cfg.warnaKategori) && cfg.warnaKategori.length > 0
             ? cfg.warnaKategori
             : ['#A85F6E', '#B37156', '#9A7F49', '#5F7D6E', '#527F80', '#5A789B', '#7E6C99', '#95677F'],
+        modeServerPaginasi: modeServerAwal,
+        urlDataTamu: cfg.urlDataTamu || '',
+        statServer: statServerAwal,
+        hitungPerKategoriServer: cfg.hitungPerKategori && typeof cfg.hitungPerKategori === 'object'
+            ? { ...cfg.hitungPerKategori }
+            : null,
+        metaServer: {
+            page: 1,
+            last_page: statServerAwal ? Math.max(1, Math.ceil(statServerAwal.total / 50)) : 1,
+            per_page: 50,
+            total: statServerAwal ? statServerAwal.total : 0,
+            from: statServerAwal && statServerAwal.total > 0 ? 1 : 0,
+            to: statServerAwal ? Math.min(statServerAwal.total, Array.isArray(cfg.daftarTamu) ? cfg.daftarTamu.length : 0) : 0,
+        },
+        sedangMemuatServer: false,
+        versiData: 0,
         urlSimpanKategori: cfg.urlSimpanKategori || '',
         templatePesanWa: cfg.templateAwal || '',
         templatePesanBawaan: cfg.templateBawaan || '',
@@ -50,7 +86,7 @@ export function halamanTamuUndangan(cfgMasuk = null) {
         filterKategori: 'semua',
         kataCari: '',
         urutan: 'terbaru',
-        perHalaman: 10,
+        perHalaman: modeServerAwal ? 50 : 10,
         halaman: 1,
         menuTamu: null,
         menuStyle: { top: '0px', right: '16px', bottom: 'auto' },
@@ -70,6 +106,7 @@ export function halamanTamuUndangan(cfgMasuk = null) {
                 item._urutanAwal = idx;
                 this.lengkapiDataTamu(item);
             });
+            this.versiData += 1;
         },
 
         inisialNama(nama) {
@@ -80,25 +117,201 @@ export function halamanTamuUndangan(cfgMasuk = null) {
         },
 
         persenDibuka() {
-            if (this.daftarTamu.length === 0) return 0;
-            return Math.round((this.stat().sudahDibuka / this.daftarTamu.length) * 100);
+            const s = this.stat();
+            if (s.total === 0) return 0;
+            return Math.round((s.sudahDibuka / s.total) * 100);
+        },
+
+        async muatDariServer(halamanTarget = null) {
+            if (!this.modeServerPaginasi || !this.urlDataTamu) return;
+            if (halamanTarget !== null) {
+                this.halaman = Math.max(1, Number(halamanTarget) || 1);
+            }
+            if (abortServerTamu) {
+                abortServerTamu.abort();
+            }
+            const controller = new AbortController();
+            abortServerTamu = controller;
+            this.sedangMemuatServer = true;
+
+            try {
+                const params = new URLSearchParams({
+                    page: String(this.halaman),
+                    per_page: String(this.perHalaman > 0 ? this.perHalaman : 50),
+                    filter: this.filterStatus,
+                    kategori: String(this.filterKategori),
+                    urutan: this.urutan === 'nama_az' ? 'nama_asc' : this.urutan,
+                });
+                const kata = (this.kataCari || '').trim();
+                if (kata !== '') {
+                    params.set('q', kata);
+                }
+
+                const pemisah = this.urlDataTamu.includes('?') ? '&' : '?';
+                const res = await fetch(`${this.urlDataTamu}${pemisah}${params.toString()}`, {
+                    credentials: 'same-origin',
+                    signal: controller.signal,
+                    headers: {
+                        'Accept': 'application/json',
+                        'X-Requested-With': 'XMLHttpRequest',
+                    },
+                });
+                if (!res.ok) {
+                    this.halaman = Number(this.metaServer?.page || 1);
+                    const pesanGalat = res.status === 419
+                        ? 'Sesi login telah berakhir. Muat ulang halaman untuk melanjutkan.'
+                        : 'Gagal memuat daftar tamu dari server. Silakan coba lagi.';
+                    window.Swal?.fire({
+                        toast: true,
+                        position: 'top-end',
+                        icon: 'error',
+                        titleText: pesanGalat,
+                        showConfirmButton: false,
+                        timer: 3200,
+                    });
+                    return;
+                }
+                const data = await res.json();
+                if (controller.signal.aborted || !data?.ok) {
+                    if (!controller.signal.aborted) {
+                        this.halaman = Number(this.metaServer?.page || 1);
+                    }
+                    return;
+                }
+
+                const items = Array.isArray(data.items) ? data.items : [];
+                items.forEach((item, idx) => {
+                    item._urutanAwal = idx;
+                    this.lengkapiDataTamu(item);
+                });
+                this.daftarTamu = items;
+                if (data.meta) {
+                    this.metaServer = { ...this.metaServer, ...data.meta };
+                    this.halaman = Number(data.meta.page || 1);
+                }
+                if (data.stat) {
+                    this.statServer = {
+                        total: Number(data.stat.total || 0),
+                        belumDikirim: Number(data.stat.belumDikirim || 0),
+                        sudahDikirim: Number(data.stat.sudahDikirim ?? data.stat.dikirim ?? 0),
+                        sudahDibuka: Number(data.stat.sudahDibuka ?? data.stat.dibuka ?? 0),
+                    };
+                }
+                if (data.hitungPerKategori) {
+                    this.hitungPerKategoriServer = { ...data.hitungPerKategori };
+                }
+                this.versiData += 1;
+            } catch (err) {
+                if (err?.name !== 'AbortError') {
+                    this.halaman = Number(this.metaServer?.page || 1);
+                    window.Swal?.fire({
+                        toast: true,
+                        position: 'top-end',
+                        icon: 'error',
+                        titleText: 'Koneksi terganggu saat memuat daftar tamu.',
+                        showConfirmButton: false,
+                        timer: 3000,
+                    });
+                }
+            } finally {
+                if (abortServerTamu === controller) {
+                    abortServerTamu = null;
+                    this.sedangMemuatServer = false;
+                }
+            }
+        },
+
+        onCariInput() {
+            this.halaman = 1;
+            if (!this.modeServerPaginasi) {
+                return;
+            }
+            if (timerDebounceCari) {
+                window.clearTimeout(timerDebounceCari);
+            }
+            timerDebounceCari = window.setTimeout(() => {
+                timerDebounceCari = null;
+                this.muatDariServer(1);
+            }, 300);
+        },
+
+        hapusCari() {
+            this.kataCari = '';
+            this.halaman = 1;
+            if (timerDebounceCari) {
+                window.clearTimeout(timerDebounceCari);
+                timerDebounceCari = null;
+            }
+            if (this.modeServerPaginasi) {
+                this.muatDariServer(1);
+            }
+        },
+
+        resetSemuaFilter() {
+            this.filterStatus = 'semua';
+            this.filterKategori = 'semua';
+            this.kataCari = '';
+            this.halaman = 1;
+            this.menuTamu = null;
+            if (timerDebounceCari) {
+                window.clearTimeout(timerDebounceCari);
+                timerDebounceCari = null;
+            }
+            if (this.modeServerPaginasi) {
+                this.muatDariServer(1);
+            }
         },
 
         setFilterStatus(status) {
             this.filterStatus = status;
             this.halaman = 1;
             this.menuTamu = null;
+            if (this.modeServerPaginasi) {
+                this.muatDariServer(1);
+            }
         },
 
         setFilterKategori(kategoriId) {
             this.filterKategori = kategoriId;
             this.halaman = 1;
             this.menuTamu = null;
+            if (this.modeServerPaginasi) {
+                this.muatDariServer(1);
+            }
+        },
+
+        setPerHalaman(nilai) {
+            this.perHalaman = nilai;
+            this.halaman = 1;
+            if (this.modeServerPaginasi) {
+                this.muatDariServer(1);
+            }
+        },
+
+        keHalaman(hal) {
+            const target = Math.min(Math.max(1, Number(hal) || 1), this.totalHalaman());
+            this.halaman = target;
+            if (this.modeServerPaginasi) {
+                this.muatDariServer(target);
+            }
+        },
+
+        petaKategori() {
+            if (cachePetaKatRef !== this.daftarKategori || cachePetaKatLen !== this.daftarKategori.length) {
+                const peta = new Map();
+                for (const k of this.daftarKategori) {
+                    peta.set(Number(k.id), k);
+                }
+                cachePetaKatMap = peta;
+                cachePetaKatRef = this.daftarKategori;
+                cachePetaKatLen = this.daftarKategori.length;
+            }
+            return cachePetaKatMap;
         },
 
         cariKategori(id) {
             if (id === null || id === undefined || id === '') return null;
-            return this.daftarKategori.find((k) => Number(k.id) === Number(id)) || null;
+            return this.petaKategori().get(Number(id)) || null;
         },
 
         labelFilterKategori() {
@@ -107,7 +320,15 @@ export function halamanTamuUndangan(cfgMasuk = null) {
         },
 
         jumlahTamuKategori(katId) {
-            return this.daftarTamu.filter((t) => Number(t.kategori_tamu_id) === Number(katId)).length;
+            if (this.modeServerPaginasi && this.hitungPerKategoriServer) {
+                return Number(this.hitungPerKategoriServer[String(katId)] || 0);
+            }
+            let total = 0;
+            const target = Number(katId);
+            for (const t of this.daftarTamu) {
+                if (Number(t.kategori_tamu_id) === target) total++;
+            }
+            return total;
         },
 
         bukaModalKategori() {
@@ -181,7 +402,7 @@ export function halamanTamuUndangan(cfgMasuk = null) {
                     toast: true,
                     position: 'top-end',
                     icon: 'success',
-                    title: data?.pesan || 'Kategori ditambahkan',
+                    titleText: data?.pesan || 'Kategori ditambahkan',
                     showConfirmButton: false,
                     timer: 1800,
                 });
@@ -198,7 +419,7 @@ export function halamanTamuUndangan(cfgMasuk = null) {
             if (jumlahDipakai > 0 && window.Swal) {
                 const konfirm = await window.Swal.fire({
                     icon: 'warning',
-                    title: `Hapus Kategori "${kat.nama}"?`,
+                    titleText: `Hapus Kategori "${kat.nama}"?`,
                     text: `${jumlahDipakai} tamu menggunakan kategori ini. Data tamu tetap tersimpan tanpa kategori.`,
                     showCancelButton: true,
                     confirmButtonText: 'Ya, Hapus',
@@ -236,19 +457,31 @@ export function halamanTamuUndangan(cfgMasuk = null) {
                         t.kategori_tamu_id = null;
                     }
                 });
+                let dipindah = 0;
+                if (this.hitungPerKategoriServer) {
+                    dipindah = Number(this.hitungPerKategoriServer[String(kat.id)] || 0);
+                    delete this.hitungPerKategoriServer[String(kat.id)];
+                    this.hitungPerKategoriServer.tanpa = Number(this.hitungPerKategoriServer.tanpa || 0) + dipindah;
+                }
+                const perluMuatUlangServer = String(this.filterKategori) === String(kat.id)
+                    || (this.filterKategori === 'tanpa' && dipindah > 0);
                 if (String(this.filterKategori) === String(kat.id)) {
                     this.filterKategori = 'semua';
                 }
                 if (String(this.editKategoriId) === String(kat.id)) {
                     this.editKategoriId = '';
                 }
+                this.versiData += 1;
                 this.$nextTick(() => this.sinkronSelect2Kategori());
+                if (this.modeServerPaginasi && perluMuatUlangServer) {
+                    await this.muatDariServer(1);
+                }
 
                 window.Swal?.fire({
                     toast: true,
                     position: 'top-end',
                     icon: 'success',
-                    title: data?.pesan || 'Kategori dihapus',
+                    titleText: data?.pesan || 'Kategori dihapus',
                     showConfirmButton: false,
                     timer: 1800,
                 });
@@ -262,6 +495,9 @@ export function halamanTamuUndangan(cfgMasuk = null) {
         setUrutan(nilai) {
             this.urutan = nilai;
             this.halaman = 1;
+            if (this.modeServerPaginasi) {
+                this.muatDariServer(1);
+            }
         },
 
         formatNomorWaTampil(nomor) {
@@ -283,23 +519,43 @@ export function halamanTamuUndangan(cfgMasuk = null) {
 
         lengkapiDataTamu(item) {
             const urlTamu = `${this.urlPublikUndangan}?to=${encodeURIComponent(item.nama_tamu)}&g=${encodeURIComponent(item.kode_tamu)}`;
-            const pesan = this.susunPesanDariTemplate(this.templatePesanWa, item.nama_tamu, urlTamu);
             const nomorBersih = String(item.nomor_wa || '');
+            const self = this;
 
             item.urlTamu = urlTamu;
-            item.pesan = this.siapDisebarUndangan ? pesan : '';
-            item.waUrl = this.siapDisebarUndangan
-                ? (item.nomor_wa
-                    ? `https://wa.me/${item.nomor_wa}?text=${encodeURIComponent(pesan)}`
-                    : `https://wa.me/?text=${encodeURIComponent(pesan)}`)
-                : '#';
             item.nomorWaTampil = this.formatNomorWaTampil(item.nomor_wa);
             item.nomorLokalCari = nomorBersih.startsWith('62') ? '0' + nomorBersih.slice(2) : nomorBersih;
+
+            if (!Object.getOwnPropertyDescriptor(item, 'pesan')?.get) {
+                Object.defineProperty(item, 'pesan', {
+                    configurable: true,
+                    enumerable: true,
+                    get() {
+                        if (!self.siapDisebarUndangan) return '';
+                        return self.susunPesanDariTemplate(self.templatePesanWa, this.nama_tamu, this.urlTamu);
+                    },
+                });
+            }
+
+            if (!Object.getOwnPropertyDescriptor(item, 'waUrl')?.get) {
+                Object.defineProperty(item, 'waUrl', {
+                    configurable: true,
+                    enumerable: true,
+                    get() {
+                        if (!self.siapDisebarUndangan) return '#';
+                        const teks = this.pesan;
+                        return this.nomor_wa
+                            ? `https://wa.me/${this.nomor_wa}?text=${encodeURIComponent(teks)}`
+                            : `https://wa.me/?text=${encodeURIComponent(teks)}`;
+                    },
+                });
+            }
+
             return item;
         },
 
         perbaruiSemuaPesanTamu() {
-            this.daftarTamu.forEach((item) => this.lengkapiDataTamu(item));
+            this.versiData += 1;
         },
 
         deteksiPresetDariTeks(teks) {
@@ -530,7 +786,7 @@ export function halamanTamuUndangan(cfgMasuk = null) {
                     toast: true,
                     position: 'top-end',
                     icon: 'success',
-                    title: data?.pesan || 'Template pesan WhatsApp disimpan',
+                    titleText: data?.pesan || 'Template pesan WhatsApp disimpan',
                     showConfirmButton: false,
                     timer: 2200,
                     timerProgressBar: true,
@@ -543,6 +799,13 @@ export function halamanTamuUndangan(cfgMasuk = null) {
         },
 
         stat() {
+            if (this.modeServerPaginasi && this.statServer) {
+                return this.statServer;
+            }
+            if (cacheStatVersi === this.versiData && cacheStatNilai) {
+                return cacheStatNilai;
+            }
+
             const total = this.daftarTamu.length;
             let sudahDikirim = 0;
             let sudahDibuka = 0;
@@ -552,16 +815,28 @@ export function halamanTamuUndangan(cfgMasuk = null) {
                 if (item.sudah_dibuka) sudahDibuka++;
             }
 
-            return {
+            cacheStatNilai = {
                 total,
                 belumDikirim: total - sudahDikirim,
                 sudahDikirim,
                 sudahDibuka,
             };
+            cacheStatVersi = this.versiData;
+            return cacheStatNilai;
         },
 
         daftarTersaring() {
+            if (this.modeServerPaginasi) {
+                return this.daftarTamu;
+            }
+
             const kata = (this.kataCari || '').trim().toLowerCase();
+            const kunci = `${this.versiData}|${this.filterStatus}|${this.filterKategori}|${kata}|${this.urutan}`;
+            if (cacheSaringKunci === kunci) {
+                return cacheSaringHasil;
+            }
+
+            const petaKat = this.petaKategori();
             const hasil = this.daftarTamu.filter((item) => {
                 if (this.filterStatus === 'belum_dikirim' && item.sudah_dikirim) return false;
                 if (this.filterStatus === 'sudah_dikirim' && !item.sudah_dikirim) return false;
@@ -578,24 +853,38 @@ export function halamanTamuUndangan(cfgMasuk = null) {
                     const cocokWa = (item.nomor_wa || '').toLowerCase().includes(kata)
                         || (item.nomorWaTampil || '').toLowerCase().includes(kata)
                         || (item.nomorLokalCari || '').toLowerCase().includes(kata);
-                    const cocokKat = (this.cariKategori(item.kategori_tamu_id)?.nama || '').toLowerCase().includes(kata);
+                    const katNama = item.kategori_tamu_id !== null && item.kategori_tamu_id !== undefined
+                        ? (petaKat.get(Number(item.kategori_tamu_id))?.nama || '')
+                        : '';
+                    const cocokKat = katNama.toLowerCase().includes(kata);
                     return cocokNama || cocokWa || cocokKat;
                 }
 
                 return true;
             });
 
+            let terurut = hasil;
             if (this.urutan === 'nama_az') {
-                return [...hasil].sort((a, b) => (a.nama_tamu || '').localeCompare(b.nama_tamu || '', 'id'));
-            }
-            if (this.urutan === 'sering_dibuka') {
-                return [...hasil].sort((a, b) => (b.jumlah_dibuka - a.jumlah_dibuka) || (a._urutanAwal - b._urutanAwal));
+                terurut = [...hasil].sort((a, b) => (a.nama_tamu || '').localeCompare(b.nama_tamu || '', 'id'));
+            } else if (this.urutan === 'sering_dibuka') {
+                terurut = [...hasil].sort((a, b) => (b.jumlah_dibuka - a.jumlah_dibuka) || (a._urutanAwal - b._urutanAwal));
             }
 
-            return hasil;
+            cacheSaringKunci = kunci;
+            cacheSaringHasil = terurut;
+            return terurut;
+        },
+
+        totalHasilAktif() {
+            return this.modeServerPaginasi
+                ? Number(this.metaServer?.total || 0)
+                : this.daftarTersaring().length;
         },
 
         totalHalaman() {
+            if (this.modeServerPaginasi) {
+                return Math.max(1, Number(this.metaServer?.last_page || 1));
+            }
             const total = this.daftarTersaring().length;
             if (this.perHalaman <= 0) return 1;
             return Math.max(1, Math.ceil(total / this.perHalaman));
@@ -606,6 +895,9 @@ export function halamanTamuUndangan(cfgMasuk = null) {
         },
 
         daftarHalamanIni() {
+            if (this.modeServerPaginasi) {
+                return this.daftarTamu;
+            }
             const semua = this.daftarTersaring();
             if (this.perHalaman <= 0) return semua;
             const mulai = (this.halamanAman() - 1) * this.perHalaman;
@@ -613,6 +905,13 @@ export function halamanTamuUndangan(cfgMasuk = null) {
         },
 
         ringkasanRentang() {
+            if (this.modeServerPaginasi) {
+                const total = Number(this.metaServer?.total || 0);
+                if (total === 0) return '0 tamu';
+                const mulai = Number(this.metaServer?.from || 1);
+                const akhir = Number(this.metaServer?.to || this.daftarTamu.length);
+                return `Menampilkan ${mulai}–${akhir} dari ${total} tamu`;
+            }
             const total = this.daftarTersaring().length;
             if (total === 0) return '0 tamu';
             if (this.perHalaman <= 0) return `Menampilkan semua ${total} tamu`;
@@ -857,6 +1156,10 @@ export function halamanTamuUndangan(cfgMasuk = null) {
                     const adaHeader = /(^|[,;\t"])\s*(nama|nama tamu|name|guest)\s*([,;\t"]|$)/i.test(pertama);
                     this.jumlahBarisCsv = Math.min(500, Math.max(0, baris.length - (adaHeader ? 1 : 0)));
                 };
+                reader.onerror = () => {
+                    this.jumlahBarisCsv = null;
+                    this.pesanGalatCsv = 'Gagal membaca berkas CSV. Pastikan file tidak rusak atau terkunci.';
+                };
                 reader.readAsText(file);
             }
         },
@@ -919,6 +1222,15 @@ export function halamanTamuUndangan(cfgMasuk = null) {
                 const data = await res.json();
                 tamu.sudah_dikirim = Boolean(data.sudah_dikirim);
                 tamu.dikirim_pada_label = data.dikirim_pada_label || null;
+                if (this.modeServerPaginasi && this.statServer && statusSebelumnya !== tamu.sudah_dikirim) {
+                    const delta = tamu.sudah_dikirim ? 1 : -1;
+                    this.statServer = {
+                        ...this.statServer,
+                        sudahDikirim: Math.max(0, this.statServer.sudahDikirim + delta),
+                        belumDikirim: Math.max(0, this.statServer.belumDikirim - delta),
+                    };
+                }
+                this.versiData += 1;
             } catch {
                 tamu.sudah_dikirim = statusSebelumnya;
                 tamu.dikirim_pada_label = labelSebelumnya;
@@ -932,9 +1244,12 @@ export function halamanTamuUndangan(cfgMasuk = null) {
             this.setStatusKirim(tamu, true);
         },
 
-        salinPesan(tamu) {
+        async salinPesan(tamu) {
             if (!this.siapDisebarUndangan || !tamu.pesan) return;
-            navigator.clipboard?.writeText(tamu.pesan);
+            const berhasil = window.SesiTemuSalinTeks
+                ? await window.SesiTemuSalinTeks(tamu.pesan)
+                : Boolean(await navigator.clipboard?.writeText(tamu.pesan).then(() => true).catch(() => false));
+            if (!berhasil) return;
             tamu.tersalin = true;
             setTimeout(() => { tamu.tersalin = false; }, 1800);
             if (!tamu.sudah_dikirim) {
@@ -942,15 +1257,18 @@ export function halamanTamuUndangan(cfgMasuk = null) {
             }
         },
 
-        salinLinkSaja(tamu) {
+        async salinLinkSaja(tamu) {
             this.menuTamu = null;
             if (!tamu?.urlTamu) return;
-            navigator.clipboard?.writeText(tamu.urlTamu);
+            const berhasil = window.SesiTemuSalinTeks
+                ? await window.SesiTemuSalinTeks(tamu.urlTamu)
+                : Boolean(await navigator.clipboard?.writeText(tamu.urlTamu).then(() => true).catch(() => false));
+            if (!berhasil) return;
             window.Swal?.fire({
                 toast: true,
                 position: 'top-end',
                 icon: 'success',
-                title: 'Link personal disalin',
+                titleText: 'Link personal disalin',
                 showConfirmButton: false,
                 timer: 1800,
             });
@@ -1019,10 +1337,18 @@ export function halamanTamuUndangan(cfgMasuk = null) {
                     return;
                 }
 
+                const kategoriLama = this.tamuDiedit.kategori_tamu_id;
                 this.tamuDiedit.nama_tamu = data.tamu?.nama_tamu || namaBaru;
                 this.tamuDiedit.nomor_wa = data.tamu?.nomor_wa || null;
                 this.tamuDiedit.kategori_tamu_id = data.tamu?.kategori_tamu_id ?? null;
+                if (this.modeServerPaginasi && this.hitungPerKategoriServer && kategoriLama !== this.tamuDiedit.kategori_tamu_id) {
+                    const kunciLama = kategoriLama ? String(kategoriLama) : 'tanpa';
+                    const kunciBaru = this.tamuDiedit.kategori_tamu_id ? String(this.tamuDiedit.kategori_tamu_id) : 'tanpa';
+                    this.hitungPerKategoriServer[kunciLama] = Math.max(0, Number(this.hitungPerKategoriServer[kunciLama] || 0) - 1);
+                    this.hitungPerKategoriServer[kunciBaru] = Number(this.hitungPerKategoriServer[kunciBaru] || 0) + 1;
+                }
                 this.lengkapiDataTamu(this.tamuDiedit);
+                this.versiData += 1;
                 this.tutupModalEdit();
 
                 window.Swal?.fire({

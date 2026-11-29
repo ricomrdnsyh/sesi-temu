@@ -38,7 +38,6 @@
     class="absolute {{ $zClass }}"
     style="{{ $posisiStyle }} border-radius: 5.95cqw; padding: 0.42cqw; background: {{ $gayaTitanium['rangka'] }}; box-shadow: {{ $bayangan }}, {{ $gayaTitanium['kilau'] }};"
 >
-    {{-- Tombol Sisi Kiri iPhone: Action Button + Volume Naik & Turun --}}
     <span
         aria-hidden="true"
         class="pointer-events-none absolute"
@@ -55,24 +54,20 @@
         style="left: -0.4cqw; top: 31.6%; width: 0.4cqw; height: 6.8%; border-radius: 0.28cqw 0 0 0.28cqw; background: {{ $gayaTitanium['tombol'] }};"
     ></span>
 
-    {{-- Tombol Sisi Kanan iPhone: Side Power Button --}}
     <span
         aria-hidden="true"
         class="pointer-events-none absolute"
         style="right: -0.4cqw; top: 25.5%; width: 0.4cqw; height: 10.4%; border-radius: 0 0.28cqw 0.28cqw 0; background: {{ $gayaTitanium['tombol'] }};"
     ></span>
 
-    {{-- Bezel Kaca Hitam OLED Tipis --}}
     <div
         class="relative w-full h-full"
         style="border-radius: 5.52cqw; padding: 0.92cqw; background-color: #08080A; box-shadow: inset 0 0 0 0.12cqw rgba(255,255,255,0.12);"
     >
-        {{-- Layar Super Retina XDR --}}
         <div
             class="relative w-full h-full overflow-hidden"
             style="border-radius: 4.58cqw;"
         >
-            {{-- Status Bar iOS + Dynamic Island (Grid 1fr-auto-1fr agar Dynamic Island Tepat di Tengah Layar) --}}
             <div
                 aria-hidden="true"
                 class="pointer-events-none absolute inset-x-0 top-0 z-30 grid grid-cols-[1fr_auto_1fr] items-center"
@@ -85,7 +80,6 @@
                     9:41
                 </span>
 
-                {{-- Dynamic Island Khas iPhone Pro dengan Lensa Kamera Depan --}}
                 <div
                     data-dynamic-island="true"
                     class="relative justify-self-center flex items-center justify-end rounded-full"
@@ -97,7 +91,6 @@
                     ></span>
                 </div>
 
-                {{-- Ikon Sinyal & Baterai iOS Ringkas --}}
                 <div class="justify-self-center flex items-center" style="gap: 0.55cqw;">
                     <svg
                         viewBox="0 0 18 12"
@@ -121,17 +114,14 @@
                 </div>
             </div>
 
-            {{-- Konten Layar Undangan --}}
             {{ $slot }}
 
-            {{-- Kilau Kaca Layar Halus (Studio Reflection) --}}
             <div
                 aria-hidden="true"
                 class="pointer-events-none absolute inset-0 z-20"
                 style="background: linear-gradient(128deg, rgba(255,255,255,0.11) 0%, rgba(255,255,255,0.025) 24%, transparent 44%);"
             ></div>
 
-            {{-- Garis Home Indicator iOS Bawah --}}
             <div
                 aria-hidden="true"
                 class="pointer-events-none absolute left-1/2 -translate-x-1/2 z-30 rounded-full"

@@ -1,4 +1,3 @@
-{{-- SEKSI 1: SAMPUL CLEAN ROYAL KERATON (EDITORIAL LOWER-THIRD & PANORAMA TANPA FOTO) --}}
 <section
     data-transisi-sampul="fade-halus"
     class="tirai-fade-halus tirai-gulir-atas fixed inset-0 mx-auto h-dvh w-full lg:w-[460px] xl:w-[490px] z-40 {{ $tampilBarDemo ? 'pt-28 sm:pt-20 lg:pt-14' : '' }}"
@@ -6,7 +5,6 @@
     :class="undanganTerbuka ? 'tirai-terbuka pointer-events-none' : ''"
 >
     <div class="relative w-full h-full flex flex-col justify-between overflow-hidden bg-[#1D0F08]">
-        {{-- Latar Penuh: Foto Prewedding (Pakai Foto) atau Panorama Hutan Jawa (Tanpa Foto) --}}
         <img
             src="{{ $pakaiFotoSampul ? $urlFotoSampul : $asetJawa['latarHutan'] }}"
             alt="{{ $pakaiFotoSampul ? "Foto Sampul {$undangan->nama_panggilan_pria} & {$undangan->nama_panggilan_wanita}" : 'Sampul Adat Jawa Keraton' }}"
@@ -15,7 +13,6 @@
             class="absolute inset-0 w-full h-full object-cover {{ $pakaiFotoSampul ? 'object-top scale-[1.02] animasi-nafas' : 'object-center scale-105 animasi-nafas' }}"
         >
 
-        {{-- Gradasi Sogan Bersih & Kontras Nyaman --}}
         <div
             aria-hidden="true"
             class="pointer-events-none absolute inset-0"
@@ -24,14 +21,12 @@
                 : 'linear-gradient(180deg, rgba(28,15,8,0.74) 0%, rgba(34,19,10,0.56) 36%, rgba(30,16,9,0.58) 66%, rgba(18,9,4,0.76) 100%)' }};"
         ></div>
 
-        {{-- Bingkai Tunggal Garis Tipis Emas (Clean Stationery Frame, Tanpa Kotak Berlapis) --}}
         <div
             aria-hidden="true"
             class="pointer-events-none absolute inset-3.5 rounded-[1.35rem] border {{ $pakaiFotoSampul ? 'border-[#E5C98B]/20' : 'border-[#F3E5AB]/24' }} z-10"
         ></div>
 
         @if (!$pakaiFotoSampul)
-            {{-- Lapisan Panorama Tanpa Foto: Janur Kuning + Pendopo Joglo + Bunga Keraton Utuh di Bawah --}}
             <img
                 src="{{ $asetJawa['janur'] }}"
                 alt=""
@@ -56,7 +51,6 @@
                 aria-hidden="true"
                 class="pointer-events-none absolute -bottom-1 inset-x-0 w-full opacity-88 z-[9]"
             >
-            {{-- Pendar Sogan Lembut di Area Tengah Agar Teks Terpusat Sangat Jelas & Bersih --}}
             <div
                 aria-hidden="true"
                 class="pointer-events-none absolute inset-0 z-[10]"
@@ -64,7 +58,6 @@
             ></div>
         @endif
 
-        {{-- Aksen Motion Keraton Sangat Halus di Tepi (Menjaga Visual Tetap Bersih) --}}
         <div aria-hidden="true" class="pointer-events-none absolute inset-0 overflow-hidden z-[12] opacity-55">
             @include('komponen-undangan.lapisan-motion', ['efekMotion' => 'wayang-flora', 'konteks' => 'sampul'])
 
@@ -82,7 +75,6 @@
         </div>
 
         @if ($pakaiFotoSampul)
-            {{-- 1. MASTHEAD ATAS MINIMAL (TENANG & MEMBIARKAN WAJAH MEMPELAI LEGA PENUH) --}}
             <header class="relative z-20 shrink-0 px-7 {{ $tampilBarDemo ? 'pt-5 sm:pt-6' : 'pt-6 sm:pt-7' }} text-center jawa-masuk-1">
                 <img
                     src="{{ $asetJawa['gununganKecil'] }}"
@@ -95,10 +87,8 @@
                 </p>
             </header>
 
-            {{-- Ruang Lega Penuh Untuk Potret Mempelai --}}
             <div class="flex-1 min-h-0"></div>
 
-            {{-- 2. KOMPOSISI EDITORIAL BAWAH: MELAYANG RAPI TANPA KOTAK BERLAPIS --}}
             <div class="relative z-20 shrink-0 px-7 pb-7 sm:pb-8 text-center text-[#FFFBF4]">
                 <div class="jawa-masuk-2 space-y-1">
                     <p class="font-serif italic font-medium text-[1.2rem] sm:text-[1.35rem] tracking-[0.06em] leading-none text-[#EED597] drop-shadow-[0_2px_10px_rgba(0,0,0,0.75)]">
@@ -114,10 +104,8 @@
                     </p>
                 </div>
 
-                {{-- Garis Pemisah Tipis Minimalis --}}
                 <div aria-hidden="true" class="mx-auto my-3.5 h-px w-14 bg-gradient-to-r from-transparent via-[#E5C98B]/60 to-transparent"></div>
 
-                {{-- Blok Tamu & Tombol Pil Emas Satin --}}
                 <div class="jawa-masuk-3 space-y-2.5">
                     <div class="space-y-0.5">
                         <span class="sr-only">Kepada Yth. {{ $namaTamu }}</span>
@@ -149,7 +137,6 @@
                 </div>
             </div>
         @else
-            {{-- MODE TANPA FOTO: KOMPOSISI EDITORIAL TERPUSAT DI TENGAH SEPERTI SUNDA (JOGLO & BUNGA UTUH DI BAWAH) --}}
             <div class="relative z-20 flex-1 flex flex-col items-center justify-center px-8 pt-10 pb-28 text-center text-[#FFFBF4]">
                 <div class="w-full max-w-[300px] space-y-5">
                     <div class="jawa-masuk-1 space-y-1.5">

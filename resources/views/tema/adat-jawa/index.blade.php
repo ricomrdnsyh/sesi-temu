@@ -11,142 +11,18 @@
         'kawungAtas' => asset('aset-tema/adat-jawa/motif-kawung-atas.webp'),
         'kawungBawah' => asset('aset-tema/adat-jawa/motif-kawung-bawah.webp'),
         'gununganKecil' => asset('aset-tema/adat-jawa/ornamen-gunungan.webp'),
-        'videoHero' => asset('aset-tema/adat-jawa/jawa-motion-hero.mp4?v=2'),
+        'videoHero' => file_exists(public_path('aset-tema/adat-jawa/jawa-motion-hero.mp4'))
+            ? asset('aset-tema/adat-jawa/jawa-motion-hero.mp4?v=2')
+            : null,
     ];
 
-    $acaraPertama = $undangan->daftarAcara->first();
-    $tanggalTitik = $acaraPertama?->tanggal_acara?->format('d . m . y') ?? now()->format('d . m . y');
-    $tanggalLengkap = $acaraPertama?->tanggal_acara
-        ? $acaraPertama->tanggal_acara->locale('id')->translatedFormat('l, d F Y')
-        : now()->locale('id')->translatedFormat('l, d F Y');
-    $hashtagPasangan = $undangan->hashtagPasangan();
-
-    $tanpaFoto = $undangan->modeTanpaFoto();
-    $urlFotoSampul = $tanpaFoto ? null : $undangan->urlFotoSampul();
-    $pakaiFotoSampul = !$tanpaFoto && !empty($urlFotoSampul);
-    $urlFotoPembuka = $tanpaFoto ? null : $undangan->urlFotoPembuka();
-    $daftarUrlFotoHitungMundur = $tanpaFoto ? [] : $undangan->daftarUrlFotoHitungMundur();
-    $urlFotoHitungMundur = $daftarUrlFotoHitungMundur[0] ?? null;
-    $urlFotoPenutup = $tanpaFoto ? null : $undangan->urlFotoPenutup();
-    $urlFotoLatarCustom = $tanpaFoto ? null : $undangan->urlFotoLatarCustom();
-    $urlFotoLatar = $urlFotoLatarCustom ?? $asetJawa['latarHutan'];
-
-    $urutanTier = ['basic' => 1, 'premium' => 2, 'eksklusif' => 3];
-    $tierDb = $undangan->tema?->tier ? $undangan->tema->tierKode() : 'premium';
-    $tierAktif = ($urutanTier[$tierDb] ?? 2) >= 2 ? $tierDb : 'premium';
-
-    $pengaturan = $undangan->pengaturan ?? [];
-    $ceritaList = $pengaturan['cerita_cinta'] ?? [];
-    $live = $pengaturan['live_streaming'] ?? [];
-    $live['aktif'] = $undangan->fiturAktif('live_streaming');
-    $alamatKado = trim((string) ($pengaturan['alamat_kado_fisik'] ?? ''));
-    $instagramPria = $undangan->instagramPria();
-    $instagramWanita = $undangan->instagramWanita();
-    $dressCodeCatatan = $undangan->dressCodeCatatan();
-    $dressCodeWarna = $undangan->dressCodeWarna();
-    $adaDressCode = $undangan->fiturAktif('dress_code') && ($dressCodeCatatan !== '' || !empty($dressCodeWarna));
-    $turutWanita = $undangan->turutMengundangWanita();
-    $turutPria = $undangan->turutMengundangPria();
-    $adaTurutMengundang = $undangan->fiturAktif('turut_mengundang') && (!empty($turutWanita) || !empty($turutPria));
-
-    $fotoGaleriSlideshow = collect();
-    if (!$tanpaFoto && $undangan->fiturAktif('hitung_mundur')) {
-        if (!empty($daftarUrlFotoHitungMundur)) {
-            $fotoGaleriSlideshow = collect($daftarUrlFotoHitungMundur)->values();
-        } elseif ($modeDemo) {
-            $fotoGaleriSlideshow = $undangan->daftarGaleri
-                ->take(3)
-                ->map(static fn($item) => $item->urlFoto())
-                ->filter()
-                ->values();
-        }
-    }
-
-    $galeriPanggungKanan = collect();
-    if (!$tanpaFoto) {
-        $galeriPanggungKanan = $undangan->daftarGaleri
-            ->take(3)
-            ->map(
-                static fn($item) => [
-                    'url' => $item->urlFoto(),
-                    'keterangan' => (string) ($item->keterangan ?? ''),
-                ],
-            )
-            ->filter(static fn($item) => !empty($item['url']))
-            ->values();
-
-        if ($galeriPanggungKanan->isEmpty()) {
-            foreach ([$urlFotoPembuka, $urlFotoPenutup] as $fotoAlternatif) {
-                if (!empty($fotoAlternatif)) {
-                    $galeriPanggungKanan->push([
-                        'url' => $fotoAlternatif,
-                        'keterangan' => "{$undangan->nama_panggilan_pria} & {$undangan->nama_panggilan_wanita}",
-                    ]);
-                }
-            }
-        }
-    }
-
-    $isoTarget = null;
-    $googleCalUrl = null;
-    if ($acaraPertama) {
-        $offset = match ($acaraPertama->zona_waktu) {
-            'WITA' => '+08:00',
-            'WIT' => '+09:00',
-            default => '+07:00',
-        };
-        $tanggalStr = $acaraPertama->tanggal_acara->format('Y-m-d');
-        $waktuMulai = substr($acaraPertama->waktu_mulai, 0, 8);
-        if (strlen($waktuMulai) === 5) {
-            $waktuMulai .= ':00';
-        }
-        $isoTarget = "{$tanggalStr}T{$waktuMulai}{$offset}";
-
-        $tz = match ($acaraPertama->zona_waktu) {
-            'WITA' => 'Asia/Makassar',
-            'WIT' => 'Asia/Jayapura',
-            default => 'Asia/Jakarta',
-        };
-        $mulaiUtc = \Illuminate\Support\Carbon::parse("{$tanggalStr} {$waktuMulai}", $tz)->utc();
-        $selesaiUtc = $acaraPertama->waktu_selesai
-            ? \Illuminate\Support\Carbon::parse("{$tanggalStr} " . $acaraPertama->waktu_selesai, $tz)->utc()
-            : $mulaiUtc->copy()->addHours(2);
-
-        $googleCalUrl =
-            'https://calendar.google.com/calendar/render?action=TEMPLATE' .
-            '&text=' .
-            urlencode(
-                "Pernikahan {$undangan->nama_panggilan_pria} & {$undangan->nama_panggilan_wanita} ({$acaraPertama->nama_acara})",
-            ) .
-            '&dates=' .
-            $mulaiUtc->format('Ymd\THis\Z') .
-            '/' .
-            $selesaiUtc->format('Ymd\THis\Z') .
-            '&details=' .
-            urlencode(
-                "Undangan Pernikahan {$undangan->nama_lengkap_pria} & {$undangan->nama_lengkap_wanita} via SesiTemu.id",
-            ) .
-            '&location=' .
-            urlencode($acaraPertama->nama_tempat . ', ' . $acaraPertama->alamat_lengkap);
-    }
-
-    $daftarUcapanAwal = $undangan->bukuTamu
-        ->values()
-        ->map(
-            static fn($ucapan, int $idx) => [
-                'id' => 'awal-' . ($ucapan->id ?? $idx + 1),
-                'nama_tamu' => (string) $ucapan->nama_tamu,
-                'status_kehadiran' => (string) $ucapan->status_kehadiran,
-                'jumlah_tamu' => (int) ($ucapan->jumlah_tamu ?? 1),
-                'ucapan_doa' => (string) $ucapan->ucapan_doa,
-                'waktu' => $ucapan->created_at ? $ucapan->created_at->locale('id')->diffForHumans() : 'Baru saja',
-            ],
-        )
-        ->all();
-
-    $tampilBarDemo = false;
-    $modeDemo = $modeDemo ?? false;
-    $modePratinjau = $modePratinjau ?? false;
+    extract(\App\Support\DataTemaUndangan::siapkan(
+        $undangan,
+        (bool) ($modeDemo ?? false),
+        (bool) ($modePratinjau ?? false),
+        'premium',
+        $asetJawa['latarHutan']
+    ));
 @endphp
 
 <!DOCTYPE html>
@@ -156,7 +32,6 @@
     @include('komponen-undangan.meta-opengraph')
     <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet">
     <style>
-        /* Hero Video Motion Pas 1 Layar HP & Desktop Anti-Zoom */
         .jawa-hero-layar-penuh {
             height: 100svh;
             height: 100dvh;
@@ -174,7 +49,6 @@
             min-height: var(--tinggi-tirai-dalam-inv, 100dvh) !important;
         }
 
-        /* Transisi Sampul Scroll-Ke-Atas 60fps GPU-Composited Menyatu Langsung Ke Video Motion */
         .tirai-fade-halus.tirai-gulir-atas {
             opacity: 1;
             transform: translate3d(0, 0, 0);
@@ -199,14 +73,12 @@
                 visibility 0s linear 0.92s;
         }
 
-        /* Hentikan animasi sampul saat tirai tergulir naik agar GPU fokus 100% ke video hero */
         .tirai-fade-halus.tirai-terbuka *,
         .tirai-fade-halus.tirai-terbuka *::before,
         .tirai-fade-halus.tirai-terbuka *::after {
             animation-play-state: paused !important;
         }
 
-        /* === ANIMASI SAMPUL FULL-BLEED ROYAL KERATON (ADAT JAWA 60FPS) === */
         .jawa-mask-kawung-atas {
             -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.9) 18%, rgba(0, 0, 0, 0.25) 68%, transparent 100%);
             mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.9) 18%, rgba(0, 0, 0, 0.25) 68%, transparent 100%);
@@ -320,14 +192,12 @@
             animation: jawaTombolKilau 4.6s ease-in-out infinite;
         }
 
-        /* Nonaktifkan goyang 3D kamera saat video aktif agar video terkomposisi mulus di hardware GPU */
         .diorama-kamera-3d.jawa-kamera-video-aktif {
             animation: none !important;
             transform-style: flat !important;
             transform: none !important;
         }
 
-        /* Kemunculan Tipografi Mempelai Tepat Di Dalam Bingkai Emas Video */
         .jawa-video-teks {
             transition:
                 opacity 1.15s cubic-bezier(0.22, 1, 0.36, 1),
@@ -366,20 +236,16 @@
     @include('komponen-undangan.bar-pratinjau-demo')
 
     <div data-tata-letak-tema class="min-h-screen w-full lg:flex">
-        {{-- PANGGUNG VISUAL DESKTOP KIRI (DIORAMA KERATON JAWA 3D) --}}
         @include('tema.adat-jawa.partials._panggung-desktop')
 
-        {{-- KOLOM UNDANGAN PORTRAIT MOBILE-FIRST (TERPUSAT DI TENGAH WEB) --}}
         <div data-kolom-undangan
             class="w-full lg:w-[460px] xl:w-[490px] shrink-0 min-h-screen relative overflow-x-clip shadow-[0_0_70px_rgba(0,0,0,0.5)] lg:border-x border-[#D7BB83]/40 bg-[#472A1C]">
-            {{-- Progres Baca Emas di Atas --}}
             <div data-progres-undangan aria-hidden="true" x-show="undanganTerbuka" x-cloak
                 class="fixed top-0 inset-x-0 mx-auto w-full lg:w-[460px] xl:w-[490px] z-[60] h-[3px] bg-black/20">
                 <div class="h-full transition-all duration-150 bg-gradient-to-r from-[#8E6B23] via-[#D7BB83] to-[#F3E5AB]"
                     :style="'width: ' + scrollPersen + '%'"></div>
             </div>
 
-            {{-- JENDELA DIORAMA LATAR TERPIN (TERLIHAT DI ANTARA SEKSI KAPSUL & KARTU SEPERTI JAVA HERITAGE) --}}
             <div data-latar-undangan aria-hidden="true"
                 class="pointer-events-none fixed inset-y-0 inset-x-0 mx-auto w-full lg:w-[460px] xl:w-[490px] z-0 overflow-hidden bg-[#D9C3B0]">
                 <div data-latar-zoom class="relative w-full h-full overflow-hidden">
@@ -396,13 +262,10 @@
                 </div>
             </div>
 
-            {{-- INTRO PEMBUKA BESPOKE SEBELUM SAMPUL --}}
             @include('komponen-undangan.intro-pembuka')
 
-            {{-- SAMPUL PEMBUKA FADE HALUS --}}
             @include('tema.adat-jawa.partials._sampul')
 
-            {{-- KONTEN UTAMA 13 SEKSI ADAT JAWA KERATON --}}
             <main data-panggung-3d data-sinema-gsap="jawa"
                 class="panggung-3d relative z-10 {{ $tampilBarDemo ? 'pt-14' : '' }}">
                 @include('tema.adat-jawa.partials._hero-diorama')
@@ -411,7 +274,6 @@
             </main>
         </div>
 
-        {{-- PANGGUNG VISUAL DESKTOP KANAN (KEEPSAKE KERATON JAWA) --}}
         @include('tema.adat-jawa.partials._panggung-desktop-kanan')
     </div>
 

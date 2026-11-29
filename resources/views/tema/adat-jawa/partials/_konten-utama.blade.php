@@ -1,12 +1,9 @@
-{{-- SEKSI 3: KUTIPAN / AYAT DI ATAS BLOK SOGAN BERBORDER BATIK KAWUNG --}}
 @if ($undangan->fiturAktif('ayat_pembuka'))
 <section data-section-pembuka="keraton" class="relative bg-[#472A1C] shadow-[0_0_0_2px_#472A1C] text-[#2B180F] overflow-hidden">
-    {{-- Border Batik Kawung Atas --}}
     <img src="{{ $asetJawa['kawungAtas'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async" data-gsap="turun" class="pointer-events-none w-full h-16 sm:h-20 object-cover object-bottom opacity-80">
 
     <div class="relative z-10 px-6 py-4">
         <div class="relative rounded-[22px] bg-[#FFFAF5] shadow-2xl overflow-hidden border border-[#D7BB83]/50 kartu-3d">
-            {{-- Watermark Ilustrasi Tipis di Bagian Bawah Kartu --}}
             <img
                 src="{{ $urlFotoLatar }}"
                 alt=""
@@ -29,7 +26,6 @@
             @endif
 
             <div class="relative z-10 px-6 py-9 text-center space-y-5">
-                {{-- Monogram Pasangan Meluncur Bertemu Kiri & Kanan --}}
                 <div class="grid grid-cols-3 items-center max-w-[185px] mx-auto text-[#472A1C]">
                     <span data-gsap="kiri" class="fx-slide-left font-serif text-4xl sm:text-5xl font-semibold tracking-wider">
                         {{ $undangan->inisialPria() }}
@@ -51,12 +47,10 @@
         </div>
     </div>
 
-    {{-- Border Batik Kawung Bawah --}}
     <img src="{{ $asetJawa['kawungBawah'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async" data-gsap="naik" class="pointer-events-none w-full h-16 sm:h-20 object-cover object-top opacity-80">
 </section>
 @endif
 
-{{-- SEKSI 4: PROFIL KEDUA MEMPELAI — KAPSUL KUBAH RAKSASA DI ATAS DIORAMA TERPIN --}}
 <section
     data-layout-mempelai="keraton"
     class="relative py-14 px-5 overflow-hidden"
@@ -82,7 +76,6 @@
                 </p>
             </div>
 
-            {{-- Mempelai Wanita --}}
             <div class="space-y-3 pt-3">
                 <div class="relative mx-auto w-fit py-2">
                     <div data-gsap="kiri" class="pointer-events-none absolute -top-4 -left-10 w-28 z-0">
@@ -150,10 +143,8 @@
                 </div>
             </div>
 
-            {{-- Penghubung & --}}
             <div data-gsap="mekar" class="font-kaligrafi text-4xl text-[#8C6823] py-1.5">&amp;</div>
 
-            {{-- Mempelai Pria --}}
             <div class="space-y-3 pb-2">
                 <div class="relative mx-auto w-fit py-2">
                     <div data-gsap="kanan" class="pointer-events-none absolute -top-4 -right-10 w-28 z-0">
@@ -224,7 +215,6 @@
     </div>
 </section>
 
-{{-- SEKSI 5A: SLIDESHOW FOTO TRANSISI KE BLOK SOGAN --}}
 @if ($fotoGaleriSlideshow->isNotEmpty())
 <div
     data-gsap="potret"
@@ -256,7 +246,6 @@
 </div>
 @endif
 
-{{-- SEKSI 5B: SAVE THE DATE & HITUNG MUNDUR (BLOK SOGAN GELAP #472A1C) --}}
 @if ($undangan->fiturAktif('hitung_mundur') && $acaraPertama && $isoTarget)
 <section
     data-layout-countdown="keraton"
@@ -330,7 +319,6 @@
 </section>
 @endif
 
-{{-- SEKSI 6: RANGKAIAN ACARA — KARTU DOUBLE-FRAME BERBINGKAI ILUSTRASI JAWA --}}
 @if ($undangan->fiturAktif('acara') && $undangan->daftarAcara->isNotEmpty())
 <section
     data-layout-acara="keraton"
@@ -341,11 +329,9 @@
     </h2>
     @foreach ($undangan->daftarAcara as $acara)
         <div class="relative rounded-[24px] p-3.5 overflow-hidden shadow-2xl kartu-3d">
-            {{-- Mat Luar Ilustrasi Penuh (Hutan + Joglo + Mawar) --}}
             <img src="{{ $urlFotoLatar }}" alt="" aria-hidden="true" class="pointer-events-none absolute inset-0 w-full h-full object-cover">
             <img src="{{ $asetJawa['bungaDepan'] }}" alt="" aria-hidden="true" class="pointer-events-none absolute bottom-0 inset-x-0 w-full opacity-95">
 
-            {{-- Kartu Dalam Gading Berborder Emas — Setiap Elemen Bergerak Rinci Per Komponen --}}
             <div class="relative z-10 rounded-[18px] border-2 border-[#D7BB83] bg-[#FFFAF5]/90 px-5 py-9 text-center text-[#2B180F] space-y-3">
                 <h3 data-gsap="mekar" class="font-kaligrafi text-[1.75rem] sm:text-[1.95rem] leading-[1.22] tracking-[0.01em] text-[#472A1C]">
                     {{ $acara->nama_acara }}
@@ -396,7 +382,6 @@
 </section>
 @endif
 
-{{-- SEKSI 7: DRESS CODE & LIVE STREAMING (DI ATAS JENDELA DIORAMA TERPIN) --}}
 @if ($adaDressCode || (! empty($live['aktif']) && ! empty($live['link'])))
 <section class="relative py-12 px-5 space-y-6">
     @if ($adaDressCode)
@@ -448,7 +433,6 @@
 </section>
 @endif
 
-{{-- SEKSI 8: OUR LOVE STORY (KUBAH TINGGI BERBORDER COKLAT SOGAN #472A1C + FOTO PER BAB) --}}
 @if ($undangan->fiturAktif('cerita_cinta') && ! empty($ceritaList))
 <section
     data-layout-cerita="keraton"
@@ -506,7 +490,6 @@
 </section>
 @endif
 
-{{-- SEKSI 9: OUR GALLERY (NUANSA SEPIA GELAP #472A1C/90) --}}
 @if (! $tanpaFoto && $undangan->fiturAktif('galeri') && $undangan->daftarGaleri->isNotEmpty())
 <section
     data-layout-galeri="keraton"

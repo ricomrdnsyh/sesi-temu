@@ -20,7 +20,9 @@ use Illuminate\Support\Facades\Route;
 
 // 1. Landing Page, Cek Link, & Live Demo
 Route::get('/', [HalamanUtamaController::class, 'beranda'])->name('beranda');
-Route::post('/cek-link', [HalamanUtamaController::class, 'cekLink'])->name('cek.link');
+Route::post('/cek-link', [HalamanUtamaController::class, 'cekLink'])
+    ->middleware('throttle:30,1')
+    ->name('cek.link');
 Route::get('/demo/{slugTema}', [HalamanUtamaController::class, 'demoTema'])->name('tema.demo');
 Route::get('/kebijakan-privasi', [HalamanUtamaController::class, 'kebijakanPrivasi'])->name('halaman.kebijakan-privasi');
 Route::get('/syarat-ketentuan', [HalamanUtamaController::class, 'syaratKetentuan'])->name('halaman.syarat-ketentuan');
@@ -28,9 +30,13 @@ Route::get('/syarat-ketentuan', [HalamanUtamaController::class, 'syaratKetentuan
 // 2. Autentikasi Pengguna (Tanpa Breeze)
 Route::middleware('guest')->group(function (): void {
     Route::get('/masuk', [AutentikasiController::class, 'formMasuk'])->name('login');
-    Route::post('/masuk', [AutentikasiController::class, 'prosesMasuk'])->name('masuk.proses');
+    Route::post('/masuk', [AutentikasiController::class, 'prosesMasuk'])
+        ->middleware('throttle:10,1')
+        ->name('masuk.proses');
     Route::get('/daftar', [AutentikasiController::class, 'formDaftar'])->name('daftar');
-    Route::post('/daftar', [AutentikasiController::class, 'prosesDaftar'])->name('daftar.proses');
+    Route::post('/daftar', [AutentikasiController::class, 'prosesDaftar'])
+        ->middleware('throttle:10,1')
+        ->name('daftar.proses');
 });
 
 Route::post('/keluar', [AutentikasiController::class, 'keluar'])
@@ -46,10 +52,15 @@ Route::middleware('auth')->prefix('dashboard')->name('dashboard.')->group(functi
     Route::get('/katalog', [DashboardUndanganController::class, 'katalog'])->name('katalog');
     Route::post('/katalog/terapkan-tema', [DashboardUndanganController::class, 'terapkanTema'])->name('katalog.terapkan');
     Route::get('/profil', [DashboardUndanganController::class, 'profil'])->name('profil.tampil');
-    Route::put('/profil', [DashboardUndanganController::class, 'perbaruiProfil'])->name('profil.perbarui');
+    Route::put('/profil', [DashboardUndanganController::class, 'perbaruiProfil'])
+        ->middleware('throttle:20,1')
+        ->name('profil.perbarui');
     Route::post('/undangan', [DashboardUndanganController::class, 'simpanUndanganBaru'])->name('undangan.simpan');
     Route::get('/undangan/{undangan}/kelola', [DashboardUndanganController::class, 'kelola'])->name('undangan.kelola');
     Route::get('/undangan/{undangan}/tamu', [DashboardUndanganController::class, 'tamuUndangan'])->name('undangan.tamu');
+    Route::get('/undangan/{undangan}/tamu/data', [DashboardUndanganController::class, 'dataTamu'])
+        ->middleware('throttle:60,1')
+        ->name('tamu.data');
     Route::get('/undangan/{undangan}/rsvp', [DashboardUndanganController::class, 'rsvpUndangan'])->name('undangan.rsvp');
     Route::get('/undangan/{undangan}/pratinjau-tema/{tema}', [DashboardUndanganController::class, 'pratinjauTema'])->name('undangan.pratinjau-tema');
     Route::post('/undangan/{undangan}/pratinjau-langsung', [DashboardUndanganController::class, 'pratinjauLangsung'])
@@ -87,7 +98,9 @@ Route::middleware('auth')->prefix('dashboard')->name('dashboard.')->group(functi
 
     Route::delete('/undangan/{undangan}/buku-tamu/{ucapan}', [DashboardUndanganController::class, 'hapusUcapan'])->name('ucapan.hapus');
 
-    Route::post('/undangan/{undangan}/promo/cek', [DashboardUndanganController::class, 'cekPromo'])->name('transaksi.cek-promo');
+    Route::post('/undangan/{undangan}/promo/cek', [DashboardUndanganController::class, 'cekPromo'])
+        ->middleware('throttle:20,1')
+        ->name('transaksi.cek-promo');
     Route::post('/undangan/{undangan}/transaksi', [DashboardUndanganController::class, 'ajukanTransaksi'])
         ->middleware('throttle:10,1')
         ->name('transaksi.ajukan');
@@ -155,11 +168,17 @@ Route::middleware(['auth', PastikanAdmin::class])->prefix('admin')->name('admin.
 });
 
 Route::get('/kuitansi/{transaksi}', [AdminTransaksiController::class, 'kuitansiPublik'])
-    ->middleware('signed')
+    ->middleware(['signed', 'throttle:30,1'])
     ->name('transaksi.kuitansi-publik');
 
 // 5. Route Publik Undangan & Buku Tamu (WAJIB DI BARIS PALING BAWAH)
+Route::get('/{slug}/buku-tamu', [UndanganPublikController::class, 'daftarUcapan'])
+    ->where('slug', '[a-z0-9-]+')
+    ->middleware('throttle:60,1')
+    ->name('undangan.ucapan.index');
+
 Route::post('/{slug}/buku-tamu', [UndanganPublikController::class, 'simpanUcapan'])
+    ->where('slug', '[a-z0-9-]+')
     ->middleware('throttle:5,1')
     ->name('undangan.ucapan');
 

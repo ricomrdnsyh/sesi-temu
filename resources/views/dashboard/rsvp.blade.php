@@ -11,7 +11,15 @@
         $totalResponRsvp = (int) ($rekapRsvp['hadir'] + $rekapRsvp['ragu'] + $rekapRsvp['tidak_hadir']);
         $persenHadirRsvp = $totalResponRsvp > 0 ? (int) round(($rekapRsvp['hadir'] / $totalResponRsvp) * 100) : 0;
 
-        $daftarUcapanJson = $undangan->bukuTamu
+        $koleksiUcapan = isset($daftarUcapan)
+            ? (method_exists($daftarUcapan, 'getCollection') ? $daftarUcapan->getCollection() : $daftarUcapan)
+            : $undangan->bukuTamu;
+        $adaPaginasiServer = isset($daftarUcapan) && method_exists($daftarUcapan, 'hasPages') && $daftarUcapan->hasPages();
+        $statusFilterAktif = (string) ($statusFilter ?? request('status', 'semua'));
+        $pencarianAktif = (string) ($pencarian ?? request('q', ''));
+        $modeServerRsvp = $adaPaginasiServer || $statusFilterAktif !== 'semua' || $pencarianAktif !== '';
+
+        $daftarUcapanJson = $koleksiUcapan
             ->map(function ($ucapan, $idx) use ($undangan): array {
                 $potongan = collect(preg_split('/\s+/', trim((string) $ucapan->nama_tamu)) ?: [])->filter();
                 $inisial = $potongan->count() >= 2
@@ -40,14 +48,30 @@
     <div
         x-data="{
             daftarUcapan: @js($daftarUcapanJson),
-            filterKehadiran: 'semua',
-            kataCari: '',
+            modeServer: @js($modeServerRsvp),
+            totalResponSemua: {{ $totalResponRsvp }},
+            urlRsvpBase: @js(route('dashboard.undangan.rsvp', $undangan)),
+            filterKehadiran: @js($statusFilterAktif),
+            kataCari: @js($pencarianAktif),
             urutan: 'terbaru',
-            perHalaman: 10,
+            perHalaman: {{ $modeServerRsvp ? 50 : 10 }},
             halaman: 1,
             dropdownAturTerbuka: false,
+            navigasiServer(statusBaru, qBaru) {
+                const params = new URLSearchParams();
+                if (statusBaru && statusBaru !== 'semua') params.set('status', statusBaru);
+                const qBersih = String(qBaru || '').trim();
+                if (qBersih !== '') params.set('q', qBersih);
+                const qs = params.toString();
+                window.location.assign(qs ? `${this.urlRsvpBase}?${qs}` : this.urlRsvpBase);
+            },
             setFilterKehadiran(status) {
-                this.filterKehadiran = this.filterKehadiran === status && status !== 'semua' ? 'semua' : status;
+                const target = this.filterKehadiran === status && status !== 'semua' ? 'semua' : status;
+                if (this.modeServer) {
+                    this.navigasiServer(target, this.kataCari);
+                    return;
+                }
+                this.filterKehadiran = target;
                 this.halaman = 1;
             },
             setUrutan(nilai) {
@@ -55,9 +79,9 @@
                 this.halaman = 1;
             },
             daftarTersaring() {
-                const kata = (this.kataCari || '').trim().toLowerCase();
+                const kata = this.modeServer ? '' : (this.kataCari || '').trim().toLowerCase();
                 const hasil = this.daftarUcapan.filter((item) => {
-                    if (this.filterKehadiran !== 'semua' && item.status_kehadiran !== this.filterKehadiran) {
+                    if (!this.modeServer && this.filterKehadiran !== 'semua' && item.status_kehadiran !== this.filterKehadiran) {
                         return false;
                     }
                     if (kata) {
@@ -78,6 +102,7 @@
                 return hasil;
             },
             totalHalaman() {
+                if (this.modeServer) return 1;
                 const total = this.daftarTersaring().length;
                 if (this.perHalaman <= 0) return 1;
                 return Math.max(1, Math.ceil(total / this.perHalaman));
@@ -87,13 +112,14 @@
             },
             daftarHalamanIni() {
                 const semua = this.daftarTersaring();
-                if (this.perHalaman <= 0) return semua;
+                if (this.modeServer || this.perHalaman <= 0) return semua;
                 const mulai = (this.halamanAman() - 1) * this.perHalaman;
                 return semua.slice(mulai, mulai + this.perHalaman);
             },
             ringkasanRentang() {
                 const total = this.daftarTersaring().length;
                 if (total === 0) return '0 ucapan';
+                if (this.modeServer) return `Menampilkan ${total} ucapan pada halaman ini`;
                 if (this.perHalaman <= 0) return `Menampilkan semua ${total} ucapan`;
                 const mulai = (this.halamanAman() - 1) * this.perHalaman + 1;
                 const akhir = Math.min(total, mulai + this.perHalaman - 1);
@@ -103,7 +129,6 @@
         @keydown.escape.window="dropdownAturTerbuka = false"
         class="min-h-screen flex bg-ivory"
     >
-        {{-- Sidebar Vertikal Ramping Desktop + Bottom Bar Mobile --}}
         @include('dashboard._workspace-sidebar', [
             'undangan' => $undangan,
             'menuAktif' => 'rsvp',
@@ -119,9 +144,7 @@
             <main class="flex-1 min-w-0">
                 <h1 class="sr-only">RSVP &amp; Ucapan</h1>
                 <div class="w-full px-4 sm:px-6 lg:px-8 xl:px-10 pt-4 sm:pt-5 pb-28 lg:py-5 space-y-4">
-                    {{-- 4 Bento KPI Filter Cards --}}
                     <section>
-                        {{-- 4 Bento KPI Filter Cards --}}
                         <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3">
                             <button
                                 type="button"
@@ -216,38 +239,47 @@
                         </div>
                     </section>
 
-                    {{-- Baris Pencarian Lebar + Tombol Atur --}}
-                    <section x-show="daftarUcapan.length > 0" class="space-y-2.5">
+                    <section x-show="totalResponSemua > 0 || modeServer" class="space-y-2.5">
                         <div class="flex items-center gap-2">
-                            <div class="relative flex-1">
-                                <svg class="pointer-events-none h-4 w-4 text-charcoal/40 absolute left-4 top-1/2 -translate-y-1/2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                    <circle cx="11" cy="11" r="8"/>
-                                    <path d="m21 21-4.3-4.3"/>
-                                </svg>
-                                <input
-                                    type="search"
-                                    x-model="kataCari"
-                                    @input="halaman = 1"
-                                    placeholder="Cari nama tamu atau isi ucapan..."
-                                    class="w-full h-10 sm:h-11 rounded-xl border border-champagne/30 bg-white pl-10 sm:pl-11 pr-9 text-xs sm:text-sm text-charcoal shadow-2xs focus:border-sage focus:outline-none transition"
-                                >
+                            <form @submit.prevent="if (modeServer) { navigasiServer(filterKehadiran, kataCari); }" class="relative flex-1 flex items-center gap-2">
+                                <div class="relative flex-1">
+                                    <svg class="pointer-events-none h-4 w-4 text-charcoal/40 absolute left-4 top-1/2 -translate-y-1/2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <circle cx="11" cy="11" r="8"/>
+                                        <path d="m21 21-4.3-4.3"/>
+                                    </svg>
+                                    <input
+                                        type="search"
+                                        x-model="kataCari"
+                                        @input="if (!modeServer) halaman = 1"
+                                        placeholder="Cari nama tamu atau isi ucapan..."
+                                        class="w-full h-10 sm:h-11 rounded-xl border border-champagne/30 bg-white pl-10 sm:pl-11 pr-9 text-xs sm:text-sm text-charcoal shadow-2xs focus:border-sage focus:outline-none transition"
+                                    >
+                                    <button
+                                        type="button"
+                                        x-show="kataCari.length > 0"
+                                        x-cloak
+                                        @click="kataCari = ''; if (modeServer) { navigasiServer(filterKehadiran, ''); } else { halaman = 1; }"
+                                        aria-label="Hapus pencarian"
+                                        class="absolute right-3 top-1/2 -translate-y-1/2 inline-flex h-6 w-6 items-center justify-center rounded-full text-charcoal/50 hover:bg-ivory hover:text-charcoal cursor-pointer"
+                                    >
+                                        &times;
+                                    </button>
+                                </div>
                                 <button
-                                    type="button"
-                                    x-show="kataCari.length > 0"
+                                    type="submit"
+                                    x-show="modeServer"
                                     x-cloak
-                                    @click="kataCari = ''; halaman = 1"
-                                    aria-label="Hapus pencarian"
-                                    class="absolute right-3 top-1/2 -translate-y-1/2 inline-flex h-6 w-6 items-center justify-center rounded-full text-charcoal/50 hover:bg-ivory hover:text-charcoal cursor-pointer"
+                                    class="inline-flex h-10 sm:h-11 items-center justify-center rounded-xl bg-sage px-3.5 text-xs font-semibold text-white hover:bg-sage/90 cursor-pointer shrink-0 transition"
                                 >
-                                    &times;
+                                    Cari
                                 </button>
-                            </div>
+                            </form>
 
                             <div class="relative shrink-0" @click.away="dropdownAturTerbuka = false">
                                 <button
                                     type="button"
                                     @click="dropdownAturTerbuka = !dropdownAturTerbuka"
-                                    :class="(urutan !== 'terbaru' || perHalaman !== 10) ? 'ring-sage/50 text-sage' : 'ring-champagne/30 text-charcoal/80'"
+                                    :class="(urutan !== 'terbaru' || (!modeServer && perHalaman !== 10)) ? 'ring-sage/50 text-sage' : 'ring-champagne/30 text-charcoal/80'"
                                     class="inline-flex h-10 sm:h-11 items-center justify-center gap-1.5 rounded-xl bg-white px-3.5 sm:px-4 text-xs sm:text-sm font-semibold ring-1 hover:bg-ivory transition cursor-pointer shadow-2xs"
                                 >
                                     <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -262,7 +294,7 @@
                                         <line x1="16" x2="16" y1="18" y2="22"/>
                                     </svg>
                                     <span>Atur</span>
-                                    <span x-show="urutan !== 'terbaru' || perHalaman !== 10" x-cloak class="h-1.5 w-1.5 rounded-full bg-sage"></span>
+                                    <span x-show="urutan !== 'terbaru' || (!modeServer && perHalaman !== 10)" x-cloak class="h-1.5 w-1.5 rounded-full bg-sage"></span>
                                 </button>
 
                                 <div
@@ -304,7 +336,7 @@
                                         </div>
                                     </div>
 
-                                    <div class="pt-2.5 border-t border-champagne/20 space-y-1.5">
+                                    <div x-show="!modeServer" class="pt-2.5 border-t border-champagne/20 space-y-1.5">
                                         <p class="text-[11px] font-semibold uppercase tracking-wider text-charcoal/50">Tampilkan per halaman</p>
                                         <div class="flex flex-wrap gap-1.5">
                                             @foreach ([10 => '10', 15 => '15', 20 => '20', 25 => '25', 0 => 'Semua'] as $valLimit => $lblLimit)
@@ -335,14 +367,12 @@
                         </div>
                     </section>
 
-                    {{-- DAFTAR UCAPAN & RSVP DALAM BENTUK CARD GRID --}}
                     <section id="daftar-kartu-rsvp" data-rsvp-cards class="space-y-4">
-                        {{-- Empty State: Belum Ada Ucapan --}}
                         <div
-                            x-show="daftarUcapan.length === 0"
-                            class="rounded-[1.75rem] bg-white px-6 py-14 text-center ring-1 ring-champagne/25 shadow-2xs space-y-3"
+                            x-show="totalResponSemua === 0"
+                            class="rounded-2xl bg-white px-6 py-14 text-center ring-1 ring-champagne/25 shadow-2xs space-y-3"
                         >
-                            <div class="mx-auto w-14 h-14 rounded-2xl bg-champagne/18 text-[#8A6D33] ring-1 ring-champagne/30 flex items-center justify-center">
+                            <div class="mx-auto w-14 h-14 rounded-xl bg-champagne/18 text-[#8A6D33] ring-1 ring-champagne/30 flex items-center justify-center">
                                 <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                     <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
                                 </svg>
@@ -355,30 +385,27 @@
                             </div>
                         </div>
 
-                        {{-- Empty State: Hasil Filter Kosong --}}
                         <div
-                            x-show="daftarUcapan.length > 0 && daftarTersaring().length === 0"
+                            x-show="totalResponSemua > 0 && daftarTersaring().length === 0"
                             x-cloak
-                            class="rounded-[1.75rem] bg-white px-6 py-12 text-center ring-1 ring-champagne/25 shadow-2xs space-y-3"
+                            class="rounded-2xl bg-white px-6 py-12 text-center ring-1 ring-champagne/25 shadow-2xs space-y-3"
                         >
                             <p class="text-sm font-bold text-charcoal">Tidak ada ucapan yang cocok dengan filter ini.</p>
                             <button
                                 type="button"
-                                @click="setFilterKehadiran('semua'); kataCari = ''"
+                                @click="if (modeServer) { navigasiServer('semua', ''); } else { setFilterKehadiran('semua'); kataCari = ''; }"
                                 class="inline-flex items-center rounded-xl bg-ivory px-4 py-2 text-xs font-semibold text-sage ring-1 ring-sage/25 hover:bg-sage/10 transition cursor-pointer"
                             >
                                 Tampilkan Semua Ucapan
                             </button>
                         </div>
 
-                        {{-- Daftar Baris Ucapan & RSVP Ringkas & Bersih --}}
                         <div
                             x-show="daftarHalamanIni().length > 0"
                             class="space-y-3"
                         >
                             <template x-for="ucapan in daftarHalamanIni()" :key="ucapan.id">
                                 <article class="group relative overflow-hidden rounded-2xl bg-white pl-5 pr-4 sm:pl-6 sm:pr-5 py-4 ring-1 ring-champagne/25 shadow-[0_6px_22px_-16px_rgba(28,42,35,0.14)] hover:ring-champagne/60 hover:shadow-[0_14px_30px_-18px_rgba(28,42,35,0.2)] transition-all duration-200">
-                                    {{-- Garis Aksen Status Kehadiran di Sisi Kiri --}}
                                     <span
                                         :class="ucapan.status_kehadiran === 'hadir' ? 'bg-sage' : (ucapan.status_kehadiran === 'ragu' ? 'bg-amber-400' : 'bg-rose-500')"
                                         class="absolute inset-y-0 left-0 w-1"
@@ -386,7 +413,6 @@
                                     ></span>
 
                                     <div class="flex items-start gap-3 sm:gap-3.5">
-                                        {{-- Avatar Inisial --}}
                                         <span
                                             :class="ucapan.status_kehadiran === 'hadir'
                                                 ? 'bg-sage/12 text-sage ring-sage/25'
@@ -395,7 +421,6 @@
                                             x-text="ucapan.inisial"
                                         ></span>
 
-                                        {{-- Konten Utama: Baris Identitas + Aksi & Kotak Ucapan --}}
                                         <div class="min-w-0 flex-1 space-y-2.5">
                                             <div class="flex items-start sm:items-center justify-between gap-2.5">
                                                 <div class="min-w-0 space-y-1">
@@ -472,7 +497,6 @@
                                                 </div>
                                             </div>
 
-                                            {{-- Isi Ucapan & Doa dengan Bingkai Hangat --}}
                                             <div class="rounded-xl bg-ivory/75 px-3.5 py-2.5 ring-1 ring-champagne/25 flex items-start gap-2.5">
                                                 <svg class="h-3.5 w-3.5 text-champagne shrink-0 mt-0.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                                                     <path d="M11 7.5v5.25c0 2.9-1.85 5.2-4.6 5.95l-.65-1.55c1.7-.55 2.75-1.8 2.95-3.4H5.75A1.75 1.75 0 0 1 4 12V7.5C4 6.67 4.67 6 5.5 6h3.75c.97 0 1.75.78 1.75 1.5Zm9 0v5.25c0 2.9-1.85 5.2-4.6 5.95l-.65-1.55c1.7-.55 2.75-1.8 2.95-3.4h-2.95A1.75 1.75 0 0 1 13 12V7.5c0-.83.67-1.5 1.5-1.5h3.75c.97 0 1.75.78 1.75 1.5Z"/>
@@ -485,7 +509,6 @@
                             </template>
                         </div>
 
-                        {{-- Footer Paginasi Kartu --}}
                         <div
                             x-show="daftarTersaring().length > 0"
                             class="flex flex-col items-center sm:flex-row sm:justify-between gap-2.5 sm:gap-3 pt-1 text-center sm:text-left"
@@ -512,6 +535,11 @@
                                 </button>
                             </div>
                         </div>
+                        @if ($adaPaginasiServer)
+                            <div class="pt-3 border-t border-champagne/20">
+                                {{ $daftarUcapan->links() }}
+                            </div>
+                        @endif
                     </section>
                 </div>
             </main>

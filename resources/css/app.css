@@ -10,7 +10,7 @@
 @theme {
     --font-sans: "Poppins", ui-sans-serif, system-ui, sans-serif;
     --font-serif: "Poppins", ui-sans-serif, system-ui, sans-serif;
-    --font-mono: "Poppins", ui-sans-serif, system-ui, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
     --color-ivory: #fdfbf7;
     --color-champagne: #bfa15f;
     --color-charcoal: #1f2937;
@@ -961,45 +961,6 @@ select.select2-hidden-accessible {
     right: 0.5rem;
 }
 
-.select2-container--sesitemu
-    .select2-selection--single.s2-variant-dark-compact {
-    height: 30px;
-    border-radius: 0.5rem;
-    border-color: rgba(253, 251, 247, 0.25);
-    background-color: #1f2937;
-    color: #fdfbf7;
-}
-
-.select2-container--sesitemu.select2-container--focus
-    .select2-selection--single.s2-variant-dark-compact,
-.select2-container--sesitemu.select2-container--open
-    .select2-selection--single.s2-variant-dark-compact {
-    background-color: #111827;
-    border-color: #bfa15f;
-    color: #fdfbf7;
-    box-shadow: 0 0 0 2px rgba(191, 161, 95, 0.25);
-}
-
-.select2-container--sesitemu
-    .select2-selection--single.s2-variant-dark-compact
-    .select2-selection__rendered {
-    padding: 0 1.75rem 0 0.65rem;
-    font-size: 0.75rem;
-}
-
-.select2-container--sesitemu
-    .select2-selection--single.s2-variant-dark-compact
-    .select2-selection__arrow {
-    right: 0.5rem;
-}
-
-.select2-container--sesitemu
-    .select2-selection--single.s2-variant-dark-compact
-    .select2-selection__arrow
-    b {
-    border-color: rgba(253, 251, 247, 0.75);
-}
-
 .select2-container--sesitemu .select2-selection--single.s2-variant-inherit {
     background-color: transparent;
     border-color: color-mix(in srgb, currentColor 22%, transparent);
@@ -1179,47 +1140,6 @@ select.select2-hidden-accessible {
     .select2-results__option {
     padding: 0.35rem 0.65rem;
     text-align: center;
-}
-
-.select2-container--sesitemu .select2-dropdown.s2-dropdown-dark-compact {
-    background-color: #1f2937;
-    border-color: rgba(191, 161, 95, 0.4);
-}
-
-.select2-container--sesitemu
-    .select2-dropdown.s2-dropdown-dark-compact
-    .select2-search--dropdown {
-    background-color: #111827;
-    border-bottom-color: rgba(191, 161, 95, 0.25);
-}
-
-.select2-container--sesitemu
-    .select2-dropdown.s2-dropdown-dark-compact
-    .select2-search__field {
-    background-color: #1f2937;
-    border-color: rgba(253, 251, 247, 0.2);
-    color: #fdfbf7;
-}
-
-.select2-container--sesitemu
-    .select2-dropdown.s2-dropdown-dark-compact
-    .select2-results__option {
-    color: #fdfbf7;
-    font-size: 0.75rem;
-}
-
-.select2-container--sesitemu
-    .select2-dropdown.s2-dropdown-dark-compact
-    .select2-results__option--highlighted.select2-results__option--selectable {
-    background-color: rgba(191, 161, 95, 0.22);
-    color: #fdfbf7;
-}
-
-.select2-container--sesitemu
-    .select2-dropdown.s2-dropdown-dark-compact
-    .select2-results__option--selected {
-    background-color: #bfa15f !important;
-    color: #1f2937 !important;
 }
 
 /* SesiTemu Admin Small Form Controls (Select2 & DataTables — Desktop/Tablet >= sm) */

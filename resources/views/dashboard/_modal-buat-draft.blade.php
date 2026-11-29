@@ -1,4 +1,3 @@
-{{-- Modal Buat Draft Undangan Baru (Floating centered di mobile & desktop) --}}
 <div
     x-show="modalBuatBaru"
     x-cloak

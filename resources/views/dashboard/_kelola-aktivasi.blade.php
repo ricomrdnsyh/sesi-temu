@@ -1,4 +1,3 @@
-{{-- Modal Checkout Terpusat: Pembayaran & Aktivasi (Ringkas Mobile & 2 Kolom Desktop) --}}
 @php
     $ekspresiTerbuka = $ekspresiTerbuka ?? 'modalAktivasiTerbuka';
     $idPrefix = $idPrefix ?? '';
@@ -27,7 +26,6 @@
     aria-modal="true"
     aria-label="Pembayaran dan Aktivasi Undangan"
 >
-    {{-- Backdrop Gelap Blur --}}
     <div
         x-show="{{ $ekspresiTerbuka }}"
         x-transition:enter="transition ease-out duration-200"
@@ -40,7 +38,6 @@
         class="fixed inset-0 bg-charcoal/60 backdrop-blur-xs"
     ></div>
 
-    {{-- Panel Modal Checkout --}}
     <div
         x-show="{{ $ekspresiTerbuka }}"
         x-transition:enter="transition ease-out duration-200"
@@ -52,7 +49,6 @@
         @click.stop
         class="relative z-10 w-full max-w-4xl max-h-[90dvh] rounded-xl bg-[#FDFBF7] shadow-[0_30px_90px_-18px_rgba(20,32,26,0.48)] ring-1 ring-champagne/40 overflow-hidden flex flex-col"
     >
-        {{-- Header Modal Ringkas --}}
         <div class="bg-white border-b border-champagne/25 px-4 sm:px-5 py-3 flex items-center justify-between gap-2.5 shrink-0">
             <div class="flex items-center gap-2.5 min-w-0">
                 <span class="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-[#3B4F45] text-[#F5E3B8] shadow-xs shrink-0">
@@ -89,7 +85,6 @@
             </button>
         </div>
 
-        {{-- Body Modal Scrollable --}}
         <div class="flex-1 min-h-0 overflow-y-auto p-3.5 sm:p-5 space-y-3.5 sm:space-y-4">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-3.5 sm:gap-4 items-start">
                 @if ($undanganSudahAktifBayar)
@@ -142,6 +137,7 @@
                             <a
                                 href="{{ $urlPublik }}"
                                 target="_blank"
+                                rel="noopener"
                                 class="inline-flex items-center justify-center rounded-xl border border-champagne/50 bg-ivory px-3 py-2.5 text-xs font-semibold text-charcoal hover:bg-champagne/10 transition"
                             >
                                 Buka Undangan
@@ -424,7 +420,6 @@
                                 <input type="hidden" name="asal_halaman" value="dashboard">
                             @endif
 
-                            {{-- 1. Pilih Paket (Selalu 2 Kolom Rapi) --}}
                             <div>
                                 <label class="block text-xs font-semibold text-charcoal/80">Paket Layanan</label>
                                 <div class="mt-1.5 grid grid-cols-2 gap-2">
@@ -460,7 +455,6 @@
                                 </div>
                             </div>
 
-                            {{-- 2. Kode Promo --}}
                             <div>
                                 <label for="{{ $idPrefix }}kode_promo" class="block text-xs font-semibold text-charcoal/80">Kode Promo / Voucher <span class="font-normal text-charcoal/45">(Opsional)</span></label>
                                 <div class="mt-1 flex items-stretch gap-2">
@@ -507,7 +501,6 @@
                                 @endif
                             </div>
 
-                            {{-- 3. Ringkasan Total Ringkas --}}
                             <div class="rounded-xl border border-champagne/30 bg-ivory/80 px-3 py-2.5 space-y-1 text-xs">
                                 <div class="flex items-center justify-between text-charcoal/70">
                                     <span>Harga Tema</span>
@@ -533,7 +526,6 @@
                                 </div>
                             </div>
 
-                            {{-- 4. Unggah Bukti Transfer (Horizontal Compact) --}}
                             <div data-zona-bukti>
                                 <div class="flex items-center justify-between gap-2">
                                     <label for="{{ $idPrefix }}bukti_pembayaran" class="block text-xs font-semibold text-charcoal/80">
@@ -644,7 +636,6 @@
                     </div>
                 @endif
 
-                {{-- Kolom Tujuan Transfer Ringkas --}}
                 <div
                     x-data="{ salinSlug: false }"
                     class="lg:col-span-5 {{ $bolehAjukanBayar ? 'order-1 lg:order-2' : 'order-2 lg:order-2' }} rounded-2xl bg-white p-3.5 sm:p-5 shadow-xs ring-1 ring-champagne/25 space-y-2.5"
@@ -660,7 +651,6 @@
                         </span>
                     </div>
 
-                    {{-- Kartu Bank Grafis Resmi (Tampil Rapi di Mobile & Desktop) --}}
                     <div class="rounded-2xl bg-ivory/80 p-2.5 sm:p-3 ring-1 ring-champagne/25">
                         <div class="max-w-[285px] sm:max-w-[300px] mx-auto w-full">
                             @include('dashboard._kartu-bank-digital', [
@@ -672,7 +662,6 @@
                         </div>
                     </div>
 
-                    {{-- QRIS Resmi (Opsional, Tampil Otomatis Jika Diunggah Admin) --}}
                     @if (! empty($infoRekening['qris_url']))
                         <div class="rounded-2xl border border-sage/25 bg-ivory/75 p-3 text-center space-y-2">
                             <p class="text-[10.5px] font-bold uppercase tracking-wider text-sage">Atau Scan QRIS Resmi</p>
@@ -706,7 +695,6 @@
                         </div>
                     @endif
 
-                    {{-- Berita Acara (Slug) --}}
                     <div class="rounded-xl border border-champagne/30 bg-ivory/75 px-3 py-2 flex items-center justify-between gap-2">
                         <div class="min-w-0">
                             <p class="text-[10px] font-semibold uppercase tracking-wider text-charcoal/55">Berita Acara (Slug)</p>
@@ -720,7 +708,6 @@
                         ></button>
                     </div>
 
-                    {{-- Langkah Singkat (Desktop) --}}
                     <ol class="hidden lg:block rounded-xl bg-ivory/65 border border-champagne/25 p-3 space-y-1.5 text-[11.5px] text-charcoal/75 leading-snug">
                         <li class="flex items-start gap-2">
                             <span class="mt-0.5 inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-sage text-[9.5px] font-bold text-white">1</span>
@@ -736,7 +723,6 @@
                         </li>
                     </ol>
 
-                    {{-- Aksi Cepat: Mobile (Unggah + WA Sejajar) / Desktop (WA Penuh) --}}
                     <div class="flex items-center gap-2 pt-0.5">
                         @if ($bolehAjukanBayar)
                             <a
@@ -762,7 +748,6 @@
                 </div>
             </div>
 
-            {{-- Riwayat Invoice: Hanya Tampil Jika Sudah Ada Transaksi --}}
             @if ($undangan->transaksi->isNotEmpty())
                 <div class="rounded-2xl bg-white p-3.5 sm:p-4 ring-1 ring-champagne/25">
                     <h3 class="font-sans text-xs font-bold uppercase tracking-wider text-charcoal/60 mb-2.5">Riwayat Invoice</h3>

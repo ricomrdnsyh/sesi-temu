@@ -56,7 +56,7 @@
                     class="mt-1.5 w-full rounded-xl px-3.5 py-2.5 text-sm sm:rounded-lg sm:px-3 sm:py-1.5 sm:text-xs border border-charcoal/15 bg-ivory/60 font-semibold"
                 >
                 <p class="mt-1 text-xs text-charcoal/60">
-                    Terima Beres otomatis menjadi harga tema + {{ \App\Models\Tema::formatRupiah(\App\Models\Tema::BIAYA_JASA_TERIMA_BERES) }} jasa input admin.
+                    Terima Beres otomatis menjadi harga tema + {{ \App\Models\Tema::formatRupiah(\App\Support\PengaturanSesiTemu::biayaTerimaBeres()) }} jasa input admin.
                 </p>
             </div>
         </div>
@@ -91,7 +91,7 @@
         </div>
 
         <div>
-            <label for="gambar_pratinjau" class="block text-sm font-medium text-charcoal mb-1.5">Gambar Pratinjau (Opsional, otomatis WebP)</label>
+            <p class="block text-sm font-medium text-charcoal mb-1.5">Gambar Pratinjau (Opsional, otomatis WebP)</p>
             <label for="gambar_pratinjau" class="flex flex-col sm:flex-row items-center gap-4 rounded-2xl border-2 border-dashed border-champagne/45 bg-ivory/70 p-4 hover:border-champagne hover:bg-champagne/5 cursor-pointer transition">
                 @if ($tema->urlGambarPratinjau())
                     <img src="{{ $tema->urlGambarPratinjau() }}" alt="{{ $tema->nama_tema }}" class="h-20 w-28 rounded-xl object-cover shrink-0 ring-1 ring-champagne/25">

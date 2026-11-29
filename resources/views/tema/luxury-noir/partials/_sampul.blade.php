@@ -1,4 +1,3 @@
-{{-- PITA KILAU EMAS SAMPANYE PENYINGKAP TIRAI BELUDRU MALAM (SAAT BUKA UNDANGAN) --}}
 <div aria-hidden="true" data-selendang-transisi="noir" :class="undanganTerbuka ? 'noir-pita-cahaya-aktif' : 'opacity-0'"
     class="pointer-events-none fixed inset-0 mx-auto h-dvh w-full lg:w-[460px] xl:w-[490px] z-[45] overflow-hidden">
     <div class="w-full h-full"
@@ -6,7 +5,6 @@
     </div>
 </div>
 
-{{-- SAMPUL PEMBUKA LUXURY NOIR (TIRAI BELUDRU MALAM MELENGKUNG + SAPUAN EMAS) --}}
 <section data-transisi-sampul="fade-halus"
     class="tirai-fade-halus tirai-gulir-atas fixed inset-0 mx-auto h-dvh w-full lg:w-[460px] xl:w-[490px] z-40 {{ $tampilBarDemo ? 'pt-28 sm:pt-20 lg:pt-14' : '' }}"
     style="height: 100dvh;" :class="undanganTerbuka ? 'tirai-terbuka pointer-events-none' : ''">
@@ -83,7 +81,6 @@
                 </p>
             </div>
         @else
-            {{-- Mode Tanpa Foto: Plakat Art Deco Emas Terpusat --}}
             <div class="noir-isi-sampul relative z-20 w-full max-w-[360px]">
                 <div
                     class="relative kartu-3d efek-shimmer-kartu rounded-xl bg-[#111016]/90 backdrop-blur-md border border-[#D4AF37]/65 px-6 py-8 text-center text-[#F5EFE6] shadow-[0_28px_70px_-16px_rgba(0,0,0,0.85)] space-y-4">

@@ -92,21 +92,18 @@
     $judulAtas = mb_strtoupper($tema->nama_tema);
     $ukuranJudul = mb_strlen($tema->nama_tema) > 19 ? '4.4cqw' : '4.9cqw';
 
-    // Paduan Warna Bodi Titanium iPhone Pro Serasi Karakter Tiap Tema
     $warnaTitanium = match (true) {
         $adalahRoyalIvory, $adalahRusticFloral, $adalahAdatJawa, $adalahSundaHeritage => 'desert',
         $adalahEditorialMonokrom, $adalahIslamiSyari => 'natural',
         default => 'black',
     };
 
-    // Kontras Ikon Status Bar & Home Indicator iOS untuk Tiap Layar
     $statusHeroGelap = $adalahRusticFloral || $adalahRoyalIvory || (!$adalahAdatJawa && !$adalahSundaHeritage && !$adalahIslamiSyari && !$adalahIslamicHeavenly && !$adalahVelvetGarden && !$adalahEditorialMonokrom && !$adalahLuxuryNoir && empty($poster['gelap']));
     $homeHeroGelap = $adalahRusticFloral;
 
     $statusInteriorGelap = $adalahRusticFloral || $adalahRoyalIvory || $adalahEditorialMonokrom || $adalahIslamiSyari || $adalahSundaHeritage || (!$adalahLuxuryNoir && !$adalahVelvetGarden && !$adalahIslamicHeavenly && !$adalahAdatJawa && empty($poster['gelap']));
     $homeInteriorGelap = $adalahRusticFloral || $adalahRoyalIvory || $adalahVelvetGarden || $adalahAdatJawa || $adalahSundaHeritage || $adalahIslamiSyari || (!$adalahLuxuryNoir && !$adalahEditorialMonokrom && !$adalahIslamicHeavenly && empty($poster['gelap']));
 
-    // Koordinat Panggung Dual-iPhone Studio (Layar Besar, Rapi, 0% Terpotong, Bebas Badge Lihat Sampul)
     $posisiIphoneKiri = 'left: 10.6cqw; bottom: 5.1cqw; width: 37.8cqw; height: 75.8cqw;';
     $posisiIphoneKanan = 'right: 10.6cqw; bottom: 10.4cqw; width: 36.2cqw; height: 72.6cqw;';
 @endphp
@@ -116,20 +113,17 @@
     class="relative w-full aspect-square overflow-hidden select-none"
     style="container-type: inline-size; background: {{ $poster['latar_css'] }};"
 >
-    {{-- Pendar Cahaya Studio Lembut di Belakang Dual iPhone --}}
     <div
         aria-hidden="true"
         class="pointer-events-none absolute inset-0"
         style="background: radial-gradient(circle at 50% 48%, {{ $adalahEditorialMonokrom ? 'rgba(255,255,255,0.16)' : 'rgba(243,229,171,0.18)' }} 0%, {{ $adalahEditorialMonokrom ? 'rgba(255,255,255,0.03)' : 'rgba(243,229,171,0.03)' }} 45%, transparent 72%);"
     ></div>
 
-    {{-- Plinth Lantai Ivory Bersih --}}
     <div
         class="absolute inset-x-0 bottom-0 border-t border-black/5"
         style="height: 21.5%; background-color: {{ $poster['lantai_hex'] }};"
     ></div>
 
-    {{-- Bayangan Kontak Studio di Bawah Masing-Masing iPhone --}}
     <div
         aria-hidden="true"
         class="pointer-events-none absolute"
@@ -141,7 +135,6 @@
         style="right: 8cqw; bottom: 8.4cqw; width: 41.5cqw; height: 4cqw; background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.24) 0%, rgba(0, 0, 0, 0) 72%);"
     ></div>
 
-    {{-- Pita Sudut Kiri Atas untuk Diskon --}}
     @if ($tema->adaDiskon())
         <div class="pointer-events-none absolute top-0 left-0 z-30 h-[30cqw] w-[30cqw] overflow-hidden">
             <div
@@ -153,7 +146,6 @@
         </div>
     @endif
 
-    {{-- Header Merek & Nama Tema --}}
     <div class="relative z-10 text-center" style="padding: 3.1cqw 8cqw 0;">
         <p
             class="font-script leading-none drop-shadow-xs"
@@ -174,11 +166,7 @@
         </div>
     </div>
 
-    {{-- PANGGUNG DUAL IPHONE PRO TITANIUM --}}
     <div class="absolute inset-x-0 bottom-0 z-10" style="height: 84cqw;">
-        {{-- ================================================================= --}}
-        {{-- IPHONE 1 (KIRI - UTAMA): SAMPUL / HERO IKONIK TIAP TEMA           --}}
-        {{-- ================================================================= --}}
         <x-mockup-iphone
             peran="hero"
             :titanium="$warnaTitanium"
@@ -189,7 +177,6 @@
             bayangan="0 2.4cqw 4.8cqw rgba(0,0,0,0.46)"
         >
             @if ($adalahLuxuryNoir)
-                {{-- HERO LUXURY NOIR: Panggung Ballroom Art Deco & Monogram Emas --}}
                 <div
                     class="relative w-full h-full overflow-hidden flex flex-col justify-between text-center"
                     style="background: #09090D; color: #F5EFE6; padding: 5.4cqw 2.6cqw 3.4cqw;"
@@ -252,7 +239,6 @@
                     </div>
                 </div>
             @elseif ($adalahRoyalIvory)
-                {{-- HERO ROYAL IVORY: Royal Fine-Stationery Letterpress Tanpa Foto & Segel Lilin Perunggu --}}
                 <div
                     class="relative w-full h-full overflow-hidden flex flex-col justify-between text-center"
                     style="background: #F6EFE4; color: #3B2E25; padding: 5.2cqw 2.4cqw 3.4cqw;"
@@ -269,14 +255,12 @@
                         style="background: linear-gradient(180deg, rgba(251,247,240,0.92) 0%, rgba(250,245,237,0.68) 54%, rgba(62,47,36,0.72) 100%);"
                     ></div>
 
-                    {{-- Lengkungan Tipis Katedral Letterpress --}}
                     <div
                         aria-hidden="true"
                         class="pointer-events-none absolute z-10"
                         style="inset: 3.4cqw 1.4cqw 2.1cqw 1.4cqw; border-radius: 999px 999px 2.1cqw 2.1cqw; border: 0.16cqw solid rgba(158,123,79,0.72);"
                     ></div>
 
-                    {{-- Watermark Monogram Halus --}}
                     <div
                         aria-hidden="true"
                         class="pointer-events-none absolute inset-0 z-10 flex items-center justify-center font-serif-poster font-bold select-none"
@@ -325,7 +309,6 @@
                     </div>
                 </div>
             @elseif ($adalahEditorialMonokrom)
-                {{-- HERO EDITORIAL MONOKROM: High-Fashion Exhibition Spread B&W --}}
                 <div
                     class="relative w-full h-full overflow-hidden flex flex-col justify-between text-left"
                     style="background: #0E0E11; color: #FAF9F6; padding: 5.2cqw 2.6cqw 3.2cqw;"
@@ -342,7 +325,6 @@
                         style="background: linear-gradient(180deg, rgba(12,12,15,0.82) 0%, rgba(12,12,15,0.3) 38%, rgba(12,12,15,0.46) 66%, rgba(10,10,13,0.94) 100%);"
                     ></div>
 
-                    {{-- Bingkai Viewfinder Siku Tajam --}}
                     <div aria-hidden="true" class="pointer-events-none absolute z-10" style="inset: 4.1cqw 1.4cqw 2.1cqw 1.4cqw; border: 0.12cqw solid rgba(255,255,255,0.22);">
                         <span class="absolute -top-px -left-px" style="width: 1.25cqw; height: 1.25cqw; border-top: 0.22cqw solid #FFFFFF; border-left: 0.22cqw solid #FFFFFF;"></span>
                         <span class="absolute -top-px -right-px" style="width: 1.25cqw; height: 1.25cqw; border-top: 0.22cqw solid #FFFFFF; border-right: 0.22cqw solid #FFFFFF;"></span>
@@ -384,7 +366,6 @@
                     </div>
                 </div>
             @elseif ($adalahRusticFloral)
-                {{-- HERO RUSTIC FLORAL: Watercolor Garden Pergola & Lengkungan Ivory Bersih --}}
                 <div class="relative w-full h-full overflow-hidden text-center" style="background: #FBF7EE;">
                     <img
                         src="{{ $asetPosterRustic['heroPoster'] }}"
@@ -416,7 +397,6 @@
                     </div>
                 </div>
             @elseif ($adalahVelvetGarden)
-                {{-- HERO VELVET GARDEN: Konservatori Kaca Zamrud & Tipografi Emas --}}
                 <div class="relative w-full h-full overflow-hidden text-center" style="background: #0E1E18;">
                     <img
                         src="{{ $asetPosterVelvet['heroPoster'] }}"
@@ -456,7 +436,6 @@
                     </div>
                 </div>
             @elseif ($adalahAdatJawa)
-                {{-- HERO ADAT JAWA: Panggung Ukiran Keraton, Janur & Joglo --}}
                 <div class="relative w-full h-full overflow-hidden text-center" style="background: #3B2316;">
                     <img
                         src="{{ $asetPosterJawa['heroPoster'] }}"
@@ -488,7 +467,6 @@
                     </div>
                 </div>
             @elseif ($adalahSundaHeritage)
-                {{-- HERO SUNDA HERITAGE: Bingkai Oval Marun-Emas Siger Priangan --}}
                 <div class="relative w-full h-full overflow-hidden text-center" style="background: #3B1414;">
                     <img
                         src="{{ $asetPosterSunda['heroPoster'] }}"
@@ -520,7 +498,6 @@
                     </div>
                 </div>
             @elseif ($adalahIslamiSyari)
-                {{-- HERO ISLAMI SYAR'I: Mihrab Zamrud Alhambra & Mawar Putih --}}
                 <div class="relative w-full h-full overflow-hidden text-center" style="background: #0E3A36;">
                     <img
                         src="{{ $asetPosterSyari['heroPoster'] }}"
@@ -555,7 +532,6 @@
                     </div>
                 </div>
             @elseif ($adalahIslamicHeavenly)
-                {{-- HERO ISLAMIC HEAVENLY: Celestial Sapphire Night & Teratai Putih --}}
                 <div class="relative w-full h-full overflow-hidden text-center" style="background: #091322;">
                     <img
                         src="{{ $asetPosterHeavenly['heroPoster'] }}"
@@ -590,7 +566,6 @@
                     </div>
                 </div>
             @else
-                {{-- HERO FALLBACK TEMA KUSTOM --}}
                 <div
                     class="relative w-full h-full overflow-hidden flex flex-col items-center justify-center text-center"
                     style="background: {{ $poster['layar_kiri_bg'] }}; padding: 5.5cqw 2.6cqw 3.4cqw;"
@@ -634,9 +609,6 @@
             @endif
         </x-mockup-iphone>
 
-        {{-- ================================================================= --}}
-        {{-- IPHONE 2 (KANAN - PENDAMPING): SEKSI MEMPELAI BERSIH & TERKURASI  --}}
-        {{-- ================================================================= --}}
         <x-mockup-iphone
             peran="interior"
             :titanium="$warnaTitanium"
@@ -647,7 +619,6 @@
             bayangan="0 2cqw 4cqw rgba(0,0,0,0.36)"
         >
             @if ($adalahLuxuryNoir)
-                {{-- INTERIOR LUXURY NOIR: Potret Ballroom Obsidian & Emas Bersih --}}
                 <div
                     class="relative w-full h-full overflow-hidden flex flex-col justify-between text-center"
                     style="background-color: #0B0B0F; color: #F5EFE6; padding: 5cqw 2cqw 2.8cqw;"
@@ -705,7 +676,6 @@
                     </div>
                 </div>
             @elseif ($adalahRoyalIvory)
-                {{-- INTERIOR ROYAL IVORY: Kartu Letterpress Katedral & Potret Lengkung Bersih --}}
                 <div
                     class="relative w-full h-full overflow-hidden flex flex-col justify-between text-center"
                     style="background-color: #FBF8F3; color: #3B2E25; padding: 5cqw 2cqw 2.8cqw;"
@@ -764,7 +734,6 @@
                     </div>
                 </div>
             @elseif ($adalahEditorialMonokrom)
-                {{-- INTERIOR EDITORIAL MONOKROM: 01 / DOSSIER Obsidian Bride Card --}}
                 <div
                     class="relative w-full h-full overflow-hidden flex flex-col justify-between text-left"
                     style="background-color: #FAF9F6; color: #18181B; padding: 5cqw 2cqw 2.8cqw;"
@@ -826,7 +795,6 @@
                     </div>
                 </div>
             @elseif ($adalahRusticFloral)
-                {{-- INTERIOR RUSTIC FLORAL: Paviliun Botani Bersih & Bingkai Bunga Mempelai --}}
                 <div
                     class="relative w-full h-full overflow-hidden flex flex-col justify-between text-center"
                     style="background-color: #F8F3EA; color: #2F4037; padding: 4.9cqw 1.85cqw 2.7cqw;"
@@ -917,7 +885,6 @@
                     </div>
                 </div>
             @elseif ($adalahVelvetGarden)
-                {{-- INTERIOR VELVET GARDEN: Paviliun Konservatori Zamrud & Bingkai Emas --}}
                 <div
                     class="relative w-full h-full overflow-hidden flex flex-col justify-between text-center"
                     style="background: linear-gradient(180deg, #162C28 0%, #11221F 100%); color: #F4F8F6; padding: 4.9cqw 1.85cqw 2.7cqw;"
@@ -1011,7 +978,6 @@
                     </div>
                 </div>
             @elseif ($adalahAdatJawa)
-                {{-- INTERIOR ADAT JAWA: Kapsul Kubah Gading Gunungan & Potret Oval Emas --}}
                 <div
                     class="relative w-full h-full overflow-hidden flex items-stretch justify-center"
                     style="background-color: #3B2316; padding: 4.5cqw 1.65cqw 0;"
@@ -1089,7 +1055,6 @@
                     </div>
                 </div>
             @elseif ($adalahSundaHeritage)
-                {{-- INTERIOR SUNDA HERITAGE: Paviliun Marun Priangan & Bingkai Emas Siger --}}
                 <div
                     class="relative w-full h-full overflow-hidden flex flex-col justify-between text-center"
                     style="background-color: #FAF4E8; color: #4A2020; padding: 4.9cqw 1.85cqw 2.7cqw;"
@@ -1189,7 +1154,6 @@
                     </div>
                 </div>
             @elseif ($adalahIslamiSyari)
-                {{-- INTERIOR ISLAMI SYAR'I: Paviliun Kubah Zamrud Alhambra & Arabesque --}}
                 <div
                     class="relative w-full h-full overflow-hidden flex flex-col justify-between text-center"
                     style="background-color: #F7FBF8; color: #0E3A36; padding: 4.9cqw 1.85cqw 2.7cqw;"
@@ -1269,7 +1233,6 @@
                     </div>
                 </div>
             @elseif ($adalahIslamicHeavenly)
-                {{-- INTERIOR ISLAMIC HEAVENLY: Observatorium Malam Safir & Kubah Emas --}}
                 <div
                     class="relative w-full h-full overflow-hidden flex flex-col justify-between text-center"
                     style="background: linear-gradient(180deg, #102036 0%, #091322 100%); color: #E6EEF8; padding: 4.9cqw 1.85cqw 2.7cqw;"
@@ -1349,7 +1312,6 @@
                     </div>
                 </div>
             @else
-                {{-- INTERIOR FALLBACK TEMA KUSTOM --}}
                 <div
                     class="relative w-full h-full overflow-hidden flex flex-col items-center justify-between text-center"
                     style="background-color: {{ $poster['kanan_bg'] }}; color: {{ $poster['kanan_teks'] }}; padding: 5.2cqw 2cqw 3cqw;"

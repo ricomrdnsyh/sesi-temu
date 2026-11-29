@@ -114,13 +114,6 @@
         heroSlides: @js($fallbackHeroSlides),
         semuaFiturMobile: false,
         faqAktif: -1,
-        modalDemoTerbuka: false,
-        temaDemoSlug: '',
-        temaDemoNama: '',
-        temaDemoInfo: '',
-        namaTamuDemo: 'Budi Santoso & Partner',
-        tanpaFotoDemo: false,
-        fontDemo: 'bawaan',
         bukaTabMobile(tab, sub = null) {
             this.tabMobile = tab;
             if (sub) {
@@ -160,23 +153,6 @@
             this.kategoriAktif = 'semua';
             this.kataCariTema = '';
         },
-        bukaModalDemo(slug, nama, info = '') {
-            this.temaDemoSlug = slug;
-            this.temaDemoNama = nama;
-            this.temaDemoInfo = info;
-            this.tanpaFotoDemo = false;
-            this.fontDemo = 'bawaan';
-            this.modalDemoTerbuka = true;
-        },
-        bukaUrlDemo() {
-            const params = new URLSearchParams({
-                to: this.namaTamuDemo.trim() || 'Budi Santoso & Partner',
-                tf: this.tanpaFotoDemo ? '1' : '0',
-                font: this.fontDemo || 'bawaan',
-            });
-            window.open('/demo/' + this.temaDemoSlug + '?' + params.toString(), '_blank');
-            this.modalDemoTerbuka = false;
-        },
         bukaLightboxSampul(slug) {
             this.previewTerbukaId = null;
             this.sampulLightboxSlug = slug;
@@ -185,7 +161,6 @@
             this.sampulLightboxSlug = null;
         }
     }">
-        {{-- Header / Top App Bar (Gaya Aplikasi di Mobile, Navbar Lengkap di Desktop) --}}
         <header class="sticky top-0 z-40 bg-ivory/95 backdrop-blur-md border-b border-champagne/20 px-4 sm:px-6 lg:px-8">
             <div class="max-w-7xl mx-auto h-14 md:h-16 flex items-center justify-between gap-3">
                 <a href="{{ route('beranda') }}" class="flex items-center group shrink-0">
@@ -194,7 +169,6 @@
                     <span class="sr-only">SesiTemu</span>
                 </a>
 
-                {{-- Aksi Ringkas Top App Bar Mobile --}}
                 <div class="flex md:hidden items-center gap-2 shrink-0">
                     <button type="button" @click="sheetBuatTerbuka = true"
                         class="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 text-[11px] font-semibold text-charcoal ring-1 ring-champagne/35 shadow-2xs hover:border-sage transition cursor-pointer">
@@ -258,7 +232,6 @@
             </div>
         </header>
 
-        {{-- Hero Section: Responsif Hybrid (Tab Beranda Gaya App di Mobile, Full Section di Desktop) --}}
         <section id="beranda" :class="tabMobile === 'beranda' ? 'block' : 'hidden md:block'"
             class="relative overflow-hidden bg-gradient-to-b from-ivory via-[#FAF5EC] to-white pt-5 pb-8 sm:pt-9 sm:pb-12 lg:py-12 px-4 sm:px-6 lg:px-8">
             <div aria-hidden="true"
@@ -267,7 +240,6 @@
 
             <div
                 class="relative z-10 max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-7 sm:gap-9 lg:gap-10 items-center">
-                {{-- Kolom Copy Hero (Kiri di Desktop agar Terbaca Seketika, Bawah Mockup di Mobile) --}}
                 <div class="order-2 lg:order-1 lg:col-span-6 text-center lg:text-left">
                     <div
                         class="inline-flex items-center gap-2 rounded-full bg-white/95 border border-champagne/35 px-3.5 sm:px-4 py-1.5 text-[10px] sm:text-xs font-semibold uppercase tracking-[0.16em] sm:tracking-[0.18em] text-[#8A6D33] shadow-2xs">
@@ -367,11 +339,9 @@
                     </div>
                 </div>
 
-                {{-- Kolom Stage Mockup Dual-iPhone Pro Titanium Interaktif (Paling Atas di Mobile, Kanan di Desktop) --}}
                 <div class="order-1 lg:order-2 lg:col-span-6 text-center">
                     <div
                         class="mx-auto lg:ml-auto lg:mr-0 w-full max-w-[332px] sm:max-w-[468px] lg:max-w-[480px] xl:max-w-[532px] flex flex-col items-center">
-                        {{-- Switcher 3 Tema Unggulan --}}
                         <div
                             class="inline-flex items-center justify-center gap-1 rounded-full bg-white/95 p-1 ring-1 ring-champagne/30 shadow-xs mb-4 sm:mb-5 whitespace-nowrap">
                             <template x-for="(slide, idx) in heroSlides" :key="idx">
@@ -384,10 +354,8 @@
                             </template>
                         </div>
 
-                        {{-- Panggung 2 iPhone Pro Titanium (Kiri Utama Interaktif + Kanan Pendamping Klik untuk Ganti Tema) --}}
                         <div data-hero-mockup-iphone="2"
                             class="relative w-full h-[460px] sm:h-[525px] xl:h-[550px]">
-                            {{-- Bayangan Studio Lembut di Bawah Kedua iPhone --}}
                             <div aria-hidden="true"
                                 class="pointer-events-none absolute -bottom-3 left-2 w-[235px] sm:w-[270px] xl:w-[290px] h-7 rounded-full blur-lg bg-charcoal/20">
                             </div>
@@ -395,14 +363,12 @@
                                 class="pointer-events-none absolute bottom-5 right-2 w-[180px] sm:w-[225px] xl:w-[245px] h-6 rounded-full blur-lg bg-charcoal/14">
                             </div>
 
-                            {{-- IPHONE 2 (KANAN - PENDAMPING): Pratinjau Tema Berikutnya (Klik untuk Tukar ke Depan) --}}
                             <button type="button" @click="heroTemaIndex = heroSlideKiriIdx; heroPreviewTerbuka = false"
                                 :aria-label="'Pilih pratinjau ' + heroSlideKiri.label"
                                 :style="heroSlideKiri.titanium === 'natural'
                                     ? 'background: linear-gradient(145deg, #E2E2E6 0%, #9A9AA0 28%, #55555B 54%, #C6C6CC 82%, #74747A 100%); box-shadow: 0 22px 46px -14px rgba(17,24,39,0.28), inset 0 0 0 1px rgba(255,255,255,0.52);'
                                     : 'background: linear-gradient(145deg, #DECDB1 0%, #9E8B6E 28%, #5F523E 54%, #C8B494 82%, #7D6C53 100%); box-shadow: 0 22px 46px -14px rgba(17,24,39,0.28), inset 0 0 0 1px rgba(255,248,232,0.5);'"
                                 class="group/iphone2 absolute right-0 top-3 sm:top-4 z-10 w-[186px] sm:w-[222px] xl:w-[238px] h-[396px] sm:h-[466px] xl:h-[492px] rounded-[2.5rem] sm:rounded-[2.85rem] p-[3px] text-center opacity-95 hover:opacity-100 hover:-translate-y-1.5 transition duration-300 cursor-pointer">
-                                {{-- Tombol Sisi Kiri & Kanan iPhone Pendamping --}}
                                 <span aria-hidden="true"
                                     :class="heroSlideKiri.titanium === 'natural' ? 'bg-[#9A9AA0]' : 'bg-[#9E8B6E]'"
                                     class="pointer-events-none absolute -left-[3px] top-[16%] w-[3px] h-[15px] rounded-l transition-colors"></span>
@@ -416,13 +382,10 @@
                                     :class="heroSlideKiri.titanium === 'natural' ? 'bg-[#9A9AA0]' : 'bg-[#9E8B6E]'"
                                     class="pointer-events-none absolute -right-[3px] top-[25%] w-[3px] h-[44px] rounded-r transition-colors"></span>
 
-                                {{-- Bezel Hitam OLED --}}
                                 <div
                                     class="relative w-full h-full rounded-[2.32rem] sm:rounded-[2.65rem] bg-[#08080A] p-[5.5px] sm:p-[6.5px] shadow-[inset_0_0_0_1px_rgba(255,255,255,0.12)]">
-                                    {{-- Layar Super Retina XDR --}}
                                     <div class="relative w-full h-full rounded-[1.95rem] sm:rounded-[2.25rem] overflow-hidden flex flex-col justify-end text-center transition-colors duration-300"
                                         :style="'background-color: ' + heroSlideKiri.latar_bg + '; color: ' + heroSlideKiri.warna_teks">
-                                        {{-- Status Bar iOS + Dynamic Island Tepat Tengah --}}
                                         <div aria-hidden="true"
                                             class="pointer-events-none absolute inset-x-0 top-0 z-30 grid grid-cols-[1fr_auto_1fr] items-center px-3 pt-2.5 text-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.55)]">
                                             <span class="justify-self-center font-sans text-[8.5px] sm:text-[9.5px] font-bold leading-none tabular-nums">9:41</span>
@@ -452,7 +415,6 @@
                                         <div class="absolute inset-0 pointer-events-none bg-gradient-to-b from-black/22 via-transparent to-black/72">
                                         </div>
 
-                                        {{-- Tipografi Mempelai Bersih --}}
                                         <div class="absolute z-10 flex flex-col items-center justify-center text-center px-2"
                                             :class="heroSlideKiri.posisi_teks">
                                             <div class="w-full space-y-0.5 drop-shadow-[0_2px_10px_rgba(0,0,0,0.8)]">
@@ -471,7 +433,6 @@
                                             </div>
                                         </div>
 
-                                        {{-- Pill Tema Bawah --}}
                                         <div class="relative z-10 px-3 pb-5">
                                             <span
                                                 class="inline-flex items-center gap-1.5 rounded-full bg-black/48 backdrop-blur-md border border-white/20 px-3 py-1 text-[9px] sm:text-[10px] font-semibold text-white group-hover/iphone2:bg-black/68 transition">
@@ -483,7 +444,6 @@
                                             </span>
                                         </div>
 
-                                        {{-- Kilau Kaca & Home Indicator iOS --}}
                                         <div aria-hidden="true"
                                             class="pointer-events-none absolute inset-0 z-20"
                                             style="background: linear-gradient(128deg, rgba(255,255,255,0.11) 0%, rgba(255,255,255,0.02) 26%, transparent 45%);">
@@ -495,13 +455,11 @@
                                 </div>
                             </button>
 
-                            {{-- IPHONE 1 (KIRI - UTAMA INTERAKTIF): iPhone Pro Titanium --}}
                             <div
                                 :style="heroSlideAktif.titanium === 'natural'
                                     ? 'background: linear-gradient(145deg, #E2E2E6 0%, #9A9AA0 28%, #55555B 54%, #C6C6CC 82%, #74747A 100%); box-shadow: 0 28px 60px -16px rgba(17,24,39,0.36), inset 0 0 0 1px rgba(255,255,255,0.55);'
                                     : 'background: linear-gradient(145deg, #DECDB1 0%, #9E8B6E 28%, #5F523E 54%, #C8B494 82%, #7D6C53 100%); box-shadow: 0 28px 60px -16px rgba(17,24,39,0.36), inset 0 0 0 1px rgba(255,248,232,0.55);'"
                                 class="absolute left-0 bottom-0 z-20 w-[230px] sm:w-[264px] xl:w-[278px] h-[452px] sm:h-[512px] xl:h-[536px] rounded-[2.75rem] sm:rounded-[3.05rem] p-[3.5px] transition-all duration-300">
-                                {{-- Tombol Sisi Kiri & Kanan iPhone Utama --}}
                                 <span aria-hidden="true"
                                     :class="heroSlideAktif.titanium === 'natural' ? 'bg-[#9A9AA0]' : 'bg-[#9E8B6E]'"
                                     class="pointer-events-none absolute -left-[3.5px] top-[15.5%] w-[3.5px] h-[18px] rounded-l transition-colors"></span>
@@ -515,13 +473,10 @@
                                     :class="heroSlideAktif.titanium === 'natural' ? 'bg-[#9A9AA0]' : 'bg-[#9E8B6E]'"
                                     class="pointer-events-none absolute -right-[3.5px] top-[25%] w-[3.5px] h-[52px] rounded-r transition-colors"></span>
 
-                                {{-- Bezel Hitam OLED --}}
                                 <div
                                     class="relative w-full h-full rounded-[2.54rem] sm:rounded-[2.82rem] bg-[#08080A] p-[6.5px] sm:p-[7.5px] shadow-[inset_0_0_0_1px_rgba(255,255,255,0.14)]">
-                                    {{-- Layar Super Retina XDR --}}
                                     <div class="relative w-full h-full rounded-[2.12rem] sm:rounded-[2.36rem] overflow-hidden flex flex-col justify-end px-3 pb-5 sm:px-3.5 sm:pb-5.5 text-center transition-colors duration-300"
                                         :style="'background-color: ' + heroSlideAktif.latar_bg + '; color: ' + heroSlideAktif.warna_teks">
-                                        {{-- Status Bar iOS + Dynamic Island Tepat Tengah --}}
                                         <div aria-hidden="true"
                                             class="pointer-events-none absolute inset-x-0 top-0 z-30 grid grid-cols-[1fr_auto_1fr] items-center px-3.5 pt-2.5 text-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.55)]">
                                             <span class="justify-self-center font-sans text-[9.5px] sm:text-[10.5px] font-bold leading-none tabular-nums">9:41</span>
@@ -551,7 +506,6 @@
                                         <div class="absolute inset-0 pointer-events-none bg-gradient-to-b from-black/22 via-transparent to-black/62">
                                         </div>
 
-                                        {{-- Tipografi Mempelai Terpusat Tepat Di Dalam Bingkai Hero Asli Tema --}}
                                         <div class="absolute z-10 flex flex-col items-center justify-center text-center px-1.5 transition-all duration-300"
                                             :class="heroSlideAktif.posisi_teks">
                                             <div class="w-full space-y-0.5 drop-shadow-[0_2px_12px_rgba(0,0,0,0.8)]">
@@ -577,7 +531,6 @@
                                             </div>
                                         </div>
 
-                                        {{-- Kartu Tamu + Hitung Mundur + CTA Demo --}}
                                         <div class="relative z-20 space-y-2 pb-0.5">
                                             <div class="rounded-xl sm:rounded-2xl px-3 py-2 sm:px-3.5 sm:py-2.5 backdrop-blur-md border text-center transition-colors duration-300"
                                                 :class="heroSlideAktif.kartu_tamu_kelas">
@@ -609,7 +562,6 @@
                                             <div class="relative" data-hero-preview-menu
                                                 @click.away="heroPreviewTerbuka = false"
                                                 @keydown.escape.window="heroPreviewTerbuka = false">
-                                                {{-- Menu 2 Pilihan Muncul Tepat Di Atas Tombol (Sama Seperti Katalog Tema) --}}
                                                 <div x-show="heroPreviewTerbuka" x-cloak
                                                     x-transition:enter="transition ease-out duration-150"
                                                     x-transition:enter-start="opacity-0 translate-y-2 scale-95"
@@ -686,7 +638,6 @@
                                             </div>
                                         </div>
 
-                                        {{-- Kilau Kaca Layar & Garis Home Indicator iOS --}}
                                         <div aria-hidden="true"
                                             class="pointer-events-none absolute inset-0 z-10"
                                             style="background: linear-gradient(128deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.02) 24%, transparent 44%);">
@@ -703,7 +654,6 @@
             </div>
         </section>
 
-        {{-- Segmented Control Sticky Khusus Mobile untuk Tab Paket & Info (Harga | FAQ) --}}
         <div x-show="tabMobile === 'paket'" x-cloak
             class="md:hidden sticky top-14 z-30 bg-ivory/95 backdrop-blur-md border-b border-champagne/20 px-4 py-2.5">
             <div class="max-w-lg mx-auto grid grid-cols-2 rounded-2xl bg-[#F3EDE0] p-1 ring-1 ring-champagne/20">
@@ -724,11 +674,9 @@
             </div>
         </div>
 
-        {{-- Keunggulan SesiTemu: Editorial Ticket Highlight + Grid Fitur Bersih Tanpa Border --}}
         <section id="keunggulan" :class="tabMobile === 'beranda' ? 'block' : 'hidden md:block'"
             class="pt-7 pb-12 sm:pt-14 sm:pb-20 bg-gradient-to-b from-white via-[#F9F5EB] to-[#F9F5EB] border-b border-champagne/20 px-4 sm:px-6 lg:px-8">
             <div class="max-w-7xl mx-auto">
-                {{-- Header Seksi --}}
                 <div class="text-center max-w-2xl mx-auto">
                     <h2
                         class="font-logo text-[1.65rem] sm:text-4xl lg:text-[2.6rem] font-bold text-charcoal tracking-tight">
@@ -736,17 +684,14 @@
                     </h2>
                 </div>
 
-                {{-- Ticket Highlight Card Minimalis (Mobile & Desktop) --}}
                 <div class="mt-7 sm:mt-10 max-w-2xl mx-auto">
                     <div
                         class="relative rounded-2xl bg-[#FDFBF7] border border-champagne/40 shadow-xs flex flex-col sm:grid sm:grid-cols-2 overflow-visible">
-                        {{-- Efek Sobekan Tiket Atas & Bawah (Desktop) --}}
                         <span aria-hidden="true"
                             class="hidden sm:block absolute left-1/2 -translate-x-1/2 -top-2.5 h-5 w-5 rounded-full bg-[#FBF8F0] border-b border-champagne/40 z-10"></span>
                         <span aria-hidden="true"
                             class="hidden sm:block absolute left-1/2 -translate-x-1/2 -bottom-2.5 h-5 w-5 rounded-full bg-[#F9F5EB] border-t border-champagne/40 z-10"></span>
 
-                        {{-- Sisi Kiri / Atas Tiket: Ringkasan Harga Mulai & Masa Aktif --}}
                         <div
                             class="p-5 sm:p-7 sm:border-r sm:border-dashed sm:border-champagne/45 flex flex-col justify-center text-center sm:text-left">
                             <p class="text-[10px] font-bold uppercase tracking-[0.18em] text-[#8A6D33]">
@@ -767,7 +712,6 @@
                             </p>
                         </div>
 
-                        {{-- Garis Putus & Sobekan Tiket Kiri-Kanan Khusus Mobile --}}
                         <div class="sm:hidden relative px-4">
                             <div class="border-t border-dashed border-champagne/45"></div>
                             <span aria-hidden="true"
@@ -776,7 +720,6 @@
                                 class="absolute -right-2.5 -top-2.5 h-5 w-5 rounded-full bg-[#FAF6EC] border-l border-champagne/40"></span>
                         </div>
 
-                        {{-- Sisi Kanan / Bawah Tiket: Aksi Utama --}}
                         <div class="p-5 sm:p-7 flex flex-col items-center justify-center gap-2.5">
                             <div class="w-full grid grid-cols-2 gap-2.5 sm:flex sm:flex-col">
                                 <a href="{{ auth()->check() ? route('dashboard.katalog') : route('daftar') }}"
@@ -807,7 +750,6 @@
                     </div>
                 </div>
 
-                {{-- Subjudul Grid Fitur --}}
                 <div class="mt-10 sm:mt-14 text-center">
                     <h3 class="font-logo text-xl sm:text-2xl font-bold text-charcoal tracking-tight">
                         Semua Fitur Unggulan Sudah Termasuk
@@ -926,7 +868,6 @@
                     ];
                 @endphp
 
-                {{-- Grid Kartu Fitur Unggulan (2 Kolom Expandable di Mobile, 3 Kolom di Desktop) --}}
                 <div class="mt-6 sm:mt-10 grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4 lg:gap-5">
                     @foreach ($daftarKeunggulanGrid as $item)
                         <div :class="(semuaFiturMobile || {{ $loop->index }} < 6) ? 'flex' : 'hidden sm:flex'"
@@ -1123,7 +1064,6 @@
                     @endforeach
                 </div>
 
-                {{-- Tombol Tampilkan Semua Fitur Khusus Mobile --}}
                 <div class="sm:hidden mt-6 text-center">
                     <button type="button" @click="semuaFiturMobile = !semuaFiturMobile"
                         class="inline-flex items-center justify-center gap-2 rounded-full bg-white border border-champagne/45 px-5 py-2.5 text-xs font-semibold text-charcoal shadow-2xs hover:bg-champagne/10 transition cursor-pointer">
@@ -1139,7 +1079,6 @@
             </div>
         </section>
 
-        {{-- Katalog Tema dengan Pencarian, Filter Kategori Gaya & Popover Preview 2 Mode --}}
         <section id="katalog-tema" :class="tabMobile === 'tema' ? 'block' : 'hidden md:block'"
             class="pt-5 pb-10 md:py-20 bg-white px-4 sm:px-6 lg:px-8">
             <div class="max-w-7xl mx-auto">
@@ -1156,7 +1095,6 @@
                         </p>
                     </div>
 
-                    {{-- Pencarian Tema --}}
                     <div class="relative w-full sm:w-72 shrink-0">
                         <svg class="w-4 h-4 text-charcoal/45 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
                             viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
@@ -1170,7 +1108,6 @@
                     </div>
                 </div>
 
-                {{-- Pilihan Kategori Gaya Tema: Semua, Adat, Islami, Floral, Elegan, Modern (Ukuran Ringkas SM) --}}
                 <div data-filter-kategori-beranda
                     class="mt-5 md:mt-6 flex flex-wrap items-center gap-2">
                     <button type="button" data-filter-kategori="semua" @click="kategoriAktif = 'semua'"
@@ -1288,10 +1225,9 @@
                             $infoDesain = $tema->infoDesain();
                             $infoKategori = $tema->infoKategori();
                         @endphp
-                        <div x-show="temaCocok('{{ $infoKategori['kode'] }}', '{{ e($tema->nama_tema . ' ' . $tema->kategoriLabel()) }}')"
+                        <div x-show="temaCocok(@js($infoKategori['kode']), @js($tema->nama_tema . ' ' . $tema->kategoriLabel()))"
                             x-transition
                             class="group rounded-2xl bg-white border border-champagne/30 {{ $infoKategori['card_ring'] }} flex flex-col transition duration-300 hover:shadow-xl hover:-translate-y-0.5 relative">
-                            {{-- Poster Sampul Tema Dual-iPhone (Klik untuk Pratinjau Diperbesar) --}}
                             <button type="button" @click="bukaLightboxSampul('{{ $tema->slug }}')"
                                 aria-label="Perbesar sampul {{ $tema->nama_tema }}"
                                 class="group/poster relative block w-full overflow-hidden rounded-t-2xl bg-ivory text-left cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-sage">
@@ -1313,7 +1249,6 @@
                                 </span>
                             </button>
 
-                            {{-- Konten Detail Tema + Tombol Preview Popover 2 Mode --}}
                             <div class="p-5 sm:p-6 bg-white rounded-b-2xl flex-1 flex flex-col justify-between">
                                 <div>
                                     <div class="flex flex-wrap items-center justify-between gap-2 text-[11px]">
@@ -1362,12 +1297,10 @@
                                     </div>
                                 </div>
 
-                                {{-- Tombol Preview (Muncul 2 Tombol di Atasnya: Pakai Foto & Tanpa Foto) + Pakai Tema Ini --}}
                                 <div class="mt-5 space-y-2">
                                     <div class="relative"
                                         @click.away="if (previewTerbukaId === {{ $tema->id }}) previewTerbukaId = null"
                                         @keydown.escape.window="if (previewTerbukaId === {{ $tema->id }}) previewTerbukaId = null">
-                                        {{-- Menu 2 Pilihan Muncul Tepat Di Atas Tombol Preview --}}
                                         <div x-show="previewTerbukaId === {{ $tema->id }}" x-cloak
                                             x-transition:enter="transition ease-out duration-150"
                                             x-transition:enter-start="opacity-0 translate-y-2 scale-95"
@@ -1480,7 +1413,6 @@
             </div>
         </section>
 
-        {{-- Tabel Perbandingan 2 Paket Harga --}}
         <section id="paket-harga"
             :class="(tabMobile === 'paket' && subTabPaket === 'harga') ? 'block' : 'hidden md:block'"
             class="pt-6 pb-10 md:py-20 bg-ivory border-t border-champagne/15 px-4 sm:px-6 lg:px-8">
@@ -1494,7 +1426,6 @@
                 </div>
 
                 <div class="mt-12 grid grid-cols-1 md:grid-cols-2 gap-8">
-                    {{-- Paket Mandiri --}}
                     <div class="rounded-2xl bg-white p-8 ring-1 ring-champagne/25 shadow-sm flex flex-col justify-between">
                         <div>
                             <span
@@ -1537,7 +1468,6 @@
                         </a>
                     </div>
 
-                    {{-- Paket Terima Beres --}}
                     <div
                         class="rounded-2xl bg-charcoal text-ivory p-8 ring-2 ring-champagne relative flex flex-col justify-between shadow-xl">
                         <span
@@ -1587,7 +1517,6 @@
             </div>
         </section>
 
-        {{-- FAQ Accordion + Banner CTA Penutup --}}
         <section id="faq"
             :class="(tabMobile === 'paket' && subTabPaket === 'faq') ? 'block' : 'hidden md:block'"
             class="pt-6 pb-10 md:py-16 bg-white border-t border-champagne/15 px-4 sm:px-6 lg:px-8">
@@ -1655,7 +1584,6 @@
                 </div>
             </div>
 
-            {{-- CTA Penutup & Widget Cek Ketersediaan Link Pasangan (Lebih Ramping & Menjorok ke Tengah) --}}
             <div class="max-w-4xl mx-auto mt-12 sm:mt-14">
                 <div id="cek-link"
                     @if (session('saran_link') || $errors->has('slug')) x-init="if (window.innerWidth >= 768) $el.scrollIntoView({ behavior: 'smooth', block: 'center' })" @endif
@@ -1674,7 +1602,6 @@
                         </p>
                     </div>
 
-                    {{-- Form Cek Ketersediaan Link Pasangan --}}
                     <div class="max-w-xl mx-auto bg-white p-2 sm:p-2.5 rounded-2xl shadow-md">
                         <form action="{{ route('cek.link') }}" method="POST"
                             class="flex flex-col sm:flex-row gap-2.5 items-stretch sm:items-center">
@@ -1727,14 +1654,11 @@
             </div>
         </section>
 
-        {{-- Footer Editorial SesiTemu --}}
         <footer
             class="relative overflow-hidden pt-10 sm:pt-12 pb-24 md:pb-8 px-4 sm:px-6 lg:px-8 bg-[#FAF7F0] text-charcoal">
-            {{-- Garis Aksen Champagne Halus di Atas Footer --}}
             <div aria-hidden="true"
                 class="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-champagne/55 to-transparent">
             </div>
-            {{-- Cahaya Ambient Lembut --}}
             <div aria-hidden="true"
                 class="pointer-events-none absolute -top-24 right-12 w-72 h-72 rounded-full bg-champagne/10 blur-3xl">
             </div>
@@ -1743,10 +1667,8 @@
             </div>
 
             <div class="relative max-w-7xl mx-auto">
-                {{-- Baris Utama: Identitas Brand (Kiri) & Kanal Terhubung (Kanan) --}}
                 <div
                     class="pb-8 border-b border-champagne/25 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8">
-                    {{-- Identitas Brand Lockup Horizontal --}}
                     <div
                         class="flex flex-col sm:flex-row items-center sm:items-center gap-4 sm:gap-6 text-center sm:text-left">
                         <a href="{{ route('beranda') }}" class="inline-flex items-center shrink-0 group">
@@ -1764,7 +1686,6 @@
                         </p>
                     </div>
 
-                    {{-- Kanal Media Sosial --}}
                     <div class="flex flex-col items-center lg:items-end space-y-3">
                         <p
                             class="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.2em] text-[#8A6D33]">
@@ -1830,7 +1751,6 @@
                     </div>
                 </div>
 
-                {{-- Baris Hak Cipta & Tautan Legal --}}
                 <div
                     class="pt-5 md:pr-14 flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
                     <p class="text-xs text-charcoal/55">
@@ -1853,10 +1773,8 @@
             </div>
         </footer>
 
-        {{-- Bottom Navbar Khusus Mobile (Gaya Aplikasi Mobile Bersama) --}}
         <x-bottom-nav-publik halaman="beranda" :dalam-beranda="true" />
 
-        {{-- Bottom Sheet Mobile "+ Buat" (Cek Link, Buat Draft Gratis, Konsultasi WA) --}}
         <div x-show="sheetBuatTerbuka" x-cloak
             class="md:hidden fixed inset-0 z-50 flex items-end justify-center bg-charcoal/55 backdrop-blur-xs"
             @keydown.escape.window="if (!window.Swal?.isVisible()) sheetBuatTerbuka = false">
@@ -1882,7 +1800,6 @@
                     </button>
                 </div>
 
-                {{-- Form Cepat Cek Ketersediaan Link Pasangan --}}
                 <div class="mt-4 rounded-2xl bg-ivory/80 border border-champagne/30 p-3.5 space-y-2.5">
                     <p class="text-xs font-semibold text-charcoal">Cek &amp; Amankan Link Pasangan</p>
                     <form action="{{ route('cek.link') }}" method="POST" class="space-y-2">
@@ -1907,7 +1824,6 @@
                     </form>
                 </div>
 
-                {{-- Aksi Tambahan --}}
                 <div class="mt-3.5 grid grid-cols-1 gap-2.5">
                     <a href="{{ auth()->check() ? route('dashboard.katalog') : route('daftar') }}"
                         class="flex items-center justify-between gap-3 rounded-2xl bg-gradient-to-r from-[#2D4439] to-sage px-4 py-3 text-white shadow-sm">
@@ -1961,63 +1877,8 @@
             </div>
         </div>
 
-        {{-- Modal Simulasi Nama Tamu Preview --}}
-        <div x-show="modalDemoTerbuka" x-cloak
-            class="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-charcoal/60 backdrop-blur-sm p-0 sm:p-4"
-            @keydown.escape.window="modalDemoTerbuka = false">
-            <div @click.away="modalDemoTerbuka = false"
-                class="w-full max-w-md rounded-t-3xl sm:rounded-2xl bg-white p-5 sm:p-6 shadow-xl ring-1 ring-champagne/30 max-h-[90dvh] overflow-y-auto">
-                <h3 class="font-logo text-2xl font-bold text-charcoal tracking-tight">Pratinjau Tema</h3>
-                <p class="mt-1 text-sm text-charcoal/70">
-                    Masukkan nama tamu contoh untuk melihat tampilan sampul tema <span class="font-semibold text-sage"
-                        x-text="temaDemoNama"></span><span x-show="temaDemoInfo"
-                        class="ml-1 inline-block rounded-full bg-champagne/15 px-2 py-0.5 text-xs font-semibold text-charcoal"
-                        x-text="temaDemoInfo"></span>.
-                </p>
-
-                <div class="mt-4 space-y-4">
-                    <div>
-                        <label for="nama_tamu_demo" class="block text-sm font-medium text-charcoal">Nama Tamu
-                            Undangan</label>
-                        <input id="nama_tamu_demo" type="text" x-model="namaTamuDemo"
-                            class="mt-1.5 w-full rounded-xl border border-charcoal/15 bg-ivory/70 px-4 py-2.5 text-sm text-charcoal focus:border-champagne focus:bg-white focus:outline-none focus:ring-2 focus:ring-champagne/25">
-                    </div>
-
-                    <div>
-                        <label for="font_demo" class="block text-sm font-medium text-charcoal">Desain Tipografi
-                            (Font)</label>
-                        <select id="font_demo" x-model="fontDemo"
-                            class="mt-1.5 w-full rounded-xl border border-charcoal/15 bg-ivory/70 px-4 py-2.5 text-sm text-charcoal focus:border-champagne focus:bg-white focus:outline-none focus:ring-2 focus:ring-champagne/25">
-                            @foreach (\App\Models\Undangan::GAYA_FONT_TERSEDIA as $kodeFont => $infoFont)
-                                <option value="{{ $kodeFont }}">{{ $infoFont['label'] }}</option>
-                            @endforeach
-                        </select>
-                    </div>
-
-                    <label
-                        class="flex items-center gap-2.5 rounded-xl border border-champagne/30 bg-ivory/60 px-3.5 py-2.5 text-sm text-charcoal cursor-pointer">
-                        <input type="checkbox" x-model="tanpaFotoDemo"
-                            class="rounded border-charcoal/25 text-sage focus:ring-sage">
-                        <span>Pratinjau Mode Tanpa Foto (TF / Monogram)</span>
-                    </label>
-                </div>
-
-                <div class="mt-6 flex items-center justify-end gap-3">
-                    <button type="button" @click="modalDemoTerbuka = false"
-                        class="rounded-xl px-4 py-2 text-sm font-semibold text-charcoal/70 hover:bg-charcoal/5 cursor-pointer">
-                        Batal
-                    </button>
-                    <button type="button" @click="bukaUrlDemo()"
-                        class="rounded-xl bg-sage px-5 py-2 text-sm font-semibold text-white hover:bg-sage/90 cursor-pointer">
-                        Buka Preview
-                    </button>
-                </div>
-            </div>
-        </div>
-
-        {{-- Tombol WhatsApp Mengambang (Mobile di Atas Bottom Nav & Desktop Pojok Kanan Bawah) --}}
         <a href="{{ $urlWaKonsultasi ?? \App\Support\PengaturanSesiTemu::urlWaAdmin('Halo SesiTemu, saya ingin konsultasi mengenai undangan pernikahan digital.') }}"
-            x-show="!sheetBuatTerbuka && !modalDemoTerbuka" target="_blank" rel="noopener"
+            x-show="!sheetBuatTerbuka" target="_blank" rel="noopener"
             aria-label="Konsultasi WhatsApp SesiTemu"
             class="group fixed bottom-20 right-3.5 md:bottom-5 md:right-5 z-40 inline-flex items-center rounded-full bg-sage p-3 md:p-3.5 text-white shadow-lg shadow-sage/30 ring-2 ring-white/85 hover:bg-[#3b5047] hover:pr-4 md:hover:pr-5 transition-all duration-300">
             <svg class="w-6 h-6 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">

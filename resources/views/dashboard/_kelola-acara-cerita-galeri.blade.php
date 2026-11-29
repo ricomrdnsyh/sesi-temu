@@ -6,7 +6,6 @@
     $judulGaleriDikustom = filled($teksKustom['judul_galeri'] ?? '');
 @endphp
 
-{{-- ACCORDION 4: Hitung Mundur (Save The Date) --}}
 <div
     :class="tab === 'hitung_mundur' ? 'border-sage/45 ring-1 ring-sage/15 shadow-xs' : 'border-champagne/30 hover:border-champagne/60'"
     class="rounded-2xl border bg-white overflow-hidden transition"
@@ -60,7 +59,6 @@
             Bagian <strong>Hitung Mundur (Save The Date)</strong> sedang disembunyikan. Nyalakan sakelar di kanan atas untuk menampilkannya.
         </div>
 
-        {{-- Foto Slideshow Hitung Mundur (1-4 Foto di atas Save The Date) --}}
         <div class="rounded-2xl bg-ivory/65 p-4 ring-1 ring-champagne/25 space-y-3">
             <div class="flex items-center justify-between gap-2">
                 <div>
@@ -86,7 +84,6 @@
                 class="sr-only"
             >
 
-            {{-- Keadaan Kosong: Area Unggah Penuh --}}
             <label
                 x-show="daftarFotoHitungMundur.length === 0"
                 for="input-foto-hitung-mundur"
@@ -110,7 +107,6 @@
                 <span class="rounded-lg bg-sage/10 px-3 py-1.5 text-[11px] font-semibold text-sage">Pilih Foto</span>
             </label>
 
-            {{-- Grid Foto Slideshow + Tombol Tambah Foto --}}
             <div
                 x-show="daftarFotoHitungMundur.length > 0"
                 x-cloak
@@ -128,7 +124,6 @@
                         >
                         <div class="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/60 via-transparent to-black/70"></div>
 
-                        {{-- Nomor Slide & Urutan --}}
                         <div class="absolute top-2 left-2 z-10 flex items-center gap-1">
                             <span class="rounded-full bg-black/60 backdrop-blur-xs px-2 py-0.5 text-[10px] font-bold text-white ring-1 ring-white/15 tabular-nums" x-text="'#' + (idx + 1)"></span>
                             <button
@@ -149,7 +144,6 @@
                             >&rarr;</button>
                         </div>
 
-                        {{-- Aksi Potong & Hapus --}}
                         <div class="absolute bottom-2 inset-x-2 z-10 flex items-center justify-end gap-1.5">
                             <button
                                 type="button"
@@ -165,7 +159,6 @@
                     </div>
                 </template>
 
-                {{-- Kartu Tambah Foto Baru (selama belum mencapai 4 foto) --}}
                 <label
                     x-show="daftarFotoHitungMundur.length < maksFotoHitungMundur"
                     for="input-foto-hitung-mundur"
@@ -189,7 +182,6 @@
             <p x-show="pesanGalatHitungMundur" x-cloak x-text="pesanGalatHitungMundur" class="text-xs font-medium text-rose-600"></p>
         </div>
 
-        {{-- Teks Judul & Pengantar Hitung Mundur --}}
         <div data-bagian-utama="hitung_mundur_teks" class="rounded-2xl bg-ivory/65 p-4 ring-1 ring-champagne/25 space-y-3">
             <div>
                 <label for="teks_judul_hitung_mundur" class="block text-xs font-semibold text-charcoal/80">Judul Hitung Mundur</label>
@@ -216,7 +208,6 @@
     </section>
 </div>
 
-{{-- ACCORDION 5: Rangkaian Acara (Jadwal Akad, Resepsi, dll.) --}}
 <div
     :class="tab === 'acara' ? 'border-sage/45 ring-1 ring-sage/15 shadow-xs overflow-visible' : 'border-champagne/30 hover:border-champagne/60 overflow-hidden'"
     class="rounded-2xl border bg-white transition"
@@ -269,7 +260,6 @@
         <div x-show="!sakelarFitur.acara" x-cloak class="rounded-xl border border-amber-200 bg-amber-50/80 px-3 py-2 text-xs text-amber-800">
             Bagian <strong>Rangkaian Acara</strong> sedang disembunyikan. Nyalakan sakelar di kanan atas untuk menampilkannya.
         </div>
-        {{-- Judul Bagian Acara --}}
         <div data-bagian-utama="acara_teks" class="rounded-2xl bg-ivory/65 p-3.5 ring-1 ring-champagne/25">
             <label for="teks_judul_acara" class="block text-xs font-semibold text-charcoal/80">Judul Bagian Acara</label>
             <input
@@ -282,7 +272,6 @@
             >
         </div>
 
-        {{-- Form Tambah / Edit Jadwal Acara --}}
         <div x-ref="formAcaraPanel" class="rounded-2xl bg-ivory/65 p-4 ring-1 ring-champagne/20 space-y-3.5">
             <div class="flex items-center justify-between gap-2">
                 <h2 class="font-sans text-sm font-bold text-charcoal" x-text="acaraEdit ? ('Edit: ' + acaraEdit.nama_acara) : 'Tambah Jadwal Acara'"></h2>
@@ -324,7 +313,6 @@
                     >
                 </div>
 
-                {{-- Tanggal Acara: 1 Kotak + Kalender Kustom Tema Select2 SesiTemu --}}
                 <div
                     class="relative"
                     @click.outside="if (pickerAcaraAktif === 'tanggal') tutupPickerAcara()"
@@ -362,7 +350,6 @@
                         </svg>
                     </button>
 
-                    {{-- Popover Kalender SesiTemu --}}
                     <div
                         x-show="pickerAcaraAktif === 'tanggal'"
                         x-cloak
@@ -398,7 +385,6 @@
                             </button>
                         </div>
 
-                        {{-- Mode Pilih Cepat Bulan --}}
                         <div x-show="modePilihBulan" x-cloak class="p-2.5 grid grid-cols-3 gap-1.5">
                             <template x-for="(namaBln, idxBln) in namaBulanKalender" :key="idxBln">
                                 <button
@@ -411,7 +397,6 @@
                             </template>
                         </div>
 
-                        {{-- Grid Hari Kalender --}}
                         <div x-show="!modePilihBulan" class="p-2.5">
                             <div class="grid grid-cols-7 gap-1 mb-1 text-center">
                                 @foreach (['Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab'] as $hariSingkat)
@@ -453,9 +438,7 @@
                     </div>
                 </div>
 
-                {{-- Mulai, Selesai & Zona: 3 Kolom Rapi Tema Select2 SesiTemu --}}
                 <div class="grid grid-cols-3 gap-2">
-                    {{-- Jam Mulai --}}
                     <div
                         class="relative"
                         @click.outside="if (pickerAcaraAktif === 'mulai') tutupPickerAcara()"
@@ -532,7 +515,6 @@
                         </div>
                     </div>
 
-                    {{-- Jam Selesai --}}
                     <div
                         class="relative"
                         @click.outside="if (pickerAcaraAktif === 'selesai') tutupPickerAcara()"
@@ -610,7 +592,6 @@
                         </div>
                     </div>
 
-                    {{-- Zona Waktu (Select2) --}}
                     <div>
                         <label class="block text-xs font-semibold text-charcoal/80">Zona</label>
                         <select
@@ -657,7 +638,6 @@
             </form>
         </div>
 
-        {{-- Daftar Kartu Rangkaian Acara --}}
         <div class="space-y-2.5">
             <div class="flex items-center justify-between px-1">
                 <h3 class="font-sans text-xs font-bold uppercase tracking-wider text-charcoal/65">
@@ -737,7 +717,6 @@
     </section>
 </div>
 
-{{-- ACCORDION 6: Dress Code (Panduan Busana & Palet Warna) --}}
 <div
     :class="tab === 'dress_code' ? 'border-sage/45 ring-1 ring-sage/15 shadow-xs' : 'border-champagne/30 hover:border-champagne/60'"
     class="rounded-2xl border bg-white overflow-hidden transition"
@@ -836,7 +815,6 @@
     </section>
 </div>
 
-{{-- ACCORDION 7: Live Streaming Pernikahan --}}
 <div
     :class="tab === 'live_streaming' ? 'border-sage/45 ring-1 ring-sage/15 shadow-xs' : 'border-champagne/30 hover:border-champagne/60'"
     class="rounded-2xl border bg-white overflow-hidden transition"
@@ -940,7 +918,6 @@
     </section>
 </div>
 
-{{-- ACCORDION 8: Cerita Cinta (Seksi 7 Undangan) --}}
 <div
     :class="tab === 'cerita' ? 'border-sage/45 ring-1 ring-sage/15 shadow-xs' : 'border-champagne/30 hover:border-champagne/60'"
     class="rounded-2xl border bg-white overflow-hidden transition"
@@ -1000,7 +977,6 @@
         </div>
 
         <div data-bagian-utama="cerita" class="space-y-4">
-            {{-- Judul Bagian Cerita (Di Atas Daftar Bab) --}}
             <div x-data="{ buka: false }" class="rounded-2xl border border-champagne/30 bg-ivory/50 overflow-hidden">
                 <button
                     type="button"
@@ -1035,9 +1011,8 @@
                 </div>
             </div>
 
-            {{-- Daftar Bab Cerita --}}
             <div class="space-y-3">
-                <template x-for="(item, idx) in daftarCerita" :key="idx">
+                <template x-for="(item, idx) in daftarCerita" :key="item.uid || idx">
                     <div class="rounded-2xl bg-ivory/65 p-3.5 ring-1 ring-champagne/25 space-y-3">
                         <div class="flex items-center justify-between gap-2 pb-2 border-b border-champagne/15">
                             <div class="min-w-0 flex items-center gap-2">
@@ -1134,7 +1109,6 @@
                 </template>
             </div>
 
-            {{-- Inspirasi Cepat --}}
             <div class="rounded-xl bg-ivory/75 p-3 ring-1 ring-champagne/20 space-y-2">
                 <span class="block text-[11px] font-semibold text-charcoal/70">Isi Cepat Inspirasi Bab:</span>
                 <div class="flex flex-wrap gap-1.5">
@@ -1154,7 +1128,6 @@
                 </div>
             </div>
 
-            {{-- Pratinjau Linimasa Lipat --}}
             <div x-data="{ buka: false }" class="rounded-2xl border border-champagne/30 bg-ivory/50 overflow-hidden">
                 <button
                     type="button"
@@ -1183,7 +1156,6 @@
     </section>
 </div>
 
-{{-- ACCORDION 5: Galeri Foto (Seksi 8 Undangan) --}}
 @php
     $jumlahGaleri = $undangan->daftarGaleri->count();
     $persenGaleri = min(100, (int) round(($jumlahGaleri / 10) * 100));
@@ -1241,7 +1213,6 @@
             Bagian <strong>Galeri Foto</strong> sedang disembunyikan. Nyalakan sakelar di kanan atas untuk menampilkannya.
         </div>
 
-        {{-- Judul Bagian Galeri (Tampil di Atas Galeri Foto) --}}
         <div x-data="{ buka: false }" class="rounded-2xl border border-champagne/30 bg-ivory/50 overflow-hidden">
             <button
                 type="button"
@@ -1278,7 +1249,6 @@
             </div>
         </div>
 
-        {{-- Kuota Ringkas (Live) --}}
         <div class="rounded-xl bg-ivory p-3 ring-1 ring-champagne/25">
             <div class="flex items-center justify-between text-xs font-semibold text-charcoal">
                 <span>Kuota Galeri Prewedding</span>
@@ -1293,7 +1263,6 @@
             </div>
         </div>
 
-        {{-- Multi-Unggah Galeri Tanpa Refresh (Tersimpan Bersama Simpan Semua) --}}
         <div class="space-y-3">
             <input
                 id="input-galeri-foto"
@@ -1311,7 +1280,6 @@
                 </p>
             </div>
 
-            {{-- Keadaan Kosong: Area Unggah Penuh --}}
             <label
                 x-show="daftarGaleri.length === 0"
                 for="input-galeri-foto"
@@ -1335,7 +1303,6 @@
                 <span class="rounded-lg bg-sage/10 px-3 py-1.5 text-[11px] font-semibold text-sage">Pilih Foto</span>
             </label>
 
-            {{-- Grid Foto Galeri + Kartu Tambah Foto --}}
             <div x-show="daftarGaleri.length > 0" x-cloak class="space-y-2.5">
                 <div class="flex items-center justify-between">
                     <h3 class="text-xs font-bold uppercase tracking-wider text-charcoal/65">Koleksi Foto Galeri</h3>
@@ -1357,7 +1324,6 @@
                                 >
                                 <div class="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/55 via-transparent to-black/70"></div>
 
-                                {{-- Nomor & Urutan --}}
                                 <div class="absolute top-2 left-2 z-10 flex items-center gap-1">
                                     <span class="rounded-full bg-black/60 backdrop-blur-xs px-2 py-0.5 text-[10px] font-bold text-white ring-1 ring-white/15 tabular-nums" x-text="'#' + (idx + 1)"></span>
                                     <button
@@ -1378,7 +1344,6 @@
                                     >&rarr;</button>
                                 </div>
 
-                                {{-- Aksi Potong & Hapus --}}
                                 <div class="absolute bottom-2 inset-x-2 z-10 flex items-center justify-end gap-1.5">
                                     <button
                                         type="button"
@@ -1393,7 +1358,6 @@
                                 </div>
                             </div>
 
-                            {{-- Keterangan Opsional Langsung di Kartu --}}
                             <div class="p-2 bg-white border-t border-champagne/20">
                                 <input
                                     type="text"
@@ -1407,7 +1371,6 @@
                         </div>
                     </template>
 
-                    {{-- Kartu Tambah Foto Baru (selama < 10 foto) --}}
                     <label
                         x-show="daftarGaleri.length < maksGaleri"
                         for="input-galeri-foto"

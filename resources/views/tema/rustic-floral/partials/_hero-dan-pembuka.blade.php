@@ -1,4 +1,3 @@
-{{-- SEKSI 1: PANGGUNG VIDEO MOTION HD RUSTIC WATERCOLOR GARDEN (+ FALLBACK PERGOLA OTOMATIS) --}}
 @php
     $pakaiVideoHeroRustic = ! empty($asetRustic['videoHero']) && empty($urlFotoLatarCustom);
 @endphp
@@ -15,7 +14,6 @@
             :class="!videoHeroGagal ? 'rustic-kamera-video-aktif' : ''"
         @endif
     >
-        {{-- LAPISAN FALLBACK DIORAMA PERGOLA BOTANI (AKTIF SAAT LATAR KUSTOM / VIDEO GAGAL) --}}
         <div
             class="absolute inset-0 w-full h-full flex flex-col px-3.5 py-3.5 sm:px-4 sm:py-4 bg-gradient-to-b from-[#FDFBF7] via-[#F9F4EC] to-[#EFE6DA] {{ $pakaiVideoHeroRustic ? 'z-0' : 'z-10' }}"
             @if ($pakaiVideoHeroRustic)
@@ -97,7 +95,6 @@
             </div>
         </div>
 
-        {{-- LAPISAN VIDEO MOTION HD RUSTIC WATERCOLOR GARDEN (15s @ 1.0x: TERKALIBRASI SIMETRIS TENGAH) --}}
         @if ($pakaiVideoHeroRustic)
             <video
                 x-ref="heroVideo"
@@ -118,13 +115,11 @@
                 class="absolute inset-0 z-10 w-full h-full object-cover object-center bg-[#FBF7EE] pointer-events-none select-none"
             ></video>
 
-            {{-- OVERLAY TIPOGRAFI FINE-ART BOTANI — TERPUSAT SIMETRIS DI DALAM LENGKUNGAN IVORY SEMI-TRANSPARAN VIDEO (DETIK 11.6) --}}
             <div
                 x-show="!videoHeroGagal"
                 class="absolute inset-x-[10.5%] top-[12.5%] bottom-[27.5%] z-20 flex flex-col items-center justify-center text-center px-3 rustic-video-teks"
                 :class="teksHeroTampil ? 'opacity-100 scale-100 translate-y-0' : 'opacity-0 scale-95 translate-y-3 pointer-events-none'"
             >
-                {{-- Kabut Cahaya Ivory Ultra-Lembut di Belakang Tipografi Agar Sangat Kontras Namun Pergola Tetap Terlihat --}}
                 <div
                     aria-hidden="true"
                     class="pointer-events-none absolute -inset-4 rounded-t-[10rem] rounded-b-3xl"
@@ -187,7 +182,6 @@
             </div>
         @endif
 
-        {{-- Tombol Putar Ulang Animasi Video Pembuka (Halus di Pojok Kiri Bawah) --}}
         @if ($pakaiVideoHeroRustic)
             <button
                 type="button"
@@ -206,7 +200,6 @@
             </button>
         @endif
 
-        {{-- Gradasi Halus Penyatu Tepi Bawah Hero Ke Seksi Prelude Sage --}}
         <div
             aria-hidden="true"
             class="pointer-events-none absolute inset-x-0 bottom-0 h-14 z-40"
@@ -215,7 +208,6 @@
     </div>
 </section>
 
-{{-- SEKSI 2: PRELUDE BOTANICAL SCRAPBOOK — MONOGRAM, POTRET WASHI-TAPE & KUTIPAN AYAT --}}
 @if ($undangan->fiturAktif('ayat_pembuka'))
 <section
     data-section-pembuka="klasik"
@@ -262,7 +254,6 @@
                     <span aria-hidden="true" class="pointer-events-none absolute bottom-2.5 left-2.5 h-3 w-3 border-b border-l border-[#BFA15F]/75 rounded-bl-md"></span>
                     <span aria-hidden="true" class="pointer-events-none absolute bottom-2.5 right-2.5 h-3 w-3 border-b border-r border-[#BFA15F]/75 rounded-br-md"></span>
 
-                    {{-- Karangan Bunga Cat Air Mahkota Kartu Kalam & Doa --}}
                     <img
                         src="{{ $asetRustic['garland'] }}"
                         alt=""

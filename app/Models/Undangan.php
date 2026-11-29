@@ -3,9 +3,11 @@
 namespace App\Models;
 
 use App\Support\MediaPublik;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 
 class Undangan extends Model
@@ -13,6 +15,62 @@ class Undangan extends Model
     protected $table = 'undangan';
 
     public const MAKS_FOTO_HITUNG_MUNDUR = 4;
+
+    /**
+     * Daftar slug rute sistem yang tidak boleh dipakai sebagai slug undangan publik.
+     *
+     * @var list<string>
+     */
+    public const SLUG_TERCADANG = [
+        'masuk',
+        'daftar',
+        'keluar',
+        'dashboard',
+        'admin',
+        'demo',
+        'cek-link',
+        'up',
+        'kebijakan-privasi',
+        'syarat-ketentuan',
+        'kembali-ke-admin',
+        'kuitansi',
+        'storage',
+        'build',
+        'musik',
+        'logo',
+        'aset-demo',
+        'aset-tema',
+    ];
+
+    public static function adalahSlugTercadang(string $slug): bool
+    {
+        return in_array(strtolower(trim($slug)), self::SLUG_TERCADANG, true);
+    }
+
+    /**
+     * Memastikan tautan eksternal hanya menggunakan skema http:// atau https://.
+     */
+    public static function urlAman(?string $url): ?string
+    {
+        $bersih = trim((string) $url);
+        if ($bersih === '' || preg_match('/[\x00-\x1F\x7F<>"\']/', $bersih) === 1) {
+            return null;
+        }
+
+        $bagian = parse_url($bersih);
+        if (! is_array($bagian)) {
+            return null;
+        }
+
+        $skema = strtolower((string) ($bagian['scheme'] ?? ''));
+        $host = trim((string) ($bagian['host'] ?? ''));
+
+        if (! in_array($skema, ['http', 'https'], true) || $host === '') {
+            return null;
+        }
+
+        return $bersih;
+    }
 
     /**
      * Daftar pilihan kombinasi desain font untuk halaman undangan.
@@ -280,6 +338,7 @@ class Undangan extends Model
 
     /**
      * Membuat 5 kategori tamu bawaan sekali saja saat halaman Daftar Tamu pertama kali dibuka.
+     * Dilindungi kunci baris dalam transaksi agar tidak terjadi duplikasi saat dibuka serentak.
      */
     public function pastikanKategoriTamuBawaan(): void
     {
@@ -288,25 +347,72 @@ class Undangan extends Model
             return;
         }
 
-        if ($this->daftarKategoriTamu()->doesntExist()) {
-            foreach (KategoriTamu::KATEGORI_BAWAAN as $idx => $item) {
-                KategoriTamu::create([
-                    'undangan_id' => $this->id,
-                    'nama' => $item['nama'],
-                    'warna' => $item['warna'],
-                    'urutan' => $idx + 1,
-                ]);
+        $pengaturanTerbaru = DB::transaction(function (): array {
+            /** @var Undangan|null $terkunci */
+            $terkunci = self::whereKey($this->id)->lockForUpdate()->first();
+            if ($terkunci === null) {
+                return is_array($this->pengaturan) ? $this->pengaturan : [];
             }
-        }
 
-        $pengaturan['kategori_tamu_diinisialisasi'] = true;
-        $this->pengaturan = $pengaturan;
-        $this->saveQuietly();
+            $setelan = is_array($terkunci->pengaturan) ? $terkunci->pengaturan : [];
+            if (! empty($setelan['kategori_tamu_diinisialisasi'])) {
+                return $setelan;
+            }
+
+            if ($terkunci->daftarKategoriTamu()->doesntExist()) {
+                $sekarang = now();
+                $baris = [];
+                foreach (KategoriTamu::KATEGORI_BAWAAN as $idx => $item) {
+                    $baris[] = [
+                        'undangan_id' => $terkunci->id,
+                        'nama' => $item['nama'],
+                        'warna' => $item['warna'],
+                        'urutan' => $idx + 1,
+                        'created_at' => $sekarang,
+                        'updated_at' => $sekarang,
+                    ];
+                }
+                KategoriTamu::insertOrIgnore($baris);
+            }
+
+            $setelan['kategori_tamu_diinisialisasi'] = true;
+            $terkunci->pengaturan = $setelan;
+            $terkunci->saveQuietly();
+
+            return $setelan;
+        });
+
+        $this->pengaturan = $pengaturanTerbaru;
+        $this->syncOriginalAttribute('pengaturan');
     }
 
     public function transaksi(): HasMany
     {
         return $this->hasMany(Transaksi::class, 'undangan_id')->latest();
+    }
+
+    public function scopeAktifPublik(Builder $query): Builder
+    {
+        return $query->where('status_publikasi', true)
+            ->where(static function (Builder $sub): void {
+                $sub->whereNull('berlaku_sampai')
+                    ->orWhere('berlaku_sampai', '>=', now());
+            });
+    }
+
+    public function scopeKedaluwarsa(Builder $query): Builder
+    {
+        return $query->whereNotNull('berlaku_sampai')
+            ->where('berlaku_sampai', '<', now());
+    }
+
+    public function scopeDraftMurni(Builder $query): Builder
+    {
+        return $query->where('status_publikasi', false)
+            ->where(static function (Builder $sub): void {
+                $sub->whereNull('berlaku_sampai')
+                    ->orWhere('berlaku_sampai', '>=', now());
+            });
     }
 
     public function sudahKedaluwarsa(): bool
@@ -355,7 +461,6 @@ class Undangan extends Model
 
         return $this->transaksi()
             ->where('status', 'menunggu_verifikasi')
-            ->latest()
             ->first();
     }
 
@@ -862,7 +967,9 @@ class Undangan extends Model
             return $this->resolveUrlMedia($fotoSampul);
         }
 
-        $galeriPertama = $this->daftarGaleri->first();
+        $galeriPertama = $this->relationLoaded('daftarGaleri')
+            ? $this->daftarGaleri->first()
+            : $this->daftarGaleri()->first();
         if ($galeriPertama) {
             return $galeriPertama->urlFoto();
         }
@@ -1016,11 +1123,6 @@ class Undangan extends Model
         return null;
     }
 
-    public function urlFotoLatarCustomKhususDashboard(): ?string
-    {
-        return null;
-    }
-
     /**
      * @return array{path: string, nama: string}|null
      */
@@ -1062,7 +1164,7 @@ class Undangan extends Model
 
     public function hashtagBawaan(): string
     {
-        return '#'.Str::studly($this->nama_panggilan_pria.$this->nama_panggilan_wanita).'Together';
+        return '#'.Str::studly($this->nama_panggilan_pria.' '.$this->nama_panggilan_wanita).'Together';
     }
 
     public function hashtagPasangan(): string
@@ -1086,7 +1188,9 @@ class Undangan extends Model
         }
 
         $teks = preg_replace('#^https?://(www\.)?instagram\.com/#i', '', $teks) ?? $teks;
-        $teks = trim(explode('?', $teks)[0], " \t\n\r\0\x0B/@");
+        $teks = explode('?', $teks)[0];
+        $teks = ltrim($teks, " \t\n\r\0\x0B/@");
+        $teks = explode('/', $teks)[0];
 
         return preg_replace('/[^A-Za-z0-9._]/', '', $teks) ?? '';
     }

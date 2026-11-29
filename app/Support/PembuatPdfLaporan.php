@@ -4,17 +4,18 @@ namespace App\Support;
 
 use App\Models\Tema;
 use App\Models\Transaksi;
+use App\Support\Pdf\DokumenPdfDasar;
 use Illuminate\Support\Collection;
 
-class PembuatPdfLaporan
+class PembuatPdfLaporan extends DokumenPdfDasar
 {
+    public const MAKS_BARIS_TRANSAKSI = 500;
+
     private const LEBAR_HALAMAN = 595.28;
 
     private const TINGGI_HALAMAN = 841.89;
 
     private const MARGIN_X = 36.0;
-
-    private const MARGIN_ATAS = 36.0;
 
     private const MARGIN_BAWAH = 44.0;
 
@@ -132,17 +133,40 @@ class PembuatPdfLaporan
             false,
             [0.36, 0.36, 0.36]
         );
-        $this->y -= 14.0;
+        $this->y -= 13.0;
+
+        /** @var iterable<int|string, array<string, mixed>> $distribusiKategori */
+        $distribusiKategori = $data['distribusiKategori'] ?? [];
+        $koleksiKat = collect($distribusiKategori);
+        if ($koleksiKat->isNotEmpty()) {
+            $ringkasKat = $koleksiKat
+                ->map(static fn (array $k): string => (string) ($k['label'] ?? '-').': '.(int) ($k['jumlah_undangan'] ?? $k['jumlah'] ?? 0))
+                ->implode('  |  ');
+            $this->teks(
+                self::MARGIN_X,
+                $this->y,
+                $this->potongTeks('Distribusi Kategori: '.$ringkasKat, 105),
+                7.8,
+                false,
+                [0.42, 0.42, 0.42]
+            );
+            $this->y -= 13.0;
+        }
 
         /** @var Collection<int, Tema> $temaTerlaris */
         $temaTerlaris = $data['temaTerlaris'] ?? collect();
         $this->gambarTabelTema($temaTerlaris);
         $this->y -= 14.0;
 
-        // 4. Rincian Transaksi
+        // 4. Rincian Transaksi (dibatasi agar PDF tetap cepat untuk skala ribuan data)
+        $totalTransaksiAsli = (int) ($data['totalTransaksiPdf'] ?? $daftarTransaksi->count());
+        $daftarTampil = $daftarTransaksi->take(self::MAKS_BARIS_TRANSAKSI);
         $this->pastikanRuang(90.0);
-        $this->judulBagian('4. Rincian Transaksi ('.$daftarTransaksi->count().' data - '.$this->judulPeriode.')');
-        $this->gambarTabelTransaksi($daftarTransaksi);
+        $labelJumlahTrx = $totalTransaksiAsli > $daftarTampil->count()
+            ? $daftarTampil->count().' terbaru dari '.$totalTransaksiAsli.' data'
+            : $daftarTampil->count().' data';
+        $this->judulBagian('4. Rincian Transaksi ('.$labelJumlahTrx.' - '.$this->judulPeriode.')');
+        $this->gambarTabelTransaksi($daftarTampil, $totalTransaksiAsli);
 
         // Simpan halaman terakhir
         $this->halamanStreams[] = $this->streamAktif;
@@ -358,7 +382,7 @@ class PembuatPdfLaporan
     /**
      * @param  Collection<int, Transaksi>  $daftarTransaksi
      */
-    private function gambarTabelTransaksi(Collection $daftarTransaksi): void
+    private function gambarTabelTransaksi(Collection $daftarTransaksi, int $totalTransaksiAsli = 0): void
     {
         $lebarKonten = self::LEBAR_HALAMAN - (2 * self::MARGIN_X);
         $x0 = self::MARGIN_X;
@@ -419,6 +443,20 @@ class PembuatPdfLaporan
 
             $this->y = $yBaris;
         }
+
+        if ($totalTransaksiAsli > $daftarTransaksi->count()) {
+            $sisa = $totalTransaksiAsli - $daftarTransaksi->count();
+            $this->pastikanRuang(22.0);
+            $this->y -= 14.0;
+            $this->teks(
+                $x0 + 6.0,
+                $this->y,
+                "Catatan: {$sisa} transaksi lama lainnya tidak dicetak di PDF ini. Gunakan Ekspor CSV untuk seluruh data.",
+                7.5,
+                false,
+                [0.46, 0.46, 0.46]
+            );
+        }
     }
 
     /**
@@ -426,19 +464,7 @@ class PembuatPdfLaporan
      */
     private function teks(float $x, float $y, string $teks, float $ukuran, bool $tebal = false, array $rgb = [0.17, 0.17, 0.17]): void
     {
-        $font = $tebal ? '/F2' : '/F1';
-        $encoded = $this->escapePdfString($teks);
-        $this->streamAktif .= sprintf(
-            "BT %s %.2f Tf %.3f %.3f %.3f rg 1 0 0 1 %.2f %.2f Tm (%s) Tj ET\n",
-            $font,
-            $ukuran,
-            $rgb[0],
-            $rgb[1],
-            $rgb[2],
-            $x,
-            $y,
-            $encoded
-        );
+        $this->tulisTeks($this->streamAktif, $x, $y, $teks, $ukuran, $tebal, $rgb);
     }
 
     /**
@@ -446,8 +472,7 @@ class PembuatPdfLaporan
      */
     private function teksKanan(float $xKanan, float $y, string $teks, float $ukuran, bool $tebal = false, array $rgb = [0.17, 0.17, 0.17]): void
     {
-        $lebar = $this->estimasiLebarTeks($teks, $ukuran, $tebal);
-        $this->teks($xKanan - $lebar, $y, $teks, $ukuran, $tebal, $rgb);
+        $this->tulisTeksKanan($this->streamAktif, $xKanan, $y, $teks, $ukuran, $tebal, $rgb);
     }
 
     /**
@@ -455,16 +480,7 @@ class PembuatPdfLaporan
      */
     private function kotakIsi(float $x, float $y, float $w, float $h, array $rgb): void
     {
-        $this->streamAktif .= sprintf(
-            "%.3f %.3f %.3f rg %.2f %.2f %.2f %.2f re f\n",
-            $rgb[0],
-            $rgb[1],
-            $rgb[2],
-            $x,
-            $y,
-            $w,
-            $h
-        );
+        $this->tulisKotakIsi($this->streamAktif, $x, $y, $w, $h, $rgb);
     }
 
     /**
@@ -473,20 +489,7 @@ class PembuatPdfLaporan
      */
     private function kotakIsiDanGaris(float $x, float $y, float $w, float $h, array $rgbIsi, array $rgbGaris, float $tebalGaris = 0.6): void
     {
-        $this->streamAktif .= sprintf(
-            "%.2f w %.3f %.3f %.3f rg %.3f %.3f %.3f RG %.2f %.2f %.2f %.2f re B\n",
-            $tebalGaris,
-            $rgbIsi[0],
-            $rgbIsi[1],
-            $rgbIsi[2],
-            $rgbGaris[0],
-            $rgbGaris[1],
-            $rgbGaris[2],
-            $x,
-            $y,
-            $w,
-            $h
-        );
+        $this->tulisKotakIsiDanGaris($this->streamAktif, $x, $y, $w, $h, $rgbIsi, $rgbGaris, $tebalGaris);
     }
 
     /**
@@ -494,155 +497,49 @@ class PembuatPdfLaporan
      */
     private function garis(float $x1, float $y1, float $x2, float $y2, array $rgb, float $tebal = 0.6): void
     {
-        $this->streamAktif .= sprintf(
-            "%.2f w %.3f %.3f %.3f RG %.2f %.2f m %.2f %.2f l S\n",
-            $tebal,
-            $rgb[0],
-            $rgb[1],
-            $rgb[2],
-            $x1,
-            $y1,
-            $x2,
-            $y2
-        );
-    }
-
-    private function potongTeks(string $teks, int $maksKarakter): string
-    {
-        $bersih = trim(preg_replace('/\s+/', ' ', $teks) ?? $teks);
-        if (mb_strlen($bersih) <= $maksKarakter) {
-            return $bersih;
-        }
-
-        return rtrim(mb_substr($bersih, 0, max(1, $maksKarakter - 3))).'...';
-    }
-
-    private function estimasiLebarTeks(string $teks, float $ukuran, bool $tebal): float
-    {
-        $winAnsi = $this->konversiWinAnsi($teks);
-        $total = 0.0;
-        $panjang = strlen($winAnsi);
-
-        for ($i = 0; $i < $panjang; $i++) {
-            $ch = $winAnsi[$i];
-            if (str_contains('ilIj1.,:;|!\'" ', $ch)) {
-                $total += 0.28;
-            } elseif (str_contains('ftr()-/', $ch)) {
-                $total += 0.34;
-            } elseif (str_contains('mwMW@%', $ch)) {
-                $total += 0.80;
-            } elseif (ctype_upper($ch)) {
-                $total += 0.66;
-            } elseif (ctype_digit($ch)) {
-                $total += 0.56;
-            } else {
-                $total += 0.52;
-            }
-        }
-
-        return $total * $ukuran * ($tebal ? 1.05 : 1.0);
-    }
-
-    private function konversiWinAnsi(string $teks): string
-    {
-        $normal = str_replace(['–', '—', '•', '“', '”', '‘', '’', '∞'], ['-', '-', '-', '"', '"', "'", "'", 'Tak Terbatas'], $teks);
-        $hasil = @iconv('UTF-8', 'Windows-1252//TRANSLIT//IGNORE', $normal);
-
-        return $hasil !== false ? $hasil : preg_replace('/[^\x20-\x7E]/', '', $normal) ?? '';
-    }
-
-    private function escapePdfString(string $teks): string
-    {
-        $ansi = $this->konversiWinAnsi($teks);
-
-        return str_replace(['\\', '(', ')'], ['\\\\', '\\(', '\\)'], $ansi);
+        $this->tulisGaris($this->streamAktif, $x1, $y1, $x2, $y2, $rgb, $tebal);
     }
 
     private function rakitDokumenPdf(): string
     {
         $totalHalaman = count($this->halamanStreams);
 
-        // Tambahkan footer nomor halaman ke setiap stream halaman
         foreach ($this->halamanStreams as $idx => $stream) {
             $nomor = $idx + 1;
             $yFooter = 24.0;
-            $footer = sprintf(
-                "0.50 w 0.850 0.820 0.760 RG %.2f %.2f m %.2f %.2f l S\n",
-                self::MARGIN_X,
-                $yFooter + 10.0,
-                self::LEBAR_HALAMAN - self::MARGIN_X,
-                $yFooter + 10.0
-            );
-            $footer .= sprintf(
-                "BT /F1 7.50 Tf 0.480 0.480 0.480 rg 1 0 0 1 %.2f %.2f Tm (%s) Tj ET\n",
-                self::MARGIN_X,
-                $yFooter,
-                $this->escapePdfString('Dokumen dibuat otomatis oleh Panel Admin SesiTemu')
-            );
-            $labelHal = "Halaman {$nomor} dari {$totalHalaman}";
-            $lebarHal = $this->estimasiLebarTeks($labelHal, 7.5, false);
-            $footer .= sprintf(
-                "BT /F1 7.50 Tf 0.480 0.480 0.480 rg 1 0 0 1 %.2f %.2f Tm (%s) Tj ET\n",
-                self::LEBAR_HALAMAN - self::MARGIN_X - $lebarHal,
-                $yFooter,
-                $this->escapePdfString($labelHal)
-            );
+            $footer = '';
+            $this->tulisGaris($footer, self::MARGIN_X, $yFooter + 10.0, self::LEBAR_HALAMAN - self::MARGIN_X, $yFooter + 10.0, [0.85, 0.82, 0.76], 0.5);
+            $this->tulisTeks($footer, self::MARGIN_X, $yFooter, 'Dokumen dibuat otomatis oleh Panel Admin SesiTemu', 7.5, false, [0.48, 0.48, 0.48]);
+            $this->tulisTeksKanan($footer, self::LEBAR_HALAMAN - self::MARGIN_X, $yFooter, "Halaman {$nomor} dari {$totalHalaman}", 7.5, false, [0.48, 0.48, 0.48]);
             $this->halamanStreams[$idx] = $stream.$footer;
         }
 
-        // Objek 1: Catalog, 2: Pages, 3: Helvetica, 4: Helvetica-Bold
-        $objek = [];
-        $objek[1] = '<< /Type /Catalog /Pages 2 0 R >>';
+        $objek = [
+            1 => '<< /Type /Catalog /Pages 2 0 R >>',
+            3 => '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>',
+            4 => '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>',
+        ];
 
         $kidsRefs = [];
         $nomorObjek = 5;
-        $objekHalaman = [];
 
         foreach ($this->halamanStreams as $stream) {
             $idPage = $nomorObjek++;
             $idContent = $nomorObjek++;
             $kidsRefs[] = "{$idPage} 0 R";
 
-            $objekHalaman[$idPage] = sprintf(
+            $objek[$idPage] = sprintf(
                 '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 %.2f %.2f] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents %d 0 R >>',
                 self::LEBAR_HALAMAN,
                 self::TINGGI_HALAMAN,
                 $idContent
             );
             $panjangStream = strlen($stream);
-            $objekHalaman[$idContent] = "<< /Length {$panjangStream} >>\nstream\n{$stream}endstream";
+            $objek[$idContent] = "<< /Length {$panjangStream} >>\nstream\n{$stream}endstream";
         }
 
         $objek[2] = sprintf('<< /Type /Pages /Kids [%s] /Count %d >>', implode(' ', $kidsRefs), $totalHalaman);
-        $objek[3] = '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>';
-        $objek[4] = '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>';
 
-        foreach ($objekHalaman as $id => $isi) {
-            $objek[$id] = $isi;
-        }
-        ksort($objek);
-
-        $pdf = "%PDF-1.4\n%\xE2\xE3\xCF\xD3\n";
-        $offsets = [0 => 0];
-
-        foreach ($objek as $id => $isi) {
-            $offsets[$id] = strlen($pdf);
-            $pdf .= "{$id} 0 obj\n{$isi}\nendobj\n";
-        }
-
-        $posisiXref = strlen($pdf);
-        $jumlahObjek = count($objek) + 1;
-
-        $pdf .= "xref\n0 {$jumlahObjek}\n";
-        $pdf .= "0000000000 65535 f \r\n";
-
-        for ($id = 1; $id < $jumlahObjek; $id++) {
-            $pdf .= sprintf("%010d 00000 n \r\n", $offsets[$id]);
-        }
-
-        $pdf .= "trailer\n<< /Size {$jumlahObjek} /Root 1 0 R >>\n";
-        $pdf .= "startxref\n{$posisiXref}\n%%EOF\n";
-
-        return $pdf;
+        return $this->rakitBerkasPdf($objek);
     }
 }

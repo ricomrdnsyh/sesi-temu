@@ -1,7 +1,5 @@
-{{-- SEKSI 3: PROFIL MEMPELAI (PAVILIUN KUBAH MIHRAB ZAMRUD-ALABASTER) --}}
 <section data-layout-mempelai="mihrab" class="relative bg-[#F7FBF8] syari-pola-zellige px-4 py-14 overflow-hidden">
     <div class="max-w-md mx-auto space-y-7">
-        {{-- Tajuk Seksi Bermahkota Ornamen Arabesque --}}
         <div class="text-center space-y-2 px-2">
             <div data-gsap="turun">
                 <img src="{{ $asetSyari['arabesque'] }}" alt="" loading="lazy" decoding="async"
@@ -30,7 +28,6 @@
             </svg>
         </div>
 
-        {{-- KARTU MEMPELAI PRIA (PAVILIUN KUBAH ZAMRUD-ALABASTER) --}}
         <article
             class="group relative rounded-[2rem] bg-[#FCFEFD] border-2 border-[#C5A059]/70 shadow-[0_24px_52px_-16px_rgba(14,58,54,0.28)] overflow-hidden kartu-3d">
             <div
@@ -39,7 +36,6 @@
                     style="background: radial-gradient(circle at 50% 45%, rgba(230,209,156,0.22) 0%, rgba(14,58,54,0.06) 50%, rgba(7,29,26,0.58) 100%);">
                 </div>
 
-                {{-- Sepasang Lentera Fanous Mini Di Sudut Atas Kartu --}}
                 <svg aria-hidden="true" viewBox="0 0 40 90"
                     class="pointer-events-none absolute top-0 left-3.5 w-7 text-[#E6D19C]/75 ayun-kiri" fill="none"
                     stroke="currentColor" stroke-width="1.2">
@@ -59,7 +55,6 @@
                     <path d="M20 65 L22.5 70 L20 75 L17.5 70 Z" fill="currentColor" stroke="none" />
                 </svg>
 
-                {{-- Potret Besar Kubah Moorish atau Segel Monogram Rub el Hizb --}}
                 <div data-gsap="potret" class="relative z-10 mx-auto flex items-center justify-center">
                     @if (!$tanpaFoto && $undangan->urlFotoPria())
                         <div class="relative">
@@ -93,7 +88,6 @@
                 </div>
             </div>
 
-            {{-- Pita Gelar Emas Bertengger Di Sambungan --}}
             <div data-gsap="mekar" class="relative z-30 -mt-4 flex justify-center">
                 <span
                     class="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#EFE0B4] via-[#D4B56E] to-[#EFE0B4] px-4 py-1 text-[10px] font-bold uppercase tracking-[0.24em] text-[#092623] border border-[#FFFBF0]/80 shadow-[0_8px_20px_-6px_rgba(14,58,54,0.45)]">
@@ -103,7 +97,6 @@
                 </span>
             </div>
 
-            {{-- Panel Biografi Alabaster --}}
             <div class="relative px-6 pt-5 pb-7 text-center space-y-2">
                 <span aria-hidden="true"
                     class="pointer-events-none absolute bottom-3 left-3 h-4 w-4 border-b border-l border-[#C5A059]/60 rounded-bl-md"></span>
@@ -156,7 +149,6 @@
             </div>
         </article>
 
-        {{-- PENGHUBUNG BINTANG 8 SUDUT RUB EL HIZB --}}
         <div class="flex items-center justify-center gap-4 py-1" aria-hidden="true">
             <span data-gsap="garis"
                 class="h-px flex-1 max-w-[82px] bg-gradient-to-r from-transparent via-[#C5A059]/70 to-[#C5A059]"></span>
@@ -171,7 +163,6 @@
                 class="h-px flex-1 max-w-[82px] bg-gradient-to-l from-transparent via-[#C5A059]/70 to-[#C5A059]"></span>
         </div>
 
-        {{-- KARTU MEMPELAI WANITA (PAVILIUN KUBAH ZAMRUD-ALABASTER) --}}
         <article
             class="group relative rounded-[2rem] bg-[#FCFEFD] border-2 border-[#C5A059]/70 shadow-[0_24px_52px_-16px_rgba(14,58,54,0.28)] overflow-hidden kartu-3d">
             <div
@@ -295,7 +286,6 @@
     </div>
 </section>
 
-{{-- SEKSI 4A: SLIDESHOW FOTO TRANSISI KE BLOK ZAMRUD (TERSEMBUNYI SAAT MODE TANPA FOTO) --}}
 @if ($fotoGaleriSlideshow->isNotEmpty())
     <div data-slideshow-syari data-gsap="potret" x-data="{
         slideAktif: 0,
@@ -323,7 +313,6 @@
     </div>
 @endif
 
-{{-- SEKSI 4B: HITUNG MUNDUR KUBAH MIHRAB (BLOK ZAMRUD & 4 UBIN EMAS) --}}
 @if ($undangan->fiturAktif('hitung_mundur') && $isoTarget)
     <section data-layout-countdown="mihrab" x-data="{
         targetMs: new Date(@js($isoTarget)).getTime(),
@@ -352,7 +341,6 @@
                     {{ $undangan->teksKustom('judul_hitung_mundur', 'Save The Date') }}</h2>
             </div>
 
-            {{-- 4 Ubin Kubah Mihrab Emas --}}
             <div class="grid grid-cols-4 gap-2.5 pt-1 panggung-3d">
                 @foreach (['hari' => 'Hari', 'jam' => 'Jam', 'menit' => 'Menit', 'detik' => 'Detik'] as $var => $label)
                     <div data-gsap="mekar" data-gsap-delay="{{ number_format($loop->index * 0.07, 2, '.', '') }}"
@@ -388,7 +376,6 @@
     </section>
 @endif
 
-{{-- SEKSI 5: JADWAL AKAD & WALIMAH (PLAKAT LENGKUNG KUBAH MIHRAB ALHAMBRA) --}}
 @if ($undangan->fiturAktif('acara') && $undangan->daftarAcara->isNotEmpty())
     <section data-layout-acara="mihrab" class="relative bg-[#F7FBF8] syari-pola-zellige px-4 py-14 overflow-hidden">
         <div class="max-w-md mx-auto space-y-7">
@@ -414,16 +401,13 @@
                     @endphp
                     <article
                         class="relative rounded-t-[9.5rem] rounded-b-[1.75rem] bg-[#FCFEFD] border-2 border-[#C5A059]/75 px-5 sm:px-6 pt-10 pb-7 text-center text-[#0E3A36] shadow-[0_20px_46px_-18px_rgba(14,58,54,0.22)] overflow-hidden kartu-3d">
-                        {{-- Lapisan Lengkung Mihrab Putus-Putus Konsentris di Dalam Kartu --}}
                         <span aria-hidden="true"
                             class="pointer-events-none absolute inset-2.5 rounded-t-[8.7rem] rounded-b-[1.3rem] border border-dashed border-[#C5A059]/45"></span>
 
-                        {{-- Pendar Alabaster-Emas Lembut di Puncak Kubah --}}
                         <div aria-hidden="true" class="pointer-events-none absolute inset-x-0 top-0 h-32 opacity-70"
                             style="background: radial-gradient(ellipse 72% 85% at 50% 0%, rgba(230,209,156,0.28) 0%, rgba(238,246,241,0.12) 58%, transparent 100%);">
                         </div>
 
-                        {{-- Ornamen Lentera Fanous Halus Mengapit Lengkung Atas --}}
                         <svg aria-hidden="true" viewBox="0 0 36 80"
                             class="pointer-events-none absolute top-4 left-7 w-6 text-[#C5A059]/65" fill="none"
                             stroke="currentColor" stroke-width="1.2">
@@ -444,7 +428,6 @@
                         </svg>
 
                         <div class="relative z-10 space-y-5">
-                            {{-- Segel Kubah & Nomor Rangkaian --}}
                             <div class="space-y-2">
                                 <div data-gsap="turun"
                                     class="relative mx-auto h-12 w-12 flex items-center justify-center">
@@ -469,7 +452,6 @@
                                 </h3>
                             </div>
 
-                            {{-- Pita 3-Bagian Khas Zellige Andalusia dengan Medali Tanggal Zamrud di Tengah --}}
                             <div class="relative rounded-2xl bg-[#EEF6F1]/90 border border-[#C5A059]/45 px-3 py-4">
                                 <div class="grid grid-cols-3 items-center gap-2">
                                     <div data-gsap="kiri" class="space-y-0.5">
@@ -515,7 +497,6 @@
                                 </div>
                             </div>
 
-                            {{-- Panel Lokasi Bersih Bernuansa Sanctuary --}}
                             <div class="rounded-2xl bg-[#F7FBF8] border border-[#0E3A36]/10 px-4 py-4 space-y-2">
                                 <div data-gsap="turun"
                                     class="inline-flex items-center gap-1.5 text-[9.5px] font-bold uppercase tracking-[0.26em] text-[#9E7D40]">
@@ -557,7 +538,6 @@
     </section>
 @endif
 
-{{-- SEKSI 6: ADAB BUSANA SYAR'I & LIVE STREAMING (BLOK ZAMRUD ELEGAN) --}}
 @if ($adaDressCode || (!empty($live['aktif']) && !empty($live['link'])))
     <section class="relative bg-[#0E3A36] text-[#F7FBF8] px-5 py-11 space-y-5 overflow-hidden">
         @if ($adaDressCode)
@@ -609,7 +589,6 @@
     </section>
 @endif
 
-{{-- SEKSI 7: PERJALANAN TA'ARUF (LEMBARAN MANUSKRIP BERPOROS TENGAH RUB EL HIZB) --}}
 @if ($undangan->fiturAktif('cerita_cinta') && !empty($ceritaList))
     <section data-layout-cerita="mihrab" class="relative bg-[#F7FBF8] syari-pola-zellige px-4 py-14 overflow-hidden">
         <div data-scroll-scrub class="text-center mb-8 overflow-hidden py-1 space-y-1.5">
@@ -640,7 +619,6 @@
 
                 <article
                     class="relative rounded-[1.85rem] bg-[#FCFEFD] border border-[#C5A059]/70 px-5 sm:px-6 py-6 text-center shadow-[0_16px_38px_-18px_rgba(14,58,54,0.22)] kartu-3d">
-                    {{-- Siku Filigree 4 Sudut Manuskrip --}}
                     <span aria-hidden="true"
                         class="pointer-events-none absolute top-3 left-3 h-3 w-3 border-t border-l border-[#C5A059]/70"></span>
                     <span aria-hidden="true"
@@ -693,7 +671,6 @@
                     </div>
                 </article>
 
-                {{-- Penghubung Rantai Emas & Bintang 8 Sudut Antar Fase --}}
                 @if (!$loop->last)
                     <div class="flex flex-col items-center py-1.5" aria-hidden="true">
                         <span class="h-5 w-px bg-gradient-to-b from-[#C5A059] to-[#C5A059]/40"></span>
@@ -709,7 +686,6 @@
     </section>
 @endif
 
-{{-- SEKSI 8: GALERI KENANGAN (KOLASE EDITORIAL BERVARIASI RASIO — TERSEMBUNYI SAAT MODE TANPA FOTO) --}}
 @if (!$tanpaFoto && $undangan->fiturAktif('galeri') && $undangan->daftarGaleri->isNotEmpty())
     @php
         $daftarFotoGaleri = $undangan->daftarGaleri->values();
@@ -721,7 +697,6 @@
             $blokGaleriSyari[] = ['tipe' => 'pair-kiri', 'items' => [$daftarFotoGaleri[0], $daftarFotoGaleri[1]]];
             $cursorGaleri = 2;
         } else {
-            // Foto pembuka lebar sinematik (16:10)
             $blokGaleriSyari[] = ['tipe' => 'lebar', 'items' => [$daftarFotoGaleri[0]]];
             $cursorGaleri = 1;
             $polaGaleri = ['trio-kiri', 'pair-kiri', 'trio-kanan', 'pair-kanan'];

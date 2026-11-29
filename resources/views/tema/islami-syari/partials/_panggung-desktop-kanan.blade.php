@@ -1,9 +1,7 @@
-{{-- PANGGUNG VISUAL DESKTOP KANAN: RUB EL HIZB 8-POINT STAR MONOGRAM SEAL --}}
 <aside
     data-panggung-3d
     class="hidden lg:flex lg:flex-1 min-w-0 lg:sticky lg:top-0 lg:h-screen relative overflow-hidden select-none panggung-3d items-center justify-center bg-[#092623] {{ $tampilBarDemo ? 'pt-14' : '' }}"
 >
-    {{-- Latar Lukisan Courtyard Andalusia Cermin Di Balik Kabut Zamrud --}}
     <div class="lapis-3d absolute -inset-4 pointer-events-none" style="--depth: -12px; --pz: -36px;">
         <img
             src="{{ $urlFotoLatar }}"
@@ -18,14 +16,12 @@
     ></div>
     <div aria-hidden="true" class="pointer-events-none absolute inset-y-0 left-0 w-10 bg-gradient-to-r from-black/35 to-transparent z-30"></div>
 
-    {{-- Bingkai Kubah Moorish Ganda Emas --}}
     <div aria-hidden="true" class="pointer-events-none absolute inset-6 xl:inset-8 {{ $tampilBarDemo ? 'top-20 xl:top-22' : '' }} rounded-t-[11rem] rounded-b-3xl border border-[#E6D19C]/38 z-10"></div>
     <div aria-hidden="true" class="pointer-events-none absolute inset-8 xl:inset-10 {{ $tampilBarDemo ? 'top-22 xl:top-24' : '' }} rounded-t-[10.2rem] rounded-b-2xl border border-dashed border-[#E6D19C]/20 z-10"></div>
 
     @include('komponen-undangan.lapisan-motion', ['efekMotion' => 'zaitun-kilau', 'konteks' => 'panggung'])
 
     <div class="lapis-3d relative z-20 w-full max-w-[280px] xl:max-w-[330px] mx-auto px-6 flex flex-col items-center justify-center text-center text-[#F7FBF8]" style="--depth: 8px; --pz: 20px;">
-        {{-- Segel Bintang 8 Sudut Islami (Rub el Hizb) --}}
         <div class="relative w-36 h-36 xl:w-44 xl:h-44 flex items-center justify-center">
             <span aria-hidden="true" class="absolute -inset-2 rounded-full border border-dashed border-[#E6D19C]/35 animasi-orbit"></span>
             <span aria-hidden="true" class="absolute inset-2 bg-gradient-to-br from-[#16524C] to-[#08221F] border-2 border-[#C5A059] shadow-[0_18px_36px_-12px_rgba(4,16,14,0.65)]"></span>

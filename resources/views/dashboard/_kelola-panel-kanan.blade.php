@@ -1,8 +1,5 @@
-{{-- 3. Panel Kanan: Kanvas Live Preview Interaktif (Desktop >= lg) --}}
 <div class="hidden lg:flex flex-1 flex-col h-screen bg-[#F2F1EC] overflow-hidden min-w-0">
-    {{-- Toolbar Atas Kanvas Preview --}}
     <div class="px-5 py-3.5 flex items-center justify-between gap-3 shrink-0">
-        {{-- Pill Tema Aktif + Ganti Tema + Status Live --}}
         <div class="flex items-center gap-2 min-w-0 max-w-[68%]">
             <div class="inline-flex items-center gap-2 rounded-full bg-white pl-3.5 pr-1.5 py-1.5 shadow-xs ring-1 ring-champagne/30 min-w-0">
                 <svg class="h-4 w-4 text-sage shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -52,7 +49,6 @@
             </span>
         </div>
 
-        {{-- Kontrol Kanan: Refresh, Buka Tab Baru, Toggle Desktop/Mobile --}}
         <div class="flex items-center gap-2">
             <button
                 type="button"
@@ -75,6 +71,7 @@
                 :href="urlPublikSalin || @js($urlPublik)"
                 href="{{ $urlPublik }}"
                 target="_blank"
+                rel="noopener"
                 title="Buka undangan di tab baru"
                 aria-label="Buka undangan di tab baru"
                 class="inline-flex h-9 w-9 items-center justify-center rounded-full bg-white text-charcoal/70 shadow-xs ring-1 ring-champagne/30 hover:text-sage active:scale-95 transition"
@@ -86,7 +83,6 @@
                 </svg>
             </a>
 
-            {{-- Toggle Mode Desktop vs Mobile --}}
             <div
                 role="group"
                 aria-label="Ubah ukuran pratinjau"
@@ -123,7 +119,6 @@
         </div>
     </div>
 
-    {{-- Stage Pratinjau Iframe Langsung (Skala Proporsional Tahan Zoom Browser) --}}
     <div x-ref="stagePreview" class="flex-1 min-h-0 flex items-center justify-center p-4 overflow-hidden">
         <div
             :style="`width: ${Math.round(previewVirtualW() * previewScale)}px; height: ${Math.round(previewVirtualH() * previewScale)}px;`"
@@ -157,7 +152,6 @@
     @include('dashboard._drawer-ganti-tema')
 @endif
 
-{{-- Lightbox Pratinjau Penuh Foto Galeri / Bukti Pembayaran --}}
 <div
     x-show="galeriLightbox"
     x-cloak

@@ -138,7 +138,10 @@ class PanelAdminEkspansiTest extends TestCase
             'status_publikasi' => false,
         ]);
 
-        $audioFake = UploadedFile::fake()->create('melodi-cinta.mp3', 256, 'audio/mpeg');
+        $audioFake = UploadedFile::fake()->createWithContent(
+            'melodi-cinta.mp3',
+            "ID3\x03\x00\x00\x00\x00\x00\x10".str_repeat("\x00", 256)
+        );
 
         $this->actingAs($admin)
             ->post('/admin/musik', [
