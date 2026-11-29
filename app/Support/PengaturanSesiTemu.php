@@ -25,6 +25,7 @@ class PengaturanSesiTemu
         'nomor_rekening_pembayaran' => '1234567890',
         'atas_nama_rekening' => 'PT SesiTemu Digital',
         'catatan_pembayaran' => 'Cantumkan slug undangan pada berita acara transfer lalu unggah bukti transfer atau konfirmasi ke WhatsApp Admin.',
+        'qris_pembayaran' => '',
     ];
 
     /**
@@ -96,6 +97,34 @@ class PengaturanSesiTemu
         return $bersih;
     }
 
+    public static function sapaanWaktu(): string
+    {
+        $jam = (int) now()->format('H');
+
+        return match (true) {
+            $jam >= 4 && $jam < 11 => 'pagi',
+            $jam >= 11 && $jam < 15 => 'siang',
+            $jam >= 15 && $jam < 18 => 'sore',
+            default => 'malam',
+        };
+    }
+
+    public static function urlWa(string $nomor, string $pesan = ''): string
+    {
+        $nomorBersih = preg_replace('/[^0-9]/', '', $nomor) ?: '';
+        if ($nomorBersih !== '' && str_starts_with($nomorBersih, '0')) {
+            $nomorBersih = '62'.substr($nomorBersih, 1);
+        }
+
+        if ($pesan === '') {
+            return 'https://api.whatsapp.com/send?phone='.$nomorBersih;
+        }
+
+        $pesanCrlf = preg_replace("/\r\n|\r|\n/", "\r\n", trim($pesan)) ?? trim($pesan);
+
+        return 'https://api.whatsapp.com/send?phone='.$nomorBersih.'&text='.rawurlencode($pesanCrlf);
+    }
+
     public static function urlWaAdmin(string $pesan = ''): string
     {
         $url = 'https://wa.me/'.self::nomorWaAdmin();
@@ -122,15 +151,18 @@ class PengaturanSesiTemu
     }
 
     /**
-     * @return array{bank: string, rekening: string, atas_nama: string, catatan: string}
+     * @return array{bank: string, rekening: string, atas_nama: string, catatan: string, qris_url: ?string}
      */
     public static function infoRekening(): array
     {
+        $qrisPath = self::ambil('qris_pembayaran');
+
         return [
             'bank' => self::ambil('nama_bank_pembayaran'),
             'rekening' => self::ambil('nomor_rekening_pembayaran'),
             'atas_nama' => self::ambil('atas_nama_rekening'),
             'catatan' => self::ambil('catatan_pembayaran'),
+            'qris_url' => MediaPublik::url($qrisPath !== '' ? $qrisPath : null),
         ];
     }
 }

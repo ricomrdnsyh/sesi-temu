@@ -141,6 +141,14 @@ class AdminPromoController extends Controller
 
     public function destroy(Request $request, Promo $promo): RedirectResponse
     {
+        $jumlahDipakai = $promo->transaksi()->count();
+        if ($jumlahDipakai > 0) {
+            return back()->with(
+                'error',
+                "Kode promo {$promo->kode} tidak dapat dihapus karena sudah tercatat pada {$jumlahDipakai} transaksi. Silakan nonaktifkan saja agar tidak bisa dipakai lagi."
+            );
+        }
+
         $kode = $promo->kode;
         $promoId = $promo->id;
         $promo->delete();

@@ -162,10 +162,20 @@
             <tbody class="divide-y divide-champagne/15">
                 @foreach ($daftarPengguna as $pengguna)
                     @php
-                        $waBersih = preg_replace('/[^0-9]/', '', (string) $pengguna->nomor_wa);
-                        if ($waBersih && str_starts_with($waBersih, '0')) {
-                            $waBersih = '62'.substr($waBersih, 1);
-                        }
+                        $waBersih = \App\Models\Pengguna::normalisasiNomorWa($pengguna->nomor_wa);
+                        $sapaanWaPengguna = \App\Support\PengaturanSesiTemu::sapaanWaktu();
+                        $pesanWaPengguna = implode("\r\n", [
+                            "Halo Kak {$pengguna->nama}, selamat {$sapaanWaPengguna} :)",
+                            '',
+                            'Kami dari tim *SesiTemu* ingin menyapa dan memastikan pengalaman Kakak dalam menyiapkan undangan digital berjalan lancar.',
+                            '',
+                            'Jika Kakak sedang butuh bantuan terkait pengisian data undangan, pemilihan tema, aktivasi, atau ada kendala lainnya di dashboard, langsung balas chat ini saja ya, Kak.',
+                            '',
+                            'Kami siap bantu kapan saja.',
+                            '',
+                            'Salam hangat,',
+                            'Tim *SesiTemu*',
+                        ]);
                         $akunSendiri = auth()->id() === $pengguna->id;
                         $payloadEdit = json_encode([
                             'id' => $pengguna->id,
@@ -203,6 +213,33 @@
                                         <path d="M18.375 2.625a1 1 0 0 1 3 3l-9.013 9.014a2 2 0 0 1-.853.505l-2.873.84a.5.5 0 0 1-.62-.62l.84-2.873a2 2 0 0 1 .506-.852z"/>
                                     </svg>
                                 </button>
+
+                                @if ($pengguna->peran === 'client')
+                                    <form
+                                        action="{{ route('admin.pengguna.impersonate', $pengguna) }}"
+                                        method="POST"
+                                        data-swal-title="Masuk sebagai Client?"
+                                        data-swal-confirm="Anda akan beralih sementara melihat dashboard sebagai {{ $pengguna->nama }} ({{ $pengguna->email }}). Anda bisa kembali ke Admin kapan saja lewat tombol di bagian atas."
+                                        data-swal-icon="question"
+                                        data-swal-confirm-button="Ya, Masuk"
+                                        data-swal-confirm-color="#4B6358"
+                                        data-swal-loading-title="Membuka Dashboard Client..."
+                                    >
+                                        @csrf
+                                        <button
+                                            type="submit"
+                                            title="Masuk sebagai Client"
+                                            aria-label="Masuk sebagai Client {{ $pengguna->nama }}"
+                                            class="inline-flex h-8 w-8 sm:h-7 sm:w-7 items-center justify-center rounded-lg border border-sky-200 bg-sky-50 text-sky-700 hover:bg-sky-100 cursor-pointer transition"
+                                        >
+                                            <svg class="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                                <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/>
+                                                <polyline points="10 17 15 12 10 7"/>
+                                                <line x1="15" x2="3" y1="12" y2="12"/>
+                                            </svg>
+                                        </button>
+                                    </form>
+                                @endif
 
                                 @if (! $akunSendiri)
                                     <form
@@ -253,7 +290,7 @@
                         <td class="py-3.5 pr-4">
                             @if ($waBersih)
                                 <a
-                                    href="https://wa.me/{{ $waBersih }}?text={{ urlencode('Halo Kak '.$pengguna->nama.', kami dari tim SesiTemu siap membantu Anda.') }}"
+                                    href="{{ \App\Support\PengaturanSesiTemu::urlWa($waBersih, $pesanWaPengguna) }}"
                                     target="_blank"
                                     rel="noopener"
                                     class="inline-flex items-center gap-1 rounded-lg bg-sage/10 px-2.5 py-1.5 sm:px-2 sm:py-1 text-xs font-semibold text-sage hover:bg-sage/20 transition"

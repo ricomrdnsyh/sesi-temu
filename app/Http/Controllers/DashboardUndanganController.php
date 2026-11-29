@@ -615,7 +615,7 @@ class DashboardUndanganController extends Controller
 
         $totalTransaksi = $pengguna->transaksi()->count();
         $riwayatTransaksi = $pengguna->transaksi()
-            ->with(['undangan', 'tema'])
+            ->with(['undangan', 'tema', 'promo'])
             ->take(5)
             ->get();
 

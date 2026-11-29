@@ -96,6 +96,10 @@ Route::middleware('auth')->prefix('dashboard')->name('dashboard.')->group(functi
         ->name('transaksi.unggah');
 });
 
+Route::post('/kembali-ke-admin', [AdminPenggunaController::class, 'kembaliKeAdmin'])
+    ->middleware('auth')
+    ->name('impersonate.kembali');
+
 // 4. Area Panel Admin
 Route::middleware(['auth', PastikanAdmin::class])->prefix('admin')->name('admin.')->group(function (): void {
     Route::get('/', [AdminController::class, 'ringkasan'])->name('ringkasan');
@@ -112,6 +116,7 @@ Route::middleware(['auth', PastikanAdmin::class])->prefix('admin')->name('admin.
     Route::get('/transaksi/{transaksi}/invoice-pdf', [AdminTransaksiController::class, 'invoicePdf'])->name('transaksi.invoice-pdf');
     Route::patch('/transaksi/{transaksi}/verifikasi', [AdminTransaksiController::class, 'verifikasi'])->name('transaksi.verifikasi');
     Route::patch('/transaksi/{transaksi}/tolak', [AdminTransaksiController::class, 'tolak'])->name('transaksi.tolak');
+    Route::delete('/transaksi/{transaksi}', [AdminTransaksiController::class, 'destroy'])->name('transaksi.destroy');
 
     Route::get('/buku-tamu', [AdminBukuTamuController::class, 'index'])->name('buku-tamu.index');
     Route::delete('/buku-tamu/{ucapan}', [AdminBukuTamuController::class, 'destroy'])->name('buku-tamu.destroy');
@@ -142,11 +147,16 @@ Route::middleware(['auth', PastikanAdmin::class])->prefix('admin')->name('admin.
     Route::put('/profil/sandi', [AdminProfilController::class, 'updateSandi'])->name('profil.sandi');
 
     Route::resource('/pengguna', AdminPenggunaController::class);
+    Route::post('/pengguna/{pengguna}/impersonate', [AdminPenggunaController::class, 'impersonate'])->name('pengguna.impersonate');
     Route::patch('/pengguna/{pengguna}/reset-sandi', [AdminController::class, 'resetSandiPengguna'])->name('pengguna.reset-sandi');
 
     Route::get('/pengaturan', [AdminPengaturanController::class, 'index'])->name('pengaturan.index');
     Route::put('/pengaturan', [AdminPengaturanController::class, 'update'])->name('pengaturan.update');
 });
+
+Route::get('/kuitansi/{transaksi}', [AdminTransaksiController::class, 'kuitansiPublik'])
+    ->middleware('signed')
+    ->name('transaksi.kuitansi-publik');
 
 // 5. Route Publik Undangan & Buku Tamu (WAJIB DI BARIS PALING BAWAH)
 Route::post('/{slug}/buku-tamu', [UndanganPublikController::class, 'simpanUcapan'])

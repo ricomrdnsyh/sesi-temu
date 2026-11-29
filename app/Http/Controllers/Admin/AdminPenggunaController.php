@@ -7,6 +7,7 @@ use App\Models\LogAktivitasAdmin;
 use App\Models\Pengguna;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\Rule;
 use Illuminate\View\View;
@@ -200,5 +201,54 @@ class AdminPenggunaController extends Controller
         );
 
         return back()->with('sukses', "Akun \"{$nama}\" berhasil dihapus.");
+    }
+
+    public function impersonate(Request $request, Pengguna $pengguna): RedirectResponse
+    {
+        if ($pengguna->peran !== 'client') {
+            return back()->with('error', 'Hanya akun client yang dapat dimasuki sebagai impersonate.');
+        }
+
+        $admin = $request->user();
+
+        LogAktivitasAdmin::catat(
+            'impersonate',
+            'pengguna',
+            "Masuk sebagai client \"{$pengguna->nama}\" ({$pengguna->email})",
+            $pengguna->id,
+            null,
+            $admin
+        );
+
+        $request->session()->put('admin_impersonator_id', $admin->id);
+        $request->session()->put('admin_impersonator_nama', $admin->nama);
+
+        Auth::login($pengguna);
+
+        return redirect()
+            ->route('dashboard.index')
+            ->with('sukses', "Anda sekarang melihat dashboard sebagai {$pengguna->nama}.");
+    }
+
+    public function kembaliKeAdmin(Request $request): RedirectResponse
+    {
+        $adminId = (int) $request->session()->get('admin_impersonator_id', 0);
+        $admin = $adminId > 0
+            ? Pengguna::where('id', $adminId)->where('peran', 'admin')->first()
+            : null;
+
+        if (! $admin) {
+            $request->session()->forget(['admin_impersonator_id', 'admin_impersonator_nama']);
+            abort(403, 'Sesi impersonate administrator tidak valid.');
+        }
+
+        $request->session()->forget(['admin_impersonator_id', 'admin_impersonator_nama']);
+
+        Auth::login($admin);
+        $request->session()->regenerate();
+
+        return redirect()
+            ->route('admin.pengguna.index')
+            ->with('sukses', 'Kembali ke sesi Administrator.');
     }
 }

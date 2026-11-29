@@ -40,7 +40,7 @@
                 const ruangBawah = window.innerHeight - rect.bottom;
                 const kiri = Math.max(12, Math.min(rect.left, window.innerWidth - lebarMenu - 12));
 
-                if (ruangBawah < 210 && rect.top > 210) {
+                if (ruangBawah < 250 && rect.top > 250) {
                     const bawah = window.innerHeight - rect.top + 4;
                     this.menuGaya = `left: ${kiri}px; bottom: ${bawah}px;`;
                 } else {
@@ -54,6 +54,34 @@
         },
         tutupMenuAksi() {
             this.menuTerbuka = false;
+        },
+        async salinPesanWa() {
+            const teks = this.menuAksi?.pesan_wa || '';
+            this.tutupMenuAksi();
+            if (!teks) return;
+            try {
+                if (navigator.clipboard?.writeText) {
+                    await navigator.clipboard.writeText(teks);
+                } else {
+                    const area = document.createElement('textarea');
+                    area.value = teks;
+                    area.style.position = 'fixed';
+                    area.style.opacity = '0';
+                    document.body.appendChild(area);
+                    area.select();
+                    document.execCommand('copy');
+                    document.body.removeChild(area);
+                }
+                window.Swal?.fire({
+                    toast: true,
+                    position: 'top-end',
+                    icon: 'success',
+                    title: 'Pesan WA disalin',
+                    showConfirmButton: false,
+                    timer: 1800,
+                    timerProgressBar: true,
+                });
+            } catch {}
         },
         bukaModalTolak(url, invoice, client) {
             this.tolakUrl = url;
@@ -158,23 +186,87 @@
                         $waClient = \App\Models\Pengguna::normalisasiNomorWa($transaksi->pengguna?->nomor_wa);
                         $namaClientTrx = $transaksi->pengguna?->nama ?? 'Kak';
                         $slugTrx = $transaksi->undangan?->slug ?? '-';
-                        $jamWaTrx = (int) now()->format('H');
-                        $sapaanWaTrx = match (true) {
-                            $jamWaTrx >= 4 && $jamWaTrx < 11 => 'pagi',
-                            $jamWaTrx >= 11 && $jamWaTrx < 15 => 'siang',
-                            $jamWaTrx >= 15 && $jamWaTrx < 18 => 'sore',
-                            default => 'malam',
-                        };
+                        $pasanganTrx = $transaksi->undangan
+                            ? trim($transaksi->undangan->nama_panggilan_pria.' & '.$transaksi->undangan->nama_panggilan_wanita)
+                            : '-';
+                        $paketTrx = $transaksi->labelPaket();
+                        $sapaanWaTrx = \App\Support\PengaturanSesiTemu::sapaanWaktu();
                         $totalBayarWa = \App\Models\Tema::formatRupiah((int) $transaksi->total_bayar);
-                        $alasanTolakWa = $transaksi->catatan_admin ?: 'mohon periksa kembali bukti transfer yang diunggah';
-                        $pesanWaTrx = match ($transaksi->status) {
-                            'lunas' => "Halo Kak {$namaClientTrx}, selamat {$sapaanWaTrx} :)\n\nPembayaran invoice *{$transaksi->kode_invoice}* sebesar {$totalBayarWa} (sesitemu.id/{$slugTrx}) sudah kami verifikasi *LUNAS* dan undangan Kakak sudah aktif.\n\nTerima kasih sudah memilih *SesiTemu*. Kalau ada yang ingin dibantu lagi, langsung chat kami saja ya, Kak!",
-                            'ditolak' => "Halo Kak {$namaClientTrx}, selamat {$sapaanWaTrx} :)\n\nMohon maaf, bukti transfer invoice *{$transaksi->kode_invoice}* belum bisa kami verifikasi karena: \"{$alasanTolakWa}\".\n\nSilakan cek kembali dan unggah ulang bukti transfernya di dashboard *SesiTemu*, atau balas chat ini kalau butuh bantuan ya, Kak. Terima kasih!",
-                            default => "Halo Kak {$namaClientTrx}, selamat {$sapaanWaTrx} :)\n\nKami dari tim *SesiTemu* ingin mengonfirmasi tagihan invoice *{$transaksi->kode_invoice}* sebesar *{$totalBayarWa}* untuk undangan sesitemu.id/{$slugTrx}.\n\nJika sudah transfer atau ada kendala pembayaran, silakan langsung balas chat ini agar segera kami bantu ya, Kak. Terima kasih!",
-                        };
+                        $alasanTolakWa = $transaksi->catatan_admin ?: 'Bukti transfer belum dapat kami verifikasi';
                         $urlUndanganTrx = $transaksi->undangan
                             ? (Route::has('undangan.tampil') ? route('undangan.tampil', $transaksi->undangan->slug) : url('/'.$transaksi->undangan->slug))
                             : null;
+                        $linkAktifTrx = $urlUndanganTrx ?? "sesitemu.id/{$slugTrx}";
+                        $urlKuitansiWa = $transaksi->urlKuitansiPublik();
+                        $pesanWaTrx = match ($transaksi->status) {
+                            'lunas' => implode("\r\n", array_filter([
+                                "Halo Kak {$namaClientTrx}, selamat {$sapaanWaTrx} :)",
+                                '',
+                                'Terima kasih ya, Kak! Pembayaran Kakak sudah kami verifikasi *LUNAS* dan undangan digital Kakak kini sudah aktif:',
+                                '',
+                                "• Invoice: *{$transaksi->kode_invoice}*",
+                                "• Undangan: *{$pasanganTrx}* ({$linkAktifTrx})",
+                                "• Paket: {$paketTrx}",
+                                "• Total Bayar: *{$totalBayarWa}*",
+                                $urlKuitansiWa ? "• Kuitansi PDF: {$urlKuitansiWa}" : null,
+                                '',
+                                'Kakak sudah bisa langsung menyebarkan link personal ke tamu serta memantau RSVP dan ucapan lewat dashboard.',
+                                '',
+                                'Kalau ada revisi atau hal lain yang ingin dibantu menjelang acara, langsung kabari kami lewat chat ini ya, Kak. Semoga acaranya lancar!',
+                                '',
+                                'Salam hangat,',
+                                'Tim *SesiTemu*',
+                            ], static fn ($baris): bool => $baris !== null)),
+                            'ditolak' => implode("\r\n", [
+                                "Halo Kak {$namaClientTrx}, selamat {$sapaanWaTrx} :)",
+                                '',
+                                'Kami dari tim *SesiTemu* ingin menginformasikan bahwa bukti pembayaran untuk transaksi berikut belum bisa kami verifikasi:',
+                                '',
+                                "• Invoice: *{$transaksi->kode_invoice}*",
+                                "• Undangan: *{$pasanganTrx}* (sesitemu.id/{$slugTrx})",
+                                "• Total Tagihan: *{$totalBayarWa}*",
+                                "• Catatan: {$alasanTolakWa}",
+                                '',
+                                'Mohon bantuannya untuk mengecek kembali detail transfer dan mengunggah ulang bukti pembayaran yang jelas melalui dashboard Kakak.',
+                                '',
+                                'Jika ada kendala atau butuh konfirmasi lebih lanjut, langsung balas chat ini ya, Kak. Kami siap bantu.',
+                                '',
+                                'Salam hangat,',
+                                'Tim *SesiTemu*',
+                            ]),
+                            'menunggu_verifikasi' => implode("\r\n", [
+                                "Halo Kak {$namaClientTrx}, selamat {$sapaanWaTrx} :)",
+                                '',
+                                'Kami dari tim *SesiTemu* ingin mengonfirmasi transaksi berikut yang saat ini sedang dalam proses verifikasi:',
+                                '',
+                                "• Invoice: *{$transaksi->kode_invoice}*",
+                                "• Undangan: *{$pasanganTrx}* (sesitemu.id/{$slugTrx})",
+                                "• Paket: {$paketTrx}",
+                                "• Total Tagihan: *{$totalBayarWa}*",
+                                '',
+                                'Kami sedang mengecek bukti transfer yang Kakak unggah. Jika ada detail tambahan atau pertanyaan terkait aktivasi undangan, silakan langsung balas chat ini ya, Kak.',
+                                '',
+                                'Salam hangat,',
+                                'Tim *SesiTemu*',
+                            ]),
+                            default => implode("\r\n", [
+                                "Halo Kak {$namaClientTrx}, selamat {$sapaanWaTrx} :)",
+                                '',
+                                'Kami dari tim *SesiTemu* ingin mengonfirmasi tagihan aktivasi undangan digital Kakak berikut ini:',
+                                '',
+                                "• Invoice: *{$transaksi->kode_invoice}*",
+                                "• Undangan: *{$pasanganTrx}* (sesitemu.id/{$slugTrx})",
+                                "• Paket: {$paketTrx}",
+                                "• Total Tagihan: *{$totalBayarWa}*",
+                                '',
+                                'Jika Kakak sudah melakukan transfer, silakan unggah bukti pembayaran lewat dashboard atau kirimkan langsung ke chat ini agar undangan bisa segera kami aktifkan.',
+                                '',
+                                'Kalau ada pertanyaan soal pembayaran atau paket layanan, langsung balas pesan ini saja ya, Kak.',
+                                '',
+                                'Salam hangat,',
+                                'Tim *SesiTemu*',
+                            ]),
+                        };
                         $payloadAksiTrx = json_encode([
                             'id' => $transaksi->id,
                             'kode_invoice' => $transaksi->kode_invoice,
@@ -185,8 +277,10 @@
                             'url_bukti' => $transaksi->urlBukti(),
                             'url_invoice_pdf' => route('admin.transaksi.invoice-pdf', $transaksi),
                             'url_tolak' => route('admin.transaksi.tolak', $transaksi),
+                            'url_hapus' => $transaksi->status !== 'lunas' ? route('admin.transaksi.destroy', $transaksi) : null,
                             'url_undangan' => $urlUndanganTrx,
-                            'url_wa' => $waClient ? ('https://wa.me/'.$waClient.'?text='.rawurlencode($pesanWaTrx)) : null,
+                            'url_wa' => $waClient ? \App\Support\PengaturanSesiTemu::urlWa($waClient, $pesanWaTrx) : null,
+                            'pesan_wa' => $pesanWaTrx,
                         ], JSON_UNESCAPED_UNICODE);
                     @endphp
                     <tr>
@@ -344,6 +438,19 @@
             <span>Hubungi WhatsApp</span>
         </a>
 
+        <button
+            type="button"
+            x-show="menuAksi && menuAksi.pesan_wa"
+            @click="salinPesanWa()"
+            class="flex w-full items-center gap-2 rounded-lg px-2.5 py-2 text-xs font-medium text-charcoal hover:bg-ivory cursor-pointer transition"
+        >
+            <svg class="h-3.5 w-3.5 text-charcoal/60 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect width="14" height="14" x="8" y="8" rx="2" ry="2"/>
+                <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>
+            </svg>
+            <span>Salin Pesan WA</span>
+        </button>
+
         <a
             x-show="menuAksi && menuAksi.sudah_lunas && menuAksi.url_undangan"
             :href="menuAksi?.url_undangan || '#'"
@@ -360,14 +467,14 @@
             <span>Preview Undangan</span>
         </a>
 
-        <div x-show="menuAksi && menuAksi.bisa_tolak" class="my-1 border-t border-champagne/20"></div>
+        <div x-show="menuAksi && (menuAksi.bisa_tolak || menuAksi.url_hapus)" class="my-1 border-t border-champagne/20"></div>
 
         <button
             type="button"
             x-show="menuAksi && menuAksi.bisa_tolak"
             data-buka-modal-tolak-transaksi
             @click="const aksi = menuAksi; tutupMenuAksi(); if (aksi) bukaModalTolak(aksi.url_tolak, aksi.kode_invoice, aksi.nama_client);"
-            class="flex w-full items-center gap-2 rounded-lg px-2.5 py-2 text-xs font-medium text-red-700 hover:bg-red-50 cursor-pointer transition"
+            class="flex w-full items-center gap-2 rounded-lg px-2.5 py-2 text-xs font-medium text-amber-800 hover:bg-amber-50 cursor-pointer transition"
         >
             <svg class="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <circle cx="12" cy="12" r="10"/>
@@ -376,6 +483,29 @@
             </svg>
             <span>Tolak Pembayaran</span>
         </button>
+
+        <form
+            x-show="menuAksi && menuAksi.url_hapus"
+            :action="menuAksi?.url_hapus || '#'"
+            method="POST"
+            data-swal-title="Hapus Transaksi?"
+            :data-swal-confirm="`Yakin ingin menghapus transaksi ${menuAksi?.kode_invoice || ''} (${menuAksi?.nama_client || ''})? Tindakan ini tidak dapat dibatalkan.`"
+            data-swal-icon="warning"
+            data-swal-confirm-button="Ya, Hapus"
+            data-swal-confirm-color="#DC2626"
+            data-swal-loading-title="Menghapus Transaksi..."
+        >
+            @csrf
+            @method('DELETE')
+            <button type="submit" @click="tutupMenuAksi()" class="flex w-full items-center gap-2 rounded-lg px-2.5 py-2 text-xs font-medium text-rose-700 hover:bg-rose-50 cursor-pointer transition">
+                <svg class="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M3 6h18"/>
+                    <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/>
+                    <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/>
+                </svg>
+                <span>Hapus Transaksi</span>
+            </button>
+        </form>
     </div>
 
     {{-- Modal Catat Order / Transaksi Manual --}}
@@ -432,7 +562,7 @@
                             name="undangan_id"
                             data-select2-search="true"
                             required
-                            class="w-full rounded-lg px-3 py-2 text-xs sm:text-sm border border-charcoal/15 bg-ivory/60 focus:border-sage focus:bg-white focus:outline-none"
+                            class="w-full rounded-xl px-3.5 py-2.5 text-sm sm:rounded-lg sm:px-3 sm:py-1.5 sm:text-xs border border-charcoal/15 bg-ivory/60 focus:border-sage focus:bg-white focus:outline-none"
                         >
                             @foreach ($daftarUndangan as $itemUndangan)
                                 <option value="{{ $itemUndangan->id }}" @selected((string) old('undangan_id') === (string) $itemUndangan->id)>
@@ -453,7 +583,7 @@
                                 name="tema_id"
                                 data-select2-search="true"
                                 required
-                                class="w-full rounded-lg px-3 py-2 text-xs sm:text-sm border border-charcoal/15 bg-ivory/60 focus:border-sage focus:bg-white focus:outline-none"
+                                class="w-full rounded-xl px-3.5 py-2.5 text-sm sm:rounded-lg sm:px-3 sm:py-1.5 sm:text-xs border border-charcoal/15 bg-ivory/60 focus:border-sage focus:bg-white focus:outline-none"
                             >
                                 @foreach ($daftarTema as $temaItem)
                                     <option value="{{ $temaItem->id }}" @selected((string) old('tema_id') === (string) $temaItem->id)>
@@ -472,7 +602,7 @@
                                 id="order_paket"
                                 name="paket"
                                 required
-                                class="w-full rounded-lg px-3 py-2 text-xs sm:text-sm border border-charcoal/15 bg-ivory/60 focus:border-sage focus:bg-white focus:outline-none"
+                                class="w-full rounded-xl px-3.5 py-2.5 text-sm sm:rounded-lg sm:px-3 sm:py-1.5 sm:text-xs border border-charcoal/15 bg-ivory/60 focus:border-sage focus:bg-white focus:outline-none"
                             >
                                 <option value="mandiri" @selected(old('paket', 'mandiri') === 'mandiri')>Paket Mandiri (Harga Tema)</option>
                                 <option value="terima_beres" @selected(old('paket') === 'terima_beres')>Paket Terima Beres (+{{ \App\Models\Tema::formatRupiah(\App\Support\PengaturanSesiTemu::biayaTerimaBeres()) }})</option>
@@ -489,7 +619,7 @@
                             <select
                                 id="order_kode_promo"
                                 name="kode_promo"
-                                class="w-full rounded-lg px-3 py-2 text-xs sm:text-sm border border-charcoal/15 bg-ivory/60 focus:border-sage focus:bg-white focus:outline-none"
+                                class="w-full rounded-xl px-3.5 py-2.5 text-sm sm:rounded-lg sm:px-3 sm:py-1.5 sm:text-xs border border-charcoal/15 bg-ivory/60 focus:border-sage focus:bg-white focus:outline-none"
                             >
                                 <option value="">-- Tanpa Promo --</option>
                                 @foreach ($daftarPromo as $promoItem)
@@ -511,7 +641,7 @@
                                 name="catatan_admin"
                                 value="{{ old('catatan_admin') }}"
                                 placeholder="Contoh: Transfer BCA terkonfirmasi via WA"
-                                class="w-full rounded-lg px-3 py-2 text-xs sm:text-sm border border-charcoal/15 bg-ivory/60 focus:border-sage focus:bg-white focus:outline-none"
+                                class="w-full rounded-xl px-3.5 py-2.5 text-sm sm:rounded-lg sm:px-3 sm:py-1.5 sm:text-xs border border-charcoal/15 bg-ivory/60 focus:border-sage focus:bg-white focus:outline-none"
                             >
                             @error('catatan_admin')
                                 <p class="mt-1 text-xs text-rose-600">{{ $message }}</p>
@@ -534,15 +664,24 @@
                         <button
                             type="button"
                             @click="modalOrderTerbuka = false"
-                            class="rounded-lg border border-charcoal/20 bg-charcoal/[0.06] px-4 py-2 text-xs sm:text-sm font-semibold text-charcoal/85 hover:bg-charcoal/[0.11] hover:border-charcoal/30 active:scale-[0.98] transition cursor-pointer"
+                            class="inline-flex items-center justify-center gap-1.5 rounded-xl px-4 py-2 text-sm sm:rounded-lg sm:px-3 sm:py-1.5 sm:text-xs border border-charcoal/20 bg-charcoal/[0.06] font-semibold text-charcoal/85 hover:bg-charcoal/[0.11] hover:border-charcoal/30 active:scale-[0.98] transition cursor-pointer"
                         >
-                            Batal
+                            <svg class="h-4 w-4 sm:h-3.5 sm:w-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M18 6 6 18" />
+                                <path d="m6 6 12 12" />
+                            </svg>
+                            <span>Batal</span>
                         </button>
                         <button
                             type="submit"
-                            class="rounded-lg bg-sage px-5 py-2 text-xs sm:text-sm font-semibold text-white hover:bg-[#3b5047] active:scale-[0.98] transition cursor-pointer"
+                            class="inline-flex items-center justify-center gap-1.5 rounded-xl px-4 py-2 text-sm sm:rounded-lg sm:px-3.5 sm:py-1.5 sm:text-xs bg-sage font-semibold text-white hover:bg-[#3b5047] active:scale-[0.98] transition cursor-pointer"
                         >
-                            Simpan Order
+                            <svg class="h-4 w-4 sm:h-3.5 sm:w-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z" />
+                                <path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7" />
+                                <path d="M7 3v4a1 1 0 0 0 1 1h7" />
+                            </svg>
+                            <span>Simpan Order</span>
                         </button>
                     </div>
                 </form>
@@ -618,7 +757,7 @@
                         required
                         x-model="tolakAlasan"
                         placeholder="Jelaskan kendala bukti transfer agar client dapat mengunggah ulang dengan benar..."
-                        class="w-full rounded-lg px-3 py-2 text-xs sm:text-sm border border-charcoal/15 bg-ivory/60 focus:border-rose-400 focus:bg-white focus:outline-none"
+                        class="w-full rounded-xl px-3.5 py-2.5 text-sm sm:rounded-lg sm:px-3 sm:py-1.5 sm:text-xs border border-charcoal/15 bg-ivory/60 focus:border-rose-400 focus:bg-white focus:outline-none"
                     ></textarea>
                 </div>
 
@@ -626,13 +765,17 @@
                     <button
                         type="button"
                         @click="modalTolakTerbuka = false"
-                        class="rounded-lg border border-charcoal/20 bg-charcoal/[0.06] px-4 py-2 text-xs sm:text-sm font-semibold text-charcoal/85 hover:bg-charcoal/[0.11] hover:border-charcoal/30 active:scale-[0.98] transition cursor-pointer"
+                        class="inline-flex items-center justify-center gap-1.5 rounded-xl px-4 py-2 text-sm sm:rounded-lg sm:px-3 sm:py-1.5 sm:text-xs border border-charcoal/20 bg-charcoal/[0.06] font-semibold text-charcoal/85 hover:bg-charcoal/[0.11] hover:border-charcoal/30 active:scale-[0.98] transition cursor-pointer"
                     >
-                        Batal
+                        <svg class="h-4 w-4 sm:h-3.5 sm:w-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M18 6 6 18" />
+                            <path d="m6 6 12 12" />
+                        </svg>
+                        <span>Batal</span>
                     </button>
                     <button
                         type="submit"
-                        class="rounded-lg bg-rose-600 px-4 py-2 text-xs sm:text-sm font-semibold text-white hover:bg-rose-700 active:scale-[0.98] transition cursor-pointer"
+                        class="inline-flex items-center justify-center gap-1.5 rounded-xl px-4 py-2 text-sm sm:rounded-lg sm:px-3.5 sm:py-1.5 sm:text-xs bg-rose-600 font-semibold text-white hover:bg-rose-700 active:scale-[0.98] transition cursor-pointer"
                     >
                         Tolak Pembayaran
                     </button>

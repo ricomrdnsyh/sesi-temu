@@ -8,6 +8,19 @@
 <form
     action="{{ route('admin.pengaturan.update') }}"
     method="POST"
+    enctype="multipart/form-data"
+    x-data="{
+        qrisPreviewUrl: @js($qrisUrl ?? ''),
+        qrisBaruDipilih: false,
+        hapusQris: false,
+        pilihQris(event) {
+            const file = event.target.files?.[0];
+            if (!file) return;
+            this.qrisPreviewUrl = URL.createObjectURL(file);
+            this.qrisBaruDipilih = true;
+            this.hapusQris = false;
+        },
+    }"
     class="w-full space-y-6"
     data-swal-loading
     data-swal-loading-title="Menyimpan Pengaturan..."
@@ -116,8 +129,63 @@
             >{{ old('catatan_pembayaran', $pengaturan['catatan_pembayaran']) }}</textarea>
         </div>
 
+        {{-- Upload Gambar QRIS Resmi (Opsional) --}}
+        <div class="rounded-xl border border-dashed border-sage/45 bg-ivory/50 p-4 space-y-3">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div>
+                    <label for="qris_pembayaran" class="block text-xs font-semibold text-charcoal">Gambar QRIS Pembayaran (Opsional)</label>
+                    <p class="text-[11px] text-charcoal/55 mt-0.5">Jika diunggah, kode QRIS otomatis tampil bersama rekening bank di halaman aktivasi/pembayaran client (JPG, PNG, WebP maks. 2 MB).</p>
+                </div>
+                @if (! empty($qrisUrl))
+                    <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-rose-700 cursor-pointer shrink-0">
+                        <input
+                            type="checkbox"
+                            name="hapus_qris"
+                            value="1"
+                            x-model="hapusQris"
+                            class="rounded border-rose-300 text-rose-600 focus:ring-rose-500"
+                        >
+                        <span>Hapus QRIS</span>
+                    </label>
+                @endif
+            </div>
+
+            <div class="flex flex-col sm:flex-row sm:items-center gap-4">
+                <template x-if="qrisPreviewUrl && !hapusQris">
+                    <a
+                        :href="qrisPreviewUrl"
+                        target="_blank"
+                        rel="noopener"
+                        title="Lihat QRIS ukuran penuh"
+                        class="inline-flex h-24 w-24 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-champagne/35 bg-white p-1.5 shadow-xs hover:ring-2 hover:ring-sage/40 transition"
+                    >
+                        <img :src="qrisPreviewUrl" alt="Pratinjau QRIS Pembayaran" class="h-full w-full object-contain">
+                    </a>
+                </template>
+
+                <div class="flex-1 min-w-0">
+                    <input
+                        id="qris_pembayaran"
+                        type="file"
+                        name="qris_pembayaran"
+                        accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"
+                        @change="pilihQris($event)"
+                        class="block w-full rounded-xl px-3 py-2 text-xs sm:rounded-lg sm:py-1.5 border border-charcoal/15 bg-white text-charcoal/75 file:mr-3 file:rounded-md file:border-0 file:bg-sage/12 file:px-2.5 file:py-1 file:text-xs file:font-semibold file:text-sage hover:file:bg-sage/20 cursor-pointer"
+                    >
+                    @error('qris_pembayaran')
+                        <p class="mt-1 text-xs text-rose-600">{{ $message }}</p>
+                    @enderror
+                </div>
+            </div>
+        </div>
+
         <div class="pt-2 flex justify-end">
-            <button type="submit" class="inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-sm sm:rounded-lg sm:px-3.5 sm:py-1.5 sm:text-xs bg-sage font-semibold text-white hover:bg-sage/90 cursor-pointer transition">
+            <button type="submit" class="inline-flex items-center justify-center gap-1.5 rounded-xl px-4 py-2 text-sm sm:rounded-lg sm:px-3.5 sm:py-1.5 sm:text-xs bg-sage font-semibold text-white hover:bg-sage/90 cursor-pointer transition">
+                <svg class="h-4 w-4 sm:h-3.5 sm:w-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z" />
+                    <path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7" />
+                    <path d="M7 3v4a1 1 0 0 0 1 1h7" />
+                </svg>
                 <span>Simpan Pengaturan</span>
             </button>
         </div>

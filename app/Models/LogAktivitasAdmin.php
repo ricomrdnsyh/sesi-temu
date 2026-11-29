@@ -103,6 +103,7 @@ class LogAktivitasAdmin extends Model
             'diskon_massal' => 'Diskon Massal',
             'reset_diskon' => 'Reset Diskon',
             'ganti_sandi' => 'Ganti Sandi',
+            'impersonate' => 'Masuk Client',
             'buat' => 'Tambah Data',
             'ubah' => 'Perbarui Data',
             'hapus' => 'Hapus Data',
@@ -116,6 +117,7 @@ class LogAktivitasAdmin extends Model
             'verifikasi', 'aktifkan', 'perpanjang', 'buat' => 'bg-sage/15 text-sage',
             'tolak', 'hapus' => 'bg-rose-100 text-rose-700',
             'nonaktifkan', 'reset_diskon', 'bersihkan' => 'bg-amber-100 text-amber-800',
+            'impersonate' => 'bg-sky-100 text-sky-800',
             default => 'bg-charcoal/10 text-charcoal/80',
         };
     }

@@ -2,7 +2,6 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\BukuTamu;
 use App\Models\LogAktivitasAdmin;
 use App\Models\Pengguna;
 use App\Models\Tema;
@@ -38,7 +37,6 @@ class AdminController extends Controller
     public function ringkasan(): View
     {
         $totalClient = Pengguna::where('peran', 'client')->count();
-        $totalTemaAktif = Tema::where('aktif', true)->count();
 
         $totalUndanganAktif = Undangan::where('status_publikasi', true)
             ->where(function ($query): void {
@@ -52,8 +50,6 @@ class AdminController extends Controller
         $totalKedaluwarsa = Undangan::whereNotNull('berlaku_sampai')
             ->where('berlaku_sampai', '<', now())
             ->count();
-
-        $totalUcapan = BukuTamu::count();
 
         $omzetBulanIni = (int) Transaksi::where('status', 'lunas')
             ->whereBetween('created_at', [now()->startOfMonth(), now()->endOfMonth()])
@@ -78,11 +74,9 @@ class AdminController extends Controller
 
         return view('admin.ringkasan', [
             'totalClient' => $totalClient,
-            'totalTemaAktif' => $totalTemaAktif,
             'totalUndanganAktif' => $totalUndanganAktif,
             'totalDraft' => $totalDraft,
             'totalKedaluwarsa' => $totalKedaluwarsa,
-            'totalUcapan' => $totalUcapan,
             'omzetBulanIni' => $omzetBulanIni,
             'jumlahMenungguVerifikasi' => $jumlahMenungguVerifikasi,
             'antreanVerifikasi' => $antreanVerifikasi,
@@ -323,30 +317,6 @@ class AdminController extends Controller
         return back()->with('sukses', $pesan);
     }
 
-    public function daftarPengguna(Request $request): View
-    {
-        $pencarian = trim((string) $request->query('q', ''));
-
-        $query = Pengguna::where('peran', 'client')
-            ->withCount('undangan')
-            ->latest();
-
-        if ($pencarian !== '') {
-            $query->where(function ($sub) use ($pencarian): void {
-                $sub->where('nama', 'like', "%{$pencarian}%")
-                    ->orWhere('email', 'like', "%{$pencarian}%")
-                    ->orWhere('nomor_wa', 'like', "%{$pencarian}%");
-            });
-        }
-
-        $daftarPengguna = $query->get();
-
-        return view('admin.pengguna.index', [
-            'daftarPengguna' => $daftarPengguna,
-            'pencarian' => $pencarian,
-        ]);
-    }
-
     public function resetSandiPengguna(Request $request, Pengguna $pengguna): RedirectResponse
     {
         $tervalidasi = $request->validate([
@@ -359,6 +329,15 @@ class AdminController extends Controller
         $pengguna->update([
             'kata_sandi' => Hash::make($tervalidasi['kata_sandi_baru']),
         ]);
+
+        LogAktivitasAdmin::catat(
+            'ganti_sandi',
+            'pengguna',
+            "Mereset kata sandi akun \"{$pengguna->nama}\" ({$pengguna->email})",
+            $pengguna->id,
+            null,
+            $request->user()
+        );
 
         return back()->with('sukses', "Kata sandi untuk {$pengguna->nama} ({$pengguna->email}) berhasil direset.");
     }

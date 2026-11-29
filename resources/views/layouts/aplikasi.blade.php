@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>@yield('judul', 'SesiTemu — Platform Undangan Pernikahan Digital')</title>
+    <title>@yield('judul', 'SesiTemu — Platform Undangan Digital')</title>
     <link rel="icon" type="image/png" href="{{ asset('favicon.png') }}">
     <link rel="apple-touch-icon" href="{{ asset('favicon.png') }}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -34,6 +34,32 @@
     @endif
     @if ($errors->any())
         <div data-swal-errors="{{ json_encode($errors->all(), JSON_UNESCAPED_UNICODE) }}" hidden aria-hidden="true"></div>
+    @endif
+    @if (auth()->check() && session()->has('admin_impersonator_id') && ! auth()->user()?->adalahAdmin())
+        <div class="sticky top-0 z-[70] bg-[#203029] text-white border-b border-champagne/40 px-3 sm:px-6 py-2 shadow-md">
+            <div class="mx-auto max-w-7xl flex flex-wrap items-center justify-between gap-2 text-xs">
+                <div class="flex items-center gap-2 min-w-0">
+                    <span class="inline-flex items-center gap-1 rounded-full bg-champagne/20 border border-champagne/40 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-champagne shrink-0">
+                        Mode Admin
+                    </span>
+                    <span class="truncate text-ivory/90">
+                        Sedang melihat dashboard sebagai <strong class="text-white">{{ auth()->user()->nama }}</strong>
+                    </span>
+                </div>
+                <form action="{{ route('impersonate.kembali') }}" method="POST" class="shrink-0">
+                    @csrf
+                    <button
+                        type="submit"
+                        class="inline-flex items-center gap-1.5 rounded-lg bg-champagne px-3 py-1 text-xs font-bold text-[#203029] hover:brightness-105 transition cursor-pointer"
+                    >
+                        <svg class="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="m15 18-6-6 6-6"/>
+                        </svg>
+                        <span>Kembali ke Admin</span>
+                    </button>
+                </form>
+            </div>
+        </div>
     @endif
     @yield('konten')
     @stack('skrip')

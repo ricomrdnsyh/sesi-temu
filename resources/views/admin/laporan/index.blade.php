@@ -58,6 +58,43 @@
             if (el) {
                 this.dataBulan = JSON.parse(el.textContent || '[]');
             }
+
+            this.$el.addEventListener('click', (event) => {
+                const tombol = event.target.closest('[data-salin-pesan-wa]');
+                if (!tombol) {
+                    return;
+                }
+                const teks = tombol.dataset.pesan || '';
+                if (!teks) {
+                    return;
+                }
+                this.salinPesanWa(teks);
+            });
+        },
+        async salinPesanWa(teks) {
+            try {
+                if (navigator.clipboard?.writeText) {
+                    await navigator.clipboard.writeText(teks);
+                } else {
+                    const area = document.createElement('textarea');
+                    area.value = teks;
+                    area.style.position = 'fixed';
+                    area.style.opacity = '0';
+                    document.body.appendChild(area);
+                    area.select();
+                    document.execCommand('copy');
+                    document.body.removeChild(area);
+                }
+                window.Swal?.fire({
+                    toast: true,
+                    position: 'top-end',
+                    icon: 'success',
+                    title: 'Pesan WA disalin',
+                    showConfirmButton: false,
+                    timer: 1800,
+                    timerProgressBar: true,
+                });
+            } catch {}
         },
         terapkanFilterPeriode(dariTahun = false) {
             if (!this.bulanPilih) {
@@ -499,7 +536,7 @@
                     </div>
 
                     <svg
-                        :viewBox="`0 0 ${lebarView} ${tinggiView}`"
+                        viewBox="0 0 600 232"
                         class="block w-full h-auto max-w-full"
                         role="img"
                         aria-label="Grafik tren 6 bulan terakhir"
@@ -795,17 +832,44 @@
                         $waExp = \App\Models\Pengguna::normalisasiNomorWa($item->pengguna?->nomor_wa);
                         $namaExp = $item->pengguna?->nama ?? 'Kak';
                         $pasanganExp = trim($item->nama_panggilan_pria.' & '.$item->nama_panggilan_wanita);
+                        $temaExp = $item->tema?->nama_tema ?? '-';
                         $tglExp = $item->berlaku_sampai?->translatedFormat('d M Y') ?? '-';
-                        $jamWaExp = (int) now()->format('H');
-                        $sapaanWaExp = match (true) {
-                            $jamWaExp >= 4 && $jamWaExp < 11 => 'pagi',
-                            $jamWaExp >= 11 && $jamWaExp < 15 => 'siang',
-                            $jamWaExp >= 15 && $jamWaExp < 18 => 'sore',
-                            default => 'malam',
-                        };
+                        $sapaanWaExp = \App\Support\PengaturanSesiTemu::sapaanWaktu();
                         $pesanWaExp = $item->sudahKedaluwarsa()
-                            ? "Halo Kak {$namaExp}, selamat {$sapaanWaExp} :)\n\nKami dari tim *SesiTemu* menginformasikan bahwa masa aktif undangan *{$pasanganExp}* (sesitemu.id/{$item->slug}) telah berakhir pada {$tglExp}.\n\nKalau Kakak ingin memperpanjang masa aktifnya agar link tetap bisa dibuka, langsung balas pesan ini ya, Kak. Terima kasih!"
-                            : "Halo Kak {$namaExp}, selamat {$sapaanWaExp} :)\n\nSekadar mengingatkan dari tim *SesiTemu*, masa aktif undangan *{$pasanganExp}* (sesitemu.id/{$item->slug}) akan berakhir pada {$tglExp}.\n\nKalau Kakak berencana memperpanjang masa aktifnya, silakan langsung balas pesan ini ya, Kak. Terima kasih!";
+                            ? implode("\r\n", [
+                                "Halo Kak {$namaExp}, selamat {$sapaanWaExp} :)",
+                                '',
+                                'Kami dari tim *SesiTemu* ingin menginformasikan bahwa masa aktif undangan digital Kakak saat ini telah berakhir:',
+                                '',
+                                "• Pasangan: *{$pasanganExp}*",
+                                "• Tema: {$temaExp}",
+                                "• Link: sesitemu.id/{$item->slug}",
+                                "• Berakhir pada: {$tglExp}",
+                                '',
+                                'Seluruh data undangan, galeri foto, dan ucapan tamu Kakak tetap tersimpan aman di sistem kami.',
+                                '',
+                                'Jika Kakak ingin memperpanjang masa aktifnya agar link undangan bisa dibuka kembali, langsung balas pesan ini ya, Kak. Kami siap bantu prosesnya.',
+                                '',
+                                'Salam hangat,',
+                                'Tim *SesiTemu*',
+                            ])
+                            : implode("\r\n", [
+                                "Halo Kak {$namaExp}, selamat {$sapaanWaExp} :)",
+                                '',
+                                'Sekadar mengingatkan dari tim *SesiTemu*, masa aktif undangan digital Kakak akan segera berakhir:',
+                                '',
+                                "• Pasangan: *{$pasanganExp}*",
+                                "• Tema: {$temaExp}",
+                                "• Link: sesitemu.id/{$item->slug}",
+                                "• Aktif sampai: {$tglExp}",
+                                '',
+                                'Kalau acara masih berlangsung atau Kakak ingin link undangan dan buku tamunya tetap bisa diakses lebih lama, Kakak bisa memperpanjang masa aktifnya kapan saja.',
+                                '',
+                                'Langsung balas pesan ini ya, Kak, kalau ingin kami bantu proses perpanjangannya.',
+                                '',
+                                'Salam hangat,',
+                                'Tim *SesiTemu*',
+                            ]);
                     @endphp
                     <tr>
                         <td class="py-3 dt-center text-center whitespace-nowrap">
@@ -815,7 +879,7 @@
                                 </a>
                                 @if ($waExp)
                                     <a
-                                        href="https://wa.me/{{ $waExp }}?text={{ rawurlencode($pesanWaExp) }}"
+                                        href="{{ \App\Support\PengaturanSesiTemu::urlWa($waExp, $pesanWaExp) }}"
                                         target="_blank"
                                         rel="noopener"
                                         title="Kirim Pengingat WA"
@@ -824,6 +888,20 @@
                                         <span>WA</span>
                                     </a>
                                 @endif
+                                <button
+                                    type="button"
+                                    data-salin-pesan-wa
+                                    data-pesan="{{ $pesanWaExp }}"
+                                    title="Salin Pesan WA"
+                                    aria-label="Salin Pesan WA {{ $pasanganExp }}"
+                                    class="inline-flex items-center gap-1 rounded-lg border border-charcoal/15 bg-white px-2.5 py-1.5 sm:px-2 sm:py-1 text-xs font-semibold text-charcoal/80 hover:bg-ivory hover:text-charcoal cursor-pointer transition"
+                                >
+                                    <svg class="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <rect width="14" height="14" x="8" y="8" rx="2" ry="2"/>
+                                        <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>
+                                    </svg>
+                                    <span>Salin WA</span>
+                                </button>
                             </div>
                         </td>
                         <td class="py-3 pr-4">

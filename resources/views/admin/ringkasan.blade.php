@@ -61,104 +61,105 @@
     </div>
 </div>
 
-{{-- Kartu Statistik Utama (8 KPI: 2x4 di Mobile, 4x2 di Desktop) --}}
-<div class="grid grid-cols-2 xl:grid-cols-4 gap-3 sm:gap-4">
-    <a href="{{ route('admin.laporan.index') }}" class="min-w-0 rounded-xl bg-white p-3.5 sm:p-5 shadow-sm ring-1 ring-sage/25 hover:ring-sage/50 transition flex items-center gap-3">
-        <span class="inline-flex h-9 w-9 sm:h-11 sm:w-11 shrink-0 items-center justify-center rounded-lg sm:rounded-xl bg-sage/12 text-sage">
-            <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                <polyline points="22 7 13.5 15.5 8.5 10.5 2 17" />
-                <polyline points="16 7 22 7 22 13" />
+{{-- Kartu Statistik Utama (5 KPI: Hero + 2x2 di Mobile, 2+3 di Laptop, 5 Sejajar di Desktop) --}}
+<div class="grid grid-cols-2 lg:grid-cols-6 xl:grid-cols-5 gap-3 sm:gap-4">
+    <a href="{{ route('admin.laporan.index') }}" class="group col-span-2 lg:col-span-3 xl:col-span-1 min-w-0 rounded-2xl bg-gradient-to-br from-sage/[0.09] via-white to-white p-4 sm:p-5 shadow-sm ring-1 ring-sage/25 hover:ring-sage/55 hover:-translate-y-0.5 hover:shadow-md transition-all duration-200 flex flex-col justify-between gap-3">
+        <div class="flex items-center justify-between gap-2">
+            <span class="inline-flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-xl bg-sage text-white shadow-xs">
+                <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <polyline points="22 7 13.5 15.5 8.5 10.5 2 17" />
+                    <polyline points="16 7 22 7 22 13" />
+                </svg>
+            </span>
+            <svg class="w-4 h-4 text-sage/45 group-hover:text-sage group-hover:translate-x-0.5 transition shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
             </svg>
-        </span>
+        </div>
         <div class="min-w-0">
-            <p class="text-[11px] font-medium text-charcoal/60 truncate">Omzet Bulan Ini</p>
-            <p class="font-sans tabular-nums text-base sm:text-xl font-bold text-sage leading-tight mt-0.5 truncate">{{ \App\Models\Tema::formatRupiah($omzetBulanIni ?? 0) }}</p>
+            <p class="text-xs font-medium text-charcoal/65 truncate">Omzet Bulan Ini</p>
+            <p class="font-sans tabular-nums text-xl sm:text-2xl font-bold tracking-tight text-sage leading-tight mt-0.5 truncate">{{ \App\Models\Tema::formatRupiah($omzetBulanIni ?? 0) }}</p>
+            <p class="text-[11px] text-charcoal/50 mt-1 truncate">Transaksi lunas bulan ini</p>
         </div>
     </a>
 
-    <a href="{{ route('admin.transaksi.index', ['status' => 'menunggu_verifikasi']) }}" class="min-w-0 rounded-xl p-3.5 sm:p-5 shadow-sm transition flex items-center gap-3 {{ ($jumlahMenungguVerifikasi ?? 0) > 0 ? 'bg-amber-50/85 ring-1 ring-amber-300/90 hover:ring-amber-400' : 'bg-white ring-1 ring-champagne/25 hover:ring-champagne/50' }}">
-        <span class="inline-flex h-9 w-9 sm:h-11 sm:w-11 shrink-0 items-center justify-center rounded-lg sm:rounded-xl bg-amber-100 text-amber-700">
-            <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" />
-            </svg>
-        </span>
+    <a href="{{ route('admin.transaksi.index', ['status' => 'menunggu_verifikasi']) }}" class="group lg:col-span-3 xl:col-span-1 min-w-0 rounded-2xl p-4 sm:p-5 shadow-sm hover:-translate-y-0.5 hover:shadow-md transition-all duration-200 flex flex-col justify-between gap-3 {{ ($jumlahMenungguVerifikasi ?? 0) > 0 ? 'bg-gradient-to-br from-amber-50 via-white to-white ring-1 ring-amber-300/90 hover:ring-amber-400' : 'bg-white ring-1 ring-champagne/25 hover:ring-champagne/55' }}">
+        <div class="flex items-center justify-between gap-2">
+            <span class="inline-flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-xl bg-amber-100 text-amber-700">
+                <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" />
+                </svg>
+            </span>
+            @if (($jumlahMenungguVerifikasi ?? 0) > 0)
+                <span class="inline-flex items-center gap-1 rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-semibold text-amber-800">
+                    <span class="h-1.5 w-1.5 rounded-full bg-amber-500 animate-pulse"></span>
+                    Perlu cek
+                </span>
+            @else
+                <svg class="w-4 h-4 text-charcoal/25 group-hover:text-amber-700 group-hover:translate-x-0.5 transition shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                </svg>
+            @endif
+        </div>
         <div class="min-w-0">
-            <p class="text-[11px] font-medium text-amber-900/75 truncate">Menunggu Verifikasi</p>
-            <p class="font-sans tabular-nums text-base sm:text-xl font-bold text-amber-800 leading-tight mt-0.5">{{ $jumlahMenungguVerifikasi ?? 0 }}</p>
+            <p class="text-xs font-medium text-amber-900/75 truncate">Menunggu Verifikasi</p>
+            <p class="font-sans tabular-nums text-xl sm:text-2xl font-bold tracking-tight text-amber-800 leading-tight mt-0.5">{{ $jumlahMenungguVerifikasi ?? 0 }}</p>
+            <p class="text-[11px] text-charcoal/50 mt-1 truncate">{{ ($jumlahMenungguVerifikasi ?? 0) > 0 ? 'Bukti transfer perlu ditinjau' : 'Semua sudah terverifikasi' }}</p>
         </div>
     </a>
 
-    <div class="min-w-0 rounded-xl bg-white p-3.5 sm:p-5 shadow-sm ring-1 ring-champagne/25 flex items-center gap-3">
-        <span class="inline-flex h-9 w-9 sm:h-11 sm:w-11 shrink-0 items-center justify-center rounded-lg sm:rounded-xl bg-charcoal/10 text-charcoal">
-            <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
+    <a href="{{ route('admin.pengguna.index', ['peran' => 'client']) }}" class="group lg:col-span-2 xl:col-span-1 min-w-0 rounded-2xl bg-white p-4 sm:p-5 shadow-sm ring-1 ring-champagne/25 hover:ring-charcoal/30 hover:-translate-y-0.5 hover:shadow-md transition-all duration-200 flex flex-col justify-between gap-3">
+        <div class="flex items-center justify-between gap-2">
+            <span class="inline-flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-xl bg-charcoal/[0.08] text-charcoal">
+                <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
+                </svg>
+            </span>
+            <svg class="w-4 h-4 text-charcoal/25 group-hover:text-charcoal group-hover:translate-x-0.5 transition shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
             </svg>
-        </span>
-        <div class="min-w-0">
-            <p class="text-[11px] font-medium text-charcoal/60 truncate">Total Client</p>
-            <p class="font-sans tabular-nums text-base sm:text-xl font-bold text-charcoal leading-tight mt-0.5">{{ $totalClient }}</p>
         </div>
-    </div>
+        <div class="min-w-0">
+            <p class="text-xs font-medium text-charcoal/65 truncate">Total Client</p>
+            <p class="font-sans tabular-nums text-xl sm:text-2xl font-bold tracking-tight text-charcoal leading-tight mt-0.5">{{ $totalClient }}</p>
+            <p class="text-[11px] text-charcoal/50 mt-1 truncate">Akun client terdaftar</p>
+        </div>
+    </a>
 
-    <div class="min-w-0 rounded-xl bg-emerald-50/70 p-3.5 sm:p-5 shadow-sm ring-1 ring-emerald-200/80 flex items-center gap-3">
-        <span class="inline-flex h-9 w-9 sm:h-11 sm:w-11 shrink-0 items-center justify-center rounded-lg sm:rounded-xl bg-emerald-100 text-emerald-700">
-            <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+    <a href="{{ route('admin.undangan.index', ['status' => 'aktif']) }}" class="group lg:col-span-2 xl:col-span-1 min-w-0 rounded-2xl bg-gradient-to-br from-emerald-50/80 via-white to-white p-4 sm:p-5 shadow-sm ring-1 ring-emerald-200/80 hover:ring-emerald-400/80 hover:-translate-y-0.5 hover:shadow-md transition-all duration-200 flex flex-col justify-between gap-3">
+        <div class="flex items-center justify-between gap-2">
+            <span class="inline-flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-100 text-emerald-700">
+                <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+            </span>
+            <svg class="w-4 h-4 text-emerald-700/35 group-hover:text-emerald-700 group-hover:translate-x-0.5 transition shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
             </svg>
-        </span>
-        <div class="min-w-0">
-            <p class="text-[11px] font-medium text-emerald-800/75 truncate">Undangan Aktif</p>
-            <p class="font-sans tabular-nums text-base sm:text-xl font-bold text-emerald-900 leading-tight mt-0.5">{{ $totalUndanganAktif }}</p>
         </div>
-    </div>
+        <div class="min-w-0">
+            <p class="text-xs font-medium text-emerald-800/80 truncate">Undangan Aktif</p>
+            <p class="font-sans tabular-nums text-xl sm:text-2xl font-bold tracking-tight text-emerald-900 leading-tight mt-0.5">{{ $totalUndanganAktif }}</p>
+            <p class="text-[11px] text-emerald-900/55 mt-1 truncate">Tayang &amp; siap diakses</p>
+        </div>
+    </a>
 
-    <div class="min-w-0 rounded-xl bg-amber-50/75 p-3.5 sm:p-5 shadow-sm ring-1 ring-amber-200/80 flex items-center gap-3">
-        <span class="inline-flex h-9 w-9 sm:h-11 sm:w-11 shrink-0 items-center justify-center rounded-lg sm:rounded-xl bg-amber-100 text-amber-700">
-            <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+    <a href="{{ route('admin.undangan.index', ['status' => 'draft']) }}" class="group lg:col-span-2 xl:col-span-1 min-w-0 rounded-2xl bg-gradient-to-br from-amber-50/75 via-white to-white p-4 sm:p-5 shadow-sm ring-1 ring-amber-200/80 hover:ring-amber-400/80 hover:-translate-y-0.5 hover:shadow-md transition-all duration-200 flex flex-col justify-between gap-3">
+        <div class="flex items-center justify-between gap-2">
+            <span class="inline-flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-xl bg-amber-100 text-amber-700">
+                <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+            </span>
+            <svg class="w-4 h-4 text-amber-700/35 group-hover:text-amber-700 group-hover:translate-x-0.5 transition shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
             </svg>
-        </span>
-        <div class="min-w-0">
-            <p class="text-[11px] font-medium text-amber-900/75 truncate">Draft Aktivasi</p>
-            <p class="font-sans tabular-nums text-base sm:text-xl font-bold text-amber-950 leading-tight mt-0.5">{{ $totalDraft }}</p>
         </div>
-    </div>
-
-    <div class="min-w-0 rounded-xl bg-rose-50/70 p-3.5 sm:p-5 shadow-sm ring-1 ring-rose-200/80 flex items-center gap-3">
-        <span class="inline-flex h-9 w-9 sm:h-11 sm:w-11 shrink-0 items-center justify-center rounded-lg sm:rounded-xl bg-rose-100 text-rose-700">
-            <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z" />
-            </svg>
-        </span>
         <div class="min-w-0">
-            <p class="text-[11px] font-medium text-rose-900/75 truncate">Kedaluwarsa</p>
-            <p class="font-sans tabular-nums text-base sm:text-xl font-bold text-rose-950 leading-tight mt-0.5">{{ $totalKedaluwarsa }}</p>
+            <p class="text-xs font-medium text-amber-900/80 truncate">Draft Aktivasi</p>
+            <p class="font-sans tabular-nums text-xl sm:text-2xl font-bold tracking-tight text-amber-950 leading-tight mt-0.5">{{ $totalDraft }}</p>
+            <p class="text-[11px] text-amber-950/55 mt-1 truncate">Menunggu publikasi</p>
         </div>
-    </div>
-
-    <div class="min-w-0 rounded-xl bg-sky-50/70 p-3.5 sm:p-5 shadow-sm ring-1 ring-sky-200/80 flex items-center gap-3">
-        <span class="inline-flex h-9 w-9 sm:h-11 sm:w-11 shrink-0 items-center justify-center rounded-lg sm:rounded-xl bg-sky-100 text-sky-700">
-            <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M4 5a1 1 0 011-1h14a1 1 0 011 1v2a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM4 13a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H5a1 1 0 01-1-1v-6zM16 13a1 1 0 011-1h2a1 1 0 011 1v6a1 1 0 01-1 1h-2a1 1 0 01-1-1v-6z" />
-            </svg>
-        </span>
-        <div class="min-w-0">
-            <p class="text-[11px] font-medium text-sky-900/75 truncate">Tema Aktif</p>
-            <p class="font-sans tabular-nums text-base sm:text-xl font-bold text-sky-950 leading-tight mt-0.5">{{ $totalTemaAktif }}</p>
-        </div>
-    </div>
-
-    <div class="min-w-0 rounded-xl bg-violet-50/70 p-3.5 sm:p-5 shadow-sm ring-1 ring-violet-200/80 flex items-center gap-3">
-        <span class="inline-flex h-9 w-9 sm:h-11 sm:w-11 shrink-0 items-center justify-center rounded-lg sm:rounded-xl bg-violet-100 text-violet-700">
-            <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" />
-            </svg>
-        </span>
-        <div class="min-w-0">
-            <p class="text-[11px] font-medium text-violet-900/75 truncate">Ucapan &amp; RSVP</p>
-            <p class="font-sans tabular-nums text-base sm:text-xl font-bold text-violet-950 leading-tight mt-0.5">{{ $totalUcapan ?? 0 }}</p>
-        </div>
-    </div>
+    </a>
 </div>
 
 {{-- Antrean Verifikasi Pembayaran & Log Aktivitas Admin Terbaru --}}

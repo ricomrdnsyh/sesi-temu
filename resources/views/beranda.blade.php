@@ -1759,7 +1759,7 @@
                         </div>
 
                         <p class="text-xs sm:text-[13px] text-charcoal/70 leading-relaxed max-w-sm">
-                            Platform undangan pernikahan digital modern. Susun draft gratis dengan galeri ringan WebP, RSVP
+                            Platform undangan digital modern. Susun draft gratis dengan galeri ringan WebP, RSVP
                             tamu, amplop digital, dan link personal WhatsApp.
                         </p>
                     </div>

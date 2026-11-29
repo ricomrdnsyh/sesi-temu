@@ -13,6 +13,7 @@ use App\Support\PembuatPdfInvoice;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 
@@ -110,6 +111,20 @@ class AdminTransaksiController extends Controller
         ]);
     }
 
+    public function kuitansiPublik(Transaksi $transaksi): Response
+    {
+        abort_if($transaksi->status !== 'lunas', 404);
+
+        $kontenPdf = PembuatPdfInvoice::buat($transaksi);
+        $namaFile = 'kuitansi-'.strtolower(preg_replace('/[^A-Za-z0-9\-]/', '-', (string) $transaksi->kode_invoice) ?: (string) $transaksi->id).'.pdf';
+
+        return response($kontenPdf, 200, [
+            'Content-Type' => 'application/pdf',
+            'Content-Disposition' => 'inline; filename="'.$namaFile.'"',
+            'Content-Length' => (string) strlen($kontenPdf),
+        ]);
+    }
+
     public function verifikasi(
         Request $request,
         Transaksi $transaksi,
@@ -156,5 +171,35 @@ class AdminTransaksiController extends Controller
         );
 
         return back()->with('sukses', "Transaksi {$transaksi->kode_invoice} ditandai Ditolak.");
+    }
+
+    public function destroy(Request $request, Transaksi $transaksi): RedirectResponse
+    {
+        if ($transaksi->status === 'lunas') {
+            return back()->with('error', 'Transaksi yang sudah lunas tidak dapat dihapus demi integritas laporan keuangan.');
+        }
+
+        $kodeInvoice = (string) $transaksi->kode_invoice;
+        $namaClient = $transaksi->pengguna?->nama ?? '-';
+        $totalBayar = Tema::formatRupiah((int) $transaksi->total_bayar);
+        $transaksiId = $transaksi->id;
+        $buktiPath = $transaksi->bukti_pembayaran;
+
+        $transaksi->delete();
+
+        if ($buktiPath && ! str_starts_with($buktiPath, 'http')) {
+            Storage::disk('public')->delete(ltrim($buktiPath, '/'));
+        }
+
+        LogAktivitasAdmin::catat(
+            'hapus',
+            'transaksi',
+            "Menghapus transaksi {$kodeInvoice} ({$namaClient}, {$totalBayar})",
+            $transaksiId,
+            ['kode_invoice' => $kodeInvoice],
+            $request->user()
+        );
+
+        return back()->with('sukses', "Transaksi {$kodeInvoice} berhasil dihapus.");
     }
 }

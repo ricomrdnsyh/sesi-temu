@@ -5,6 +5,7 @@ namespace App\Models;
 use App\Support\MediaPublik;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Support\Facades\URL;
 
 class Transaksi extends Model
 {
@@ -101,5 +102,14 @@ class Transaksi extends Model
     public function urlBukti(): ?string
     {
         return MediaPublik::url($this->bukti_pembayaran);
+    }
+
+    public function urlKuitansiPublik(): ?string
+    {
+        if ($this->status !== 'lunas') {
+            return null;
+        }
+
+        return URL::signedRoute('transaksi.kuitansi-publik', ['transaksi' => $this->id]);
     }
 }

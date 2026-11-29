@@ -190,17 +190,6 @@
                     </p>
 
                     <a
-                        href="{{ route('admin.undangan.index') }}"
-                        title="Undangan"
-                        class="flex items-center gap-3 rounded-xl px-3.5 py-2 transition {{ request()->routeIs('admin.undangan.*') ? 'bg-champagne text-[#203029] font-semibold shadow-sm' : 'text-ivory/80 hover:bg-white/10 hover:text-white' }}"
-                    >
-                        <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-                        </svg>
-                        <span>Undangan</span>
-                    </a>
-
-                    <a
                         href="{{ route('admin.transaksi.index') }}"
                         title="Transaksi"
                         class="relative flex items-center justify-between gap-2 rounded-xl px-3.5 py-2 transition {{ request()->routeIs('admin.transaksi.*') ? 'bg-champagne text-[#203029] font-semibold shadow-sm' : 'text-ivory/80 hover:bg-white/10 hover:text-white' }}"
@@ -216,6 +205,17 @@
                                 {{ $jumlahTransaksiPending }}
                             </span>
                         @endif
+                    </a>
+
+                    <a
+                        href="{{ route('admin.undangan.index') }}"
+                        title="Undangan"
+                        class="flex items-center gap-3 rounded-xl px-3.5 py-2 transition {{ request()->routeIs('admin.undangan.*') ? 'bg-champagne text-[#203029] font-semibold shadow-sm' : 'text-ivory/80 hover:bg-white/10 hover:text-white' }}"
+                    >
+                        <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                        </svg>
+                        <span>Undangan</span>
                     </a>
 
                     <a
@@ -539,7 +539,7 @@
                         name="nama"
                         value="{{ $galatProfilAdmin ? old('nama') : ($adminAktif?->nama ?? '') }}"
                         required
-                        class="w-full rounded-lg px-3 py-2 text-xs sm:text-sm border border-charcoal/15 bg-ivory/60 focus:border-sage focus:bg-white focus:outline-none"
+                        class="w-full rounded-xl px-3.5 py-2.5 text-sm sm:rounded-lg sm:px-3 sm:py-1.5 sm:text-xs border border-charcoal/15 bg-ivory/60 focus:border-sage focus:bg-white focus:outline-none"
                     >
                     @error('nama', 'profilAdmin')
                         <p class="mt-1 text-xs text-rose-600">{{ $message }}</p>
@@ -554,7 +554,7 @@
                         name="email"
                         value="{{ $galatProfilAdmin ? old('email') : ($adminAktif?->email ?? '') }}"
                         required
-                        class="w-full rounded-lg px-3 py-2 text-xs sm:text-sm border border-charcoal/15 bg-ivory/60 focus:border-sage focus:bg-white focus:outline-none"
+                        class="w-full rounded-xl px-3.5 py-2.5 text-sm sm:rounded-lg sm:px-3 sm:py-1.5 sm:text-xs border border-charcoal/15 bg-ivory/60 focus:border-sage focus:bg-white focus:outline-none"
                     >
                     @error('email', 'profilAdmin')
                         <p class="mt-1 text-xs text-rose-600">{{ $message }}</p>
@@ -569,7 +569,7 @@
                         name="nomor_wa"
                         value="{{ $galatProfilAdmin ? old('nomor_wa') : ($adminAktif?->nomor_wa ?? '') }}"
                         placeholder="08xxxxxxxxxx"
-                        class="w-full rounded-lg px-3 py-2 text-xs sm:text-sm border border-charcoal/15 bg-ivory/60 focus:border-sage focus:bg-white focus:outline-none"
+                        class="w-full rounded-xl px-3.5 py-2.5 text-sm sm:rounded-lg sm:px-3 sm:py-1.5 sm:text-xs border border-charcoal/15 bg-ivory/60 focus:border-sage focus:bg-white focus:outline-none"
                     >
                     @error('nomor_wa', 'profilAdmin')
                         <p class="mt-1 text-xs text-rose-600">{{ $message }}</p>
@@ -580,15 +580,24 @@
                     <button
                         type="button"
                         @click="modalProfilAdminTerbuka = false"
-                        class="rounded-lg border border-charcoal/20 bg-charcoal/[0.06] px-4 py-2 text-xs sm:text-sm font-semibold text-charcoal/85 hover:bg-charcoal/[0.11] transition cursor-pointer"
+                        class="inline-flex items-center justify-center gap-1.5 rounded-xl px-4 py-2 text-sm sm:rounded-lg sm:px-3 sm:py-1.5 sm:text-xs border border-charcoal/20 bg-charcoal/[0.06] font-semibold text-charcoal/85 hover:bg-charcoal/[0.11] transition cursor-pointer"
                     >
-                        Batal
+                        <svg class="h-4 w-4 sm:h-3.5 sm:w-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M18 6 6 18" />
+                            <path d="m6 6 12 12" />
+                        </svg>
+                        <span>Batal</span>
                     </button>
                     <button
                         type="submit"
-                        class="rounded-lg bg-sage px-4 py-2 text-xs sm:text-sm font-semibold text-white hover:bg-[#3b5047] transition cursor-pointer"
+                        class="inline-flex items-center justify-center gap-1.5 rounded-xl px-4 py-2 text-sm sm:rounded-lg sm:px-3.5 sm:py-1.5 sm:text-xs bg-sage font-semibold text-white hover:bg-[#3b5047] transition cursor-pointer"
                     >
-                        Simpan Profil
+                        <svg class="h-4 w-4 sm:h-3.5 sm:w-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z" />
+                            <path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7" />
+                            <path d="M7 3v4a1 1 0 0 0 1 1h7" />
+                        </svg>
+                        <span>Simpan Profil</span>
                     </button>
                 </div>
             </form>
@@ -614,7 +623,7 @@
                         name="sandi_saat_ini"
                         required
                         autocomplete="current-password"
-                        class="w-full rounded-lg px-3 py-2 text-xs sm:text-sm border border-charcoal/15 bg-ivory/60 focus:border-sage focus:bg-white focus:outline-none"
+                        class="w-full rounded-xl px-3.5 py-2.5 text-sm sm:rounded-lg sm:px-3 sm:py-1.5 sm:text-xs border border-charcoal/15 bg-ivory/60 focus:border-sage focus:bg-white focus:outline-none"
                     >
                     @error('sandi_saat_ini', 'sandiAdmin')
                         <p class="mt-1 text-xs text-rose-600">{{ $message }}</p>
@@ -630,7 +639,7 @@
                         required
                         minlength="8"
                         autocomplete="new-password"
-                        class="w-full rounded-lg px-3 py-2 text-xs sm:text-sm border border-charcoal/15 bg-ivory/60 focus:border-sage focus:bg-white focus:outline-none"
+                        class="w-full rounded-xl px-3.5 py-2.5 text-sm sm:rounded-lg sm:px-3 sm:py-1.5 sm:text-xs border border-charcoal/15 bg-ivory/60 focus:border-sage focus:bg-white focus:outline-none"
                     >
                     @error('sandi_baru', 'sandiAdmin')
                         <p class="mt-1 text-xs text-rose-600">{{ $message }}</p>
@@ -646,7 +655,7 @@
                         required
                         minlength="8"
                         autocomplete="new-password"
-                        class="w-full rounded-lg px-3 py-2 text-xs sm:text-sm border border-charcoal/15 bg-ivory/60 focus:border-sage focus:bg-white focus:outline-none"
+                        class="w-full rounded-xl px-3.5 py-2.5 text-sm sm:rounded-lg sm:px-3 sm:py-1.5 sm:text-xs border border-charcoal/15 bg-ivory/60 focus:border-sage focus:bg-white focus:outline-none"
                     >
                 </div>
 
@@ -654,15 +663,24 @@
                     <button
                         type="button"
                         @click="modalProfilAdminTerbuka = false"
-                        class="rounded-lg border border-charcoal/20 bg-charcoal/[0.06] px-4 py-2 text-xs sm:text-sm font-semibold text-charcoal/85 hover:bg-charcoal/[0.11] transition cursor-pointer"
+                        class="inline-flex items-center justify-center gap-1.5 rounded-xl px-4 py-2 text-sm sm:rounded-lg sm:px-3 sm:py-1.5 sm:text-xs border border-charcoal/20 bg-charcoal/[0.06] font-semibold text-charcoal/85 hover:bg-charcoal/[0.11] transition cursor-pointer"
                     >
-                        Batal
+                        <svg class="h-4 w-4 sm:h-3.5 sm:w-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M18 6 6 18" />
+                            <path d="m6 6 12 12" />
+                        </svg>
+                        <span>Batal</span>
                     </button>
                     <button
                         type="submit"
-                        class="rounded-lg bg-sage px-4 py-2 text-xs sm:text-sm font-semibold text-white hover:bg-[#3b5047] transition cursor-pointer"
+                        class="inline-flex items-center justify-center gap-1.5 rounded-xl px-4 py-2 text-sm sm:rounded-lg sm:px-3.5 sm:py-1.5 sm:text-xs bg-sage font-semibold text-white hover:bg-[#3b5047] transition cursor-pointer"
                     >
-                        Perbarui Sandi
+                        <svg class="h-4 w-4 sm:h-3.5 sm:w-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z" />
+                            <path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7" />
+                            <path d="M7 3v4a1 1 0 0 0 1 1h7" />
+                        </svg>
+                        <span>Perbarui Sandi</span>
                     </button>
                 </div>
             </form>

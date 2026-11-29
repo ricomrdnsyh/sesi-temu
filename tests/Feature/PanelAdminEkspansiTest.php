@@ -1518,4 +1518,357 @@ class PanelAdminEkspansiTest extends TestCase
             ->assertSee('UPDATE25')
             ->assertDontSee('INV-OPS-ADMIN-777');
     }
+
+    public function test_hapus_transaksi_qris_pengaturan_dan_impersonate_client(): void
+    {
+        Storage::fake('public');
+
+        $admin = Pengguna::create([
+            'nama' => 'Admin Impersonator',
+            'email' => 'admin.imp@sesitemu.id',
+            'kata_sandi' => Hash::make('rahasia123'),
+            'peran' => 'admin',
+        ]);
+        $adminLain = Pengguna::create([
+            'nama' => 'Admin Kedua',
+            'email' => 'admin2.imp@sesitemu.id',
+            'kata_sandi' => Hash::make('rahasia123'),
+            'peran' => 'admin',
+        ]);
+        $client = Pengguna::create([
+            'nama' => 'Client Uji Fitur',
+            'email' => 'client.uji@sesitemu.id',
+            'nomor_wa' => '081234567890',
+            'kata_sandi' => Hash::make('rahasia123'),
+            'peran' => 'client',
+        ]);
+
+        $tema = $this->buatTemaContoh();
+        $undangan = Undangan::create([
+            'pengguna_id' => $client->id,
+            'tema_id' => $tema->id,
+            'slug' => 'uji-fitur-baru',
+            'nama_panggilan_pria' => 'Bima',
+            'nama_lengkap_pria' => 'Bima Putra',
+            'nama_panggilan_wanita' => 'Laras',
+            'nama_lengkap_wanita' => 'Laras Putri',
+            'status_publikasi' => false,
+        ]);
+
+        // 1. Hapus transaksi belum lunas/ditolak menghapus baris & berkas bukti, transaksi lunas ditolak dihapus
+        Storage::disk('public')->put('bukti-bayar/uji-hapus.png', 'dummy');
+        $trxDitolak = Transaksi::create([
+            'kode_invoice' => 'INV-HAPUS-001',
+            'undangan_id' => $undangan->id,
+            'pengguna_id' => $client->id,
+            'tema_id' => $tema->id,
+            'paket' => 'mandiri',
+            'harga_tema' => 129000,
+            'biaya_jasa' => 0,
+            'potongan_promo' => 0,
+            'total_bayar' => 129000,
+            'status' => 'ditolak',
+            'bukti_pembayaran' => 'bukti-bayar/uji-hapus.png',
+        ]);
+        $trxLunas = Transaksi::create([
+            'kode_invoice' => 'INV-LUNAS-999',
+            'undangan_id' => $undangan->id,
+            'pengguna_id' => $client->id,
+            'tema_id' => $tema->id,
+            'paket' => 'mandiri',
+            'harga_tema' => 129000,
+            'biaya_jasa' => 0,
+            'potongan_promo' => 0,
+            'total_bayar' => 129000,
+            'status' => 'lunas',
+        ]);
+
+        $this->actingAs($admin)
+            ->delete("/admin/transaksi/{$trxDitolak->id}")
+            ->assertRedirect()
+            ->assertSessionHas('sukses');
+        $this->assertDatabaseMissing('transaksi', ['id' => $trxDitolak->id]);
+        Storage::disk('public')->assertMissing('bukti-bayar/uji-hapus.png');
+
+        $this->actingAs($admin)
+            ->delete("/admin/transaksi/{$trxLunas->id}")
+            ->assertRedirect()
+            ->assertSessionHas('error');
+        $this->assertDatabaseHas('transaksi', ['id' => $trxLunas->id]);
+
+        // 2. Unggah QRIS di Pengaturan tampil di halaman bayar client & bisa dihapus
+        $fileQris = UploadedFile::fake()->image('qris-resmi.png', 300, 300);
+        $this->actingAs($admin)
+            ->put('/admin/pengaturan', [
+                'nomor_wa_admin' => '6281234567890',
+                'masa_aktif_bulan' => 6,
+                'biaya_terima_beres' => 50000,
+                'nama_bank_pembayaran' => 'BCA',
+                'nomor_rekening_pembayaran' => '1234567890',
+                'atas_nama_rekening' => 'SesiTemu',
+                'catatan_pembayaran' => 'Transfer sesuai nominal.',
+                'qris_pembayaran' => $fileQris,
+            ])
+            ->assertRedirect()
+            ->assertSessionHas('sukses');
+
+        $pathQris = PengaturanSesiTemu::ambil('qris_pembayaran');
+        $this->assertNotSame('', $pathQris);
+        Storage::disk('public')->assertExists($pathQris);
+        $this->assertNotNull(PengaturanSesiTemu::infoRekening()['qris_url']);
+
+        $this->actingAs($client)
+            ->get("/dashboard/undangan/{$undangan->id}/kelola")
+            ->assertOk()
+            ->assertSee('Atau Scan QRIS Resmi')
+            ->assertSee($pathQris);
+
+        $this->actingAs($admin)
+            ->put('/admin/pengaturan', [
+                'nomor_wa_admin' => '6281234567890',
+                'masa_aktif_bulan' => 6,
+                'biaya_terima_beres' => 50000,
+                'nama_bank_pembayaran' => 'BCA',
+                'nomor_rekening_pembayaran' => '1234567890',
+                'atas_nama_rekening' => 'SesiTemu',
+                'catatan_pembayaran' => 'Transfer sesuai nominal.',
+                'hapus_qris' => 1,
+            ])
+            ->assertRedirect()
+            ->assertSessionHas('sukses');
+
+        $this->assertSame('', PengaturanSesiTemu::ambil('qris_pembayaran'));
+        Storage::disk('public')->assertMissing($pathQris);
+
+        // 3. Impersonate client: tolak sesama admin, izinkan client + banner kembali, lalu kembali ke admin
+        $this->actingAs($admin)
+            ->post("/admin/pengguna/{$adminLain->id}/impersonate")
+            ->assertRedirect()
+            ->assertSessionHas('error');
+        $this->assertSame($admin->id, auth()->id());
+
+        $this->actingAs($admin)
+            ->post("/admin/pengguna/{$client->id}/impersonate")
+            ->assertRedirect('/dashboard')
+            ->assertSessionHas('admin_impersonator_id', $admin->id);
+        $this->assertSame($client->id, auth()->id());
+
+        $this->get('/dashboard')
+            ->assertOk()
+            ->assertSee('Mode Admin')
+            ->assertSee('Kembali ke Admin')
+            ->assertSee($client->nama);
+
+        $this->post('/kembali-ke-admin')
+            ->assertRedirect('/admin/pengguna')
+            ->assertSessionHas('sukses')
+            ->assertSessionMissing('admin_impersonator_id');
+        $this->assertSame($admin->id, auth()->id());
+    }
+
+    public function test_proteksi_hapus_musik_dan_promo_terpakai_serta_log_reset_sandi(): void
+    {
+        Storage::fake('public');
+
+        $admin = Pengguna::create([
+            'nama' => 'Admin Proteksi',
+            'email' => 'admin.proteksi@sesitemu.id',
+            'kata_sandi' => Hash::make('rahasia123'),
+            'peran' => 'admin',
+        ]);
+        $client = Pengguna::create([
+            'nama' => 'Client Proteksi',
+            'email' => 'client.proteksi@sesitemu.id',
+            'kata_sandi' => Hash::make('rahasia123'),
+            'peran' => 'client',
+        ]);
+
+        $tema = $this->buatTemaContoh();
+
+        // 1. Musik yang sedang dipakai undangan tidak boleh dihapus
+        Storage::disk('public')->put('musik/dipakai.mp3', 'audio');
+        $musikDipakai = MusikLatar::create([
+            'judul' => 'Lagu Terpakai',
+            'artis' => 'SesiTemu',
+            'kategori' => 'Romantis',
+            'path_file' => 'storage/musik/dipakai.mp3',
+            'aktif' => true,
+            'urutan' => 1,
+        ]);
+
+        $undangan = Undangan::create([
+            'pengguna_id' => $client->id,
+            'tema_id' => $tema->id,
+            'slug' => 'uji-proteksi-musik',
+            'nama_panggilan_pria' => 'Aji',
+            'nama_lengkap_pria' => 'Aji Santoso',
+            'nama_panggilan_wanita' => 'Nadia',
+            'nama_lengkap_wanita' => 'Nadia Putri',
+            'musik_latar' => 'storage/musik/dipakai.mp3',
+            'status_publikasi' => true,
+            'berlaku_sampai' => now()->addMonths(3),
+        ]);
+
+        $this->actingAs($admin)
+            ->delete("/admin/musik/{$musikDipakai->id}")
+            ->assertRedirect()
+            ->assertSessionHas('error');
+        $this->assertDatabaseHas('musik_latar', ['id' => $musikDipakai->id]);
+        Storage::disk('public')->assertExists('musik/dipakai.mp3');
+
+        // Setelah tidak lagi dipakai undangan, musik bisa dihapus
+        $undangan->update(['musik_latar' => null]);
+        $this->actingAs($admin)
+            ->delete("/admin/musik/{$musikDipakai->id}")
+            ->assertRedirect()
+            ->assertSessionHas('sukses');
+        $this->assertDatabaseMissing('musik_latar', ['id' => $musikDipakai->id]);
+        Storage::disk('public')->assertMissing('musik/dipakai.mp3');
+
+        // 2. Promo yang sudah tercatat di transaksi tidak boleh dihapus
+        $promoDipakai = Promo::create([
+            'kode' => 'TERPAKAI20',
+            'nama_promo' => 'Promo Terpakai',
+            'tipe_diskon' => 'nominal',
+            'nilai_diskon' => 20000,
+            'aktif' => true,
+        ]);
+        $promoBebas = Promo::create([
+            'kode' => 'BEBAS10',
+            'nama_promo' => 'Promo Belum Dipakai',
+            'tipe_diskon' => 'nominal',
+            'nilai_diskon' => 10000,
+            'aktif' => true,
+        ]);
+
+        Transaksi::create([
+            'kode_invoice' => 'INV-PROMO-GUARD-1',
+            'undangan_id' => $undangan->id,
+            'pengguna_id' => $client->id,
+            'tema_id' => $tema->id,
+            'promo_id' => $promoDipakai->id,
+            'paket' => 'mandiri',
+            'harga_tema' => 129000,
+            'biaya_jasa' => 0,
+            'potongan_promo' => 20000,
+            'total_bayar' => 109000,
+            'status' => 'lunas',
+        ]);
+
+        $this->actingAs($admin)
+            ->delete("/admin/promo/{$promoDipakai->id}")
+            ->assertRedirect()
+            ->assertSessionHas('error');
+        $this->assertDatabaseHas('promo', ['id' => $promoDipakai->id]);
+
+        $this->actingAs($admin)
+            ->delete("/admin/promo/{$promoBebas->id}")
+            ->assertRedirect()
+            ->assertSessionHas('sukses');
+        $this->assertDatabaseMissing('promo', ['id' => $promoBebas->id]);
+
+        // 3. Reset sandi pengguna tercatat ke log aktivitas admin
+        $this->actingAs($admin)
+            ->patch("/admin/pengguna/{$client->id}/reset-sandi", [
+                'kata_sandi_baru' => 'sandibaru1234',
+            ])
+            ->assertRedirect()
+            ->assertSessionHas('sukses');
+
+        $this->assertDatabaseHas('log_aktivitas_admin', [
+            'admin_id' => $admin->id,
+            'aksi' => 'ganti_sandi',
+            'entitas' => 'pengguna',
+            'entitas_id' => $client->id,
+        ]);
+
+        // 4. Halaman undangan menampilkan modal perpanjang durasi custom
+        $this->actingAs($admin)
+            ->get('/admin/undangan')
+            ->assertOk()
+            ->assertSee('Perpanjang Masa Aktif')
+            ->assertSee('tambahan_bulan');
+    }
+
+    public function test_signed_url_kuitansi_pdf_tampil_di_pesan_wa_lunas_dan_aman_diakses_publik(): void
+    {
+        $admin = Pengguna::create([
+            'nama' => 'Admin Kuitansi',
+            'email' => 'admin.kuitansi@sesitemu.id',
+            'kata_sandi' => Hash::make('rahasia123'),
+            'peran' => 'admin',
+        ]);
+        $client = Pengguna::create([
+            'nama' => 'Client Kuitansi',
+            'email' => 'client.kuitansi@sesitemu.id',
+            'nomor_wa' => '081234567890',
+            'kata_sandi' => Hash::make('rahasia123'),
+            'peran' => 'client',
+        ]);
+
+        $tema = $this->buatTemaContoh();
+        $undangan = Undangan::create([
+            'pengguna_id' => $client->id,
+            'tema_id' => $tema->id,
+            'slug' => 'uji-kuitansi-wa',
+            'nama_panggilan_pria' => 'Fajar',
+            'nama_lengkap_pria' => 'Fajar Nugroho',
+            'nama_panggilan_wanita' => 'Siti',
+            'nama_lengkap_wanita' => 'Siti Rahma',
+            'status_publikasi' => true,
+            'berlaku_sampai' => now()->addMonths(6),
+        ]);
+
+        $trxLunas = Transaksi::create([
+            'kode_invoice' => 'INV-SIGNED-LUNAS-1',
+            'undangan_id' => $undangan->id,
+            'pengguna_id' => $client->id,
+            'tema_id' => $tema->id,
+            'paket' => 'mandiri',
+            'harga_tema' => 129000,
+            'biaya_jasa' => 0,
+            'potongan_promo' => 0,
+            'total_bayar' => 129000,
+            'status' => 'lunas',
+            'diverifikasi_oleh' => $admin->id,
+            'diverifikasi_pada' => now(),
+        ]);
+
+        $trxPending = Transaksi::create([
+            'kode_invoice' => 'INV-SIGNED-PENDING-2',
+            'undangan_id' => $undangan->id,
+            'pengguna_id' => $client->id,
+            'tema_id' => $tema->id,
+            'paket' => 'mandiri',
+            'harga_tema' => 129000,
+            'biaya_jasa' => 0,
+            'potongan_promo' => 0,
+            'total_bayar' => 129000,
+            'status' => 'menunggu_verifikasi',
+        ]);
+
+        $urlKuitansi = $trxLunas->urlKuitansiPublik();
+        $this->assertNotNull($urlKuitansi);
+        $this->assertNull($trxPending->urlKuitansiPublik());
+
+        // Tanpa signature ditolak (403)
+        $this->get("/kuitansi/{$trxLunas->id}")->assertForbidden();
+
+        // Signed URL untuk transaksi belum lunas tidak tersedia (404)
+        $urlPendingSigned = \Illuminate\Support\Facades\URL::signedRoute('transaksi.kuitansi-publik', ['transaksi' => $trxPending->id]);
+        $this->get($urlPendingSigned)->assertNotFound();
+
+        // Signed URL transaksi lunas bisa dibuka tamu tanpa login & mengembalikan PDF valid
+        $resPdf = $this->get($urlKuitansi);
+        $resPdf->assertOk()->assertHeader('Content-Type', 'application/pdf');
+        $this->assertStringStartsWith('%PDF-1.4', (string) $resPdf->getContent());
+        $this->assertStringContainsString('INV-SIGNED-LUNAS-1', (string) $resPdf->getContent());
+
+        // Halaman admin transaksi menyertakan link Kuitansi PDF pada pesan WA transaksi lunas
+        $this->actingAs($admin)
+            ->get('/admin/transaksi')
+            ->assertOk()
+            ->assertSee('Kuitansi PDF:')
+            ->assertSee(rawurlencode($urlKuitansi), false);
+    }
 }

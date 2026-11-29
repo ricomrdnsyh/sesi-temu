@@ -48,6 +48,16 @@
         },
         storeUrl: '',
         updateBaseUrl: '',
+        pickerTanggalTerbuka: false,
+        pickerTanggalDiAtas: false,
+        modePilihBulan: false,
+        kalenderTahun: new Date().getFullYear(),
+        kalenderBulan: new Date().getMonth(),
+        namaBulanKalender: [
+            'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
+            'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember',
+        ],
+        namaHariKalender: ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'],
         init() {
             const el = document.getElementById('promo-modal-init');
             if (el) {
@@ -72,6 +82,7 @@
         bukaModalTambahPromo() {
             this.modeEdit = false;
             this.editId = null;
+            this.tutupPickerTanggal();
             this.form = {
                 kode: '',
                 nama_promo: '',
@@ -86,6 +97,7 @@
         bukaModalEditPromo(promo) {
             this.modeEdit = true;
             this.editId = promo.id;
+            this.tutupPickerTanggal();
             this.form = {
                 kode: promo.kode || '',
                 nama_promo: promo.nama_promo || '',
@@ -98,7 +110,92 @@
             this.modalPromoTerbuka = true;
         },
         tutupModalPromo() {
+            this.tutupPickerTanggal();
             this.modalPromoTerbuka = false;
+        },
+        togglePickerTanggal() {
+            if (this.pickerTanggalTerbuka) {
+                this.tutupPickerTanggal();
+                return;
+            }
+            const cocok = (this.form.berlaku_sampai || '').match(/^(\d{4})-(\d{2})-(\d{2})$/);
+            if (cocok) {
+                this.kalenderTahun = Number(cocok[1]);
+                this.kalenderBulan = Number(cocok[2]) - 1;
+            } else {
+                const kini = new Date();
+                this.kalenderTahun = kini.getFullYear();
+                this.kalenderBulan = kini.getMonth();
+            }
+            const rect = this.$refs.promoTanggalTrigger?.getBoundingClientRect();
+            this.pickerTanggalDiAtas = Boolean(rect && (window.innerHeight - rect.bottom) < 330 && rect.top > 330);
+            this.modePilihBulan = false;
+            this.pickerTanggalTerbuka = true;
+        },
+        tutupPickerTanggal() {
+            this.pickerTanggalTerbuka = false;
+            this.modePilihBulan = false;
+        },
+        geserBulanKalender(arah) {
+            let bulan = this.kalenderBulan + arah;
+            let tahun = this.kalenderTahun;
+            if (bulan < 0) {
+                bulan = 11;
+                tahun--;
+            } else if (bulan > 11) {
+                bulan = 0;
+                tahun++;
+            }
+            this.kalenderBulan = bulan;
+            this.kalenderTahun = tahun;
+        },
+        labelTanggalBerlaku() {
+            const cocok = (this.form.berlaku_sampai || '').match(/^(\d{4})-(\d{2})-(\d{2})$/);
+            if (!cocok) return 'Pilih tanggal batas berlaku (opsional)...';
+            const tgl = new Date(Number(cocok[1]), Number(cocok[2]) - 1, Number(cocok[3]));
+            if (Number.isNaN(tgl.getTime())) return this.form.berlaku_sampai;
+            return `${this.namaHariKalender[tgl.getDay()]}, ${Number(cocok[3])} ${this.namaBulanKalender[tgl.getMonth()]} ${cocok[1]}`;
+        },
+        daftarSelKalender() {
+            const tahun = this.kalenderTahun;
+            const bulan = this.kalenderBulan;
+            const hariPertama = new Date(tahun, bulan, 1).getDay();
+            const jumlahHari = new Date(tahun, bulan + 1, 0).getDate();
+            const jumlahHariLalu = new Date(tahun, bulan, 0).getDate();
+            const kini = new Date();
+            const isoHariIni = `${kini.getFullYear()}-${String(kini.getMonth() + 1).padStart(2, '0')}-${String(kini.getDate()).padStart(2, '0')}`;
+            const isoTerpilih = this.form.berlaku_sampai || '';
+
+            const formatIso = (y, m, d) => {
+                const dt = new Date(y, m, d);
+                return `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
+            };
+
+            const sel = [];
+            for (let i = hariPertama - 1; i >= 0; i--) {
+                const angka = jumlahHariLalu - i;
+                const iso = formatIso(tahun, bulan - 1, angka);
+                sel.push({ kunci: `p-${iso}`, angka, iso, bulanAktif: false, hariIni: iso === isoHariIni, terpilih: iso === isoTerpilih });
+            }
+            for (let d = 1; d <= jumlahHari; d++) {
+                const iso = formatIso(tahun, bulan, d);
+                sel.push({ kunci: `c-${iso}`, angka: d, iso, bulanAktif: true, hariIni: iso === isoHariIni, terpilih: iso === isoTerpilih });
+            }
+            const sisa = (7 - (sel.length % 7)) % 7;
+            for (let n = 1; n <= sisa; n++) {
+                const iso = formatIso(tahun, bulan + 1, n);
+                sel.push({ kunci: `n-${iso}`, angka: n, iso, bulanAktif: false, hariIni: iso === isoHariIni, terpilih: iso === isoTerpilih });
+            }
+            return sel;
+        },
+        pilihTanggalKalender(iso) {
+            this.form.berlaku_sampai = iso;
+            this.tutupPickerTanggal();
+        },
+        pilihHariIniPromo() {
+            const kini = new Date();
+            const iso = `${kini.getFullYear()}-${String(kini.getMonth() + 1).padStart(2, '0')}-${String(kini.getDate()).padStart(2, '0')}`;
+            this.pilihTanggalKalender(iso);
         },
         actionForm() {
             return this.modeEdit && this.editId
@@ -106,7 +203,7 @@
                 : this.storeUrl;
         },
     }"
-    @keydown.escape.window="if (!window.Swal?.isVisible()) tutupModalPromo()"
+    @keydown.escape.window="if (!window.Swal?.isVisible()) { if (pickerTanggalTerbuka) { tutupPickerTanggal(); } else { tutupModalPromo(); } }"
     class="min-w-0 max-w-full space-y-6"
 >
     <script type="application/json" id="promo-modal-init">{!! json_encode($promoInit, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_AMP | JSON_HEX_QUOT) !!}</script>
@@ -300,7 +397,7 @@
                             x-model="form.kode"
                             required
                             placeholder="Contoh: NIKAHBERKAH"
-                            class="w-full rounded-lg px-3 py-2 text-xs sm:text-sm border border-charcoal/15 bg-ivory/60 uppercase font-mono focus:border-sage focus:bg-white focus:outline-none"
+                            class="w-full rounded-xl px-3.5 py-2.5 text-sm sm:rounded-lg sm:px-3 sm:py-1.5 sm:text-xs border border-charcoal/15 bg-ivory/60 uppercase font-mono focus:border-sage focus:bg-white focus:outline-none"
                         >
                         @error('kode')
                             <p class="mt-1 text-xs text-rose-600">{{ $message }}</p>
@@ -316,7 +413,7 @@
                             x-model="form.nama_promo"
                             required
                             placeholder="Contoh: Promo Akhir Tahun"
-                            class="w-full rounded-lg px-3 py-2 text-xs sm:text-sm border border-charcoal/15 bg-ivory/60 focus:border-sage focus:bg-white focus:outline-none"
+                            class="w-full rounded-xl px-3.5 py-2.5 text-sm sm:rounded-lg sm:px-3 sm:py-1.5 sm:text-xs border border-charcoal/15 bg-ivory/60 focus:border-sage focus:bg-white focus:outline-none"
                         >
                         @error('nama_promo')
                             <p class="mt-1 text-xs text-rose-600">{{ $message }}</p>
@@ -331,7 +428,7 @@
                             id="promo_tipe_diskon"
                             name="tipe_diskon"
                             x-model="form.tipe_diskon"
-                            class="w-full rounded-lg px-3 py-2 text-xs sm:text-sm border border-charcoal/15 bg-ivory/60 focus:border-sage focus:bg-white focus:outline-none"
+                            class="w-full rounded-xl px-3.5 py-2.5 text-sm sm:rounded-lg sm:px-3 sm:py-1.5 sm:text-xs border border-charcoal/15 bg-ivory/60 focus:border-sage focus:bg-white focus:outline-none"
                         >
                             <option value="nominal">Nominal (Rp)</option>
                             <option value="persen">Persentase (%)</option>
@@ -355,7 +452,7 @@
                             :max="form.tipe_diskon === 'persen' ? 100 : null"
                             required
                             :placeholder="form.tipe_diskon === 'persen' ? 'Contoh: 20' : 'Contoh: 15000'"
-                            class="w-full rounded-lg px-3 py-2 text-xs sm:text-sm border border-charcoal/15 bg-ivory/60 focus:border-sage focus:bg-white focus:outline-none"
+                            class="w-full rounded-xl px-3.5 py-2.5 text-sm sm:rounded-lg sm:px-3 sm:py-1.5 sm:text-xs border border-charcoal/15 bg-ivory/60 focus:border-sage focus:bg-white focus:outline-none"
                         >
                         @error('nilai_diskon')
                             <p class="mt-1 text-xs text-rose-600">{{ $message }}</p>
@@ -374,7 +471,7 @@
                             min="1000"
                             :disabled="form.tipe_diskon !== 'persen'"
                             placeholder="Opsional"
-                            class="w-full rounded-lg px-3 py-2 text-xs sm:text-sm border border-charcoal/15 bg-ivory/60 focus:border-sage focus:bg-white focus:outline-none disabled:opacity-50 disabled:cursor-not-allowed"
+                            class="w-full rounded-xl px-3.5 py-2.5 text-sm sm:rounded-lg sm:px-3 sm:py-1.5 sm:text-xs border border-charcoal/15 bg-ivory/60 focus:border-sage focus:bg-white focus:outline-none disabled:opacity-50 disabled:cursor-not-allowed"
                         >
                         @error('maksimal_diskon')
                             <p class="mt-1 text-xs text-rose-600">{{ $message }}</p>
@@ -390,7 +487,7 @@
                             x-model="form.kuota"
                             min="1"
                             placeholder="Kosong = Tanpa batas"
-                            class="w-full rounded-lg px-3 py-2 text-xs sm:text-sm border border-charcoal/15 bg-ivory/60 focus:border-sage focus:bg-white focus:outline-none"
+                            class="w-full rounded-xl px-3.5 py-2.5 text-sm sm:rounded-lg sm:px-3 sm:py-1.5 sm:text-xs border border-charcoal/15 bg-ivory/60 focus:border-sage focus:bg-white focus:outline-none"
                         >
                         @error('kuota')
                             <p class="mt-1 text-xs text-rose-600">{{ $message }}</p>
@@ -398,15 +495,133 @@
                     </div>
                 </div>
 
-                <div>
+                {{-- Berlaku Sampai: 1 Kotak + Kalender Kustom Tema Select2 SesiTemu --}}
+                <div
+                    class="relative"
+                    @click.outside="tutupPickerTanggal()"
+                >
                     <label for="promo_berlaku_sampai" class="block text-xs font-semibold text-charcoal/80 mb-1">Berlaku Sampai (Opsional)</label>
-                    <input
+                    <input type="hidden" name="berlaku_sampai" :value="form.berlaku_sampai">
+                    <button
                         id="promo_berlaku_sampai"
-                        type="date"
-                        name="berlaku_sampai"
-                        x-model="form.berlaku_sampai"
-                        class="w-full rounded-lg px-3 py-2 text-xs sm:text-sm border border-charcoal/15 bg-ivory/60 focus:border-sage focus:bg-white focus:outline-none"
+                        type="button"
+                        x-ref="promoTanggalTrigger"
+                        @click="togglePickerTanggal()"
+                        :class="pickerTanggalTerbuka ? 'border-champagne bg-white ring-[3px] ring-champagne/15' : 'border-charcoal/15 bg-ivory/60 hover:border-champagne/60'"
+                        class="w-full rounded-xl px-3.5 py-2.5 text-sm sm:rounded-lg sm:px-3 sm:py-1.5 sm:text-xs border flex items-center justify-between gap-2 text-left transition cursor-pointer focus:outline-none"
                     >
+                        <span class="flex items-center gap-2 min-w-0">
+                            <svg class="h-4 w-4 sm:h-3.5 sm:w-3.5 text-sage/80 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <rect width="18" height="18" x="3" y="4" rx="2" ry="2"/>
+                                <line x1="16" x2="16" y1="2" y2="6"/>
+                                <line x1="8" x2="8" y1="2" y2="6"/>
+                                <line x1="3" x2="21" y1="10" y2="10"/>
+                            </svg>
+                            <span
+                                class="truncate"
+                                :class="form.berlaku_sampai ? 'font-medium text-charcoal' : 'text-charcoal/45'"
+                                x-text="labelTanggalBerlaku()"
+                            >Pilih tanggal batas berlaku (opsional)...</span>
+                        </span>
+                        <svg
+                            :class="pickerTanggalTerbuka ? 'rotate-180 text-champagne' : 'text-charcoal/50'"
+                            class="h-3.5 w-3.5 shrink-0 transition-transform duration-150"
+                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"
+                        >
+                            <path d="m6 9 6 6 6-6"/>
+                        </svg>
+                    </button>
+
+                    {{-- Popover Kalender SesiTemu --}}
+                    <div
+                        x-show="pickerTanggalTerbuka"
+                        x-cloak
+                        x-transition.opacity.duration.150ms
+                        :class="pickerTanggalDiAtas ? 'bottom-full mb-1.5' : 'top-full mt-1.5'"
+                        class="absolute left-0 z-40 w-full sm:w-80 rounded-xl border border-champagne/35 bg-white shadow-[0_14px_32px_-8px_rgba(31,41,55,0.18),0_4px_10px_-4px_rgba(31,41,55,0.08)] overflow-hidden"
+                    >
+                        <div class="flex items-center justify-between gap-2 bg-ivory px-3 py-2 border-b border-champagne/20">
+                            <button
+                                type="button"
+                                @click="modePilihBulan ? (kalenderTahun--) : geserBulanKalender(-1)"
+                                class="inline-flex h-7 w-7 items-center justify-center rounded-lg text-charcoal/70 hover:bg-champagne/15 hover:text-charcoal transition cursor-pointer"
+                                title="Sebelumnya"
+                            >
+                                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+                            </button>
+
+                            <button
+                                type="button"
+                                @click="modePilihBulan = !modePilihBulan"
+                                class="inline-flex items-center gap-1 rounded-lg px-2.5 py-1 text-xs font-bold text-charcoal hover:bg-champagne/15 transition cursor-pointer"
+                            >
+                                <span x-text="modePilihBulan ? kalenderTahun : (namaBulanKalender[kalenderBulan] + ' ' + kalenderTahun)"></span>
+                                <svg :class="modePilihBulan ? 'rotate-180 text-champagne' : 'text-charcoal/45'" class="h-3 w-3 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                            </button>
+
+                            <button
+                                type="button"
+                                @click="modePilihBulan ? (kalenderTahun++) : geserBulanKalender(1)"
+                                class="inline-flex h-7 w-7 items-center justify-center rounded-lg text-charcoal/70 hover:bg-champagne/15 hover:text-charcoal transition cursor-pointer"
+                                title="Berikutnya"
+                            >
+                                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+                            </button>
+                        </div>
+
+                        {{-- Mode Pilih Cepat Bulan --}}
+                        <div x-show="modePilihBulan" x-cloak class="p-2.5 grid grid-cols-3 gap-1.5">
+                            <template x-for="(namaBln, idxBln) in namaBulanKalender" :key="idxBln">
+                                <button
+                                    type="button"
+                                    @click="kalenderBulan = idxBln; modePilihBulan = false"
+                                    :class="kalenderBulan === idxBln ? 'bg-sage text-white font-semibold' : 'text-charcoal/80 hover:bg-champagne/15'"
+                                    class="rounded-lg py-2 text-xs transition cursor-pointer"
+                                    x-text="namaBln.slice(0, 3)"
+                                ></button>
+                            </template>
+                        </div>
+
+                        {{-- Grid Hari Kalender --}}
+                        <div x-show="!modePilihBulan" class="p-2.5">
+                            <div class="grid grid-cols-7 gap-1 mb-1 text-center">
+                                @foreach (['Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab'] as $hariSingkat)
+                                    <span class="text-[10px] font-semibold uppercase tracking-wider text-charcoal/45 py-1">{{ $hariSingkat }}</span>
+                                @endforeach
+                            </div>
+                            <div class="grid grid-cols-7 gap-1">
+                                <template x-for="sel in daftarSelKalender()" :key="sel.kunci">
+                                    <button
+                                        type="button"
+                                        @click="pilihTanggalKalender(sel.iso)"
+                                        :class="sel.terpilih
+                                            ? 'bg-sage text-white font-semibold shadow-xs'
+                                            : (sel.hariIni
+                                                ? 'bg-ivory text-sage font-semibold ring-1 ring-champagne/70 hover:bg-champagne/15'
+                                                : (sel.bulanAktif
+                                                    ? 'text-charcoal hover:bg-champagne/15'
+                                                    : 'text-charcoal/30 hover:bg-ivory'))"
+                                        class="h-8 w-full rounded-lg text-xs tabular-nums transition cursor-pointer"
+                                        x-text="sel.angka"
+                                    ></button>
+                                </template>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center justify-between bg-ivory/70 px-3 py-2 border-t border-champagne/15 text-[11px]">
+                            <button
+                                type="button"
+                                @click="pilihHariIniPromo()"
+                                class="font-semibold text-sage hover:underline cursor-pointer"
+                            >Hari Ini</button>
+                            <button
+                                type="button"
+                                x-show="form.berlaku_sampai"
+                                @click="form.berlaku_sampai = ''; tutupPickerTanggal()"
+                                class="font-medium text-charcoal/55 hover:text-rose-600 transition cursor-pointer"
+                            >Hapus</button>
+                        </div>
+                    </div>
                     @error('berlaku_sampai')
                         <p class="mt-1 text-xs text-rose-600">{{ $message }}</p>
                     @enderror
@@ -416,14 +631,23 @@
                     <button
                         type="button"
                         @click="tutupModalPromo()"
-                        class="rounded-lg border border-charcoal/20 bg-charcoal/[0.06] px-4 py-2 text-xs sm:text-sm font-semibold text-charcoal/85 hover:bg-charcoal/[0.11] hover:border-charcoal/30 active:scale-[0.98] transition cursor-pointer"
+                        class="inline-flex items-center justify-center gap-1.5 rounded-xl px-4 py-2 text-sm sm:rounded-lg sm:px-3 sm:py-1.5 sm:text-xs border border-charcoal/20 bg-charcoal/[0.06] font-semibold text-charcoal/85 hover:bg-charcoal/[0.11] hover:border-charcoal/30 active:scale-[0.98] transition cursor-pointer"
                     >
-                        Batal
+                        <svg class="h-4 w-4 sm:h-3.5 sm:w-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M18 6 6 18" />
+                            <path d="m6 6 12 12" />
+                        </svg>
+                        <span>Batal</span>
                     </button>
                     <button
                         type="submit"
-                        class="inline-flex items-center justify-center gap-1.5 rounded-lg bg-sage px-4 py-2 text-xs sm:text-sm font-semibold text-white hover:bg-[#3b5047] active:scale-[0.98] transition cursor-pointer"
+                        class="inline-flex items-center justify-center gap-1.5 rounded-xl px-4 py-2 text-sm sm:rounded-lg sm:px-3.5 sm:py-1.5 sm:text-xs bg-sage font-semibold text-white hover:bg-[#3b5047] active:scale-[0.98] transition cursor-pointer"
                     >
+                        <svg class="h-4 w-4 sm:h-3.5 sm:w-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z" />
+                            <path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7" />
+                            <path d="M7 3v4a1 1 0 0 0 1 1h7" />
+                        </svg>
                         <span x-text="modeEdit ? 'Simpan Perubahan' : 'Simpan Kode Promo'"></span>
                     </button>
                 </div>

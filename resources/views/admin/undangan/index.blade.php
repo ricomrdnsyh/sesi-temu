@@ -18,11 +18,27 @@
 <div
     x-data="{
         modalBuatTerbuka: {{ $adaGalatBuatUndangan ? 'true' : 'false' }},
+        modalPerpanjangTerbuka: false,
+        perpanjangUrl: '',
+        perpanjangPasangan: '',
+        perpanjangSlug: '',
+        perpanjangMasaSaatIni: '',
+        perpanjangBulan: {{ $durasiBulanAktif }},
+        presetDurasiBulan: [1, 3, 6, 12],
         menuTerbuka: false,
         menuAksi: null,
         menuGaya: '',
         init() {
             this.$el.addEventListener('click', (event) => {
+                const tombolPerpanjang = event.target.closest('[data-buka-modal-perpanjang]');
+                if (tombolPerpanjang) {
+                    event.preventDefault();
+                    event.stopPropagation();
+                    const payload = JSON.parse(tombolPerpanjang.dataset.aksi || '{}');
+                    this.bukaModalPerpanjang(payload);
+                    return;
+                }
+
                 const tombol = event.target.closest('[data-buka-menu-undangan]');
                 if (!tombol) {
                     return;
@@ -41,7 +57,7 @@
                 const ruangBawah = window.innerHeight - rect.bottom;
                 const kiri = Math.max(12, Math.min(rect.left, window.innerWidth - lebarMenu - 12));
 
-                if (ruangBawah < 220 && rect.top > 220) {
+                if (ruangBawah < 260 && rect.top > 260) {
                     const bawah = window.innerHeight - rect.top + 4;
                     this.menuGaya = `left: ${kiri}px; bottom: ${bawah}px;`;
                 } else {
@@ -56,8 +72,45 @@
         tutupMenuAksi() {
             this.menuTerbuka = false;
         },
+        bukaModalPerpanjang(aksi) {
+            this.tutupMenuAksi();
+            this.perpanjangUrl = aksi.url_perpanjang || '#';
+            this.perpanjangPasangan = aksi.pasangan || '';
+            this.perpanjangSlug = aksi.slug || '';
+            this.perpanjangMasaSaatIni = aksi.masa_aktif_label || '';
+            this.perpanjangBulan = {{ $durasiBulanAktif }};
+            this.modalPerpanjangTerbuka = true;
+        },
+        async salinPesanWa() {
+            const teks = this.menuAksi?.pesan_wa || '';
+            this.tutupMenuAksi();
+            if (!teks) return;
+            try {
+                if (navigator.clipboard?.writeText) {
+                    await navigator.clipboard.writeText(teks);
+                } else {
+                    const area = document.createElement('textarea');
+                    area.value = teks;
+                    area.style.position = 'fixed';
+                    area.style.opacity = '0';
+                    document.body.appendChild(area);
+                    area.select();
+                    document.execCommand('copy');
+                    document.body.removeChild(area);
+                }
+                window.Swal?.fire({
+                    toast: true,
+                    position: 'top-end',
+                    icon: 'success',
+                    title: 'Pesan WA disalin',
+                    showConfirmButton: false,
+                    timer: 1800,
+                    timerProgressBar: true,
+                });
+            } catch {}
+        },
     }"
-    @keydown.escape.window="if (!window.Swal?.isVisible()) { modalBuatTerbuka = false; tutupMenuAksi(); }"
+    @keydown.escape.window="if (!window.Swal?.isVisible()) { modalBuatTerbuka = false; modalPerpanjangTerbuka = false; tutupMenuAksi(); }"
     @scroll.window.passive="tutupMenuAksi()"
     @resize.window="tutupMenuAksi()"
     @click.window="if (menuTerbuka && !$event.target.closest('[data-menu-aksi-undangan]') && !$event.target.closest('[data-buka-menu-undangan]')) tutupMenuAksi()"
@@ -127,32 +180,78 @@
                     $waClientUnd = \App\Models\Pengguna::normalisasiNomorWa($undangan->pengguna?->nomor_wa);
                     $namaClientUnd = $undangan->pengguna?->nama ?? 'Kak';
                     $pasanganUnd = trim($undangan->nama_panggilan_pria.' & '.$undangan->nama_panggilan_wanita);
-                    $jamWaUnd = (int) now()->format('H');
-                    $sapaanWaUnd = match (true) {
-                        $jamWaUnd >= 4 && $jamWaUnd < 11 => 'pagi',
-                        $jamWaUnd >= 11 && $jamWaUnd < 15 => 'siang',
-                        $jamWaUnd >= 15 && $jamWaUnd < 18 => 'sore',
-                        default => 'malam',
-                    };
-                    $tglBerlakuUnd = $undangan->berlaku_sampai ? ' (berlaku s.d. '.$undangan->berlaku_sampai->translatedFormat('d M Y').')' : '';
-                    $tglBerakhirUnd = $undangan->berlaku_sampai ? ' pada '.$undangan->berlaku_sampai->translatedFormat('d M Y') : '';
+                    $temaUnd = $undangan->tema?->nama_tema ?? '-';
+                    $sapaanWaUnd = \App\Support\PengaturanSesiTemu::sapaanWaktu();
+                    $tglMasaAktifUnd = $undangan->berlaku_sampai?->translatedFormat('d M Y');
+                    $barisMasaAktifUnd = $tglMasaAktifUnd ? "• Masa Aktif: s.d. {$tglMasaAktifUnd}" : '• Status: Aktif';
+                    $barisBerakhirUnd = $tglMasaAktifUnd ? "• Berakhir pada: {$tglMasaAktifUnd}" : '• Status: Masa aktif berakhir';
                     $pesanWaUnd = match (true) {
-                        $undangan->sudahKedaluwarsa() => "Halo Kak {$namaClientUnd}, selamat {$sapaanWaUnd} :)\n\nKami dari tim *SesiTemu* menginformasikan bahwa masa aktif undangan *{$pasanganUnd}* (sesitemu.id/{$undangan->slug}) sudah berakhir{$tglBerakhirUnd}.\n\nKalau Kakak ingin memperpanjang masa aktifnya supaya link tetap bisa dibuka, langsung balas pesan ini ya, Kak. Terima kasih!",
-                        $undangan->status_publikasi => "Halo Kak {$namaClientUnd}, selamat {$sapaanWaUnd} :)\n\nKami dari tim *SesiTemu*. Undangan digital *{$pasanganUnd}* sudah aktif di {$urlPublik}{$tglBerlakuUnd} dan siap dibagikan ke tamu lewat dashboard.\n\nKalau ada revisi atau kendala menjelang hari acara, langsung kabari kami lewat chat ini ya, Kak. Semoga acaranya lancar!",
-                        default => "Halo Kak {$namaClientUnd}, selamat {$sapaanWaUnd} :)\n\nKami dari tim *SesiTemu*. Draft undangan *{$pasanganUnd}* (sesitemu.id/{$undangan->slug}) sudah siap dilengkapi dan diaktifkan lewat dashboard Kakak.\n\nKalau ada yang ingin ditanyakan atau butuh bantuan pengisian, langsung balas pesan ini saja ya, Kak. Terima kasih!",
+                        $undangan->sudahKedaluwarsa() => implode("\r\n", [
+                            "Halo Kak {$namaClientUnd}, selamat {$sapaanWaUnd} :)",
+                            '',
+                            'Kami dari tim *SesiTemu* ingin menginformasikan bahwa masa aktif undangan digital Kakak saat ini sudah berakhir:',
+                            '',
+                            "• Pasangan: *{$pasanganUnd}*",
+                            "• Tema: {$temaUnd}",
+                            "• Link: sesitemu.id/{$undangan->slug}",
+                            $barisBerakhirUnd,
+                            '',
+                            'Data undangan, galeri foto, serta ucapan tamu Kakak tetap tersimpan aman di sistem kami.',
+                            '',
+                            'Jika Kakak ingin memperpanjang masa aktifnya supaya link undangan bisa dibuka kembali oleh tamu, langsung balas pesan ini ya, Kak. Kami siap bantu prosesnya.',
+                            '',
+                            'Salam hangat,',
+                            'Tim *SesiTemu*',
+                        ]),
+                        $undangan->status_publikasi => implode("\r\n", [
+                            "Halo Kak {$namaClientUnd}, selamat {$sapaanWaUnd} :)",
+                            '',
+                            'Kabar baik dari tim *SesiTemu*, undangan digital Kakak sudah *aktif* dan siap dibagikan ke tamu undangan:',
+                            '',
+                            "• Pasangan: *{$pasanganUnd}*",
+                            "• Tema: {$temaUnd}",
+                            "• Link Undangan: {$urlPublik}",
+                            $barisMasaAktifUnd,
+                            '',
+                            'Kakak sudah bisa menyebarkan link personal ke masing-masing tamu serta memantau RSVP dan ucapan langsung dari dashboard.',
+                            '',
+                            'Jika ada revisi data, tambahan foto, atau kendala menjelang hari acara, langsung kabari kami lewat chat ini ya, Kak. Semoga seluruh persiapan hingga hari H berjalan lancar!',
+                            '',
+                            'Salam hangat,',
+                            'Tim *SesiTemu*',
+                        ]),
+                        default => implode("\r\n", [
+                            "Halo Kak {$namaClientUnd}, selamat {$sapaanWaUnd} :)",
+                            '',
+                            'Kami dari tim *SesiTemu* ingin mengabarkan bahwa draft undangan digital Kakak sudah siap dilengkapi:',
+                            '',
+                            "• Pasangan: *{$pasanganUnd}*",
+                            "• Tema: {$temaUnd}",
+                            "• Link: sesitemu.id/{$undangan->slug}",
+                            '• Status: Draft (belum aktif)',
+                            '',
+                            'Kakak bisa langsung melengkapi detail acara, galeri foto, dan daftar tamu melalui dashboard, lalu mengaktifkannya kapan saja saat sudah siap.',
+                            '',
+                            'Kalau ada pertanyaan, kendala pengisian, atau ingin dibantu tim kami lewat Paket Terima Beres, langsung balas chat ini saja ya, Kak.',
+                            '',
+                            'Salam hangat,',
+                            'Tim *SesiTemu*',
+                        ]),
                     };
                     $sedangAktif = $undangan->status_publikasi && ! $undangan->sudahKedaluwarsa();
                     $payloadAksi = json_encode([
                         'id' => $undangan->id,
                         'pasangan' => $pasanganUnd,
                         'slug' => $undangan->slug,
+                        'masa_aktif_label' => $tglMasaAktifUnd ? 's.d. '.$tglMasaAktifUnd : 'Belum aktif',
                         'sedang_aktif' => $sedangAktif,
                         'url_publik' => $urlPublik,
                         'url_kelola' => route('dashboard.undangan.kelola', $undangan),
                         'url_perpanjang' => route('admin.undangan.perpanjang', $undangan),
                         'url_nonaktifkan' => route('admin.undangan.nonaktifkan', $undangan),
                         'url_hapus' => route('admin.undangan.destroy', $undangan),
-                        'url_wa' => $waClientUnd ? ('https://wa.me/'.$waClientUnd.'?text='.rawurlencode($pesanWaUnd)) : null,
+                        'url_wa' => $waClientUnd ? \App\Support\PengaturanSesiTemu::urlWa($waClientUnd, $pesanWaUnd) : null,
+                        'pesan_wa' => $pesanWaUnd,
                     ], JSON_UNESCAPED_UNICODE);
                 @endphp
                 <tr>
@@ -170,14 +269,28 @@
                                     </svg>
                                     <span>Edit Isian</span>
                                 </a>
+                            @elseif ($undangan->sudahKedaluwarsa())
+                                <button
+                                    type="button"
+                                    data-buka-modal-perpanjang
+                                    data-aksi="{{ $payloadAksi }}"
+                                    title="Perpanjang Masa Aktif Undangan"
+                                    class="inline-flex items-center gap-1 rounded-lg bg-sage px-2.5 py-1.5 sm:px-2.5 sm:py-1 text-xs font-semibold text-white hover:bg-[#3b5047] cursor-pointer shadow-xs transition"
+                                >
+                                    <svg class="h-3.5 w-3.5 text-white shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <circle cx="12" cy="12" r="10"/>
+                                        <polyline points="12 6 12 12 16 14"/>
+                                    </svg>
+                                    <span>Perpanjang</span>
+                                </button>
                             @else
                                 <form
-                                    action="{{ $undangan->sudahKedaluwarsa() ? route('admin.undangan.perpanjang', $undangan) : route('admin.undangan.aktifkan', $undangan) }}"
+                                    action="{{ route('admin.undangan.aktifkan', $undangan) }}"
                                     method="POST"
-                                    data-swal-title="{{ $undangan->sudahKedaluwarsa() ? 'Perpanjang & Aktifkan Lagi?' : 'Aktifkan Undangan?' }}"
+                                    data-swal-title="Aktifkan Undangan?"
                                     data-swal-confirm="Undangan {{ $pasanganUnd }} (sesitemu.id/{{ $undangan->slug }}) akan dipublikasikan dan aktif selama {{ $durasiBulanAktif }} bulan."
                                     data-swal-icon="question"
-                                    data-swal-confirm-button="{{ $undangan->sudahKedaluwarsa() ? 'Ya, Perpanjang' : 'Ya, Aktifkan' }}"
+                                    data-swal-confirm-button="Ya, Aktifkan"
                                     data-swal-confirm-color="#4B6358"
                                     data-swal-loading-title="Mengaktifkan Undangan..."
                                     data-swal-loading-text="Sedang memublikasikan undangan &amp; mengatur masa aktif {{ $durasiBulanAktif }} bulan..."
@@ -189,7 +302,7 @@
                                             <path d="M21.801 10A10 10 0 1 1 17 3.335"/>
                                             <path d="m9 11 3 3L22 4"/>
                                         </svg>
-                                        <span>{{ $undangan->sudahKedaluwarsa() ? 'Perpanjang' : 'Aktifkan' }}</span>
+                                        <span>Aktifkan</span>
                                     </button>
                                 </form>
                             @endif
@@ -278,27 +391,18 @@
         <span>Edit Isian</span>
     </a>
 
-    <form
+    <button
+        type="button"
         x-show="menuAksi && menuAksi.sedang_aktif"
-        :action="menuAksi?.url_perpanjang || '#'"
-        method="POST"
-        data-swal-title="Perpanjang Masa Aktif?"
-        :data-swal-confirm="`Tambahkan +{{ $durasiBulanAktif }} bulan ke masa aktif undangan ${menuAksi?.pasangan || ''} (sesitemu.id/${menuAksi?.slug || ''})?`"
-        data-swal-icon="question"
-        data-swal-confirm-button="Ya, Perpanjang"
-        data-swal-confirm-color="#4B6358"
-        data-swal-loading-title="Memperpanjang Masa Aktif..."
+        @click="const aksi = menuAksi; if (aksi) bukaModalPerpanjang(aksi);"
+        class="flex w-full items-center gap-2 rounded-lg px-2.5 py-2 text-xs font-medium text-sage hover:bg-sage/10 cursor-pointer transition"
     >
-        @csrf
-        @method('PATCH')
-        <button type="submit" @click="tutupMenuAksi()" class="flex w-full items-center gap-2 rounded-lg px-2.5 py-2 text-xs font-medium text-sage hover:bg-sage/10 cursor-pointer transition">
-            <svg class="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <circle cx="12" cy="12" r="10"/>
-                <polyline points="12 6 12 12 16 14"/>
-            </svg>
-            <span>Perpanjang (+{{ $durasiBulanAktif }} Bln)</span>
-        </button>
-    </form>
+        <svg class="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"/>
+            <polyline points="12 6 12 12 16 14"/>
+        </svg>
+        <span>Perpanjang Masa Aktif</span>
+    </button>
 
     <a
         x-show="menuAksi && menuAksi.url_wa"
@@ -313,6 +417,19 @@
         </svg>
         <span>Hubungi WhatsApp</span>
     </a>
+
+    <button
+        type="button"
+        x-show="menuAksi && menuAksi.pesan_wa"
+        @click="salinPesanWa()"
+        class="flex w-full items-center gap-2 rounded-lg px-2.5 py-2 text-xs font-medium text-charcoal hover:bg-ivory cursor-pointer transition"
+    >
+        <svg class="h-3.5 w-3.5 text-charcoal/60 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect width="14" height="14" x="8" y="8" rx="2" ry="2"/>
+            <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>
+        </svg>
+        <span>Salin Pesan WA</span>
+    </button>
 
     <form
         x-show="menuAksi && menuAksi.sedang_aktif"
@@ -540,6 +657,115 @@
                 </div>
             </form>
         @endif
+    </div>
+</div>
+
+{{-- Modal Perpanjang Masa Aktif Undangan (Durasi Custom) --}}
+<div
+    x-show="modalPerpanjangTerbuka"
+    x-cloak
+    x-transition.opacity.duration.150ms
+    @click.self="modalPerpanjangTerbuka = false"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="judul-modal-perpanjang-undangan"
+    class="fixed inset-0 z-50 flex items-center justify-center bg-charcoal/60 backdrop-blur-xs p-4 overflow-y-auto"
+>
+    <div class="w-full max-w-md rounded-2xl bg-white px-5 pt-5 pb-4 sm:px-6 sm:pt-5 sm:pb-4 shadow-2xl ring-1 ring-champagne/25 my-auto">
+        <div class="flex items-start justify-between gap-4 pb-3.5 border-b border-champagne/20">
+            <div>
+                <h2 id="judul-modal-perpanjang-undangan" class="font-sans text-base sm:text-lg font-bold text-charcoal tracking-tight">Perpanjang Masa Aktif</h2>
+                <p class="text-xs text-charcoal/60 mt-0.5">
+                    <span class="font-semibold text-charcoal" x-text="perpanjangPasangan"></span>
+                    <span>&bull;</span>
+                    <span class="font-mono text-sage" x-text="'sesitemu.id/' + perpanjangSlug"></span>
+                </p>
+            </div>
+
+            <button
+                type="button"
+                @click="modalPerpanjangTerbuka = false"
+                aria-label="Tutup modal perpanjang"
+                class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-ivory text-charcoal/60 hover:bg-champagne/15 hover:text-charcoal cursor-pointer transition shrink-0"
+            >
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M18 6 6 18"/>
+                    <path d="m6 6 12 12"/>
+                </svg>
+            </button>
+        </div>
+
+        <form
+            :action="perpanjangUrl"
+            method="POST"
+            class="mt-4 space-y-4"
+            data-swal-loading
+            data-swal-loading-title="Memperpanjang Masa Aktif..."
+            data-swal-loading-text="Sedang menambahkan durasi masa aktif undangan..."
+        >
+            @csrf
+            @method('PATCH')
+
+            <div class="rounded-xl bg-ivory/75 border border-champagne/25 px-3.5 py-2.5 flex items-center justify-between text-xs">
+                <span class="text-charcoal/65">Masa aktif saat ini</span>
+                <span class="font-semibold text-charcoal" x-text="perpanjangMasaSaatIni"></span>
+            </div>
+
+            <div>
+                <p class="text-[11px] font-semibold text-charcoal/65 mb-2">Pilih cepat tambahan durasi:</p>
+                <div class="grid grid-cols-4 gap-2">
+                    <template x-for="bln in presetDurasiBulan" :key="bln">
+                        <button
+                            type="button"
+                            @click="perpanjangBulan = bln"
+                            :class="Number(perpanjangBulan) === bln ? 'border-sage bg-sage text-white font-bold shadow-xs' : 'border-charcoal/15 bg-ivory/60 text-charcoal/80 hover:bg-ivory font-semibold'"
+                            class="rounded-lg border px-2.5 py-1.5 text-xs transition cursor-pointer"
+                            x-text="`+${bln} Bln`"
+                        ></button>
+                    </template>
+                </div>
+            </div>
+
+            <div>
+                <label for="input_tambahan_bulan" class="block text-xs font-semibold text-charcoal/80 mb-1">Tambahan Durasi (Bulan)</label>
+                <input
+                    id="input_tambahan_bulan"
+                    name="tambahan_bulan"
+                    type="number"
+                    min="1"
+                    max="36"
+                    required
+                    x-model.number="perpanjangBulan"
+                    class="w-full rounded-xl px-3.5 py-2.5 text-sm sm:rounded-lg sm:px-3 sm:py-1.5 sm:text-xs border border-charcoal/15 bg-ivory/60 focus:border-sage focus:bg-white focus:outline-none"
+                >
+                <p class="mt-1 text-[11px] text-charcoal/55">Jika masih aktif, tambahan bulan dihitung dari tanggal berakhir saat ini (maks. 36 bulan).</p>
+            </div>
+
+            <div class="pt-3.5 border-t border-champagne/20 flex items-center justify-end gap-2">
+                <button
+                    type="button"
+                    @click="modalPerpanjangTerbuka = false"
+                    class="inline-flex items-center justify-center gap-1.5 rounded-xl px-4 py-2 text-sm sm:rounded-lg sm:px-3 sm:py-1.5 sm:text-xs border border-charcoal/20 bg-charcoal/[0.06] font-semibold text-charcoal/85 hover:bg-charcoal/[0.11] cursor-pointer transition"
+                >
+                    <svg class="h-4 w-4 sm:h-3.5 sm:w-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M18 6 6 18" />
+                        <path d="m6 6 12 12" />
+                    </svg>
+                    <span>Batal</span>
+                </button>
+                <button
+                    type="submit"
+                    class="inline-flex items-center justify-center gap-1.5 rounded-xl px-4 py-2 text-sm sm:rounded-lg sm:px-3.5 sm:py-1.5 sm:text-xs bg-sage font-semibold text-white hover:bg-[#3b5047] cursor-pointer transition"
+                >
+                    <svg class="h-4 w-4 sm:h-3.5 sm:w-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z" />
+                        <path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7" />
+                        <path d="M7 3v4a1 1 0 0 0 1 1h7" />
+                    </svg>
+                    <span>Perpanjang</span>
+                </button>
+            </div>
+        </form>
     </div>
 </div>
 </div>

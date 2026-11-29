@@ -672,6 +672,40 @@
                         </div>
                     </div>
 
+                    {{-- QRIS Resmi (Opsional, Tampil Otomatis Jika Diunggah Admin) --}}
+                    @if (! empty($infoRekening['qris_url']))
+                        <div class="rounded-2xl border border-sage/25 bg-ivory/75 p-3 text-center space-y-2">
+                            <p class="text-[10.5px] font-bold uppercase tracking-wider text-sage">Atau Scan QRIS Resmi</p>
+                            <a
+                                href="{{ $infoRekening['qris_url'] }}"
+                                target="_blank"
+                                rel="noopener"
+                                title="Buka gambar QRIS ukuran penuh"
+                                class="inline-block rounded-xl bg-white p-2 ring-1 ring-champagne/30 shadow-xs hover:ring-sage/50 transition"
+                            >
+                                <img
+                                    src="{{ $infoRekening['qris_url'] }}"
+                                    alt="QRIS Pembayaran SesiTemu"
+                                    class="mx-auto max-h-48 w-auto object-contain rounded-lg"
+                                >
+                            </a>
+                            <div class="flex items-center justify-center gap-2">
+                                <a
+                                    href="{{ $infoRekening['qris_url'] }}"
+                                    download="qris-sesitemu"
+                                    class="inline-flex items-center gap-1 rounded-lg border border-champagne/60 bg-white px-2.5 py-1 text-[11px] font-semibold text-charcoal hover:bg-champagne/10 transition"
+                                >
+                                    <svg class="h-3 w-3 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                                        <polyline points="7 10 12 15 17 10"/>
+                                        <line x1="12" x2="12" y1="15" y2="3"/>
+                                    </svg>
+                                    <span>Unduh QRIS</span>
+                                </a>
+                            </div>
+                        </div>
+                    @endif
+
                     {{-- Berita Acara (Slug) --}}
                     <div class="rounded-xl border border-champagne/30 bg-ivory/75 px-3 py-2 flex items-center justify-between gap-2">
                         <div class="min-w-0">
@@ -732,7 +766,7 @@
             @if ($undangan->transaksi->isNotEmpty())
                 <div class="rounded-2xl bg-white p-3.5 sm:p-4 ring-1 ring-champagne/25">
                     <h3 class="font-sans text-xs font-bold uppercase tracking-wider text-charcoal/60 mb-2.5">Riwayat Invoice</h3>
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+                    <div class="grid grid-cols-1 gap-2.5">
                         @foreach ($undangan->transaksi as $trx)
                             <div class="rounded-xl bg-ivory/75 p-3 ring-1 ring-champagne/25 space-y-2">
                                 <div class="space-y-1">

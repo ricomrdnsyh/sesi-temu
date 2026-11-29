@@ -81,11 +81,11 @@ class PembuatPdfInvoice
             $yLogo = self::TINGGI - 30.0 - $tinggiLogoPt;
             $this->gambarLogo(self::MARGIN_X, $yLogo, $lebarLogoPt, $tinggiLogoPt);
 
-            $this->teks(self::MARGIN_X, $yLogo - 14.0, 'Platform Undangan Pernikahan Digital', 8.4, false, self::WARNA_REDUP);
+            $this->teks(self::MARGIN_X, $yLogo - 14.0, 'Platform Undangan Digital', 8.4, false, self::WARNA_REDUP);
             $this->teks(self::MARGIN_X, $yLogo - 27.0, 'sesitemu.id   |   WhatsApp CS: '.$this->formatNomorWa(PengaturanSesiTemu::nomorWaAdmin()), 7.8, false, self::WARNA_ABU);
         } else {
             $this->teks(self::MARGIN_X, self::TINGGI - 48.0, 'SesiTemu', 22.0, true, self::WARNA_HIJAU_TUA);
-            $this->teks(self::MARGIN_X, self::TINGGI - 65.0, 'Platform Undangan Pernikahan Digital', 8.6, false, self::WARNA_REDUP);
+            $this->teks(self::MARGIN_X, self::TINGGI - 65.0, 'Platform Undangan Digital', 8.6, false, self::WARNA_REDUP);
             $this->teks(self::MARGIN_X, self::TINGGI - 78.0, 'sesitemu.id   |   WhatsApp CS: '.$this->formatNomorWa(PengaturanSesiTemu::nomorWaAdmin()), 7.8, false, self::WARNA_ABU);
         }
 
@@ -339,7 +339,7 @@ class PembuatPdfInvoice
 
         // 8. Footer Editorial Bersih di Bagian Bawah Halaman
         $this->garis(self::MARGIN_X, 58.0, $kananX, 58.0, self::WARNA_GARIS_HALUS, 0.65);
-        $this->teks(self::MARGIN_X, 42.0, 'SesiTemu - Platform Undangan Pernikahan Digital', 8.2, true, self::WARNA_HIJAU_TUA);
+        $this->teks(self::MARGIN_X, 42.0, 'SesiTemu - Platform Undangan Digital', 8.2, true, self::WARNA_HIJAU_TUA);
         $this->teks(self::MARGIN_X, 30.0, 'Terima kasih telah mempercayakan momen spesial Anda kepada SesiTemu.', 7.6, false, self::WARNA_ABU);
 
         $this->teksKanan($kananX, 42.0, 'sesitemu.id', 8.2, true, self::WARNA_EMAS_TUA);

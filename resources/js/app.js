@@ -2,6 +2,7 @@ import Alpine from 'alpinejs';
 import DataTable from 'datatables.net-dt';
 import Swal from 'sweetalert2';
 import { amatiSelect2Baru, inisialisasiSemuaSelect2, segarkanSelect2Element, tutupSemuaSelect2 } from './select2-init';
+import { buatToolbarDataTable } from './datatable-toolbar';
 import { buatPengendaliSinemaScroll } from './sinema-scroll';
 import { editorKelolaUndangan } from './editor-kelola';
 import { halamanTamuUndangan } from './tamu-dashboard';
@@ -148,19 +149,29 @@ const inisialisasiHalaman = () => {
             });
         }
 
+        const tampilkanToolbar = Boolean(table.closest('[data-admin-panel]')) && table.dataset.noExportToolbar !== 'true';
+        const layout = {
+            bottomEnd: {
+                paging: {
+                    firstLast: false,
+                },
+            },
+        };
+
+        if (tampilkanToolbar) {
+            layout.top2Start = 'pageLength';
+            layout.top2End = null;
+            layout.topStart = () => buatToolbarDataTable(table, () => table._sesiTemuDt);
+            layout.topEnd = 'search';
+        }
+
         table._sesiTemuDt = new DataTable(table, {
             pageLength,
             lengthMenu: [5, 10, 25, 50],
             order: [],
             autoWidth: false,
             columnDefs,
-            layout: {
-                bottomEnd: {
-                    paging: {
-                        firstLast: false,
-                    },
-                },
-            },
+            layout,
             language: {
                 search: 'Cari:',
                 searchPlaceholder: 'Ketik kata kunci...',

@@ -161,7 +161,7 @@
                         <th data-no-sort class="py-3 dt-center text-center">Aksi</th>
                         <th class="py-3 pr-4">Judul &amp; Artis</th>
                         <th class="py-3 pr-4">Kategori</th>
-                        <th class="py-3 pr-4">Pratinjau Audio</th>
+                        <th data-no-export class="py-3 pr-4">Pratinjau Audio</th>
                         <th class="py-3 pr-4 dt-left">Dipakai</th>
                         <th class="py-3 pr-4">Status</th>
                     </tr>
@@ -311,7 +311,7 @@
                         x-model="form.judul"
                         required
                         placeholder="Contoh: Piano Senja"
-                        class="w-full rounded-lg px-3 py-2 text-xs sm:text-sm border border-charcoal/15 bg-ivory/60 focus:border-sage focus:bg-white focus:outline-none"
+                        class="w-full rounded-xl px-3.5 py-2.5 text-sm sm:rounded-lg sm:px-3 sm:py-1.5 sm:text-xs border border-charcoal/15 bg-ivory/60 focus:border-sage focus:bg-white focus:outline-none"
                     >
                     @error('judul')
                         <p class="mt-1 text-xs text-rose-600">{{ $message }}</p>
@@ -327,7 +327,7 @@
                             name="artis"
                             x-model="form.artis"
                             placeholder="Contoh: SesiTemu Acoustic"
-                            class="w-full rounded-lg px-3 py-2 text-xs sm:text-sm border border-charcoal/15 bg-ivory/60 focus:border-sage focus:bg-white focus:outline-none"
+                            class="w-full rounded-xl px-3.5 py-2.5 text-sm sm:rounded-lg sm:px-3 sm:py-1.5 sm:text-xs border border-charcoal/15 bg-ivory/60 focus:border-sage focus:bg-white focus:outline-none"
                         >
                         @error('artis')
                             <p class="mt-1 text-xs text-rose-600">{{ $message }}</p>
@@ -342,7 +342,7 @@
                             name="kategori"
                             x-model="form.kategori"
                             placeholder="Contoh: Romantis / Adat"
-                            class="w-full rounded-lg px-3 py-2 text-xs sm:text-sm border border-charcoal/15 bg-ivory/60 focus:border-sage focus:bg-white focus:outline-none"
+                            class="w-full rounded-xl px-3.5 py-2.5 text-sm sm:rounded-lg sm:px-3 sm:py-1.5 sm:text-xs border border-charcoal/15 bg-ivory/60 focus:border-sage focus:bg-white focus:outline-none"
                         >
                         @error('kategori')
                             <p class="mt-1 text-xs text-rose-600">{{ $message }}</p>
@@ -433,14 +433,23 @@
                     <button
                         type="button"
                         @click="tutupModalMusik()"
-                        class="rounded-lg border border-charcoal/20 bg-charcoal/[0.06] px-4 py-2 text-xs sm:text-sm font-semibold text-charcoal/85 hover:bg-charcoal/[0.11] hover:border-charcoal/30 active:scale-[0.98] transition cursor-pointer"
+                        class="inline-flex items-center justify-center gap-1.5 rounded-xl px-4 py-2 text-sm sm:rounded-lg sm:px-3 sm:py-1.5 sm:text-xs border border-charcoal/20 bg-charcoal/[0.06] font-semibold text-charcoal/85 hover:bg-charcoal/[0.11] hover:border-charcoal/30 active:scale-[0.98] transition cursor-pointer"
                     >
-                        Batal
+                        <svg class="h-4 w-4 sm:h-3.5 sm:w-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M18 6 6 18" />
+                            <path d="m6 6 12 12" />
+                        </svg>
+                        <span>Batal</span>
                     </button>
                     <button
                         type="submit"
-                        class="inline-flex items-center justify-center gap-1.5 rounded-lg bg-sage px-4 py-2 text-xs sm:text-sm font-semibold text-white hover:bg-[#3b5047] active:scale-[0.98] transition cursor-pointer"
+                        class="inline-flex items-center justify-center gap-1.5 rounded-xl px-4 py-2 text-sm sm:rounded-lg sm:px-3.5 sm:py-1.5 sm:text-xs bg-sage font-semibold text-white hover:bg-[#3b5047] active:scale-[0.98] transition cursor-pointer"
                     >
+                        <svg class="h-4 w-4 sm:h-3.5 sm:w-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z" />
+                            <path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7" />
+                            <path d="M7 3v4a1 1 0 0 0 1 1h7" />
+                        </svg>
                         <span x-text="modeEdit ? 'Simpan Perubahan' : 'Tambah Musik'"></span>
                     </button>
                 </div>

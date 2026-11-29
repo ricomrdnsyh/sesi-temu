@@ -132,6 +132,14 @@ class AdminMusikController extends Controller
 
     public function destroy(Request $request, MusikLatar $musik): RedirectResponse
     {
+        $jumlahDipakai = Undangan::where('musik_latar', $musik->path_file)->count();
+        if ($jumlahDipakai > 0) {
+            return back()->with(
+                'error',
+                "Musik \"{$musik->judul}\" tidak dapat dihapus karena sedang digunakan oleh {$jumlahDipakai} undangan. Silakan nonaktifkan saja agar tidak muncul untuk undangan baru."
+            );
+        }
+
         $judul = $musik->judul;
         $musikId = $musik->id;
 

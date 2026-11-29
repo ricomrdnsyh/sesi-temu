@@ -4,10 +4,20 @@
 
 @section('isi_admin')
 @php
-    $waBersih = preg_replace('/[^0-9]/', '', (string) $pengguna->nomor_wa);
-    if ($waBersih && str_starts_with($waBersih, '0')) {
-        $waBersih = '62'.substr($waBersih, 1);
-    }
+    $waBersih = \App\Models\Pengguna::normalisasiNomorWa($pengguna->nomor_wa);
+    $sapaanWaPengguna = \App\Support\PengaturanSesiTemu::sapaanWaktu();
+    $pesanWaPengguna = implode("\r\n", [
+        "Halo Kak {$pengguna->nama}, selamat {$sapaanWaPengguna} :)",
+        '',
+        'Kami dari tim *SesiTemu* ingin menyapa dan memastikan pengalaman Kakak dalam menyiapkan undangan digital berjalan lancar.',
+        '',
+        'Jika Kakak sedang butuh bantuan terkait pengisian data undangan, pemilihan tema, aktivasi, atau ada kendala lainnya di dashboard, langsung balas chat ini saja ya, Kak.',
+        '',
+        'Kami siap bantu kapan saja.',
+        '',
+        'Salam hangat,',
+        'Tim *SesiTemu*',
+    ]);
     $totalTransaksiLunas = (int) $pengguna->transaksi->where('status', 'lunas')->sum('total_bayar');
 @endphp
 
@@ -20,13 +30,39 @@
     <div class="flex flex-wrap items-center gap-2">
         @if ($waBersih)
             <a
-                href="https://wa.me/{{ $waBersih }}?text={{ urlencode('Halo Kak '.$pengguna->nama.', kami dari tim SesiTemu siap membantu Anda.') }}"
+                href="{{ \App\Support\PengaturanSesiTemu::urlWa($waBersih, $pesanWaPengguna) }}"
                 target="_blank"
                 rel="noopener"
                 class="inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-sm sm:rounded-lg sm:px-3 sm:py-1.5 sm:text-xs bg-sage/10 border border-sage/30 font-semibold text-sage hover:bg-sage/20 transition"
             >
                 <span>Chat WhatsApp</span>
             </a>
+        @endif
+
+        @if ($pengguna->peran === 'client')
+            <form
+                action="{{ route('admin.pengguna.impersonate', $pengguna) }}"
+                method="POST"
+                data-swal-title="Masuk sebagai Client?"
+                data-swal-confirm="Anda akan beralih sementara melihat dashboard sebagai {{ $pengguna->nama }} ({{ $pengguna->email }}). Anda bisa kembali ke Admin kapan saja lewat tombol di bagian atas."
+                data-swal-icon="question"
+                data-swal-confirm-button="Ya, Masuk"
+                data-swal-confirm-color="#4B6358"
+                data-swal-loading-title="Membuka Dashboard Client..."
+            >
+                @csrf
+                <button
+                    type="submit"
+                    class="inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-sm sm:rounded-lg sm:px-3 sm:py-1.5 sm:text-xs bg-sky-50 border border-sky-200 font-semibold text-sky-700 hover:bg-sky-100 cursor-pointer transition"
+                >
+                    <svg class="h-4 w-4 sm:h-3.5 sm:w-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/>
+                        <polyline points="10 17 15 12 10 7"/>
+                        <line x1="15" x2="3" y1="12" y2="12"/>
+                    </svg>
+                    <span>Masuk sebagai Client</span>
+                </button>
+            </form>
         @endif
 
         <a
