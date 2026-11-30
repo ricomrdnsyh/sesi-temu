@@ -8,6 +8,7 @@ use App\Http\Controllers\Admin\AdminPengaturanController;
 use App\Http\Controllers\Admin\AdminPenggunaController;
 use App\Http\Controllers\Admin\AdminProfilController;
 use App\Http\Controllers\Admin\AdminPromoController;
+use App\Http\Controllers\Admin\AdminTestimoniController;
 use App\Http\Controllers\Admin\AdminTransaksiController;
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\AdminTemaController;
@@ -26,6 +27,7 @@ Route::post('/cek-link', [HalamanUtamaController::class, 'cekLink'])
 Route::get('/demo/{slugTema}', [HalamanUtamaController::class, 'demoTema'])->name('tema.demo');
 Route::get('/kebijakan-privasi', [HalamanUtamaController::class, 'kebijakanPrivasi'])->name('halaman.kebijakan-privasi');
 Route::get('/syarat-ketentuan', [HalamanUtamaController::class, 'syaratKetentuan'])->name('halaman.syarat-ketentuan');
+Route::get('/testimoni', [HalamanUtamaController::class, 'semuaTestimoni'])->name('halaman.testimoni');
 
 // 2. Autentikasi Pengguna (Tanpa Breeze)
 Route::middleware('guest')->group(function (): void {
@@ -55,6 +57,9 @@ Route::middleware('auth')->prefix('dashboard')->name('dashboard.')->group(functi
     Route::put('/profil', [DashboardUndanganController::class, 'perbaruiProfil'])
         ->middleware('throttle:20,1')
         ->name('profil.perbarui');
+    Route::post('/testimoni', [DashboardUndanganController::class, 'simpanTestimoni'])
+        ->middleware('throttle:10,1')
+        ->name('testimoni.simpan');
     Route::post('/undangan', [DashboardUndanganController::class, 'simpanUndanganBaru'])->name('undangan.simpan');
     Route::get('/undangan/{undangan}/kelola', [DashboardUndanganController::class, 'kelola'])->name('undangan.kelola');
     Route::get('/undangan/{undangan}/tamu', [DashboardUndanganController::class, 'tamuUndangan'])->name('undangan.tamu');
@@ -136,6 +141,13 @@ Route::middleware(['auth', PastikanAdmin::class])->prefix('admin')->name('admin.
 
     Route::get('/buku-tamu', [AdminBukuTamuController::class, 'index'])->name('buku-tamu.index');
     Route::delete('/buku-tamu/{ucapan}', [AdminBukuTamuController::class, 'destroy'])->name('buku-tamu.destroy');
+
+    Route::get('/testimoni', [AdminTestimoniController::class, 'index'])->name('testimoni.index');
+    Route::post('/testimoni', [AdminTestimoniController::class, 'store'])->name('testimoni.store');
+    Route::put('/testimoni/{testimoni}', [AdminTestimoniController::class, 'update'])->name('testimoni.update');
+    Route::patch('/testimoni/{testimoni}/status', [AdminTestimoniController::class, 'ubahStatus'])->name('testimoni.status');
+    Route::patch('/testimoni/{testimoni}/unggulan', [AdminTestimoniController::class, 'toggleUnggulan'])->name('testimoni.unggulan');
+    Route::delete('/testimoni/{testimoni}', [AdminTestimoniController::class, 'destroy'])->name('testimoni.destroy');
 
     Route::post('/tema-diskon-massal', [AdminTemaController::class, 'terapkanDiskonMassal'])->name('tema.diskon-massal');
     Route::post('/tema-reset-diskon', [AdminTemaController::class, 'resetDiskonMassal'])->name('tema.reset-diskon');

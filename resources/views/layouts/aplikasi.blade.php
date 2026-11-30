@@ -62,6 +62,9 @@
         </div>
     @endif
     @yield('konten')
+    @if (auth()->check() && !auth()->user()->adalahAdmin() && request()->routeIs('dashboard.*') && !request()->routeIs('dashboard.profil.*', 'dashboard.undangan.pratinjau-*'))
+        @include('dashboard._modal-testimoni')
+    @endif
     @stack('skrip')
 </body>
 </html>

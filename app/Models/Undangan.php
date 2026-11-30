@@ -32,6 +32,7 @@ class Undangan extends Model
         'up',
         'kebijakan-privasi',
         'syarat-ketentuan',
+        'testimoni',
         'kembali-ke-admin',
         'kuitansi',
         'storage',

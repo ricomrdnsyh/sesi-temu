@@ -622,9 +622,15 @@
                                         'kode_promo' => $trx->promo?->kode,
                                         'total_bayar_angka' => (int) $trx->total_bayar,
                                         'total_bayar' => \App\Models\Tema::formatRupiah($trx->total_bayar),
-                                        'waktu_pengajuan' => $trx->created_at?->locale('id')->translatedFormat('d M Y, H:i').' WIB',
-                                        'diverifikasi_pada' => $trx->diverifikasi_pada ? $trx->diverifikasi_pada->locale('id')->translatedFormat('d M Y, H:i').' WIB' : null,
-                                        'berlaku_sampai' => $trx->undangan?->berlaku_sampai?->locale('id')->translatedFormat('d M Y'),
+                                        'waktu_pengajuan' =>
+                                            $trx->created_at?->locale('id')->translatedFormat('d M Y, H:i') . ' WIB',
+                                        'diverifikasi_pada' => $trx->diverifikasi_pada
+                                            ? $trx->diverifikasi_pada->locale('id')->translatedFormat('d M Y, H:i') .
+                                                ' WIB'
+                                            : null,
+                                        'berlaku_sampai' => $trx->undangan?->berlaku_sampai
+                                            ?->locale('id')
+                                            ->translatedFormat('d M Y'),
                                         'catatan_admin' => $trx->catatan_admin,
                                         'url_bukti' => $trx->urlBukti(),
                                         'url_kuitansi' => $trx->urlKuitansiPublik(),
@@ -695,6 +701,299 @@
                         </div>
                     </section>
                 </div>
+
+                @php
+                    $opsiUndanganTestimoni = ($undanganLayakTestimoni ?? collect())
+                        ->map(static function ($u): array {
+                            $pasangan = trim(
+                                ($u->nama_panggilan_pria ?? '') . ' & ' . ($u->nama_panggilan_wanita ?? ''),
+                            );
+                            if ($pasangan === '&' || $pasangan === '') {
+                                $pasangan = $u->slug;
+                            }
+
+                            return [
+                                'id' => (int) $u->id,
+                                'label' => $pasangan,
+                                'slug' => (string) $u->slug,
+                                'nama_tema' => (string) ($u->tema?->nama_tema ?? ''),
+                            ];
+                        })
+                        ->values();
+
+                    $undanganDefaultTestimoni = $opsiUndanganTestimoni->first();
+                    $adaGalatTestimoni = $errors->hasAny(['undangan_id', 'nama_tampilan', 'rating', 'isi']);
+                    $undanganTerpilihAwal = (string) old(
+                        'undangan_id',
+                        $testimoniSaya?->undangan_id ?? ($undanganDefaultTestimoni['id'] ?? ''),
+                    );
+                    $namaTampilanAwal = (string) old(
+                        'nama_tampilan',
+                        $testimoniSaya?->nama_tampilan ?? ($undanganDefaultTestimoni['label'] ?? $pengguna->nama),
+                    );
+                    $ratingAwal = (int) old('rating', $testimoniSaya?->rating ?? 5);
+                    $isiTestimoniAwal = (string) old('isi', $testimoniSaya?->isi ?? '');
+                    $bukaFormTestimoniAwal = !$testimoniSaya || $adaGalatTestimoni;
+                @endphp
+
+                <section id="testimoni-saya" x-data="{
+                    modeForm: {{ $bukaFormTestimoniAwal ? 'true' : 'false' }},
+                    rating: {{ max(1, min(5, $ratingAwal)) }},
+                    hoverRating: 0,
+                    undanganId: @js($undanganTerpilihAwal),
+                    namaTampilan: @js($namaTampilanAwal),
+                    isiTestimoni: @js($isiTestimoniAwal),
+                    daftarUndangan: @js($opsiUndanganTestimoni),
+                    labelRating: {
+                        1: 'Kurang Puas',
+                        2: 'Cukup',
+                        3: 'Baik',
+                        4: 'Puas',
+                        5: 'Sangat Memuaskan',
+                    },
+                    pilihUndanganBaru(idBaru) {
+                        const cocok = this.daftarUndangan.find((item) => String(item.id) === String(idBaru));
+                        const namaBawaan = this.daftarUndangan.map((item) => item.label);
+                        if (cocok && (!this.namaTampilan.trim() || namaBawaan.includes(this.namaTampilan.trim()))) {
+                            this.namaTampilan = cocok.label;
+                        }
+                    },
+                    get temaTerpilihLabel() {
+                        const cocok = this.daftarUndangan.find((item) => String(item.id) === String(this.undanganId));
+                        return cocok ? cocok.nama_tema : '';
+                    },
+                }"
+                    class="rounded-[1.5rem] bg-white p-5 sm:p-6 shadow-xs ring-1 ring-champagne/25">
+                    <div
+                        class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-champagne/15">
+                        <div class="flex items-center gap-3">
+                            <span
+                                class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-champagne/18 text-[#8A6D33] ring-1 ring-champagne/30 shrink-0">
+                                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                    <path
+                                        d="M12 2.75l2.76 5.59 6.17.9-4.46 4.35 1.05 6.14L12 16.83l-5.52 2.9 1.05-6.14L3.07 9.24l6.17-.9L12 2.75z" />
+                                </svg>
+                            </span>
+                            <div>
+                                <h2 class="font-sans text-base sm:text-lg font-bold text-charcoal tracking-tight">
+                                    Testimoni Saya
+                                </h2>
+                                <p class="text-xs text-charcoal/60">
+                                    Bagikan pengalaman Anda menggunakan SesiTemu.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    @if (!($bolehKirimTestimoni ?? false) && !$testimoniSaya)
+                        <div
+                            class="mt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-2xl bg-ivory/70 p-4 sm:p-5 ring-1 ring-champagne/25">
+                            <div class="space-y-1">
+                                <p class="text-sm font-semibold text-charcoal">
+                                    Testimoni Terbuka Setelah Undangan Aktif
+                                </p>
+                                <p class="text-xs text-charcoal/65 leading-relaxed max-w-2xl">
+                                    Untuk menjaga keaslian ulasan di halaman utama, fitur kirim testimoni aktif otomatis
+                                    setelah minimal satu undangan Anda berstatus aktif atau lunas.
+                                </p>
+                            </div>
+                            <a href="{{ route('dashboard.index') }}"
+                                class="inline-flex items-center justify-center gap-1.5 rounded-xl bg-sage px-4 py-2.5 text-xs font-semibold text-white hover:bg-[#3b5047] transition shrink-0">
+                                <span>Lihat Undangan Saya</span>
+                            </a>
+                        </div>
+                    @else
+                        @if ($testimoniSaya)
+                            <div x-show="!modeForm" x-cloak class="mt-4 space-y-4">
+                                <div class="rounded-2xl bg-ivory/75 p-4 sm:p-5 ring-1 ring-champagne/25 space-y-3.5">
+                                    <div class="flex flex-wrap items-center justify-between gap-3">
+                                        <div class="flex items-center gap-3 min-w-0">
+                                            <span
+                                                class="inline-flex h-11 w-11 items-center justify-center rounded-full bg-gradient-to-br from-[#273B32] to-[#3E584C] text-sm font-bold text-[#F5E3B8] ring-2 ring-champagne/30 shrink-0 select-none">
+                                                {{ $testimoniSaya->inisialNama() }}
+                                            </span>
+                                            <div class="min-w-0">
+                                                <p class="text-sm font-bold text-charcoal truncate">
+                                                    {{ $testimoniSaya->nama_tampilan }}
+                                                </p>
+                                                <div class="mt-0.5 flex flex-wrap items-center gap-1.5">
+                                                    @if ($testimoniSaya->tema?->nama_tema)
+                                                        <span
+                                                            class="inline-flex items-center rounded-full bg-sage/10 px-2.5 py-0.5 text-[11px] font-semibold text-sage">
+                                                            {{ $testimoniSaya->tema->nama_tema }}
+                                                        </span>
+                                                    @endif
+                                                    <span class="text-[11px] text-charcoal/50">
+                                                        Dikirim
+                                                        {{ $testimoniSaya->updated_at?->locale('id')->translatedFormat('d M Y') }}
+                                                    </span>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="flex items-center gap-0.5 text-amber-500"
+                                            aria-label="Rating {{ $testimoniSaya->rating }} dari 5 bintang">
+                                            @for ($bintang = 1; $bintang <= 5; $bintang++)
+                                                <svg class="h-4 w-4 {{ $bintang <= $testimoniSaya->rating ? 'text-amber-400' : 'text-charcoal/15' }}"
+                                                    viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                                    <path
+                                                        d="M12 2.75l2.76 5.59 6.17.9-4.46 4.35 1.05 6.14L12 16.83l-5.52 2.9 1.05-6.14L3.07 9.24l6.17-.9L12 2.75z" />
+                                                </svg>
+                                            @endfor
+                                        </div>
+                                    </div>
+
+                                    <p class="text-sm text-charcoal/85 leading-relaxed">
+                                        &ldquo;{{ $testimoniSaya->isi }}&rdquo;
+                                    </p>
+                                </div>
+
+                                @if ($bolehKirimTestimoni ?? false)
+                                    <div class="flex justify-end">
+                                        <button type="button" @click="modeForm = true"
+                                            class="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 rounded-xl border border-sage/30 bg-sage/5 px-4 py-2 text-xs font-semibold text-sage hover:bg-sage/10 transition cursor-pointer shrink-0">
+                                            <svg class="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="none"
+                                                stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                                stroke-linejoin="round" aria-hidden="true">
+                                                <path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
+                                                <path
+                                                    d="M18.375 2.625a1 1 0 0 1 3 3l-9.013 9.014a2 2 0 0 1-.853.505l-2.873.84a.5.5 0 0 1-.62-.62l.84-2.873a2 2 0 0 1 .506-.852z" />
+                                            </svg>
+                                            <span>Edit Testimoni</span>
+                                        </button>
+                                    </div>
+                                @endif
+                            </div>
+                        @endif
+
+                        @if ($bolehKirimTestimoni ?? false)
+                            <form x-show="modeForm" @if ($testimoniSaya) x-cloak @endif
+                                action="{{ route('dashboard.testimoni.simpan') }}" method="POST" class="mt-4 space-y-4"
+                                data-swal-loading data-swal-loading-title="Mengirim Testimoni..."
+                                data-swal-loading-text="Sedang menyimpan testimoni Anda...">
+                                @csrf
+
+                                <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+                                    <div class="lg:col-span-5 space-y-4">
+                                        <div>
+                                            <span class="block text-xs sm:text-sm font-semibold text-charcoal/85">
+                                                Rating Kepuasan <span class="text-rose-500">*</span>
+                                            </span>
+                                            <input type="hidden" name="rating" :value="rating">
+                                            <div
+                                                class="mt-2 flex items-center gap-2 rounded-xl border border-charcoal/15 bg-ivory/60 px-3.5 py-2.5">
+                                                <div class="flex items-center gap-1" @mouseleave="hoverRating = 0">
+                                                    @for ($bintang = 1; $bintang <= 5; $bintang++)
+                                                        <button type="button" @click="rating = {{ $bintang }}"
+                                                            @mouseenter="hoverRating = {{ $bintang }}"
+                                                            aria-label="Beri {{ $bintang }} bintang"
+                                                            class="p-0.5 transition-transform hover:scale-110 cursor-pointer focus:outline-none">
+                                                            <svg class="h-6 w-6 transition-colors"
+                                                                :class="(hoverRating || rating) >= {{ $bintang }} ?
+                                                                    'text-amber-400' : 'text-charcoal/20'"
+                                                                viewBox="0 0 24 24" fill="currentColor"
+                                                                aria-hidden="true">
+                                                                <path
+                                                                    d="M12 2.75l2.76 5.59 6.17.9-4.46 4.35 1.05 6.14L12 16.83l-5.52 2.9 1.05-6.14L3.07 9.24l6.17-.9L12 2.75z" />
+                                                            </svg>
+                                                        </button>
+                                                    @endfor
+                                                </div>
+                                                <span class="ml-auto text-xs font-semibold text-charcoal/70"
+                                                    x-text="labelRating[hoverRating || rating] || 'Sangat Memuaskan'"></span>
+                                            </div>
+                                            @error('rating')
+                                                <p class="mt-1 text-xs text-rose-600">{{ $message }}</p>
+                                            @enderror
+                                        </div>
+
+                                        @if ($opsiUndanganTestimoni->count() > 1)
+                                            <div>
+                                                <label for="testimoni_undangan_id"
+                                                    class="block text-xs sm:text-sm font-semibold text-charcoal/85">
+                                                    Pilih Undangan
+                                                </label>
+                                                <select id="testimoni_undangan_id" name="undangan_id"
+                                                    x-model="undanganId" @change="pilihUndanganBaru($event.target.value)"
+                                                    class="mt-1.5 w-full rounded-xl border border-charcoal/15 bg-ivory/60 px-3.5 py-2.5 text-sm text-charcoal focus:border-sage focus:bg-white focus:ring-2 focus:ring-sage/15 focus:outline-none transition">
+                                                    @foreach ($opsiUndanganTestimoni as $itemUnd)
+                                                        <option value="{{ $itemUnd['id'] }}">
+                                                            {{ $itemUnd['label'] }}{{ $itemUnd['nama_tema'] !== '' ? ' — ' . $itemUnd['nama_tema'] : '' }}
+                                                        </option>
+                                                    @endforeach
+                                                </select>
+                                                @error('undangan_id')
+                                                    <p class="mt-1 text-xs text-rose-600">{{ $message }}</p>
+                                                @enderror
+                                            </div>
+                                        @elseif ($undanganDefaultTestimoni)
+                                            <input type="hidden" name="undangan_id"
+                                                value="{{ $undanganDefaultTestimoni['id'] }}">
+                                        @endif
+
+                                        <div>
+                                            <label for="testimoni_nama_tampilan"
+                                                class="block text-xs sm:text-sm font-semibold text-charcoal/85">
+                                                Nama Pasangan / Tampilan <span class="text-rose-500">*</span>
+                                            </label>
+                                            <input id="testimoni_nama_tampilan" name="nama_tampilan" type="text"
+                                                x-model="namaTampilan" required maxlength="100"
+                                                placeholder="Contoh: Dodi & Windy"
+                                                class="mt-1.5 w-full rounded-xl border border-charcoal/15 bg-ivory/60 px-3.5 py-2.5 text-sm text-charcoal focus:border-sage focus:bg-white focus:ring-2 focus:ring-sage/15 focus:outline-none transition">
+                                            <p class="mt-1 text-[11px] text-charcoal/55" x-show="temaTerpilihLabel">
+                                                Tema yang ditampilkan: <span class="font-semibold text-sage"
+                                                    x-text="temaTerpilihLabel"></span>
+                                            </p>
+                                            @error('nama_tampilan')
+                                                <p class="mt-1 text-xs text-rose-600">{{ $message }}</p>
+                                            @enderror
+                                        </div>
+                                    </div>
+
+                                    <div class="lg:col-span-7 flex flex-col">
+                                        <div class="flex items-center justify-between gap-2">
+                                            <label for="testimoni_isi"
+                                                class="block text-xs sm:text-sm font-semibold text-charcoal/85">
+                                                Isi Testimoni <span class="text-rose-500">*</span>
+                                            </label>
+                                            <span class="text-[11px] font-medium tabular-nums"
+                                                :class="isiTestimoni.trim().length < 15 ? 'text-charcoal/45' : 'text-sage'"
+                                                x-text="`${isiTestimoni.length}/500`"></span>
+                                        </div>
+                                        <textarea id="testimoni_isi" name="isi" rows="5" required minlength="15" maxlength="500"
+                                            x-model="isiTestimoni"
+                                            placeholder="Ceritakan pengalaman Anda membuat undangan digital di SesiTemu, tampilan tema, kemudahan sebar tamu, atau respon tamu undangan..."
+                                            class="mt-1.5 flex-1 w-full rounded-xl border border-charcoal/15 bg-ivory/60 px-3.5 py-2.5 text-sm text-charcoal leading-relaxed focus:border-sage focus:bg-white focus:ring-2 focus:ring-sage/15 focus:outline-none transition resize-y"></textarea>
+                                        @error('isi')
+                                            <p class="mt-1 text-xs text-rose-600">{{ $message }}</p>
+                                        @enderror
+                                        <p class="mt-1.5 text-[11px] text-charcoal/55">
+                                            Minimal 15 karakter.
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <div class="pt-1 flex flex-col-reverse sm:flex-row sm:items-center justify-end gap-2.5">
+                                    @if ($testimoniSaya)
+                                        <button type="button" @click="modeForm = false"
+                                            class="w-full sm:w-auto inline-flex items-center justify-center rounded-xl border border-charcoal/15 bg-white px-4 py-2.5 text-xs sm:text-sm font-semibold text-charcoal/75 hover:bg-ivory transition cursor-pointer">
+                                            Batal
+                                        </button>
+                                    @endif
+                                    <button type="submit"
+                                        class="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl bg-sage px-5 py-2.5 text-xs sm:text-sm font-semibold text-white shadow-xs hover:bg-[#3b5047] active:scale-95 transition cursor-pointer">
+                                        <svg class="h-4 w-4 text-[#F5E3B8] shrink-0" viewBox="0 0 24 24"
+                                            fill="currentColor" aria-hidden="true">
+                                            <path
+                                                d="M12 2.75l2.76 5.59 6.17.9-4.46 4.35 1.05 6.14L12 16.83l-5.52 2.9 1.05-6.14L3.07 9.24l6.17-.9L12 2.75z" />
+                                        </svg>
+                                        <span>{{ $testimoniSaya ? 'Simpan Perubahan Testimoni' : 'Kirim Testimoni' }}</span>
+                                    </button>
+                                </div>
+                            </form>
+                        @endif
+                    @endif
+                </section>
             </main>
         </div>
 

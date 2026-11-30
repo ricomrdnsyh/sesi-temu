@@ -10,6 +10,7 @@ use App\Models\KategoriTamu;
 use App\Models\Pengguna;
 use App\Models\TamuUndangan;
 use App\Models\Tema;
+use App\Models\Testimoni;
 use App\Models\Transaksi;
 use App\Models\Undangan;
 use App\Rules\BerkasUnggahanAman;
@@ -833,13 +834,100 @@ class DashboardUndanganController extends Controller
             ->take(5)
             ->get();
 
+        $testimoniSaya = $pengguna->testimoni()
+            ->with(['undangan:id,slug,nama_panggilan_pria,nama_panggilan_wanita', 'tema:id,nama_tema'])
+            ->first();
+        $undanganLayakTestimoni = $pengguna->daftarUndanganLayakTestimoni();
+
         return view('dashboard.profil', [
             'pengguna' => $pengguna,
             'totalUndangan' => $totalUndangan,
             'totalUndanganAktif' => $totalUndanganAktif,
             'totalTransaksi' => $totalTransaksi,
             'riwayatTransaksi' => $riwayatTransaksi,
+            'testimoniSaya' => $testimoniSaya,
+            'undanganLayakTestimoni' => $undanganLayakTestimoni,
+            'bolehKirimTestimoni' => $undanganLayakTestimoni->isNotEmpty(),
         ]);
+    }
+
+    public function simpanTestimoni(Request $request): RedirectResponse
+    {
+        $pengguna = $request->user();
+        $undanganLayak = $pengguna->daftarUndanganLayakTestimoni();
+
+        if ($undanganLayak->isEmpty()) {
+            return redirect()->back(fallback: route('dashboard.index'))
+                ->with('error', 'Fitur testimoni tersedia setelah minimal satu undangan Anda berstatus aktif atau lunas.');
+        }
+
+        $tervalidasi = $request->validate([
+            'undangan_id' => ['nullable', 'integer'],
+            'nama_tampilan' => ['required', 'string', 'min:2', 'max:100'],
+            'rating' => ['required', 'integer', 'min:1', 'max:5'],
+            'isi' => ['required', 'string', 'min:15', 'max:500'],
+        ], [
+            'nama_tampilan.required' => 'Nama pasangan atau nama tampilan wajib diisi.',
+            'nama_tampilan.min' => 'Nama tampilan minimal 2 karakter.',
+            'nama_tampilan.max' => 'Nama tampilan maksimal 100 karakter.',
+            'rating.required' => 'Silakan pilih rating bintang 1 sampai 5.',
+            'rating.integer' => 'Rating harus berupa angka 1 sampai 5.',
+            'rating.min' => 'Rating minimal 1 bintang.',
+            'rating.max' => 'Rating maksimal 5 bintang.',
+            'isi.required' => 'Isi testimoni wajib ditulis.',
+            'isi.min' => 'Isi testimoni minimal 15 karakter agar informatif.',
+            'isi.max' => 'Isi testimoni maksimal 500 karakter.',
+        ]);
+
+        $undanganTerpilih = null;
+        if (! empty($tervalidasi['undangan_id'])) {
+            $undanganTerpilih = $undanganLayak->firstWhere('id', (int) $tervalidasi['undangan_id']);
+            if (! $undanganTerpilih) {
+                throw ValidationException::withMessages([
+                    'undangan_id' => 'Undangan yang dipilih belum aktif atau bukan milik akun Anda.',
+                ]);
+            }
+        } else {
+            $undanganTerpilih = $undanganLayak->first();
+        }
+
+        $namaTampilan = preg_replace('/\s+/', ' ', trim((string) $tervalidasi['nama_tampilan'])) ?? '';
+        $isiTestimoni = trim((string) $tervalidasi['isi']);
+
+        $testimoniLama = $pengguna->testimoni()->first();
+
+        if ($testimoniLama) {
+            $testimoniLama->update([
+                'undangan_id' => $undanganTerpilih?->id,
+                'tema_id' => $undanganTerpilih?->tema_id,
+                'nama_tampilan' => $namaTampilan,
+                'rating' => (int) $tervalidasi['rating'],
+                'isi' => $isiTestimoni,
+                'status' => 'menunggu',
+                'sumber' => 'client',
+                'disetujui_pada' => null,
+            ]);
+
+            return redirect()->back(fallback: route('dashboard.index'))
+                ->with('sukses', 'Terima kasih! Testimoni Anda berhasil diperbarui.');
+        }
+
+        Testimoni::create([
+            'pengguna_id' => $pengguna->id,
+            'undangan_id' => $undanganTerpilih?->id,
+            'tema_id' => $undanganTerpilih?->tema_id,
+            'nama_tampilan' => $namaTampilan,
+            'keterangan' => null,
+            'rating' => (int) $tervalidasi['rating'],
+            'isi' => $isiTestimoni,
+            'status' => 'menunggu',
+            'unggulan' => false,
+            'sumber' => 'client',
+            'disetujui_pada' => null,
+        ]);
+
+        return redirect()->back(fallback: route('dashboard.index'))
+            ->with('sukses', 'Terima kasih! Testimoni Anda berhasil dikirim.');
     }
 
     public function perbaruiProfil(Request $request): RedirectResponse

@@ -80,6 +80,25 @@ input[type="search"]:not(.dt-input)::-webkit-search-results-decoration {
     }
 }
 
+.testimoni-slide-kartu {
+    flex: 0 0 100%;
+    width: 100%;
+}
+
+@media (min-width: 640px) {
+    .testimoni-slide-kartu {
+        flex: 0 0 calc((100% - 1.25rem) / 2);
+        width: calc((100% - 1.25rem) / 2);
+    }
+}
+
+@media (min-width: 1024px) {
+    .testimoni-slide-kartu[data-slot-desktop="3"] {
+        flex: 0 0 calc((100% - 2.5rem) / 3);
+        width: calc((100% - 2.5rem) / 3);
+    }
+}
+
 /* SesiTemu Admin DataTables Theme */
 div.dt-container {
     max-width: 100%;

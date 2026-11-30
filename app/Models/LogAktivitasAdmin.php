@@ -36,6 +36,7 @@ class LogAktivitasAdmin extends Model
         'pengaturan' => 'Pengaturan',
         'profil' => 'Profil Admin',
         'buku_tamu' => 'Buku Tamu',
+        'testimoni' => 'Testimoni',
     ];
 
     protected function casts(): array
@@ -110,6 +111,9 @@ class LogAktivitasAdmin extends Model
             'buat' => 'Tambah Data',
             'ubah' => 'Perbarui Data',
             'hapus' => 'Hapus Data',
+            'setujui' => 'Setujui Tayang',
+            'sembunyikan' => 'Sembunyikan',
+            'unggulan' => 'Ubah Unggulan',
             default => ucfirst(str_replace('_', ' ', $this->aksi)),
         };
     }
@@ -117,10 +121,10 @@ class LogAktivitasAdmin extends Model
     public function badgeAksiClass(): string
     {
         return match ($this->aksi) {
-            'verifikasi', 'aktifkan', 'perpanjang', 'buat' => 'bg-sage/15 text-sage',
+            'verifikasi', 'aktifkan', 'perpanjang', 'buat', 'setujui' => 'bg-sage/15 text-sage',
             'tolak', 'hapus' => 'bg-rose-100 text-rose-700',
-            'nonaktifkan', 'reset_diskon', 'bersihkan' => 'bg-amber-100 text-amber-800',
-            'impersonate' => 'bg-sky-100 text-sky-800',
+            'nonaktifkan', 'reset_diskon', 'bersihkan', 'sembunyikan' => 'bg-amber-100 text-amber-800',
+            'impersonate', 'unggulan' => 'bg-sky-100 text-sky-800',
             default => 'bg-charcoal/10 text-charcoal/80',
         };
     }

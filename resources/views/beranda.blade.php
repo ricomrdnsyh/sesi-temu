@@ -161,76 +161,10 @@
             this.sampulLightboxSlug = null;
         }
     }">
-        <header class="sticky top-0 z-40 bg-ivory/95 backdrop-blur-md border-b border-champagne/20 px-4 sm:px-6 lg:px-8">
-            <div class="max-w-7xl mx-auto h-14 md:h-16 flex items-center justify-between gap-3">
-                <a href="{{ route('beranda') }}" class="flex items-center group shrink-0">
-                    <img src="{{ asset('logo/logo-horizontal.webp') }}" alt="Logo SesiTemu"
-                        class="h-9 sm:h-11 w-auto object-contain transition-transform duration-200 group-hover:scale-[1.03]">
-                    <span class="sr-only">SesiTemu</span>
-                </a>
-
-                <div class="flex md:hidden items-center gap-2 shrink-0">
-                    <button type="button" @click="sheetBuatTerbuka = true"
-                        class="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 text-[11px] font-semibold text-charcoal ring-1 ring-champagne/35 shadow-2xs hover:border-sage transition cursor-pointer">
-                        <svg class="w-3.5 h-3.5 text-sage" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
-                            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
-                        </svg>
-                        <span>Cek Link</span>
-                    </button>
-                </div>
-
-                <nav class="hidden md:flex items-center gap-6 lg:gap-7 text-sm font-medium text-charcoal/80">
-                    <a href="#beranda" @click="seksiAktif = 'beranda'"
-                        :class="seksiAktif === 'beranda' ? 'text-sage font-semibold' : ''"
-                        class="hover:text-sage transition">Beranda</a>
-                    <a href="#keunggulan" @click="seksiAktif = 'fitur'"
-                        :class="seksiAktif === 'fitur' ? 'text-sage font-semibold' : ''"
-                        class="hover:text-sage transition">Fitur</a>
-                    <a href="#katalog-tema" @click="seksiAktif = 'tema'"
-                        :class="seksiAktif === 'tema' ? 'text-sage font-semibold' : ''"
-                        class="hover:text-sage transition">Katalog Tema</a>
-                    <a href="#paket-harga" @click="seksiAktif = 'harga'"
-                        :class="seksiAktif === 'harga' ? 'text-sage font-semibold' : ''"
-                        class="hover:text-sage transition">Paket Harga</a>
-                    <a href="#faq" @click="seksiAktif = 'faq'"
-                        :class="seksiAktif === 'faq' ? 'text-sage font-semibold' : ''"
-                        class="hover:text-sage transition">FAQ</a>
-                </nav>
-
-                <div class="hidden md:flex items-center gap-2 sm:gap-3 shrink-0">
-                    @auth
-                        <a href="{{ auth()->user()->adalahAdmin() ? '/admin' : '/dashboard' }}"
-                            class="rounded-xl bg-sage px-3.5 sm:px-4 py-1.5 sm:py-2 text-xs sm:text-sm font-semibold text-white hover:bg-sage/90 transition">
-                            {{ auth()->user()->adalahAdmin() ? 'Panel Admin' : 'Dashboard Saya' }}
-                        </a>
-                    @else
-                        <a href="{{ route('daftar') }}"
-                            class="inline-flex items-center gap-1.5 rounded-xl bg-sage px-4 py-2 text-xs sm:text-sm font-semibold text-white shadow-sm hover:bg-sage/90 hover:-translate-y-0.5 transition">
-                            <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" viewBox="0 0 24 24" fill="none"
-                                stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"
-                                aria-hidden="true">
-                                <line x1="12" x2="12" y1="5" y2="19" />
-                                <line x1="5" x2="19" y1="12" y2="12" />
-                            </svg>
-                            <span>Buat Undangan</span>
-                        </a>
-                        <a href="{{ route('login') }}"
-                            class="inline-flex items-center gap-1.5 rounded-xl border-[1.5px] border-sage bg-white/85 px-3 sm:px-4 py-1.5 sm:py-2 text-xs sm:text-sm font-semibold text-sage hover:bg-sage/10 hover:-translate-y-0.5 transition shadow-2xs">
-                            <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" viewBox="0 0 24 24" fill="none"
-                                stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"
-                                aria-hidden="true">
-                                <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4" />
-                                <polyline points="10 17 15 12 10 7" />
-                                <line x1="15" x2="3" y1="12" y2="12" />
-                            </svg>
-                            <span>Masuk</span>
-                        </a>
-                    @endauth
-                </div>
-            </div>
-        </header>
+        @include('partials._navbar-publik', [
+            'dalamBeranda' => true,
+            'tampilkanLinkTestimoni' => !empty($daftarTestimoni),
+        ])
 
         <section id="beranda" :class="tabMobile === 'beranda' ? 'block' : 'hidden md:block'"
             class="relative overflow-hidden bg-gradient-to-b from-ivory via-[#FAF5EC] to-white pt-5 pb-8 sm:pt-9 sm:pb-12 lg:py-12 px-4 sm:px-6 lg:px-8">
@@ -1079,6 +1013,267 @@
             </div>
         </section>
 
+        @if (!empty($daftarTestimoni))
+            @php
+                $jumlahAsliTestimoni = count($daftarTestimoni);
+                $slotDesktopTestimoni = $jumlahAsliTestimoni >= 3 ? 3 : 2;
+                $jumlahSalinanAkhir = $jumlahAsliTestimoni > 1 ? min($slotDesktopTestimoni, $jumlahAsliTestimoni) : 0;
+                $daftarSlideTestimoni = [];
+                foreach ($daftarTestimoni as $idxAsli => $itemAsli) {
+                    $daftarSlideTestimoni[] = [
+                        'item' => $itemAsli,
+                        'warna_idx' => $idxAsli,
+                        'kloning' => false,
+                    ];
+                }
+                for ($k = 0; $k < $jumlahSalinanAkhir; $k++) {
+                    $daftarSlideTestimoni[] = [
+                        'item' => $daftarTestimoni[$k],
+                        'warna_idx' => $k,
+                        'kloning' => true,
+                    ];
+                }
+            @endphp
+            <section id="testimoni"
+                :class="tabMobile === 'beranda' ? 'block' : 'hidden md:block'"
+                class="relative py-14 md:py-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-[#2B3D35] via-[#364B41] to-[#24342D] text-ivory overflow-hidden">
+                <div aria-hidden="true"
+                    class="pointer-events-none absolute -top-28 left-1/2 -translate-x-1/2 h-64 w-[36rem] rounded-full bg-[#E5CE9A]/10 blur-3xl">
+                </div>
+                <div aria-hidden="true"
+                    class="pointer-events-none absolute -bottom-28 right-10 h-56 w-72 rounded-full bg-[#1C2A24]/50 blur-3xl">
+                </div>
+
+                <div class="relative max-w-7xl mx-auto">
+                    <div class="text-center max-w-xl mx-auto">
+                        <p class="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#EAD49E]">
+                            Kata Pasangan SesiTemu
+                        </p>
+                        <h2 class="mt-2 font-logo text-[1.7rem] sm:text-4xl font-bold text-white tracking-tight">
+                            Testimoni Pasangan Bahagia
+                        </h2>
+                        <div class="mt-3 flex flex-wrap items-center justify-center gap-2 text-xs sm:text-sm text-ivory/80">
+                            <span class="inline-flex items-center gap-0.5" aria-hidden="true">
+                                @for ($s = 1; $s <= 5; $s++)
+                                    <svg class="h-3.5 w-3.5 sm:h-4 sm:w-4 {{ $s <= (int) round((float) ($rataRatingTestimoni ?? 5)) ? 'text-amber-300' : 'text-white/25' }}"
+                                        viewBox="0 0 24 24" fill="currentColor">
+                                        <path
+                                            d="M12 2.75l2.76 5.59 6.17.9-4.46 4.35 1.05 6.14L12 16.83l-5.52 2.9 1.05-6.14L3.07 9.24l6.17-.9L12 2.75z" />
+                                    </svg>
+                                @endfor
+                            </span>
+                            <span class="font-bold tabular-nums text-white">
+                                {{ number_format((float) ($rataRatingTestimoni ?? 5), 1) }}
+                            </span>
+                            <span class="text-ivory/40">&bull;</span>
+                            <span>{{ (int) ($totalTestimoniTayang ?? $jumlahAsliTestimoni) }} ulasan terverifikasi</span>
+                        </div>
+                    </div>
+
+                    @if ($jumlahAsliTestimoni === 1)
+                        <div data-testimoni-carousel class="mt-8 sm:mt-10 max-w-lg mx-auto py-3">
+                            @include('partials._kartu-testimoni', [
+                                'item' => $daftarTestimoni[0],
+                                'warnaIdx' => 0,
+                                'kloning' => false,
+                                'potongIsi' => false,
+                            ])
+                        </div>
+                    @else
+                        <div
+                            data-testimoni-carousel
+                            x-data="{
+                                total: {{ $jumlahAsliTestimoni }},
+                                indeks: 0,
+                                dijeda: false,
+                                jedaMs: 3600,
+                                timerId: null,
+                                fallbackResetId: null,
+                                sentuhAwalX: null,
+                                observerUkuran: null,
+                                init() {
+                                    this.$nextTick(() => {
+                                        this.terapkanPosisi(false);
+                                    });
+
+                                    if (typeof ResizeObserver !== 'undefined' && this.$refs.viewport) {
+                                        this.observerUkuran = new ResizeObserver(() => {
+                                            if (this.indeks >= this.total) {
+                                                this.indeks = this.indeks % this.total;
+                                            }
+                                            this.terapkanPosisi(false);
+                                        });
+                                        this.observerUkuran.observe(this.$refs.viewport);
+                                    }
+
+                                    this.mulaiOtomatis();
+                                },
+                                destroy() {
+                                    this.hentiOtomatis();
+                                    this.bersihkanFallbackReset();
+                                    this.observerUkuran?.disconnect();
+                                },
+                                lebarLangkah() {
+                                    const track = this.$refs.track;
+                                    if (!track || track.children.length === 0) {
+                                        return 0;
+                                    }
+                                    if (track.children.length >= 2) {
+                                        return track.children[1].offsetLeft - track.children[0].offsetLeft;
+                                    }
+                                    return track.children[0].offsetWidth;
+                                },
+                                terapkanPosisi(denganAnimasi = true) {
+                                    const track = this.$refs.track;
+                                    const langkah = this.lebarLangkah();
+                                    if (!track || langkah <= 0) {
+                                        return;
+                                    }
+                                    const targetX = -Math.round(this.indeks * langkah);
+                                    if (denganAnimasi) {
+                                        track.style.transition = 'transform 680ms cubic-bezier(0.25, 0.8, 0.25, 1)';
+                                        track.style.transform = `translate3d(${targetX}px, 0, 0)`;
+                                    } else {
+                                        track.style.transition = 'none';
+                                        track.style.transform = `translate3d(${targetX}px, 0, 0)`;
+                                        void track.offsetHeight;
+                                    }
+                                },
+                                bersihkanFallbackReset() {
+                                    if (this.fallbackResetId !== null) {
+                                        window.clearTimeout(this.fallbackResetId);
+                                        this.fallbackResetId = null;
+                                    }
+                                },
+                                rapikanJikaDiKlon() {
+                                    if (this.indeks >= this.total) {
+                                        this.bersihkanFallbackReset();
+                                        this.indeks = this.indeks % this.total;
+                                        this.terapkanPosisi(false);
+                                    }
+                                },
+                                selesaiTransisi(event) {
+                                    if (event && event.target !== this.$refs.track) {
+                                        return;
+                                    }
+                                    if (this.indeks >= this.total) {
+                                        this.rapikanJikaDiKlon();
+                                    }
+                                },
+                                mulaiOtomatis() {
+                                    this.hentiOtomatis();
+                                    if (window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches) {
+                                        return;
+                                    }
+                                    this.timerId = window.setInterval(() => {
+                                        if (!this.dijeda && !document.hidden) {
+                                            this.berikutnya(false);
+                                        }
+                                    }, this.jedaMs);
+                                },
+                                hentiOtomatis() {
+                                    if (this.timerId !== null) {
+                                        window.clearInterval(this.timerId);
+                                        this.timerId = null;
+                                    }
+                                },
+                                berikutnya(resetTimer = true) {
+                                    this.rapikanJikaDiKlon();
+                                    this.indeks = this.indeks + 1;
+                                    this.terapkanPosisi(true);
+
+                                    if (this.indeks >= this.total) {
+                                        this.bersihkanFallbackReset();
+                                        this.fallbackResetId = window.setTimeout(() => {
+                                            this.rapikanJikaDiKlon();
+                                        }, 740);
+                                    }
+
+                                    if (resetTimer) {
+                                        this.mulaiOtomatis();
+                                    }
+                                },
+                                sebelumnya(resetTimer = true) {
+                                    this.bersihkanFallbackReset();
+                                    if (this.indeks <= 0) {
+                                        this.indeks = this.total;
+                                        this.terapkanPosisi(false);
+                                    }
+                                    this.indeks = this.indeks - 1;
+                                    this.terapkanPosisi(true);
+
+                                    if (resetTimer) {
+                                        this.mulaiOtomatis();
+                                    }
+                                },
+                                mulaiSentuh(e) {
+                                    this.dijeda = true;
+                                    this.hentiOtomatis();
+                                    this.sentuhAwalX = e.changedTouches?.[0]?.clientX ?? null;
+                                },
+                                akhirSentuh(e) {
+                                    const akhirX = e.changedTouches?.[0]?.clientX ?? null;
+                                    if (this.sentuhAwalX !== null && akhirX !== null) {
+                                        const selisih = akhirX - this.sentuhAwalX;
+                                        if (selisih > 42) {
+                                            this.sebelumnya(false);
+                                        } else if (selisih < -42) {
+                                            this.berikutnya(false);
+                                        }
+                                    }
+                                    this.sentuhAwalX = null;
+                                    this.dijeda = false;
+                                    this.mulaiOtomatis();
+                                },
+                            }"
+                            @mouseenter="dijeda = true; hentiOtomatis()"
+                            @mouseleave="dijeda = false; mulaiOtomatis()"
+                            @focusin="dijeda = true; hentiOtomatis()"
+                            @focusout="dijeda = false; mulaiOtomatis()"
+                            @resize.window="terapkanPosisi(false)"
+                            class="mt-6 sm:mt-8 {{ $jumlahAsliTestimoni === 2 ? 'max-w-4xl mx-auto' : '' }}"
+                        >
+                            <div
+                                x-ref="viewport"
+                                @touchstart.passive="mulaiSentuh($event)"
+                                @touchend.passive="akhirSentuh($event)"
+                                class="overflow-hidden py-6"
+                            >
+                                <div
+                                    x-ref="track"
+                                    @transitionend="selesaiTransisi($event)"
+                                    class="flex items-stretch gap-5 will-change-transform"
+                                >
+                                    @foreach ($daftarSlideTestimoni as $slide)
+                                        @include('partials._kartu-testimoni', [
+                                            'item' => $slide['item'],
+                                            'warnaIdx' => $slide['warna_idx'],
+                                            'kloning' => $slide['kloning'],
+                                            'potongIsi' => true,
+                                            'kelasArtikel' => 'testimoni-slide-kartu',
+                                            'slotDesktop' => $slotDesktopTestimoni,
+                                        ])
+                                    @endforeach
+                                </div>
+                            </div>
+                        </div>
+                    @endif
+
+                    <div class="mt-4 text-center">
+                        <a href="{{ route('halaman.testimoni') }}"
+                            class="group inline-flex items-center justify-center gap-2 rounded-xl border border-white/30 bg-white/12 px-5 py-2.5 text-xs sm:text-sm font-semibold text-white hover:border-white hover:bg-white hover:text-sage hover:shadow-md hover:-translate-y-0.5 transition-all duration-200">
+                            <span>Lihat semua testimoni</span>
+                            <svg class="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M5 12h14" />
+                                <path d="m12 5 7 7-7 7" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </section>
+        @endif
+
         <section id="katalog-tema" :class="tabMobile === 'tema' ? 'block' : 'hidden md:block'"
             class="pt-5 pb-10 md:py-20 bg-white px-4 sm:px-6 lg:px-8">
             <div class="max-w-7xl mx-auto">
@@ -1654,124 +1849,7 @@
             </div>
         </section>
 
-        <footer
-            class="relative overflow-hidden pt-10 sm:pt-12 pb-24 md:pb-8 px-4 sm:px-6 lg:px-8 bg-[#FAF7F0] text-charcoal">
-            <div aria-hidden="true"
-                class="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-champagne/55 to-transparent">
-            </div>
-            <div aria-hidden="true"
-                class="pointer-events-none absolute -top-24 right-12 w-72 h-72 rounded-full bg-champagne/10 blur-3xl">
-            </div>
-            <div aria-hidden="true"
-                class="pointer-events-none absolute -bottom-24 left-8 w-64 h-64 rounded-full bg-sage/8 blur-3xl">
-            </div>
-
-            <div class="relative max-w-7xl mx-auto">
-                <div
-                    class="pb-8 border-b border-champagne/25 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8">
-                    <div
-                        class="flex flex-col sm:flex-row items-center sm:items-center gap-4 sm:gap-6 text-center sm:text-left">
-                        <a href="{{ route('beranda') }}" class="inline-flex items-center shrink-0 group">
-                            <img src="{{ asset('logo/logo-editorial.webp') }}" alt="Logo SesiTemu"
-                                class="h-14 sm:h-[4.25rem] w-auto object-contain transition-transform duration-200 group-hover:scale-[1.03]">
-                        </a>
-
-                        <div aria-hidden="true"
-                            class="hidden sm:block h-14 w-px shrink-0 bg-gradient-to-b from-transparent via-champagne/45 to-transparent">
-                        </div>
-
-                        <p class="text-xs sm:text-[13px] text-charcoal/70 leading-relaxed max-w-sm">
-                            Platform undangan digital modern. Susun draft gratis dengan galeri ringan WebP, RSVP
-                            tamu, amplop digital, dan link personal WhatsApp.
-                        </p>
-                    </div>
-
-                    <div class="flex flex-col items-center lg:items-end space-y-3">
-                        <p
-                            class="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.2em] text-[#8A6D33]">
-                            <span class="h-1.5 w-1.5 rounded-full bg-champagne"></span>
-                            <span>Ikuti Kami</span>
-                        </p>
-
-                        <div class="grid grid-cols-2 gap-2.5 w-full sm:w-auto">
-                            <a href="https://www.instagram.com/sesitemu.id" target="_blank" rel="noopener"
-                                aria-label="Instagram SesiTemu"
-                                class="group flex items-center justify-between gap-3 rounded-2xl bg-white px-4 py-2.5 ring-1 ring-champagne/25 shadow-2xs hover:ring-[#E1306C]/45 hover:-translate-y-0.5 transition">
-                                <div class="flex items-center gap-2.5 min-w-0">
-                                    <span
-                                        class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[#FDF2F7] text-[#C13584] ring-1 ring-[#E1306C]/15">
-                                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                                            aria-hidden="true">
-                                            <rect width="20" height="20" x="2" y="2" rx="5"
-                                                ry="5" />
-                                            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
-                                            <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
-                                        </svg>
-                                    </span>
-                                    <div class="min-w-0 leading-tight text-left">
-                                        <span
-                                            class="block text-xs font-semibold text-charcoal group-hover:text-[#C13584] transition">Instagram</span>
-                                        <span class="block text-[11px] text-charcoal/55 truncate">@sesitemu.id</span>
-                                    </div>
-                                </div>
-                                <svg class="w-3.5 h-3.5 shrink-0 text-charcoal/30 group-hover:text-[#C13584] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition"
-                                    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-                                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                    <path d="M7 17 17 7" />
-                                    <path d="M7 7h10v10" />
-                                </svg>
-                            </a>
-
-                            <a href="https://www.tiktok.com/@sesitemu.id" target="_blank" rel="noopener"
-                                aria-label="TikTok SesiTemu"
-                                class="group flex items-center justify-between gap-3 rounded-2xl bg-white px-4 py-2.5 ring-1 ring-champagne/25 shadow-2xs hover:ring-charcoal/35 hover:-translate-y-0.5 transition">
-                                <div class="flex items-center gap-2.5 min-w-0">
-                                    <span
-                                        class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-charcoal/6 text-charcoal ring-1 ring-charcoal/10">
-                                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                                            <path
-                                                d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1v-3.5a6.37 6.37 0 0 0-.79-.05A6.34 6.34 0 0 0 3.15 15a6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.34-6.34V8.87a8.16 8.16 0 0 0 4.76 1.52v-3.4a4.85 4.85 0 0 1-1-.3Z" />
-                                        </svg>
-                                    </span>
-                                    <div class="min-w-0 leading-tight text-left">
-                                        <span
-                                            class="block text-xs font-semibold text-charcoal group-hover:text-black transition">TikTok</span>
-                                        <span class="block text-[11px] text-charcoal/55 truncate">@sesitemu.id</span>
-                                    </div>
-                                </div>
-                                <svg class="w-3.5 h-3.5 shrink-0 text-charcoal/30 group-hover:text-charcoal group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition"
-                                    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-                                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                    <path d="M7 17 17 7" />
-                                    <path d="M7 7h10v10" />
-                                </svg>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-
-                <div
-                    class="pt-5 md:pr-14 flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
-                    <p class="text-xs text-charcoal/55">
-                        &copy; {{ now()->format('Y') }} <span class="font-semibold text-[#1D3B2C]">SesiTemu.id</span>.
-                        Seluruh hak cipta dilindungi.
-                    </p>
-                    <nav aria-label="Tautan Legal"
-                        class="flex flex-wrap items-center justify-center sm:justify-end gap-x-4 gap-y-1 text-xs font-medium text-charcoal/70">
-                        <a href="{{ route('halaman.kebijakan-privasi') }}"
-                            class="hover:text-sage hover:underline underline-offset-4 transition">
-                            Kebijakan Privasi
-                        </a>
-                        <span aria-hidden="true" class="text-champagne/60">&bull;</span>
-                        <a href="{{ route('halaman.syarat-ketentuan') }}"
-                            class="hover:text-sage hover:underline underline-offset-4 transition">
-                            Syarat &amp; Ketentuan
-                        </a>
-                    </nav>
-                </div>
-            </div>
-        </footer>
+        @include('partials._footer-publik')
 
         <x-bottom-nav-publik halaman="beranda" :dalam-beranda="true" />
 

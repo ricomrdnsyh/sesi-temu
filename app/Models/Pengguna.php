@@ -4,8 +4,10 @@ namespace App\Models;
 
 use Database\Factories\PenggunaFactory;
 use Illuminate\Database\Eloquent\Casts\Attribute;
+use Illuminate\Database\Eloquent\Collection as EloquentCollection;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
@@ -75,6 +77,39 @@ class Pengguna extends Authenticatable
     public function logAktivitas(): HasMany
     {
         return $this->hasMany(LogAktivitasAdmin::class, 'admin_id');
+    }
+
+    public function testimoni(): HasOne
+    {
+        return $this->hasOne(Testimoni::class, 'pengguna_id');
+    }
+
+    /**
+     * Daftar undangan milik pengguna yang sudah aktif atau memiliki transaksi lunas
+     * sehingga memenuhi syarat untuk mengirim testimoni.
+     *
+     * @return EloquentCollection<int, Undangan>
+     */
+    public function daftarUndanganLayakTestimoni(): EloquentCollection
+    {
+        return $this->undangan()
+            ->where(static function ($q): void {
+                $q->where('status_publikasi', true)
+                    ->orWhereHas('transaksi', static fn ($t) => $t->where('status', 'lunas'));
+            })
+            ->with('tema:id,nama_tema')
+            ->latest()
+            ->get();
+    }
+
+    public function bolehKirimTestimoni(): bool
+    {
+        return $this->undangan()
+            ->where(static function ($q): void {
+                $q->where('status_publikasi', true)
+                    ->orWhereHas('transaksi', static fn ($t) => $t->where('status', 'lunas'));
+            })
+            ->exists();
     }
 
     public function adalahAdmin(): bool

@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use App\Models\Testimoni;
 use App\Models\Transaksi;
 use App\Models\Undangan;
 use App\Policies\UndanganPolicy;
@@ -37,6 +38,49 @@ class AppServiceProvider extends ServiceProvider
                 );
                 $view->with('jumlahAntreanVerifikasi', $jumlah);
             }
+
+            if (! array_key_exists('jumlahAntreanTestimoni', $view->getData())) {
+                $jumlahTestimoni = (int) Cache::remember(
+                    Testimoni::CACHE_MENUNGGU_KEY,
+                    now()->addMinutes(5),
+                    static fn (): int => Testimoni::where('status', 'menunggu')->count()
+                );
+                $view->with('jumlahAntreanTestimoni', $jumlahTestimoni);
+            }
+        });
+
+        View::composer('dashboard._modal-testimoni', static function (ViewInstance $view): void {
+            $pengguna = auth()->user();
+            if (! $pengguna || $pengguna->adalahAdmin()) {
+                $view->with('tampilkanModalTestimoni', false);
+
+                return;
+            }
+
+            if ($pengguna->testimoni()->exists()) {
+                $view->with('tampilkanModalTestimoni', false);
+
+                return;
+            }
+
+            $undanganLayak = $pengguna->daftarUndanganLayakTestimoni();
+            if ($undanganLayak->isEmpty()) {
+                $view->with('tampilkanModalTestimoni', false);
+
+                return;
+            }
+
+            $request = request();
+            $sedangBukaModalLain = $request->boolean('buat')
+                || $request->integer('aktivasi', 0) > 0
+                || session()->has('buka_aktivasi_undangan_id');
+
+            $view->with([
+                'tampilkanModalTestimoni' => true,
+                'pengguna' => $pengguna,
+                'undanganLayakTestimoni' => $undanganLayak,
+                'autoBuka' => ! $sedangBukaModalLain,
+            ]);
         });
     }
 }

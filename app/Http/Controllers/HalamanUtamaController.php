@@ -7,6 +7,7 @@ use App\Models\AmplopDigital;
 use App\Models\BukuTamu;
 use App\Models\GaleriUndangan;
 use App\Models\Tema;
+use App\Models\Testimoni;
 use App\Models\Undangan;
 use App\Support\KatalogKontenDemo;
 use App\Support\PengaturanSesiTemu;
@@ -28,6 +29,8 @@ class HalamanUtamaController extends Controller
         $hargaTermahal = $daftarTema->max(fn (Tema $tema): int => $tema->hargaNominal())
             ?? Tema::HARGA_BAWAAN_TIER['eksklusif'];
 
+        $dataTestimoni = Testimoni::daftarLandingTercache();
+
         return view('beranda', [
             'daftarTema' => $daftarTema,
             'ringkasanKategori' => $ringkasanKategori,
@@ -37,6 +40,9 @@ class HalamanUtamaController extends Controller
             'durasiAktifBulan' => PengaturanSesiTemu::masaAktifBulan(),
             'urlWaTerimaBeres' => PengaturanSesiTemu::urlWaAdmin('Halo Admin SesiTemu, saya tertarik memesan Paket Terima Beres untuk undangan pernikahan digital.'),
             'urlWaKonsultasi' => PengaturanSesiTemu::urlWaAdmin('Halo SesiTemu, saya ingin konsultasi mengenai undangan pernikahan digital.'),
+            'daftarTestimoni' => $dataTestimoni['items'],
+            'totalTestimoniTayang' => $dataTestimoni['total_tayang'],
+            'rataRatingTestimoni' => $dataTestimoni['rata_rating'],
         ]);
     }
 
@@ -133,6 +139,38 @@ class HalamanUtamaController extends Controller
             'namaTamu' => $namaTamu,
             'modeDemo' => true,
             'modePratinjau' => false,
+        ]);
+    }
+
+    public function semuaTestimoni(Request $request): View
+    {
+        $ratingFilter = (int) $request->query('rating', 0);
+        if ($ratingFilter < 1 || $ratingFilter > 5) {
+            $ratingFilter = 0;
+        }
+
+        $query = Testimoni::query()
+            ->with('tema:id,nama_tema')
+            ->where('status', 'disetujui');
+
+        if ($ratingFilter > 0) {
+            $query->where('rating', $ratingFilter);
+        }
+
+        $daftarTestimoni = $query
+            ->orderByDesc('unggulan')
+            ->orderByDesc('disetujui_pada')
+            ->orderByDesc('id')
+            ->paginate(12)
+            ->withQueryString();
+
+        $ringkasan = Testimoni::daftarLandingTercache();
+
+        return view('testimoni', [
+            'daftarTestimoni' => $daftarTestimoni,
+            'ratingFilter' => $ratingFilter,
+            'totalTestimoniTayang' => $ringkasan['total_tayang'],
+            'rataRatingTestimoni' => $ringkasan['rata_rating'],
         ]);
     }
 
