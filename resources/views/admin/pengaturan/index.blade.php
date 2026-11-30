@@ -177,6 +177,47 @@
                 </div>
             </div>
         </div>
+    </div>
+
+    <div class="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-champagne/20 space-y-5">
+        <div class="border-b border-champagne/20 pb-3">
+            <h2 class="text-base font-bold text-charcoal">Tanda Tangan Elektronik Kuitansi (QR Code)</h2>
+            <p class="mt-0.5 text-xs text-charcoal/60">Nama dan jabatan berikut tampil di bawah QR Code pengesahan pada PDF Kuitansi Lunas serta halaman verifikasi QR.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+                <label for="nama_penanda_tangan_kuitansi" class="block text-xs font-semibold text-charcoal/75 mb-1">Nama Penanda Tangan</label>
+                <input
+                    id="nama_penanda_tangan_kuitansi"
+                    type="text"
+                    name="nama_penanda_tangan_kuitansi"
+                    maxlength="100"
+                    value="{{ old('nama_penanda_tangan_kuitansi', $pengaturan['nama_penanda_tangan_kuitansi']) }}"
+                    placeholder="Contoh: Tim Keuangan SesiTemu"
+                    class="w-full rounded-xl px-3.5 py-2.5 text-sm sm:rounded-lg sm:px-3 sm:py-1.5 sm:text-xs border border-charcoal/15 bg-ivory/60 focus:border-champagne focus:outline-none"
+                >
+                @error('nama_penanda_tangan_kuitansi')
+                    <p class="mt-1 text-xs text-rose-600">{{ $message }}</p>
+                @enderror
+            </div>
+
+            <div>
+                <label for="jabatan_penanda_tangan_kuitansi" class="block text-xs font-semibold text-charcoal/75 mb-1">Jabatan Penanda Tangan</label>
+                <input
+                    id="jabatan_penanda_tangan_kuitansi"
+                    type="text"
+                    name="jabatan_penanda_tangan_kuitansi"
+                    maxlength="100"
+                    value="{{ old('jabatan_penanda_tangan_kuitansi', $pengaturan['jabatan_penanda_tangan_kuitansi']) }}"
+                    placeholder="Contoh: Finance & Operations SesiTemu"
+                    class="w-full rounded-xl px-3.5 py-2.5 text-sm sm:rounded-lg sm:px-3 sm:py-1.5 sm:text-xs border border-charcoal/15 bg-ivory/60 focus:border-champagne focus:outline-none"
+                >
+                @error('jabatan_penanda_tangan_kuitansi')
+                    <p class="mt-1 text-xs text-rose-600">{{ $message }}</p>
+                @enderror
+            </div>
+        </div>
 
         <div class="pt-2 flex justify-end">
             <button type="submit" class="inline-flex items-center justify-center gap-1.5 rounded-xl px-4 py-2 text-sm sm:rounded-lg sm:px-3.5 sm:py-1.5 sm:text-xs bg-sage font-semibold text-white hover:bg-sage/90 cursor-pointer transition">

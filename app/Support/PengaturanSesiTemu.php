@@ -28,6 +28,8 @@ class PengaturanSesiTemu
         'atas_nama_rekening' => 'PT SesiTemu Digital',
         'catatan_pembayaran' => 'Cantumkan slug undangan pada berita acara transfer lalu unggah bukti transfer atau konfirmasi ke WhatsApp Admin.',
         'qris_pembayaran' => '',
+        'nama_penanda_tangan_kuitansi' => 'Tim Keuangan SesiTemu',
+        'jabatan_penanda_tangan_kuitansi' => 'Finance & Operations SesiTemu',
     ];
 
     /**
@@ -186,6 +188,17 @@ class PengaturanSesiTemu
             'atas_nama' => self::ambil('atas_nama_rekening'),
             'catatan' => self::ambil('catatan_pembayaran'),
             'qris_url' => MediaPublik::url($qrisPath !== '' ? $qrisPath : null),
+        ];
+    }
+
+    /**
+     * @return array{nama: string, jabatan: string}
+     */
+    public static function penandaTanganKuitansi(): array
+    {
+        return [
+            'nama' => self::ambil('nama_penanda_tangan_kuitansi'),
+            'jabatan' => self::ambil('jabatan_penanda_tangan_kuitansi'),
         ];
     }
 }

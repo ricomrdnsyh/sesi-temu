@@ -6,11 +6,13 @@ use App\Http\Controllers\Controller;
 use App\Models\LogAktivitasAdmin;
 use App\Models\Promo;
 use App\Models\Tema;
+use App\Models\Testimoni;
 use App\Models\Transaksi;
 use App\Models\Undangan;
 use App\Services\LayananTransaksiService;
 use App\Services\PengolahGambarService;
 use App\Support\PembuatPdfInvoice;
+use App\Support\PengaturanSesiTemu;
 use DomainException;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -55,9 +57,9 @@ class AdminTransaksiController extends Controller
         $ringkas = DB::table('transaksi')
             ->selectRaw(
                 'COALESCE(SUM(CASE WHEN status = ? THEN total_bayar ELSE 0 END), 0) as total_omzet_lunas, '
-                .'SUM(CASE WHEN status = ? THEN 1 ELSE 0 END) as jumlah_menunggu_verifikasi, '
-                .'SUM(CASE WHEN status = ? THEN 1 ELSE 0 END) as jumlah_menunggu_bayar, '
-                .'SUM(CASE WHEN status = ? THEN 1 ELSE 0 END) as jumlah_lunas',
+                    . 'SUM(CASE WHEN status = ? THEN 1 ELSE 0 END) as jumlah_menunggu_verifikasi, '
+                    . 'SUM(CASE WHEN status = ? THEN 1 ELSE 0 END) as jumlah_menunggu_bayar, '
+                    . 'SUM(CASE WHEN status = ? THEN 1 ELSE 0 END) as jumlah_lunas',
                 ['lunas', 'menunggu_verifikasi', 'menunggu_pembayaran', 'lunas']
             )
             ->first();
@@ -124,23 +126,23 @@ class AdminTransaksiController extends Controller
         LogAktivitasAdmin::catat(
             'buat',
             'transaksi',
-            "Mencatat order manual {$transaksi->kode_invoice} ({$undangan->slug}) sebesar ".Tema::formatRupiah((int) $transaksi->total_bayar),
+            "Mencatat order manual {$transaksi->kode_invoice} ({$undangan->slug}) sebesar " . Tema::formatRupiah((int) $transaksi->total_bayar),
             $transaksi->id,
             ['status' => $transaksi->status, 'paket' => $transaksi->paket],
             $request->user()
         );
 
-        return back()->with('sukses', "Transaksi {$transaksi->kode_invoice} berhasil dicatat (".Tema::formatRupiah($transaksi->total_bayar).').');
+        return back()->with('sukses', "Transaksi {$transaksi->kode_invoice} berhasil dicatat (" . Tema::formatRupiah($transaksi->total_bayar) . ').');
     }
 
     public function invoicePdf(Transaksi $transaksi): Response
     {
         $kontenPdf = PembuatPdfInvoice::buat($transaksi);
-        $namaFile = 'invoice-'.strtolower(preg_replace('/[^A-Za-z0-9\-]/', '-', (string) $transaksi->kode_invoice) ?: (string) $transaksi->id).'.pdf';
+        $namaFile = 'invoice-' . strtolower(preg_replace('/[^A-Za-z0-9\-]/', '-', (string) $transaksi->kode_invoice) ?: (string) $transaksi->id) . '.pdf';
 
         return response($kontenPdf, 200, [
             'Content-Type' => 'application/pdf',
-            'Content-Disposition' => 'attachment; filename="'.$namaFile.'"',
+            'Content-Disposition' => 'attachment; filename="' . $namaFile . '"',
             'Content-Length' => (string) strlen($kontenPdf),
         ]);
     }
@@ -150,13 +152,53 @@ class AdminTransaksiController extends Controller
         abort_if($transaksi->status !== 'lunas', 404);
 
         $kontenPdf = PembuatPdfInvoice::buat($transaksi);
-        $namaFile = 'kuitansi-'.strtolower(preg_replace('/[^A-Za-z0-9\-]/', '-', (string) $transaksi->kode_invoice) ?: (string) $transaksi->id).'.pdf';
+        $namaFile = 'kuitansi-' . strtolower(preg_replace('/[^A-Za-z0-9\-]/', '-', (string) $transaksi->kode_invoice) ?: (string) $transaksi->id) . '.pdf';
 
         return response($kontenPdf, 200, [
             'Content-Type' => 'application/pdf',
-            'Content-Disposition' => 'inline; filename="'.$namaFile.'"',
+            'Content-Disposition' => 'inline; filename="' . $namaFile . '"',
             'Content-Length' => (string) strlen($kontenPdf),
         ]);
+    }
+
+    public function verifikasiKuitansiPublik(Request $request, int $transaksi): Response
+    {
+        $tampilkanLinkTestimoni = (Testimoni::daftarLandingTercache()['total_tayang'] ?? 0) > 0;
+
+        if (! $request->hasValidSignature()) {
+            return response()
+                ->view('kuitansi-verifikasi', [
+                    'valid' => false,
+                    'alasanTidakValid' => 'Tanda tangan digital pada tautan verifikasi tidak valid atau telah dimodifikasi.',
+                    'tampilkanLinkTestimoni' => $tampilkanLinkTestimoni,
+                ], 403)
+                ->header('Cache-Control', 'no-store, private');
+        }
+
+        $model = Transaksi::with(['undangan', 'pengguna', 'tema', 'promo', 'verifikator'])->find($transaksi);
+
+        if ($model === null || $model->status !== 'lunas') {
+            return response()
+                ->view('kuitansi-verifikasi', [
+                    'valid' => false,
+                    'alasanTidakValid' => 'Kuitansi tidak ditemukan atau status transaksi belum diverifikasi lunas.',
+                    'tampilkanLinkTestimoni' => $tampilkanLinkTestimoni,
+                ], 404)
+                ->header('Cache-Control', 'no-store, private');
+        }
+
+        return response()
+            ->view('kuitansi-verifikasi', [
+                'valid' => true,
+                'transaksi' => $model,
+                'penandaTangan' => PengaturanSesiTemu::penandaTanganKuitansi(),
+                'kodeVerifikasi' => $model->kodeVerifikasiDokumen(),
+                'urlKuitansiPdf' => $model->urlKuitansiPublik(),
+                'emailTersamarkan' => $model->emailTersamarkan(),
+                'waTersamarkan' => $model->nomorWaTersamarkan(),
+                'tampilkanLinkTestimoni' => $tampilkanLinkTestimoni,
+            ], 200)
+            ->header('Cache-Control', 'no-store, private');
     }
 
     public function verifikasi(
@@ -177,7 +219,7 @@ class AdminTransaksiController extends Controller
         LogAktivitasAdmin::catat(
             'verifikasi',
             'transaksi',
-            "Memverifikasi lunas invoice {$transaksi->kode_invoice} (".Tema::formatRupiah((int) $transaksi->total_bayar).')',
+            "Memverifikasi lunas invoice {$transaksi->kode_invoice} (" . Tema::formatRupiah((int) $transaksi->total_bayar) . ')',
             $transaksi->id,
             ['undangan_id' => $transaksi->undangan_id],
             $request->user()

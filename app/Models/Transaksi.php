@@ -126,4 +126,57 @@ class Transaksi extends Model
 
         return URL::signedRoute('transaksi.kuitansi-publik', ['transaksi' => $this->id]);
     }
+
+    public function urlVerifikasiKuitansi(): ?string
+    {
+        if ($this->status !== 'lunas') {
+            return null;
+        }
+
+        return URL::signedRoute('transaksi.verifikasi-kuitansi', ['transaksi' => $this->id]);
+    }
+
+    public function kodeVerifikasiDokumen(): string
+    {
+        $payload = implode('|', [
+            (string) $this->id,
+            (string) $this->kode_invoice,
+            (string) $this->total_bayar,
+            (string) ($this->diverifikasi_pada?->timestamp ?? $this->created_at?->timestamp ?? 0),
+        ]);
+        $hash = strtoupper(substr(hash_hmac('sha256', $payload, (string) config('app.key')), 0, 12));
+
+        return substr($hash, 0, 4).'-'.substr($hash, 4, 4).'-'.substr($hash, 8, 4);
+    }
+
+    public function emailTersamarkan(): string
+    {
+        $email = trim((string) ($this->pengguna?->email ?? ''));
+        if ($email === '' || ! str_contains($email, '@')) {
+            return '-';
+        }
+
+        [$lokal, $domain] = explode('@', $email, 2);
+        $tampilAwal = mb_strlen($lokal) <= 2 ? mb_substr($lokal, 0, 1) : mb_substr($lokal, 0, 2);
+
+        return $tampilAwal.'***@'.$domain;
+    }
+
+    public function nomorWaTersamarkan(): string
+    {
+        $digit = preg_replace('/\D+/', '', (string) ($this->pengguna?->nomor_wa ?? '')) ?? '';
+        if ($digit === '') {
+            return '-';
+        }
+
+        if (str_starts_with($digit, '0')) {
+            $digit = '62'.substr($digit, 1);
+        }
+
+        if (strlen($digit) <= 6) {
+            return '+'.substr($digit, 0, 2).'••••';
+        }
+
+        return '+'.substr($digit, 0, 5).'••••'.substr($digit, -3);
+    }
 }

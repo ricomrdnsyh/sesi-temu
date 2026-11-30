@@ -182,7 +182,13 @@ Route::middleware(['auth', PastikanAdmin::class])->prefix('admin')->name('admin.
     Route::put('/pengaturan', [AdminPengaturanController::class, 'update'])->name('pengaturan.update');
 });
 
+Route::get('/kuitansi/{transaksi}/verifikasi', [AdminTransaksiController::class, 'verifikasiKuitansiPublik'])
+    ->whereNumber('transaksi')
+    ->middleware('throttle:30,1')
+    ->name('transaksi.verifikasi-kuitansi');
+
 Route::get('/kuitansi/{transaksi}', [AdminTransaksiController::class, 'kuitansiPublik'])
+    ->whereNumber('transaksi')
     ->middleware(['signed', 'throttle:30,1'])
     ->name('transaksi.kuitansi-publik');
 

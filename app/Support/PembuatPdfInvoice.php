@@ -5,7 +5,9 @@ namespace App\Support;
 use App\Models\Tema;
 use App\Models\Transaksi;
 use App\Support\Pdf\DokumenPdfDasar;
+use App\Support\Pdf\PembuatMatriksQr;
 use Illuminate\Support\Facades\Cache;
+use Throwable;
 
 class PembuatPdfInvoice extends DokumenPdfDasar
 {
@@ -51,6 +53,13 @@ class PembuatPdfInvoice extends DokumenPdfDasar
      * @var array{lebar: int, tinggi: int, data: string}|null
      */
     private ?array $logoEmbed = null;
+
+    /**
+     * Daftar anotasi tautan URI yang dapat diklik langsung pada PDF.
+     *
+     * @var list<array{x1: float, y1: float, x2: float, y2: float, uri: string}>
+     */
+    private array $tautanPdf = [];
 
     /**
      * Menghasilkan dokumen kuitansi / invoice PDF 1.4 resmi untuk satu transaksi.
@@ -240,9 +249,8 @@ class PembuatPdfInvoice extends DokumenPdfDasar
             $tglVerif = $transaksi->diverifikasi_pada
                 ? $transaksi->diverifikasi_pada->translatedFormat('d M Y, H:i').' WIB'
                 : ($transaksi->created_at?->translatedFormat('d M Y, H:i').' WIB' ?? '-');
-            $namaVerif = $transaksi->verifikator?->nama ?? 'Admin SesiTemu';
             $barisDetail[] = [
-                'teks' => "Diverifikasi pada {$tglVerif} oleh {$namaVerif}",
+                'teks' => "Diverifikasi pada {$tglVerif}",
                 'tebal' => false,
                 'warna' => self::WARNA_REDUP,
             ];
@@ -317,8 +325,10 @@ class PembuatPdfInvoice extends DokumenPdfDasar
             $y = $yInfo - 16.0;
         }
 
-        // 7. Catatan Admin / Alasan Penolakan (dengan word-wrap aman agar tidak pernah terpotong)
-        if ($transaksi->catatan_admin) {
+        // 7. Blok TTD Elektronik QR Code (khusus kuitansi lunas) & Catatan Admin / Alasan Penolakan
+        if ($sudahLunas) {
+            $this->gambarBlokTtdElektronik($transaksi, $y, $lebarKonten, $kananX);
+        } elseif ($transaksi->catatan_admin) {
             $barisCatatan = array_slice($this->bungkusTeks((string) $transaksi->catatan_admin, $lebarKonten - 32.0, 8.5, false), 0, 4);
             $tinggiCatatan = 34.0 + (count($barisCatatan) * 13.5);
             $yCatatan = $y - $tinggiCatatan;
@@ -345,7 +355,16 @@ class PembuatPdfInvoice extends DokumenPdfDasar
         $this->teks(self::MARGIN_X, 30.0, 'Terima kasih telah mempercayakan momen spesial Anda kepada SesiTemu.', 7.6, false, self::WARNA_ABU);
 
         $this->teksKanan($kananX, 42.0, 'sesitemu.id', 8.2, true, self::WARNA_EMAS_TUA);
-        $this->teksKanan($kananX, 30.0, 'Dokumen elektronik resmi & sah tanpa tanda tangan basah', 7.6, false, self::WARNA_ABU);
+        $this->teksKanan(
+            $kananX,
+            30.0,
+            $sudahLunas
+                ? 'Dokumen elektronik sah - pindai QR untuk verifikasi keaslian'
+                : 'Dokumen elektronik resmi & sah tanpa tanda tangan basah',
+            7.6,
+            false,
+            self::WARNA_ABU
+        );
 
         // Garis tipis penutup di tepi bawah halaman
         $this->kotakIsi(0.0, 0.0, self::LEBAR, 3.0, self::WARNA_HIJAU_TUA);
@@ -642,10 +661,195 @@ class PembuatPdfInvoice extends DokumenPdfDasar
         $this->tulisGaris($this->stream, $x1, $y1, $x2, $y2, $rgb, $tebal);
     }
 
+    /**
+     * Menggambar blok dua kolom untuk verifikasi keaslian dokumen (kiri) dan
+     * Tanda Tangan Elektronik berbasis QR Code vektor (kanan) pada kuitansi lunas.
+     */
+    private function gambarBlokTtdElektronik(Transaksi $transaksi, float $yAtas, float $lebarKonten, float $kananX): void
+    {
+        $lebarBlokTtd = 178.0;
+        $jarakKolom = 18.0;
+        $lebarKiri = $lebarKonten - $lebarBlokTtd - $jarakKolom;
+        $xBlokTtd = $kananX - $lebarBlokTtd;
+        $cxTtd = $xBlokTtd + ($lebarBlokTtd / 2);
+
+        $penandaTangan = PengaturanSesiTemu::penandaTanganKuitansi();
+        $kodeVerifikasi = $transaksi->kodeVerifikasiDokumen();
+        $urlVerifikasi = $transaksi->urlVerifikasiKuitansi();
+        $tglPengesahan = ($transaksi->diverifikasi_pada ?? $transaksi->created_at)?->translatedFormat('d M Y') ?? '-';
+
+        $tinggiTtd = 138.0;
+        $yTtdBawah = max(68.0, $yAtas - $tinggiTtd);
+        $yTtdAtas = $yTtdBawah + $tinggiTtd;
+
+        // Kolom Kanan: Blok Tanda Tangan Elektronik QR Code
+        $this->teksTengah($cxTtd, $yTtdAtas - 10.0, 'Disahkan secara elektronik,', 7.8, false, self::WARNA_REDUP);
+        $this->teksTengah($cxTtd, $yTtdAtas - 21.0, $tglPengesahan, 7.5, false, self::WARNA_ABU);
+
+        $ukuranKotakQr = 76.0;
+        $paddingQr = 5.5;
+        $xKotakQr = $cxTtd - ($ukuranKotakQr / 2);
+        $yKotakQr = $yTtdAtas - 28.0 - $ukuranKotakQr;
+
+        $this->kotakMembulat(
+            $xKotakQr,
+            $yKotakQr,
+            $ukuranKotakQr,
+            $ukuranKotakQr,
+            6.0,
+            [1.0, 1.0, 1.0],
+            [0.835, 0.757, 0.569],
+            0.85
+        );
+
+        if ($urlVerifikasi !== null && $urlVerifikasi !== '') {
+            $this->gambarQrCode(
+                $urlVerifikasi,
+                $xKotakQr + $paddingQr,
+                $yKotakQr + $paddingQr,
+                $ukuranKotakQr - (2 * $paddingQr),
+                self::WARNA_HIJAU_TUA
+            );
+            $this->tambahTautanPdf(
+                $xKotakQr,
+                $yKotakQr,
+                $xKotakQr + $ukuranKotakQr,
+                $yKotakQr + $ukuranKotakQr,
+                $urlVerifikasi
+            );
+        }
+
+        $yGarisTtd = $yKotakQr - 7.5;
+        $this->garis($cxTtd - 68.0, $yGarisTtd, $cxTtd + 68.0, $yGarisTtd, self::WARNA_GARIS_HALUS, 0.7);
+        $this->teksTengah($cxTtd, $yGarisTtd - 12.0, $this->potongTeks($penandaTangan['nama'], 28), 9.0, true, self::WARNA_TINTA);
+        $this->teksTengah($cxTtd, $yGarisTtd - 23.0, $this->potongTeks($penandaTangan['jabatan'], 34), 7.5, false, self::WARNA_REDUP);
+
+        // Kolom Kiri: Catatan Admin (bila ada) + Kartu Info Verifikasi Keaslian
+        $yKiriAktif = $yTtdAtas;
+        if ($transaksi->catatan_admin) {
+            $barisCatatan = array_slice($this->bungkusTeks((string) $transaksi->catatan_admin, $lebarKiri - 28.0, 8.0, false), 0, 2);
+            $tinggiCatatan = 28.0 + (count($barisCatatan) * 12.0);
+            $yCatatan = $yKiriAktif - $tinggiCatatan;
+
+            $this->kotakMembulat(self::MARGIN_X, $yCatatan, $lebarKiri, $tinggiCatatan, 7.5, self::WARNA_IVORY, self::WARNA_GARIS_HALUS, 0.65);
+            $this->teks(self::MARGIN_X + 13.0, $yCatatan + $tinggiCatatan - 16.5, 'CATATAN ADMIN', 7.2, true, self::WARNA_EMAS_TUA);
+
+            $yTeksCatatan = $yCatatan + $tinggiCatatan - 29.5;
+            foreach ($barisCatatan as $baris) {
+                $this->teks(self::MARGIN_X + 13.0, $yTeksCatatan, $baris, 8.0, false, self::WARNA_TINTA);
+                $yTeksCatatan -= 12.0;
+            }
+
+            $yKiriAktif = $yCatatan - 8.0;
+            $tinggiVerif = max(72.0, $yKiriAktif - $yTtdBawah);
+            $yVerif = $yKiriAktif - $tinggiVerif;
+        } else {
+            $tinggiVerif = 88.0;
+            $yVerif = $yKotakQr - 6.0;
+        }
+
+        $this->kotakMembulat(self::MARGIN_X, $yVerif, $lebarKiri, $tinggiVerif, 7.5, self::WARNA_IVORY, self::WARNA_GARIS_HALUS, 0.65);
+        $xDalamKiri = self::MARGIN_X + 13.0;
+        $yDalamKiri = $yVerif + $tinggiVerif - 17.0;
+
+        $this->teks($xDalamKiri, $yDalamKiri, 'VERIFIKASI KEASLIAN DOKUMEN', 7.3, true, self::WARNA_EMAS_TUA);
+        $this->teks($xDalamKiri, $yDalamKiri - 15.5, 'Kode Verifikasi: '.$kodeVerifikasi, 8.6, true, self::WARNA_HIJAU_TUA);
+        $this->teks($xDalamKiri, $yDalamKiri - 31.0, 'Pindai QR Code di samping atau klik kotak QR untuk', 7.8, false, self::WARNA_REDUP);
+        $this->teks($xDalamKiri, $yDalamKiri - 42.5, 'memverifikasi keaslian kuitansi di portal resmi sesitemu.id.', 7.8, false, self::WARNA_REDUP);
+        if ($tinggiVerif >= 82.0) {
+            $this->teks($xDalamKiri, $yDalamKiri - 58.0, 'Tanda tangan elektronik sah sesuai catatan transaksi SesiTemu.', 7.3, false, self::WARNA_ABU);
+        }
+    }
+
+    /**
+     * Menggambar QR Code sebagai vektor tajam langsung ke stream PDF dengan penggabungan run horizontal.
+     *
+     * @param  array{0: float, 1: float, 2: float}  $rgb
+     */
+    private function gambarQrCode(string $isi, float $x, float $y, float $ukuranPt, array $rgb): void
+    {
+        try {
+            $matriks = PembuatMatriksQr::buat($isi);
+        } catch (Throwable) {
+            return;
+        }
+
+        $jumlahModul = count($matriks);
+        if ($jumlahModul <= 0) {
+            return;
+        }
+
+        $ukuranModul = $ukuranPt / $jumlahModul;
+        $potonganPath = '';
+
+        for ($baris = 0; $baris < $jumlahModul; $baris++) {
+            $yPdf = $y + (($jumlahModul - 1 - $baris) * $ukuranModul);
+            $kolom = 0;
+
+            while ($kolom < $jumlahModul) {
+                if (! $matriks[$baris][$kolom]) {
+                    $kolom++;
+
+                    continue;
+                }
+
+                $awal = $kolom;
+                while ($kolom < $jumlahModul && $matriks[$baris][$kolom]) {
+                    $kolom++;
+                }
+
+                $xPdf = $x + ($awal * $ukuranModul);
+                $lebarRun = ($kolom - $awal) * $ukuranModul;
+                $potonganPath .= sprintf('%.3f %.3f %.3f %.3f re ', $xPdf, $yPdf, $lebarRun, $ukuranModul);
+            }
+        }
+
+        if ($potonganPath !== '') {
+            $this->stream .= sprintf(
+                "q %.3f %.3f %.3f rg %sf Q\n",
+                $rgb[0],
+                $rgb[1],
+                $rgb[2],
+                $potonganPath
+            );
+        }
+    }
+
+    private function tambahTautanPdf(float $x1, float $y1, float $x2, float $y2, string $uri): void
+    {
+        $this->tautanPdf[] = [
+            'x1' => $x1,
+            'y1' => $y1,
+            'x2' => $x2,
+            'y2' => $y2,
+            'uri' => $uri,
+        ];
+    }
+
     private function rakitPdfSatuHalaman(): string
     {
         $panjangStream = strlen($this->stream);
         $sumberXObject = $this->logoEmbed !== null ? ' /XObject << /ImLogo 7 0 R >>' : '';
+        $idBerikutnya = $this->logoEmbed !== null ? 8 : 7;
+
+        $daftarIdAnotasi = [];
+        $objekAnotasi = [];
+        foreach ($this->tautanPdf as $tautan) {
+            $idAnotasi = $idBerikutnya++;
+            $daftarIdAnotasi[] = "{$idAnotasi} 0 R";
+            $objekAnotasi[$idAnotasi] = sprintf(
+                '<< /Type /Annot /Subtype /Link /Rect [%.2f %.2f %.2f %.2f] /Border [0 0 0] /A << /S /URI /URI (%s) >> >>',
+                $tautan['x1'],
+                $tautan['y1'],
+                $tautan['x2'],
+                $tautan['y2'],
+                $this->escapePdfString($tautan['uri'])
+            );
+        }
+
+        $bagianAnnots = $daftarIdAnotasi !== []
+            ? ' /Annots ['.implode(' ', $daftarIdAnotasi).']'
+            : '';
 
         $objek = [
             1 => '<< /Type /Catalog /Pages 2 0 R >>',
@@ -653,10 +857,11 @@ class PembuatPdfInvoice extends DokumenPdfDasar
             3 => '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>',
             4 => '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>',
             5 => sprintf(
-                '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 %.2f %.2f] /Resources << /Font << /F1 3 0 R /F2 4 0 R >>%s >> /Contents 6 0 R >>',
+                '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 %.2f %.2f] /Resources << /Font << /F1 3 0 R /F2 4 0 R >>%s >> /Contents 6 0 R%s >>',
                 self::LEBAR,
                 self::TINGGI,
-                $sumberXObject
+                $sumberXObject,
+                $bagianAnnots
             ),
             6 => "<< /Length {$panjangStream} >>\nstream\n{$this->stream}endstream",
         ];
@@ -670,6 +875,10 @@ class PembuatPdfInvoice extends DokumenPdfDasar
                 $panjangLogo,
                 $this->logoEmbed['data']
             );
+        }
+
+        foreach ($objekAnotasi as $idAnotasi => $isiAnotasi) {
+            $objek[$idAnotasi] = $isiAnotasi;
         }
 
         return $this->rakitBerkasPdf($objek);

@@ -37,6 +37,8 @@ class AdminPengaturanController extends Controller
             'nomor_rekening_pembayaran' => ['required', 'string', 'max:80'],
             'atas_nama_rekening' => ['required', 'string', 'max:120'],
             'catatan_pembayaran' => ['nullable', 'string', 'max:500'],
+            'nama_penanda_tangan_kuitansi' => ['nullable', 'string', 'max:100'],
+            'jabatan_penanda_tangan_kuitansi' => ['nullable', 'string', 'max:100'],
             'qris_pembayaran' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048', BerkasUnggahanAman::gambar(2048)],
             'hapus_qris' => ['nullable', 'boolean'],
         ], [
@@ -46,12 +48,23 @@ class AdminPengaturanController extends Controller
             'nama_bank_pembayaran.required' => 'Nama bank pembayaran wajib diisi.',
             'nomor_rekening_pembayaran.required' => 'Nomor rekening pembayaran wajib diisi.',
             'atas_nama_rekening.required' => 'Atas nama rekening wajib diisi.',
+            'nama_penanda_tangan_kuitansi.max' => 'Nama penanda tangan kuitansi maksimal 100 karakter.',
+            'jabatan_penanda_tangan_kuitansi.max' => 'Jabatan penanda tangan kuitansi maksimal 100 karakter.',
             'qris_pembayaran.image' => 'File QRIS harus berupa gambar.',
             'qris_pembayaran.mimes' => 'Format gambar QRIS harus JPG, PNG, atau WebP.',
             'qris_pembayaran.max' => 'Ukuran gambar QRIS maksimal 2 MB.',
         ]);
 
         unset($tervalidasi['qris_pembayaran'], $tervalidasi['hapus_qris']);
+
+        foreach (['nama_penanda_tangan_kuitansi', 'jabatan_penanda_tangan_kuitansi'] as $kunciTtd) {
+            if ($request->has($kunciTtd)) {
+                $nilaiTtd = trim((string) ($tervalidasi[$kunciTtd] ?? ''));
+                $tervalidasi[$kunciTtd] = $nilaiTtd !== '' ? $nilaiTtd : PengaturanSesiTemu::BAWAAN[$kunciTtd];
+            } else {
+                unset($tervalidasi[$kunciTtd]);
+            }
+        }
 
         $waBersih = preg_replace('/[^0-9]/', '', (string) $tervalidasi['nomor_wa_admin']) ?? '';
         if (str_starts_with($waBersih, '0')) {
