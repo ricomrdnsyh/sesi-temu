@@ -64,9 +64,9 @@ class DashboardUndanganController extends Controller
             ])
             ->withCount([
                 'daftarTamu',
-                'daftarTamu as tamu_dibuka_count' => static fn ($q) => $q->whereNotNull('dibuka_pada'),
+                'daftarTamu as tamu_dibuka_count' => static fn($q) => $q->whereNotNull('dibuka_pada'),
                 'bukuTamu',
-                'bukuTamu as buku_tamu_hadir_count' => static fn ($q) => $q->where('status_kehadiran', 'hadir'),
+                'bukuTamu as buku_tamu_hadir_count' => static fn($q) => $q->where('status_kehadiran', 'hadir'),
                 'daftarAcara',
             ])
             ->latest()
@@ -84,8 +84,8 @@ class DashboardUndanganController extends Controller
                 ->where('pengguna_id', $penggunaId)
                 ->selectRaw(
                     'SUM(CASE WHEN berlaku_sampai IS NOT NULL AND berlaku_sampai < ? THEN 1 ELSE 0 END) as jumlah_kedaluwarsa, '
-                    .'SUM(CASE WHEN status_publikasi = 1 AND (berlaku_sampai IS NULL OR berlaku_sampai >= ?) THEN 1 ELSE 0 END) as jumlah_aktif, '
-                    .'SUM(CASE WHEN status_publikasi = 0 AND (berlaku_sampai IS NULL OR berlaku_sampai >= ?) THEN 1 ELSE 0 END) as jumlah_draft',
+                        . 'SUM(CASE WHEN status_publikasi = 1 AND (berlaku_sampai IS NULL OR berlaku_sampai >= ?) THEN 1 ELSE 0 END) as jumlah_aktif, '
+                        . 'SUM(CASE WHEN status_publikasi = 0 AND (berlaku_sampai IS NULL OR berlaku_sampai >= ?) THEN 1 ELSE 0 END) as jumlah_draft',
                     [$sekarangSql, $sekarangSql, $sekarangSql]
                 )
                 ->first();
@@ -95,7 +95,7 @@ class DashboardUndanganController extends Controller
                 ->where('undangan.pengguna_id', $penggunaId)
                 ->selectRaw(
                     'COUNT(*) as total_tamu, '
-                    .'SUM(CASE WHEN tamu_undangan.dibuka_pada IS NOT NULL THEN 1 ELSE 0 END) as tamu_dibuka'
+                        . 'SUM(CASE WHEN tamu_undangan.dibuka_pada IS NOT NULL THEN 1 ELSE 0 END) as tamu_dibuka'
                 )
                 ->first();
 
@@ -104,7 +104,7 @@ class DashboardUndanganController extends Controller
                 ->where('undangan.pengguna_id', $penggunaId)
                 ->selectRaw(
                     'COUNT(*) as total_ucapan, '
-                    .'SUM(CASE WHEN buku_tamu.status_kehadiran = ? THEN 1 ELSE 0 END) as tamu_hadir',
+                        . 'SUM(CASE WHEN buku_tamu.status_kehadiran = ? THEN 1 ELSE 0 END) as tamu_hadir',
                     ['hadir']
                 )
                 ->first();
@@ -122,9 +122,9 @@ class DashboardUndanganController extends Controller
         } else {
             $ringkasanDashboard = [
                 'jumlah_semua' => $daftarUndangan->total(),
-                'jumlah_aktif' => $koleksiHalaman->filter(static fn (Undangan $u): bool => $u->sudahAktifPublik())->count(),
-                'jumlah_draft' => $koleksiHalaman->filter(static fn (Undangan $u): bool => ! $u->status_publikasi && ! $u->sudahKedaluwarsa())->count(),
-                'jumlah_kedaluwarsa' => $koleksiHalaman->filter(static fn (Undangan $u): bool => $u->sudahKedaluwarsa())->count(),
+                'jumlah_aktif' => $koleksiHalaman->filter(static fn(Undangan $u): bool => $u->sudahAktifPublik())->count(),
+                'jumlah_draft' => $koleksiHalaman->filter(static fn(Undangan $u): bool => ! $u->status_publikasi && ! $u->sudahKedaluwarsa())->count(),
+                'jumlah_kedaluwarsa' => $koleksiHalaman->filter(static fn(Undangan $u): bool => $u->sudahKedaluwarsa())->count(),
                 'total_daftar_tamu' => (int) $koleksiHalaman->sum('daftar_tamu_count'),
                 'total_tamu_dibuka' => (int) $koleksiHalaman->sum('tamu_dibuka_count'),
                 'total_tamu_hadir' => (int) $koleksiHalaman->sum('buku_tamu_hadir_count'),
@@ -213,7 +213,7 @@ class DashboardUndanganController extends Controller
         // Untuk undangan berskala besar (>250 tamu), kirim 50 data awal lalu lanjutkan via AJAX paginasi
         $daftarTamuAwal = $undangan->daftarTamu()
             ->with('kategori')
-            ->when($modeServerPaginasi, static fn ($q) => $q->limit(50))
+            ->when($modeServerPaginasi, static fn($q) => $q->limit(50))
             ->get();
 
         $undangan->setRelation('daftarTamu', $daftarTamuAwal);
@@ -250,7 +250,7 @@ class DashboardUndanganController extends Controller
         if ($pencarian !== '') {
             $digitCari = preg_replace('/[^0-9]/', '', $pencarian) ?: '';
             $waAlternatif = $digitCari !== '' && str_starts_with($digitCari, '0')
-                ? '62'.substr($digitCari, 1)
+                ? '62' . substr($digitCari, 1)
                 : null;
 
             $query->where(static function ($sub) use ($pencarian, $waAlternatif): void {
@@ -272,7 +272,7 @@ class DashboardUndanganController extends Controller
             'sudah_dibuka' => $query->whereNotNull('dibuka_pada'),
             'belum_dibuka' => $query->whereNull('dibuka_pada'),
             'ada_wa' => $query->whereNotNull('nomor_wa')->where('nomor_wa', '!=', ''),
-            'tanpa_wa' => $query->where(static fn ($q) => $q->whereNull('nomor_wa')->orWhere('nomor_wa', '')),
+            'tanpa_wa' => $query->where(static fn($q) => $q->whereNull('nomor_wa')->orWhere('nomor_wa', '')),
             default => null,
         };
 
@@ -348,9 +348,9 @@ class DashboardUndanganController extends Controller
             ->where('undangan_id', $undangan->id)
             ->selectRaw(
                 'COUNT(*) as total, '
-                .'SUM(CASE WHEN dikirim_pada IS NOT NULL THEN 1 ELSE 0 END) as dikirim, '
-                .'SUM(CASE WHEN dibuka_pada IS NOT NULL THEN 1 ELSE 0 END) as dibuka, '
-                .'SUM(CASE WHEN nomor_wa IS NOT NULL AND nomor_wa != ? THEN 1 ELSE 0 END) as ada_wa',
+                    . 'SUM(CASE WHEN dikirim_pada IS NOT NULL THEN 1 ELSE 0 END) as dikirim, '
+                    . 'SUM(CASE WHEN dibuka_pada IS NOT NULL THEN 1 ELSE 0 END) as dibuka, '
+                    . 'SUM(CASE WHEN nomor_wa IS NOT NULL AND nomor_wa != ? THEN 1 ELSE 0 END) as ada_wa',
                 ['']
             )
             ->first();
@@ -405,9 +405,9 @@ class DashboardUndanganController extends Controller
             ->where('undangan_id', $undangan->id)
             ->selectRaw(
                 'SUM(CASE WHEN status_kehadiran = ? THEN 1 ELSE 0 END) as hadir, '
-                .'SUM(CASE WHEN status_kehadiran = ? THEN 1 ELSE 0 END) as tidak_hadir, '
-                .'SUM(CASE WHEN status_kehadiran = ? THEN 1 ELSE 0 END) as ragu, '
-                .'COALESCE(SUM(CASE WHEN status_kehadiran = ? THEN jumlah_tamu ELSE 0 END), 0) as total_orang_hadir',
+                    . 'SUM(CASE WHEN status_kehadiran = ? THEN 1 ELSE 0 END) as tidak_hadir, '
+                    . 'SUM(CASE WHEN status_kehadiran = ? THEN 1 ELSE 0 END) as ragu, '
+                    . 'COALESCE(SUM(CASE WHEN status_kehadiran = ? THEN jumlah_tamu ELSE 0 END), 0) as total_orang_hadir',
                 ['hadir', 'tidak_hadir', 'ragu', 'hadir']
             )
             ->first();
@@ -529,7 +529,7 @@ class DashboardUndanganController extends Controller
             'daftarAcara',
             'daftarGaleri',
             'daftarAmplop',
-            'bukuTamu' => static fn ($q) => $q->limit(15),
+            'bukuTamu' => static fn($q) => $q->limit(15),
         ])->loadCount('bukuTamu');
 
         $pratinjau = clone $undangan;
@@ -558,18 +558,20 @@ class DashboardUndanganController extends Controller
             'daftarAcara',
             'daftarGaleri',
             'daftarAmplop',
-            'bukuTamu' => static fn ($q) => $q->limit(15),
+            'bukuTamu' => static fn($q) => $q->limit(15),
         ])->loadCount('bukuTamu');
 
         $pratinjau = clone $undangan;
         $pengaturan = array_replace_recursive(Undangan::pengaturanBawaan(), $pratinjau->pengaturan ?? []);
 
-        foreach ([
-            'nama_panggilan_pria' => 80,
-            'nama_lengkap_pria' => 150,
-            'nama_panggilan_wanita' => 80,
-            'nama_lengkap_wanita' => 150,
-        ] as $kolomWajib => $batas) {
+        foreach (
+            [
+                'nama_panggilan_pria' => 80,
+                'nama_lengkap_pria' => 150,
+                'nama_panggilan_wanita' => 80,
+                'nama_lengkap_wanita' => 150,
+            ] as $kolomWajib => $batas
+        ) {
             if ($request->has($kolomWajib)) {
                 $nilai = trim((string) $request->input($kolomWajib, ''));
                 if ($nilai !== '') {
@@ -578,13 +580,15 @@ class DashboardUndanganController extends Controller
             }
         }
 
-        foreach ([
-            'nama_ayah_pria' => 150,
-            'nama_ibu_pria' => 150,
-            'nama_ayah_wanita' => 150,
-            'nama_ibu_wanita' => 150,
-            'kutipan_ayat' => 2000,
-        ] as $kolomOpsional => $batas) {
+        foreach (
+            [
+                'nama_ayah_pria' => 150,
+                'nama_ibu_pria' => 150,
+                'nama_ayah_wanita' => 150,
+                'nama_ibu_wanita' => 150,
+                'kutipan_ayat' => 2000,
+            ] as $kolomOpsional => $batas
+        ) {
             if ($request->has($kolomOpsional)) {
                 $nilai = trim((string) $request->input($kolomOpsional, ''));
                 $pratinjau->{$kolomOpsional} = $nilai !== '' ? Str::limit($nilai, $batas, '') : null;
@@ -675,11 +679,13 @@ class DashboardUndanganController extends Controller
                 $pratinjau->{$kolomFotoMempelai} = $blob;
             }
         }
-        foreach ([
-            'foto_sampul' => 'hapus_foto_sampul',
-            'foto_pembuka' => 'hapus_foto_pembuka',
-            'foto_penutup' => 'hapus_foto_penutup',
-        ] as $kunciFoto => $kunciHapus) {
+        foreach (
+            [
+                'foto_sampul' => 'hapus_foto_sampul',
+                'foto_pembuka' => 'hapus_foto_pembuka',
+                'foto_penutup' => 'hapus_foto_penutup',
+            ] as $kunciFoto => $kunciHapus
+        ) {
             $blob = trim((string) ($fotoLive[$kunciFoto] ?? ''));
             if (preg_match('/^blob:https?:\/\/[^\s"\'<>]+$/', $blob) === 1) {
                 $pengaturan[$kunciFoto] = $blob;
@@ -823,7 +829,7 @@ class DashboardUndanganController extends Controller
 
         $totalTransaksi = $pengguna->transaksi()->count();
         $riwayatTransaksi = $pengguna->transaksi()
-            ->with(['undangan:id,slug,nama_panggilan_pria,nama_panggilan_wanita', 'tema:id,nama_tema', 'promo:id,kode'])
+            ->with(['undangan:id,slug,nama_panggilan_pria,nama_panggilan_wanita,berlaku_sampai', 'tema:id,nama_tema', 'promo:id,kode'])
             ->take(5)
             ->get();
 
@@ -980,6 +986,55 @@ class DashboardUndanganController extends Controller
             ->with('sukses', "Draft undangan sesitemu.id/{$hasil['slug']} berhasil dihapus.");
     }
 
+    public function resetUndangan(
+        Undangan $undangan,
+        PengolahGambarService $pengolahGambar
+    ): RedirectResponse {
+        Gate::authorize('kelola', $undangan);
+
+        $aset = DB::transaction(static function () use ($undangan, $pengolahGambar): array {
+            /** @var Undangan $terkunci */
+            $terkunci = Undangan::with(['tema', 'daftarGaleri'])
+                ->lockForUpdate()
+                ->findOrFail($undangan->id);
+
+            $asetKonten = $pengolahGambar->kumpulkanJalurAsetUndangan($terkunci, false);
+            $pengaturanLama = is_array($terkunci->pengaturan) ? $terkunci->pengaturan : [];
+            $pengaturanBaru = Undangan::pengaturanBawaan();
+
+            if (! empty($pengaturanLama['kategori_tamu_diinisialisasi'])) {
+                $pengaturanBaru['kategori_tamu_diinisialisasi'] = true;
+            }
+            if (is_string($pengaturanLama['template_pesan_wa'] ?? null) && $pengaturanLama['template_pesan_wa'] !== '') {
+                $pengaturanBaru['template_pesan_wa'] = $pengaturanLama['template_pesan_wa'];
+            }
+
+            $terkunci->update([
+                'nama_ayah_pria' => null,
+                'nama_ibu_pria' => null,
+                'foto_pria' => null,
+                'nama_ayah_wanita' => null,
+                'nama_ibu_wanita' => null,
+                'foto_wanita' => null,
+                'kutipan_ayat' => null,
+                'musik_latar' => Tema::musikBawaanUntukSlug($terkunci->tema?->slug),
+                'pengaturan' => $pengaturanBaru,
+            ]);
+
+            $terkunci->daftarAcara()->delete();
+            $terkunci->daftarGaleri()->delete();
+            $terkunci->daftarAmplop()->delete();
+
+            return $asetKonten;
+        });
+
+        $pengolahGambar->hapusKumpulanAsetUndangan($aset);
+
+        return redirect()
+            ->route('dashboard.undangan.kelola', $undangan)
+            ->with('sukses', 'Seluruh isi undangan berhasil direset ke bawaan awal tema.');
+    }
+
     public function kelola(Request $request, Undangan $undangan): View|RedirectResponse
     {
         Gate::authorize('kelola', $undangan);
@@ -1129,7 +1184,7 @@ class DashboardUndanganController extends Controller
                 'foto_pembuka' => $aturanGambar,
                 'hapus_foto_pembuka' => ['nullable', 'boolean'],
                 'foto_hitung_mundur_disertakan' => ['nullable', 'boolean'],
-                'foto_hitung_mundur_items' => ['nullable', 'array', 'max:'.Undangan::MAKS_FOTO_HITUNG_MUNDUR],
+                'foto_hitung_mundur_items' => ['nullable', 'array', 'max:' . Undangan::MAKS_FOTO_HITUNG_MUNDUR],
                 'foto_hitung_mundur_items.*.path' => ['nullable', 'string', 'max:255'],
                 'foto_hitung_mundur_items.*.file' => $aturanGambar,
                 'hapus_foto_hitung_mundur' => ['nullable', 'boolean'],
@@ -1140,7 +1195,7 @@ class DashboardUndanganController extends Controller
 
             if ($request->hasFile('foto_hitung_mundur')) {
                 if (is_array($request->file('foto_hitung_mundur'))) {
-                    $aturanValidasi['foto_hitung_mundur'] = ['array', 'max:'.Undangan::MAKS_FOTO_HITUNG_MUNDUR];
+                    $aturanValidasi['foto_hitung_mundur'] = ['array', 'max:' . Undangan::MAKS_FOTO_HITUNG_MUNDUR];
                     $aturanValidasi['foto_hitung_mundur.*'] = ['image', 'mimes:jpg,jpeg,png,webp', 'max:5120', BerkasUnggahanAman::gambar(5120)];
                 } else {
                     $aturanValidasi['foto_hitung_mundur'] = ['image', 'mimes:jpg,jpeg,png,webp', 'max:5120', BerkasUnggahanAman::gambar(5120)];
@@ -1150,7 +1205,7 @@ class DashboardUndanganController extends Controller
 
         if (in_array($bagian, ['cerita', 'acara_tambahan', 'penutup', 'cerita_streaming', 'live_streaming', 'dress_code', 'turut_mengundang', 'semua'], true)) {
             $aturanValidasi += [
-                'cerita_cinta' => ['nullable', 'array', 'max:'.SanitasiPengaturanUndangan::MAKS_BAB_CERITA],
+                'cerita_cinta' => ['nullable', 'array', 'max:' . SanitasiPengaturanUndangan::MAKS_BAB_CERITA],
                 'cerita_cinta.*.judul' => ['nullable', 'string', 'max:100'],
                 'cerita_cinta.*.tanggal' => ['nullable', 'string', 'max:50'],
                 'cerita_cinta.*.cerita' => ['nullable', 'string', 'max:1000'],
@@ -1313,9 +1368,9 @@ class DashboardUndanganController extends Controller
                     if (! in_array($extMusikAman, ['mp3', 'wav', 'ogg', 'm4a'], true)) {
                         $extMusikAman = 'mp3';
                     }
-                    $namaAcakMusik = 'musik-'.Str::lower(Str::random(16)).'.'.$extMusikAman;
+                    $namaAcakMusik = 'musik-' . Str::lower(Str::random(16)) . '.' . $extMusikAman;
                     $pathRelatif = $fileMusik->storeAs("undangan/{$undangan->id}/musik", $namaAcakMusik, 'public');
-                    $pathPublik = 'storage/'.$pathRelatif;
+                    $pathPublik = 'storage/' . $pathRelatif;
                     $berkasBaruDiunggah[] = $pathPublik;
 
                     $namaAsli = Str::limit(trim((string) $fileMusik->getClientOriginalName()), 120, '');
@@ -1396,11 +1451,13 @@ class DashboardUndanganController extends Controller
             }
 
             if (in_array($bagian, ['tema', 'mempelai', 'acara_teks', 'acara_tambahan', 'penutup', 'semua'], true)) {
-                foreach ([
-                    'foto_sampul' => ['hapus' => 'hapus_foto_sampul', 'awalan' => 'foto-sampul'],
-                    'foto_pembuka' => ['hapus' => 'hapus_foto_pembuka', 'awalan' => 'foto-pembuka'],
-                    'foto_penutup' => ['hapus' => 'hapus_foto_penutup', 'awalan' => 'foto-penutup'],
-                ] as $kunciFoto => $metaFoto) {
+                foreach (
+                    [
+                        'foto_sampul' => ['hapus' => 'hapus_foto_sampul', 'awalan' => 'foto-sampul'],
+                        'foto_pembuka' => ['hapus' => 'hapus_foto_pembuka', 'awalan' => 'foto-pembuka'],
+                        'foto_penutup' => ['hapus' => 'hapus_foto_penutup', 'awalan' => 'foto-penutup'],
+                    ] as $kunciFoto => $metaFoto
+                ) {
                     $fotoLama = data_get($pengaturan, $kunciFoto);
                     if ($request->boolean($metaFoto['hapus']) && is_string($fotoLama) && $fotoLama !== '') {
                         $berkasLamaUntukDihapus[] = $fotoLama;
@@ -1423,7 +1480,7 @@ class DashboardUndanganController extends Controller
                     $inputItems = (array) $request->input('foto_hitung_mundur_items', []);
                     $fileItems = (array) $request->file('foto_hitung_mundur_items', []);
                     $daftarIndeks = array_values(array_unique(array_merge(array_keys($inputItems), array_keys($fileItems))));
-                    usort($daftarIndeks, static fn ($a, $b): int => (int) $a <=> (int) $b);
+                    usort($daftarIndeks, static fn($a, $b): int => (int) $a <=> (int) $b);
 
                     $daftarFinal = [];
                     foreach ($daftarIndeks as $idx) {
@@ -1435,7 +1492,7 @@ class DashboardUndanganController extends Controller
                             $pathBaru = $pengolahGambar->simpanGambarUndangan(
                                 $request->file("foto_hitung_mundur_items.{$idx}.file"),
                                 $undangan->id,
-                                'foto-hitung-mundur-'.(count($daftarFinal) + 1)
+                                'foto-hitung-mundur-' . (count($daftarFinal) + 1)
                             );
                             $berkasBaruDiunggah[] = $pathBaru;
                             $daftarFinal[] = $pathBaru;
@@ -1478,7 +1535,7 @@ class DashboardUndanganController extends Controller
                             $pathBaru = $pengolahGambar->simpanGambarUndangan(
                                 $berkas,
                                 $undangan->id,
-                                'foto-hitung-mundur-'.($idx + 1)
+                                'foto-hitung-mundur-' . ($idx + 1)
                             );
                             $berkasBaruDiunggah[] = $pathBaru;
                             $daftarFinal[] = $pathBaru;
@@ -1499,7 +1556,7 @@ class DashboardUndanganController extends Controller
                 if ($bagian === 'cerita' || $request->has('cerita_cinta')) {
                     $fotoCeritaLama = collect((array) data_get($pengaturan, 'cerita_cinta', []))
                         ->pluck('foto')
-                        ->filter(static fn ($path): bool => is_string($path) && $path !== '')
+                        ->filter(static fn($path): bool => is_string($path) && $path !== '')
                         ->values()
                         ->all();
 
@@ -1530,7 +1587,7 @@ class DashboardUndanganController extends Controller
                             $fotoPath = $pengolahGambar->simpanGambarUndangan(
                                 $request->file("cerita_cinta.{$idx}.foto_file"),
                                 $undangan->id,
-                                'cerita-'.$urutanBab
+                                'cerita-' . $urutanBab
                             );
                             $berkasBaruDiunggah[] = $fotoPath;
                         }
@@ -1597,7 +1654,7 @@ class DashboardUndanganController extends Controller
                 $inputGaleri = (array) $request->input('galeri_items', []);
                 $fileGaleri = (array) $request->file('galeri_items', []);
                 $daftarIndeksGaleri = array_values(array_unique(array_merge(array_keys($inputGaleri), array_keys($fileGaleri))));
-                usort($daftarIndeksGaleri, static fn ($a, $b): int => (int) $a <=> (int) $b);
+                usort($daftarIndeksGaleri, static fn($a, $b): int => (int) $a <=> (int) $b);
 
                 $barisTerproses = [];
                 $urutanGaleri = 1;
@@ -1611,14 +1668,14 @@ class DashboardUndanganController extends Controller
                     $ketFinal = $ketBersih !== '' ? Str::limit($ketBersih, 255, '') : null;
                     $adaBerkasBaru = $request->hasFile("galeri_items.{$idx}.file");
 
-                    if ($idLama > 0 && $galeriLama->has($idLama) && ! isset($barisTerproses['id_'.$idLama])) {
+                    if ($idLama > 0 && $galeriLama->has($idLama) && ! isset($barisTerproses['id_' . $idLama])) {
                         $pathBaru = null;
                         if ($adaBerkasBaru) {
                             $pathBaru = $pengolahGambar->simpanGambarUndangan($request->file("galeri_items.{$idx}.file"), $undangan->id, 'galeri');
                             $berkasBaruDiunggah[] = $pathBaru;
                             $berkasLamaUntukDihapus[] = (string) $galeriLama->get($idLama)->lokasi_foto;
                         }
-                        $barisTerproses['id_'.$idLama] = [
+                        $barisTerproses['id_' . $idLama] = [
                             'aksi' => 'update',
                             'id' => $idLama,
                             'lokasi_foto' => $pathBaru,
@@ -1628,7 +1685,7 @@ class DashboardUndanganController extends Controller
                     } elseif ($adaBerkasBaru) {
                         $pathBaru = $pengolahGambar->simpanGambarUndangan($request->file("galeri_items.{$idx}.file"), $undangan->id, 'galeri');
                         $berkasBaruDiunggah[] = $pathBaru;
-                        $barisTerproses['baru_'.$urutanGaleri] = [
+                        $barisTerproses['baru_' . $urutanGaleri] = [
                             'aksi' => 'create',
                             'lokasi_foto' => $pathBaru,
                             'keterangan' => $ketFinal,
@@ -1742,7 +1799,7 @@ class DashboardUndanganController extends Controller
             $undangan->load('daftarGaleri');
             $musikKustom = $undangan->musikKustom();
             $galeriTersimpan = $undangan->daftarGaleri
-                ->map(static fn (GaleriUndangan $item): array => [
+                ->map(static fn(GaleriUndangan $item): array => [
                     'id' => (int) $item->id,
                     'path' => (string) $item->lokasi_foto,
                     'url' => $item->urlFoto(),
@@ -1773,12 +1830,12 @@ class DashboardUndanganController extends Controller
                 'slug' => $undangan->slug,
                 'url_publik' => Route::has('undangan.tampil')
                     ? route('undangan.tampil', $undangan->slug)
-                    : url('/'.$undangan->slug),
+                    : url('/' . $undangan->slug),
                 'url_publik_relatif' => Route::has('undangan.tampil')
                     ? route('undangan.tampil', $undangan->slug, false)
-                    : '/'.$undangan->slug,
+                    : '/' . $undangan->slug,
                 'fitur_aktif' => collect(Undangan::KUNCI_FITUR_AKTIF)
-                    ->mapWithKeys(static fn (string $kunci): array => [$kunci => $undangan->fiturAktif($kunci)])
+                    ->mapWithKeys(static fn(string $kunci): array => [$kunci => $undangan->fiturAktif($kunci)])
                     ->all(),
                 'foto' => [
                     'foto_sampul' => $undangan->urlFotoSampulKhususDashboard(),
@@ -1925,7 +1982,7 @@ class DashboardUndanganController extends Controller
 
                 return [
                     'id' => (int) $acara->id,
-                    'label_urutan' => 'Acara #'.($idx + 1),
+                    'label_urutan' => 'Acara #' . ($idx + 1),
                     'nama_acara' => (string) $acara->nama_acara,
                     'tanggal_acara' => $acara->tanggal_acara->format('Y-m-d'),
                     'bulan_singkat' => Str::upper($acara->tanggal_acara->locale('id')->translatedFormat('M')),
@@ -2310,7 +2367,7 @@ class DashboardUndanganController extends Controller
                         return;
                     }
 
-                    if ($kategoriEksisting->contains(static fn (KategoriTamu $k): bool => Str::lower(trim((string) $k->nama)) === Str::lower($namaBersih))) {
+                    if ($kategoriEksisting->contains(static fn(KategoriTamu $k): bool => Str::lower(trim((string) $k->nama)) === Str::lower($namaBersih))) {
                         $galatKategori = "Kategori \"{$namaBersih}\" sudah ada.";
 
                         return;
@@ -2680,7 +2737,7 @@ class DashboardUndanganController extends Controller
             true
         );
 
-        $pesanSukses = "Order {$transaksi->kode_invoice} berhasil diajukan dengan total ".Tema::formatRupiah($transaksi->total_bayar).' dan menunggu verifikasi Admin.';
+        $pesanSukses = "Order {$transaksi->kode_invoice} berhasil diajukan dengan total " . Tema::formatRupiah($transaksi->total_bayar) . ' dan menunggu verifikasi Admin.';
 
         if ($dariDashboard) {
             return redirect()

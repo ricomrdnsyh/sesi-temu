@@ -469,20 +469,29 @@ class Tahap4DashboardAdminWebpTest extends TestCase
             'status' => 'menunggu_verifikasi',
         ]);
 
-        // Tombol Hapus Draft tampil pada draft, tidak tampil pada undangan aktif maupun yang sedang diverifikasi
+        // Tombol Hapus Draft tampil pada kartu draft di /dashboard; di halaman kelola diganti Reset ke Bawaan Tema
+        $this->actingAs($client)
+            ->get('/dashboard')
+            ->assertOk()
+            ->assertSee('Hapus Draft')
+            ->assertSee("sesitemu.id/{$draft->slug}");
+
         $this->actingAs($client)
             ->get("/dashboard/undangan/{$draft->id}/kelola")
             ->assertOk()
-            ->assertSee('Hapus Draft');
+            ->assertSee('Reset ke Bawaan Tema')
+            ->assertDontSee('Hapus Draft');
 
         $this->actingAs($client)
             ->get("/dashboard/undangan/{$aktif->id}/kelola")
             ->assertOk()
+            ->assertSee('Reset ke Bawaan Tema')
             ->assertDontSee('Hapus Draft');
 
         $this->actingAs($client)
             ->get("/dashboard/undangan/{$menungguVerifikasi->id}/kelola")
             ->assertOk()
+            ->assertSee('Reset ke Bawaan Tema')
             ->assertDontSee('Hapus Draft');
 
         // Client lain tidak boleh menghapus draft orang lain
@@ -530,5 +539,165 @@ class Tahap4DashboardAdminWebpTest extends TestCase
             ->assertSee('data-swal-errors', false)
             ->assertSee('sudah dipakai')
             ->assertDontSee('rounded-2xl bg-red-50 border border-red-200', false);
+    }
+
+    public function test_client_dapat_mereset_undangan_ke_bawaan_tema_tanpa_menghapus_tamu_atau_transaksi(): void
+    {
+        Storage::fake('public');
+
+        $tema = $this->buatTema();
+        $client = Pengguna::factory()->create();
+        $clientLain = Pengguna::factory()->create();
+
+        $berlakuSampai = now()->addMonths(6)->startOfSecond();
+
+        $undangan = Undangan::create([
+            'pengguna_id' => $client->id,
+            'tema_id' => $tema->id,
+            'slug' => 'uji-reset-tema',
+            'nama_panggilan_pria' => 'Dimas',
+            'nama_lengkap_pria' => 'Dimas Pratama',
+            'nama_ayah_pria' => 'Bpk. Hendra',
+            'nama_ibu_pria' => 'Ibu Ratna',
+            'foto_pria' => 'undangan/99/pria.webp',
+            'nama_panggilan_wanita' => 'Jihan',
+            'nama_lengkap_wanita' => 'Jihan Aulia',
+            'nama_ayah_wanita' => 'Bpk. Agus',
+            'nama_ibu_wanita' => 'Ibu Sari',
+            'foto_wanita' => 'undangan/99/wanita.webp',
+            'kutipan_ayat' => 'Kutipan kustom yang telah diubah.',
+            'musik_latar' => 'storage/undangan/99/musik-kustom.mp3',
+            'pengaturan' => array_replace_recursive(Undangan::pengaturanBawaan(), [
+                'gaya_font' => 'editorial_modern',
+                'tanpa_foto' => true,
+                'foto_sampul' => 'undangan/99/sampul.webp',
+                'foto_pembuka' => 'undangan/99/pembuka.webp',
+                'foto_hitung_mundur' => ['undangan/99/hm-1.webp'],
+                'foto_penutup' => 'undangan/99/penutup.webp',
+                'musik_kustom' => ['path' => 'storage/undangan/99/musik-kustom.mp3', 'nama' => 'lagu.mp3'],
+                'template_pesan_wa' => 'Halo {nama_tamu}, hadir ya!',
+                'kategori_tamu_diinisialisasi' => true,
+                'hashtag' => '#DimasJihanKustom',
+                'cerita_cinta' => [['judul' => 'Bab 1', 'tanggal' => '2022', 'cerita' => 'Bertemu', 'foto' => 'undangan/99/cerita-1.webp']],
+                'teks' => ['sampul_judul' => 'Judul Kustom'],
+                'fitur_aktif' => ['ayat_pembuka' => false, 'galeri' => false],
+            ]),
+            'status_publikasi' => true,
+            'berlaku_sampai' => $berlakuSampai,
+        ]);
+
+        $pathFotoPria = "undangan/{$undangan->id}/pria.webp";
+        $pathFotoSampul = "undangan/{$undangan->id}/sampul.webp";
+        $pathFotoGaleri = "undangan/{$undangan->id}/galeri-1.webp";
+        $pathMusikKustom = "undangan/{$undangan->id}/musik-kustom.mp3";
+        $pathBuktiBayar = 'bukti-pembayaran/bukti-lunas-reset.webp';
+
+        $pengaturanAwal = $undangan->pengaturan;
+        $pengaturanAwal['foto_sampul'] = $pathFotoSampul;
+        $pengaturanAwal['musik_kustom'] = ['path' => "storage/{$pathMusikKustom}", 'nama' => 'lagu.mp3'];
+        $undangan->update([
+            'foto_pria' => $pathFotoPria,
+            'musik_latar' => "storage/{$pathMusikKustom}",
+            'pengaturan' => $pengaturanAwal,
+        ]);
+
+        Storage::disk('public')->put($pathFotoPria, 'pria');
+        Storage::disk('public')->put($pathFotoSampul, 'sampul');
+        Storage::disk('public')->put($pathFotoGaleri, 'galeri');
+        Storage::disk('public')->put($pathMusikKustom, 'mp3');
+        Storage::disk('public')->put($pathBuktiBayar, 'bukti');
+
+        AcaraUndangan::create([
+            'undangan_id' => $undangan->id,
+            'nama_acara' => 'Akad Nikah',
+            'tanggal_acara' => now()->addDays(14)->toDateString(),
+            'waktu_mulai' => '08:00:00',
+            'zona_waktu' => 'WIB',
+            'nama_tempat' => 'Masjid Agung',
+            'alamat_lengkap' => 'Jl. Merdeka No. 1',
+        ]);
+        GaleriUndangan::create([
+            'undangan_id' => $undangan->id,
+            'lokasi_foto' => $pathFotoGaleri,
+            'urutan' => 1,
+        ]);
+        AmplopDigital::create([
+            'undangan_id' => $undangan->id,
+            'nama_bank' => 'BCA',
+            'nomor_rekening' => '1234567890',
+            'atas_nama' => 'Dimas Pratama',
+        ]);
+        $ucapan = BukuTamu::create([
+            'undangan_id' => $undangan->id,
+            'nama_tamu' => 'Tamu Setia',
+            'status_kehadiran' => 'hadir',
+            'jumlah_tamu' => 2,
+            'ucapan_doa' => 'Selamat berbahagia!',
+        ]);
+        $transaksi = Transaksi::create([
+            'kode_invoice' => 'INV-RESET-001',
+            'undangan_id' => $undangan->id,
+            'pengguna_id' => $client->id,
+            'tema_id' => $tema->id,
+            'paket' => 'mandiri',
+            'harga_tema' => 59000,
+            'biaya_jasa' => 0,
+            'potongan_promo' => 0,
+            'total_bayar' => 59000,
+            'bukti_pembayaran' => $pathBuktiBayar,
+            'status' => 'lunas',
+        ]);
+
+        // Client lain tidak boleh mereset undangan milik orang lain
+        $this->actingAs($clientLain)
+            ->post("/dashboard/undangan/{$undangan->id}/reset")
+            ->assertForbidden();
+
+        // Pemilik mereset undangan ke bawaan tema
+        $this->actingAs($client)
+            ->post("/dashboard/undangan/{$undangan->id}/reset")
+            ->assertRedirect("/dashboard/undangan/{$undangan->id}/kelola")
+            ->assertSessionHas('sukses');
+
+        $undangan->refresh();
+
+        // Identitas, status aktif, transaksi, bukti bayar, dan ucapan tetap aman
+        $this->assertSame('uji-reset-tema', $undangan->slug);
+        $this->assertTrue($undangan->status_publikasi);
+        $this->assertSame($berlakuSampai->toDateTimeString(), $undangan->berlaku_sampai?->toDateTimeString());
+        $this->assertSame('Dimas', $undangan->nama_panggilan_pria);
+        $this->assertSame('Jihan', $undangan->nama_panggilan_wanita);
+        $this->assertDatabaseHas('transaksi', ['id' => $transaksi->id]);
+        $this->assertDatabaseHas('buku_tamu', ['id' => $ucapan->id]);
+        Storage::disk('public')->assertExists($pathBuktiBayar);
+
+        // Semua isian & kustomisasi tema kembali ke bawaan awal
+        $this->assertNull($undangan->nama_ayah_pria);
+        $this->assertNull($undangan->nama_ibu_pria);
+        $this->assertNull($undangan->foto_pria);
+        $this->assertNull($undangan->nama_ayah_wanita);
+        $this->assertNull($undangan->nama_ibu_wanita);
+        $this->assertNull($undangan->foto_wanita);
+        $this->assertNull($undangan->kutipan_ayat);
+        $this->assertSame(Tema::musikBawaanUntukSlug($tema->slug), $undangan->musik_latar);
+        $this->assertSame('bawaan', data_get($undangan->pengaturan, 'gaya_font'));
+        $this->assertFalse((bool) data_get($undangan->pengaturan, 'tanpa_foto'));
+        $this->assertNull(data_get($undangan->pengaturan, 'foto_sampul'));
+        $this->assertNull(data_get($undangan->pengaturan, 'musik_kustom'));
+        $this->assertSame([], data_get($undangan->pengaturan, 'teks'));
+        $this->assertSame([], data_get($undangan->pengaturan, 'cerita_cinta'));
+        $this->assertTrue((bool) data_get($undangan->pengaturan, 'fitur_aktif.ayat_pembuka'));
+        $this->assertTrue((bool) data_get($undangan->pengaturan, 'fitur_aktif.galeri'));
+        $this->assertTrue((bool) data_get($undangan->pengaturan, 'kategori_tamu_diinisialisasi'));
+        $this->assertSame('Halo {nama_tamu}, hadir ya!', data_get($undangan->pengaturan, 'template_pesan_wa'));
+
+        $this->assertDatabaseMissing('acara_undangan', ['undangan_id' => $undangan->id]);
+        $this->assertDatabaseMissing('galeri_undangan', ['undangan_id' => $undangan->id]);
+        $this->assertDatabaseMissing('amplop_digital', ['undangan_id' => $undangan->id]);
+
+        Storage::disk('public')->assertMissing($pathFotoPria);
+        Storage::disk('public')->assertMissing($pathFotoSampul);
+        Storage::disk('public')->assertMissing($pathFotoGaleri);
+        Storage::disk('public')->assertMissing($pathMusikKustom);
     }
 }

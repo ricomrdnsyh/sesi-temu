@@ -70,6 +70,9 @@ Route::middleware('auth')->prefix('dashboard')->name('dashboard.')->group(functi
     Route::put('/undangan/{undangan}', [DashboardUndanganController::class, 'perbaruiDataUtama'])
         ->middleware('throttle:30,1')
         ->name('undangan.perbarui');
+    Route::post('/undangan/{undangan}/reset', [DashboardUndanganController::class, 'resetUndangan'])
+        ->middleware('throttle:10,1')
+        ->name('undangan.reset');
     Route::delete('/undangan/{undangan}', [DashboardUndanganController::class, 'hapusUndangan'])->name('undangan.hapus');
 
     // Sub-fitur di dalam pengelolaan undangan

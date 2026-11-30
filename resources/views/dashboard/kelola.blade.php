@@ -342,30 +342,64 @@
                     </div>
                 @endif
 
-                <div class="px-1 py-1.5 border-b border-champagne/20 space-y-1">
+                <div class="rounded-2xl bg-ivory/75 px-3.5 py-2.5 ring-1 ring-champagne/30 space-y-1.5">
                     <div class="flex items-center justify-between gap-2">
-                        <div class="flex items-center gap-1.5 min-w-0">
+                        <div class="flex items-center gap-2 min-w-0">
                             <span
-                                class="font-mono text-xs sm:text-[13px] font-bold text-charcoal truncate">sesitemu.id/{{ $undangan->slug }}</span>
-                            @if (!$undangan->status_publikasi)
-                                <button type="button" x-on:click="bukaBagian('tema')" title="Ubah link undangan"
-                                    class="inline-flex h-6 w-6 items-center justify-center rounded-lg text-charcoal/50 hover:bg-ivory hover:text-sage transition cursor-pointer shrink-0">
-                                    <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                                        aria-hidden="true">
-                                        <path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
-                                        <path d="M18.375 2.625a2.121 2.121 0 1 1 3 3L12 15l-4 1 1-4Z" />
-                                    </svg>
-                                </button>
-                            @endif
+                                class="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-sage/12 text-sage shrink-0">
+                                <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+                                    <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+                                </svg>
+                            </span>
+                            <div class="flex items-center gap-1 min-w-0">
+                                <span class="text-xs sm:text-[13px] truncate">
+                                    <span class="font-medium text-charcoal/55">sesitemu.id/</span><span class="font-bold text-sage">{{ $undangan->slug }}</span>
+                                </span>
+                                @if (!$undangan->status_publikasi)
+                                    <button type="button" x-on:click="bukaBagian('tema')" title="Ubah link undangan"
+                                        class="inline-flex h-6 w-6 items-center justify-center rounded-lg text-charcoal/50 hover:bg-white hover:text-sage transition cursor-pointer shrink-0">
+                                        <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                            aria-hidden="true">
+                                            <path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
+                                            <path d="M18.375 2.625a2.121 2.121 0 1 1 3 3L12 15l-4 1 1-4Z" />
+                                        </svg>
+                                    </button>
+                                @endif
+                            </div>
                         </div>
                         <button type="button"
                             x-on:click="navigator.clipboard?.writeText(@js($urlPublik)); slugTersalin = true; setTimeout(() => slugTersalin = false, 1800)"
-                            class="rounded-lg bg-ivory px-2.5 py-1 text-[11px] font-semibold text-sage ring-1 ring-champagne/30 hover:bg-sage hover:text-white transition cursor-pointer shrink-0"
-                            x-text="slugTersalin ? 'Tersalin!' : 'Salin Link'"></button>
+                            :class="slugTersalin ? 'bg-sage text-white ring-sage' : 'bg-white text-charcoal ring-champagne/35 hover:ring-sage/50 hover:text-sage'"
+                            class="inline-flex items-center gap-1.5 rounded-xl px-2.5 py-1.5 text-[11px] font-semibold ring-1 active:scale-95 transition cursor-pointer shrink-0">
+                            <svg x-show="!slugTersalin" class="h-3 w-3 shrink-0" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                aria-hidden="true">
+                                <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+                                <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+                            </svg>
+                            <svg x-show="slugTersalin" x-cloak class="h-3 w-3 shrink-0" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"
+                                stroke-linejoin="round" aria-hidden="true">
+                                <polyline points="20 6 9 17 4 12" />
+                            </svg>
+                            <span x-text="slugTersalin ? 'Tersalin!' : 'Salin Link'">Salin Link</span>
+                        </button>
                     </div>
-                    <p class="text-[11px] text-charcoal/50">
-                        {{ $undangan->status_publikasi ? 'Link undangan dikunci otomatis saat aktif.' : 'Link undangan bebas diubah sebelum undangan diaktifkan.' }}
+                    <p class="flex items-center gap-1.5 text-[11px] text-charcoal/55 pl-0.5">
+                        @if ($undangan->status_publikasi)
+                            <svg class="h-3 w-3 text-charcoal/45 shrink-0" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                aria-hidden="true">
+                                <rect width="18" height="11" x="3" y="11" rx="2" ry="2" />
+                                <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                            </svg>
+                            <span>Link undangan dikunci otomatis saat aktif.</span>
+                        @else
+                            <span>Link undangan bebas diubah sebelum undangan diaktifkan.</span>
+                        @endif
                     </p>
                 </div>
 
@@ -378,19 +412,18 @@
                     @include('dashboard._kelola-acara-cerita-galeri')
                     @include('dashboard._kelola-amplop-penutup')
 
-                    @if ($undangan->bolehDihapusClient())
-                        <div class="pt-2">
-                        <form action="{{ route('dashboard.undangan.hapus', $undangan) }}" method="POST"
-                            data-swal-confirm="Yakin ingin menghapus draft undangan sesitemu.id/{{ $undangan->slug }}? Seluruh data, acara, dan foto draft ini akan dihapus permanen."
-                            data-swal-title="Hapus Draft Undangan?" data-swal-icon="warning"
-                            data-swal-confirm-button="Ya, Hapus Draft" data-swal-confirm-color="#DC2626"
-                            data-swal-loading-title="Menghapus Draft..."
-                            data-swal-loading-text="Sedang menghapus draft undangan dan berkas terkait...">
+                    <div class="pt-2">
+                        <form action="{{ route('dashboard.undangan.reset', $undangan) }}" method="POST"
+                            data-swal-confirm="Yakin ingin mereset seluruh isi undangan sesitemu.id/{{ $undangan->slug }} ke bawaan tema {{ $undangan->tema?->nama_tema ?? 'awal' }}? Semua foto, teks kustom, cerita, galeri, acara, musik sendiri, dan amplop digital akan dikosongkan. Link undangan, status aktif, daftar tamu, dan ucapan tetap aman."
+                            data-swal-title="Reset ke Bawaan Tema?" data-swal-icon="warning"
+                            data-swal-confirm-button="Ya, Reset Semua" data-swal-confirm-color="#DC2626"
+                            data-swal-loading-title="Mereset Undangan..."
+                            data-swal-loading-text="Sedang mengembalikan seluruh isi undangan ke bawaan awal tema...">
                             @csrf
-                            @method('DELETE')
                             <button type="submit"
+                                data-reset-bawaan-tema
                                 class="w-full rounded-2xl border border-red-200/90 bg-red-50/40 px-4 py-3.5 flex items-center justify-between gap-3 text-left text-red-600 hover:bg-red-50 hover:border-red-300 active:scale-[0.99] transition cursor-pointer">
-                                <span class="flex items-center gap-3">
+                                <span class="flex items-center gap-3 min-w-0">
                                     <svg class="h-4 w-4 shrink-0 opacity-70" viewBox="0 0 24 24" fill="none"
                                         stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
                                         stroke-linejoin="round" aria-hidden="true">
@@ -399,19 +432,15 @@
                                     <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none"
                                         stroke="currentColor" stroke-width="2" stroke-linecap="round"
                                         stroke-linejoin="round" aria-hidden="true">
-                                        <path d="M3 6h18" />
-                                        <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6" />
-                                        <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2" />
-                                        <line x1="10" x2="10" y1="11" y2="17" />
-                                        <line x1="14" x2="14" y1="11" y2="17" />
+                                        <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+                                        <path d="M3 3v5h5" />
                                     </svg>
-                                    <span class="font-sans text-sm font-semibold">Hapus Draft</span>
+                                    <span class="font-sans text-sm font-semibold truncate">Reset ke Bawaan Tema</span>
                                 </span>
-                                <span class="text-[11px] font-medium text-red-500/80">Permanen</span>
+                                <span class="text-[11px] font-medium text-red-500/80 shrink-0">Bawaan Awal</span>
                             </button>
                         </form>
-                        </div>
-                    @endif
+                    </div>
                 </div>
             </div>
 

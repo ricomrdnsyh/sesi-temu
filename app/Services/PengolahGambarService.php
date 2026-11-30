@@ -77,7 +77,7 @@ class PengolahGambarService
      *
      * @return array{berkas: list<string>, direktori: string}
      */
-    public function kumpulkanJalurAsetUndangan(Undangan $undangan): array
+    public function kumpulkanJalurAsetUndangan(Undangan $undangan, bool $sertakanBuktiTransaksi = true): array
     {
         $daftar = [];
         $pengaturan = is_array($undangan->pengaturan) ? $undangan->pengaturan : [];
@@ -114,12 +114,14 @@ class PengolahGambarService
             }
         }
 
-        $buktiPaths = $undangan->relationLoaded('transaksi')
-            ? $undangan->transaksi->pluck('bukti_pembayaran')->all()
-            : $undangan->transaksi()->pluck('bukti_pembayaran')->all();
-        foreach ($buktiPaths as $jalur) {
-            if (is_string($jalur) && $jalur !== '') {
-                $daftar[] = $jalur;
+        if ($sertakanBuktiTransaksi) {
+            $buktiPaths = $undangan->relationLoaded('transaksi')
+                ? $undangan->transaksi->pluck('bukti_pembayaran')->all()
+                : $undangan->transaksi()->pluck('bukti_pembayaran')->all();
+            foreach ($buktiPaths as $jalur) {
+                if (is_string($jalur) && $jalur !== '') {
+                    $daftar[] = $jalur;
+                }
             }
         }
 

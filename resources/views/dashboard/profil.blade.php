@@ -7,19 +7,16 @@
         $pesanWaBantuan = "Halo Admin SesiTemu, saya {$pengguna->nama} ({$pengguna->email}) butuh bantuan terkait akun saya.";
     @endphp
 
-    <div
-        x-data="{
-            detailTransaksi: null,
-            bukaDetailTransaksi(data) {
-                this.detailTransaksi = data;
-            },
-            tutupDetailTransaksi() {
-                this.detailTransaksi = null;
-            },
-        }"
-        @keydown.escape.window="if (!window.Swal?.isVisible()) tutupDetailTransaksi()"
-        class="min-h-screen flex bg-ivory"
-    >
+    <div x-data="{
+        detailTransaksi: null,
+        bukaDetailTransaksi(data) {
+            this.detailTransaksi = data;
+        },
+        tutupDetailTransaksi() {
+            this.detailTransaksi = null;
+        },
+    }" @keydown.escape.window="if (!window.Swal?.isVisible()) tutupDetailTransaksi()"
+        class="min-h-screen flex bg-ivory">
         @include('dashboard._client-sidebar', ['halamanAktif' => 'profil'])
 
         <div class="flex-1 min-w-0 flex flex-col">
@@ -42,162 +39,137 @@
                         <div aria-hidden="true"
                             class="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full border border-white/[0.08]">
                         </div>
-                    <div aria-hidden="true"
-                        class="pointer-events-none absolute -right-6 -bottom-24 h-44 w-44 rounded-full border border-[#F5E3B8]/[0.10]">
+                        <div aria-hidden="true"
+                            class="pointer-events-none absolute -right-6 -bottom-24 h-44 w-44 rounded-full border border-[#F5E3B8]/[0.10]">
+                        </div>
+                        <div aria-hidden="true"
+                            class="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-[#F5E3B8]/40 to-transparent">
+                        </div>
+
+                        <div class="relative z-10 flex flex-col items-center">
+                            <div class="relative inline-flex">
+                                <div
+                                    class="h-20 w-20 sm:h-[5.25rem] sm:w-[5.25rem] rounded-full bg-gradient-to-br from-[#FFFDF9] via-[#FAF3E3] to-[#EFE0BC] text-[#273B32] font-logo text-2xl sm:text-3xl font-bold tracking-wide flex items-center justify-center border border-white/90 ring-4 ring-white/15 shadow-[0_14px_30px_-10px_rgba(0,0,0,0.4)] select-none">
+                                    {{ $pengguna->inisialNama() }}
+                                </div>
+                                <span
+                                    class="absolute bottom-0.5 right-0.5 h-3.5 w-3.5 rounded-full bg-emerald-400 ring-[2.5px] ring-[#2D4339] shadow-xs"
+                                    title="Akun Aktif"></span>
+                            </div>
+
+                            <div class="mt-4 space-y-1 max-w-xl">
+                                <div class="flex flex-wrap items-center justify-center gap-2">
+                                    <h1
+                                        class="font-sans text-xl sm:text-[1.65rem] font-bold text-white tracking-tight leading-snug">
+                                        {{ $pengguna->nama }}
+                                    </h1>
+                                </div>
+                                <p class="text-xs sm:text-sm text-ivory/70">
+                                    {{ $pengguna->email }}
+                                </p>
+                            </div>
+
+                            <div class="mt-4 flex flex-wrap items-center justify-center gap-2 text-xs">
+                                @if ($pengguna->nomor_wa)
+                                    @php
+                                        $nomorWaTampil =
+                                            str_starts_with((string) $pengguna->nomor_wa, '0') ||
+                                            str_starts_with((string) $pengguna->nomor_wa, '+')
+                                                ? (string) $pengguna->nomor_wa
+                                                : '+' . $pengguna->nomor_wa;
+                                    @endphp
+                                    <span
+                                        class="inline-flex items-center gap-1.5 rounded-lg bg-white/[0.09] backdrop-blur-xs px-3 py-1.5 font-mono text-[11.5px] font-medium text-ivory ring-1 ring-white/15">
+                                        <svg class="h-3.5 w-3.5 text-[#F5E3B8] shrink-0" viewBox="0 0 24 24" fill="none"
+                                            stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                            stroke-linejoin="round" aria-hidden="true">
+                                            <path
+                                                d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                                        </svg>
+                                        <span>{{ $nomorWaTampil }}</span>
+                                    </span>
+                                @endif
+
+                                <span
+                                    class="inline-flex items-center gap-1.5 rounded-lg bg-white/[0.09] backdrop-blur-xs px-3 py-1.5 text-[11.5px] font-medium text-ivory/90 ring-1 ring-white/15">
+                                    <svg class="h-3.5 w-3.5 text-[#F5E3B8] shrink-0" viewBox="0 0 24 24" fill="none"
+                                        stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round" aria-hidden="true">
+                                        <rect width="18" height="18" x="3" y="4" rx="2" ry="2" />
+                                        <line x1="16" x2="16" y1="2" y2="6" />
+                                        <line x1="8" x2="8" y1="2" y2="6" />
+                                        <line x1="3" x2="21" y1="10" y2="10" />
+                                    </svg>
+                                    <span>Bergabung
+                                        {{ $pengguna->created_at?->translatedFormat('M Y') ?? 'Baru' }}</span>
+                                </span>
+                            </div>
+                        </div>
                     </div>
-                    <div aria-hidden="true"
-                        class="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-[#F5E3B8]/40 to-transparent">
+
+                    <div class="grid grid-cols-3 divide-x divide-champagne/20 bg-white">
+                        <div
+                            class="flex flex-col sm:flex-row items-center justify-center gap-1.5 sm:gap-3 px-3 py-4 sm:py-4.5 text-center sm:text-left">
+                            <span
+                                class="inline-flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-xl bg-ivory text-charcoal/75 ring-1 ring-champagne/30 shrink-0">
+                                <svg class="h-4 w-4 sm:h-[18px] sm:w-[18px]" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"
+                                    aria-hidden="true">
+                                    <rect width="20" height="16" x="2" y="4" rx="2" />
+                                    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                                </svg>
+                            </span>
+                            <div class="min-w-0">
+                                <p class="font-sans tabular-nums text-lg sm:text-xl font-bold text-charcoal leading-none">
+                                    {{ $totalUndangan }}
+                                </p>
+                                <p class="mt-1 text-[11px] sm:text-xs font-medium text-charcoal/55 truncate">
+                                    Undangan</p>
+                            </div>
+                        </div>
+
+                        <div
+                            class="flex flex-col sm:flex-row items-center justify-center gap-1.5 sm:gap-3 px-3 py-4 sm:py-4.5 text-center sm:text-left">
+                            <span
+                                class="inline-flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-xl bg-sage/10 text-sage ring-1 ring-sage/20 shrink-0">
+                                <svg class="h-4 w-4 sm:h-[18px] sm:w-[18px]" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"
+                                    aria-hidden="true">
+                                    <circle cx="12" cy="12" r="10" />
+                                    <path d="m9 12 2 2 4-4" />
+                                </svg>
+                            </span>
+                            <div class="min-w-0">
+                                <p class="font-sans tabular-nums text-lg sm:text-xl font-bold text-sage leading-none">
+                                    {{ $totalUndanganAktif }}
+                                </p>
+                                <p class="mt-1 text-[11px] sm:text-xs font-medium text-charcoal/55 truncate">
+                                    Aktif</p>
+                            </div>
+                        </div>
+
+                        <div
+                            class="flex flex-col sm:flex-row items-center justify-center gap-1.5 sm:gap-3 px-3 py-4 sm:py-4.5 text-center sm:text-left">
+                            <span
+                                class="inline-flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-xl bg-champagne/15 text-[#8A6D33] ring-1 ring-champagne/30 shrink-0">
+                                <svg class="h-4 w-4 sm:h-[18px] sm:w-[18px]" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="1.9" stroke-linecap="round"
+                                    stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z" />
+                                    <path d="M8 7h8" />
+                                    <path d="M8 11h8" />
+                                    <path d="M8 15h5" />
+                                </svg>
+                            </span>
+                            <div class="min-w-0">
+                                <p class="font-sans tabular-nums text-lg sm:text-xl font-bold text-[#8A6D33] leading-none">
+                                    {{ $totalTransaksi }}
+                                </p>
+                                <p class="mt-1 text-[11px] sm:text-xs font-medium text-charcoal/55 truncate">
+                                    Transaksi</p>
+                            </div>
+                        </div>
                     </div>
-
-                                        <div class="relative z-10 flex flex-col items-center">
-                                            <div class="relative inline-flex">
-                                                <div
-                                                    class="h-20 w-20 sm:h-[5.25rem] sm:w-[5.25rem] rounded-full bg-gradient-to-br from-[#FFFDF9] via-[#FAF3E3] to-[#EFE0BC] text-[#273B32] font-logo text-2xl sm:text-3xl font-bold tracking-wide flex items-center justify-center border border-white/90 ring-4 ring-white/15 shadow-[0_14px_30px_-10px_rgba(0,0,0,0.4)] select-none">
-                                                    {{ $pengguna->inisialNama() }}
-                                                </div>
-                                                <span
-                                                    class="absolute bottom-0.5 right-0.5 h-3.5 w-3.5 rounded-full bg-emerald-400 ring-[2.5px] ring-[#2D4339] shadow-xs"
-                                                    title="Akun Aktif"></span>
-                                            </div>
-
-                                                    <div class="mt-4 space-y-1 max-w-xl">
-                                                        <div class="flex flex-wrap items-center justify-center gap-2">
-                                                            <h1
-                                                                class="font-sans text-xl sm:text-[1.65rem] font-bold text-white tracking-tight leading-snug">
-                                                                {{ $pengguna->nama }}
-                                                            </h1>
-                                                        </div>
-                                                        <p class="text-xs sm:text-sm text-ivory/70">
-                                                            {{ $pengguna->email }}
-                                                        </p>
-                                                    </div>
-
-                                                        <div
-                                                            class="mt-4 flex flex-wrap items-center justify-center gap-2 text-xs">
-                                                            @if ($pengguna->nomor_wa)
-                                                                @php
-                                                                    $nomorWaTampil =
-                                                                        str_starts_with(
-                                                                            (string) $pengguna->nomor_wa,
-                                                                            '0',
-                                                                        ) ||
-                                                                        str_starts_with(
-                                                                            (string) $pengguna->nomor_wa,
-                                                                            '+',
-                                                                        )
-                                                                            ? (string) $pengguna->nomor_wa
-                                                                            : '+' . $pengguna->nomor_wa;
-                                                                @endphp
-                                                                <span
-                                                                        class="inline-flex items-center gap-1.5 rounded-lg bg-white/[0.09] backdrop-blur-xs px-3 py-1.5 font-mono text-[11.5px] font-medium text-ivory ring-1 ring-white/15">
-                                                                        <svg class="h-3.5 w-3.5 text-[#F5E3B8] shrink-0"
-                                                                            viewBox="0 0 24 24" fill="none"
-                                                                            stroke="currentColor" stroke-width="2"
-                                                                            stroke-linecap="round" stroke-linejoin="round"
-                                                                            aria-hidden="true">
-                                                                            <path
-                                                                                d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
-                                                                        </svg>
-                                                                        <span>{{ $nomorWaTampil }}</span>
-                                                                </span>
-                                                        @endif
-
-                                                        <span
-                                                            class="inline-flex items-center gap-1.5 rounded-lg bg-white/[0.09] backdrop-blur-xs px-3 py-1.5 text-[11.5px] font-medium text-ivory/90 ring-1 ring-white/15">
-                                                            <svg class="h-3.5 w-3.5 text-[#F5E3B8] shrink-0"
-                                                                viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                                                stroke-width="2" stroke-linecap="round"
-                                                                stroke-linejoin="round" aria-hidden="true">
-                                                                <rect width="18" height="18" x="3" y="4"
-                                                                    rx="2" ry="2" />
-                                                                <line x1="16" x2="16" y1="2"
-                                                                    y2="6" />
-                                                                <line x1="8" x2="8" y1="2"
-                                                                    y2="6" />
-                                                                <line x1="3" x2="21" y1="10"
-                                                                    y2="10" />
-                                                            </svg>
-                                                            <span>Bergabung
-                                                                {{ $pengguna->created_at?->translatedFormat('M Y') ?? 'Baru' }}</span>
-                                                        </span>
-                                                    </div>
-                                                </div>
-                                            </div>
-
-                                            <div class="grid grid-cols-3 divide-x divide-champagne/20 bg-white">
-                                                <div
-                                                    class="flex flex-col sm:flex-row items-center justify-center gap-1.5 sm:gap-3 px-3 py-4 sm:py-4.5 text-center sm:text-left">
-                                                    <span
-                                                        class="inline-flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-xl bg-ivory text-charcoal/75 ring-1 ring-champagne/30 shrink-0">
-                                                        <svg class="h-4 w-4 sm:h-[18px] sm:w-[18px]" viewBox="0 0 24 24"
-                                                            fill="none" stroke="currentColor" stroke-width="1.9"
-                                                            stroke-linecap="round" stroke-linejoin="round"
-                                                            aria-hidden="true">
-                                                            <rect width="20" height="16" x="2" y="4"
-                                                                rx="2" />
-                                                            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
-                                                        </svg>
-                                                    </span>
-                                                    <div class="min-w-0">
-                                                        <p
-                                                            class="font-sans tabular-nums text-lg sm:text-xl font-bold text-charcoal leading-none">
-                                                            {{ $totalUndangan }}
-                                                        </p>
-                                                        <p
-                                                            class="mt-1 text-[11px] sm:text-xs font-medium text-charcoal/55 truncate">
-                                                            Undangan</p>
-                                                    </div>
-                                                </div>
-
-                                                <div
-                                                    class="flex flex-col sm:flex-row items-center justify-center gap-1.5 sm:gap-3 px-3 py-4 sm:py-4.5 text-center sm:text-left">
-                                                    <span
-                                                        class="inline-flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-xl bg-sage/10 text-sage ring-1 ring-sage/20 shrink-0">
-                                                        <svg class="h-4 w-4 sm:h-[18px] sm:w-[18px]" viewBox="0 0 24 24"
-                                                            fill="none" stroke="currentColor" stroke-width="1.9"
-                                                            stroke-linecap="round" stroke-linejoin="round"
-                                                            aria-hidden="true">
-                                                            <circle cx="12" cy="12" r="10" />
-                                                            <path d="m9 12 2 2 4-4" />
-                                                        </svg>
-                                                    </span>
-                                                    <div class="min-w-0">
-                                                        <p
-                                                            class="font-sans tabular-nums text-lg sm:text-xl font-bold text-sage leading-none">
-                                                            {{ $totalUndanganAktif }}
-                                                        </p>
-                                                        <p
-                                                            class="mt-1 text-[11px] sm:text-xs font-medium text-charcoal/55 truncate">
-                                                            Aktif</p>
-                                                    </div>
-                                                </div>
-
-                                                <div
-                                                    class="flex flex-col sm:flex-row items-center justify-center gap-1.5 sm:gap-3 px-3 py-4 sm:py-4.5 text-center sm:text-left">
-                                                    <span
-                                                        class="inline-flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-xl bg-champagne/15 text-[#8A6D33] ring-1 ring-champagne/30 shrink-0">
-                                                        <svg class="h-4 w-4 sm:h-[18px] sm:w-[18px]" viewBox="0 0 24 24"
-                                                            fill="none" stroke="currentColor" stroke-width="1.9"
-                                                            stroke-linecap="round" stroke-linejoin="round"
-                                                            aria-hidden="true">
-                                                            <path
-                                                                d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z" />
-                                                            <path d="M8 7h8" />
-                                                            <path d="M8 11h8" />
-                                                            <path d="M8 15h5" />
-                                                        </svg>
-                                                    </span>
-                                                    <div class="min-w-0">
-                                                        <p
-                                                            class="font-sans tabular-nums text-lg sm:text-xl font-bold text-[#8A6D33] leading-none">
-                                                            {{ $totalTransaksi }}
-                                                        </p>
-                                                        <p
-                                                            class="mt-1 text-[11px] sm:text-xs font-medium text-charcoal/55 truncate">
-                                                            Transaksi</p>
-                                                    </div>
-                                                </div>
-                                            </div>
                 </section>
 
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-stretch">
@@ -624,9 +596,16 @@
                             @forelse ($riwayatTransaksi as $trx)
                                 @php
                                     $pasanganTrx = $trx->undangan
-                                        ? trim($trx->undangan->nama_panggilan_pria.' & '.$trx->undangan->nama_panggilan_wanita)
+                                        ? trim(
+                                            $trx->undangan->nama_panggilan_pria .
+                                                ' & ' .
+                                                $trx->undangan->nama_panggilan_wanita,
+                                        )
                                         : '-';
-                                    $pesanWaTrxClient = "Halo Admin SesiTemu, saya {$pengguna->nama} ingin mengonfirmasi pembayaran invoice {$trx->kode_invoice} sebesar ".\App\Models\Tema::formatRupiah($trx->total_bayar).'.';
+                                    $pesanWaTrxClient =
+                                        "Halo Admin SesiTemu, saya {$pengguna->nama} ingin mengonfirmasi pembayaran invoice {$trx->kode_invoice} sebesar " .
+                                        \App\Models\Tema::formatRupiah($trx->total_bayar) .
+                                        '.';
                                     $payloadDetailTrx = [
                                         'kode_invoice' => $trx->kode_invoice,
                                         'status' => $trx->status,
@@ -643,14 +622,18 @@
                                         'kode_promo' => $trx->promo?->kode,
                                         'total_bayar_angka' => (int) $trx->total_bayar,
                                         'total_bayar' => \App\Models\Tema::formatRupiah($trx->total_bayar),
-                                        'waktu_pengajuan' => $trx->created_at?->translatedFormat('d M Y, H:i').' WIB',
-                                        'diverifikasi_pada' => $trx->diverifikasi_pada ? $trx->diverifikasi_pada->translatedFormat('d M Y, H:i').' WIB' : null,
-                                        'berlaku_sampai' => $trx->undangan?->berlaku_sampai?->translatedFormat('d M Y'),
+                                        'waktu_pengajuan' => $trx->created_at?->locale('id')->translatedFormat('d M Y, H:i').' WIB',
+                                        'diverifikasi_pada' => $trx->diverifikasi_pada ? $trx->diverifikasi_pada->locale('id')->translatedFormat('d M Y, H:i').' WIB' : null,
+                                        'berlaku_sampai' => $trx->undangan?->berlaku_sampai?->locale('id')->translatedFormat('d M Y'),
                                         'catatan_admin' => $trx->catatan_admin,
                                         'url_bukti' => $trx->urlBukti(),
                                         'url_kuitansi' => $trx->urlKuitansiPublik(),
-                                        'url_kelola' => $trx->undangan ? route('dashboard.undangan.kelola', $trx->undangan) : null,
-                                        'url_wa_admin' => \App\Support\PengaturanSesiTemu::urlWaAdmin($pesanWaTrxClient),
+                                        'url_kelola' => $trx->undangan
+                                            ? route('dashboard.undangan.kelola', $trx->undangan)
+                                            : null,
+                                        'url_wa_admin' => \App\Support\PengaturanSesiTemu::urlWaAdmin(
+                                            $pesanWaTrxClient,
+                                        ),
                                     ];
                                 @endphp
                                 <div class="rounded-2xl bg-ivory/80 p-3.5 ring-1 ring-champagne/25 space-y-2">
@@ -673,13 +656,10 @@
                                     <div class="flex items-center justify-between pt-1">
                                         <span
                                             class="font-sans tabular-nums text-sm font-bold text-charcoal">{{ \App\Models\Tema::formatRupiah($trx->total_bayar) }}</span>
-                                        <button
-                                            type="button"
-                                            data-buka-detail-pembayaran
+                                        <button type="button" data-buka-detail-pembayaran
                                             data-detail="{{ json_encode($payloadDetailTrx, JSON_UNESCAPED_UNICODE) }}"
                                             @click="bukaDetailTransaksi(JSON.parse($el.dataset.detail || '{}'))"
-                                            class="inline-flex items-center gap-1 text-xs font-semibold text-sage hover:underline cursor-pointer"
-                                        >
+                                            class="inline-flex items-center gap-1 text-xs font-semibold text-sage hover:underline cursor-pointer">
                                             <span>Detail Pembayaran</span>
                                             <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none"
                                                 stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
@@ -720,205 +700,11 @@
 
         @include('dashboard._bottom-nav', ['halamanAktif' => 'profil', 'modalBuatOnPage' => false])
 
-        <div
-            data-modal-detail-pembayaran
-            x-show="detailTransaksi !== null"
-            x-cloak
-            x-transition.opacity.duration.150ms
-            @click.self="tutupDetailTransaksi()"
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="judul-modal-detail-pembayaran-profil"
-            class="fixed inset-0 z-50 flex items-center justify-center bg-charcoal/60 backdrop-blur-xs p-3 sm:p-4 overflow-y-auto"
-        >
-            <div
-                x-show="detailTransaksi !== null"
-                x-transition.scale.95.duration.150ms
-                class="relative w-full max-w-lg rounded-2xl bg-white shadow-2xl ring-1 ring-champagne/30 overflow-hidden my-auto"
-            >
-                <div class="px-5 py-4 border-b border-champagne/20 flex items-start justify-between gap-3 bg-ivory/40">
-                    <div class="flex items-start gap-3 min-w-0">
-                        <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-sage text-white shrink-0 shadow-xs">
-                            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                <path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z" />
-                                <path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8" />
-                                <path d="M12 17.5v-11" />
-                            </svg>
-                        </span>
-                        <div class="min-w-0">
-                            <div class="flex flex-wrap items-center gap-2">
-                                <h2 id="judul-modal-detail-pembayaran-profil" class="font-sans text-base font-bold text-charcoal tracking-tight">
-                                    Detail Pembayaran
-                                </h2>
-                                <span
-                                    :class="detailTransaksi?.status === 'lunas'
-                                        ? 'bg-sage/15 text-sage'
-                                        : (detailTransaksi?.status === 'ditolak' ? 'bg-red-100 text-red-700' : 'bg-amber-100 text-amber-800')"
-                                    class="rounded-full px-2.5 py-0.5 text-[11px] font-semibold"
-                                    x-text="detailTransaksi?.label_status"
-                                ></span>
-                            </div>
-                            <p class="mt-0.5 text-xs text-charcoal/60 truncate">
-                                <span class="font-mono font-semibold text-charcoal/80" x-text="detailTransaksi?.kode_invoice"></span>
-                                <span>&bull;</span>
-                                <span x-text="detailTransaksi?.waktu_pengajuan"></span>
-                            </p>
-                        </div>
-                    </div>
-
-                    <button
-                        type="button"
-                        @click="tutupDetailTransaksi()"
-                        aria-label="Tutup detail pembayaran"
-                        class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-white text-charcoal/60 ring-1 ring-champagne/25 hover:bg-ivory hover:text-charcoal cursor-pointer transition shrink-0"
-                    >
-                        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <path d="M18 6 6 18" />
-                            <path d="m6 6 12 12" />
-                        </svg>
-                    </button>
-                </div>
-
-                <div class="p-5 space-y-4 max-h-[75vh] overflow-y-auto">
-                    <template x-if="detailTransaksi?.status === 'ditolak'">
-                        <div class="rounded-xl bg-rose-50 border border-rose-200 px-3.5 py-3 text-xs text-rose-800 space-y-1">
-                            <p class="font-bold">Pembayaran Belum Dapat Diverifikasi</p>
-                            <p x-text="detailTransaksi?.catatan_admin || 'Mohon periksa kembali bukti transfer Anda atau hubungi Admin SesiTemu.'"></p>
-                        </div>
-                    </template>
-                    <template x-if="detailTransaksi?.status === 'lunas'">
-                        <div class="rounded-xl bg-sage/10 border border-sage/25 px-3.5 py-3 text-xs text-sage space-y-0.5">
-                            <p class="font-bold">Pembayaran Terverifikasi Lunas</p>
-                            <p x-show="detailTransaksi?.diverifikasi_pada" class="text-charcoal/70">
-                                Diverifikasi pada <span class="font-semibold text-charcoal" x-text="detailTransaksi?.diverifikasi_pada"></span>
-                            </p>
-                            <p x-show="detailTransaksi?.berlaku_sampai" class="text-charcoal/70">
-                                Undangan aktif hingga <span class="font-semibold text-sage" x-text="detailTransaksi?.berlaku_sampai"></span>
-                            </p>
-                        </div>
-                    </template>
-                    <template x-if="detailTransaksi?.status === 'menunggu_verifikasi'">
-                        <div class="rounded-xl bg-amber-50/90 border border-amber-200 px-3.5 py-3 text-xs text-amber-900 space-y-0.5">
-                            <p class="font-bold">Menunggu Verifikasi Admin</p>
-                            <p class="text-amber-900/75">Bukti transfer Anda sudah diterima dan sedang dicek oleh tim SesiTemu.</p>
-                        </div>
-                    </template>
-
-                    <div class="rounded-xl bg-ivory/75 p-4 ring-1 ring-champagne/25 space-y-2.5 text-xs">
-                        <div class="flex items-start justify-between gap-3">
-                            <span class="text-charcoal/60">Undangan</span>
-                            <div class="text-right">
-                                <p class="font-semibold text-charcoal" x-text="detailTransaksi?.pasangan"></p>
-                                <p x-show="detailTransaksi?.slug" class="font-mono text-[11px] text-sage" x-text="'sesitemu.id/' + detailTransaksi?.slug"></p>
-                            </div>
-                        </div>
-                        <div class="flex items-center justify-between gap-3">
-                            <span class="text-charcoal/60">Tema Dipilih</span>
-                            <span class="font-semibold text-charcoal text-right" x-text="detailTransaksi?.tema"></span>
-                        </div>
-                        <div class="flex items-center justify-between gap-3">
-                            <span class="text-charcoal/60">Paket Layanan</span>
-                            <span class="font-semibold text-charcoal text-right" x-text="detailTransaksi?.paket"></span>
-                        </div>
-
-                        <div class="pt-2.5 border-t border-champagne/20 space-y-1.5">
-                            <div class="flex items-center justify-between gap-3">
-                                <span class="text-charcoal/60">Harga Tema</span>
-                                <span class="font-sans tabular-nums font-medium text-charcoal" x-text="detailTransaksi?.harga_tema"></span>
-                            </div>
-                            <div x-show="(detailTransaksi?.biaya_jasa_angka ?? 0) > 0" class="flex items-center justify-between gap-3">
-                                <span class="text-charcoal/60">Biaya Jasa Terima Beres</span>
-                                <span class="font-sans tabular-nums font-medium text-charcoal" x-text="detailTransaksi?.biaya_jasa"></span>
-                            </div>
-                            <div x-show="(detailTransaksi?.potongan_promo_angka ?? 0) > 0" class="flex items-center justify-between gap-3 text-emerald-700">
-                                <span>
-                                    Potongan Promo
-                                    <span x-show="detailTransaksi?.kode_promo" class="font-mono font-bold" x-text="'(' + detailTransaksi?.kode_promo + ')'"></span>
-                                </span>
-                                <span class="font-sans tabular-nums font-semibold" x-text="'-' + detailTransaksi?.potongan_promo"></span>
-                            </div>
-                            <div class="pt-2 border-t border-champagne/25 flex items-center justify-between gap-3 text-sm">
-                                <span class="font-bold text-charcoal">Total Pembayaran</span>
-                                <span class="font-sans tabular-nums font-bold text-sage" x-text="detailTransaksi?.total_bayar"></span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <template x-if="detailTransaksi?.url_bukti">
-                        <div class="rounded-xl border border-champagne/25 bg-white p-3 space-y-2">
-                            <div class="flex items-center justify-between gap-2">
-                                <p class="text-xs font-semibold text-charcoal/80">Bukti Pembayaran Terkirim</p>
-                                <a
-                                    :href="detailTransaksi?.url_bukti"
-                                    target="_blank"
-                                    rel="noopener"
-                                    class="inline-flex items-center gap-1 text-[11px] font-semibold text-sage hover:underline"
-                                >
-                                    <span>Buka Ukuran Penuh</span>
-                                    <svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
-                                        <polyline points="15 3 21 3 21 9"/>
-                                        <line x1="10" x2="21" y1="14" y2="3"/>
-                                    </svg>
-                                </a>
-                            </div>
-                            <a :href="detailTransaksi?.url_bukti" target="_blank" rel="noopener" class="block overflow-hidden rounded-lg bg-ivory/70 ring-1 ring-champagne/20">
-                                <img
-                                    :src="detailTransaksi?.url_bukti"
-                                    alt="Bukti Pembayaran"
-                                    class="mx-auto max-h-52 w-full object-contain"
-                                >
-                            </a>
-                        </div>
-                    </template>
-                    <template x-if="!detailTransaksi?.url_bukti && (detailTransaksi?.total_bayar_angka ?? 0) === 0">
-                        <div class="rounded-xl bg-emerald-50 border border-emerald-200 px-3.5 py-2.5 text-xs font-semibold text-emerald-700 text-center">
-                            Aktivasi Gratis via Kode Voucher Promo
-                        </div>
-                    </template>
-                </div>
-
-                <div class="px-5 py-3.5 border-t border-champagne/20 bg-ivory/35 flex flex-wrap items-center justify-end gap-2">
-                    <a
-                        x-show="detailTransaksi?.url_kuitansi"
-                        :href="detailTransaksi?.url_kuitansi || '#'"
-                        target="_blank"
-                        rel="noopener"
-                        class="inline-flex items-center justify-center gap-1.5 rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2 text-xs font-semibold text-rose-700 hover:bg-rose-100 transition"
-                    >
-                        <svg class="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
-                            <polyline points="14 2 14 8 20 8"/>
-                            <line x1="16" x2="8" y1="13" y2="13"/>
-                            <line x1="16" x2="8" y1="17" y2="17"/>
-                        </svg>
-                        <span>Kuitansi PDF</span>
-                    </a>
-                    <a
-                        x-show="detailTransaksi?.url_wa_admin"
-                        :href="detailTransaksi?.url_wa_admin || '#'"
-                        target="_blank"
-                        rel="noopener"
-                        class="inline-flex items-center justify-center gap-1.5 rounded-xl bg-champagne px-3.5 py-2 text-xs font-semibold text-[#203029] hover:bg-champagne/90 transition"
-                    >
-                        <svg class="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
-                        </svg>
-                        <span>Konfirmasi ke WA Admin</span>
-                    </a>
-                    <button
-                        type="button"
-                        @click="tutupDetailTransaksi()"
-                        class="inline-flex items-center justify-center gap-1.5 rounded-xl border border-charcoal/20 bg-white px-3.5 py-2 text-xs font-semibold text-charcoal hover:bg-ivory cursor-pointer transition"
-                    >
-                        <svg class="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <path d="M18 6 6 18" />
-                            <path d="m6 6 12 12" />
-                        </svg>
-                        <span>Tutup</span>
-                    </button>
-                </div>
-            </div>
-        </div>
+        @include('dashboard._modal-detail-pembayaran', [
+            'ekspresiTerbuka' => 'detailTransaksi !== null',
+            'aksiTutup' => 'tutupDetailTransaksi()',
+            'idJudul' => 'judul-modal-detail-pembayaran-profil',
+            'adalahModalAktivasi' => false,
+        ])
     </div>
 @endsection

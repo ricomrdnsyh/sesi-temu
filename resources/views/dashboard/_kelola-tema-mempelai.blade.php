@@ -42,8 +42,6 @@
         </div>
 
         <div data-bagian-utama="tema" class="space-y-4">
-            <audio x-ref="audioPreview" @ended="audioSedangPutar = false" class="hidden" preload="none"></audio>
-
             <div class="rounded-2xl bg-ivory/65 p-4 ring-1 ring-champagne/20 space-y-3.5">
                 <div>
                     <input type="hidden" name="tema_id" value="{{ $undangan->tema_id }}">
@@ -209,45 +207,41 @@
                             @endforeach
                         </select>
 
-                        <div x-show="urlMusikAktif()" x-cloak class="flex items-center justify-between gap-2 rounded-xl bg-white px-3 py-1.5 ring-1 ring-champagne/25">
-                            <span class="text-[11px] font-medium text-charcoal/70 truncate" x-text="audioSedangPutar ? 'Memutar contoh lagu...' : 'Coba dengarkan musik pilihan'"></span>
-                            <button
-                                type="button"
-                                @click="toggleAudioPreview()"
-                                :class="audioSedangPutar ? 'bg-charcoal text-white' : 'bg-sage/12 text-sage hover:bg-sage hover:text-white'"
-                                class="inline-flex items-center gap-1 rounded-lg px-2.5 py-1 text-[11px] font-semibold transition shrink-0 cursor-pointer"
-                            >
-                                <span x-text="audioSedangPutar ? 'Berhenti' : 'Putar'"></span>
-                            </button>
+                        <div x-show="urlMusikAktif()" x-cloak class="rounded-xl bg-white p-1.5 ring-1 ring-champagne/25">
+                            <audio
+                                x-ref="audioPreviewKatalog"
+                                controls
+                                preload="none"
+                                :src="modeMusik === 'katalog' && urlMusikAktif() ? urlMusikAktif() : null"
+                                class="block h-9 w-full"
+                            ></audio>
                         </div>
                     </div>
 
                     <div x-show="modeMusik === 'kustom'" x-cloak class="space-y-2">
                         <div x-show="namaMusikKustomTampil()" class="rounded-xl bg-white p-3 ring-1 ring-champagne/30 space-y-2.5">
-                            <div class="flex items-center justify-between gap-2.5">
-                                <div class="flex items-center gap-2.5 min-w-0">
-                                    <span class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-sage/12 text-sage">
-                                        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                            <path d="M9 18V5l12-2v13"/>
-                                            <circle cx="6" cy="18" r="3"/>
-                                            <circle cx="18" cy="16" r="3"/>
-                                        </svg>
-                                    </span>
-                                    <div class="min-w-0">
-                                        <p class="text-xs font-semibold text-charcoal truncate" x-text="namaMusikKustomTampil()"></p>
-                                        <p class="text-[11px] text-charcoal/55 truncate" x-text="musikKustomUkuranBaru ? (musikKustomUkuranBaru + ' • Klik Simpan untuk menerapkan') : 'Musik sendiri terpasang'"></p>
-                                    </div>
+                            <div class="flex items-center gap-2.5 min-w-0">
+                                <span class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-sage/12 text-sage">
+                                    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <path d="M9 18V5l12-2v13"/>
+                                        <circle cx="6" cy="18" r="3"/>
+                                        <circle cx="18" cy="16" r="3"/>
+                                    </svg>
+                                </span>
+                                <div class="min-w-0">
+                                    <p class="text-xs font-semibold text-charcoal truncate" x-text="namaMusikKustomTampil()"></p>
+                                    <p class="text-[11px] text-charcoal/55 truncate" x-text="musikKustomUkuranBaru ? (musikKustomUkuranBaru + ' • Klik Simpan untuk menerapkan') : 'Musik sendiri terpasang'"></p>
                                 </div>
-                                <button
-                                    type="button"
-                                    x-show="urlMusikAktif()"
-                                    @click="toggleAudioPreview()"
-                                    :class="audioSedangPutar ? 'bg-charcoal text-white' : 'bg-sage/12 text-sage hover:bg-sage hover:text-white'"
-                                    class="inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-[11px] font-semibold transition shrink-0 cursor-pointer"
-                                >
-                                    <span x-text="audioSedangPutar ? 'Berhenti' : 'Putar'"></span>
-                                </button>
                             </div>
+
+                            <audio
+                                x-show="urlMusikAktif()"
+                                x-ref="audioPreviewKustom"
+                                controls
+                                preload="none"
+                                :src="modeMusik === 'kustom' && urlMusikAktif() ? urlMusikAktif() : null"
+                                class="block h-9 w-full"
+                            ></audio>
 
                             <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-champagne/20">
                                 <label
