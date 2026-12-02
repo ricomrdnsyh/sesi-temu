@@ -33,7 +33,7 @@
         ])
 
         @if ($pakaiFotoSampul)
-            <div class="royal-isi-sampul royal-sampul-masuk-1 relative z-20 px-8 pt-7 sm:pt-9 text-center text-white space-y-1.5">
+            <div class="royal-isi-sampul royal-tirai-masuk-1 relative z-20 px-8 pt-7 sm:pt-9 text-center text-white space-y-1.5">
                 <img src="{{ $asetRoyal['katedral'] }}" alt="" class="w-11 mx-auto opacity-95 animasi-ayun-3d">
                 <p class="text-[10px] font-bold uppercase tracking-[0.38em] text-[#E5C99B] drop-shadow">
                     {{ $undangan->teksKustom('sampul_judul', 'The Royal Wedding') }}
@@ -51,7 +51,7 @@
 
             <div class="flex-1"></div>
 
-            <div class="royal-isi-sampul royal-sampul-masuk-2 relative z-20 px-7 pb-9 sm:pb-11 text-center text-[#FAF6EE] space-y-2.5">
+            <div class="royal-isi-sampul royal-tirai-masuk-2 relative z-20 px-7 pb-9 sm:pb-11 text-center text-[#FAF6EE] space-y-2.5">
                 <div class="flex items-center justify-center gap-3 px-10 pb-0.5" aria-hidden="true">
                     <span class="h-px flex-1 bg-[#E5C99B]/40"></span>
                     <span class="w-1.5 h-1.5 rotate-45 bg-[#E5C99B]"></span>
@@ -82,7 +82,7 @@
             </div>
         @else
             <div
-                class="royal-isi-sampul royal-sampul-masuk-1 relative z-20 w-full max-w-[330px] px-4 py-6 text-center text-[#3B2E25] space-y-5">
+                class="royal-isi-sampul royal-tirai-masuk-1 relative z-20 w-full max-w-[330px] px-4 py-6 text-center text-[#3B2E25] space-y-5">
                 <div class="space-y-1.5">
                     <img src="{{ $asetRoyal['katedral'] }}" alt=""
                         class="w-11 mx-auto opacity-95 animasi-ayun-3d">

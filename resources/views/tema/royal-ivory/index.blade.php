@@ -64,10 +64,10 @@
             78% { opacity: 0.88; }
             100% { opacity: 0; transform: translate3d(0, -135%, 0); }
         }
-        .royal-sampul-masuk-1 {
+        .royal-tirai-masuk-1 {
             animation: royalSampulMasuk 0.95s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both;
         }
-        .royal-sampul-masuk-2 {
+        .royal-tirai-masuk-2 {
             animation: royalSampulMasuk 1s cubic-bezier(0.16, 1, 0.3, 1) 0.28s both;
         }
         .royal-arch-masuk {
@@ -174,8 +174,8 @@
             transform: translate3d(0, -18px, 0) scale(0.97);
         }
         @media (prefers-reduced-motion: reduce) {
-            .royal-sampul-masuk-1,
-            .royal-sampul-masuk-2,
+            .royal-tirai-masuk-1,
+            .royal-tirai-masuk-2,
             .royal-arch-masuk,
             .royal-watermark-masuk,
             .royal-hero-lensa-masuk,

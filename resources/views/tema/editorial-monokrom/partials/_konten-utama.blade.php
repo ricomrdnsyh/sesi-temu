@@ -16,8 +16,9 @@
             <div data-gsap="turun" class="flex items-center justify-between border-b border-[#18181B]/15 pb-2.5">
                 <div class="flex items-baseline gap-2.5">
                     <span class="ed-serif ed-angka-outline text-3xl leading-none">01</span>
-                    <span class="ed-mono text-[9.5px] font-bold uppercase tracking-[0.28em] text-[#52525B]">01 / The
-                        Groom</span>
+                    <span class="ed-mono text-[9.5px] font-bold uppercase tracking-[0.28em] text-[#52525B]">
+                        01 / The Groom
+                    </span>
                 </div>
                 <img src="{{ $asetEditorial['bingkai'] }}" alt="" class="w-5 opacity-70">
             </div>
@@ -72,8 +73,9 @@
             <div data-gsap="turun" class="flex items-center justify-between border-b border-white/15 pb-2.5">
                 <img src="{{ $asetEditorial['bingkai'] }}" alt="" class="w-5 opacity-75 invert">
                 <div class="flex items-baseline gap-2.5">
-                    <span class="ed-mono text-[9.5px] font-bold uppercase tracking-[0.28em] text-white/65">02 / The
-                        Bride</span>
+                    <span class="ed-mono text-[9.5px] font-bold uppercase tracking-[0.28em] text-white/65">
+                        02 / The Bride
+                    </span>
                     <span class="ed-serif ed-teks-garis text-3xl leading-none">02</span>
                 </div>
             </div>

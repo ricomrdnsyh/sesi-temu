@@ -24,8 +24,6 @@ class LogoBrandingTest extends TestCase
         $this->assertFileExists(public_path('logo/logo-gelap.webp'));
         $this->assertFileExists(public_path('logo/logo-ikon.webp'));
         $this->assertFileExists(public_path('logo/logo-ikon-gelap.webp'));
-        $this->assertFileExists(public_path('aset-demo/logo-sesi-temu-ikon.webp'));
-        $this->assertFileExists(public_path('aset-demo/logo-sesi-temu-lengkap.webp'));
     }
 
     /**

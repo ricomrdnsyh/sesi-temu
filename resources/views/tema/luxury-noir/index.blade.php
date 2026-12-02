@@ -144,11 +144,11 @@
             }
         }
 
-        .noir-sampul-masuk-1 {
+        .noir-tirai-masuk-1 {
             animation: noirSampulMasuk 0.95s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both;
         }
 
-        .noir-sampul-masuk-2 {
+        .noir-tirai-masuk-2 {
             animation: noirSampulMasuk 1s cubic-bezier(0.16, 1, 0.3, 1) 0.28s both;
         }
 
@@ -283,8 +283,8 @@
 
         @media (prefers-reduced-motion: reduce) {
 
-            .noir-sampul-masuk-1,
-            .noir-sampul-masuk-2,
+            .noir-tirai-masuk-1,
+            .noir-tirai-masuk-2,
             .noir-deco-masuk,
             .noir-chandelier-turun,
             .noir-hero-lensa-masuk,

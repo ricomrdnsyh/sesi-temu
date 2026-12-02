@@ -34,7 +34,7 @@
         @include('komponen-undangan.lapisan-motion', ['efekMotion' => 'debu-emas', 'konteks' => 'sampul'])
 
         @if ($pakaiFotoSampul)
-            <div class="noir-isi-sampul noir-sampul-masuk-1 relative z-20 px-8 pt-8 sm:pt-10 text-center text-[#F5EFE6] space-y-1.5">
+            <div class="noir-isi-sampul noir-tirai-masuk-1 relative z-20 px-8 pt-8 sm:pt-10 text-center text-[#F5EFE6] space-y-1.5">
                 <p class="text-[10px] font-semibold uppercase tracking-[0.4em] text-[#D4AF37] drop-shadow">
                     {{ $undangan->teksKustom('sampul_judul', 'The Grand Celebration') }}
                 </p>
@@ -51,7 +51,7 @@
 
             <div class="flex-1"></div>
 
-            <div class="noir-isi-sampul noir-sampul-masuk-2 relative z-20 px-7 pb-9 sm:pb-11 text-center text-[#F5EFE6] space-y-2.5">
+            <div class="noir-isi-sampul noir-tirai-masuk-2 relative z-20 px-7 pb-9 sm:pb-11 text-center text-[#F5EFE6] space-y-2.5">
                 <div class="flex items-center justify-center gap-3 px-10 pb-0.5" aria-hidden="true">
                     <span class="h-px flex-1 bg-[#D4AF37]/45"></span>
                     <span class="w-1.5 h-1.5 rotate-45 bg-[#D4AF37]"></span>
@@ -81,7 +81,7 @@
                 </p>
             </div>
         @else
-            <div class="noir-isi-sampul noir-sampul-masuk-1 relative z-20 w-full max-w-[360px]">
+            <div class="noir-isi-sampul noir-tirai-masuk-1 relative z-20 w-full max-w-[360px]">
                 <div
                     class="relative kartu-3d efek-shimmer-kartu rounded-xl bg-[#111016]/90 backdrop-blur-md border border-[#D4AF37]/65 px-6 py-8 text-center text-[#F5EFE6] shadow-[0_28px_70px_-16px_rgba(0,0,0,0.85)] space-y-4">
                     <span aria-hidden="true"
