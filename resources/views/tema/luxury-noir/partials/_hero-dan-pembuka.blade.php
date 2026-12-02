@@ -61,9 +61,9 @@
                         :class="undanganTerbuka ? 'noir-hero-baris-2' : 'opacity-0'"
                         class="pt-1 noir-font-judul text-3xl sm:text-[2.45rem] font-bold tracking-wider leading-[1.12] text-white"
                     >
-                        {{ $undangan->nama_panggilan_pria }}
-                        <span class="block font-kaligrafi text-3xl font-normal text-[#D4AF37] my-0.5">&amp;</span>
-                        {{ $undangan->nama_panggilan_wanita }}
+                        <span :class="undanganTerbuka ? 'noir-nama-kiri' : 'opacity-0'" class="block">{{ $undangan->nama_panggilan_pria }}</span>
+                        <span :class="undanganTerbuka ? 'noir-nama-dan' : 'opacity-0'" class="inline-block font-kaligrafi text-3xl font-normal text-[#D4AF37] my-0.5">&amp;</span>
+                        <span :class="undanganTerbuka ? 'noir-nama-kanan' : 'opacity-0'" class="block">{{ $undangan->nama_panggilan_wanita }}</span>
                     </h2>
                     <div :class="undanganTerbuka ? 'noir-hero-baris-3' : 'opacity-0'" class="pt-1 space-y-1">
                         <p class="text-xs font-semibold uppercase tracking-[0.32em] text-[#F3E5AB]">

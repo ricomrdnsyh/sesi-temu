@@ -56,6 +56,7 @@
                 <div class="relative my-auto py-4 w-full max-w-[296px] flex flex-col items-center space-y-5">
                     <span
                         aria-hidden="true"
+                        :class="undanganTerbuka ? 'royal-watermark-masuk' : 'opacity-0'"
                         class="pointer-events-none select-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-[58%] font-serif text-[6.5rem] sm:text-[7.2rem] font-bold tracking-[0.06em] text-[#9E7B4F]/[0.11] leading-none whitespace-nowrap"
                     >
                         {{ $undangan->inisialPria() }}{{ $undangan->inisialWanita() }}
@@ -63,13 +64,13 @@
 
                     <div :class="undanganTerbuka ? 'royal-hero-baris-2' : 'opacity-0'" class="relative z-10 space-y-1">
                         <h2 class="font-serif text-[3.1rem] sm:text-[3.45rem] font-bold leading-[0.98] tracking-[0.02em] text-[#2C2119] drop-shadow-[0_1px_0_rgba(255,255,255,0.9)]">
-                            <span class="block">{{ $undangan->nama_panggilan_pria }}</span>
-                            <span class="my-1.5 flex items-center justify-center gap-3.5" aria-hidden="true">
+                            <span :class="undanganTerbuka ? 'royal-nama-atas' : 'opacity-0'" class="block">{{ $undangan->nama_panggilan_pria }}</span>
+                            <span :class="undanganTerbuka ? 'royal-nama-tengah' : 'opacity-0'" class="my-1.5 flex items-center justify-center gap-3.5" aria-hidden="true">
                                 <span class="h-px w-10 bg-gradient-to-r from-transparent to-[#9E7B4F]/70"></span>
                                 <span class="font-kaligrafi font-normal text-[2.35rem] text-[#9E7B4F] leading-none">&amp;</span>
                                 <span class="h-px w-10 bg-gradient-to-l from-transparent to-[#9E7B4F]/70"></span>
                             </span>
-                            <span class="block">{{ $undangan->nama_panggilan_wanita }}</span>
+                            <span :class="undanganTerbuka ? 'royal-nama-bawah' : 'opacity-0'" class="block">{{ $undangan->nama_panggilan_wanita }}</span>
                         </h2>
                     </div>
 

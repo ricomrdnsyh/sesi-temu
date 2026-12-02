@@ -22,28 +22,41 @@
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
     <style>
         @keyframes royalArchMasuk {
-            0% { opacity: 0; transform: translate3d(0, 20px, 0) scale(0.96); }
+            0% { opacity: 0; transform: translate3d(0, 32px, 0) scale(0.9); }
             100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
         }
+        @keyframes royalWatermarkMasuk {
+            0% { opacity: 0; transform: scale(0.82); }
+            100% { opacity: 1; transform: scale(1); }
+        }
         @keyframes royalFadeTurun {
-            0% { opacity: 0; transform: translate3d(0, -14px, 0); }
-            100% { opacity: 1; transform: translate3d(0, 0, 0); }
+            0% { opacity: 0; transform: translate3d(0, -32px, 0) scale(0.93); filter: blur(3px); }
+            100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); filter: blur(0); }
         }
         @keyframes royalFadeNaik {
-            0% { opacity: 0; transform: translate3d(0, 18px, 0); }
-            100% { opacity: 1; transform: translate3d(0, 0, 0); }
+            0% { opacity: 0; transform: translate3d(0, 30px, 0) scale(0.95); filter: blur(4px); }
+            100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); filter: blur(0); }
+        }
+        @keyframes royalGarisMekar {
+            0% { opacity: 0; transform: scaleX(0.2); }
+            100% { opacity: 1; transform: scaleX(1); }
         }
         @keyframes royalKameoMekar {
-            0% { opacity: 0; transform: translate3d(0, 22px, 0) scale(0.92); filter: blur(4px); }
+            0% { opacity: 0; transform: translate3d(0, 28px, 0) scale(0.9); filter: blur(4px); }
             100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); filter: blur(0); }
         }
         @keyframes royalSegelCap {
-            0% { opacity: 0; transform: scale(1.25) rotate(-10deg); }
+            0% { opacity: 0; transform: scale(1.55) rotate(-18deg); }
+            72% { opacity: 1; transform: scale(0.94) rotate(3deg); }
             100% { opacity: 1; transform: scale(1) rotate(0deg); }
         }
         @keyframes royalHeroLensaMasuk {
-            0% { transform: scale(1.09); filter: brightness(1.08) blur(3px); }
+            0% { transform: scale(1.14); filter: brightness(1.16) blur(5px); }
             100% { transform: scale(1.01); filter: brightness(1) blur(0); }
+        }
+        @keyframes royalSampulMasuk {
+            0% { opacity: 0; transform: translate3d(0, 22px, 0) scale(0.97); }
+            100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
         }
         @keyframes royalSelendangNaik {
             0% { opacity: 0; transform: translate3d(0, 110%, 0); }
@@ -51,33 +64,51 @@
             78% { opacity: 0.88; }
             100% { opacity: 0; transform: translate3d(0, -135%, 0); }
         }
+        .royal-sampul-masuk-1 {
+            animation: royalSampulMasuk 0.95s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both;
+        }
+        .royal-sampul-masuk-2 {
+            animation: royalSampulMasuk 1s cubic-bezier(0.16, 1, 0.3, 1) 0.28s both;
+        }
         .royal-arch-masuk {
-            animation: royalArchMasuk 1.25s cubic-bezier(0.16, 1, 0.3, 1) 0.28s both;
+            animation: royalArchMasuk 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.72s both;
             will-change: transform, opacity;
         }
+        .royal-watermark-masuk {
+            animation: royalWatermarkMasuk 1.35s cubic-bezier(0.16, 1, 0.3, 1) 0.92s both;
+        }
         .royal-hero-lensa-masuk {
-            animation: royalHeroLensaMasuk 1.55s cubic-bezier(0.16, 1, 0.3, 1) 0.14s both;
+            animation: royalHeroLensaMasuk 1.85s cubic-bezier(0.16, 1, 0.3, 1) 0.42s both;
             will-change: transform, filter;
         }
         .royal-selendang-aktif {
-            animation: royalSelendangNaik 1.24s cubic-bezier(0.76, 0, 0.24, 1) 0.04s both;
+            animation: royalSelendangNaik 1.15s cubic-bezier(0.76, 0, 0.24, 1) 0.04s both;
             will-change: transform, opacity;
         }
         .royal-hero-baris-1 {
-            animation: royalFadeTurun 0.95s cubic-bezier(0.16, 1, 0.3, 1) 0.36s both;
+            animation: royalFadeTurun 1s cubic-bezier(0.16, 1, 0.3, 1) 0.9s both;
         }
         .royal-hero-baris-2 {
-            animation: royalFadeNaik 1.05s cubic-bezier(0.16, 1, 0.3, 1) 0.5s both;
+            opacity: 1;
+        }
+        .royal-nama-atas {
+            animation: royalFadeNaik 1s cubic-bezier(0.16, 1, 0.3, 1) 1.08s both;
+        }
+        .royal-nama-tengah {
+            animation: royalGarisMekar 0.9s cubic-bezier(0.16, 1, 0.3, 1) 1.2s both;
+        }
+        .royal-nama-bawah {
+            animation: royalFadeNaik 1s cubic-bezier(0.16, 1, 0.3, 1) 1.26s both;
         }
         .royal-hero-kameo {
-            animation: royalKameoMekar 1.05s cubic-bezier(0.16, 1, 0.3, 1) 0.64s both;
+            animation: royalKameoMekar 1s cubic-bezier(0.16, 1, 0.3, 1) 1.42s both;
             will-change: transform, opacity, filter;
         }
-        .royal-hero-segel {
-            animation: royalSegelCap 0.82s cubic-bezier(0.22, 1, 0.36, 1) 0.8s both;
-        }
         .royal-hero-bawah {
-            animation: royalFadeNaik 1s cubic-bezier(0.16, 1, 0.3, 1) 0.76s both;
+            animation: royalFadeNaik 0.95s cubic-bezier(0.16, 1, 0.3, 1) 1.54s both;
+        }
+        .royal-hero-segel {
+            animation: royalSegelCap 0.88s cubic-bezier(0.22, 1, 0.36, 1) 1.62s both;
         }
         .royal-tombol {
             background: linear-gradient(135deg, #9E7B4F 0%, #7B603F 60%, #58432B 100%);
@@ -112,10 +143,10 @@
             filter: brightness(1);
             visibility: visible;
             transition:
-                clip-path 2.25s cubic-bezier(0.55, 0, 0.28, 1),
-                transform 2.35s cubic-bezier(0.22, 1, 0.36, 1),
-                filter 1.2s ease,
-                opacity 0.42s ease 1.82s,
+                clip-path 1.35s cubic-bezier(0.62, 0, 0.25, 1),
+                transform 1.45s cubic-bezier(0.22, 1, 0.36, 1),
+                filter 0.9s ease,
+                opacity 0.38s ease 1.02s,
                 visibility 0s linear 0s;
             will-change: clip-path, transform, opacity;
             backface-visibility: hidden;
@@ -127,11 +158,11 @@
             filter: brightness(1.16);
             visibility: hidden;
             transition:
-                clip-path 2.25s cubic-bezier(0.55, 0, 0.28, 1),
-                transform 2.35s cubic-bezier(0.22, 1, 0.36, 1),
-                filter 1.2s ease,
-                opacity 0.42s ease 1.82s,
-                visibility 0s linear 2.35s;
+                clip-path 1.35s cubic-bezier(0.62, 0, 0.25, 1),
+                transform 1.45s cubic-bezier(0.22, 1, 0.36, 1),
+                filter 0.9s ease,
+                opacity 0.38s ease 1.02s,
+                visibility 0s linear 1.45s;
         }
         .royal-isi-sampul {
             transition:
@@ -143,11 +174,17 @@
             transform: translate3d(0, -18px, 0) scale(0.97);
         }
         @media (prefers-reduced-motion: reduce) {
+            .royal-sampul-masuk-1,
+            .royal-sampul-masuk-2,
             .royal-arch-masuk,
+            .royal-watermark-masuk,
             .royal-hero-lensa-masuk,
             .royal-selendang-aktif,
             .royal-hero-baris-1,
             .royal-hero-baris-2,
+            .royal-nama-atas,
+            .royal-nama-tengah,
+            .royal-nama-bawah,
             .royal-hero-kameo,
             .royal-hero-segel,
             .royal-hero-bawah { animation: none !important; opacity: 1 !important; transform: none !important; filter: none !important; }

@@ -25,7 +25,7 @@
         @keyframes noirDecoMasuk {
             0% {
                 opacity: 0;
-                transform: translate3d(0, 18px, 0) scale(0.95);
+                transform: translate3d(0, 26px, 0) scale(0.86);
             }
 
             100% {
@@ -37,19 +37,19 @@
         @keyframes noirChandelierTurun {
             0% {
                 opacity: 0;
-                transform: translate3d(0, -28px, 0);
+                transform: translate3d(0, -64px, 0) scale(0.88);
             }
 
             100% {
-                opacity: 0.95;
-                transform: translate3d(0, 0, 0);
+                opacity: 0.96;
+                transform: translate3d(0, 0, 0) scale(1);
             }
         }
 
         @keyframes noirHeroLensaMasuk {
             0% {
-                transform: scale(1.1);
-                filter: brightness(0.75) blur(4px);
+                transform: scale(1.15);
+                filter: brightness(0.6) blur(6px);
             }
 
             100% {
@@ -61,12 +61,66 @@
         @keyframes noirFadeNaik {
             0% {
                 opacity: 0;
-                transform: translate3d(0, 20px, 0);
+                transform: translate3d(0, 30px, 0) scale(0.95);
+                filter: blur(4px);
+            }
+
+            100% {
+                opacity: 1;
+                transform: translate3d(0, 0, 0) scale(1);
+                filter: blur(0);
+            }
+        }
+
+        @keyframes noirNamaKiri {
+            0% {
+                opacity: 0;
+                transform: translate3d(-44px, 10px, 0);
+                filter: blur(4px);
             }
 
             100% {
                 opacity: 1;
                 transform: translate3d(0, 0, 0);
+                filter: blur(0);
+            }
+        }
+
+        @keyframes noirNamaKanan {
+            0% {
+                opacity: 0;
+                transform: translate3d(44px, 10px, 0);
+                filter: blur(4px);
+            }
+
+            100% {
+                opacity: 1;
+                transform: translate3d(0, 0, 0);
+                filter: blur(0);
+            }
+        }
+
+        @keyframes noirNamaDan {
+            0% {
+                opacity: 0;
+                transform: scale(0.45) rotate(-14deg);
+            }
+
+            100% {
+                opacity: 1;
+                transform: scale(1) rotate(0deg);
+            }
+        }
+
+        @keyframes noirSampulMasuk {
+            0% {
+                opacity: 0;
+                transform: translate3d(0, 22px, 0) scale(0.97);
+            }
+
+            100% {
+                opacity: 1;
+                transform: translate3d(0, 0, 0) scale(1);
             }
         }
 
@@ -90,39 +144,59 @@
             }
         }
 
+        .noir-sampul-masuk-1 {
+            animation: noirSampulMasuk 0.95s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both;
+        }
+
+        .noir-sampul-masuk-2 {
+            animation: noirSampulMasuk 1s cubic-bezier(0.16, 1, 0.3, 1) 0.28s both;
+        }
+
         .noir-deco-masuk {
-            animation: noirDecoMasuk 1.25s cubic-bezier(0.16, 1, 0.3, 1) 0.28s both;
+            animation: noirDecoMasuk 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.72s both;
             will-change: transform, opacity;
         }
 
         .noir-chandelier-turun {
-            animation: noirChandelierTurun 1.3s cubic-bezier(0.16, 1, 0.3, 1) 0.36s both;
+            animation: noirChandelierTurun 1.15s cubic-bezier(0.16, 1, 0.3, 1) 0.88s both;
             will-change: transform, opacity;
         }
 
         .noir-hero-lensa-masuk {
-            animation: noirHeroLensaMasuk 1.55s cubic-bezier(0.16, 1, 0.3, 1) 0.14s both;
+            animation: noirHeroLensaMasuk 1.85s cubic-bezier(0.16, 1, 0.3, 1) 0.42s both;
             will-change: transform, filter;
         }
 
         .noir-hero-baris-1 {
-            animation: noirFadeNaik 0.95s cubic-bezier(0.16, 1, 0.3, 1) 0.42s both;
+            animation: noirFadeNaik 0.95s cubic-bezier(0.16, 1, 0.3, 1) 0.98s both;
         }
 
         .noir-hero-baris-2 {
-            animation: noirFadeNaik 1.05s cubic-bezier(0.16, 1, 0.3, 1) 0.56s both;
+            opacity: 1;
+        }
+
+        .noir-nama-kiri {
+            animation: noirNamaKiri 1.05s cubic-bezier(0.16, 1, 0.3, 1) 1.12s both;
+        }
+
+        .noir-nama-dan {
+            animation: noirNamaDan 0.85s cubic-bezier(0.22, 1.25, 0.36, 1) 1.24s both;
+        }
+
+        .noir-nama-kanan {
+            animation: noirNamaKanan 1.05s cubic-bezier(0.16, 1, 0.3, 1) 1.18s both;
         }
 
         .noir-hero-baris-3 {
-            animation: noirFadeNaik 0.95s cubic-bezier(0.16, 1, 0.3, 1) 0.72s both;
+            animation: noirFadeNaik 0.95s cubic-bezier(0.16, 1, 0.3, 1) 1.38s both;
         }
 
         .noir-hero-bawah {
-            animation: noirFadeNaik 1s cubic-bezier(0.16, 1, 0.3, 1) 0.84s both;
+            animation: noirFadeNaik 1s cubic-bezier(0.22, 1.16, 0.36, 1) 1.52s both;
         }
 
         .noir-pita-cahaya-aktif {
-            animation: noirPitaEmasNaik 1.22s cubic-bezier(0.76, 0, 0.24, 1) 0.04s both;
+            animation: noirPitaEmasNaik 1.15s cubic-bezier(0.76, 0, 0.24, 1) 0.04s both;
             will-change: transform, opacity;
         }
 
@@ -173,10 +247,10 @@
             filter: brightness(1);
             visibility: visible;
             transition:
-                clip-path 2.25s cubic-bezier(0.55, 0, 0.28, 1),
-                transform 2.35s cubic-bezier(0.22, 1, 0.36, 1),
-                filter 1.2s ease,
-                opacity 0.42s ease 1.82s,
+                clip-path 1.35s cubic-bezier(0.62, 0, 0.25, 1),
+                transform 1.45s cubic-bezier(0.22, 1, 0.36, 1),
+                filter 0.9s ease,
+                opacity 0.38s ease 1.02s,
                 visibility 0s linear 0s;
             will-change: clip-path, transform, opacity;
             backface-visibility: hidden;
@@ -189,11 +263,11 @@
             filter: brightness(1.16);
             visibility: hidden;
             transition:
-                clip-path 2.25s cubic-bezier(0.55, 0, 0.28, 1),
-                transform 2.35s cubic-bezier(0.22, 1, 0.36, 1),
-                filter 1.2s ease,
-                opacity 0.42s ease 1.82s,
-                visibility 0s linear 2.35s;
+                clip-path 1.35s cubic-bezier(0.62, 0, 0.25, 1),
+                transform 1.45s cubic-bezier(0.22, 1, 0.36, 1),
+                filter 0.9s ease,
+                opacity 0.38s ease 1.02s,
+                visibility 0s linear 1.45s;
         }
 
         .noir-isi-sampul {
@@ -209,11 +283,16 @@
 
         @media (prefers-reduced-motion: reduce) {
 
+            .noir-sampul-masuk-1,
+            .noir-sampul-masuk-2,
             .noir-deco-masuk,
             .noir-chandelier-turun,
             .noir-hero-lensa-masuk,
             .noir-hero-baris-1,
             .noir-hero-baris-2,
+            .noir-nama-kiri,
+            .noir-nama-dan,
+            .noir-nama-kanan,
             .noir-hero-baris-3,
             .noir-hero-bawah,
             .noir-pita-cahaya-aktif {
