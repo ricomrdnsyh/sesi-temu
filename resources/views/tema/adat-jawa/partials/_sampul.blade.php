@@ -6,11 +6,11 @@
 >
     <div class="relative w-full h-full flex flex-col justify-between overflow-hidden bg-[#1D0F08]">
         <img
-            src="{{ $pakaiFotoSampul ? $urlFotoSampul : $asetJawa['latarHutan'] }}"
+            src="{{ $pakaiFotoSampul ? $urlFotoSampul : $asetJawa['latarKeraton'] }}"
             alt="{{ $pakaiFotoSampul ? "Foto Sampul {$undangan->nama_panggilan_pria} & {$undangan->nama_panggilan_wanita}" : 'Sampul Adat Jawa Keraton' }}"
             fetchpriority="high"
             decoding="sync"
-            class="absolute inset-0 w-full h-full object-cover {{ $pakaiFotoSampul ? 'object-top scale-[1.02] animasi-nafas' : 'object-center scale-105 animasi-nafas' }}"
+            class="absolute inset-0 w-full h-full object-cover {{ $pakaiFotoSampul ? 'object-top scale-[1.02] animasi-nafas' : 'object-center animasi-nafas' }}"
         >
 
         <div
@@ -18,7 +18,7 @@
             class="pointer-events-none absolute inset-0"
             style="background: {{ $pakaiFotoSampul
                 ? 'linear-gradient(180deg, rgba(18,9,4,0.52) 0%, rgba(18,9,4,0.12) 16%, rgba(18,9,4,0.0) 32%, rgba(18,9,4,0.0) 50%, rgba(22,11,5,0.58) 66%, rgba(18,9,4,0.90) 82%, rgba(14,7,3,0.98) 100%)'
-                : 'linear-gradient(180deg, rgba(28,15,8,0.74) 0%, rgba(34,19,10,0.56) 36%, rgba(30,16,9,0.58) 66%, rgba(18,9,4,0.76) 100%)' }};"
+                : 'linear-gradient(180deg, rgba(43,24,15,0.72) 0%, rgba(59,35,22,0.58) 40%, rgba(43,24,15,0.62) 70%, rgba(28,15,8,0.82) 100%)' }};"
         ></div>
 
         <div
@@ -27,34 +27,10 @@
         ></div>
 
         @if (!$pakaiFotoSampul)
-            <img
-                src="{{ $asetJawa['janur'] }}"
-                alt=""
-                aria-hidden="true"
-                class="pointer-events-none absolute bottom-[14%] -left-10 w-32 sm:w-36 opacity-75 drop-shadow-[0_10px_18px_rgba(20,10,5,0.4)] z-[7]"
-            >
-            <img
-                src="{{ $asetJawa['janur'] }}"
-                alt=""
-                aria-hidden="true"
-                class="pointer-events-none absolute bottom-[14%] -right-10 w-32 sm:w-36 opacity-75 -scale-x-100 drop-shadow-[0_10px_18px_rgba(20,10,5,0.4)] z-[7]"
-            >
-            <img
-                src="{{ $asetJawa['pendopo'] }}"
-                alt=""
-                aria-hidden="true"
-                class="pointer-events-none absolute bottom-[5%] left-1/2 -translate-x-1/2 w-[78%] max-w-[325px] opacity-86 drop-shadow-[0_14px_26px_rgba(20,10,5,0.5)] z-[8]"
-            >
-            <img
-                src="{{ $asetJawa['bungaDepan'] }}"
-                alt=""
-                aria-hidden="true"
-                class="pointer-events-none absolute -bottom-1 inset-x-0 w-full opacity-88 z-[9]"
-            >
             <div
                 aria-hidden="true"
                 class="pointer-events-none absolute inset-0 z-[10]"
-                style="background: radial-gradient(ellipse 78% 50% at 50% 42%, rgba(24,12,6,0.42) 0%, transparent 100%);"
+                style="background: radial-gradient(ellipse 76% 48% at 50% 42%, rgba(24,12,6,0.36) 0%, transparent 100%);"
             ></div>
         @endif
 

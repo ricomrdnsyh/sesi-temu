@@ -7,7 +7,9 @@
         'bungaPenutup' => asset('aset-tema/rustic-floral/bunga-depan-penutup.webp?v=2'),
         'garland' => asset('aset-tema/rustic-floral/garland-bunga-rustic.webp?v=1'),
         'heroPoster' => asset('aset-tema/rustic-floral/hero-poster.webp'),
-        'videoHero' => file_exists($jalurVideoRustic) ? asset('aset-tema/rustic-floral/rustic-floral-motion-hero.mp4?v=1') : null,
+        'videoHero' => file_exists($jalurVideoRustic)
+            ? asset('aset-tema/rustic-floral/rustic-floral-motion-hero.mp4?v=1')
+            : null,
     ];
 
     $dataTema = \App\Support\DataTemaUndangan::siapkan(
@@ -41,13 +43,13 @@
             transform: translate3d(0, 0, 0);
             visibility: visible;
             transition:
-                transform 0.9s cubic-bezier(0.32, 0.72, 0, 1),
+                transform 2.35s cubic-bezier(0.42, 0, 0.22, 1),
                 visibility 0s linear 0s;
             will-change: transform;
             backface-visibility: hidden;
         }
 
-        .tirai-fade-halus.tirai-gulir-atas > div {
+        .tirai-fade-halus.tirai-gulir-atas>div {
             box-shadow: 0 26px 52px -12px rgba(20, 32, 26, 0.45);
         }
 
@@ -56,8 +58,8 @@
             transform: translate3d(0, -105%, 0);
             visibility: hidden;
             transition:
-                transform 0.9s cubic-bezier(0.32, 0.72, 0, 1),
-                visibility 0s linear 0.92s;
+                transform 2.35s cubic-bezier(0.42, 0, 0.22, 1),
+                visibility 0s linear 2.38s;
         }
 
         .rustic-hero-layar-penuh {
@@ -118,6 +120,7 @@
         }
 
         @media (prefers-reduced-motion: reduce) {
+
             .tirai-fade-halus.tirai-gulir-atas,
             .tirai-fade-halus.tirai-gulir-atas.tirai-terbuka,
             .rustic-video-teks,
@@ -143,8 +146,7 @@
     <div data-tata-letak-tema class="min-h-screen w-full lg:flex">
         @include('tema.rustic-floral.partials._panggung-desktop')
 
-        <div
-            data-kolom-undangan
+        <div data-kolom-undangan
             class="w-full lg:w-[460px] xl:w-[490px] shrink-0 min-h-screen relative overflow-x-clip shadow-[0_0_70px_rgba(0,0,0,0.45)] lg:border-x border-[#BFA15F]/45 bg-[#FDFBF7]">
             <div data-progres-undangan aria-hidden="true" x-show="undanganTerbuka" x-cloak
                 class="fixed top-0 inset-x-0 mx-auto w-full lg:w-[460px] xl:w-[490px] z-[60] h-[3px] bg-black/15">
@@ -154,7 +156,8 @@
 
             <div data-latar-undangan aria-hidden="true"
                 class="pointer-events-none fixed inset-y-0 inset-x-0 mx-auto w-full lg:w-[460px] xl:w-[490px] z-0 overflow-hidden bg-[#FDFBF7]">
-                <img src="{{ $urlFotoLatar }}" alt="" class="w-full h-full object-cover object-center opacity-30">
+                <img src="{{ $urlFotoLatar }}" alt=""
+                    class="w-full h-full object-cover object-center opacity-30">
                 <div class="absolute inset-0 bg-gradient-to-b from-[#FDFBF7]/72 via-[#FDFBF7]/45 to-[#F4ECE1]/78"></div>
             </div>
 
@@ -162,7 +165,8 @@
 
             @include('tema.rustic-floral.partials._sampul')
 
-            <main data-panggung-3d data-sinema-gsap="rustic-floral" class="panggung-3d relative z-10 {{ $tampilBarDemo ? 'pt-14' : '' }}">
+            <main data-panggung-3d data-sinema-gsap="rustic-floral"
+                class="panggung-3d relative z-10 {{ $tampilBarDemo ? 'pt-14' : '' }}">
                 @include('tema.rustic-floral.partials._hero-dan-pembuka')
                 @include('tema.rustic-floral.partials._konten-utama')
                 @include('tema.rustic-floral.partials._penutup-dan-rsvp')

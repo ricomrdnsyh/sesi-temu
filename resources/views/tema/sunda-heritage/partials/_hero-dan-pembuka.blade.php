@@ -178,6 +178,7 @@
                 x-show="!videoHeroGagal"
                 src="{{ $asetSunda['videoHero'] }}"
                 data-start-at="0"
+                data-motion-lead="700"
                 data-playback-rate="1.2"
                 data-reveal-at="20.4"
                 data-settled-at="22.8"

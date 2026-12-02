@@ -34,11 +34,7 @@
                 @endforeach
 
                 @if ($alamatKado !== '')
-                    <div class="rounded-2xl bg-[#FDFBF7] border border-[#BFA15F]/40 p-4 text-center space-y-1">
-                        <p class="text-[10px] font-bold uppercase tracking-[0.28em] text-[#B86B4B]">Alamat Kirim Kado
-                        </p>
-                        <p class="text-xs text-[#1F2937]/85 leading-relaxed">{{ $alamatKado }}</p>
-                    </div>
+                    @include('komponen-undangan.kartu-alamat-kado', ['varian' => 'rustic-floral'])
                 @endif
             </div>
         </div>

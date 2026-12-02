@@ -22,7 +22,7 @@
         >
             <div class="lapis-paralaks-scroll absolute -inset-5 pointer-events-none" style="--sp: 0.05; --pz: 0px;">
                 <img
-                    src="{{ $urlFotoLatar }}"
+                    src="{{ $urlFotoLatarCustom ?: $asetJawa['latarHutan'] }}"
                     alt="Latar Hutan Adat Jawa Keraton"
                     @if ($pakaiVideoHeroJawa) loading="lazy" decoding="async" @endif
                     class="w-full h-full object-cover object-center"
@@ -127,7 +127,8 @@
                 x-ref="heroVideo"
                 x-show="!videoHeroGagal"
                 src="{{ $asetJawa['videoHero'] }}"
-                data-start-at="0.72"
+                data-start-at="0"
+                data-motion-lead="1320"
                 data-reveal-at="13.15"
                 muted
                 playsinline

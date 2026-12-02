@@ -97,6 +97,7 @@
                 x-show="!videoHeroGagal"
                 src="{{ $asetGarden['videoHero'] }}"
                 data-start-at="0"
+                data-motion-lead="850"
                 data-playback-rate="1"
                 data-reveal-at="10.4"
                 data-settled-at="14.2"

@@ -3,6 +3,7 @@
     $asetSyari = [
         'latar' => asset('aset-tema/islami-syari/latar-utama.webp'),
         'arabesque' => asset('aset-tema/islami-syari/ornamen-arabesque.webp'),
+        'bungaPenutup' => asset('aset-tema/islami-syari/bunga-depan-penutup.webp?v=1'),
         'heroPoster' => asset('aset-tema/islami-syari/hero-poster.webp'),
         'videoHero' => file_exists($jalurVideoSyari) ? asset('aset-tema/islami-syari/islami-syari-motion-hero.mp4?v=1') : null,
     ];
@@ -58,7 +59,7 @@
             transform: translate3d(0, 0, 0);
             visibility: visible;
             transition:
-                transform 0.9s cubic-bezier(0.32, 0.72, 0, 1),
+                transform 2.35s cubic-bezier(0.42, 0, 0.22, 1),
                 visibility 0s linear 0s;
             will-change: transform;
             backface-visibility: hidden;
@@ -71,8 +72,8 @@
             transform: translate3d(0, -105%, 0);
             visibility: hidden;
             transition:
-                transform 0.9s cubic-bezier(0.32, 0.72, 0, 1),
-                visibility 0s linear 0.92s;
+                transform 2.35s cubic-bezier(0.42, 0, 0.22, 1),
+                visibility 0s linear 2.38s;
         }
 
         .diorama-kamera-3d.syari-kamera-video-aktif {

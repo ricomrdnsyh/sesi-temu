@@ -1,8 +1,8 @@
 @if ($undangan->fiturAktif('amplop_digital') && ($undangan->daftarAmplop->isNotEmpty() || $alamatKado !== ''))
     <section id="elegan-amplop" data-layout-amplop data-kartu-tumpuk x-data="{ amplopTerbuka: false }"
-        class="noir-kartu-tumpuk relative bg-[#0B0B0F] px-4 py-12 overflow-hidden">
+        class="noir-kartu-tumpuk relative bg-[#0B0B0F] px-4 pt-12 pb-16 overflow-hidden">
         <div
-            class="relative max-w-md mx-auto rounded-2xl bg-[#15141B] border border-[#D4AF37]/55 p-6 text-center shadow-2xl space-y-5 kartu-3d efek-shimmer-kartu">
+            class="relative max-w-md mx-auto rounded-2xl bg-[#15141B] border border-[#D4AF37]/55 px-5 sm:px-6 pt-7 pb-8 text-center shadow-2xl kartu-3d efek-shimmer-kartu">
             <span aria-hidden="true"
                 class="pointer-events-none absolute top-2.5 left-2.5 h-4 w-4 border-t-2 border-l-2 border-[#D4AF37]"></span>
             <span aria-hidden="true"
@@ -12,68 +12,60 @@
             <span aria-hidden="true"
                 class="pointer-events-none absolute bottom-2.5 right-2.5 h-4 w-4 border-b-2 border-r-2 border-[#D4AF37]"></span>
 
-            <div class="space-y-1.5">
-                <p data-gsap="turun" class="text-[10px] font-semibold uppercase tracking-[0.38em] text-[#D4AF37]">Tanda
-                    Kasih</p>
-                <h2 data-gsap="naik" data-gsap-delay="0.05"
-                    class="noir-font-judul text-2xl sm:text-3xl font-bold text-[#F3E5AB]">
-                    {{ $undangan->teksKustom('judul_amplop', 'Amplop Digital') }}</h2>
-                <p data-gsap="teks" data-gsap-delay="0.09"
-                    class="text-xs text-[#F5EFE6]/78 leading-relaxed max-w-xs mx-auto">
-                    {{ $undangan->teksKustom('pengantar_amplop', 'Doa restu dan kehadiran Bapak/Ibu/Saudara/i adalah kado terindah. Apabila berkenan memberikan tanda kasih, dapat melalui:') }}
-                </p>
-            </div>
+            <div class="relative z-10 space-y-5">
+                <div class="space-y-1.5">
+                    <p data-gsap="turun" class="text-[10px] font-semibold uppercase tracking-[0.38em] text-[#D4AF37]">
+                        Tanda Kasih</p>
+                    <h2 data-gsap="naik" data-gsap-delay="0.05"
+                        class="noir-font-judul text-2xl sm:text-3xl font-bold text-[#F3E5AB]">
+                        {{ $undangan->teksKustom('judul_amplop', 'Amplop Digital') }}</h2>
+                    <p data-gsap="teks" data-gsap-delay="0.09"
+                        class="text-xs text-[#F5EFE6]/78 leading-relaxed max-w-xs mx-auto">
+                        {{ $undangan->teksKustom('pengantar_amplop', 'Doa restu dan kehadiran Bapak/Ibu/Saudara/i adalah kado terindah. Apabila berkenan memberikan tanda kasih, dapat melalui:') }}
+                    </p>
+                </div>
 
-            <div data-gsap="mekar" data-gsap-delay="0.10">
-                <button type="button" @click="amplopTerbuka = !amplopTerbuka; window.SesiTemuSinema?.refresh(360)"
-                    :aria-expanded="amplopTerbuka.toString()"
-                    class="noir-tombol-emas inline-flex items-center justify-center gap-2 rounded-full px-7 py-2.5 text-xs font-bold uppercase tracking-[0.16em] transition active:scale-95 cursor-pointer">
-                    <svg class="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <rect x="3" y="8" width="18" height="4" rx="1" />
-                        <path d="M12 8v13" />
-                        <path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7" />
-                        <path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5" />
-                    </svg>
-                    <span x-text="amplopTerbuka ? 'Tutup Amplop Digital' : 'Buka Amplop Digital'">Buka Amplop
-                        Digital</span>
-                    <svg class="h-3.5 w-3.5 shrink-0 transition-transform duration-300"
-                        :class="amplopTerbuka ? 'rotate-180' : ''" viewBox="0 0 24 24" fill="none"
-                        stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"
-                        aria-hidden="true">
-                        <path d="m6 9 6 6 6-6" />
-                    </svg>
-                </button>
-            </div>
+                <div data-gsap="mekar" data-gsap-delay="0.10">
+                    <button type="button" @click="amplopTerbuka = !amplopTerbuka; window.SesiTemuSinema?.refresh(360)"
+                        :aria-expanded="amplopTerbuka.toString()"
+                        class="noir-tombol-emas inline-flex items-center justify-center gap-2 rounded-full px-7 py-2.5 text-xs font-bold uppercase tracking-[0.16em] transition active:scale-95 cursor-pointer">
+                        <svg class="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <rect x="3" y="8" width="18" height="4" rx="1" />
+                            <path d="M12 8v13" />
+                            <path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7" />
+                            <path
+                                d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5" />
+                        </svg>
+                        <span x-text="amplopTerbuka ? 'Tutup Amplop Digital' : 'Buka Amplop Digital'">Buka Amplop
+                            Digital</span>
+                        <svg class="h-3.5 w-3.5 shrink-0 transition-transform duration-300"
+                            :class="amplopTerbuka ? 'rotate-180' : ''" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"
+                            aria-hidden="true">
+                            <path d="m6 9 6 6 6-6" />
+                        </svg>
+                    </button>
+                </div>
 
-            <div x-show="amplopTerbuka" x-cloak x-transition:enter="transition ease-out duration-300"
-                x-transition:enter-start="opacity-0 -translate-y-2 scale-[0.98]"
-                x-transition:enter-end="opacity-100 translate-y-0 scale-100"
-                x-transition:leave="transition ease-in duration-200"
-                x-transition:leave-start="opacity-100 translate-y-0 scale-100"
-                x-transition:leave-end="opacity-0 -translate-y-2 scale-[0.98]"
-                class="pt-2 space-y-4 text-left panggung-3d">
-                <div class="h-px w-full bg-gradient-to-r from-transparent via-[#D4AF37]/45 to-transparent"
-                    aria-hidden="true"></div>
+                <div x-show="amplopTerbuka" x-cloak x-transition:enter="transition ease-out duration-300"
+                    x-transition:enter-start="opacity-0 -translate-y-2 scale-[0.98]"
+                    x-transition:enter-end="opacity-100 translate-y-0 scale-100"
+                    x-transition:leave="transition ease-in duration-200"
+                    x-transition:leave-start="opacity-100 translate-y-0 scale-100"
+                    x-transition:leave-end="opacity-0 -translate-y-2 scale-[0.98]"
+                    class="pt-2 space-y-4 text-left panggung-3d">
+                    <div class="h-px w-full bg-gradient-to-r from-transparent via-[#D4AF37]/45 to-transparent"
+                        aria-hidden="true"></div>
 
-                @foreach ($undangan->daftarAmplop as $amplop)
-                    @include('komponen-undangan.kartu-bank-amplop', ['amplop' => $amplop])
-                @endforeach
+                    @foreach ($undangan->daftarAmplop as $amplop)
+                        @include('komponen-undangan.kartu-bank-amplop', ['amplop' => $amplop])
+                    @endforeach
 
-                @if ($alamatKado !== '')
-                    <div x-data="{ alamatTersalin: false }"
-                        class="rounded-xl bg-black/65 border border-[#D4AF37]/40 p-4 text-center space-y-2">
-                        <p class="text-[10px] font-bold uppercase tracking-[0.28em] text-[#D4AF37]">Alamat Pengiriman
-                            Kado</p>
-                        <p class="text-xs text-[#F5EFE6]/85 leading-relaxed">{{ $alamatKado }}</p>
-                        <button type="button"
-                            @click="navigator.clipboard?.writeText(@js($alamatKado)); alamatTersalin = true; setTimeout(() => alamatTersalin = false, 2200)"
-                            class="noir-tombol-obsidian inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-[11px] font-semibold transition active:scale-95 cursor-pointer">
-                            <span x-show="!alamatTersalin">Salin Alamat</span>
-                            <span x-show="alamatTersalin" x-cloak>Alamat Tersalin!</span>
-                        </button>
-                    </div>
-                @endif
+                    @if ($alamatKado !== '')
+                        @include('komponen-undangan.kartu-alamat-kado', ['varian' => 'luxury-noir'])
+                    @endif
+                </div>
             </div>
         </div>
     </section>
@@ -308,13 +300,13 @@
             <div data-section-doa-pengantin="artdeco"
                 class="relative max-w-md mx-auto rounded-2xl bg-[#15141B] border border-[#D4AF37]/55 p-6 text-center shadow-xl kartu-3d efek-shimmer-kartu space-y-3.5">
                 <span aria-hidden="true"
-                    class="pointer-events-none absolute top-2.5 left-2.5 h-3.5 w-3.5 border-t-2 border-l-2 border-[#D4AF37]"></span>
+                    class="pointer-events-none absolute top-2.5 left-2.5 !m-0 h-3.5 w-3.5 border-t-2 border-l-2 border-[#D4AF37]"></span>
                 <span aria-hidden="true"
-                    class="pointer-events-none absolute top-2.5 right-2.5 h-3.5 w-3.5 border-t-2 border-r-2 border-[#D4AF37]"></span>
+                    class="pointer-events-none absolute top-2.5 right-2.5 !m-0 h-3.5 w-3.5 border-t-2 border-r-2 border-[#D4AF37]"></span>
                 <span aria-hidden="true"
-                    class="pointer-events-none absolute bottom-2.5 left-2.5 h-3.5 w-3.5 border-b-2 border-l-2 border-[#D4AF37]"></span>
+                    class="pointer-events-none absolute bottom-2.5 left-2.5 !m-0 h-3.5 w-3.5 border-b-2 border-l-2 border-[#D4AF37]"></span>
                 <span aria-hidden="true"
-                    class="pointer-events-none absolute bottom-2.5 right-2.5 h-3.5 w-3.5 border-b-2 border-r-2 border-[#D4AF37]"></span>
+                    class="pointer-events-none absolute bottom-2.5 right-2.5 !m-0 h-3.5 w-3.5 border-b-2 border-r-2 border-[#D4AF37]"></span>
 
                 <img data-gsap="turun" src="{{ $asetNoir['emas'] }}" alt="" aria-hidden="true"
                     loading="lazy" decoding="async" class="w-10 mx-auto opacity-90">

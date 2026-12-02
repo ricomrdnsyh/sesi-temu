@@ -26,10 +26,10 @@
                 'label' => 'Adat Jawa',
                 'tagline' => 'The Wedding Of',
                 'nama_tema' => $daftarTema->firstWhere('slug', 'adat-jawa')?->nama_tema ?? 'Adat Jawa Keraton',
-                'pria' => 'Akmal',
-                'wanita' => 'Aisyah',
-                'pasangan' => 'Akmal & Aisyah',
-                'domain' => 'sesitemu.id/akmal-aisyah',
+                'pria' => 'Satria',
+                'wanita' => 'Kinasih',
+                'pasangan' => 'Satria & Kinasih',
+                'domain' => 'sesitemu.id/satria-kinasih',
                 'tanggal' => '28 . 12 . 2026',
                 'gambar' => asset('aset-tema/adat-jawa/hero-poster.webp'),
                 'gelap' => true,
@@ -167,9 +167,21 @@
         ])
 
         <section id="beranda" :class="tabMobile === 'beranda' ? 'block' : 'hidden md:block'"
-            class="relative overflow-hidden bg-gradient-to-b from-ivory via-[#FAF5EC] to-white pt-5 pb-8 sm:pt-9 sm:pb-12 lg:py-12 px-4 sm:px-6 lg:px-8">
+            class="relative overflow-hidden bg-gradient-to-br from-[#F8F3E8] via-[#FDFBF7] to-[#F3F6F4] pt-5 pb-8 sm:pt-9 sm:pb-12 lg:py-14 px-4 sm:px-6 lg:px-8">
             <div aria-hidden="true"
-                class="pointer-events-none absolute right-0 lg:right-16 top-8 w-[26rem] sm:w-[34rem] h-[24rem] rounded-full bg-champagne/18 blur-3xl">
+                class="hero-grid-halus pointer-events-none absolute inset-0">
+            </div>
+            <div aria-hidden="true"
+                class="pointer-events-none absolute -top-28 -left-24 w-[26rem] sm:w-[34rem] h-[24rem] sm:h-[28rem] rounded-full bg-[#E2C68B]/22 blur-3xl">
+            </div>
+            <div aria-hidden="true"
+                class="pointer-events-none absolute right-0 lg:right-12 top-10 w-[26rem] sm:w-[36rem] h-[26rem] rounded-full bg-champagne/20 blur-3xl">
+            </div>
+            <div aria-hidden="true"
+                class="pointer-events-none absolute bottom-6 left-1/3 w-[22rem] sm:w-[28rem] h-[16rem] rounded-full bg-sage/10 blur-3xl">
+            </div>
+            <div aria-hidden="true"
+                class="pointer-events-none absolute inset-x-0 bottom-0 h-16 sm:h-20 bg-gradient-to-t from-white via-white/75 to-transparent">
             </div>
 
             <div
@@ -275,9 +287,27 @@
 
                 <div class="order-1 lg:order-2 lg:col-span-6 text-center">
                     <div
-                        class="mx-auto lg:ml-auto lg:mr-0 w-full max-w-[332px] sm:max-w-[468px] lg:max-w-[480px] xl:max-w-[532px] flex flex-col items-center">
+                        class="relative isolate mx-auto lg:ml-auto lg:mr-0 w-full max-w-[332px] sm:max-w-[468px] lg:max-w-[480px] xl:max-w-[532px] flex flex-col items-center">
+                        <div aria-hidden="true"
+                            class="pointer-events-none absolute inset-x-1 sm:-inset-x-3 top-16 sm:top-[4.5rem] bottom-5 -z-10">
+                            <div
+                                class="absolute -inset-2.5 sm:-inset-3 rounded-t-[999px] rounded-b-[2.25rem] border border-champagne/35">
+                                <span
+                                    class="absolute -top-1.5 left-1/2 -translate-x-1/2 h-2.5 w-2.5 rotate-45 bg-[#FDFBF7] border border-champagne/75"></span>
+                            </div>
+                            <div
+                                class="relative h-full w-full overflow-hidden rounded-t-[999px] rounded-b-[1.85rem] bg-gradient-to-b from-[#2F433A] via-[#3A5146] to-[#25362F] ring-1 ring-[#E5CE9A]/35 shadow-[0_28px_60px_-24px_rgba(32,48,41,0.5)]">
+                                <div
+                                    class="absolute -top-12 left-1/2 -translate-x-1/2 h-56 w-64 rounded-full bg-[#E5CE9A]/18 blur-2xl">
+                                </div>
+                                <div
+                                    class="absolute inset-2.5 sm:inset-3 rounded-t-[999px] rounded-b-[1.35rem] border border-[#E5CE9A]/28">
+                                </div>
+                            </div>
+                        </div>
+
                         <div
-                            class="inline-flex items-center justify-center gap-1 rounded-full bg-white/95 p-1 ring-1 ring-champagne/30 shadow-xs mb-4 sm:mb-5 whitespace-nowrap">
+                            class="inline-flex items-center justify-center gap-1 rounded-full bg-white/95 p-1 ring-1 ring-champagne/35 shadow-xs mb-5 sm:mb-6 whitespace-nowrap">
                             <template x-for="(slide, idx) in heroSlides" :key="idx">
                                 <button type="button" @click="heroTemaIndex = idx; heroPreviewTerbuka = false"
                                     :class="heroTemaIndex === idx ?

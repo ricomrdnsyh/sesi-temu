@@ -1,5 +1,7 @@
 @php
     $asetJawa = [
+        'latarKeraton' => asset('aset-tema/adat-jawa/latar-keraton.webp?v=2'),
+        'heroPoster' => asset('aset-tema/adat-jawa/hero-poster.webp'),
         'latarHutan' => asset('aset-tema/adat-jawa/latar-hutan-jawa.webp'),
         'pendopo' => asset('aset-tema/adat-jawa/pendopo-joglo.webp'),
         'gununganBuka' => asset('aset-tema/adat-jawa/gunungan-pembuka.webp'),
@@ -21,7 +23,7 @@
         (bool) ($modeDemo ?? false),
         (bool) ($modePratinjau ?? false),
         'premium',
-        $asetJawa['latarHutan']
+        $asetJawa['latarKeraton']
     ));
 @endphp
 
@@ -54,7 +56,7 @@
             transform: translate3d(0, 0, 0);
             visibility: visible;
             transition:
-                transform 0.9s cubic-bezier(0.32, 0.72, 0, 1),
+                transform 2.35s cubic-bezier(0.42, 0, 0.22, 1),
                 visibility 0s linear 0s;
             will-change: transform;
             backface-visibility: hidden;
@@ -69,8 +71,8 @@
             transform: translate3d(0, -105%, 0);
             visibility: hidden;
             transition:
-                transform 0.9s cubic-bezier(0.32, 0.72, 0, 1),
-                visibility 0s linear 0.92s;
+                transform 2.35s cubic-bezier(0.42, 0, 0.22, 1),
+                visibility 0s linear 2.38s;
         }
 
         .tirai-fade-halus.tirai-terbuka *,
@@ -166,6 +168,24 @@
             animation: jawaSampulMasuk 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.38s both;
         }
 
+        @keyframes jawaAyunHalus {
+
+            0%,
+            100% {
+                transform: rotate(-2.2deg) translate3d(0, 0, 0);
+            }
+
+            50% {
+                transform: rotate(2.2deg) translate3d(0, -3px, 0);
+            }
+        }
+
+        .jawa-ayun-halus {
+            transform-origin: bottom center;
+            animation: jawaAyunHalus 7.5s ease-in-out infinite;
+            will-change: transform;
+        }
+
         .jawa-sayap-sampul {
             transform-origin: 22% 78%;
             animation: jawaSayapSampul 7.2s ease-in-out infinite;
@@ -220,6 +240,7 @@
             .jawa-masuk-1,
             .jawa-masuk-2,
             .jawa-masuk-3,
+            .jawa-ayun-halus,
             .jawa-sayap-sampul,
             .jawa-sinar-keraton,
             .jawa-garis-cahaya,
@@ -247,18 +268,11 @@
             </div>
 
             <div data-latar-undangan aria-hidden="true"
-                class="pointer-events-none fixed inset-y-0 inset-x-0 mx-auto w-full lg:w-[460px] xl:w-[490px] z-0 overflow-hidden bg-[#D9C3B0]">
+                class="pointer-events-none fixed inset-y-0 inset-x-0 mx-auto w-full lg:w-[460px] xl:w-[490px] z-0 overflow-hidden bg-[#DFCBB6]">
                 <div data-latar-zoom class="relative w-full h-full overflow-hidden">
                     <img src="{{ $urlFotoLatar }}" alt=""
-                        class="w-full h-full object-cover object-center scale-105">
-                    <img src="{{ $asetJawa['janur'] }}" alt=""
-                        class="absolute bottom-[16%] -left-8 w-36 opacity-85">
-                    <img src="{{ $asetJawa['janur'] }}" alt=""
-                        class="absolute bottom-[16%] -right-8 w-36 opacity-85 -scale-x-100">
-                    <img src="{{ $asetJawa['pendopo'] }}" alt=""
-                        class="absolute bottom-[7%] left-1/2 -translate-x-1/2 w-[84%] max-w-[380px] opacity-92">
-                    <img src="{{ $asetJawa['bungaDepan'] }}" alt=""
-                        class="absolute bottom-0 inset-x-0 w-full object-cover">
+                        class="w-full h-full object-cover object-center">
+                    <div class="absolute inset-0 bg-gradient-to-b from-[#B58F6A]/18 via-[#C8A684]/12 to-[#8C6643]/22"></div>
                 </div>
             </div>
 

@@ -68,19 +68,7 @@
                     @endforeach
 
                     @if ($alamatKado !== '')
-                        <div x-data="{ alamatTersalin: false }"
-                            class="rounded-xl bg-[#081220]/90 border border-[#D9B664]/35 p-4 text-left space-y-2.5">
-                            <p class="text-[9.5px] font-bold uppercase tracking-[0.28em] text-[#D9B664]">Alamat Kirim
-                                Kado</p>
-                            <p class="text-xs sm:text-[13px] text-[#E6EEF8]/85 leading-relaxed">{{ $alamatKado }}
-                            </p>
-                            <button type="button"
-                                @click="navigator.clipboard?.writeText(@js($alamatKado)); alamatTersalin = true; setTimeout(() => alamatTersalin = false, 2200)"
-                                class="celestial-tombol-safir inline-flex items-center gap-1.5 rounded-lg px-4 py-1.5 text-[11px] font-semibold uppercase tracking-wider transition active:scale-95 cursor-pointer">
-                                <span x-show="!alamatTersalin">Salin Alamat</span>
-                                <span x-show="alamatTersalin" x-cloak>Alamat Tersalin!</span>
-                            </button>
-                        </div>
+                        @include('komponen-undangan.kartu-alamat-kado', ['varian' => 'islamic-heavenly'])
                     @endif
                 </div>
             </div>
@@ -419,7 +407,7 @@
     @endif
 
     <div
-        class="relative z-10 max-w-md mx-auto px-6 {{ $urlFotoPenutup ? 'pt-3' : 'pt-6' }} pb-14 text-center space-y-4">
+        class="relative z-10 max-w-md mx-auto px-6 {{ $urlFotoPenutup ? 'pt-3' : 'pt-6' }} pb-36 sm:pb-40 text-center space-y-4">
         <div data-gsap="garis" class="flex items-center justify-center gap-3 px-10" aria-hidden="true">
             <span class="h-px flex-1 bg-gradient-to-r from-transparent to-[#D9B664]/60"></span>
             <svg viewBox="0 0 24 24" class="w-4 h-4 text-[#E5C474]" fill="currentColor">
@@ -449,6 +437,31 @@
                 class="pt-1 text-[10px] font-medium uppercase tracking-[0.26em] text-[#E6EEF8]/70">
                 {{ $hashtagPasangan }}
             </p>
+        </div>
+    </div>
+
+    <div aria-hidden="true" class="pointer-events-none absolute inset-x-0 bottom-0 z-10 overflow-hidden">
+        <div class="absolute inset-x-0 bottom-0 h-32"
+            style="background: radial-gradient(ellipse 80% 90% at 50% 100%, rgba(217,182,100,0.16) 0%, rgba(14,32,58,0.35) 55%, transparent 100%);">
+        </div>
+
+        <div data-gsap="bunga-kiri" data-gsap-delay="0.22"
+            class="absolute -left-10 -bottom-4 w-[58%]">
+            <img src="{{ $asetCelestial['bungaPenutup'] }}" alt="" loading="lazy" decoding="async"
+                class="w-full h-auto opacity-55 bunga-penutup-ayun-balik">
+        </div>
+
+        <div data-gsap="bunga-kanan" data-gsap-delay="0.28"
+            class="absolute -right-10 -bottom-4 w-[58%]">
+            <span class="block -scale-x-100">
+                <img src="{{ $asetCelestial['bungaPenutup'] }}" alt="" loading="lazy" decoding="async"
+                    class="w-full h-auto opacity-55 bunga-penutup-ayun-balik">
+            </span>
+        </div>
+
+        <div data-gsap="bunga-mekar" data-gsap-delay="0.08" class="relative z-10 w-[106%] -ml-[3%] -mb-1">
+            <img src="{{ $asetCelestial['bungaPenutup'] }}" alt="" loading="lazy" decoding="async"
+                class="w-full h-auto bunga-penutup-ayun drop-shadow-[0_-8px_22px_rgba(4,9,18,0.65)]">
         </div>
     </div>
 </section>

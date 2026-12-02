@@ -9,7 +9,7 @@
             class="w-full h-full object-cover object-center scale-105 opacity-45 animasi-nafas"
         >
     </div>
-    <div aria-hidden="true" class="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#2B180F]/72 via-[#3B2316]/58 to-[#24130B]/82"></div>
+    <div aria-hidden="true" class="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#2B180F]/72 via-[#3B2316]/56 to-[#24130B]/80"></div>
     <div aria-hidden="true" class="pointer-events-none absolute inset-y-0 right-0 w-10 bg-gradient-to-l from-black/40 to-transparent z-30"></div>
     <div aria-hidden="true" class="pointer-events-none absolute inset-5 xl:inset-7 {{ $tampilBarDemo ? 'top-18 xl:top-20' : '' }} rounded-3xl border border-[#D7BB83]/22 z-10"></div>
 

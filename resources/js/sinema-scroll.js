@@ -18,6 +18,7 @@ export function buatPengendaliSinemaScroll() {
     let daftarTrigger = [];
     let daftarItemGsap = [];
     let daftarKartuTumpuk = [];
+    let daftarAlurCerita = [];
     let pengamatUkuran = null;
     let timerResize = null;
     let timerRefresh = null;
@@ -184,6 +185,354 @@ export function buatPengendaliSinemaScroll() {
         });
     }
 
+    function perbaruiSemuaAlurCerita() {
+        daftarAlurCerita.forEach((item) => item.perbarui());
+    }
+
+    function inisialisasiAlurCerita(panggung, statis = false) {
+        const semuaAlur = Array.from(panggung.querySelectorAll('[data-alur-cerita]'));
+        if (!semuaAlur.length) {
+            return;
+        }
+
+        semuaAlur.forEach((wadah) => {
+            if (wadah.dataset.alurBound === '1') {
+                return;
+            }
+            wadah.dataset.alurBound = '1';
+
+            const svg = wadah.querySelector('[data-alur-svg]');
+            const jejak = wadah.querySelector('[data-alur-jejak]');
+            const pendar = wadah.querySelector('[data-alur-pendar]');
+            const garis = wadah.querySelector('[data-alur-garis]');
+            const penanda = wadah.querySelector('[data-alur-penanda]');
+            const mulai = wadah.querySelector('[data-alur-mulai]');
+            const akhir = wadah.querySelector('[data-alur-akhir]');
+            const daftarBab = Array.from(wadah.querySelectorAll('[data-alur-bab]'));
+
+            if (!svg || !garis || !daftarBab.length) {
+                return;
+            }
+
+            let lebar = 360;
+            let tinggi = 600;
+            let panjangTotal = 1;
+            let ambangBab = daftarBab.map((_, idx) => (idx + 1) / (daftarBab.length + 1));
+            const keadaan = { progres: statis ? 1 : 0 };
+
+            const ukurUlang = () => {
+                const cr = wadah.getBoundingClientRect();
+                lebar = wadah.offsetWidth || cr.width || 360;
+                tinggi = wadah.offsetHeight || cr.height || 600;
+                if (!cr.width || !cr.height) {
+                    return;
+                }
+
+                const sx = lebar / cr.width;
+                const sy = tinggi / cr.height;
+                const pusat = (el) => {
+                    const r = el.getBoundingClientRect();
+                    return {
+                        x: (r.left + r.width / 2 - cr.left) * sx,
+                        y: (r.top + r.height / 2 - cr.top) * sy,
+                    };
+                };
+
+                const posisiBab = [];
+                const infoBab = daftarBab.map((bab) => {
+                    const titik = bab.querySelector('[data-alur-titik]') || bab;
+                    const kartu = bab.querySelector('[data-alur-kartu]') || bab;
+                    const pos = pusat(titik);
+                    const kr = kartu.getBoundingClientRect();
+                    posisiBab.push(pos);
+                    return {
+                        railX: pos.x,
+                        nodeY: pos.y,
+                        yTop: (kr.top - cr.top) * sy,
+                        yBot: (kr.bottom - cr.top) * sy,
+                    };
+                });
+
+                if (!infoBab.length) {
+                    return;
+                }
+
+                svg.setAttribute('viewBox', `0 0 ${lebar.toFixed(1)} ${tinggi.toFixed(1)}`);
+
+                const pMulai = mulai ? pusat(mulai) : { x: infoBab[0].railX, y: Math.max(0, infoBab[0].yTop - 24) };
+                const pAkhir = akhir
+                    ? pusat(akhir)
+                    : { x: infoBab[infoBab.length - 1].railX, y: infoBab[infoBab.length - 1].yBot + 24 };
+
+                const simpul = [{ x: pMulai.x, y: pMulai.y }];
+                const yMasukAwal = Math.max(pMulai.y + 10, (pMulai.y + infoBab[0].yTop) / 2);
+
+                if (Math.abs(infoBab[0].railX - pMulai.x) > 4) {
+                    simpul.push({ x: pMulai.x, y: yMasukAwal });
+                    simpul.push({ x: infoBab[0].railX, y: yMasukAwal });
+                }
+
+                for (let i = 0; i < infoBab.length; i++) {
+                    if (i < infoBab.length - 1) {
+                        const yCelah = (infoBab[i].yBot + infoBab[i + 1].yTop) / 2;
+                        simpul.push({ x: infoBab[i].railX, y: yCelah });
+                        if (Math.abs(infoBab[i + 1].railX - infoBab[i].railX) > 4) {
+                            simpul.push({ x: infoBab[i + 1].railX, y: yCelah });
+                        }
+                    } else {
+                        const yKeluar = Math.min(pAkhir.y - 10, (infoBab[i].yBot + pAkhir.y) / 2);
+                        if (Math.abs(pAkhir.x - infoBab[i].railX) > 4) {
+                            simpul.push({ x: infoBab[i].railX, y: yKeluar });
+                            simpul.push({ x: pAkhir.x, y: yKeluar });
+                        }
+                        simpul.push({ x: pAkhir.x, y: pAkhir.y });
+                    }
+                }
+
+                let d = `M ${simpul[0].x.toFixed(1)} ${simpul[0].y.toFixed(1)}`;
+                for (let k = 1; k < simpul.length - 1; k++) {
+                    const a = simpul[k - 1];
+                    const b = simpul[k];
+                    const c = simpul[k + 1];
+                    const dx1 = b.x - a.x;
+                    const dy1 = b.y - a.y;
+                    const dx2 = c.x - b.x;
+                    const dy2 = c.y - b.y;
+                    const len1 = Math.hypot(dx1, dy1);
+                    const len2 = Math.hypot(dx2, dy2);
+                    if (len1 < 0.5 || len2 < 0.5) {
+                        continue;
+                    }
+                    const rad = Math.min(24, len1 * 0.45, len2 * 0.45);
+                    const p1x = b.x - (dx1 / len1) * rad;
+                    const p1y = b.y - (dy1 / len1) * rad;
+                    const p2x = b.x + (dx2 / len2) * rad;
+                    const p2y = b.y + (dy2 / len2) * rad;
+                    d += ` L ${p1x.toFixed(1)} ${p1y.toFixed(1)} Q ${b.x.toFixed(1)} ${b.y.toFixed(1)}, ${p2x.toFixed(1)} ${p2y.toFixed(1)}`;
+                }
+                const akhirTitik = simpul[simpul.length - 1];
+                d += ` L ${akhirTitik.x.toFixed(1)} ${akhirTitik.y.toFixed(1)}`;
+
+                if (jejak) {
+                    jejak.setAttribute('d', d);
+                }
+                if (pendar) {
+                    pendar.setAttribute('d', d);
+                }
+                garis.setAttribute('d', d);
+
+                panjangTotal = Math.max(1, garis.getTotalLength());
+                garis.style.strokeDasharray = `${panjangTotal}`;
+                if (pendar) {
+                    pendar.style.strokeDasharray = `${panjangTotal}`;
+                }
+
+                const sampel = 240;
+                const titikSampel = [];
+                for (let s = 0; s <= sampel; s++) {
+                    const rasio = s / sampel;
+                    const pt = garis.getPointAtLength(panjangTotal * rasio);
+                    titikSampel.push({ rasio, x: pt.x, y: pt.y });
+                }
+
+                ambangBab = posisiBab.map((target) => {
+                    let terdekat = 0;
+                    let jarakMin = Infinity;
+                    for (let s = 0; s < titikSampel.length; s++) {
+                        const dx = titikSampel[s].x - target.x;
+                        const dy = titikSampel[s].y - target.y;
+                        const jarak = dx * dx + dy * dy;
+                        if (jarak < jarakMin) {
+                            jarakMin = jarak;
+                            terdekat = titikSampel[s].rasio;
+                        }
+                    }
+                    return terdekat;
+                });
+            };
+
+            const terapkanProgres = (nilai) => {
+                const p = Math.max(0, Math.min(1, Number(nilai) || 0));
+                const sisa = panjangTotal * (1 - p);
+                garis.style.strokeDashoffset = `${sisa}`;
+                if (pendar) {
+                    pendar.style.strokeDashoffset = `${sisa}`;
+                }
+
+                if (penanda) {
+                    const pt = garis.getPointAtLength(panjangTotal * p);
+                    penanda.style.left = `${(pt.x / lebar) * 100}%`;
+                    penanda.style.top = `${(pt.y / tinggi) * 100}%`;
+                    penanda.style.opacity = !statis && p > 0.008 && p < 0.992 ? '1' : '0';
+                }
+
+                let indeksAktif = -1;
+                for (let i = 0; i < ambangBab.length; i++) {
+                    if (p >= ambangBab[i] - 0.03) {
+                        indeksAktif = i;
+                    }
+                }
+
+                daftarBab.forEach((bab, idx) => {
+                    const titik = bab.querySelector('[data-alur-titik]');
+                    const kartu = bab.querySelector('[data-alur-kartu]');
+                    const terlewati = p >= ambangBab[idx] - 0.03;
+                    if (titik) {
+                        titik.classList.toggle('is-terlewati', terlewati);
+                    }
+                    if (kartu) {
+                        kartu.classList.toggle('is-aktif-alur', idx === indeksAktif);
+                    }
+                });
+
+                if (akhir) {
+                    akhir.classList.toggle('is-terlewati', p >= 0.95);
+                }
+            };
+
+            ukurUlang();
+            terapkanProgres(keadaan.progres);
+
+            const itemAlur = {
+                perbarui: () => {
+                    ukurUlang();
+                    terapkanProgres(keadaan.progres);
+                },
+            };
+            daftarAlurCerita.push(itemAlur);
+
+            if (statis) {
+                return;
+            }
+
+            const tweenAlur = gsap.to(keadaan, {
+                progres: 1,
+                ease: 'none',
+                onUpdate: () => terapkanProgres(keadaan.progres),
+                scrollTrigger: {
+                    trigger: wadah,
+                    start: 'top 72%',
+                    end: 'bottom 68%',
+                    scrub: 0.55,
+                    invalidateOnRefresh: true,
+                    onRefresh: () => {
+                        ukurUlang();
+                        terapkanProgres(keadaan.progres);
+                    },
+                },
+            });
+
+            if (tweenAlur.scrollTrigger) {
+                daftarTrigger.push(tweenAlur.scrollTrigger);
+            }
+        });
+    }
+
+    function inisialisasiPilarMihrab(panggung, statis = false) {
+        const daftarPilar = Array.from(panggung.querySelectorAll('[data-pilar-mihrab]'));
+        if (!daftarPilar.length) {
+            return;
+        }
+
+        daftarPilar.forEach((wadah) => {
+            const rel = wadah.querySelector('[data-pilar-rel]');
+            const isi = wadah.querySelector('[data-pilar-isi]');
+            const cahaya = wadah.querySelector('[data-pilar-cahaya]');
+            const akhir = wadah.querySelector('[data-pilar-akhir]');
+            const daftarBab = Array.from(wadah.querySelectorAll('[data-pilar-bab]'));
+
+            if (!rel || !isi || !daftarBab.length) {
+                return;
+            }
+
+            let ambangBab = daftarBab.map((_, i) => (i + 0.5) / (daftarBab.length + 0.5));
+            const keadaan = { progres: statis ? 1 : 0 };
+
+            const ukurUlang = () => {
+                const rr = rel.getBoundingClientRect();
+                if (!rr.height) {
+                    return;
+                }
+                ambangBab = daftarBab.map((bab) => {
+                    const mahkota = bab.querySelector('[data-pilar-mahkota]') || bab;
+                    const mr = mahkota.getBoundingClientRect();
+                    const y = mr.top + mr.height / 2 - rr.top;
+                    return Math.max(0.03, Math.min(0.96, y / rr.height));
+                });
+            };
+
+            const terapkanProgres = (nilai) => {
+                const p = Math.max(0, Math.min(1, Number(nilai) || 0));
+                isi.style.transform = `scaleY(${p})`;
+
+                if (cahaya) {
+                    cahaya.style.top = `${(p * 100).toFixed(2)}%`;
+                    cahaya.style.opacity = !statis && p > 0.01 && p < 0.99 ? '1' : '0';
+                }
+
+                let indeksAktif = -1;
+                for (let i = 0; i < ambangBab.length; i++) {
+                    if (p >= ambangBab[i] - 0.025) {
+                        indeksAktif = i;
+                    }
+                }
+
+                daftarBab.forEach((bab, idx) => {
+                    const mahkota = bab.querySelector('[data-pilar-mahkota]');
+                    const kartu = bab.querySelector('[data-pilar-kartu]');
+                    const menyala = p >= ambangBab[idx] - 0.025;
+                    if (mahkota) {
+                        mahkota.classList.toggle('is-menyala', menyala);
+                    }
+                    if (kartu) {
+                        kartu.classList.toggle('is-menyala', menyala);
+                        kartu.classList.toggle('is-aktif-pilar', idx === indeksAktif);
+                    }
+                });
+
+                if (akhir) {
+                    akhir.classList.toggle('is-menyala', p >= 0.94);
+                }
+            };
+
+            ukurUlang();
+            terapkanProgres(keadaan.progres);
+
+            daftarAlurCerita.push({
+                perbarui: () => {
+                    ukurUlang();
+                    terapkanProgres(keadaan.progres);
+                },
+            });
+
+            if (statis) {
+                return;
+            }
+
+            const dalamTumpuk = Boolean(wadah.closest('[data-kartu-tumpuk]'));
+            const tweenPilar = gsap.to(keadaan, {
+                progres: 1,
+                ease: 'none',
+                onUpdate: () => terapkanProgres(keadaan.progres),
+                scrollTrigger: {
+                    trigger: wadah,
+                    start: dalamTumpuk ? 'top 78%' : 'top 72%',
+                    end: dalamTumpuk ? 'bottom 92%' : 'bottom 68%',
+                    scrub: 0.5,
+                    invalidateOnRefresh: true,
+                    onRefresh: () => {
+                        ukurUlang();
+                        terapkanProgres(keadaan.progres);
+                    },
+                },
+            });
+
+            if (tweenPilar.scrollTrigger) {
+                daftarTrigger.push(tweenPilar.scrollTrigger);
+            }
+        });
+    }
+
     const kurangiGerak = () =>
         typeof window !== 'undefined' &&
         window.matchMedia &&
@@ -246,6 +595,33 @@ export function buatPengendaliSinemaScroll() {
                     masukBawah: { opacity: 0, y: 20, x: 0, scale: 1, rotate: 0 },
                     masukAtas: { opacity: 0, y: -20, x: 0, scale: 1, rotate: 0 },
                 };
+            case 'bunga-mekar':
+                return {
+                    durasiMasuk: 1.32,
+                    easeMasuk: 'back.out(1.2)',
+                    start: 'top 93%',
+                    masukBawah: { opacity: 0, x: 0, y: 86, scale: 0.74, rotate: 0, transformOrigin: 'bottom center' },
+                    masukAtas: { opacity: 0, x: 0, y: 40, scale: 0.86, rotate: 0, transformOrigin: 'bottom center' },
+                    aktif: { opacity: 1, x: 0, y: 0, scale: 1, rotate: 0, transformOrigin: 'bottom center' },
+                };
+            case 'bunga-kiri':
+                return {
+                    durasiMasuk: 1.24,
+                    easeMasuk: 'back.out(1.24)',
+                    start: 'top 93%',
+                    masukBawah: { opacity: 0, x: -76, y: 52, scale: 0.72, rotate: -14, transformOrigin: 'bottom left' },
+                    masukAtas: { opacity: 0, x: -42, y: 24, scale: 0.84, rotate: -7, transformOrigin: 'bottom left' },
+                    aktif: { opacity: 1, x: 0, y: 0, scale: 1, rotate: 0, transformOrigin: 'bottom left' },
+                };
+            case 'bunga-kanan':
+                return {
+                    durasiMasuk: 1.24,
+                    easeMasuk: 'back.out(1.24)',
+                    start: 'top 93%',
+                    masukBawah: { opacity: 0, x: 76, y: 52, scale: 0.72, rotate: 14, transformOrigin: 'bottom right' },
+                    masukAtas: { opacity: 0, x: 42, y: 24, scale: 0.84, rotate: 7, transformOrigin: 'bottom right' },
+                    aktif: { opacity: 1, x: 0, y: 0, scale: 1, rotate: 0, transformOrigin: 'bottom right' },
+                };
             case 'naik':
             default:
                 return {
@@ -277,6 +653,8 @@ export function buatPengendaliSinemaScroll() {
                 // Bersihkan properti gerak saja agar inline style (mis. warna dress code & font Amiri) tetap utuh
                 gsap.set(el, { clearProps: 'transform,transformOrigin', opacity: 1 });
             });
+            inisialisasiAlurCerita(panggung, true);
+            inisialisasiPilarMihrab(panggung, true);
             return;
         }
 
@@ -335,7 +713,7 @@ export function buatPengendaliSinemaScroll() {
 
             const st = ScrollTrigger.create({
                 trigger: el,
-                start: 'top bottom-=6',
+                start: profil.start || 'top bottom-=6',
                 end: 'bottom top+=6',
                 invalidateOnRefresh: true,
                 onEnter: () => {
@@ -382,7 +760,8 @@ export function buatPengendaliSinemaScroll() {
                     }
                     const r = el.getBoundingClientRect();
                     const tinggiLayar = window.innerHeight || 800;
-                    if (r.top < tinggiLayar - 10) {
+                    const ambangKembali = profil.start ? tinggiLayar * 0.88 : tinggiLayar - 10;
+                    if (r.top < ambangKembali) {
                         gsap.set(el, keadaanAktif);
                         return;
                     }
@@ -396,6 +775,8 @@ export function buatPengendaliSinemaScroll() {
 
         inisialisasiKartuTumpuk(panggung);
         inisialisasiDragHorizontal(panggung);
+        inisialisasiAlurCerita(panggung, false);
+        inisialisasiPilarMihrab(panggung, false);
 
         if ('ResizeObserver' in window) {
             let tinggiTerakhir = panggung.offsetHeight || 0;
@@ -417,6 +798,7 @@ export function buatPengendaliSinemaScroll() {
                 }
                 timerResize = window.setTimeout(() => {
                     perbaruiOffsetKartuTumpuk();
+                    perbaruiSemuaAlurCerita();
                     ScrollTrigger.refresh();
                     sinkronkanElemenTerlihat();
                 }, 180);
@@ -565,6 +947,7 @@ export function buatPengendaliSinemaScroll() {
         }
         timerRefresh = window.setTimeout(() => {
             perbaruiOffsetKartuTumpuk();
+            perbaruiSemuaAlurCerita();
             ScrollTrigger.refresh();
             sinkronkanElemenTerlihat();
             timerRefresh = null;

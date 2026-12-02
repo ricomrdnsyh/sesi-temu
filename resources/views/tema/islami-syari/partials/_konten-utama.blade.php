@@ -142,7 +142,7 @@
                                 <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
                                 <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
                             </svg>
-                            <span>&#64;{{ $instagramPria }}</span>
+                            <span>{{ $instagramPria }}</span>
                         </a>
                     </div>
                 @endif
@@ -277,7 +277,7 @@
                                 <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
                                 <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
                             </svg>
-                            <span>&#64;{{ $instagramWanita }}</span>
+                            <span>{{ $instagramWanita }}</span>
                         </a>
                     </div>
                 @endif
@@ -287,27 +287,15 @@
 </section>
 
 @if ($fotoGaleriSlideshow->isNotEmpty())
-    <div data-slideshow-syari data-gsap="potret" x-data="{
-        slideAktif: 0,
-        jumlah: {{ $fotoGaleriSlideshow->count() }},
-        init() {
-            if (this.jumlah > 1) {
-                setInterval(() => {
-                    this.slideAktif = (this.slideAktif + 1) % this.jumlah;
-                }, 4200);
-            }
-        }
-    }"
+    <div data-slideshow-syari data-gsap="potret" x-data="slideshowGaleri({ jumlah: {{ $fotoGaleriSlideshow->count() }} })"
         class="relative h-64 sm:h-72 w-full overflow-hidden bg-[#0E3A36]">
         @foreach ($fotoGaleriSlideshow as $idxSlide => $urlSlide)
             <img src="{{ $urlSlide }}"
                 alt="Momen Bahagia {{ $undangan->nama_panggilan_pria }} &amp; {{ $undangan->nama_panggilan_wanita }}"
-                loading="lazy" decoding="async"
-                class="absolute inset-0 w-full h-full object-cover object-top transition-opacity duration-1000"
-                :class="slideAktif === {{ $idxSlide }} ? 'opacity-90 scale-105' : 'opacity-0 scale-100'"
-                style="transition: opacity 1.1s ease, transform 5s ease;">
+                decoding="async" class="slideshow-sinema-img absolute inset-0 w-full h-full object-cover object-top"
+                :class="kelasSlide({{ $idxSlide }})">
         @endforeach
-        <div aria-hidden="true" class="pointer-events-none absolute inset-0"
+        <div aria-hidden="true" class="pointer-events-none absolute inset-0 z-[3]"
             style="background: linear-gradient(180deg, rgba(247,251,248,0.36) 0%, rgba(14,58,54,0.44) 55%, #0E3A36 100%);">
         </div>
     </div>
@@ -327,8 +315,10 @@
             this.menit = String(Math.floor((selisih % 3600000) / 60000)).padStart(2, '0');
             this.detik = String(Math.floor((selisih % 60000) / 1000)).padStart(2, '0');
         },
-        init() { this.perbarui();
-            setInterval(() => this.perbarui(), 1000); }
+        init() {
+            this.perbarui();
+            setInterval(() => this.perbarui(), 1000);
+        }
     }"
         class="relative bg-gradient-to-b from-[#0E3A36] to-[#0A2B28] shadow-[0_-2px_0_0_#0E3A36] text-[#F7FBF8] px-6 py-12 text-center overflow-hidden">
         <div class="max-w-md mx-auto space-y-5">
@@ -573,15 +563,22 @@
                     <span class="h-1.5 w-1.5 rounded-full bg-emerald-600 animate-pulse"></span>
                     Siaran Langsung
                 </span>
-                <h3 data-gsap="naik" class="font-serif text-2xl font-bold text-[#0E3A36]">Live Streaming Akad</h3>
+                <h3 data-gsap="naik" class="font-serif text-2xl font-bold text-[#0E3A36]">Live Streaming</h3>
                 <p data-gsap="teks" data-gsap-delay="0.06"
-                    class="text-xs sm:text-[13px] text-[#0E3A36]/78 leading-relaxed">
-                    Saksikan prosesi akad secara daring melalui {{ $live['platform'] ?? 'YouTube Live' }}.
+                    class="text-xs sm:text-sm text-[#0E3A36]/80 leading-relaxed max-w-xs mx-auto">
+                    Bagi kerabat yang berhalangan hadir secara langsung, silakan menyaksikan momen bahagia kami via
+                    {{ $live['platform'] ?? 'Online' }}.
                 </p>
                 <div data-gsap="mekar" data-gsap-delay="0.08" class="pt-1">
                     <a href="{{ $live['link'] }}" target="_blank" rel="noopener"
-                        class="syari-tombol inline-flex items-center gap-2 rounded-full px-6 py-2.5 text-xs font-bold uppercase tracking-wider transition active:scale-95">
-                        <span>Gabung Siaran</span>
+                        class="syari-tombol inline-flex items-center gap-2 rounded-full px-6 py-2.5 text-xs font-semibold tracking-wide transition active:scale-95">
+                        <svg class="w-4 h-4 shrink-0 text-[#E6D19C]" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                            aria-hidden="true">
+                            <path d="m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5" />
+                            <rect x="2" y="6" width="14" height="12" rx="2" />
+                        </svg>
+                        <span>Gabung Live Streaming</span>
                     </a>
                 </div>
             </div>
@@ -591,97 +588,199 @@
 
 @if ($undangan->fiturAktif('cerita_cinta') && !empty($ceritaList))
     <section data-layout-cerita="mihrab" class="relative bg-[#F7FBF8] syari-pola-zellige px-4 py-14 overflow-hidden">
-        <div data-scroll-scrub class="text-center mb-8 overflow-hidden py-1 space-y-1.5">
-            <div data-gsap="kiri">
-                <p class="scroll-scrub-kiri text-[10px] font-bold uppercase tracking-[0.34em] text-[#9E7D40]">
-                    Perjalanan Ta&rsquo;aruf</p>
-            </div>
-            <div data-gsap="kanan" data-gsap-delay="0.06">
-                <h2 class="scroll-scrub-kanan font-serif text-[2rem] sm:text-[2.15rem] font-bold text-[#0E3A36]">
-                    {{ $undangan->teksKustom('judul_cerita', 'Kisah Pertemuan') }}</h2>
-            </div>
-            <div data-gsap="garis" class="flex items-center justify-center gap-2.5 pt-1" aria-hidden="true">
-                <span class="h-px w-10 bg-gradient-to-r from-transparent to-[#C5A059]"></span>
-                <span class="h-1.5 w-1.5 rotate-45 bg-[#0E3A36]"></span>
-                <span class="h-px w-10 bg-gradient-to-l from-transparent to-[#C5A059]"></span>
-            </div>
+        <div aria-hidden="true" class="pointer-events-none absolute inset-0"
+            style="background: radial-gradient(ellipse 80% 48% at 50% 45%, rgba(197,160,89,0.11) 0%, transparent 72%);">
         </div>
 
-        <div class="max-w-md mx-auto">
-            @foreach ($ceritaList as $idx => $cerita)
-                @php
-                    $urlFotoBab =
-                        !$tanpaFoto && !empty($cerita['foto'])
-                            ? \App\Support\MediaPublik::url((string) $cerita['foto'])
-                            : null;
-                    $nomorBab = str_pad((string) ($idx + 1), 2, '0', STR_PAD_LEFT);
-                @endphp
+        <div class="relative z-10 max-w-md mx-auto">
+            <div data-scroll-scrub class="text-center mb-7 overflow-hidden py-1 space-y-2">
+                <div data-gsap="turun" class="flex justify-center" aria-hidden="true">
+                    <span class="relative inline-flex h-8 w-8 items-center justify-center">
+                        <span class="absolute inset-1 bg-[#0E3A36] border border-[#C5A059] shadow-xs"></span>
+                        <span class="absolute inset-1 rotate-45 bg-[#0E3A36] border border-[#E6D19C]"></span>
+                        <span class="relative h-1.5 w-1.5 rounded-full bg-[#F3E5AB]"></span>
+                    </span>
+                </div>
+                <div data-gsap="kiri" class="flex items-center justify-center gap-2.5">
+                    <span aria-hidden="true" class="h-px w-8 bg-gradient-to-r from-transparent to-[#C5A059]"></span>
+                    <p class="scroll-scrub-kiri text-[10px] font-bold uppercase tracking-[0.34em] text-[#9E7D40]">
+                        Perjalanan Ta&rsquo;aruf</p>
+                    <span aria-hidden="true" class="h-px w-8 bg-gradient-to-l from-transparent to-[#C5A059]"></span>
+                </div>
+                <div data-gsap="kanan" data-gsap-delay="0.06">
+                    <h2 class="scroll-scrub-kanan font-serif text-[2rem] sm:text-[2.15rem] font-bold text-[#0E3A36]">
+                        {{ $undangan->teksKustom('judul_cerita', 'Kisah Pertemuan') }}</h2>
+                </div>
+                <p data-gsap="teks" data-gsap-delay="0.09"
+                    class="text-xs text-[#0E3A36]/75 max-w-[285px] mx-auto leading-relaxed">
+                    Setiap langkah pertemuan dirajut dalam doa hingga Allah persatukan dalam ikatan halal.
+                </p>
+            </div>
 
-                <article
-                    class="relative rounded-[1.85rem] bg-[#FCFEFD] border border-[#C5A059]/70 px-5 sm:px-6 py-6 text-center shadow-[0_16px_38px_-18px_rgba(14,58,54,0.22)] kartu-3d">
-                    <span aria-hidden="true"
-                        class="pointer-events-none absolute top-3 left-3 h-3 w-3 border-t border-l border-[#C5A059]/70"></span>
-                    <span aria-hidden="true"
-                        class="pointer-events-none absolute top-3 right-3 h-3 w-3 border-t border-r border-[#C5A059]/70"></span>
-                    <span aria-hidden="true"
-                        class="pointer-events-none absolute bottom-3 left-3 h-3 w-3 border-b border-l border-[#C5A059]/70"></span>
-                    <span aria-hidden="true"
-                        class="pointer-events-none absolute bottom-3 right-3 h-3 w-3 border-b border-r border-[#C5A059]/70"></span>
+            <div data-pilar-mihrab class="relative pt-1 pb-4">
+                <div data-pilar-rel aria-hidden="true"
+                    class="pointer-events-none absolute top-3 bottom-12 left-1/2 -translate-x-1/2 w-5 z-0 flex justify-center">
+                    <span
+                        class="absolute inset-y-0 left-1/2 -translate-x-1/2 w-[5px] border-x border-[#C5A059]/35"></span>
+                    <span
+                        class="absolute inset-y-0 left-1/2 -translate-x-1/2 w-[2px] bg-[#C5A059]/22 rounded-full"></span>
+                    <span data-pilar-isi
+                        class="absolute inset-y-0 left-1/2 -translate-x-1/2 w-[3px] origin-top rounded-full bg-gradient-to-b from-[#E6D19C] via-[#C5A059] to-[#0E3A36] shadow-[0_0_12px_rgba(197,160,89,0.75)]"
+                        style="transform: scaleY(0);"></span>
+                    <div data-pilar-cahaya
+                        class="absolute left-1/2 -translate-x-1/2 -translate-y-1/2 flex h-5 w-5 items-center justify-center opacity-0 transition-opacity duration-300"
+                        style="top: 0%;">
+                        <span class="alur-penanda-cincin absolute inset-0 rounded-full bg-[#E6D19C]/75"></span>
+                        <span
+                            class="relative h-2.5 w-2.5 rotate-45 bg-[#FFFDF5] border-2 border-[#B99348] shadow-[0_0_14px_rgba(230,209,156,0.95)]"></span>
+                    </div>
+                </div>
 
-                    @if ($urlFotoBab)
-                        <div data-gsap="potret"
-                            class="mx-auto mb-5 p-1.5 rounded-t-[6.5rem] rounded-b-2xl bg-gradient-to-b from-[#E6D19C]/75 via-[#C5A059]/45 to-[#C5A059]/25 max-w-[270px] shadow-sm">
-                            <div class="overflow-hidden rounded-t-[6rem] rounded-b-xl aspect-[4/3] bg-[#0E3A36]">
-                                <img src="{{ $urlFotoBab }}" alt="{{ $cerita['judul'] ?? 'Kisah Pertemuan' }}"
-                                    loading="lazy" decoding="async" class="w-full h-full object-cover object-center">
-                            </div>
-                        </div>
-                    @endif
+                <div class="relative z-10 flex justify-center mb-12">
+                    <span aria-hidden="true"
+                        class="inline-flex h-4 w-4 items-center justify-center rounded-full bg-[#0E3A36] border-2 border-[#E6D19C] shadow-[0_0_0_5px_rgba(197,160,89,0.22)]">
+                        <span class="h-1.5 w-1.5 rotate-45 bg-[#F7FBF8]"></span>
+                    </span>
+                </div>
 
-                    <div class="space-y-2.5">
-                        <div data-gsap="turun" class="flex items-center justify-center gap-2">
-                            <span class="text-[9.5px] font-bold uppercase tracking-[0.3em] text-[#9E7D40]">
-                                Fase {{ $nomorBab }}
-                            </span>
-                            @if (!empty($cerita['tanggal']))
-                                <span aria-hidden="true" class="h-1 w-1 rotate-45 bg-[#C5A059]"></span>
+                <div class="relative z-10 space-y-14">
+                    @foreach ($ceritaList as $idx => $cerita)
+                        @php
+                            $urlFotoBab =
+                                !$tanpaFoto && !empty($cerita['foto'])
+                                    ? \App\Support\MediaPublik::url((string) $cerita['foto'])
+                                    : null;
+                            $nomorBab = str_pad((string) ($idx + 1), 2, '0', STR_PAD_LEFT);
+                            $fotoDiKiri = $idx % 2 === 0;
+                        @endphp
+
+                        <div data-pilar-bab class="relative">
+                            <div data-pilar-mahkota aria-hidden="true"
+                                class="pilar-mahkota absolute -top-4 left-1/2 -translate-x-1/2 z-20 flex h-9 w-9 items-center justify-center">
                                 <span
-                                    class="rounded-full bg-[#0E3A36] border border-[#C5A059]/45 px-3 py-0.5 text-[10px] font-semibold tracking-wider text-[#F3E5AB]">
-                                    {{ $cerita['tanggal'] }}
+                                    class="pilar-mahkota-bintang absolute inset-1 bg-[#FCFEFD] border-[1.5px] border-[#C5A059]/80 shadow-sm"></span>
+                                <span
+                                    class="pilar-mahkota-bintang pilar-mahkota-bintang-2 absolute inset-1 rotate-45 bg-[#FCFEFD] border-[1.5px] border-[#C5A059]/80"></span>
+                                <span
+                                    class="pilar-mahkota-angka relative z-10 font-serif text-[10.5px] font-bold text-[#0E3A36] transition-colors duration-300">
+                                    {{ $nomorBab }}
                                 </span>
-                            @endif
+                            </div>
+
+                            <article data-pilar-kartu data-gsap="{{ $fotoDiKiri ? 'kiri' : 'kanan' }}"
+                                class="pilar-kartu relative rounded-[1.75rem] bg-[#FCFEFD] border border-[#C5A059]/65 shadow-[0_16px_38px_-18px_rgba(14,58,54,0.22)] overflow-hidden kartu-3d">
+                                <span aria-hidden="true"
+                                    class="pointer-events-none absolute top-2.5 left-2.5 h-3 w-3 border-t border-l border-[#C5A059]/60"></span>
+                                <span aria-hidden="true"
+                                    class="pointer-events-none absolute top-2.5 right-2.5 h-3 w-3 border-t border-r border-[#C5A059]/60"></span>
+                                <span aria-hidden="true"
+                                    class="pointer-events-none absolute bottom-2.5 left-2.5 h-3 w-3 border-b border-l border-[#C5A059]/60"></span>
+                                <span aria-hidden="true"
+                                    class="pointer-events-none absolute bottom-2.5 right-2.5 h-3 w-3 border-b border-r border-[#C5A059]/60"></span>
+
+                                @if ($urlFotoBab)
+                                    <div
+                                        class="flex {{ $fotoDiKiri ? 'flex-row' : 'flex-row-reverse' }} items-stretch gap-3.5 sm:gap-4 p-3.5 sm:p-4 pt-6 sm:pt-6">
+                                        <div class="w-[118px] sm:w-[136px] shrink-0 flex flex-col justify-center">
+                                            <div
+                                                class="p-1 rounded-t-[4.5rem] rounded-b-xl bg-gradient-to-b from-[#E6D19C] via-[#C5A059]/65 to-[#C5A059]/25 shadow-sm">
+                                                <div
+                                                    class="relative overflow-hidden rounded-t-[4.15rem] rounded-b-[10px] aspect-[3/4] bg-[#0E3A36]">
+                                                    <img src="{{ $urlFotoBab }}"
+                                                        alt="{{ $cerita['judul'] ?? 'Kisah Pertemuan' }}"
+                                                        loading="lazy" decoding="async"
+                                                        class="pilar-potret-img w-full h-full object-cover object-center">
+                                                    <div aria-hidden="true" class="pointer-events-none absolute inset-0"
+                                                        style="background: linear-gradient(180deg, rgba(14,58,54,0.06) 0%, transparent 50%, rgba(11,46,43,0.45) 100%);">
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div
+                                            class="flex-1 min-w-0 flex flex-col justify-center py-1 {{ $fotoDiKiri ? 'text-left' : 'text-right' }} space-y-2">
+                                            <div
+                                                class="flex flex-wrap items-center gap-1.5 {{ $fotoDiKiri ? 'justify-start' : 'justify-end' }}">
+                                                <span
+                                                    class="text-[9px] font-bold uppercase tracking-[0.24em] text-[#9E7D40]">
+                                                    Fase {{ $nomorBab }}
+                                                </span>
+                                                @if (!empty($cerita['tanggal']))
+                                                    <span
+                                                        class="inline-flex items-center rounded-full bg-[#0E3A36] border border-[#C5A059]/50 px-2.5 py-0.5 text-[9px] font-semibold tracking-wider text-[#F3E5AB]">
+                                                        {{ $cerita['tanggal'] }}
+                                                    </span>
+                                                @endif
+                                            </div>
+
+                                            <h3
+                                                class="font-serif text-[1.05rem] sm:text-[1.15rem] font-bold text-[#0E3A36] leading-snug">
+                                                {{ $cerita['judul'] ?? '' }}
+                                            </h3>
+
+                                            <div aria-hidden="true"
+                                                class="h-[1.5px] w-11 {{ $fotoDiKiri ? 'bg-gradient-to-r from-[#C5A059] to-transparent' : 'ml-auto bg-gradient-to-l from-[#C5A059] to-transparent' }}">
+                                            </div>
+
+                                            <p
+                                                class="text-[11.5px] sm:text-xs text-[#0E3A36]/82 leading-[1.68]">
+                                                {{ $cerita['cerita'] ?? '' }}
+                                            </p>
+                                        </div>
+                                    </div>
+                                @else
+                                    <div class="px-5 pt-7 pb-5 text-center space-y-2.5">
+                                        <div class="flex items-center justify-center gap-2 flex-wrap">
+                                            <span
+                                                class="text-[9.5px] font-bold uppercase tracking-[0.28em] text-[#9E7D40]">
+                                                Fase {{ $nomorBab }}
+                                            </span>
+                                            @if (!empty($cerita['tanggal']))
+                                                <span aria-hidden="true" class="h-1 w-1 rotate-45 bg-[#C5A059]"></span>
+                                                <span
+                                                    class="rounded-full bg-[#0E3A36] border border-[#C5A059]/50 px-2.5 py-0.5 text-[9.5px] font-semibold tracking-wider text-[#F3E5AB]">
+                                                    {{ $cerita['tanggal'] }}
+                                                </span>
+                                            @endif
+                                        </div>
+
+                                        <h3
+                                            class="font-serif text-lg sm:text-xl font-bold text-[#0E3A36] leading-snug">
+                                            {{ $cerita['judul'] ?? '' }}
+                                        </h3>
+
+                                        <div class="flex items-center justify-center gap-2 px-10" aria-hidden="true">
+                                            <span
+                                                class="h-px flex-1 bg-gradient-to-r from-transparent to-[#C5A059]/60"></span>
+                                            <span class="h-1.5 w-1.5 rotate-45 bg-[#C5A059]"></span>
+                                            <span
+                                                class="h-px flex-1 bg-gradient-to-l from-transparent to-[#C5A059]/60"></span>
+                                        </div>
+
+                                        <p
+                                            class="text-xs sm:text-[13px] text-[#0E3A36]/82 leading-[1.75] max-w-xs mx-auto">
+                                            {{ $cerita['cerita'] ?? '' }}
+                                        </p>
+                                    </div>
+                                @endif
+                            </article>
                         </div>
+                    @endforeach
+                </div>
 
-                        <h3 data-gsap="mekar"
-                            class="font-serif text-xl sm:text-[1.35rem] font-bold text-[#0E3A36] leading-snug">
-                            {{ $cerita['judul'] ?? '' }}
-                        </h3>
-
-                        <div data-gsap="garis" class="flex items-center justify-center gap-2.5 px-12"
-                            aria-hidden="true">
-                            <span class="h-px flex-1 bg-gradient-to-r from-transparent to-[#C5A059]/55"></span>
-                            <span class="h-1.5 w-1.5 rotate-45 bg-[#C5A059]"></span>
-                            <span class="h-px flex-1 bg-gradient-to-l from-transparent to-[#C5A059]/55"></span>
-                        </div>
-
-                        <p data-gsap="teks" data-gsap-delay="0.06"
-                            class="text-xs sm:text-[13.5px] text-[#0E3A36]/82 leading-[1.75] max-w-xs mx-auto">
-                            {{ $cerita['cerita'] ?? '' }}
-                        </p>
+                <div class="relative z-10 mt-12 flex flex-col items-center gap-2">
+                    <div data-pilar-akhir aria-hidden="true"
+                        class="pilar-akhir flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-b from-[#16564F] to-[#0A2E2B] border-2 border-[#E6D19C] text-[#F7FBF8] shadow-md">
+                        <svg class="w-4 h-4 text-[#E6D19C]" viewBox="0 0 24 24" fill="currentColor">
+                            <path
+                                d="M12 2.25l2.38 3.68 4.35-.53-1.46 4.13 3.23 2.97-3.23 2.97 1.46 4.13-4.35-.53L12 22.75l-2.38-3.68-4.35.53 1.46-4.13L3.5 12.5l3.23-2.97-1.46-4.13 4.35.53L12 2.25z" />
+                        </svg>
                     </div>
-                </article>
-
-                @if (!$loop->last)
-                    <div class="flex flex-col items-center py-1.5" aria-hidden="true">
-                        <span class="h-5 w-px bg-gradient-to-b from-[#C5A059] to-[#C5A059]/40"></span>
-                        <span class="relative h-5 w-5 flex items-center justify-center my-0.5">
-                            <span class="absolute inset-1 bg-[#0E3A36] border border-[#C5A059]"></span>
-                            <span class="absolute inset-1 rotate-45 bg-[#0E3A36] border border-[#C5A059]"></span>
-                        </span>
-                        <span class="h-5 w-px bg-gradient-to-b from-[#C5A059]/40 to-[#C5A059]"></span>
-                    </div>
-                @endif
-            @endforeach
+                    <p class="text-[9.5px] font-bold uppercase tracking-[0.28em] text-[#9E7D40]">
+                        InsyaAllah Menuju Akad
+                    </p>
+                </div>
+            </div>
         </div>
     </section>
 @endif
@@ -886,8 +985,8 @@
                             data-gsap="potret" data-gsap-delay="0.06"
                             class="col-span-5 group relative h-full min-h-[156px] overflow-hidden rounded-2xl border border-[#C5A059]/55 bg-[#0E3A36] p-1 shadow-lg cursor-pointer kartu-3d">
                             <div class="relative w-full h-full overflow-hidden rounded-[0.8rem]">
-                                <img src="{{ $gRamping->urlFoto() }}" alt="{{ $gRamping->keterangan ?? 'Galeri' }}"
-                                    loading="lazy" decoding="async"
+                                <img src="{{ $gRamping->urlFoto() }}"
+                                    alt="{{ $gRamping->keterangan ?? 'Galeri' }}" loading="lazy" decoding="async"
                                     class="absolute inset-0 w-full h-full object-cover object-top group-hover:scale-105 transition duration-700">
                                 @if ($gRamping->keterangan)
                                     <span
@@ -906,8 +1005,8 @@
                             data-gsap="potret"
                             class="col-span-5 group relative h-full min-h-[156px] overflow-hidden rounded-2xl border border-[#C5A059]/55 bg-[#0E3A36] p-1 shadow-lg cursor-pointer kartu-3d">
                             <div class="relative w-full h-full overflow-hidden rounded-[0.8rem]">
-                                <img src="{{ $gRamping->urlFoto() }}" alt="{{ $gRamping->keterangan ?? 'Galeri' }}"
-                                    loading="lazy" decoding="async"
+                                <img src="{{ $gRamping->urlFoto() }}"
+                                    alt="{{ $gRamping->keterangan ?? 'Galeri' }}" loading="lazy" decoding="async"
                                     class="absolute inset-0 w-full h-full object-cover object-top group-hover:scale-105 transition duration-700">
                                 @if ($gRamping->keterangan)
                                     <span

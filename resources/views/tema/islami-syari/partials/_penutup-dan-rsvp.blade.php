@@ -73,19 +73,7 @@
                     @endforeach
 
                     @if ($alamatKado !== '')
-                        <div x-data="{ alamatTersalin: false }"
-                            class="rounded-2xl bg-[#EEF6F1] border border-dashed border-[#C5A059]/75 p-4 text-center space-y-2">
-                            <p class="text-[10px] font-bold uppercase tracking-[0.28em] text-[#9E7D40]">Alamat Kirim
-                                Kado</p>
-                            <p class="text-xs sm:text-[13px] text-[#0E3A36]/85 leading-relaxed">{{ $alamatKado }}
-                            </p>
-                            <button type="button"
-                                @click="navigator.clipboard?.writeText(@js($alamatKado)); alamatTersalin = true; setTimeout(() => alamatTersalin = false, 2200)"
-                                class="syari-tombol-emas inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-[11px] font-bold uppercase tracking-wider transition active:scale-95 cursor-pointer">
-                                <span x-show="!alamatTersalin">Salin Alamat</span>
-                                <span x-show="alamatTersalin" x-cloak>Alamat Tersalin!</span>
-                            </button>
-                        </div>
+                        @include('komponen-undangan.kartu-alamat-kado', ['varian' => 'islami-syari'])
                     @endif
                 </div>
             </div>
@@ -384,7 +372,7 @@
 @endif
 
 <section data-layout-penutup="mihrab"
-    class="relative bg-[#F7FBF8] syari-pola-zellige px-4 pt-4 pb-14 overflow-hidden">
+    class="relative bg-[#F7FBF8] syari-pola-zellige px-4 pt-4 pb-24 overflow-hidden">
     <div
         class="relative z-10 max-w-md mx-auto rounded-t-[10.5rem] rounded-b-[2rem] bg-gradient-to-b from-[#134640] via-[#0D332F] to-[#08221F] text-[#F7FBF8] border-2 border-[#C5A059]/80 shadow-[0_26px_58px_-16px_rgba(14,58,54,0.48)] overflow-hidden kartu-3d">
         @if ($urlFotoPenutup)
@@ -413,7 +401,7 @@
             </div>
         @endif
 
-        <div class="relative z-10 px-6 {{ $urlFotoPenutup ? '-mt-7 pt-0' : 'pt-4' }} pb-10 text-center space-y-4">
+        <div class="relative z-10 px-6 {{ $urlFotoPenutup ? '-mt-7 pt-0' : 'pt-4' }} pb-14 text-center space-y-4">
             <span aria-hidden="true"
                 class="pointer-events-none absolute bottom-3 left-3 h-4 w-4 border-b border-l border-[#E6D19C]/60 rounded-bl-md"></span>
             <span aria-hidden="true"
@@ -458,6 +446,21 @@
                 </p>
             </div>
         </div>
+    </div>
+
+    <div data-gsap="bunga-kiri" data-gsap-delay="0.22" class="pointer-events-none absolute -bottom-1 -left-10 w-[62%] z-[18]">
+        <img src="{{ $asetSyari['bungaPenutup'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
+            class="w-full opacity-75 drop-shadow-[0_-6px_14px_rgba(8,34,31,0.38)] bunga-penutup-ayun-balik">
+    </div>
+    <div data-gsap="bunga-kanan" data-gsap-delay="0.28" class="pointer-events-none absolute -bottom-1 -right-10 w-[62%] z-[18]">
+        <span class="block w-full -scale-x-100">
+            <img src="{{ $asetSyari['bungaPenutup'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
+                class="w-full opacity-75 drop-shadow-[0_-6px_14px_rgba(8,34,31,0.38)] bunga-penutup-ayun-balik">
+        </span>
+    </div>
+    <div data-gsap="bunga-mekar" data-gsap-delay="0.08" class="pointer-events-none absolute -bottom-2 inset-x-0 w-full z-20">
+        <img src="{{ $asetSyari['bungaPenutup'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
+            class="w-full opacity-98 drop-shadow-[0_-8px_18px_rgba(8,34,31,0.42)] bunga-penutup-ayun">
     </div>
 </section>
 

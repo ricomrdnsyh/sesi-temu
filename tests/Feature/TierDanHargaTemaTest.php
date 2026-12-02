@@ -222,8 +222,8 @@ class TierDanHargaTemaTest extends TestCase
 
         $this->get('/demo/adat-jawa?kanvas=1')
             ->assertOk()
-            ->assertSee('Akmal')
-            ->assertSee('Aisyah')
+            ->assertSee('Satria')
+            ->assertSee('Kinasih')
             ->assertSee('Pendopo Agung Royal Ambarrukmo')
             ->assertSee('sampul-jawa.webp')
             ->assertSee('animasi-gulir-roda')
@@ -235,7 +235,7 @@ class TierDanHargaTemaTest extends TestCase
             ->assertSee('Kaira')
             ->assertSee('Gallery Atrium Senopati')
             ->assertSee('sampul-editorial.webp')
-            ->assertDontSee('Akmal')
+            ->assertDontSee('Satria')
             ->assertDontSee('Pendopo Agung Royal Ambarrukmo');
 
         $this->get('/demo/sunda-heritage?kanvas=1')

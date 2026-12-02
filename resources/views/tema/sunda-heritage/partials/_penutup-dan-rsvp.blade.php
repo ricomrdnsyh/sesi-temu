@@ -61,20 +61,7 @@
                     @endforeach
 
                     @if ($alamatKado !== '')
-                        <div x-data="{ alamatTersalin: false }"
-                            class="rounded-2xl bg-[#FAF4E8] border border-[#C59B43]/55 p-4.5 text-center space-y-2.5">
-                            <p class="text-[10px] font-bold uppercase tracking-[0.28em] text-[#8E6620]">
-                                Alamat Pengiriman Kado
-                            </p>
-                            <p class="text-xs sm:text-[13px] text-[#4A2020]/85 leading-relaxed">{{ $alamatKado }}
-                            </p>
-                            <button type="button"
-                                @click="navigator.clipboard?.writeText(@js($alamatKado)); alamatTersalin = true; setTimeout(() => alamatTersalin = false, 2200)"
-                                class="sunda-tombol-emas inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-[11px] font-bold uppercase tracking-wider transition active:scale-95 cursor-pointer">
-                                <span x-show="!alamatTersalin">Salin Alamat</span>
-                                <span x-show="alamatTersalin" x-cloak>Alamat Tersalin!</span>
-                            </button>
-                        </div>
+                        @include('komponen-undangan.kartu-alamat-kado', ['varian' => 'sunda-heritage'])
                     @endif
                 </div>
             </div>
@@ -444,8 +431,20 @@
         </div>
     </div>
 
-    <img src="{{ $asetSunda['bungaDepan'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
-        class="pointer-events-none absolute -bottom-2 inset-x-0 w-full z-20 opacity-95 drop-shadow-[0_-8px_18px_rgba(32,10,10,0.45)]">
+    <div data-gsap="kiri" data-gsap-delay="0.10" class="pointer-events-none absolute -bottom-1 -left-10 w-[62%] z-[18]">
+        <img src="{{ $asetSunda['bungaDepan'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
+            class="w-full opacity-80 drop-shadow-[0_-6px_14px_rgba(32,10,10,0.42)] bunga-penutup-ayun-balik">
+    </div>
+    <div data-gsap="kanan" data-gsap-delay="0.10" class="pointer-events-none absolute -bottom-1 -right-10 w-[62%] z-[18]">
+        <span class="block w-full -scale-x-100">
+            <img src="{{ $asetSunda['bungaDepan'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
+                class="w-full opacity-80 drop-shadow-[0_-6px_14px_rgba(32,10,10,0.42)] bunga-penutup-ayun-balik">
+        </span>
+    </div>
+    <div data-gsap="naik" data-gsap-delay="0.06" class="pointer-events-none absolute -bottom-2 inset-x-0 w-full z-20">
+        <img src="{{ $asetSunda['bungaDepan'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
+            class="w-full opacity-95 drop-shadow-[0_-8px_18px_rgba(32,10,10,0.45)] bunga-penutup-ayun">
+    </div>
 </section>
 
 @include('komponen-undangan.footer-tema', [

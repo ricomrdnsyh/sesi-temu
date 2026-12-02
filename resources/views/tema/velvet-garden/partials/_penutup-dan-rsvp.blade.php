@@ -50,16 +50,7 @@
                 @endforeach
 
                 @if ($alamatKado !== '')
-                    <div x-data="{ alamatTersalin: false }" class="rounded-2xl bg-[#132623]/5 border border-[#C8A464]/50 p-4 text-center space-y-2">
-                        <p class="text-[10px] font-bold uppercase tracking-[0.28em] text-[#7D6027]">Alamat Kirim Kado</p>
-                        <p class="text-xs text-[#1F3431]/85 leading-relaxed">{{ $alamatKado }}</p>
-                        <button type="button"
-                            @click="navigator.clipboard?.writeText(@js($alamatKado)); alamatTersalin = true; setTimeout(() => alamatTersalin = false, 2200)"
-                            class="garden-tombol-sage inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-[11px] font-semibold transition cursor-pointer">
-                            <span x-show="!alamatTersalin">Salin Alamat</span>
-                            <span x-show="alamatTersalin" x-cloak>Alamat Tersalin!</span>
-                        </button>
-                    </div>
+                    @include('komponen-undangan.kartu-alamat-kado', ['varian' => 'velvet-garden'])
                 @endif
             </div>
         </div>

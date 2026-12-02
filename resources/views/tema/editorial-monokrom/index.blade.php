@@ -41,10 +41,10 @@
             transform: scale(1);
             filter: contrast(1) brightness(1);
             transition:
-                clip-path 1.02s cubic-bezier(0.77, 0, 0.175, 1),
-                transform 1.12s cubic-bezier(0.77, 0, 0.175, 1),
-                filter 0.72s ease,
-                opacity 0.26s ease 0.82s;
+                clip-path 2.15s cubic-bezier(0.55, 0, 0.28, 1),
+                transform 2.25s cubic-bezier(0.55, 0, 0.28, 1),
+                filter 1.15s ease,
+                opacity 0.38s ease 1.72s;
             will-change: clip-path, transform, opacity;
         }
 

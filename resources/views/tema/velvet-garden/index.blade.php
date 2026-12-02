@@ -71,7 +71,7 @@
             transform: translate3d(0, 0, 0);
             visibility: visible;
             transition:
-                transform 0.9s cubic-bezier(0.32, 0.72, 0, 1),
+                transform 2.35s cubic-bezier(0.42, 0, 0.22, 1),
                 visibility 0s linear 0s;
             will-change: transform;
             backface-visibility: hidden;
@@ -84,8 +84,8 @@
             transform: translate3d(0, -105%, 0);
             visibility: hidden;
             transition:
-                transform 0.9s cubic-bezier(0.32, 0.72, 0, 1),
-                visibility 0s linear 0.92s;
+                transform 2.35s cubic-bezier(0.42, 0, 0.22, 1),
+                visibility 0s linear 2.38s;
         }
 
         .velvet-hero-layar-penuh {

@@ -1,32 +1,17 @@
 <script>
     window.__SESITEMU_LIVE_PREVIEW__ = @js($livePreviewState ?? null);
-    window.__SESITEMU_BUKA_LANGSUNG_RSVP__ = @js(
-        empty($modeDemo) && (
-            session()->has('sukses_ucapan')
-            || $errors->hasAny(['nama_tamu', 'status_kehadiran', 'jumlah_tamu', 'ucapan_doa'])
-        )
-    );
-    window.__SESITEMU_UCAPAN_AWAL_IDS__ = @js(
-        empty($modeDemo) && isset($undangan) && $undangan->relationLoaded('bukuTamu')
-            ? $undangan->bukuTamu->pluck('id')->map(static fn ($id): int => (int) $id)->values()->all()
-            : []
-    );
-    window.__SESITEMU_PRATINJAU_NON_SIMPAN__ = @js(
-        empty($modeDemo) && (
-            ! empty($modePratinjauIframe)
-            || ! empty($livePreviewState)
-            || request()->boolean('embed')
-            || request()->has('_preview')
-        )
-    );
+    window.__SESITEMU_BUKA_LANGSUNG_RSVP__ = @js(empty($modeDemo) && (session()->has('sukses_ucapan') || $errors->hasAny(['nama_tamu', 'status_kehadiran', 'jumlah_tamu', 'ucapan_doa'])));
+    window.__SESITEMU_UCAPAN_AWAL_IDS__ = @js(empty($modeDemo) && isset($undangan) && $undangan->relationLoaded('bukuTamu') ? $undangan->bukuTamu->pluck('id')->map(static fn($id): int => (int) $id)->values()->all() : []);
+    window.__SESITEMU_PRATINJAU_NON_SIMPAN__ = @js(empty($modeDemo) && (!empty($modePratinjauIframe) || !empty($livePreviewState) || request()->boolean('embed') || request()->has('_preview')));
 
     (function lindungiFormRsvpPratinjau() {
         const cekModePratinjau = () => {
             if (window.__SESITEMU_PRATINJAU_NON_SIMPAN__) return true;
             try {
                 const params = new URLSearchParams(window.location.search);
-                return (params.get('embed') === '1' || params.has('_preview') || Boolean(window.__SESITEMU_LIVE_PREVIEW__))
-                    && !window.location.pathname.startsWith('/demo/');
+                return (params.get('embed') === '1' || params.has('_preview') || Boolean(window
+                        .__SESITEMU_LIVE_PREVIEW__)) &&
+                    !window.location.pathname.startsWith('/demo/');
             } catch {
                 return Boolean(window.__SESITEMU_LIVE_PREVIEW__);
             }
@@ -37,8 +22,9 @@
         }
 
         const adalahFormRsvp = (form) => Boolean(
-            form instanceof HTMLFormElement
-            && (form.dataset.pratinjauRsvp === '1' || String(form.getAttribute('action') || '').includes('/buku-tamu'))
+            form instanceof HTMLFormElement &&
+            (form.dataset.pratinjauRsvp === '1' || String(form.getAttribute('action') || '').includes(
+                '/buku-tamu'))
         );
 
         const tampilkanInfoPratinjau = (form) => {
@@ -47,7 +33,8 @@
                 info = document.createElement('p');
                 info.setAttribute('data-info-pratinjau-rsvp', '1');
                 info.setAttribute('role', 'status');
-                info.className = 'mt-2.5 rounded-lg border border-current/20 bg-current/[0.06] px-3 py-2 text-center text-[11px] font-medium opacity-85';
+                info.className =
+                    'mt-2.5 rounded-lg border border-current/20 bg-current/[0.06] px-3 py-2 text-center text-[11px] font-medium opacity-85';
                 form.appendChild(info);
             }
             info.textContent = 'Mode pratinjau — konfirmasi & ucapan tidak disimpan.';
@@ -62,9 +49,9 @@
         };
 
         document.addEventListener('click', (event) => {
-            const tombol = event.target instanceof Element
-                ? event.target.closest('button[type="submit"], button:not([type]), input[type="submit"]')
-                : null;
+            const tombol = event.target instanceof Element ?
+                event.target.closest('button[type="submit"], button:not([type]), input[type="submit"]') :
+                null;
             const form = tombol?.closest('form');
             if (!adalahFormRsvp(form)) {
                 return;
@@ -91,6 +78,78 @@
         }
     })();
 
+    window.slideshowGaleri = function slideshowGaleri(opsi, jedaMs = 5400) {
+        const total = typeof opsi === 'object' && opsi !== null ? Number(opsi.jumlah) : Number(opsi);
+        return {
+            slideAktif: 0,
+            slideSebelumnya: -1,
+            siapGerak: false,
+            jumlah: total || 0,
+            timerSlide: null,
+            timerBersih: null,
+            init() {
+                this.$el.querySelectorAll('img').forEach((img) => {
+                    if (typeof img.decode === 'function') {
+                        img.decode().catch(() => {});
+                    }
+                });
+                this.$nextTick(() => {
+                    requestAnimationFrame(() => {
+                        this.siapGerak = true;
+                    });
+                });
+                if (this.jumlah > 1) {
+                    this.mulaiTimer();
+                }
+            },
+            mulaiTimer() {
+                if (this.timerSlide) {
+                    clearInterval(this.timerSlide);
+                }
+                this.timerSlide = setInterval(() => {
+                    this.pilihSlide(this.slideAktif + 1, false);
+                }, jedaMs);
+            },
+            pilihSlide(idx, resetTimer = true) {
+                if (this.jumlah <= 1) {
+                    return;
+                }
+                const target = ((idx % this.jumlah) + this.jumlah) % this.jumlah;
+                if (target === this.slideAktif) {
+                    return;
+                }
+                if (this.timerBersih) {
+                    clearTimeout(this.timerBersih);
+                }
+                this.slideSebelumnya = this.slideAktif;
+                this.slideAktif = target;
+                this.timerBersih = setTimeout(() => {
+                    this.slideSebelumnya = -1;
+                }, 2050);
+                if (resetTimer) {
+                    this.mulaiTimer();
+                }
+            },
+            kelasSlide(idx) {
+                if (idx === this.slideAktif) {
+                    return this.siapGerak ? 'is-aktif' : 'is-aktif-awal';
+                }
+                if (idx === this.slideSebelumnya) {
+                    return 'is-sebelum';
+                }
+                return 'is-diam';
+            },
+            destroy() {
+                if (this.timerSlide) {
+                    clearInterval(this.timerSlide);
+                }
+                if (this.timerBersih) {
+                    clearTimeout(this.timerBersih);
+                }
+            },
+        };
+    };
+
     function temaUndangan() {
         const livePreviewState = window.__SESITEMU_LIVE_PREVIEW__ || null;
         return {
@@ -114,6 +173,7 @@
             timerCinema25d: null,
             timerAutoScrollHero: null,
             timerWatchdogHero: null,
+            timerMulaiVideoHero: null,
             autoScrollAktif: false,
             autoScrollPanelTerbuka: false,
             autoScrollToast: false,
@@ -172,6 +232,7 @@
                 });
                 perbaruiScroll();
 
+                // Jeda auto-scroll secara sopan bila tamu menggulir manual (wheel/sentuh)
                 const jedaKarenaInteraksi = () => {
                     if (this.autoScrollAktif) {
                         this.hentikanAutoScroll(true);
@@ -185,6 +246,7 @@
                 });
                 window.addEventListener('sesitemu:lompat-seksi', jedaKarenaInteraksi);
 
+                // Jeda audio & auto-scroll otomatis saat pindah tab
                 document.addEventListener('visibilitychange', () => {
                     if (document.hidden) {
                         if (this.autoScrollAktif) {
@@ -197,11 +259,13 @@
                         if (this.$refs.heroVideo && !this.$refs.heroVideo.paused) {
                             this.$refs.heroVideo.pause();
                         }
-                    } else if (this.$refs.pemutarAudio && this.musikJedaKarenaTabHidden && !this.musikDijedaManual && this.undanganTerbuka) {
+                    } else if (this.$refs.pemutarAudio && this.musikJedaKarenaTabHidden && !this
+                        .musikDijedaManual && this.undanganTerbuka) {
                         this.musikJedaKarenaTabHidden = false;
                         this.$refs.pemutarAudio.play().catch(() => {});
                     }
-                    if (!document.hidden && this.$refs.heroVideo && this.undanganTerbuka && this.videoHeroSedangIntro && !this.videoHeroSelesai) {
+                    if (!document.hidden && this.$refs.heroVideo && this.undanganTerbuka && this
+                        .videoHeroSedangIntro && !this.videoHeroSelesai) {
                         this.$refs.heroVideo.play().catch(() => {});
                     }
                 });
@@ -225,39 +289,53 @@
                         const terapkanPosisiLive = () => {
                             let targetEl = null;
                             if (livePreviewState.fokusBagian === 'ayat') {
-                                targetEl = document.querySelector('[data-section-pembuka], [data-layout-ayat]')
-                                    || document.querySelector('[data-layout-mempelai]')?.previousElementSibling;
+                                targetEl = document.querySelector('[data-section-pembuka], [data-layout-ayat]') ||
+                                    document.querySelector('[data-layout-mempelai]')?.previousElementSibling;
                             } else if (livePreviewState.fokusBagian === 'mempelai') {
                                 targetEl = document.querySelector('[data-layout-mempelai]');
                             } else if (livePreviewState.fokusBagian === 'hitung_mundur') {
                                 targetEl = document.querySelector('[data-layout-countdown], [data-layout-acara]');
                             } else if (livePreviewState.fokusBagian === 'acara') {
                                 targetEl = document.querySelector('[data-layout-acara], [data-layout-countdown]');
-                            } else if (livePreviewState.fokusBagian === 'dress_code' || livePreviewState.fokusBagian === 'live_streaming') {
+                            } else if (livePreviewState.fokusBagian === 'dress_code' || livePreviewState
+                                .fokusBagian === 'live_streaming') {
                                 const acaraEl = document.querySelector('[data-layout-acara]');
-                                targetEl = document.querySelector('[data-section-dress-code], [data-layout-dress-code]') || acaraEl?.nextElementSibling || acaraEl;
+                                targetEl = document.querySelector(
+                                        '[data-section-dress-code], [data-layout-dress-code]') || acaraEl
+                                    ?.nextElementSibling || acaraEl;
                             } else if (livePreviewState.fokusBagian === 'cerita') {
                                 targetEl = document.querySelector('[data-layout-cerita]');
                             } else if (livePreviewState.fokusBagian === 'galeri') {
                                 targetEl = document.querySelector('[data-layout-galeri]');
                             } else if (livePreviewState.fokusBagian === 'amplop') {
                                 const rsvpEl = document.querySelector('#buku-tamu');
-                                targetEl = document.querySelector('[data-layout-amplop]') || rsvpEl?.previousElementSibling || rsvpEl;
+                                targetEl = document.querySelector('[data-layout-amplop]') || rsvpEl
+                                    ?.previousElementSibling || rsvpEl;
                             } else if (livePreviewState.fokusBagian === 'buku_tamu') {
                                 targetEl = document.querySelector('#buku-tamu, [data-layout-penutup]');
                             } else if (livePreviewState.fokusBagian === 'doa_pengantin') {
-                                targetEl = document.querySelector('[data-section-doa-pengantin], #buku-tamu, [data-layout-penutup]');
+                                targetEl = document.querySelector(
+                                    '[data-section-doa-pengantin], #buku-tamu, [data-layout-penutup]');
                             } else if (livePreviewState.fokusBagian === 'turut_mengundang') {
-                                targetEl = document.querySelector('[data-section-turut-mengundang], [data-section-doa-pengantin], [data-layout-penutup]');
+                                targetEl = document.querySelector(
+                                    '[data-section-turut-mengundang], [data-section-doa-pengantin], [data-layout-penutup]'
+                                );
                             } else if (livePreviewState.fokusBagian === 'penutup') {
                                 targetEl = document.querySelector('[data-layout-penutup], #buku-tamu');
                             }
 
                             if (targetEl) {
-                                const top = Math.max(0, Math.round(targetEl.getBoundingClientRect().top + window.scrollY - 12));
-                                window.scrollTo({ top, behavior: 'auto' });
+                                const top = Math.max(0, Math.round(targetEl.getBoundingClientRect().top + window
+                                    .scrollY - 12));
+                                window.scrollTo({
+                                    top,
+                                    behavior: 'auto'
+                                });
                             } else if (livePreviewState.scrollY > 0) {
-                                window.scrollTo({ top: livePreviewState.scrollY, behavior: 'auto' });
+                                window.scrollTo({
+                                    top: livePreviewState.scrollY,
+                                    behavior: 'auto'
+                                });
                             }
                         };
                         window.requestAnimationFrame(() => window.requestAnimationFrame(terapkanPosisiLive));
@@ -278,7 +356,10 @@
                             }
                             const targetRsvp = document.getElementById('buku-tamu');
                             if (targetRsvp) {
-                                targetRsvp.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                                targetRsvp.scrollIntoView({
+                                    behavior: 'smooth',
+                                    block: 'start'
+                                });
                             }
                         });
                     });
@@ -301,6 +382,7 @@
                     return;
                 }
 
+                // Hanya panel samping desktop yang memakai paralaks kursor (--px/--py); hindari mutasi variabel CSS di <main> agar hover tombol tetap instan
                 document.querySelectorAll('aside[data-panggung-3d]').forEach((panggung) => {
                     let rafMove = null;
                     let rectTersimpan = null;
@@ -309,7 +391,9 @@
 
                     panggung.addEventListener('pointerenter', () => {
                         rectTersimpan = panggung.getBoundingClientRect();
-                    }, { passive: true });
+                    }, {
+                        passive: true
+                    });
 
                     panggung.addEventListener('pointermove', (acara) => {
                         if (acara.pointerType === 'touch') {
@@ -364,6 +448,7 @@
                     return;
                 }
 
+                // Dual-observer histeresis: muncul halus dari bawah/atas, reset otomatis hanya saat 100% keluar layar
                 const observerMasuk = new IntersectionObserver((entries) => {
                     entries.forEach((entry) => {
                         if (entry.isIntersecting) {
@@ -400,9 +485,12 @@
                 const selektor =
                     '.fx-rise:not([data-gsap]), .fx-rise-down:not([data-gsap]), .fx-scale-in:not([data-gsap]), .fx-scale-out:not([data-gsap]), .fx-slide-left:not([data-gsap]), .fx-slide-right:not([data-gsap]), .fx-flip-in:not([data-gsap])';
 
+                // Pastikan seluruh bagian tema (termasuk Amplop, Turut Mengundang, Buku Tamu & RSVP) ikut memiliki animasi scroll
                 if (!document.querySelector('main[data-sinema-gsap]')) {
-                    document.querySelectorAll('main[data-panggung-3d] > section:not([data-diorama-3d])').forEach((seksi) => {
-                        if (!seksi.matches(selektor) && !seksi.querySelector(selektor) && !seksi.querySelector('.masuk-3d')) {
+                    document.querySelectorAll('main[data-panggung-3d] > section:not([data-diorama-3d])').forEach((
+                        seksi) => {
+                        if (!seksi.matches(selektor) && !seksi.querySelector(selektor) && !seksi.querySelector(
+                                '.masuk-3d')) {
                             const wadahUtama = seksi.querySelector(':scope > div, :scope > article');
                             (wadahUtama || seksi).classList.add('fx-rise');
                         }
@@ -435,6 +523,7 @@
                     petaSelesai.set(el, idSelesai);
                 };
 
+                // Observer A: picu animasi masuk saat elemen muncul baik dari scroll bawah maupun kembali scroll atas
                 const observerMasuk = new IntersectionObserver((entries) => {
                     entries.forEach((entry) => {
                         if (!entry.isIntersecting) {
@@ -461,6 +550,7 @@
                     rootMargin: '-28px 0px -28px 0px'
                 });
 
+                // Observer B: reset diam-diam hanya ketika elemen benar-benar 100% keluar viewport (+24px buffer anti-kedip)
                 const observerReset = new IntersectionObserver((entries) => {
                     entries.forEach((entry) => {
                         if (entry.isIntersecting) {
@@ -496,7 +586,8 @@
                     return;
                 }
                 const kurangiGerak = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-                const modeEmbed = new URLSearchParams(window.location.search).get('embed') === '1' || Boolean(window.__SESITEMU_LIVE_PREVIEW__);
+                const modeEmbed = new URLSearchParams(window.location.search).get('embed') === '1' || Boolean(window
+                    .__SESITEMU_LIVE_PREVIEW__);
                 const mulaiDetik = Math.max(0, Number.parseFloat(vid.dataset.startAt || '0') || 0);
                 this.videoHeroMulaiDetik = mulaiDetik;
                 this.teksHeroTampil = kurangiGerak || modeEmbed;
@@ -504,7 +595,8 @@
                 if (kurangiGerak || modeEmbed) {
                     const lompatAkhir = () => {
                         try {
-                            const titikAkhir = Number.parseFloat(vid.dataset.settledAt || '') || Math.max(0, (vid.duration || 16) - 0.5);
+                            const titikAkhir = Number.parseFloat(vid.dataset.settledAt || '') || Math.max(0, (vid
+                                .duration || 16) - 0.5);
                             vid.currentTime = Math.min(titikAkhir, Math.max(0, (vid.duration || 24) - 0.4));
                             vid.pause();
                         } catch (e) {}
@@ -512,7 +604,9 @@
                     if (vid.readyState >= 1) {
                         lompatAkhir();
                     } else {
-                        vid.addEventListener('loadedmetadata', lompatAkhir, { once: true });
+                        vid.addEventListener('loadedmetadata', lompatAkhir, {
+                            once: true
+                        });
                     }
                     return;
                 }
@@ -525,7 +619,8 @@
 
                 let sudahDipanaskan = false;
                 const panaskanDecoder = () => {
-                    if (sudahDipanaskan || this.undanganTerbuka || this.videoHeroSedangIntro || this.videoHeroGagal) {
+                    if (sudahDipanaskan || this.undanganTerbuka || this.videoHeroSedangIntro || this
+                        .videoHeroGagal) {
                         return;
                     }
                     sudahDipanaskan = true;
@@ -535,24 +630,31 @@
                             return;
                         }
                         try {
+                            // Pemanasan 1-frame decoder GPU saat masih di balik sampul agar langsung jalan tanpa jeda ketika diklik
                             const janjiWarm = vid.play();
                             if (janjiWarm && typeof janjiWarm.then === 'function') {
                                 janjiWarm.then(() => {
                                     if (this.undanganTerbuka || this.videoHeroSedangIntro) {
                                         return;
                                     }
+                                    let sudahDijedaWarm = false;
                                     const jedaSetelahFrame = () => {
-                                        if (this.undanganTerbuka || this.videoHeroSedangIntro) {
+                                        if (sudahDijedaWarm) {
+                                            return;
+                                        }
+                                        sudahDijedaWarm = true;
+                                        if (this.undanganTerbuka && !this.timerMulaiVideoHero) {
                                             return;
                                         }
                                         vid.pause();
-                                        if (vid.currentTime > mulaiDetik + 0.06) {
+                                        if (Math.abs((vid.currentTime || 0) - mulaiDetik) > 0.06) {
                                             try {
                                                 vid.currentTime = mulaiDetik;
                                             } catch (e) {}
                                         }
                                         this.videoHeroSiap = true;
                                     };
+                                    window.setTimeout(jedaSetelahFrame, 75);
                                     if (typeof vid.requestVideoFrameCallback === 'function') {
                                         vid.requestVideoFrameCallback(jedaSetelahFrame);
                                     } else {
@@ -571,7 +673,9 @@
 
                     if (mulaiDetik > 0 && Math.abs((vid.currentTime || 0) - mulaiDetik) > 0.08) {
                         try {
-                            vid.addEventListener('seeked', kunciFrameAwal, { once: true });
+                            vid.addEventListener('seeked', kunciFrameAwal, {
+                                once: true
+                            });
                             vid.currentTime = Math.min(mulaiDetik, Math.max(0, (vid.duration || 20) - 1));
                         } catch (e) {
                             kunciFrameAwal();
@@ -584,8 +688,12 @@
                 if (vid.readyState >= 2) {
                     panaskanDecoder();
                 } else {
-                    vid.addEventListener('loadeddata', panaskanDecoder, { once: true });
-                    vid.addEventListener('canplay', panaskanDecoder, { once: true });
+                    vid.addEventListener('loadeddata', panaskanDecoder, {
+                        once: true
+                    });
+                    vid.addEventListener('canplay', panaskanDecoder, {
+                        once: true
+                    });
                     if (vid.readyState === 0 && vid.networkState === 0) {
                         try {
                             vid.load();
@@ -597,8 +705,10 @@
                 this.undanganTerbuka = true;
                 this.autoScrollJedaManual = false;
 
+                // Prioritas utama: putar video motion hero serentak di frame klik agar menyatu mulus dengan animasi sampul naik
                 const kurangiGerak = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-                const modeEmbed = new URLSearchParams(window.location.search).get('embed') === '1' || Boolean(window.__SESITEMU_LIVE_PREVIEW__);
+                const modeEmbed = new URLSearchParams(window.location.search).get('embed') === '1' || Boolean(window
+                    .__SESITEMU_LIVE_PREVIEW__);
 
                 if (this.$refs.heroVideo && !this.videoHeroGagal) {
                     const vid = this.$refs.heroVideo;
@@ -608,7 +718,8 @@
                         this.teksHeroTampil = true;
                         this.videoHeroSedangIntro = false;
                         try {
-                            const titikAkhir = Number.parseFloat(vid.dataset.settledAt || '') || Math.max(0, (vid.duration || 16) - 0.5);
+                            const titikAkhir = Number.parseFloat(vid.dataset.settledAt || '') || Math.max(0, (vid
+                                .duration || 16) - 0.5);
                             vid.currentTime = Math.min(titikAkhir, Math.max(0, (vid.duration || 24) - 0.4));
                             vid.pause();
                         } catch (e) {}
@@ -616,13 +727,17 @@
                         this.teksHeroTampil = false;
                         this.videoHeroSedangIntro = true;
                         vid.muted = true;
-                        const lajuPutar = Math.max(0.5, Math.min(2, Number.parseFloat(vid.dataset.playbackRate || '1') || 1));
+                        const lajuPutar = Math.max(0.5, Math.min(2, Number.parseFloat(vid.dataset.playbackRate ||
+                            '1') || 1));
                         vid.defaultPlaybackRate = lajuPutar;
                         vid.playbackRate = lajuPutar;
 
-                        const mulaiDetik = this.videoHeroMulaiDetik || Number.parseFloat(vid.dataset.startAt || '0') || 0;
-                        const sudahDiTitikAwal = vid.currentTime >= Math.max(0, mulaiDetik - 0.05) && vid.currentTime <= mulaiDetik + 0.12;
+                        const mulaiDetik = this.videoHeroMulaiDetik || Number.parseFloat(vid.dataset.startAt || '0') ||
+                            0;
+                        const sudahDiTitikAwal = vid.currentTime >= Math.max(0, mulaiDetik - 0.05) && vid.currentTime <=
+                            mulaiDetik + 0.12;
 
+                        // Hindari seek ulang jika sudah pre-warmed agar decoder tidak flush / terjeda
                         if (!sudahDiTitikAwal && !vid.seeking) {
                             if (vid.readyState >= 1) {
                                 try {
@@ -630,43 +745,90 @@
                                 } catch (e) {}
                             } else if (mulaiDetik > 0) {
                                 vid.addEventListener('loadedmetadata', () => {
-                                    if (this.undanganTerbuka && this.videoHeroSedangIntro && !this.videoHeroSelesai && vid.currentTime < mulaiDetik) {
+                                    if (this.undanganTerbuka && this.videoHeroSedangIntro && !this
+                                        .videoHeroSelesai && vid.currentTime < mulaiDetik) {
                                         try {
-                                            vid.currentTime = Math.min(mulaiDetik, Math.max(0, (vid.duration || 20) - 1));
+                                            vid.currentTime = Math.min(mulaiDetik, Math.max(0, (vid.duration ||
+                                                20) - 1));
                                         } catch (e) {}
                                     }
-                                }, { once: true });
+                                }, {
+                                    once: true
+                                });
                             }
                         }
 
-                        const janjiPutar = vid.play();
-                        if (janjiPutar && typeof janjiPutar.catch === 'function') {
-                            janjiPutar.catch((err) => {
-                                if (err && err.name === 'AbortError' && this.undanganTerbuka && !this.videoHeroGagal) {
-                                    window.requestAnimationFrame(() => {
-                                        if (this.undanganTerbuka && !this.videoHeroGagal && vid.paused) {
-                                            vid.play().catch(() => {
-                                                this.videoHeroGagal = true;
-                                                this.teksHeroTampil = true;
-                                                this.videoHeroSedangIntro = false;
-                                                this.jadwalkanAutoScrollSetelahVideo(3800);
-                                            });
-                                        }
-                                    });
-                                    return;
-                                }
-                                this.videoHeroGagal = true;
-                                this.teksHeroTampil = true;
-                                this.videoHeroSedangIntro = false;
-                                this.jadwalkanAutoScrollSetelahVideo(3800);
-                            });
+                        if (!vid.paused) {
+                            try {
+                                vid.pause();
+                            } catch (e) {}
+                        }
+
+                        if (this.timerMulaiVideoHero) {
+                            window.clearTimeout(this.timerMulaiVideoHero);
+                            this.timerMulaiVideoHero = null;
+                        }
+
+                        const adaTiraiNaik = Boolean(document.querySelector('.tirai-gulir-atas'));
+                        const targetGerakMs = adaTiraiNaik ? 1320 : 950;
+                        const leadVideoMs = Math.max(0, Number.parseInt(vid.dataset.motionLead || '250', 10) || 0);
+                        const jedaMulaiVideo = Math.max(0, targetGerakMs - leadVideoMs);
+
+                        const jalankanPutarHero = () => {
+                            if (!this.undanganTerbuka || this.videoHeroGagal) {
+                                return;
+                            }
+                            if (vid.seeking) {
+                                vid.addEventListener('seeked', () => {
+                                    if (this.undanganTerbuka && !this.videoHeroGagal && vid.paused) {
+                                        vid.play().catch(() => {});
+                                    }
+                                }, {
+                                    once: true
+                                });
+                                return;
+                            }
+                            const janjiPutar = vid.play();
+                            if (janjiPutar && typeof janjiPutar.catch === 'function') {
+                                janjiPutar.catch((err) => {
+                                    if (err && err.name === 'AbortError' && this.undanganTerbuka && !this
+                                        .videoHeroGagal) {
+                                        window.requestAnimationFrame(() => {
+                                            if (this.undanganTerbuka && !this.videoHeroGagal && vid
+                                                .paused) {
+                                                vid.play().catch(() => {
+                                                    this.videoHeroGagal = true;
+                                                    this.teksHeroTampil = true;
+                                                    this.videoHeroSedangIntro = false;
+                                                    this.jadwalkanAutoScrollSetelahVideo(3800);
+                                                });
+                                            }
+                                        });
+                                        return;
+                                    }
+                                    this.videoHeroGagal = true;
+                                    this.teksHeroTampil = true;
+                                    this.videoHeroSedangIntro = false;
+                                    this.jadwalkanAutoScrollSetelahVideo(3800);
+                                });
+                            }
+                        };
+
+                        if (jedaMulaiVideo <= 0) {
+                            jalankanPutarHero();
+                        } else {
+                            this.timerMulaiVideoHero = window.setTimeout(() => {
+                                this.timerMulaiVideoHero = null;
+                                jalankanPutarHero();
+                            }, jedaMulaiVideo);
                         }
 
                         if (this.timerWatchdogHero) {
                             window.clearTimeout(this.timerWatchdogHero);
                         }
                         const ambangReveal = Number.parseFloat(vid.dataset.revealAt || '13.15');
-                        const durasiWatchdog = Math.max(8000, Math.round((((ambangReveal - mulaiDetik) / lajuPutar) + 2.4) * 1000));
+                        const durasiWatchdog = Math.max(9500, jedaMulaiVideo + Math.round((((ambangReveal - mulaiDetik) / lajuPutar) +
+                            2.4) * 1000));
                         this.timerWatchdogHero = window.setTimeout(() => {
                             if (!this.teksHeroTampil) {
                                 this.teksHeroTampil = true;
@@ -687,10 +849,10 @@
                         }
                         this.timerCinema25d = window.setTimeout(() => {
                             this.cinema25dSelesai = true;
-                        }, durasiIntro25d);
+                        }, durasiIntro25d + 1400);
                     }
 
-                    this.jadwalkanAutoScrollSetelahVideo(jedaAutoScroll);
+                    this.jadwalkanAutoScrollSetelahVideo(jedaAutoScroll + 1400);
                 }
 
                 if (!modeEmbed && this.$refs.pemutarAudio) {
@@ -730,11 +892,13 @@
                             if (this.undanganTerbuka && audio.paused && !this.musikDijedaManual) {
                                 putarDenganFade();
                             }
-                        }, { once: true });
+                        }, {
+                            once: true
+                        });
                     }
                 }
 
-                const jedaReveal = document.querySelector('.tirai-gulir-atas') ? 960 : 820;
+                const jedaReveal = document.querySelector('.tirai-gulir-atas') ? 2150 : 1750;
                 window.setTimeout(() => {
                     document.querySelectorAll('.masuk-3d').forEach((el) => {
                         const rect = el.getBoundingClientRect();
@@ -780,6 +944,10 @@
                 this.teksHeroTampil = true;
                 this.videoHeroSedangIntro = false;
                 this.videoHeroSelesai = true;
+                if (this.timerMulaiVideoHero) {
+                    window.clearTimeout(this.timerMulaiVideoHero);
+                    this.timerMulaiVideoHero = null;
+                }
                 if (this.timerWatchdogHero) {
                     window.clearTimeout(this.timerWatchdogHero);
                     this.timerWatchdogHero = null;
@@ -790,13 +958,18 @@
                 if (!vid) {
                     return;
                 }
+                if (this.timerMulaiVideoHero) {
+                    window.clearTimeout(this.timerMulaiVideoHero);
+                    this.timerMulaiVideoHero = null;
+                }
                 this.hentikanAutoScroll(true);
                 this.teksHeroTampil = false;
                 this.videoHeroSedangIntro = true;
                 this.videoHeroSelesai = false;
                 try {
                     const mulaiDetik = this.videoHeroMulaiDetik || Number.parseFloat(vid.dataset.startAt || '0') || 0;
-                    const lajuPutar = Math.max(0.5, Math.min(2, Number.parseFloat(vid.dataset.playbackRate || '1') || 1));
+                    const lajuPutar = Math.max(0.5, Math.min(2, Number.parseFloat(vid.dataset.playbackRate || '1') ||
+                        1));
                     vid.defaultPlaybackRate = lajuPutar;
                     vid.playbackRate = lajuPutar;
                     vid.currentTime = Math.min(mulaiDetik, Math.max(0, (vid.duration || 20) - 1));
@@ -833,7 +1006,8 @@
             },
             jadwalkanAutoScrollSetelahVideo(jedaMs = 3400) {
                 const kurangiGerak = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-                const modeEmbed = new URLSearchParams(window.location.search).get('embed') === '1' || Boolean(window.__SESITEMU_LIVE_PREVIEW__);
+                const modeEmbed = new URLSearchParams(window.location.search).get('embed') === '1' || Boolean(window
+                    .__SESITEMU_LIVE_PREVIEW__);
                 if (kurangiGerak || modeEmbed) {
                     return;
                 }
@@ -866,6 +1040,7 @@
                 document.documentElement.classList.add('mode-autoscroll');
                 this.tampilkanToastAutoScroll();
 
+                // Kecepatan dalam piksel per detik (bebas jitter di layar 60Hz, 120Hz, maupun 144Hz)
                 const kecepatanPxPerDetik = {
                     1: 38,
                     2: 68,
@@ -883,6 +1058,7 @@
                     const dt = Math.min(0.05, Math.max(0.001, (sekarang - this.autoScrollWaktuLalu) / 1000));
                     this.autoScrollWaktuLalu = sekarang;
 
+                    // Ease-in lembut 650ms agar awal gerakan terasa sinematik tanpa hentakan
                     const ramp = Math.min(1, (sekarang - this.autoScrollMulaiMs) / 650);
                     const faktorHalus = ramp * ramp * (3 - 2 * ramp);
 
@@ -1032,6 +1208,7 @@
                     jumlahKilau: opsi.jumlahKilau ?? 26,
                 };
 
+                // Pre-render 1 sprite pendar emas di memori sekali saja (hindari createRadialGradient 28x setiap frame)
                 const spriteKilau = document.createElement('canvas');
                 spriteKilau.width = 24;
                 spriteKilau.height = 24;
@@ -1058,11 +1235,11 @@
                 };
 
                 const cekAktif = () => {
-                    const aktif = !document.hidden
-                        && sedangIntersect
-                        && canvas.offsetParent !== null
-                        && canvas.clientWidth > 0
-                        && canvas.clientHeight > 0;
+                    const aktif = !document.hidden &&
+                        sedangIntersect &&
+                        canvas.offsetParent !== null &&
+                        canvas.clientWidth > 0 &&
+                        canvas.clientHeight > 0;
                     this.terlihat = aktif;
                     if (aktif) {
                         if (!this.rafId) {
@@ -1089,7 +1266,10 @@
                     cekAktif();
                 };
 
-                const kupuList = Array.from({ length: palet.jumlahKupu }, (_, idx) => ({
+                // Inisialisasi kupu-kupu emas yang terbang anggun melengkung dari bawah ke atas
+                const kupuList = Array.from({
+                    length: palet.jumlahKupu
+                }, (_, idx) => ({
                     fase: (idx / Math.max(1, palet.jumlahKupu)) * Math.PI * 2,
                     progres: (idx * 0.23) % 1,
                     kecepatan: 0.032 + (idx % 3) * 0.009,
@@ -1100,7 +1280,10 @@
                     arah: idx % 2 === 0 ? 1 : -1,
                 }));
 
-                const kelopakList = Array.from({ length: palet.jumlahKelopak }, (_, idx) => ({
+                // Kelopak melati melayang lembut di 3 lapis kedalaman
+                const kelopakList = Array.from({
+                    length: palet.jumlahKelopak
+                }, (_, idx) => ({
                     x: Math.random(),
                     y: Math.random(),
                     vx: (Math.random() - 0.35) * 0.016,
@@ -1114,7 +1297,10 @@
                     warna: palet.kelopak[idx % palet.kelopak.length],
                 }));
 
-                const kilauList = Array.from({ length: palet.jumlahKilau }, () => ({
+                // Partikel kilau emas naik perlahan
+                const kilauList = Array.from({
+                    length: palet.jumlahKilau
+                }, () => ({
                     x: Math.random(),
                     y: Math.random(),
                     vy: 0.008 + Math.random() * 0.016,
@@ -1123,10 +1309,28 @@
                     kecepatanKedip: 1.4 + Math.random() * 2.2,
                 }));
 
-                const burungList = [
-                    { progres: 0.12, y: 0.19, skala: 0.95, kec: 0.024, offset: 0 },
-                    { progres: 0.06, y: 0.22, skala: 0.72, kec: 0.024, offset: 1.2 },
-                    { progres: 0.02, y: 0.17, skala: 0.62, kec: 0.024, offset: 2.3 },
+                // Kawanan kecil burung di langit fajar
+                const burungList = [{
+                        progres: 0.12,
+                        y: 0.19,
+                        skala: 0.95,
+                        kec: 0.024,
+                        offset: 0
+                    },
+                    {
+                        progres: 0.06,
+                        y: 0.22,
+                        skala: 0.72,
+                        kec: 0.024,
+                        offset: 1.2
+                    },
+                    {
+                        progres: 0.02,
+                        y: 0.17,
+                        skala: 0.62,
+                        kec: 0.024,
+                        offset: 2.3
+                    },
                 ];
 
                 const gambar = (sekarang) => {
@@ -1141,6 +1345,7 @@
 
                     ctx.clearRect(0, 0, w, h);
 
+                    // 1. Burung melintas pelan di langit atas
                     ctx.strokeStyle = palet.burung;
                     ctx.lineCap = 'round';
                     for (let i = 0; i < burungList.length; i++) {
@@ -1154,10 +1359,12 @@
                         ctx.beginPath();
                         ctx.moveTo(bx - lebarSayap, by - kepak);
                         ctx.quadraticCurveTo(bx - lebarSayap * 0.45, by - 3.5 * b.skala, bx, by);
-                        ctx.quadraticCurveTo(bx + lebarSayap * 0.45, by - 3.5 * b.skala, bx + lebarSayap, by - kepak);
+                        ctx.quadraticCurveTo(bx + lebarSayap * 0.45, by - 3.5 * b.skala, bx + lebarSayap, by -
+                            kepak);
                         ctx.stroke();
                     }
 
+                    // 2. Kilau debu emas berpendar halus (drawImage sprite ter-cache, 0 alokasi per frame)
                     for (let i = 0; i < kilauList.length; i++) {
                         const k = kilauList[i];
                         k.y -= k.vy * dt;
@@ -1173,6 +1380,7 @@
                         ctx.drawImage(spriteKilau, kx - ukuran * 0.5, ky - ukuran * 0.5, ukuran, ukuran);
                     }
 
+                    // 3. Kelopak melati melayang
                     for (let i = 0; i < kelopakList.length; i++) {
                         const p = kelopakList[i];
                         p.y += p.vy * dt;
@@ -1195,6 +1403,7 @@
                         ctx.restore();
                     }
 
+                    // 4. Kupu-kupu emas mengepak anggun naik dari bunga depan ke sekeliling bingkai
                     for (let i = 0; i < kupuList.length; i++) {
                         const kp = kupuList[i];
                         kp.progres = (kp.progres + kp.kecepatan * dt) % 1;
@@ -1212,6 +1421,7 @@
                         ctx.rotate(sudutGerak * 0.45);
                         ctx.globalAlpha = Math.max(0, Math.min(0.92, fade * 0.9));
 
+                        // Sayap kiri & kanan dengan skala kepak perspektif
                         for (const sisi of [-1, 1]) {
                             ctx.save();
                             ctx.scale(sisi * kepak, 1);
@@ -1219,6 +1429,7 @@
                             ctx.strokeStyle = palet.kupuTepi;
                             ctx.lineWidth = 0.7;
 
+                            // Sayap atas
                             ctx.beginPath();
                             ctx.moveTo(0, 0);
                             ctx.bezierCurveTo(s * 0.75, -s * 1.15, s * 1.65, -s * 0.55, s * 1.15, s * 0.18);
@@ -1226,6 +1437,7 @@
                             ctx.fill();
                             ctx.stroke();
 
+                            // Sayap bawah
                             ctx.beginPath();
                             ctx.moveTo(0, s * 0.08);
                             ctx.bezierCurveTo(s * 0.9, s * 0.25, s * 1.05, s * 1.05, s * 0.35, s * 0.95);
@@ -1235,6 +1447,7 @@
                             ctx.restore();
                         }
 
+                        // Tubuh kupu-kupu mungil
                         ctx.fillStyle = palet.kupuTepi;
                         ctx.beginPath();
                         ctx.ellipse(0, s * 0.18, s * 0.12, s * 0.42, 0, 0, Math.PI * 2);
@@ -1254,7 +1467,9 @@
                     const io = new IntersectionObserver((entries) => {
                         sedangIntersect = entries.some((e) => e.isIntersecting);
                         cekAktif();
-                    }, { threshold: 0.05 });
+                    }, {
+                        threshold: 0.05
+                    });
                     io.observe(canvas);
                 }
 
@@ -1283,18 +1498,18 @@
             },
             kelasStatus(kode, gelap = false, defaultKelas = '') {
                 if (kode === 'tidak_hadir') {
-                    return gelap
-                        ? 'bg-red-500/20 text-red-300 border border-red-400/45'
-                        : 'bg-red-100 text-red-700 border border-red-200';
+                    return gelap ?
+                        'bg-red-500/20 text-red-300 border border-red-400/45' :
+                        'bg-red-100 text-red-700 border border-red-200';
                 }
                 if (kode === 'ragu') {
-                    return gelap
-                        ? 'bg-amber-400/20 text-amber-300 border border-amber-400/45'
-                        : 'bg-amber-100 text-amber-800 border border-amber-200';
+                    return gelap ?
+                        'bg-amber-400/20 text-amber-300 border border-amber-400/45' :
+                        'bg-amber-100 text-amber-800 border border-amber-200';
                 }
-                return defaultKelas || (gelap
-                    ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-400/40'
-                    : 'bg-emerald-100 text-emerald-800 border border-emerald-200');
+                return defaultKelas || (gelap ?
+                    'bg-emerald-500/20 text-emerald-300 border border-emerald-400/40' :
+                    'bg-emerald-100 text-emerald-800 border border-emerald-200');
             },
             async muatLebihBanyak() {
                 if (!this.urlEndpoint || !this.adaLebihBanyak || this.sedangMemuat) {
@@ -1316,9 +1531,8 @@
                     const data = await res.json();
                     const baru = Array.isArray(data.items) ? data.items : [];
                     if (baru.length > 0) {
-                        const idAwal = Array.isArray(window.__SESITEMU_UCAPAN_AWAL_IDS__)
-                            ? window.__SESITEMU_UCAPAN_AWAL_IDS__.map((id) => Number(id))
-                            : [];
+                        const idAwal = Array.isArray(window.__SESITEMU_UCAPAN_AWAL_IDS__) ?
+                            window.__SESITEMU_UCAPAN_AWAL_IDS__.map((id) => Number(id)) : [];
                         const sudahAda = new Set([
                             ...idAwal,
                             ...this.daftarTambahan.map((item) => Number(item.id)),
@@ -1364,29 +1578,29 @@
             },
             kelasStatus(kode, gelap = false, defaultKelas = '') {
                 if (kode === 'tidak_hadir') {
-                    return gelap
-                        ? 'bg-red-500/20 text-red-300 border border-red-400/45'
-                        : 'bg-red-100 text-red-700 border border-red-200';
+                    return gelap ?
+                        'bg-red-500/20 text-red-300 border border-red-400/45' :
+                        'bg-red-100 text-red-700 border border-red-200';
                 }
                 if (kode === 'ragu') {
-                    return gelap
-                        ? 'bg-amber-400/20 text-amber-300 border border-amber-400/45'
-                        : 'bg-amber-100 text-amber-800 border border-amber-200';
+                    return gelap ?
+                        'bg-amber-400/20 text-amber-300 border border-amber-400/45' :
+                        'bg-amber-100 text-amber-800 border border-amber-200';
                 }
-                return defaultKelas || (gelap
-                    ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-400/40'
-                    : 'bg-emerald-100 text-emerald-800 border border-emerald-200');
+                return defaultKelas || (gelap ?
+                    'bg-emerald-500/20 text-emerald-300 border border-emerald-400/40' :
+                    'bg-emerald-100 text-emerald-800 border border-emerald-200');
             },
             kirimUcapanDemo() {
                 const nama = String(this.namaTamu || '').trim();
                 const doa = String(this.ucapanDoa || '').trim();
-                const statusTerpilih = this.$refs.selectKehadiran
-                    ? String(this.$refs.selectKehadiran.value || 'hadir')
-                    : String(this.statusKehadiran || 'hadir');
+                const statusTerpilih = this.$refs.selectKehadiran ?
+                    String(this.$refs.selectKehadiran.value || 'hadir') :
+                    String(this.statusKehadiran || 'hadir');
                 this.statusKehadiran = statusTerpilih;
-                const jumlah = statusTerpilih === 'hadir'
-                    ? Math.max(1, Math.min(20, Number.parseInt(this.jumlahTamu, 10) || 1))
-                    : 0;
+                const jumlah = statusTerpilih === 'hadir' ?
+                    Math.max(1, Math.min(20, Number.parseInt(this.jumlahTamu, 10) || 1)) :
+                    0;
 
                 if (!nama || !doa) {
                     this.pesanGalat = 'Mohon isi nama tamu serta ucapan & doa terlebih dahulu.';

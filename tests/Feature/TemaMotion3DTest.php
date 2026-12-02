@@ -260,8 +260,8 @@ class TemaMotion3DTest extends TestCase
             ->assertSee('Buka Amplop Digital', false)
             ->assertSee('Doa Untuk Pengantin', false)
             ->assertSee('Turut Mengundang', false)
-            ->assertSee('akmal.hadiningrat', false)
-            ->assertSee('aisyah.kusumo', false);
+            ->assertSee('satria.hadiningrat', false)
+            ->assertSee('kinasih.kusumo', false);
 
         foreach ($asetWajib as $jalur) {
             $respon->assertSee($jalur, false);
@@ -271,8 +271,8 @@ class TemaMotion3DTest extends TestCase
         $this->get('/demo/adat-jawa?kanvas=1&tf=1')
             ->assertOk()
             ->assertSee('jawa-bingkai-masuk', false)
-            ->assertSee('Akmal', false)
-            ->assertSee('Aisyah', false)
+            ->assertSee('Satria', false)
+            ->assertSee('Kinasih', false)
             ->assertDontSee('mempelai-pria.webp', false)
             ->assertDontSee('mempelai-wanita.webp', false)
             ->assertDontSee('sampul-jawa.webp', false)

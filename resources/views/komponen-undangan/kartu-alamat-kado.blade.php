@@ -1,0 +1,287 @@
+@php
+    $varianKado = $varian ?? 'adat-jawa';
+
+    $paletKado = match ($varianKado) {
+        'sunda-heritage' => [
+            'kartu' => 'rounded-2xl border border-[#C59B43]/75 bg-gradient-to-br from-[#FFFDF9] via-[#FAF4E8] to-[#F3E5D0] shadow-[0_14px_30px_-12px_rgba(74,23,23,0.26)]',
+            'header' => 'bg-gradient-to-r from-[#602121] via-[#5A1E1E] to-[#4A1717] border-b border-[#C59B43]/75',
+            'ikonHeader' => 'rounded-full bg-[#C59B43]/20 border border-[#E7C87D]/55 text-[#F3E5AB]',
+            'judulHeader' => 'text-[#F3E5AB]',
+            'titikHeader' => 'bg-[#E7C87D]',
+            'watermark' => 'text-[#8E6620]/[0.08]',
+            'labelKecil' => 'text-[#8E6620]',
+            'namaPenerima' => 'font-serif text-[#5A1E1E]',
+            'badge' => 'rounded-full border border-[#C59B43]/60 bg-[#FFFBF4] text-[#8E6620]',
+            'garis' => 'border-[#C59B43]/70',
+            'ikonPin' => 'rounded-full bg-[#5A1E1E]/[0.08] border border-[#C59B43]/50 text-[#8E6620]',
+            'alamat' => 'text-[#4A2020]/90',
+            'tombol' => 'rounded-xl bg-[#5A1E1E] text-[#F3E5AB] border border-[#C59B43]/55 hover:bg-[#4A1717]',
+            'tombolSukses' => 'rounded-xl bg-emerald-700 text-white',
+            'judulTeks' => 'Alamat Pengiriman Kado',
+            'labelPenerima' => 'Penerima',
+            'badgeTeks' => 'Kado Fisik',
+            'salinTeks' => 'Salin Alamat',
+            'tersalinTeks' => 'Alamat Tersalin!',
+            'mono' => false,
+        ],
+        'islami-syari' => [
+            'kartu' => 'rounded-2xl border border-[#C5A059]/70 bg-gradient-to-br from-[#FFFFFF] via-[#F5FAF7] to-[#E8F3EC] shadow-[0_14px_30px_-12px_rgba(14,58,54,0.22)]',
+            'header' => 'bg-gradient-to-r from-[#16524C] via-[#0E3A36] to-[#0A2B28] border-b border-[#C5A059]/75',
+            'ikonHeader' => 'rounded-full bg-[#C5A059]/20 border border-[#E7CE93]/55 text-[#F3E5AB]',
+            'judulHeader' => 'text-[#F3E5AB]',
+            'titikHeader' => 'bg-[#E7CE93]',
+            'watermark' => 'text-[#16524C]/[0.07]',
+            'labelKecil' => 'text-[#9E7D40]',
+            'namaPenerima' => 'font-serif text-[#0E3A36]',
+            'badge' => 'rounded-full border border-[#C5A059]/60 bg-[#F7FBF8] text-[#16524C]',
+            'garis' => 'border-[#C5A059]/65',
+            'ikonPin' => 'rounded-full bg-[#0E3A36]/[0.08] border border-[#C5A059]/55 text-[#9E7D40]',
+            'alamat' => 'text-[#0E3A36]/88',
+            'tombol' => 'rounded-xl bg-[#0E3A36] text-[#F3E5AB] border border-[#C5A059]/60 hover:bg-[#0A2B28]',
+            'tombolSukses' => 'rounded-xl bg-emerald-700 text-white',
+            'judulTeks' => 'Alamat Pengiriman Kado',
+            'labelPenerima' => 'Penerima',
+            'badgeTeks' => 'Kado Fisik',
+            'salinTeks' => 'Salin Alamat',
+            'tersalinTeks' => 'Alamat Tersalin!',
+            'mono' => false,
+        ],
+        'islamic-heavenly' => [
+            'kartu' => 'rounded-2xl border border-[#D9B664]/45 bg-gradient-to-br from-[#102340] via-[#0B192E] to-[#07101E] shadow-[0_18px_36px_-12px_rgba(3,8,18,0.65)]',
+            'header' => 'bg-gradient-to-r from-[#163056] via-[#0F2340] to-[#163056] border-b border-[#D9B664]/45',
+            'ikonHeader' => 'rounded-full bg-[#D9B664]/18 border border-[#F3E5AB]/45 text-[#F3E5AB]',
+            'judulHeader' => 'text-[#F3E5AB]',
+            'titikHeader' => 'bg-[#D9B664]',
+            'watermark' => 'text-[#D9B664]/[0.08]',
+            'labelKecil' => 'text-[#D9B664]',
+            'namaPenerima' => 'font-serif text-[#F5F8FC]',
+            'badge' => 'rounded-full border border-[#D9B664]/45 bg-[#081220]/80 text-[#F3E5AB]',
+            'garis' => 'border-[#D9B664]/35',
+            'ikonPin' => 'rounded-full bg-[#D9B664]/15 border border-[#D9B664]/40 text-[#F3E5AB]',
+            'alamat' => 'text-[#E6EEF8]/88',
+            'tombol' => 'rounded-xl bg-gradient-to-r from-[#DFC078] via-[#C59B43] to-[#DFC078] text-[#091322] hover:brightness-105',
+            'tombolSukses' => 'rounded-xl bg-emerald-600 text-white',
+            'judulTeks' => 'Alamat Pengiriman Kado',
+            'labelPenerima' => 'Penerima',
+            'badgeTeks' => 'Kado Fisik',
+            'salinTeks' => 'Salin Alamat',
+            'tersalinTeks' => 'Alamat Tersalin!',
+            'mono' => false,
+        ],
+        'luxury-noir' => [
+            'kartu' => 'rounded-2xl border border-[#D4AF37]/45 bg-gradient-to-br from-[#1A1822] via-[#121118] to-[#09090D] shadow-[0_18px_38px_-12px_rgba(0,0,0,0.75)]',
+            'header' => 'bg-gradient-to-r from-[#23202D] via-[#17151F] to-[#23202D] border-b border-[#D4AF37]/45',
+            'ikonHeader' => 'rounded-full bg-[#D4AF37]/16 border border-[#F3E5AB]/45 text-[#F3E5AB]',
+            'judulHeader' => 'text-[#F3E5AB]',
+            'titikHeader' => 'bg-[#D4AF37]',
+            'watermark' => 'text-[#D4AF37]/[0.08]',
+            'labelKecil' => 'text-[#D4AF37]',
+            'namaPenerima' => 'font-serif text-[#F8F3EA]',
+            'badge' => 'rounded-full border border-[#D4AF37]/45 bg-black/55 text-[#F3E5AB]',
+            'garis' => 'border-[#D4AF37]/35',
+            'ikonPin' => 'rounded-full bg-[#D4AF37]/14 border border-[#D4AF37]/40 text-[#F3E5AB]',
+            'alamat' => 'text-[#F5EFE6]/88',
+            'tombol' => 'rounded-xl bg-gradient-to-r from-[#E6C775] via-[#C9A23F] to-[#E6C775] text-[#0B0B0F] hover:brightness-105',
+            'tombolSukses' => 'rounded-xl bg-emerald-600 text-white',
+            'judulTeks' => 'Alamat Pengiriman Kado',
+            'labelPenerima' => 'Penerima',
+            'badgeTeks' => 'Kado Fisik',
+            'salinTeks' => 'Salin Alamat',
+            'tersalinTeks' => 'Alamat Tersalin!',
+            'mono' => false,
+        ],
+        'royal-ivory' => [
+            'kartu' => 'rounded-2xl border border-[#9E7B4F]/60 bg-gradient-to-br from-[#FFFDF9] via-[#FAF4EA] to-[#F1E6D6] shadow-[0_14px_30px_-12px_rgba(88,67,43,0.24)]',
+            'header' => 'bg-gradient-to-r from-[#6E5538] via-[#58432B] to-[#6E5538] border-b border-[#C8A878]/70',
+            'ikonHeader' => 'rounded-full bg-[#E5CFA8]/18 border border-[#E5CFA8]/50 text-[#F5E8D3]',
+            'judulHeader' => 'text-[#F5E8D3]',
+            'titikHeader' => 'bg-[#DFC397]',
+            'watermark' => 'text-[#8C6D46]/[0.08]',
+            'labelKecil' => 'text-[#8C6D46]',
+            'namaPenerima' => 'font-serif text-[#3B2E25]',
+            'badge' => 'rounded-full border border-[#9E7B4F]/50 bg-[#FFFDF9] text-[#7B603F]',
+            'garis' => 'border-[#9E7B4F]/50',
+            'ikonPin' => 'rounded-full bg-[#58432B]/[0.08] border border-[#9E7B4F]/45 text-[#8C6D46]',
+            'alamat' => 'text-[#3B2E25]/88',
+            'tombol' => 'rounded-xl bg-[#58432B] text-[#FBF8F3] border border-[#C8A878]/50 hover:bg-[#463421]',
+            'tombolSukses' => 'rounded-xl bg-emerald-700 text-white',
+            'judulTeks' => 'Alamat Pengiriman Kado',
+            'labelPenerima' => 'Penerima',
+            'badgeTeks' => 'Kado Fisik',
+            'salinTeks' => 'Salin Alamat',
+            'tersalinTeks' => 'Alamat Tersalin!',
+            'mono' => false,
+        ],
+        'rustic-floral' => [
+            'kartu' => 'rounded-2xl border border-[#BFA15F]/65 bg-gradient-to-br from-[#FFFFFF] via-[#FAF6EE] to-[#F2E9DB] shadow-[0_14px_30px_-12px_rgba(47,64,55,0.22)]',
+            'header' => 'bg-gradient-to-r from-[#4B6358] via-[#3A4E45] to-[#2F4037] border-b border-[#BFA15F]/70',
+            'ikonHeader' => 'rounded-full bg-[#BFA15F]/22 border border-[#E6D2A2]/50 text-[#F5E8C8]',
+            'judulHeader' => 'text-[#F5E8C8]',
+            'titikHeader' => 'bg-[#DFC48A]',
+            'watermark' => 'text-[#4B6358]/[0.07]',
+            'labelKecil' => 'text-[#B86B4B]',
+            'namaPenerima' => 'font-serif text-[#2F4037]',
+            'badge' => 'rounded-full border border-[#BFA15F]/55 bg-[#FDFBF7] text-[#4B6358]',
+            'garis' => 'border-[#BFA15F]/60',
+            'ikonPin' => 'rounded-full bg-[#4B6358]/[0.09] border border-[#BFA15F]/50 text-[#B86B4B]',
+            'alamat' => 'text-[#1F2937]/88',
+            'tombol' => 'rounded-xl bg-[#4B6358] text-[#FDFBF7] border border-[#BFA15F]/50 hover:bg-[#3A4E45]',
+            'tombolSukses' => 'rounded-xl bg-emerald-700 text-white',
+            'judulTeks' => 'Alamat Pengiriman Kado',
+            'labelPenerima' => 'Penerima',
+            'badgeTeks' => 'Kado Fisik',
+            'salinTeks' => 'Salin Alamat',
+            'tersalinTeks' => 'Alamat Tersalin!',
+            'mono' => false,
+        ],
+        'velvet-garden' => [
+            'kartu' => 'rounded-2xl border border-[#C8A464]/70 bg-gradient-to-br from-[#FFFDF9] via-[#F4F8F6] to-[#E6EFEA] shadow-[0_14px_30px_-12px_rgba(19,38,35,0.26)]',
+            'header' => 'bg-gradient-to-r from-[#213B35] via-[#172D28] to-[#132623] border-b border-[#C8A464]/75',
+            'ikonHeader' => 'rounded-full bg-[#C8A464]/20 border border-[#F3DFA2]/50 text-[#F3DFA2]',
+            'judulHeader' => 'text-[#F3DFA2]',
+            'titikHeader' => 'bg-[#DFC285]',
+            'watermark' => 'text-[#1F3431]/[0.07]',
+            'labelKecil' => 'text-[#8D6F3A]',
+            'namaPenerima' => 'font-serif text-[#132623]',
+            'badge' => 'rounded-full border border-[#C8A464]/60 bg-[#FDFBF7] text-[#172D28]',
+            'garis' => 'border-[#C8A464]/60',
+            'ikonPin' => 'rounded-full bg-[#132623]/[0.08] border border-[#C8A464]/50 text-[#8D6F3A]',
+            'alamat' => 'text-[#1F3431]/88',
+            'tombol' => 'rounded-xl bg-[#132623] text-[#F3DFA2] border border-[#C8A464]/60 hover:bg-[#1E3735]',
+            'tombolSukses' => 'rounded-xl bg-emerald-700 text-white',
+            'judulTeks' => 'Alamat Pengiriman Kado',
+            'labelPenerima' => 'Penerima',
+            'badgeTeks' => 'Kado Fisik',
+            'salinTeks' => 'Salin Alamat',
+            'tersalinTeks' => 'Alamat Tersalin!',
+            'mono' => false,
+        ],
+        'editorial-monokrom' => [
+            'kartu' => 'border border-[#18181B] bg-[#FAF9F6] shadow-[0_14px_30px_-14px_rgba(24,24,27,0.22)]',
+            'header' => 'bg-[#18181B] border-b border-[#18181B]',
+            'ikonHeader' => 'border border-white/30 bg-white/10 text-white',
+            'judulHeader' => 'ed-mono text-white',
+            'titikHeader' => 'bg-white/75',
+            'watermark' => 'text-[#18181B]/[0.05]',
+            'labelKecil' => 'ed-mono text-[#71717A]',
+            'namaPenerima' => 'font-serif text-[#18181B]',
+            'badge' => 'ed-mono border border-[#18181B]/30 bg-white text-[#18181B]',
+            'garis' => 'border-[#18181B]/25',
+            'ikonPin' => 'border border-[#18181B]/25 bg-white text-[#18181B]',
+            'alamat' => 'text-[#3F3F46]',
+            'tombol' => 'ed-mono bg-[#18181B] text-white border border-[#18181B] hover:bg-white hover:text-[#18181B]',
+            'tombolSukses' => 'ed-mono bg-emerald-700 text-white border border-emerald-700',
+            'judulTeks' => 'GIFT SHIPPING ADDRESS',
+            'labelPenerima' => 'RECIPIENT',
+            'badgeTeks' => 'PHYSICAL GIFT',
+            'salinTeks' => 'COPY ADDRESS',
+            'tersalinTeks' => 'ADDRESS COPIED!',
+            'mono' => true,
+        ],
+        default => [
+            'kartu' => 'rounded-2xl border border-[#D7BB83]/75 bg-gradient-to-br from-[#FFFDF9] via-[#FAF2E6] to-[#F3E5D0] shadow-[0_14px_30px_-12px_rgba(43,24,15,0.28)]',
+            'header' => 'bg-gradient-to-r from-[#3A2014] via-[#472A1C] to-[#3A2014] border-b border-[#D7BB83]/75',
+            'ikonHeader' => 'rounded-full bg-[#D7BB83]/20 border border-[#E6C987]/50 text-[#F3E5AB]',
+            'judulHeader' => 'text-[#F3E5AB]',
+            'titikHeader' => 'bg-[#D7BB83]',
+            'watermark' => 'text-[#8C6823]/[0.08]',
+            'labelKecil' => 'text-[#8C6823]',
+            'namaPenerima' => 'font-serif text-[#2B180F]',
+            'badge' => 'rounded-full border border-[#D7BB83]/60 bg-[#FFFAF5] text-[#8C6823]',
+            'garis' => 'border-[#D7BB83]/70',
+            'ikonPin' => 'rounded-full bg-[#472A1C]/[0.08] border border-[#D7BB83]/50 text-[#8C6823]',
+            'alamat' => 'text-[#472A1C]/90',
+            'tombol' => 'rounded-xl bg-[#472A1C] text-[#F3E5AB] border border-[#D7BB83]/50 hover:bg-[#3A2014]',
+            'tombolSukses' => 'rounded-xl bg-emerald-700 text-white',
+            'judulTeks' => 'Alamat Pengiriman Kado',
+            'labelPenerima' => 'Penerima',
+            'badgeTeks' => 'Kado Fisik',
+            'salinTeks' => 'Salin Alamat',
+            'tersalinTeks' => 'Alamat Tersalin!',
+            'mono' => false,
+        ],
+    };
+@endphp
+
+<div data-kartu-alamat-kado="{{ $varianKado }}" x-data="{ alamatTersalin: false }"
+    class="relative overflow-hidden text-left kartu-3d {{ $paletKado['kartu'] }}">
+    <div class="relative flex items-center justify-between gap-2 px-4 py-2.5 {{ $paletKado['header'] }}">
+        <div class="flex items-center gap-2">
+            <span class="inline-flex h-6 w-6 items-center justify-center {{ $paletKado['ikonHeader'] }}"
+                aria-hidden="true">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="8" width="18" height="4" rx="1" />
+                    <path d="M12 8v13" />
+                    <path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7" />
+                    <path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5" />
+                </svg>
+            </span>
+            <p class="text-[10px] font-bold uppercase tracking-[0.22em] {{ $paletKado['judulHeader'] }}">
+                {{ $paletKado['judulTeks'] }}
+            </p>
+        </div>
+        <span aria-hidden="true" class="w-1.5 h-1.5 rotate-45 {{ $paletKado['titikHeader'] }}"></span>
+    </div>
+
+    <div class="relative px-4 sm:px-5 py-4 space-y-3">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"
+            class="pointer-events-none absolute -bottom-2 -right-2 w-20 h-20 {{ $paletKado['watermark'] }}">
+            <rect x="3" y="8" width="18" height="4" rx="1" />
+            <path d="M12 8v13" />
+            <path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7" />
+            <path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5" />
+        </svg>
+
+        <div class="relative z-10 flex items-center justify-between gap-2">
+            <div class="min-w-0">
+                <p class="text-[9px] font-bold uppercase tracking-[0.22em] {{ $paletKado['labelKecil'] }}">
+                    {{ $paletKado['labelPenerima'] }}
+                </p>
+                <p class="text-sm sm:text-[15px] font-bold leading-snug truncate {{ $paletKado['namaPenerima'] }}">
+                    {{ $undangan->nama_panggilan_pria }} &amp; {{ $undangan->nama_panggilan_wanita }}
+                </p>
+            </div>
+            <span
+                class="shrink-0 px-2.5 py-0.5 text-[9px] font-semibold uppercase tracking-[0.16em] {{ $paletKado['badge'] }}">
+                {{ $paletKado['badgeTeks'] }}
+            </span>
+        </div>
+
+        <div aria-hidden="true" class="border-t border-dashed {{ $paletKado['garis'] }}"></div>
+
+        <div class="relative z-10 flex items-start gap-2.5">
+            <span class="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center {{ $paletKado['ikonPin'] }}"
+                aria-hidden="true">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor">
+                    <path
+                        d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7Zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5Z" />
+                </svg>
+            </span>
+            <p class="text-xs sm:text-[13px] leading-relaxed {{ $paletKado['alamat'] }}">
+                {{ $alamatKado }}
+            </p>
+        </div>
+
+        <div class="relative z-10 pt-1">
+            <button type="button"
+                @click="(window.SesiTemuSalinTeks ? window.SesiTemuSalinTeks(@js($alamatKado)) : Promise.resolve(navigator.clipboard?.writeText(@js($alamatKado)))).then(() => { alamatTersalin = true; setTimeout(() => alamatTersalin = false, 2200); })"
+                class="w-full inline-flex items-center justify-center gap-1.5 px-4 py-2 text-[11px] font-semibold {{ $paletKado['mono'] ? 'uppercase tracking-[0.2em]' : 'tracking-wide' }} shadow-sm transition active:scale-[0.98] cursor-pointer"
+                :class="alamatTersalin ? @js($paletKado['tombolSukses']) : @js($paletKado['tombol'])">
+                <svg x-show="!alamatTersalin" class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                    aria-hidden="true">
+                    <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+                    <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+                </svg>
+                <svg x-show="alamatTersalin" x-cloak class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"
+                    aria-hidden="true">
+                    <polyline points="20 6 9 17 4 12" />
+                </svg>
+                <span x-show="!alamatTersalin">{{ $paletKado['salinTeks'] }}</span>
+                <span x-show="alamatTersalin" x-cloak>{{ $paletKado['tersalinTeks'] }}</span>
+            </button>
+        </div>
+    </div>
+</div>

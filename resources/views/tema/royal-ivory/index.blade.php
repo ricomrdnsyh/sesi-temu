@@ -112,10 +112,10 @@
             filter: brightness(1);
             visibility: visible;
             transition:
-                clip-path 1.18s cubic-bezier(0.76, 0, 0.24, 1),
-                transform 1.24s cubic-bezier(0.22, 1, 0.36, 1),
-                filter 0.72s ease,
-                opacity 0.3s ease 0.94s,
+                clip-path 2.25s cubic-bezier(0.55, 0, 0.28, 1),
+                transform 2.35s cubic-bezier(0.22, 1, 0.36, 1),
+                filter 1.2s ease,
+                opacity 0.42s ease 1.82s,
                 visibility 0s linear 0s;
             will-change: clip-path, transform, opacity;
             backface-visibility: hidden;
@@ -127,11 +127,11 @@
             filter: brightness(1.16);
             visibility: hidden;
             transition:
-                clip-path 1.18s cubic-bezier(0.76, 0, 0.24, 1),
-                transform 1.24s cubic-bezier(0.22, 1, 0.36, 1),
-                filter 0.72s ease,
-                opacity 0.3s ease 0.94s,
-                visibility 0s linear 1.24s;
+                clip-path 2.25s cubic-bezier(0.55, 0, 0.28, 1),
+                transform 2.35s cubic-bezier(0.22, 1, 0.36, 1),
+                filter 1.2s ease,
+                opacity 0.42s ease 1.82s,
+                visibility 0s linear 2.35s;
         }
         .royal-isi-sampul {
             transition:

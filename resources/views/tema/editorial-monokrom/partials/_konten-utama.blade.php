@@ -16,7 +16,8 @@
             <div data-gsap="turun" class="flex items-center justify-between border-b border-[#18181B]/15 pb-2.5">
                 <div class="flex items-baseline gap-2.5">
                     <span class="ed-serif ed-angka-outline text-3xl leading-none">01</span>
-                    <span class="ed-mono text-[9.5px] font-bold uppercase tracking-[0.28em] text-[#52525B]">01 / The Groom</span>
+                    <span class="ed-mono text-[9.5px] font-bold uppercase tracking-[0.28em] text-[#52525B]">01 / The
+                        Groom</span>
                 </div>
                 <img src="{{ $asetEditorial['bingkai'] }}" alt="" class="w-5 opacity-70">
             </div>
@@ -59,7 +60,7 @@
                                 <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
                                 <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
                             </svg>
-                            <span>&#64;{{ $instagramPria }}</span>
+                            <span>{{ $instagramPria }}</span>
                         </a>
                     @endif
                 </div>
@@ -71,7 +72,8 @@
             <div data-gsap="turun" class="flex items-center justify-between border-b border-white/15 pb-2.5">
                 <img src="{{ $asetEditorial['bingkai'] }}" alt="" class="w-5 opacity-75 invert">
                 <div class="flex items-baseline gap-2.5">
-                    <span class="ed-mono text-[9.5px] font-bold uppercase tracking-[0.28em] text-white/65">02 / The Bride</span>
+                    <span class="ed-mono text-[9.5px] font-bold uppercase tracking-[0.28em] text-white/65">02 / The
+                        Bride</span>
                     <span class="ed-serif ed-teks-garis text-3xl leading-none">02</span>
                 </div>
             </div>
@@ -104,7 +106,7 @@
                                 <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
                                 <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
                             </svg>
-                            <span>&#64;{{ $instagramWanita }}</span>
+                            <span>{{ $instagramWanita }}</span>
                         </a>
                     @endif
                 </div>
@@ -124,21 +126,7 @@
 </section>
 
 @if ($fotoGaleriSlideshow->isNotEmpty())
-    <div data-slideshow-editorial data-gsap="potret" x-data="{
-        slideAktif: 0,
-        jumlah: {{ $fotoGaleriSlideshow->count() }},
-        timerSlide: null,
-        init() {
-            if (this.jumlah > 1) {
-                this.timerSlide = setInterval(() => {
-                    this.slideAktif = (this.slideAktif + 1) % this.jumlah;
-                }, 4000);
-            }
-        },
-        pilihSlide(idx) {
-            this.slideAktif = (idx + this.jumlah) % this.jumlah;
-        }
-    }"
+    <div data-slideshow-editorial data-gsap="potret" x-data="slideshowGaleri({ jumlah: {{ $fotoGaleriSlideshow->count() }} })"
         class="relative w-full bg-[#0B0B0E] border-t border-[#18181B] select-none overflow-hidden">
         <div aria-hidden="true"
             class="px-3 py-1.5 bg-[#09090B] border-b border-white/15 flex items-center justify-between gap-2">
@@ -151,16 +139,15 @@
             @foreach ($fotoGaleriSlideshow as $idxSlide => $urlSlide)
                 <img src="{{ $urlSlide }}"
                     alt="Potret Editorial {{ $undangan->nama_panggilan_pria }} &amp; {{ $undangan->nama_panggilan_wanita }}"
-                    loading="lazy" decoding="async"
+                    decoding="async"
                     :class="[
-                        slideAktif === {{ $idxSlide }} ? 'opacity-92 scale-105' : 'opacity-0 scale-100',
+                        kelasSlide({{ $idxSlide }}),
                         modeWarnaEditorial ? 'grayscale-0' : 'grayscale'
                     ]"
-                    class="absolute inset-0 w-full h-full object-cover object-top contrast-[1.08]"
-                    style="transition: opacity 0.95s cubic-bezier(0.22, 1, 0.36, 1), transform 4.8s ease, filter 0.6s ease;">
+                    class="slideshow-sinema-img absolute inset-0 w-full h-full object-cover object-top contrast-[1.08]">
             @endforeach
 
-            <div aria-hidden="true" class="pointer-events-none absolute inset-0"
+            <div aria-hidden="true" class="pointer-events-none absolute inset-0 z-[3]"
                 style="background: linear-gradient(180deg, rgba(11,11,14,0.45) 0%, rgba(11,11,14,0.04) 30%, rgba(17,17,20,0.22) 66%, #18181B 100%);">
             </div>
 
@@ -205,8 +192,10 @@
             this.menit = String(Math.floor((selisih % 3600000) / 60000)).padStart(2, '0');
             this.detik = String(Math.floor((selisih % 60000) / 1000)).padStart(2, '0');
         },
-        init() { this.perbarui();
-            setInterval(() => this.perbarui(), 1000); }
+        init() {
+            this.perbarui();
+            setInterval(() => this.perbarui(), 1000);
+        }
     }"
         class="relative bg-[#18181B] shadow-[0_-2px_0_0_#18181B] text-[#FAF9F6] px-5 pt-4 pb-14 overflow-x-clip">
         <div aria-hidden="true" class="pointer-events-none absolute inset-0 ed-film-grain opacity-30"></div>
@@ -399,14 +388,19 @@
                     <span>STREAM</span>
                 </div>
                 <h3 data-gsap="naik" data-gsap-delay="0.05" class="ed-serif text-2xl uppercase">Live Streaming</h3>
-                <p data-gsap="teks" data-gsap-delay="0.09" class="text-xs text-white/75 leading-relaxed">
-                    Saksikan siaran langsung acara melalui {{ $live['platform'] ?? 'YouTube / Instagram Live' }}.
+                <p data-gsap="teks" data-gsap-delay="0.09" class="text-xs text-white/80 leading-relaxed">
+                    Bagi kerabat yang berhalangan hadir secara langsung, silakan menyaksikan momen bahagia kami via
+                    {{ $live['platform'] ?? 'Online' }}.
                 </p>
                 <a data-gsap="mekar" data-gsap-delay="0.12" href="{{ $live['link'] }}" target="_blank"
                     rel="noopener"
-                    class="ed-btn-invert inline-flex items-center gap-2 bg-white text-[#18181B] px-5 py-2.5 text-[10.5px] font-bold uppercase tracking-[0.24em] hover:bg-neutral-200 transition">
-                    <span>Watch Stream</span>
-                    <span class="ed-mono">&rarr;</span>
+                    class="ed-btn-invert inline-flex items-center gap-2 bg-white text-[#18181B] px-5 py-2.5 text-xs font-semibold tracking-wide hover:bg-neutral-200 transition">
+                    <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5" />
+                        <rect x="2" y="6" width="14" height="12" rx="2" />
+                    </svg>
+                    <span>Gabung Live Streaming</span>
                 </a>
             </div>
         @endif

@@ -141,14 +141,14 @@ class KatalogKontenDemo
 
             'adat-jawa' => [
                 'pria' => [
-                    'panggilan' => 'Akmal',
-                    'lengkap' => 'R.M. Akmal Wirawan Hadiningrat, S.T.',
+                    'panggilan' => 'Satria',
+                    'lengkap' => 'R.M. Satria Wirawan Hadiningrat, S.T.',
                     'ayah' => 'K.R.T. Darmawan Hadiningrat',
                     'ibu' => 'R.Ay. Sekar Tanjung',
                 ],
                 'wanita' => [
-                    'panggilan' => 'Aisyah',
-                    'lengkap' => 'R.Aj. Aisyah Paramita Kusumo, S.Psi.',
+                    'panggilan' => 'Kinasih',
+                    'lengkap' => 'R.Aj. Kinasih Paramita Kusumo, S.Psi.',
                     'ayah' => 'Bpk. H. Suryono Kusumo',
                     'ibu' => 'Ibu Hj. Endang Larasati',
                 ],
@@ -160,8 +160,8 @@ class KatalogKontenDemo
                 'musik_latar' => 'musik/gamelan-lembut.mp3',
                 'hari_lagi' => 35,
                 'sosial_media' => [
-                    'instagram_pria' => 'akmal.hadiningrat',
-                    'instagram_wanita' => 'aisyah.kusumo',
+                    'instagram_pria' => 'satria.hadiningrat',
+                    'instagram_wanita' => 'kinasih.kusumo',
                 ],
                 'dress_code' => [
                     'catatan' => 'Kami mengharapkan kehadiran Bapak/Ibu/Saudara/i dengan busana bernuansa Batik Sogan, Emas Sampanye, atau Gading Hangat.',
@@ -220,7 +220,7 @@ class KatalogKontenDemo
                 ],
                 'galeri' => [
                     ['lokasi_foto' => 'aset-demo/galeri/adat-jawa/galeri-01.webp', 'keterangan' => 'Pinanganten Agung di Pendopo Gebyok Ukir'],
-                    ['lokasi_foto' => 'aset-demo/galeri/adat-jawa/galeri-02.webp', 'keterangan' => 'Tatapan Khidmat Akmal & Aisyah'],
+                    ['lokasi_foto' => 'aset-demo/galeri/adat-jawa/galeri-02.webp', 'keterangan' => 'Tatapan Khidmat Satria & Kinasih'],
                     ['lokasi_foto' => 'aset-demo/galeri/adat-jawa/galeri-03.webp', 'keterangan' => 'Genggaman Restu di Bawah Cahaya Lilin'],
                     ['lokasi_foto' => 'aset-demo/galeri/adat-jawa/galeri-04.webp', 'keterangan' => 'Kalpika & Kembang Setaman Peningset'],
                     ['lokasi_foto' => 'aset-demo/galeri/adat-jawa/galeri-05.webp', 'keterangan' => 'Wibawa Beskap Beludru & Blangkon Mataram'],
@@ -231,18 +231,18 @@ class KatalogKontenDemo
                     ['lokasi_foto' => 'aset-demo/galeri/adat-jawa/galeri-10.webp', 'keterangan' => 'Singgasana Pahargyan Agung Yogyakarta'],
                 ],
                 'amplop' => [
-                    ['nama_bank' => 'BSI', 'nomor_rekening' => '7182930456', 'atas_nama' => 'Akmal Wirawan Hadiningrat'],
-                    ['nama_bank' => 'BCA', 'nomor_rekening' => '8820192837', 'atas_nama' => 'Aisyah Paramita Kusumo'],
+                    ['nama_bank' => 'BSI', 'nomor_rekening' => '7182930456', 'atas_nama' => 'Satria Wirawan Hadiningrat'],
+                    ['nama_bank' => 'BCA', 'nomor_rekening' => '8820192837', 'atas_nama' => 'Kinasih Paramita Kusumo'],
                 ],
                 'ucapan' => [
-                    ['nama_tamu' => 'R.M. Yudhistira & Keluarga', 'status_kehadiran' => 'hadir', 'jumlah_tamu' => 2, 'ucapan_doa' => 'Sugeng manggih kabagyan kangge Mas Akmal lan Mbak Aisyah. Mugi dados brayat sakinah mawaddah warahmah.'],
+                    ['nama_tamu' => 'R.M. Yudhistira & Keluarga', 'status_kehadiran' => 'hadir', 'jumlah_tamu' => 2, 'ucapan_doa' => 'Sugeng manggih kabagyan kangge Mas Satria lan Mbak Kinasih. Mugi dados brayat sakinah mawaddah warahmah.'],
                     ['nama_tamu' => 'Sekararum Puspita', 'status_kehadiran' => 'hadir', 'jumlah_tamu' => 1, 'ucapan_doa' => 'Ndherek bingah! Saking tebih tansah ndedonga mugi acara panggih lan pahargyan lumampah lancar.'],
                     ['nama_tamu' => 'Bpk. H. Wibowo & Ibu', 'status_kehadiran' => 'hadir', 'jumlah_tamu' => 2, 'ucapan_doa' => 'Wilujeng temantenan kangge putra-putri terkasih. Mugi tansah pinaringan berkah lan katentreman.'],
-                    ['nama_tamu' => 'Danang Prawira', 'status_kehadiran' => 'hadir', 'jumlah_tamu' => 2, 'ucapan_doa' => 'Selamat Mas Akmal & Mbak Aisyah! Gagah dan anggun sekali adat keratonnya, siap hadir di Royal Ambarrukmo.'],
+                    ['nama_tamu' => 'Danang Prawira', 'status_kehadiran' => 'hadir', 'jumlah_tamu' => 2, 'ucapan_doa' => 'Selamat Mas Satria & Mbak Kinasih! Gagah dan anggun sekali adat keratonnya, siap hadir di Royal Ambarrukmo.'],
                     ['nama_tamu' => 'Larasati Ningrum', 'status_kehadiran' => 'ragu', 'jumlah_tamu' => 1, 'ucapan_doa' => 'Mugi lancar sedaya prosesi ijab lan panggih. Sedang mengusahakan tiket ke Jogja, semoga bisa hadir langsung!'],
                     ['nama_tamu' => 'dr. Bagus Santoso', 'status_kehadiran' => 'hadir', 'jumlah_tamu' => 2, 'ucapan_doa' => 'Barakallahu lakuma. Semoga menjadi keluarga yang rukun, penuh kasih sayang, dan selalu dalam lindungan Allah.'],
                     ['nama_tamu' => 'Keluarga Ndalem Surakarta', 'status_kehadiran' => 'hadir', 'jumlah_tamu' => 4, 'ucapan_doa' => 'Rombongan dari Solo insyaAllah rawuh sejak pagi untuk menyaksikan prosesi panggih. Sugeng berbahagia!'],
-                    ['nama_tamu' => 'Nugroho Adi', 'status_kehadiran' => 'tidak_hadir', 'jumlah_tamu' => 1, 'ucapan_doa' => 'Nyuwun pangapunten belum bisa rawuh karena dinas luar negeri. Doa tulus selalu menyertai Mas Akmal & Mbak Aisyah.'],
+                    ['nama_tamu' => 'Nugroho Adi', 'status_kehadiran' => 'tidak_hadir', 'jumlah_tamu' => 1, 'ucapan_doa' => 'Nyuwun pangapunten belum bisa rawuh karena dinas luar negeri. Doa tulus selalu menyertai Mas Satria & Mbak Kinasih.'],
                 ],
             ],
 
