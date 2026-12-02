@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 
@@ -14,7 +15,113 @@ class Undangan extends Model
 {
     protected $table = 'undangan';
 
+    public const CACHE_PUBLIK_PREFIX = 'sesitemu.undangan_publik:';
+
+    public const CACHE_PUBLIK_TTL_DETIK = 300;
+
     public const MAKS_FOTO_HITUNG_MUNDUR = 4;
+
+    protected static function booted(): void
+    {
+        static::saved(static function (Undangan $undangan): void {
+            self::lupakanCachePublik($undangan->slug);
+            $slugLama = $undangan->getOriginal('slug');
+            if (is_string($slugLama) && $slugLama !== '' && $slugLama !== $undangan->slug) {
+                self::lupakanCachePublik($slugLama);
+            }
+        });
+
+        static::deleted(static function (Undangan $undangan): void {
+            self::lupakanCachePublik($undangan->slug);
+        });
+    }
+
+    public static function kunciCachePublik(string $slug): string
+    {
+        return self::CACHE_PUBLIK_PREFIX.strtolower(trim($slug));
+    }
+
+    public static function lupakanCachePublik(?string $slug): void
+    {
+        $bersih = strtolower(trim((string) $slug));
+        if ($bersih === '') {
+            return;
+        }
+
+        Cache::forget(self::CACHE_PUBLIK_PREFIX.$bersih);
+    }
+
+    public static function lupakanCachePublikBerdasarkanId(int $undanganId): void
+    {
+        if ($undanganId <= 0) {
+            return;
+        }
+
+        $slug = DB::table('undangan')->where('id', $undanganId)->value('slug');
+        if (is_string($slug) && $slug !== '') {
+            self::lupakanCachePublik($slug);
+        }
+    }
+
+    /**
+     * Memuat undangan publik beserta relasi utamanya dari cache Redis per slug.
+     * Hanya undangan aktif (terpublikasi & belum kedaluwarsa) yang disimpan di cache.
+     */
+    public static function muatPublikTercache(string $slug, int $batasUcapan = 25): ?self
+    {
+        $kunci = self::kunciCachePublik($slug);
+        $tersimpan = Cache::get($kunci);
+
+        if (is_array($tersimpan) && isset($tersimpan['undangan']) && is_array($tersimpan['undangan'])) {
+            /** @var self|null $undangan */
+            $undangan = self::hydrate([$tersimpan['undangan']])->first();
+            if ($undangan !== null) {
+                $tema = isset($tersimpan['tema']) && is_array($tersimpan['tema'])
+                    ? Tema::hydrate([$tersimpan['tema']])->first()
+                    : null;
+
+                $undangan->setRelation('tema', $tema);
+                $undangan->setRelation('daftarAcara', AcaraUndangan::hydrate($tersimpan['acara'] ?? []));
+                $undangan->setRelation('daftarGaleri', GaleriUndangan::hydrate($tersimpan['galeri'] ?? []));
+                $undangan->setRelation('daftarAmplop', AmplopDigital::hydrate($tersimpan['amplop'] ?? []));
+                $undangan->setRelation('bukuTamu', BukuTamu::hydrate($tersimpan['buku_tamu'] ?? []));
+                $undangan->setAttribute('buku_tamu_count', (int) ($tersimpan['buku_tamu_count'] ?? 0));
+
+                return $undangan;
+            }
+        }
+
+        $undangan = self::with('tema')
+            ->where('slug', $slug)
+            ->first();
+
+        if ($undangan === null) {
+            return null;
+        }
+
+        if ($undangan->sudahKedaluwarsa() || ! $undangan->status_publikasi) {
+            return $undangan;
+        }
+
+        $undangan->load([
+            'daftarAcara',
+            'daftarGaleri',
+            'daftarAmplop',
+            'bukuTamu' => static fn ($q) => $q->limit($batasUcapan),
+        ])->loadCount('bukuTamu');
+
+        Cache::put($kunci, [
+            'undangan' => $undangan->getAttributes(),
+            'tema' => $undangan->tema?->getAttributes(),
+            'acara' => $undangan->daftarAcara->map(static fn (AcaraUndangan $item): array => $item->getAttributes())->all(),
+            'galeri' => $undangan->daftarGaleri->map(static fn (GaleriUndangan $item): array => $item->getAttributes())->all(),
+            'amplop' => $undangan->daftarAmplop->map(static fn (AmplopDigital $item): array => $item->getAttributes())->all(),
+            'buku_tamu' => $undangan->bukuTamu->map(static fn (BukuTamu $item): array => $item->getAttributes())->all(),
+            'buku_tamu_count' => (int) ($undangan->buku_tamu_count ?? 0),
+        ], now()->addSeconds(self::CACHE_PUBLIK_TTL_DETIK));
+
+        return $undangan;
+    }
 
     /**
      * Daftar slug rute sistem yang tidak boleh dipakai sebagai slug undangan publik.

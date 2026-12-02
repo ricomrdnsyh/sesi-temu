@@ -34,7 +34,13 @@ class GaleriUndangan extends Model
 
     protected static function booted(): void
     {
+        static::saved(static function (GaleriUndangan $galeri): void {
+            Undangan::lupakanCachePublikBerdasarkanId((int) $galeri->undangan_id);
+        });
+
         static::deleted(function (GaleriUndangan $galeri): void {
+            Undangan::lupakanCachePublikBerdasarkanId((int) $galeri->undangan_id);
+
             $path = trim((string) $galeri->lokasi_foto);
             if ($path === '' || Str::startsWith($path, ['http://', 'https://', 'aset-demo/', 'aset-tema/'])) {
                 return;

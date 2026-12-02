@@ -24,13 +24,20 @@ class Tema extends Model
 
     protected static function booted(): void
     {
-        static::saved(static function (): void {
+        $bersihkanCacheTema = static function (Tema $tema): void {
             Cache::forget(self::CACHE_AKTIF_KEY);
-        });
 
-        static::deleted(static function (): void {
-            Cache::forget(self::CACHE_AKTIF_KEY);
-        });
+            $daftarSlug = DB::table('undangan')
+                ->where('tema_id', $tema->id)
+                ->pluck('slug');
+
+            foreach ($daftarSlug as $slug) {
+                Undangan::lupakanCachePublik((string) $slug);
+            }
+        };
+
+        static::saved($bersihkanCacheTema);
+        static::deleted($bersihkanCacheTema);
     }
 
     /**

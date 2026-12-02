@@ -189,7 +189,7 @@ class TemaMotion3DTest extends TestCase
             } elseif ($item['slug'] === 'sunda-heritage') {
                 $respon->assertSee('diorama-kamera-3d', false)
                     ->assertSee('rounded-t-[10.5rem]', false)
-                    ->assertSee('sunda-motion-hero.mp4?v=3', false)
+                    ->assertSee('sunda-motion-hero.mp4?v=4', false)
                     ->assertSee('data-start-at="0"', false)
                     ->assertSee('data-playback-rate="1.2"', false)
                     ->assertSee('data-reveal-at="20.4"', false)

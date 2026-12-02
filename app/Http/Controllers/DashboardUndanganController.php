@@ -1117,6 +1117,7 @@ class DashboardUndanganController extends Controller
         });
 
         $pengolahGambar->hapusKumpulanAsetUndangan($aset);
+        Undangan::lupakanCachePublik($undangan->slug);
 
         return redirect()
             ->route('dashboard.undangan.kelola', $undangan)

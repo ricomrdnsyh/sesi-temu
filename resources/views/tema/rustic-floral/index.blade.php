@@ -8,7 +8,7 @@
         'garland' => asset('aset-tema/rustic-floral/garland-bunga-rustic.webp?v=1'),
         'heroPoster' => asset('aset-tema/rustic-floral/hero-poster.webp'),
         'videoHero' => file_exists($jalurVideoRustic)
-            ? asset('aset-tema/rustic-floral/rustic-floral-motion-hero.mp4?v=1')
+            ? asset('aset-tema/rustic-floral/rustic-floral-motion-hero.mp4?v=2')
             : null,
     ];
 

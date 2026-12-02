@@ -7,7 +7,7 @@
         'sabit' => asset('aset-tema/islamic-heavenly/ornamen-sabit.webp'),
         'bungaPenutup' => asset('aset-tema/islamic-heavenly/bunga-teratai-penutup.webp'),
         'heroPoster' => asset('aset-tema/islamic-heavenly/hero-poster.webp'),
-        'videoHero' => file_exists($jalurVideoCelestial) ? asset('aset-tema/islamic-heavenly/islamic-heavenly-motion-hero.mp4?v=1') : null,
+        'videoHero' => file_exists($jalurVideoCelestial) ? asset('aset-tema/islamic-heavenly/islamic-heavenly-motion-hero.mp4?v=2') : null,
     ];
 
     $dataTema = \App\Support\DataTemaUndangan::siapkan(

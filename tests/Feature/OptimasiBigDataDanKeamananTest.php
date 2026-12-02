@@ -904,4 +904,86 @@ class OptimasiBigDataDanKeamananTest extends TestCase
                 ->assertSee('__SESITEMU_BUKA_LANGSUNG_RSVP__ = true', false);
         }
     }
+
+    public function test_cache_undangan_publik_per_slug_mengurangi_query_dan_otomatis_invalidasi(): void
+    {
+        $client = Pengguna::factory()->create(['peran' => 'client']);
+        $tema = $this->buatTema();
+        $undangan = $this->buatUndanganAktif($client, $tema, 'cache-publik-uji');
+
+        AcaraUndangan::create([
+            'undangan_id' => $undangan->id,
+            'nama_acara' => 'Akad Nikah Awal',
+            'tanggal_acara' => now()->addWeeks(2)->toDateString(),
+            'waktu_mulai' => '08:00:00',
+            'zona_waktu' => 'WIB',
+            'nama_tempat' => 'Masjid Agung',
+            'alamat_lengkap' => 'Jl. Merdeka No. 1',
+        ]);
+
+        // Kunjungan pertama mengisi cache per slug
+        $this->get('/cache-publik-uji?to=Pak+Budi')
+            ->assertOk()
+            ->assertSee('Dimas')
+            ->assertSee('Akad Nikah Awal')
+            ->assertSee('Pak Budi');
+
+        $this->assertTrue(\Illuminate\Support\Facades\Cache::has(Undangan::kunciCachePublik('cache-publik-uji')));
+
+        // Kunjungan kedua (tanpa tamu terdaftar) wajib dilayani dari cache tanpa query isi undangan ke DB
+        DB::flushQueryLog();
+        DB::enableQueryLog();
+
+        $this->get('/cache-publik-uji')
+            ->assertOk()
+            ->assertSee('Dimas')
+            ->assertSee('Akad Nikah Awal');
+
+        $queryKedua = DB::getQueryLog();
+        DB::disableQueryLog();
+
+        $this->assertCount(0, $queryKedua, 'Kunjungan undangan publik yang sudah ter-cache tidak boleh menjalankan query DB.');
+
+        // Nama tamu personal tetap dinamis walau isi undangan dari cache
+        $this->get('/cache-publik-uji?to=Ibu+Sari')
+            ->assertOk()
+            ->assertSee('Ibu Sari');
+
+        // Edit data undangan otomatis menghapus cache
+        $undangan->update(['nama_panggilan_pria' => 'Bagas']);
+        $this->assertFalse(\Illuminate\Support\Facades\Cache::has(Undangan::kunciCachePublik('cache-publik-uji')));
+
+        $this->get('/cache-publik-uji')
+            ->assertOk()
+            ->assertSee('Bagas');
+
+        // Tambah ucapan buku tamu otomatis menghapus cache agar langsung tampil
+        BukuTamu::create([
+            'undangan_id' => $undangan->id,
+            'nama_tamu' => 'Tamu Baru Cache',
+            'status_kehadiran' => 'hadir',
+            'jumlah_tamu' => 2,
+            'ucapan_doa' => 'Selamat menempuh hidup baru!',
+        ]);
+        $this->assertFalse(\Illuminate\Support\Facades\Cache::has(Undangan::kunciCachePublik('cache-publik-uji')));
+
+        $this->get('/cache-publik-uji')
+            ->assertOk()
+            ->assertSee('Tamu Baru Cache');
+
+        // Undangan draft tidak boleh disimpan di cache publik
+        $draft = Undangan::create([
+            'pengguna_id' => $client->id,
+            'tema_id' => $tema->id,
+            'slug' => 'draft-tidak-dicache',
+            'nama_panggilan_pria' => 'DrafPria',
+            'nama_lengkap_pria' => 'Draf Pria',
+            'nama_panggilan_wanita' => 'DrafWanita',
+            'nama_lengkap_wanita' => 'Draf Wanita',
+            'status_publikasi' => false,
+        ]);
+
+        $this->actingAs($client)->get("/{$draft->slug}")->assertOk();
+        $this->assertFalse(\Illuminate\Support\Facades\Cache::has(Undangan::kunciCachePublik($draft->slug)));
+    }
 }

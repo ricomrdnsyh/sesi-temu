@@ -30,6 +30,17 @@ class BukuTamu extends Model
         ];
     }
 
+    protected static function booted(): void
+    {
+        static::saved(static function (BukuTamu $ucapan): void {
+            Undangan::lupakanCachePublikBerdasarkanId((int) $ucapan->undangan_id);
+        });
+
+        static::deleted(static function (BukuTamu $ucapan): void {
+            Undangan::lupakanCachePublikBerdasarkanId((int) $ucapan->undangan_id);
+        });
+    }
+
     public function undangan(): BelongsTo
     {
         return $this->belongsTo(Undangan::class, 'undangan_id');

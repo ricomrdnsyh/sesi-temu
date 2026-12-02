@@ -8,7 +8,7 @@
         'garland' => asset('aset-tema/velvet-garden/garland-velvet.webp?v=1'),
         'bungaPenutup' => asset('aset-tema/velvet-garden/bunga-depan-penutup.webp?v=1'),
         'heroPoster' => asset('aset-tema/velvet-garden/hero-poster.webp'),
-        'videoHero' => file_exists($jalurVideoVelvet) ? asset('aset-tema/velvet-garden/velvet-garden-motion-hero.mp4?v=1') : null,
+        'videoHero' => file_exists($jalurVideoVelvet) ? asset('aset-tema/velvet-garden/velvet-garden-motion-hero.mp4?v=2') : null,
     ];
 
     $dataTema = \App\Support\DataTemaUndangan::siapkan(

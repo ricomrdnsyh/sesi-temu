@@ -46,6 +46,17 @@ class AcaraUndangan extends Model
         );
     }
 
+    protected static function booted(): void
+    {
+        static::saved(static function (AcaraUndangan $acara): void {
+            Undangan::lupakanCachePublikBerdasarkanId((int) $acara->undangan_id);
+        });
+
+        static::deleted(static function (AcaraUndangan $acara): void {
+            Undangan::lupakanCachePublikBerdasarkanId((int) $acara->undangan_id);
+        });
+    }
+
     public function undangan(): BelongsTo
     {
         return $this->belongsTo(Undangan::class, 'undangan_id');

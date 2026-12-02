@@ -19,6 +19,17 @@ class AmplopDigital extends Model
         'atas_nama',
     ];
 
+    protected static function booted(): void
+    {
+        static::saved(static function (AmplopDigital $amplop): void {
+            Undangan::lupakanCachePublikBerdasarkanId((int) $amplop->undangan_id);
+        });
+
+        static::deleted(static function (AmplopDigital $amplop): void {
+            Undangan::lupakanCachePublikBerdasarkanId((int) $amplop->undangan_id);
+        });
+    }
+
     public function undangan(): BelongsTo
     {
         return $this->belongsTo(Undangan::class, 'undangan_id');

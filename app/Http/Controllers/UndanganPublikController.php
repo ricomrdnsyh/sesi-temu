@@ -19,9 +19,11 @@ class UndanganPublikController extends Controller
 
     public function tampil(string $slug, Request $request): View
     {
-        $undangan = Undangan::with('tema')
-            ->where('slug', $slug)
-            ->firstOrFail();
+        $undangan = Undangan::muatPublikTercache($slug, self::JUMLAH_UCAPAN_PER_HALAMAN);
+
+        if ($undangan === null) {
+            abort(404);
+        }
 
         if ($undangan->sudahKedaluwarsa()) {
             return view('undangan-kedaluwarsa', [
@@ -35,14 +37,15 @@ class UndanganPublikController extends Controller
             ]);
         }
 
-        // Muat relasi konten hanya setelah undangan terverifikasi boleh ditampilkan;
-        // bukuTamu dibatasi 25 terbaru agar halaman tetap instan meski ada ribuan ucapan.
-        $undangan->load([
-            'daftarAcara',
-            'daftarGaleri',
-            'daftarAmplop',
-            'bukuTamu' => static fn ($q) => $q->limit(self::JUMLAH_UCAPAN_PER_HALAMAN),
-        ])->loadCount('bukuTamu');
+        // Untuk undangan draft (pratinjau pemilik/admin) yang belum di-cache, muat relasi secara langsung.
+        if (! $undangan->relationLoaded('daftarAcara')) {
+            $undangan->load([
+                'daftarAcara',
+                'daftarGaleri',
+                'daftarAmplop',
+                'bukuTamu' => static fn ($q) => $q->limit(self::JUMLAH_UCAPAN_PER_HALAMAN),
+            ])->loadCount('bukuTamu');
+        }
 
         $kodeTamu = Str::limit(trim((string) $request->query('g', '')), 32, '');
         $namaTamu = Str::limit(trim((string) $request->query('to', '')), 100, '');
@@ -116,7 +119,7 @@ class UndanganPublikController extends Controller
             'page' => $paginasi->currentPage(),
             'has_more' => $paginasi->hasMorePages(),
             'total' => $paginasi->total(),
-            'items' => $paginasi->getCollection()->map(static fn (BukuTamu $ucapan): array => [
+            'items' => $paginasi->getCollection()->map(static fn(BukuTamu $ucapan): array => [
                 'id' => (int) $ucapan->id,
                 'nama_tamu' => (string) $ucapan->nama_tamu,
                 'status_kehadiran' => (string) $ucapan->status_kehadiran,
@@ -136,29 +139,31 @@ class UndanganPublikController extends Controller
         }
 
         $ua = Str::lower($userAgent);
-        foreach ([
-            'whatsapp',
-            'facebookexternalhit',
-            'facebot',
-            'twitterbot',
-            'telegrambot',
-            'discordbot',
-            'slackbot',
-            'linkedinbot',
-            'googlebot',
-            'bingbot',
-            'applebot',
-            'pinterest',
-            'embedly',
-            'skypeuripreview',
-            'headlesschrome',
-            'lighthouse',
-            'curl/',
-            'wget/',
-            'python-requests',
-            'crawler',
-            'spider',
-        ] as $tandaBot) {
+        foreach (
+            [
+                'whatsapp',
+                'facebookexternalhit',
+                'facebot',
+                'twitterbot',
+                'telegrambot',
+                'discordbot',
+                'slackbot',
+                'linkedinbot',
+                'googlebot',
+                'bingbot',
+                'applebot',
+                'pinterest',
+                'embedly',
+                'skypeuripreview',
+                'headlesschrome',
+                'lighthouse',
+                'curl/',
+                'wget/',
+                'python-requests',
+                'crawler',
+                'spider',
+            ] as $tandaBot
+        ) {
             if (str_contains($ua, $tandaBot)) {
                 return true;
             }

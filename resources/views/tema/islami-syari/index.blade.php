@@ -5,7 +5,9 @@
         'arabesque' => asset('aset-tema/islami-syari/ornamen-arabesque.webp'),
         'bungaPenutup' => asset('aset-tema/islami-syari/bunga-depan-penutup.webp?v=1'),
         'heroPoster' => asset('aset-tema/islami-syari/hero-poster.webp'),
-        'videoHero' => file_exists($jalurVideoSyari) ? asset('aset-tema/islami-syari/islami-syari-motion-hero.mp4?v=1') : null,
+        'videoHero' => file_exists($jalurVideoSyari)
+            ? asset('aset-tema/islami-syari/islami-syari-motion-hero.mp4?v=2')
+            : null,
     ];
 
     $dataTema = \App\Support\DataTemaUndangan::siapkan(
@@ -13,13 +15,14 @@
         $modeDemo ?? false,
         $modePratinjau ?? false,
         'basic',
-        $asetSyari['latar']
+        $asetSyari['latar'],
     );
     extract($dataTema, EXTR_SKIP);
 @endphp
 
 <!DOCTYPE html>
 <html lang="id" class="scroll-smooth">
+
 <head>
     @include('komponen-undangan.meta-opengraph')
     <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
@@ -30,6 +33,7 @@
             border: 1px solid rgba(197, 160, 89, 0.72);
             box-shadow: 0 12px 24px -10px rgba(14, 58, 54, 0.58);
         }
+
         .syari-tombol:hover {
             filter: brightness(1.09);
         }
@@ -39,6 +43,7 @@
             color: #092623;
             box-shadow: 0 10px 24px -10px rgba(197, 160, 89, 0.65);
         }
+
         .syari-tombol-emas:hover {
             filter: brightness(1.06);
         }
@@ -48,6 +53,7 @@
             height: 100dvh;
             min-height: 520px;
         }
+
         html.desktop-triptych [data-kolom-undangan] .syari-hero-layar-penuh,
         html.tablet-stage [data-kolom-undangan] .syari-hero-layar-penuh {
             height: var(--tinggi-tirai-dalam-inv, 100dvh) !important;
@@ -64,9 +70,11 @@
             will-change: transform;
             backface-visibility: hidden;
         }
-        .tirai-fade-halus.tirai-gulir-atas > div {
+
+        .tirai-fade-halus.tirai-gulir-atas>div {
             box-shadow: 0 28px 56px -12px rgba(8, 34, 31, 0.65);
         }
+
         .tirai-fade-halus.tirai-gulir-atas.tirai-terbuka {
             opacity: 1;
             transform: translate3d(0, -105%, 0);
@@ -96,8 +104,15 @@
             transition: transform 0.92s cubic-bezier(0.22, 1, 0.36, 1);
             will-change: transform;
         }
-        .syari-hero-stagger-2 { transition-delay: 0.1s; }
-        .syari-hero-stagger-3 { transition-delay: 0.2s; }
+
+        .syari-hero-stagger-2 {
+            transition-delay: 0.1s;
+        }
+
+        .syari-hero-stagger-3 {
+            transition-delay: 0.2s;
+        }
+
         .syari-hero-terbuka .syari-hero-stagger-1,
         .syari-hero-terbuka .syari-hero-stagger-2,
         .syari-hero-terbuka .syari-hero-stagger-3 {
@@ -112,6 +127,7 @@
         }
 
         @media (prefers-reduced-motion: reduce) {
+
             .tirai-fade-halus.tirai-gulir-atas,
             .tirai-fade-halus.tirai-gulir-atas.tirai-terbuka,
             .syari-hero-stagger-1,
@@ -121,34 +137,33 @@
                 transition: none !important;
                 transform: none !important;
             }
+
             .tirai-fade-halus.tirai-gulir-atas.tirai-terbuka {
                 opacity: 0;
             }
         }
     </style>
 </head>
-<body
-    x-data="temaUndangan()"
-    :class="undanganTerbuka ? 'overflow-x-hidden' : 'overflow-hidden h-screen'"
-    class="bg-[#0B2D2A] text-[#0E3A36] antialiased relative"
->
+
+<body x-data="temaUndangan()" :class="undanganTerbuka ? 'overflow-x-hidden' : 'overflow-hidden h-screen'"
+    class="bg-[#0B2D2A] text-[#0E3A36] antialiased relative">
     @include('komponen-undangan.bar-pratinjau-demo')
 
     <div data-tata-letak-tema class="min-h-screen w-full lg:flex">
         @include('tema.islami-syari.partials._panggung-desktop')
 
-        <div
-            data-kolom-undangan
-            class="w-full lg:w-[460px] xl:w-[490px] shrink-0 min-h-screen relative overflow-x-clip shadow-[0_0_70px_rgba(8,34,31,0.45)] lg:border-x-2 border-[#C5A059]/45 bg-[#F7FBF8]"
-        >
+        <div data-kolom-undangan
+            class="w-full lg:w-[460px] xl:w-[490px] shrink-0 min-h-screen relative overflow-x-clip shadow-[0_0_70px_rgba(8,34,31,0.45)] lg:border-x-2 border-[#C5A059]/45 bg-[#F7FBF8]">
             <div data-progres-undangan aria-hidden="true" x-show="undanganTerbuka" x-cloak
                 class="fixed top-0 inset-x-0 mx-auto w-full lg:w-[460px] xl:w-[490px] z-[60] h-[3px] bg-[#0A2B28]/30">
                 <div class="h-full transition-all duration-150 bg-gradient-to-r from-[#16524C] via-[#C5A059] to-[#F3E5AB]"
                     :style="'width: ' + scrollPersen + '%'"></div>
             </div>
 
-            <div data-latar-undangan aria-hidden="true" class="pointer-events-none fixed inset-y-0 inset-x-0 mx-auto w-full lg:w-[460px] xl:w-[490px] z-0 overflow-hidden bg-[#F7FBF8]">
-                <img src="{{ $urlFotoLatar }}" alt="" class="w-full h-full object-cover object-center opacity-[0.14]">
+            <div data-latar-undangan aria-hidden="true"
+                class="pointer-events-none fixed inset-y-0 inset-x-0 mx-auto w-full lg:w-[460px] xl:w-[490px] z-0 overflow-hidden bg-[#F7FBF8]">
+                <img src="{{ $urlFotoLatar }}" alt=""
+                    class="w-full h-full object-cover object-center opacity-[0.14]">
                 <div class="absolute inset-0 bg-gradient-to-b from-[#F7FBF8]/82 via-[#F7FBF8]/62 to-[#EAF3ED]/88"></div>
             </div>
 
@@ -156,7 +171,8 @@
 
             @include('tema.islami-syari.partials._sampul')
 
-            <main data-panggung-3d data-sinema-gsap="islami-syari" class="panggung-3d relative z-10 {{ $tampilBarDemo ? 'pt-14' : '' }}">
+            <main data-panggung-3d data-sinema-gsap="islami-syari"
+                class="panggung-3d relative z-10 {{ $tampilBarDemo ? 'pt-14' : '' }}">
                 @include('tema.islami-syari.partials._hero-dan-pembuka')
                 @include('tema.islami-syari.partials._konten-utama')
                 @include('tema.islami-syari.partials._penutup-dan-rsvp')
@@ -171,4 +187,5 @@
     @include('komponen-undangan.modal-galeri')
     @include('komponen-undangan.skrip-tema')
 </body>
+
 </html>
