@@ -874,7 +874,7 @@ class OptimasiBigDataDanKeamananTest extends TestCase
 
         $client = Pengguna::factory()->create(['peran' => 'client']);
         $semuaTema = Tema::where('aktif', true)->orderBy('id')->get();
-        $this->assertCount(9, $semuaTema);
+        $this->assertCount(10, $semuaTema);
 
         foreach ($semuaTema as $idx => $tema) {
             $slug = 'rsvp-uji-'.$tema->slug;

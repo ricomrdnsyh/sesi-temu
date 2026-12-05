@@ -26,6 +26,7 @@ class Tahap5UndanganPublikTemaTest extends TestCase
 
         $lokasiView = match ($slugTema) {
             'adat-jawa' => 'tema.adat-jawa.index',
+            'jawa-emerald' => 'tema.jawa-emerald.index',
             'islami-syari' => 'tema.islami-syari.index',
             'editorial-monokrom' => 'tema.editorial-monokrom.index',
             'luxury-noir' => 'tema.luxury-noir.index',
@@ -37,7 +38,7 @@ class Tahap5UndanganPublikTemaTest extends TestCase
         };
 
         $kategori = match ($slugTema) {
-            'adat-jawa', 'sunda-heritage' => 'adat',
+            'adat-jawa', 'jawa-emerald', 'sunda-heritage' => 'adat',
             'islami-syari', 'islamic-heavenly' => 'islami',
             'rustic-floral', 'velvet-garden' => 'floral',
             'luxury-noir', 'royal-ivory' => 'elegan',

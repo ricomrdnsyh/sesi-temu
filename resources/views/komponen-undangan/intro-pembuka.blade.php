@@ -18,6 +18,17 @@
             'tajam' => false,
             'nama_class' => 'font-serif text-[1.95rem] sm:text-[2.2rem] font-semibold tracking-[0.05em]',
         ],
+        'jawa-emerald' => [
+            'bg' => 'radial-gradient(circle at 50% 42%, #144134 0%, #0C2B22 58%, #061812 100%)',
+            'teks' => '#FAF6EC',
+            'aksen' => '#E5C987',
+            'aksen_lembut' => 'rgba(212, 180, 106, 0.30)',
+            'pendar' => 'rgba(212, 180, 106, 0.15)',
+            'eyebrow' => 'Pawiwahan Ageng',
+            'bismillah' => false,
+            'tajam' => false,
+            'nama_class' => 'font-serif text-[1.95rem] sm:text-[2.2rem] font-semibold tracking-[0.05em]',
+        ],
         'sunda-heritage' => [
             'bg' => 'radial-gradient(circle at 50% 42%, #5C1D1D 0%, #3E1212 58%, #220909 100%)',
             'teks' => '#FFFDF8',

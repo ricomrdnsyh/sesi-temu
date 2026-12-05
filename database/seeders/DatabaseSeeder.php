@@ -80,6 +80,16 @@ class DatabaseSeeder extends Seeder
                     'aktif' => true,
                 ],
                 [
+                    'nama_tema' => 'Jawa Emerald Wayang',
+                    'slug' => 'jawa-emerald',
+                    'kategori' => 'adat',
+                    'tier' => 'eksklusif',
+                    'harga' => 129000,
+                    'lokasi_view' => 'tema.jawa-emerald.index',
+                    'gambar_pratinjau' => 'aset-demo/tema-jawa-emerald.webp',
+                    'aktif' => true,
+                ],
+                [
                     'nama_tema' => 'Sunda Siger Heritage',
                     'slug' => 'sunda-heritage',
                     'kategori' => 'adat',

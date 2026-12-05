@@ -34,6 +34,15 @@ class TemaMotion3DTest extends TestCase
                 'penandaGerak' => 'animasi-burung',
             ],
             [
+                'slug' => 'jawa-emerald',
+                'nama' => 'Jawa Emerald Wayang',
+                'kategori' => 'adat',
+                'tier' => 'eksklusif',
+                'gaya' => 'emerald',
+                'ornamen' => 'aset-tema/jawa-emerald/gunungan-emas.webp',
+                'penandaGerak' => 'animasi-debu-emas',
+            ],
+            [
                 'slug' => 'sunda-heritage',
                 'nama' => 'Sunda Siger Heritage',
                 'kategori' => 'adat',
@@ -277,6 +286,82 @@ class TemaMotion3DTest extends TestCase
             ->assertDontSee('mempelai-wanita.webp', false)
             ->assertDontSee('sampul-jawa.webp', false)
             ->assertDontSee('galeri-cincin-mawar.webp', false);
+    }
+
+    /**
+     * Memastikan tema Jawa Emerald Wayang memiliki video dual-format ringan (WebM & MP4),
+     * aset ornamen & demo WebP valid, seluruh seksi lengkap, serta aman pada Mode Tanpa Foto (?tf=1).
+     */
+    public function test_jawa_emerald_merender_video_terkompresi_dual_format_aset_dan_mode_tanpa_foto(): void
+    {
+        $pathWebm = public_path('aset-tema/jawa-emerald/jawa-emerald-motion-hero.webm');
+        $pathMp4 = public_path('aset-tema/jawa-emerald/jawa-emerald-motion-hero.mp4');
+
+        $this->assertFileExists($pathWebm);
+        $this->assertFileExists($pathMp4);
+        $this->assertGreaterThan(100_000, filesize($pathWebm));
+        $this->assertLessThan(3_200_000, filesize($pathWebm));
+        $this->assertGreaterThan(100_000, filesize($pathMp4));
+        $this->assertLessThan(3_500_000, filesize($pathMp4));
+
+        $asetWajib = [
+            'aset-tema/jawa-emerald/hero-poster.webp',
+            'aset-tema/jawa-emerald/latar-gerbang.webp',
+            'aset-tema/jawa-emerald/latar-lembah.webp',
+            'aset-tema/jawa-emerald/gunungan-emas.webp',
+            'aset-tema/jawa-emerald/kawung-emerald.webp',
+            'aset-tema/jawa-emerald/anggrek-sudut.webp',
+            'aset-tema/jawa-emerald/bunga-anggrek-depan.webp',
+            'aset-demo/tema-jawa-emerald.webp',
+            'aset-demo/sampul-jawa-emerald.webp',
+        ];
+
+        foreach ($asetWajib as $jalur) {
+            $penuh = public_path($jalur);
+            $this->assertFileExists($penuh);
+            $this->assertGreaterThan(10_000, filesize($penuh));
+        }
+
+        Tema::create([
+            'nama_tema' => 'Jawa Emerald Wayang',
+            'slug' => 'jawa-emerald',
+            'kategori' => 'adat',
+            'tier' => 'eksklusif',
+            'harga' => 129000,
+            'lokasi_view' => 'tema.jawa-emerald.index',
+            'gambar_pratinjau' => 'aset-demo/tema-jawa-emerald.webp',
+            'aktif' => true,
+        ]);
+
+        $respon = $this->get('/demo/jawa-emerald?kanvas=1&to=Raden+Mas+Bima');
+        $respon->assertOk()
+            ->assertSee('Raden Mas Bima', false)
+            ->assertSee('jawa-emerald-motion-hero.webm', false)
+            ->assertSee('jawa-emerald-motion-hero.mp4', false)
+            ->assertSee('type="video/webm"', false)
+            ->assertSee('type="video/mp4"', false)
+            ->assertSee('data-respect-save-data="1"', false)
+            ->assertSee('data-reveal-at="11.8"', false)
+            ->assertSee('data-section-pembuka="emerald"', false)
+            ->assertSee('data-section-dress-code="emerald"', false)
+            ->assertSee('data-section-doa-pengantin="emerald"', false)
+            ->assertSee('data-section-turut-mengundang="emerald"', false)
+            ->assertSee('data-alur-cerita', false)
+            ->assertSee('aset-demo/galeri/jawa-emerald/galeri-10.webp', false)
+            ->assertSee('Amplop Digital', false)
+            ->assertSee('bagas.suryaningrat', false)
+            ->assertSee('sekar.pusponegoro', false);
+
+        // Mode Tanpa Foto (?tf=1) menyembunyikan foto mempelai & galeri tanpa merusak hero video
+        $this->get('/demo/jawa-emerald?kanvas=1&tf=1')
+            ->assertOk()
+            ->assertSee('Bagas', false)
+            ->assertSee('Sekar', false)
+            ->assertSee('aset-tema/jawa-emerald/latar-gerbang.webp', false)
+            ->assertSee('aset-tema/jawa-emerald/gunungan-emas.webp', false)
+            ->assertDontSee('sampul-jawa-emerald.webp', false)
+            ->assertDontSee('aset-demo/galeri/jawa-emerald/pria.webp', false)
+            ->assertDontSee('aset-demo/galeri/jawa-emerald/wanita.webp', false);
     }
 
     /**

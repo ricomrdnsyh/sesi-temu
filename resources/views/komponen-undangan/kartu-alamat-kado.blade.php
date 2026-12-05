@@ -2,6 +2,28 @@
     $varianKado = $varian ?? 'adat-jawa';
 
     $paletKado = match ($varianKado) {
+        'jawa-emerald' => [
+            'kartu' => 'rounded-2xl border border-[#D4B46A]/75 bg-gradient-to-br from-[#FFFDF8] via-[#FAF6EC] to-[#EFE6D2] shadow-[0_14px_30px_-12px_rgba(12,43,34,0.26)]',
+            'header' => 'bg-gradient-to-r from-[#12392E] via-[#0C2B22] to-[#081F18] border-b border-[#D4B46A]/75',
+            'ikonHeader' => 'rounded-full bg-[#D4B46A]/20 border border-[#F2E2B2]/55 text-[#F2E2B2]',
+            'judulHeader' => 'text-[#F2E2B2]',
+            'titikHeader' => 'bg-[#D4B46A]',
+            'watermark' => 'text-[#0C2B22]/[0.07]',
+            'labelKecil' => 'text-[#8C6D2E]',
+            'namaPenerima' => 'font-serif text-[#0C2B22]',
+            'badge' => 'rounded-full border border-[#D4B46A]/65 bg-[#FAF6EC] text-[#0C2B22]',
+            'garis' => 'border-[#D4B46A]/65',
+            'ikonPin' => 'rounded-full bg-[#0C2B22]/[0.08] border border-[#D4B46A]/55 text-[#8C6D2E]',
+            'alamat' => 'text-[#1B3A30]/90',
+            'tombol' => 'rounded-xl bg-[#0C2B22] text-[#F2E2B2] border border-[#D4B46A]/60 hover:bg-[#081F18]',
+            'tombolSukses' => 'rounded-xl bg-emerald-700 text-white',
+            'judulTeks' => 'Alamat Pengiriman Kado',
+            'labelPenerima' => 'Penerima',
+            'badgeTeks' => 'Kado Fisik',
+            'salinTeks' => 'Salin Alamat',
+            'tersalinTeks' => 'Alamat Tersalin!',
+            'mono' => false,
+        ],
         'sunda-heritage' => [
             'kartu' => 'rounded-2xl border border-[#C59B43]/75 bg-gradient-to-br from-[#FFFDF9] via-[#FAF4E8] to-[#F3E5D0] shadow-[0_14px_30px_-12px_rgba(74,23,23,0.26)]',
             'header' => 'bg-gradient-to-r from-[#602121] via-[#5A1E1E] to-[#4A1717] border-b border-[#C59B43]/75',

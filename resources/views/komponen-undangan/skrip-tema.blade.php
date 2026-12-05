@@ -585,6 +585,18 @@
                 if (!vid || this.videoHeroGagal) {
                     return;
                 }
+                const koneksi = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+                const hematData = Boolean(
+                    vid.dataset.respectSaveData === '1' &&
+                    koneksi &&
+                    (koneksi.saveData === true || koneksi.effectiveType === 'slow-2g' || koneksi.effectiveType === '2g')
+                );
+                if (hematData) {
+                    this.videoHeroGagal = true;
+                    this.teksHeroTampil = true;
+                    this.videoHeroSedangIntro = false;
+                    return;
+                }
                 const kurangiGerak = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
                 const modeEmbed = new URLSearchParams(window.location.search).get('embed') === '1' || Boolean(window
                     .__SESITEMU_LIVE_PREVIEW__);

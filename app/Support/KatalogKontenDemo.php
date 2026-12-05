@@ -246,6 +246,111 @@ class KatalogKontenDemo
                 ],
             ],
 
+            'jawa-emerald' => [
+                'pria' => [
+                    'panggilan' => 'Bagas',
+                    'lengkap' => 'R.M. Bagas Mahendra Suryaningrat, M.Ars.',
+                    'ayah' => 'K.P.A. Hendro Suryaningrat',
+                    'ibu' => 'R.Ay. Retno Wulandari',
+                ],
+                'wanita' => [
+                    'panggilan' => 'Sekar',
+                    'lengkap' => 'R.Aj. Sekar Larasati Pusponegoro, S.Farm.',
+                    'ayah' => 'Bpk. H. Prasetyo Pusponegoro',
+                    'ibu' => 'Ibu Hj. Kusuma Dewi',
+                ],
+                'foto_pria' => 'aset-demo/galeri/jawa-emerald/pria.webp',
+                'foto_wanita' => 'aset-demo/galeri/jawa-emerald/wanita.webp',
+                'foto_sampul' => 'aset-demo/sampul-jawa-emerald.webp',
+                'foto_pembuka' => 'aset-demo/galeri/jawa-emerald/galeri-02.webp',
+                'foto_penutup' => 'aset-demo/galeri/jawa-emerald/galeri-05.webp',
+                'musik_latar' => 'musik/gamelan-lembut.mp3',
+                'hari_lagi' => 38,
+                'sosial_media' => [
+                    'instagram_pria' => 'bagas.suryaningrat',
+                    'instagram_wanita' => 'sekar.pusponegoro',
+                ],
+                'dress_code' => [
+                    'catatan' => 'Kami mengharapkan kehadiran Bapak/Ibu/Saudara/i dengan busana bernuansa Hijau Zamrud, Emas Prada, atau Gading Pusaka.',
+                    'warna' => ['#0C2B22', '#2E5246', '#D4B46A', '#FAF6EC'],
+                ],
+                'turut_mengundang' => [
+                    'pihak_wanita' => "Keluarga Besar Bpk. H. Prasetyo Pusponegoro\nKeluarga Besar Ibu Hj. Kusuma Dewi\nKeluarga Ndalem Pusponegaran Surakarta",
+                    'pihak_pria' => "Keluarga Besar K.P.A. Hendro Suryaningrat\nKeluarga Besar R.Ay. Retno Wulandari\nTrah Agung Suryaningratan Solo",
+                ],
+                'kutipan_ayat' => 'Dan di antara tanda-tanda (kebesaran)-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang. (QS. Ar-Rum: 21)',
+                'cerita_cinta' => [
+                    [
+                        'judul' => 'Pertemuan di Pendopo Solo',
+                        'tanggal' => 'Mei 2023',
+                        'cerita' => 'Berawal dari kolaborasi restorasi cagar budaya dan seni karawitan di kawasan Mangkunegaran, Surakarta.',
+                        'foto' => 'aset-demo/galeri/jawa-emerald/galeri-01.webp',
+                    ],
+                    [
+                        'judul' => 'Srah-Srahan & Paningset',
+                        'tanggal' => 'Januari 2026',
+                        'cerita' => 'Kedua keluarga besar bersatu dalam doa dan restu pada prosesi lamaran khidmat bernuansa hijau zamrud.',
+                        'foto' => 'aset-demo/galeri/jawa-emerald/galeri-04.webp',
+                    ],
+                    [
+                        'judul' => 'Pawiwahan Ageng',
+                        'tanggal' => '2026',
+                        'cerita' => 'Melangkah menuju babak baru kehidupan rumah tangga dalam balutan adat Panggih Surakarta yang sakral.',
+                        'foto' => 'aset-demo/galeri/jawa-emerald/galeri-06.webp',
+                    ],
+                ],
+                'live_streaming' => [
+                    'aktif' => true,
+                    'platform' => 'YouTube Live Surakarta Heritage',
+                    'link' => 'https://youtube.com',
+                ],
+                'alamat_kado_fisik' => 'Ndalem Pusponegaran Jl. Slamet Riyadi No. 112, Surakarta 57141',
+                'acara' => [
+                    [
+                        'nama_acara' => 'Akad Nikah & Upacara Panggih',
+                        'waktu_mulai' => '08:00:00',
+                        'waktu_selesai' => '10:30:00',
+                        'zona_waktu' => 'WIB',
+                        'nama_tempat' => 'Pendopo Ageng Pura Mangkunegaran',
+                        'alamat_lengkap' => 'Jl. Ronggowarsito, Keprabon, Banjarsari, Surakarta',
+                        'link_maps' => 'https://maps.google.com/?q=Pura+Mangkunegaran+Surakarta',
+                    ],
+                    [
+                        'nama_acara' => 'Resepsi Pahargyan Ageng',
+                        'waktu_mulai' => '11:30:00',
+                        'waktu_selesai' => '15:00:00',
+                        'zona_waktu' => 'WIB',
+                        'nama_tempat' => 'Prangwedanan Ballroom Surakarta',
+                        'alamat_lengkap' => 'Jl. Ronggowarsito, Keprabon, Banjarsari, Surakarta',
+                        'link_maps' => 'https://maps.google.com/?q=Pura+Mangkunegaran+Surakarta',
+                    ],
+                ],
+                'galeri' => [
+                    ['lokasi_foto' => 'aset-demo/galeri/jawa-emerald/galeri-01.webp', 'keterangan' => 'Langkah Bersama di Pendopo Gebyok Zamrud'],
+                    ['lokasi_foto' => 'aset-demo/galeri/jawa-emerald/galeri-02.webp', 'keterangan' => 'Cahaya Lentera Malam di Ndalem Surakarta'],
+                    ['lokasi_foto' => 'aset-demo/galeri/jawa-emerald/galeri-03.webp', 'keterangan' => 'Genggaman Janji & Ronce Melati Suci'],
+                    ['lokasi_foto' => 'aset-demo/galeri/jawa-emerald/galeri-04.webp', 'keterangan' => 'Tatapan Hangat di Bawah Lentera Pendopo'],
+                    ['lokasi_foto' => 'aset-demo/galeri/jawa-emerald/galeri-05.webp', 'keterangan' => 'Anggunnya Beludru Zamrud & Sulam Prada'],
+                    ['lokasi_foto' => 'aset-demo/galeri/jawa-emerald/galeri-06.webp', 'keterangan' => 'Sinar Pagi di Pendopo Agung Surakarta'],
+                    ['lokasi_foto' => 'aset-demo/galeri/jawa-emerald/galeri-07.webp', 'keterangan' => 'Harmoni Anggrek Putih & Tiang Jati Ukir'],
+                    ['lokasi_foto' => 'aset-demo/galeri/jawa-emerald/galeri-08.webp', 'keterangan' => 'Pesona Kebaya Beludru Zamrud & Ronce Melati'],
+                    ['lokasi_foto' => 'aset-demo/galeri/jawa-emerald/galeri-09.webp', 'keterangan' => 'Wibawa Beskap Prada Emas & Keris Pusaka'],
+                    ['lokasi_foto' => 'aset-demo/galeri/jawa-emerald/galeri-10.webp', 'keterangan' => 'Momen Khidmat Menuju Pahargyan Ageng'],
+                ],
+                'amplop' => [
+                    ['nama_bank' => 'BCA', 'nomor_rekening' => '7740192836', 'atas_nama' => 'Bagas Mahendra Suryaningrat'],
+                    ['nama_bank' => 'Mandiri', 'nomor_rekening' => '1380029184721', 'atas_nama' => 'Sekar Larasati Pusponegoro'],
+                ],
+                'ucapan' => [
+                    ['nama_tamu' => 'K.R.T. Pramono & Keluarga', 'status_kehadiran' => 'hadir', 'jumlah_tamu' => 2, 'ucapan_doa' => 'Sugeng manggih kabagyan kangge Mas Bagas lan Mbak Sekar. Mugi dados brayat sakinah mawaddah warahmah.'],
+                    ['nama_tamu' => 'Ayu Candrawati', 'status_kehadiran' => 'hadir', 'jumlah_tamu' => 2, 'ucapan_doa' => 'Ndherek bingah! Elegan sekali nuansa zamrud dan wayang emasnya, insyaAllah rawuh tepat waktu di Solo.'],
+                    ['nama_tamu' => 'dr. Bayu Pratama', 'status_kehadiran' => 'hadir', 'jumlah_tamu' => 2, 'ucapan_doa' => 'Barakallahu lakuma wa baraka alaikuma. Semoga selalu rukun, penuh kasih, dan diberkahi sampai jannah.'],
+                    ['nama_tamu' => 'Nindya Puspitasari', 'status_kehadiran' => 'ragu', 'jumlah_tamu' => 1, 'ucapan_doa' => 'Selamat Mbak Sekar & Mas Bagas! Sedang mengatur jadwal cuti ke Surakarta, doa terbaik selalu menyertai.'],
+                    ['nama_tamu' => 'Bpk. H. Gunawan & Ibu', 'status_kehadiran' => 'hadir', 'jumlah_tamu' => 2, 'ucapan_doa' => 'Wilujeng temantenan putra-putri terkasih. Mugi lancar sedaya prosesi ijab, panggih, lan pahargyan.'],
+                    ['nama_tamu' => 'Raka Wijaya', 'status_kehadiran' => 'tidak_hadir', 'jumlah_tamu' => 1, 'ucapan_doa' => 'Mohon maaf belum bisa hadir langsung karena tugas dinas, akan ikut menyaksikan melalui YouTube Live!'],
+                ],
+            ],
+
             'sunda-heritage' => [
                 'pria' => [
                     'panggilan' => 'Bagja',
