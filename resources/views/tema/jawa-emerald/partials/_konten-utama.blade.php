@@ -1,8 +1,10 @@
 @if ($undangan->fiturAktif('ayat_pembuka'))
     <section data-section-pembuka="emerald"
         class="relative bg-[#0C2B22] shadow-[0_0_0_2px_#0C2B22] text-[#102E25] overflow-hidden">
-        <img src="{{ $asetEmerald['kawungEmerald'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
-            data-gsap="turun" class="pointer-events-none w-full h-14 sm:h-16 object-cover object-center opacity-95">
+        <div aria-hidden="true" data-gsap="turun" class="pointer-events-none w-full overflow-hidden">
+            <img src="{{ $asetEmerald['kawungEmerald'] }}" alt="" loading="lazy" decoding="async"
+                class="w-full h-14 sm:h-16 object-cover object-center opacity-35">
+        </div>
 
         <div class="relative z-10 px-5 py-6">
             <div
@@ -55,8 +57,10 @@
             </div>
         </div>
 
-        <img src="{{ $asetEmerald['kawungEmerald'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
-            data-gsap="naik" class="pointer-events-none w-full h-14 sm:h-16 object-cover object-center opacity-95">
+        <div aria-hidden="true" data-gsap="naik" class="pointer-events-none w-full overflow-hidden">
+            <img src="{{ $asetEmerald['kawungEmerald'] }}" alt="" loading="lazy" decoding="async"
+                class="w-full h-14 sm:h-16 object-cover object-center opacity-35">
+        </div>
     </section>
 @endif
 
@@ -66,7 +70,7 @@
         class="relative mx-auto max-w-[404px] rounded-t-[4.25rem] rounded-b-[2.25rem] border-2 border-[#D4B46A]/85 bg-gradient-to-b from-[#12392E] via-[#0C2B22] to-[#071D17] text-[#FAF6EC] shadow-[0_28px_60px_-16px_rgba(4,16,12,0.72)] overflow-hidden kartu-3d">
         {{-- Tekstur ukiran gerbang zamrud sangat samar + pendar emas lembut --}}
         <img src="{{ $asetEmerald['latarGerbang'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
-            class="pointer-events-none absolute inset-0 w-full h-full object-cover object-center opacity-[0.05]">
+            class="pointer-events-none absolute inset-0 w-full h-full object-cover object-center opacity-[0.025]">
         <div aria-hidden="true" class="pointer-events-none absolute inset-0"
             style="background: radial-gradient(ellipse 85% 32% at 50% 18%, rgba(242,226,178,0.14) 0%, transparent 72%), radial-gradient(ellipse 80% 26% at 50% 45%, rgba(242,226,178,0.16) 0%, transparent 70%), radial-gradient(ellipse 80% 26% at 50% 76%, rgba(242,226,178,0.16) 0%, transparent 70%);">
         </div>
