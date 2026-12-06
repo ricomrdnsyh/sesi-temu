@@ -1,7 +1,7 @@
 @if ($undangan->fiturAktif('amplop_digital') && ($undangan->daftarAmplop->isNotEmpty() || $alamatKado !== ''))
     <section data-layout-amplop x-data="{ amplopTerbuka: false }" class="relative py-12 px-5">
         <div
-            class="rounded-[22px] border-[3px] border-[#D7BB83] bg-[#FFFAF5]/93 px-6 py-9 text-center text-[#2B180F] shadow-2xl space-y-4 kartu-3d">
+            class="rounded-[22px] border-[3px] border-[#D7BB83] bg-[#FFFAF5]/94 px-6 py-9 text-center text-[#2B180F] shadow-2xl space-y-4 kartu-3d">
             <div class="space-y-1">
                 <p data-gsap="turun" class="text-[10px] font-bold uppercase tracking-[0.32em] text-[#8C6823]">Tanda Kasih
                 </p>
@@ -53,10 +53,15 @@
     </section>
 @endif
 
-    <section id="buku-tamu" class="relative bg-[#472A1C] shadow-[0_0_0_2px_#472A1C] text-[#FFFAF5] py-14 px-5">
-        <div class="max-w-md mx-auto">
+    <section id="buku-tamu" class="relative bg-[#472A1C] shadow-[0_0_0_2px_#472A1C] text-[#FFFAF5] py-14 px-5 overflow-hidden">
+        <div aria-hidden="true"
+            class="pointer-events-none absolute inset-0 opacity-[0.11]"
+            style="background-image: url('{{ $asetJawa['batikLatar'] }}'); background-size: 320px auto; background-repeat: repeat; -webkit-mask-image: linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.9) 16%, rgba(0,0,0,0.9) 84%, transparent 100%); mask-image: linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.9) 16%, rgba(0,0,0,0.9) 84%, transparent 100%);">
+        </div>
+        <div class="relative z-10 max-w-md mx-auto">
             <div class="text-center space-y-2">
-                <img src="{{ $asetJawa['gununganKecil'] }}" alt="" data-gsap="turun" class="w-14 mx-auto">
+                <img src="{{ $asetJawa['gunungan'] }}" alt="" data-gsap="turun" loading="lazy" decoding="async"
+                    class="w-14 mx-auto">
                 <h2 data-gsap="mekar"
                     class="font-serif text-4xl sm:text-5xl font-bold uppercase tracking-[0.12em] text-white leading-tight">
                     {{ $undangan->teksKustom('judul_buku_tamu', 'RSVP & Wishes') }}
@@ -71,7 +76,7 @@
 
             <div data-gsap="naik"
                 class="mt-7 relative rounded-[22px] bg-[#FFFAF5]/95 p-5 sm:p-6 text-[#2B180F] shadow-2xl border border-[#D7BB83]/50 overflow-hidden kartu-3d">
-                <img src="{{ $urlFotoLatar }}" alt="" aria-hidden="true"
+                <img src="{{ $urlFotoLatar }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
                     class="pointer-events-none absolute inset-0 w-full h-full object-cover opacity-10">
 
                 <div class="relative z-10">
@@ -305,7 +310,7 @@
     <section class="relative py-12 px-5 space-y-6">
         @if ($undangan->fiturAktif('doa_pengantin'))
             <div data-section-doa-pengantin="keraton"
-                class="rounded-[22px] border-[4px] border-[#D7BB83] bg-[#FFFAF5]/93 px-6 py-10 text-center text-[#2B180F] shadow-xl space-y-4 kartu-3d">
+                class="rounded-[22px] border-[4px] border-[#D7BB83] bg-[#FFFAF5]/94 px-6 py-10 text-center text-[#2B180F] shadow-xl space-y-4 kartu-3d">
                 <h2 data-gsap="naik"
                     class="font-serif text-2xl sm:text-3xl font-bold uppercase tracking-[0.14em] text-[#2B180F]">
                     {{ $doaPengantin['judul'] }}
@@ -331,7 +336,7 @@
 
         @if ($adaTurutMengundang)
             <div data-section-turut-mengundang="keraton"
-                class="rounded-[22px] border-[4px] border-[#D7BB83] bg-[#FFFAF5]/93 px-6 py-10 text-center text-[#2B180F] shadow-xl space-y-6 kartu-3d">
+                class="rounded-[22px] border-[4px] border-[#D7BB83] bg-[#FFFAF5]/94 px-6 py-10 text-center text-[#2B180F] shadow-xl space-y-6 kartu-3d">
                 <h2 data-gsap="naik"
                     class="font-serif text-2xl sm:text-3xl font-bold uppercase tracking-[0.14em] text-[#2B180F]">
                     {{ $undangan->teksKustom('judul_turut_mengundang', 'Turut Mengundang') }}
@@ -369,122 +374,124 @@
     </section>
 @endif
 
-<section data-layout-penutup="keraton" class="relative px-4 pt-8 pb-24 overflow-hidden">
-    <div data-gsap="kiri" class="pointer-events-none absolute top-14 -left-4 w-24 sm:w-28 z-[5]">
-        <span class="block w-full -scale-x-100">
-            <img src="{{ $asetJawa['sayapWayang'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
-                class="w-full opacity-95 drop-shadow-[0_10px_18px_rgba(43,24,15,0.32)] jawa-ayun-halus">
-        </span>
+<section data-layout-penutup="keraton"
+    class="relative px-6 pt-20 pb-32 overflow-hidden text-[#FFFBF4]">
+    {{-- Transisi latar lembut bertahap dari kabut gading menuju panggung sogan gelap bertekstur batik --}}
+    <div aria-hidden="true" class="pointer-events-none absolute inset-0 z-0"
+        style="background: linear-gradient(180deg, rgba(53,29,18,0) 0%, rgba(53,29,18,0.16) 12%, rgba(53,29,18,0.52) 26%, rgba(53,29,18,0.86) 42%, #351D12 58%, #2B180F 100%);">
     </div>
-    <div data-gsap="kanan" class="pointer-events-none absolute top-14 -right-4 w-24 sm:w-28 z-[5]">
-        <img src="{{ $asetJawa['sayapWayang'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
-            class="w-full opacity-95 drop-shadow-[0_10px_18px_rgba(43,24,15,0.32)] jawa-ayun-halus">
-    </div>
-
-    <div data-gsap="kiri" data-gsap-delay="0.10" class="pointer-events-none absolute bottom-24 -left-7 w-24 sm:w-28 z-[15]">
-        <img src="{{ $asetJawa['janur'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
-            class="w-full opacity-90 drop-shadow-[0_10px_18px_rgba(24,12,6,0.45)] jawa-ayun-halus">
-    </div>
-    <div data-gsap="kanan" data-gsap-delay="0.10" class="pointer-events-none absolute bottom-24 -right-7 w-24 sm:w-28 z-[15]">
-        <span class="block w-full -scale-x-100">
-            <img src="{{ $asetJawa['janur'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
-                class="w-full opacity-90 drop-shadow-[0_10px_18px_rgba(24,12,6,0.45)] jawa-ayun-halus">
-        </span>
+    <div aria-hidden="true"
+        class="pointer-events-none absolute inset-0 z-0 opacity-[0.09]"
+        style="background-image: url('{{ $asetJawa['batikLatar'] }}'); background-size: 320px auto; background-repeat: repeat; -webkit-mask-image: linear-gradient(180deg, transparent 18%, rgba(0,0,0,0.95) 52%, rgba(0,0,0,0.95) 100%); mask-image: linear-gradient(180deg, transparent 18%, rgba(0,0,0,0.95) 52%, rgba(0,0,0,0.95) 100%);">
     </div>
 
-    <div
-        class="relative z-10 max-w-md mx-auto rounded-t-[10.5rem] rounded-b-[2rem] bg-gradient-to-b from-[#533120] via-[#472A1C] to-[#2B180F] text-[#FFFAF5] border-2 border-[#D7BB83]/85 shadow-[0_26px_58px_-16px_rgba(24,12,6,0.58)] overflow-hidden kartu-3d">
-        <img src="{{ $asetJawa['pendopo'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
-            class="pointer-events-none absolute inset-x-0 bottom-0 w-full h-3/4 object-contain object-bottom opacity-[0.08]">
+    {{-- Garis bingkai panggung tipis prada emas yang muncul halus dari gradasi atas --}}
+    <div aria-hidden="true"
+        class="pointer-events-none absolute inset-x-4 top-10 bottom-8 rounded-[2rem] border border-[#D7BB83]/40 z-10"
+        style="-webkit-mask-image: linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.55) 18%, #000 34%, #000 100%); mask-image: linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.55) 18%, #000 34%, #000 100%);">
+    </div>
+    <img src="{{ $asetJawa['daunSudut'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
+        class="pointer-events-none absolute top-10 left-2 w-24 opacity-35 z-10">
+    <img src="{{ $asetJawa['daunSudut'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
+        class="pointer-events-none absolute top-10 right-2 w-24 -scale-x-100 opacity-35 z-10">
 
-        @if (!$tanpaFoto && !empty($urlFotoPenutup))
-            <div data-gsap="potret" class="relative p-2.5 sm:p-3 pb-0">
+    <div class="relative z-20 max-w-sm mx-auto text-center">
+        {{-- Potret Medali Oval Keraton yang Rapi & Lega (Tanpa Tertimpa Teks) --}}
+        <div data-gsap="potret" class="relative mx-auto w-[212px] sm:w-[228px] aspect-[4/4.7] flex items-center justify-center">
+            {{-- Pendar hangat emas di belakang medali --}}
+            <div aria-hidden="true" class="pointer-events-none absolute -inset-4 rounded-[50%]"
+                style="background: radial-gradient(ellipse at center, rgba(232,202,131,0.22) 0%, rgba(232,202,131,0) 70%);">
+            </div>
+
+            {{-- Lengkungan janur halus mengapit sisi kiri & kanan medali --}}
+            <div data-gsap="kiri" data-gsap-delay="0.08"
+                class="pointer-events-none absolute -bottom-3 -left-14 w-24 sm:w-28 opacity-75 z-0">
+                <img src="{{ $asetJawa['janur'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
+                    class="w-full drop-shadow-[0_8px_16px_rgba(18,9,4,0.45)] jawa-ayun-halus">
+            </div>
+            <div data-gsap="kanan" data-gsap-delay="0.08"
+                class="pointer-events-none absolute -bottom-3 -right-14 w-24 sm:w-28 opacity-75 z-0">
+                <span class="block w-full -scale-x-100">
+                    <img src="{{ $asetJawa['janur'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
+                        class="w-full drop-shadow-[0_8px_16px_rgba(18,9,4,0.45)] jawa-ayun-halus">
+                </span>
+            </div>
+
+            {{-- Mahkota Gunungan Wayang bertengger manis di puncak oval --}}
+            <img src="{{ $asetJawa['gunungan'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
+                class="pointer-events-none absolute -top-6 left-1/2 -translate-x-1/2 w-10 sm:w-11 z-30 drop-shadow-[0_6px_14px_rgba(14,7,3,0.75)] animasi-ayun-3d">
+
+            {{-- Cincin ganda prada emas di sekeliling oval --}}
+            <span aria-hidden="true"
+                class="pointer-events-none absolute -inset-2.5 rounded-[50%] border border-dashed border-[#E8CA83]/50 z-10"></span>
+            <span aria-hidden="true"
+                class="pointer-events-none absolute -inset-1 rounded-[50%] border border-[#E8CA83]/75 z-10"></span>
+
+            @if (!$tanpaFoto && !empty($urlFotoPenutup))
                 <div
-                    class="relative overflow-hidden rounded-t-[9.6rem] rounded-b-[1.35rem] border border-[#E6C987]/75 bg-[#2B180F] shadow-[0_18px_38px_-12px_rgba(18,9,4,0.75)]">
+                    class="relative z-20 w-full h-full rounded-[50%] overflow-hidden border-2 border-[#F3E5AB]/85 bg-[#2B180F] shadow-[0_22px_44px_-12px_rgba(10,5,2,0.8)]">
                     <img src="{{ $urlFotoPenutup }}"
                         alt="{{ $undangan->nama_panggilan_pria }} &amp; {{ $undangan->nama_panggilan_wanita }}"
                         loading="lazy" decoding="async"
-                        class="w-full h-[22.5rem] sm:h-[24.5rem] object-cover object-top">
-                    <div aria-hidden="true" class="pointer-events-none absolute inset-0"
-                        style="background: linear-gradient(180deg, rgba(43,24,15,0.08) 0%, rgba(43,24,15,0) 45%, rgba(59,35,22,0.48) 82%, rgba(71,42,28,0.94) 100%);">
+                        class="w-full h-full object-cover object-top">
+                    <div aria-hidden="true"
+                        class="pointer-events-none absolute inset-0 rounded-[50%] shadow-[inset_0_0_24px_rgba(24,12,6,0.35)]">
                     </div>
                 </div>
-            </div>
-        @else
-            <div data-gsap="potret" class="pt-14 pb-2 flex justify-center">
+            @else
                 <div
-                    class="relative w-36 h-44 rounded-t-[6rem] rounded-b-2xl border-2 border-[#E6C987]/75 bg-gradient-to-b from-[#5E3824]/85 to-[#2B180F] flex flex-col items-center justify-center shadow-xl">
-                    <span aria-hidden="true"
-                        class="pointer-events-none absolute inset-1.5 rounded-t-[5.4rem] rounded-b-xl border border-[#F3E5AB]/30"></span>
-                    <span class="font-serif text-4xl font-bold text-[#F3E5AB] tracking-wider">
+                    class="relative z-20 w-full h-full rounded-[50%] border-2 border-[#E8CA83]/85 bg-gradient-to-b from-[#5A3523] via-[#3E2215] to-[#24120A] shadow-[0_22px_44px_-12px_rgba(10,5,2,0.8)] flex flex-col items-center justify-center gap-1.5 text-[#F3E5AB]">
+                    <span class="text-[8.5px] font-semibold uppercase tracking-[0.32em] text-[#D7BB83]">Pawiwahan</span>
+                    <span class="font-serif text-4xl font-bold tracking-wider">
                         {{ $undangan->inisialPria() }} &amp; {{ $undangan->inisialWanita() }}
                     </span>
                 </div>
-            </div>
-        @endif
+            @endif
+        </div>
 
-        <div class="relative z-10 px-6 {{ !$tanpaFoto && !empty($urlFotoPenutup) ? '-mt-7 pt-0' : 'pt-4' }} pb-14 text-center space-y-4">
-            <span aria-hidden="true"
-                class="pointer-events-none absolute bottom-3 left-3 h-4 w-4 border-b border-l border-[#E6C987]/65 rounded-bl-md"></span>
-            <span aria-hidden="true"
-                class="pointer-events-none absolute bottom-3 right-3 h-4 w-4 border-b border-r border-[#E6C987]/65 rounded-br-md"></span>
-
-            <div data-gsap="mekar"
-                class="mx-auto inline-flex items-center justify-center rounded-full bg-[#472A1C] border border-[#E6C987]/80 px-3.5 py-2 shadow-[0_10px_24px_rgba(18,9,4,0.7)]">
-                <img src="{{ $asetJawa['gununganKecil'] }}" alt="" loading="lazy" decoding="async"
-                    class="w-11 opacity-95 animasi-ayun-3d">
-            </div>
-
-            <div data-gsap="turun" class="flex items-center justify-center gap-2.5 pt-0.5">
-                <span aria-hidden="true" class="h-px w-8 bg-gradient-to-r from-transparent to-[#E6C987]/75"></span>
-                <span aria-hidden="true" class="w-1.5 h-1.5 rotate-45 bg-[#E6C987]"></span>
-                <p class="text-[10px] font-bold uppercase tracking-[0.34em] text-[#E6C987]">
+        {{-- Blok Ucapan Matur Nuwun dengan Ruang Bernapas Lega --}}
+        <div class="mt-8 space-y-4 px-2">
+            <div data-gsap="turun" class="flex items-center justify-center gap-2.5">
+                <span aria-hidden="true" class="h-px w-8 bg-gradient-to-r from-transparent to-[#E8CA83]/80"></span>
+                <span aria-hidden="true" class="w-1.5 h-1.5 rotate-45 bg-[#E8CA83]"></span>
+                <p class="text-[10px] font-bold uppercase tracking-[0.36em] text-[#E8CA83]">
                     {{ $undangan->teksKustom('judul_penutup', 'Matur Nuwun') }}
                 </p>
-                <span aria-hidden="true" class="w-1.5 h-1.5 rotate-45 bg-[#E6C987]"></span>
-                <span aria-hidden="true" class="h-px w-8 bg-gradient-to-l from-transparent to-[#E6C987]/75"></span>
+                <span aria-hidden="true" class="w-1.5 h-1.5 rotate-45 bg-[#E8CA83]"></span>
+                <span aria-hidden="true" class="h-px w-8 bg-gradient-to-l from-transparent to-[#E8CA83]/80"></span>
             </div>
 
-            <p data-gsap="teks" class="text-xs sm:text-[13px] text-[#FFFAF5]/90 leading-relaxed max-w-xs mx-auto">
+            <p data-gsap="teks"
+                class="text-xs sm:text-[13px] text-[#FFF8EC]/88 leading-relaxed max-w-[295px] mx-auto">
                 {{ $undangan->teksKustom('ucapan_penutup', 'Atas kehadiran dan doa restu yang Bapak/Ibu/Saudara/i berikan, kami ucapkan terima kasih. Semoga Allah SWT senantiasa melimpahkan rahmat dan berkah-Nya kepada kita semua.') }}
             </p>
 
-            <div data-gsap="garis" class="flex items-center justify-center gap-3 px-10 pt-1" aria-hidden="true">
-                <span class="h-px flex-1 bg-gradient-to-r from-transparent to-[#E6C987]/50"></span>
-                <span class="w-1 h-1 rotate-45 bg-[#E6C987]"></span>
-                <span class="h-px flex-1 bg-gradient-to-l from-transparent to-[#E6C987]/50"></span>
+            <div data-gsap="garis" class="flex items-center justify-center gap-3 px-12 pt-1" aria-hidden="true">
+                <span class="h-px flex-1 bg-gradient-to-r from-transparent to-[#E8CA83]/50"></span>
+                <span class="w-1 h-1 rotate-45 bg-[#E8CA83]"></span>
+                <span class="h-px flex-1 bg-gradient-to-l from-transparent to-[#E8CA83]/50"></span>
             </div>
 
             <div class="pt-0.5 space-y-1.5">
-                <p data-gsap="naik" class="text-[10px] font-semibold uppercase tracking-[0.28em] text-[#E6C987]/88">
+                <p data-gsap="naik" class="text-[10px] font-semibold uppercase tracking-[0.3em] text-[#E8CA83]/88">
                     {{ $undangan->teksKustom('label_penutup', 'Kami Yang Berbahagia') }}
                 </p>
                 <p data-gsap="mekar" data-gsap-delay="0.06"
-                    class="font-kaligrafi text-[2.65rem] sm:text-5xl text-white leading-[1.12] drop-shadow-[0_3px_12px_rgba(18,9,4,0.55)]">
+                    class="font-kaligrafi text-[2.75rem] sm:text-5xl text-[#FFFBF4] leading-[1.12] drop-shadow-[0_3px_14px_rgba(14,7,3,0.75)]">
                     {{ $undangan->nama_panggilan_pria }} &amp; {{ $undangan->nama_panggilan_wanita }}
                 </p>
                 <p data-gsap="naik" data-gsap-delay="0.10"
-                    class="inline-block rounded-full border border-[#E6C987]/40 bg-[#2B180F]/70 px-3.5 py-1 text-[10px] font-medium uppercase tracking-[0.22em] text-[#F3E5AB]">
+                    class="inline-block rounded-full border border-[#E8CA83]/45 bg-[#1D0F08]/65 px-4 py-1 text-[10px] font-medium uppercase tracking-[0.24em] text-[#F3E5AB]">
                     {{ $hashtagPasangan }}
                 </p>
             </div>
         </div>
     </div>
 
-    <div data-gsap="kiri" data-gsap-delay="0.12" class="pointer-events-none absolute bottom-4 -left-5 w-28 sm:w-32 z-20">
-        <span class="block w-full -scale-x-100">
-            <img src="{{ $asetJawa['bungaLili'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
-                class="w-full opacity-92 drop-shadow-[0_8px_16px_rgba(24,12,6,0.45)] jawa-ayun-halus">
-        </span>
-    </div>
-    <div data-gsap="kanan" data-gsap-delay="0.12" class="pointer-events-none absolute bottom-4 -right-5 w-28 sm:w-32 z-20">
-        <img src="{{ $asetJawa['bungaLili'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
-            class="w-full opacity-92 drop-shadow-[0_8px_16px_rgba(24,12,6,0.45)] jawa-ayun-halus">
-    </div>
-
+    {{-- Hamparan Bunga Sogan Menutup Bagian Bawah dengan Jarak Lega --}}
     <div data-gsap="naik" data-gsap-delay="0.08" class="pointer-events-none absolute -bottom-2 inset-x-0 w-full z-[25]">
         <img src="{{ $asetJawa['bungaDepan'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
-            class="w-full opacity-95 drop-shadow-[0_-8px_18px_rgba(24,12,6,0.48)] bunga-penutup-ayun">
+            class="w-full opacity-95 drop-shadow-[0_-8px_18px_rgba(18,9,4,0.5)] bunga-penutup-ayun">
     </div>
 </section>
 

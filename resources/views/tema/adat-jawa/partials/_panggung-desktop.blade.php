@@ -6,21 +6,32 @@
         <img
             src="{{ $urlFotoLatar }}"
             alt="Ilustrasi Adat Jawa Keraton"
-            class="w-full h-full object-cover object-center scale-105 opacity-45 animasi-nafas"
+            loading="lazy"
+            decoding="async"
+            class="w-full h-full object-cover object-center scale-105 opacity-42 animasi-nafas"
         >
     </div>
-    <div aria-hidden="true" class="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#2B180F]/72 via-[#3B2316]/56 to-[#24130B]/80"></div>
+    <div aria-hidden="true" class="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#2B180F]/74 via-[#3B2316]/58 to-[#24130B]/82"></div>
     <div aria-hidden="true" class="pointer-events-none absolute inset-y-0 right-0 w-10 bg-gradient-to-l from-black/40 to-transparent z-30"></div>
-    <div aria-hidden="true" class="pointer-events-none absolute inset-5 xl:inset-7 {{ $tampilBarDemo ? 'top-18 xl:top-20' : '' }} rounded-3xl border border-[#D7BB83]/22 z-10"></div>
+    <div aria-hidden="true" class="pointer-events-none absolute inset-5 xl:inset-7 {{ $tampilBarDemo ? 'top-18 xl:top-20' : '' }} rounded-3xl border border-[#D7BB83]/24 z-10"></div>
 
-    @include('komponen-undangan.lapisan-motion', ['efekMotion' => 'wayang-flora', 'konteks' => 'panggung'])
+    <img
+        src="{{ $asetJawa['daunSudut'] }}"
+        alt=""
+        aria-hidden="true"
+        loading="lazy"
+        decoding="async"
+        class="pointer-events-none absolute top-0 left-0 w-36 xl:w-44 opacity-45 z-10"
+    >
 
     <div class="lapis-3d relative z-20 w-full max-w-[270px] xl:max-w-[330px] mx-auto px-6 flex flex-col items-center justify-center text-center text-[#FAF3E6]" style="--depth: 8px; --pz: 20px;">
         <div class="h-14 xl:h-16 flex items-center justify-center">
             <img
-                src="{{ $asetJawa['gununganKecil'] }}"
+                src="{{ $asetJawa['gunungan'] }}"
                 alt=""
-                class="w-11 xl:w-13 opacity-95 drop-shadow-[0_8px_18px_rgba(0,0,0,0.45)] animasi-ayun-3d"
+                loading="lazy"
+                decoding="async"
+                class="w-12 xl:w-14 opacity-95 drop-shadow-[0_8px_18px_rgba(0,0,0,0.45)] animasi-ayun-3d"
             >
         </div>
 

@@ -30,8 +30,8 @@ class TemaMotion3DTest extends TestCase
                 'kategori' => 'adat',
                 'tier' => 'premium',
                 'gaya' => 'keraton',
-                'ornamen' => 'aset-tema/adat-jawa/ornamen-gunungan.webp',
-                'penandaGerak' => 'animasi-burung',
+                'ornamen' => 'aset-tema/adat-jawa/gunungan-sogan.webp',
+                'penandaGerak' => 'animasi-debu-emas',
             ],
             [
                 'slug' => 'jawa-emerald',
@@ -183,7 +183,8 @@ class TemaMotion3DTest extends TestCase
             }
 
             if ($item['slug'] === 'adat-jawa') {
-                $respon->assertSee('rounded-[500px]', false)
+                $respon->assertSee('data-cerita-tumpuk', false)
+                    ->assertSee('data-cerita-lembar', false)
                     ->assertSee('diorama-kamera-3d', false)
                     ->assertSee('intro-seragam-panggung', false)
                     ->assertSee('data-sinema-gsap="jawa"', false)
@@ -220,22 +221,21 @@ class TemaMotion3DTest extends TestCase
     }
 
     /**
-     * Memastikan flagship Adat Jawa Keraton memiliki 10 aset WebP berlapis valid,
+     * Memastikan flagship Adat Jawa Keraton memakai set aset Sogan ringkas (6 WebP + WebM/MP4 ringan),
      * merender seluruh 13 seksi termasuk fitur baru, serta aman pada Mode Tanpa Foto (TF).
      */
     public function test_flagship_adat_jawa_merender_10_aset_berlapis_13_seksi_dan_mode_tanpa_foto(): void
     {
         $asetWajib = [
-            'aset-tema/adat-jawa/latar-hutan-jawa.webp',
-            'aset-tema/adat-jawa/pendopo-joglo.webp',
-            'aset-tema/adat-jawa/gunungan-pembuka.webp',
-            'aset-tema/adat-jawa/bingkai-ukiran.webp',
-            'aset-tema/adat-jawa/janur-kuning.webp',
-            'aset-tema/adat-jawa/sayap-wayang.webp',
-            'aset-tema/adat-jawa/bunga-depan.webp',
-            'aset-tema/adat-jawa/bunga-lili.webp',
-            'aset-tema/adat-jawa/motif-kawung-atas.webp',
-            'aset-tema/adat-jawa/motif-kawung-bawah.webp',
+            'aset-tema/adat-jawa/latar-joglo-sogan.webp',
+            'aset-tema/adat-jawa/hero-poster.webp',
+            'aset-tema/adat-jawa/gunungan-sogan.webp',
+            'aset-tema/adat-jawa/daun-sudut-emas.webp',
+            'aset-tema/adat-jawa/janur-sogan.webp',
+            'aset-tema/adat-jawa/bunga-depan-sogan.webp',
+            'aset-tema/adat-jawa/kawung-sogan.webp',
+            'aset-tema/adat-jawa/jawa-sogan-web.webm',
+            'aset-tema/adat-jawa/jawa-sogan-web.mp4',
         ];
 
         foreach ($asetWajib as $jalur) {
@@ -243,6 +243,10 @@ class TemaMotion3DTest extends TestCase
             $this->assertFileExists($penuh);
             $this->assertGreaterThan(10000, filesize($penuh));
         }
+
+        // Pastikan ukuran video hero ringan (< 2.5 MB) agar tetap cepat saat diakses banyak tamu serentak
+        $this->assertLessThan(2500000, filesize(public_path('aset-tema/adat-jawa/jawa-sogan-web.webm')));
+        $this->assertLessThan(2500000, filesize(public_path('aset-tema/adat-jawa/jawa-sogan-web.mp4')));
 
         Tema::create([
             'nama_tema' => 'Adat Jawa Keraton',
@@ -259,9 +263,11 @@ class TemaMotion3DTest extends TestCase
             ->assertSee('Berkshire+Swash', false)
             ->assertDontSee('Pinyon+Script', false)
             ->assertSee('Cormorant+Infant', false)
-            ->assertSee('jawa-sapu-kiri', false)
-            ->assertSee('jawa-bingkai-masuk', false)
-            ->assertSee('jawa-janur-kiri', false)
+            ->assertSee('data-respect-save-data="1"', false)
+            ->assertSee('data-lazy-video="1"', false)
+            ->assertSee('preload="metadata"', false)
+            ->assertSee('type="video/webm"', false)
+            ->assertSee('type="video/mp4"', false)
             ->assertSee('data-section-dress-code="keraton"', false)
             ->assertSee('data-section-doa-pengantin="keraton"', false)
             ->assertSee('data-section-turut-mengundang="keraton"', false)
@@ -276,10 +282,10 @@ class TemaMotion3DTest extends TestCase
             $respon->assertSee($jalur, false);
         }
 
-        // Mode Tanpa Foto (?tf=1) menyembunyikan foto mempelai & galeri tanpa merusak diorama
+        // Mode Tanpa Foto (?tf=1) menyembunyikan foto mempelai & galeri tanpa merusak hero
         $this->get('/demo/adat-jawa?kanvas=1&tf=1')
             ->assertOk()
-            ->assertSee('jawa-bingkai-masuk', false)
+            ->assertSee('aset-tema/adat-jawa/jawa-sogan-web.webm', false)
             ->assertSee('Satria', false)
             ->assertSee('Kinasih', false)
             ->assertDontSee('mempelai-pria.webp', false)

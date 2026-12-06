@@ -35,11 +35,11 @@
     $fotoWanitaUrl = \App\Support\MediaPublik::url($demo['foto_wanita'] ?? $fotoSampulRelatif) ?? $fotoCoupleUrl;
 
     $asetPosterJawa = $adalahAdatJawa ? [
-        'gunungan' => asset('aset-tema/adat-jawa/ornamen-gunungan.webp'),
-        'heroPoster' => asset('aset-tema/adat-jawa/hero-poster.webp'),
-        'hutan' => asset('aset-tema/adat-jawa/latar-hutan-jawa.webp'),
-        'sayapWayang' => asset('aset-tema/adat-jawa/sayap-wayang.webp'),
-        'bungaLili' => asset('aset-tema/adat-jawa/bunga-lili.webp'),
+        'gunungan' => asset('aset-tema/adat-jawa/gunungan-sogan.webp?v=4'),
+        'heroPoster' => asset('aset-tema/adat-jawa/hero-poster.webp?v=4'),
+        'joglo' => asset('aset-tema/adat-jawa/latar-joglo-sogan.webp?v=4'),
+        'daunSudut' => asset('aset-tema/adat-jawa/daun-sudut-emas.webp?v=4'),
+        'bungaDepan' => asset('aset-tema/adat-jawa/bunga-depan-sogan.webp?v=4'),
     ] : [];
 
     $asetPosterEmerald = $adalahJawaEmerald ? [
@@ -453,7 +453,7 @@
                     >
                     <div
                         class="absolute z-20 flex flex-col items-center justify-center text-center"
-                        style="inset: 17% 14% 37% 14%;"
+                        style="inset: 20% 17% 44% 17%;"
                     >
                         <p class="font-script leading-none drop-shadow-xs" style="font-size: 2.75cqw; color: #FFF8EC;">
                             The Wedding of
@@ -1022,7 +1022,7 @@
                     style="background-color: #3B2316; padding: 4.5cqw 1.65cqw 0;"
                 >
                     <img
-                        src="{{ $asetPosterJawa['hutan'] }}"
+                        src="{{ $asetPosterJawa['joglo'] }}"
                         alt=""
                         aria-hidden="true"
                         loading="lazy"
@@ -1034,20 +1034,27 @@
                         style="border-radius: 999px 999px 2.4cqw 2.4cqw; border: 0.32cqw solid #D7BB83; background-color: rgba(255,250,245,0.96); color: #2B180F; padding: 3.2cqw 1.5cqw 2.9cqw;"
                     >
                         <img
-                            src="{{ $asetPosterJawa['sayapWayang'] }}"
+                            src="{{ $asetPosterJawa['daunSudut'] }}"
                             alt=""
                             aria-hidden="true"
                             loading="lazy"
-                            class="pointer-events-none absolute -scale-x-100 opacity-85"
-                            style="top: 38%; left: -2.1cqw; width: 6.2cqw;"
+                            class="pointer-events-none absolute top-0 left-0 opacity-70"
+                            style="width: 7.2cqw;"
                         >
                         <img
-                            src="{{ $asetPosterJawa['bungaLili'] }}"
+                            src="{{ $asetPosterJawa['daunSudut'] }}"
                             alt=""
                             aria-hidden="true"
                             loading="lazy"
-                            class="pointer-events-none absolute opacity-90"
-                            style="top: 48%; right: -2.4cqw; width: 7.2cqw;"
+                            class="pointer-events-none absolute top-0 right-0 -scale-x-100 opacity-70"
+                            style="width: 7.2cqw;"
+                        >
+                        <img
+                            src="{{ $asetPosterJawa['bungaDepan'] }}"
+                            alt=""
+                            aria-hidden="true"
+                            loading="lazy"
+                            class="pointer-events-none absolute -bottom-1 inset-x-0 w-full opacity-85"
                         >
 
                         <div class="relative z-10 w-full">

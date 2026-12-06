@@ -533,6 +533,105 @@ export function buatPengendaliSinemaScroll() {
         });
     }
 
+    function inisialisasiCeritaTumpuk(panggung, statis = false) {
+        const daftarWadah = Array.from(panggung.querySelectorAll('[data-cerita-tumpuk]'));
+        if (!daftarWadah.length) {
+            return;
+        }
+
+        daftarWadah.forEach((wadah) => {
+            if (wadah.dataset.tumpukBound === '1') {
+                return;
+            }
+            wadah.dataset.tumpukBound = '1';
+
+            const lembarList = Array.from(wadah.querySelectorAll('[data-cerita-lembar]'));
+            const indikatorList = Array.from(wadah.querySelectorAll('[data-cerita-indikator]'));
+            const barProgres = wadah.querySelector('[data-cerita-progres]');
+            if (!lembarList.length) {
+                return;
+            }
+
+            const setAktif = (indeksAktif) => {
+                indikatorList.forEach((dot, i) => {
+                    dot.classList.toggle('is-aktif', i === indeksAktif);
+                    dot.classList.toggle('is-terlewati', i < indeksAktif);
+                });
+                if (barProgres) {
+                    const rasio = lembarList.length > 1 ? indeksAktif / (lembarList.length - 1) : 1;
+                    barProgres.style.transform = `scaleX(${Math.max(0.08, Math.min(1, rasio))})`;
+                }
+            };
+
+            if (statis) {
+                lembarList.forEach((lembar) => {
+                    lembar.style.position = 'relative';
+                    lembar.style.top = 'auto';
+                });
+                setAktif(lembarList.length - 1);
+                return;
+            }
+
+            const barDemo = document.querySelector('[data-bar-pratinjau]');
+            const tinggiBar = barDemo && barDemo.offsetParent !== null ? barDemo.offsetHeight || 56 : 0;
+            const batasAtasDasar = tinggiBar + 76;
+
+            lembarList.forEach((lembar, idx) => {
+                const kartu = lembar.querySelector('[data-cerita-kartu]') || lembar;
+                const tirai = lembar.querySelector('[data-cerita-tirai]');
+                lembar.style.position = 'sticky';
+                lembar.style.top = `${batasAtasDasar + idx * 14}px`;
+                lembar.style.zIndex = String(10 + idx);
+                kartu.style.transformOrigin = 'center top';
+                kartu.style.willChange = 'transform';
+
+                const stAktif = ScrollTrigger.create({
+                    trigger: lembar,
+                    start: 'top 56%',
+                    end: 'bottom 44%',
+                    onEnter: () => setAktif(idx),
+                    onEnterBack: () => setAktif(idx),
+                });
+                daftarTrigger.push(stAktif);
+
+                const lembarBerikut = lembarList[idx + 1];
+                if (!lembarBerikut) {
+                    return;
+                }
+
+                const stKedalaman = ScrollTrigger.create({
+                    trigger: lembarBerikut,
+                    start: 'top 86%',
+                    end: `top ${batasAtasDasar + (idx + 1) * 14}px`,
+                    scrub: 0.4,
+                    invalidateOnRefresh: true,
+                    onUpdate: (self) => {
+                        const p = self.progress;
+                        const skala = 1 - p * 0.065;
+                        const geserY = -p * 8;
+                        gsap.set(kartu, {
+                            scale: Number(skala.toFixed(4)),
+                            y: Number(geserY.toFixed(2)),
+                            overwrite: 'auto',
+                        });
+                        if (tirai) {
+                            tirai.style.opacity = (p * 0.28).toFixed(3);
+                        }
+                    },
+                    onLeaveBack: () => {
+                        gsap.set(kartu, { scale: 1, y: 0, overwrite: 'auto' });
+                        if (tirai) {
+                            tirai.style.opacity = '0';
+                        }
+                    },
+                });
+                daftarTrigger.push(stKedalaman);
+            });
+
+            setAktif(0);
+        });
+    }
+
     const kurangiGerak = () =>
         typeof window !== 'undefined' &&
         window.matchMedia &&
@@ -655,6 +754,7 @@ export function buatPengendaliSinemaScroll() {
             });
             inisialisasiAlurCerita(panggung, true);
             inisialisasiPilarMihrab(panggung, true);
+            inisialisasiCeritaTumpuk(panggung, true);
             return;
         }
 
@@ -777,6 +877,7 @@ export function buatPengendaliSinemaScroll() {
         inisialisasiDragHorizontal(panggung);
         inisialisasiAlurCerita(panggung, false);
         inisialisasiPilarMihrab(panggung, false);
+        inisialisasiCeritaTumpuk(panggung, false);
 
         if ('ResizeObserver' in window) {
             let tinggiTerakhir = panggung.offsetHeight || 0;

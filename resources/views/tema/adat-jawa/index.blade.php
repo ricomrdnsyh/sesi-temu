@@ -1,30 +1,30 @@
 @php
     $asetJawa = [
-        'latarKeraton' => asset('aset-tema/adat-jawa/latar-keraton.webp?v=2'),
-        'heroPoster' => asset('aset-tema/adat-jawa/hero-poster.webp'),
-        'latarHutan' => asset('aset-tema/adat-jawa/latar-hutan-jawa.webp'),
-        'pendopo' => asset('aset-tema/adat-jawa/pendopo-joglo.webp'),
-        'gununganBuka' => asset('aset-tema/adat-jawa/gunungan-pembuka.webp'),
-        'bingkaiUkiran' => asset('aset-tema/adat-jawa/bingkai-ukiran.webp'),
-        'janur' => asset('aset-tema/adat-jawa/janur-kuning.webp'),
-        'sayapWayang' => asset('aset-tema/adat-jawa/sayap-wayang.webp'),
-        'bungaDepan' => asset('aset-tema/adat-jawa/bunga-depan.webp'),
-        'bungaLili' => asset('aset-tema/adat-jawa/bunga-lili.webp'),
-        'kawungAtas' => asset('aset-tema/adat-jawa/motif-kawung-atas.webp'),
-        'kawungBawah' => asset('aset-tema/adat-jawa/motif-kawung-bawah.webp'),
-        'gununganKecil' => asset('aset-tema/adat-jawa/ornamen-gunungan.webp'),
-        'videoHero' => file_exists(public_path('aset-tema/adat-jawa/jawa-motion-hero.mp4'))
-            ? asset('aset-tema/adat-jawa/jawa-motion-hero.mp4?v=2')
+        'latarJoglo' => asset('aset-tema/adat-jawa/latar-joglo-sogan.webp?v=4'),
+        'heroPoster' => asset('aset-tema/adat-jawa/hero-poster.webp?v=4'),
+        'gunungan' => asset('aset-tema/adat-jawa/gunungan-sogan.webp?v=4'),
+        'daunSudut' => asset('aset-tema/adat-jawa/daun-sudut-emas.webp?v=4'),
+        'janur' => asset('aset-tema/adat-jawa/janur-sogan.webp?v=4'),
+        'bungaDepan' => asset('aset-tema/adat-jawa/bunga-depan-sogan.webp?v=4'),
+        'kawungSogan' => asset('aset-tema/adat-jawa/kawung-sogan.webp?v=3'),
+        'batikLatar' => asset('aset-tema/adat-jawa/batik-sogan-bg.webp?v=3'),
+        'videoHeroWebm' => file_exists(public_path('aset-tema/adat-jawa/jawa-sogan-web.webm'))
+            ? asset('aset-tema/adat-jawa/jawa-sogan-web.webm?v=4')
+            : null,
+        'videoHeroMp4' => file_exists(public_path('aset-tema/adat-jawa/jawa-sogan-web.mp4'))
+            ? asset('aset-tema/adat-jawa/jawa-sogan-web.mp4?v=4')
             : null,
     ];
 
-    extract(\App\Support\DataTemaUndangan::siapkan(
-        $undangan,
-        (bool) ($modeDemo ?? false),
-        (bool) ($modePratinjau ?? false),
-        'premium',
-        $asetJawa['latarKeraton']
-    ));
+    extract(
+        \App\Support\DataTemaUndangan::siapkan(
+            $undangan,
+            (bool) ($modeDemo ?? false),
+            (bool) ($modePratinjau ?? false),
+            'premium',
+            $asetJawa['latarJoglo'],
+        ),
+    );
 @endphp
 
 <!DOCTYPE html>
@@ -56,7 +56,7 @@
             transform: translate3d(0, 0, 0);
             visibility: visible;
             transition:
-                transform 2.35s cubic-bezier(0.42, 0, 0.22, 1),
+                transform 2.2s cubic-bezier(0.42, 0, 0.22, 1),
                 visibility 0s linear 0s;
             will-change: transform;
             backface-visibility: hidden;
@@ -71,24 +71,14 @@
             transform: translate3d(0, -105%, 0);
             visibility: hidden;
             transition:
-                transform 2.35s cubic-bezier(0.42, 0, 0.22, 1),
-                visibility 0s linear 2.38s;
+                transform 2.2s cubic-bezier(0.42, 0, 0.22, 1),
+                visibility 0s linear 2.24s;
         }
 
         .tirai-fade-halus.tirai-terbuka *,
         .tirai-fade-halus.tirai-terbuka *::before,
         .tirai-fade-halus.tirai-terbuka *::after {
             animation-play-state: paused !important;
-        }
-
-        .jawa-mask-kawung-atas {
-            -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.9) 18%, rgba(0, 0, 0, 0.25) 68%, transparent 100%);
-            mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.9) 18%, rgba(0, 0, 0, 0.25) 68%, transparent 100%);
-        }
-
-        .jawa-mask-kawung-bawah {
-            -webkit-mask-image: linear-gradient(0deg, rgba(0, 0, 0, 0.9) 18%, rgba(0, 0, 0, 0.25) 68%, transparent 100%);
-            mask-image: linear-gradient(0deg, rgba(0, 0, 0, 0.9) 18%, rgba(0, 0, 0, 0.25) 68%, transparent 100%);
         }
 
         @keyframes jawaSampulMasuk {
@@ -100,32 +90,6 @@
             100% {
                 opacity: 1;
                 transform: translate3d(0, 0, 0) scale(1);
-            }
-        }
-
-        @keyframes jawaSayapSampul {
-
-            0%,
-            100% {
-                transform: rotate(3deg) translate3d(0, 0, 0);
-            }
-
-            50% {
-                transform: rotate(-4deg) translate3d(3px, -5px, 0);
-            }
-        }
-
-        @keyframes jawaSinarKeraton {
-
-            0%,
-            100% {
-                opacity: 0.14;
-                transform: translate3d(-10%, 0, 0) rotate(-18deg);
-            }
-
-            50% {
-                opacity: 0.34;
-                transform: translate3d(12%, 0, 0) rotate(-14deg);
             }
         }
 
@@ -142,17 +106,15 @@
             }
         }
 
-        @keyframes jawaGarisCahaya {
+        @keyframes jawaAyunHalus {
 
             0%,
             100% {
-                opacity: 0.55;
-                transform: scaleX(0.92);
+                transform: rotate(-2deg) translate3d(0, 0, 0);
             }
 
             50% {
-                opacity: 1;
-                transform: scaleX(1);
+                transform: rotate(2deg) translate3d(0, -3px, 0);
             }
         }
 
@@ -168,38 +130,10 @@
             animation: jawaSampulMasuk 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.38s both;
         }
 
-        @keyframes jawaAyunHalus {
-
-            0%,
-            100% {
-                transform: rotate(-2.2deg) translate3d(0, 0, 0);
-            }
-
-            50% {
-                transform: rotate(2.2deg) translate3d(0, -3px, 0);
-            }
-        }
-
         .jawa-ayun-halus {
             transform-origin: bottom center;
-            animation: jawaAyunHalus 7.5s ease-in-out infinite;
+            animation: jawaAyunHalus 7.8s ease-in-out infinite;
             will-change: transform;
-        }
-
-        .jawa-sayap-sampul {
-            transform-origin: 22% 78%;
-            animation: jawaSayapSampul 7.2s ease-in-out infinite;
-            will-change: transform;
-        }
-
-        .jawa-sinar-keraton {
-            animation: jawaSinarKeraton 10.5s ease-in-out infinite;
-            will-change: transform, opacity;
-        }
-
-        .jawa-garis-cahaya {
-            animation: jawaGarisCahaya 5.5s ease-in-out infinite;
-            will-change: transform, opacity;
         }
 
         .jawa-tombol-kilau::after {
@@ -225,6 +159,28 @@
             will-change: opacity, transform;
         }
 
+        main[data-panggung-3d]>section:not([data-diorama-3d]):not([data-layout-cerita]) {
+            contain: layout style;
+        }
+
+        [data-layout-cerita="keraton"] [data-cerita-indikator] {
+            transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        [data-layout-cerita="keraton"] [data-cerita-indikator].is-terlewati {
+            background-color: rgba(71, 42, 28, 0.85);
+            color: #E8CA83;
+            border-color: rgba(215, 187, 131, 0.85);
+        }
+
+        [data-layout-cerita="keraton"] [data-cerita-indikator].is-aktif {
+            background: linear-gradient(135deg, #5A3523 0%, #2B180F 100%);
+            color: #FFF4D2;
+            border-color: #E8CA83;
+            transform: scale(1.12);
+            box-shadow: 0 0 0 4px rgba(215, 187, 131, 0.35), 0 8px 18px -6px rgba(43, 24, 15, 0.5);
+        }
+
         @media (prefers-reduced-motion: reduce) {
 
             .tirai-fade-halus.tirai-gulir-atas,
@@ -241,9 +197,6 @@
             .jawa-masuk-2,
             .jawa-masuk-3,
             .jawa-ayun-halus,
-            .jawa-sayap-sampul,
-            .jawa-sinar-keraton,
-            .jawa-garis-cahaya,
             .jawa-tombol-kilau::after {
                 animation: none !important;
                 opacity: 1;
@@ -268,11 +221,12 @@
             </div>
 
             <div data-latar-undangan aria-hidden="true"
-                class="pointer-events-none fixed inset-y-0 inset-x-0 mx-auto w-full lg:w-[460px] xl:w-[490px] z-0 overflow-hidden bg-[#DFCBB6]">
+                class="pointer-events-none fixed inset-y-0 inset-x-0 mx-auto w-full lg:w-[460px] xl:w-[490px] z-0 overflow-hidden bg-[#ECE1CE]">
                 <div data-latar-zoom class="relative w-full h-full overflow-hidden">
-                    <img src="{{ $urlFotoLatar }}" alt=""
+                    <img src="{{ $urlFotoLatar }}" alt="" decoding="async"
                         class="w-full h-full object-cover object-center">
-                    <div class="absolute inset-0 bg-gradient-to-b from-[#B58F6A]/18 via-[#C8A684]/12 to-[#8C6643]/22"></div>
+                    <div class="absolute inset-0 bg-gradient-to-b from-[#FAF2E1]/42 via-[#DFCBB0]/28 to-[#472A1C]/38">
+                    </div>
                 </div>
             </div>
 

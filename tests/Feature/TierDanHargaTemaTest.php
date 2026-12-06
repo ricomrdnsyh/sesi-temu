@@ -178,8 +178,8 @@ class TierDanHargaTemaTest extends TestCase
         $this->get('/demo/adat-jawa?kanvas=1')
             ->assertOk()
             ->assertSee('tirai-fade-halus')
-            ->assertSee('jawa-bingkai-masuk')
-            ->assertSee('jawa-sapu-kiri');
+            ->assertSee('jawa-sogan-web.webm')
+            ->assertSee('jawa-sogan-web.mp4');
 
         $this->get('/demo/sunda-heritage?kanvas=1')
             ->assertOk()
@@ -266,7 +266,7 @@ class TierDanHargaTemaTest extends TestCase
 
         foreach (['adat-jawa', 'luxury-noir', 'islami-syari'] as $slugTema) {
             $latarDiharapkan = $slugTema === 'adat-jawa'
-                ? 'aset-tema/adat-jawa/latar-hutan-jawa.webp'
+                ? 'aset-tema/adat-jawa/latar-joglo-sogan.webp'
                 : "aset-tema/{$slugTema}/latar-utama.webp";
 
             $this->get("/demo/{$slugTema}?kanvas=1&tf=1")

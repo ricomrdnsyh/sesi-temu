@@ -629,6 +629,11 @@
                 vid.defaultPlaybackRate = lajuPutar;
                 vid.playbackRate = lajuPutar;
 
+                // Mode hemat bandwidth multi-user: jangan unduh video penuh sebelum tamu menyentuh/membuka undangan
+                if (vid.dataset.lazyVideo === '1') {
+                    return;
+                }
+
                 let sudahDipanaskan = false;
                 const panaskanDecoder = () => {
                     if (sudahDipanaskan || this.undanganTerbuka || this.videoHeroSedangIntro || this
@@ -713,6 +718,21 @@
                     }
                 }
             },
+            panaskanVideoHero() {
+                const vid = this.$refs.heroVideo;
+                if (!vid || this.videoHeroGagal || this.videoHeroSiap) {
+                    return;
+                }
+                if (vid.preload !== 'auto') {
+                    vid.preload = 'auto';
+                }
+                if (vid.readyState === 0) {
+                    try {
+                        vid.load();
+                    } catch (e) {}
+                }
+                this.videoHeroSiap = true;
+            },
             bukaUndangan() {
                 this.undanganTerbuka = true;
                 this.autoScrollJedaManual = false;
@@ -738,6 +758,9 @@
                     } else {
                         this.teksHeroTampil = false;
                         this.videoHeroSedangIntro = true;
+                        if (vid.preload !== 'auto') {
+                            vid.preload = 'auto';
+                        }
                         vid.muted = true;
                         const lajuPutar = Math.max(0.5, Math.min(2, Number.parseFloat(vid.dataset.playbackRate ||
                             '1') || 1));
