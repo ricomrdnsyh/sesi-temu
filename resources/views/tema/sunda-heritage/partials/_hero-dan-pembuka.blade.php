@@ -1,5 +1,5 @@
 @php
-    $pakaiVideoHeroSunda = ! empty($asetSunda['videoHero']) && empty($urlFotoLatarCustom);
+    $pakaiVideoHeroSunda = (! empty($asetSunda['videoHeroWebm']) || ! empty($asetSunda['videoHero'])) && empty($urlFotoLatarCustom);
 @endphp
 
 <section
@@ -176,22 +176,36 @@
             <video
                 x-ref="heroVideo"
                 x-show="!videoHeroGagal"
-                src="{{ $asetSunda['videoHero'] }}"
                 data-start-at="0"
                 data-motion-lead="700"
                 data-playback-rate="1.2"
                 data-reveal-at="20.4"
                 data-settled-at="22.8"
+                data-respect-save-data="1"
+                data-lazy-video="1"
                 muted
                 playsinline
                 webkit-playsinline
-                preload="auto"
+                disablepictureinpicture
+                disableremoteplayback
+                preload="metadata"
                 x-on:timeupdate="pantauVideoHero($event)"
                 x-on:ended="selesaiVideoHero()"
                 x-on:error="videoHeroGagal = true; teksHeroTampil = true; videoHeroSedangIntro = false;"
                 style="transform: translateZ(0);"
                 class="absolute inset-0 z-10 w-full h-full object-cover object-center bg-[#3B1414] pointer-events-none select-none"
-            ></video>
+            >
+                @if (!empty($asetSunda['videoHeroWebm']))
+                    <source src="{{ $asetSunda['videoHeroWebm'] }}" type="video/webm">
+                @endif
+                @if (!empty($asetSunda['videoHero']))
+                    <source
+                        src="{{ $asetSunda['videoHero'] }}"
+                        type="video/mp4"
+                        x-on:error="videoHeroGagal = true; teksHeroTampil = true; videoHeroSedangIntro = false;"
+                    >
+                @endif
+            </video>
 
             <div
                 x-show="!videoHeroGagal"

@@ -59,7 +59,9 @@
                 <div class="pt-2">
                     <button
                         type="button"
-                        @click="bukaUndangan()"
+                        @pointerenter.once="panaskanVideoHero && panaskanVideoHero()"
+                            @touchstart.once.passive="panaskanVideoHero && panaskanVideoHero()"
+                            @click="bukaUndangan()"
                         class="garden-tombol-emas inline-flex items-center justify-center gap-2 rounded-full px-8 py-3 text-xs sm:text-sm font-bold uppercase tracking-[0.18em] active:scale-95 transition cursor-pointer"
                     >
                         <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -109,7 +111,9 @@
                             <div class="pt-2">
                                 <button
                                     type="button"
-                                    @click="bukaUndangan()"
+                                    @pointerenter.once="panaskanVideoHero && panaskanVideoHero()"
+                            @touchstart.once.passive="panaskanVideoHero && panaskanVideoHero()"
+                            @click="bukaUndangan()"
                                     class="garden-tombol-sage inline-flex items-center justify-center gap-2 rounded-full px-8 py-3 text-xs sm:text-sm font-bold uppercase tracking-[0.18em] transition cursor-pointer"
                                 >
                                     <span>{{ $undangan->teksKustom('sampul_tombol', 'Buka Undangan') }}</span>

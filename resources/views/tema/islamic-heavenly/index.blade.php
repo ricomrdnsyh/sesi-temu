@@ -1,4 +1,5 @@
 @php
+    $jalurVideoCelestialWebm = public_path('aset-tema/islamic-heavenly/islamic-heavenly-motion-hero.webm');
     $jalurVideoCelestial = public_path('aset-tema/islamic-heavenly/islamic-heavenly-motion-hero.mp4');
     $asetCelestial = [
         'latar' => asset('aset-tema/islamic-heavenly/latar-utama.webp'),
@@ -7,6 +8,7 @@
         'sabit' => asset('aset-tema/islamic-heavenly/ornamen-sabit.webp'),
         'bungaPenutup' => asset('aset-tema/islamic-heavenly/bunga-teratai-penutup.webp'),
         'heroPoster' => asset('aset-tema/islamic-heavenly/hero-poster.webp'),
+        'videoHeroWebm' => file_exists($jalurVideoCelestialWebm) ? asset('aset-tema/islamic-heavenly/islamic-heavenly-motion-hero.webm?v=1') : null,
         'videoHero' => file_exists($jalurVideoCelestial) ? asset('aset-tema/islamic-heavenly/islamic-heavenly-motion-hero.mp4?v=2') : null,
     ];
 

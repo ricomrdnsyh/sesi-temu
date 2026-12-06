@@ -1,10 +1,14 @@
 @php
+    $jalurVideoSyariWebm = public_path('aset-tema/islami-syari/islami-syari-motion-hero.webm');
     $jalurVideoSyari = public_path('aset-tema/islami-syari/islami-syari-motion-hero.mp4');
     $asetSyari = [
         'latar' => asset('aset-tema/islami-syari/latar-utama.webp'),
         'arabesque' => asset('aset-tema/islami-syari/ornamen-arabesque.webp'),
         'bungaPenutup' => asset('aset-tema/islami-syari/bunga-depan-penutup.webp?v=1'),
         'heroPoster' => asset('aset-tema/islami-syari/hero-poster.webp'),
+        'videoHeroWebm' => file_exists($jalurVideoSyariWebm)
+            ? asset('aset-tema/islami-syari/islami-syari-motion-hero.webm?v=1')
+            : null,
         'videoHero' => file_exists($jalurVideoSyari)
             ? asset('aset-tema/islami-syari/islami-syari-motion-hero.mp4?v=2')
             : null,

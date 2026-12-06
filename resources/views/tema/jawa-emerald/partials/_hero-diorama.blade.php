@@ -43,10 +43,13 @@
                 data-reveal-at="11.8"
                 data-settled-at="14.2"
                 data-respect-save-data="1"
+                data-lazy-video="1"
                 muted
                 playsinline
                 webkit-playsinline
-                preload="auto"
+                disablepictureinpicture
+                disableremoteplayback
+                preload="metadata"
                 x-on:timeupdate="pantauVideoHero($event)"
                 x-on:ended="selesaiVideoHero()"
                 x-on:error="videoHeroGagal = true; teksHeroTampil = true; videoHeroSedangIntro = false;"

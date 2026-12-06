@@ -99,7 +99,9 @@
                 <div class="pt-2">
                     <button
                         type="button"
-                        @click="bukaUndangan()"
+                        @pointerenter.once="panaskanVideoHero && panaskanVideoHero()"
+                            @touchstart.once.passive="panaskanVideoHero && panaskanVideoHero()"
+                            @click="bukaUndangan()"
                         class="sunda-tombol-emas inline-flex items-center justify-center gap-2 rounded-full px-8 py-3 text-xs sm:text-sm font-bold uppercase tracking-[0.18em] shadow-[0_14px_30px_-8px_rgba(0,0,0,0.6)] active:scale-95 transition cursor-pointer"
                     >
                         <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -153,6 +155,8 @@
                     <div class="pt-1.5">
                         <button
                             type="button"
+                            @pointerenter.once="panaskanVideoHero && panaskanVideoHero()"
+                            @touchstart.once.passive="panaskanVideoHero && panaskanVideoHero()"
                             @click="bukaUndangan()"
                             class="sunda-tombol-marun inline-flex items-center justify-center gap-2 rounded-full px-8 py-2.5 text-[11px] sm:text-xs font-bold uppercase tracking-[0.2em] shadow-[0_12px_26px_-8px_rgba(90,30,30,0.55)] active:scale-[0.98] transition cursor-pointer"
                         >

@@ -1,4 +1,5 @@
 @php
+    $jalurVideoRusticWebm = public_path('aset-tema/rustic-floral/rustic-floral-motion-hero.webm');
     $jalurVideoRustic = public_path('aset-tema/rustic-floral/rustic-floral-motion-hero.mp4');
     $asetRustic = [
         'latar' => asset('aset-tema/rustic-floral/latar-utama.webp?v=2'),
@@ -7,6 +8,9 @@
         'bungaPenutup' => asset('aset-tema/rustic-floral/bunga-depan-penutup.webp?v=2'),
         'garland' => asset('aset-tema/rustic-floral/garland-bunga-rustic.webp?v=1'),
         'heroPoster' => asset('aset-tema/rustic-floral/hero-poster.webp'),
+        'videoHeroWebm' => file_exists($jalurVideoRusticWebm)
+            ? asset('aset-tema/rustic-floral/rustic-floral-motion-hero.webm?v=1')
+            : null,
         'videoHero' => file_exists($jalurVideoRustic)
             ? asset('aset-tema/rustic-floral/rustic-floral-motion-hero.mp4?v=2')
             : null,

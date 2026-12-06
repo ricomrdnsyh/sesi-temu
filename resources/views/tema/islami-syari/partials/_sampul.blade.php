@@ -91,6 +91,8 @@
                     <div class="pt-1">
                         <button
                             type="button"
+                            @pointerenter.once="panaskanVideoHero && panaskanVideoHero()"
+                            @touchstart.once.passive="panaskanVideoHero && panaskanVideoHero()"
                             @click="bukaUndangan()"
                             class="inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#C9A85F] via-[#EFE0B4] to-[#C9A85F] border border-[#FFF7DE]/60 px-8 py-2.5 text-[11px] sm:text-xs font-semibold uppercase tracking-[0.2em] text-[#092623] shadow-[0_14px_30px_-8px_rgba(197,160,89,0.45)] hover:brightness-105 active:scale-[0.98] transition cursor-pointer"
                         >
@@ -195,6 +197,8 @@
                     <div class="pt-1">
                         <button
                             type="button"
+                            @pointerenter.once="panaskanVideoHero && panaskanVideoHero()"
+                            @touchstart.once.passive="panaskanVideoHero && panaskanVideoHero()"
                             @click="bukaUndangan()"
                             class="syari-tombol inline-flex items-center justify-center gap-2 rounded-full px-8 py-2.5 text-[11px] sm:text-xs font-semibold uppercase tracking-[0.2em] shadow-[0_14px_28px_-10px_rgba(14,58,54,0.45)] active:scale-[0.98] transition cursor-pointer"
                         >

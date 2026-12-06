@@ -1,4 +1,5 @@
 @php
+    $jalurVideoSundaWebm = public_path('aset-tema/sunda-heritage/sunda-motion-hero.webm');
     $jalurVideoSunda = public_path('aset-tema/sunda-heritage/sunda-motion-hero.mp4');
     $asetSunda = [
         'latar' => asset('aset-tema/sunda-heritage/latar-utama.webp'),
@@ -7,6 +8,7 @@
         'tiraiKujang' => asset('aset-tema/sunda-heritage/tirai-kujang-pembuka.webp'),
         'bingkaiPriangan' => asset('aset-tema/sunda-heritage/bingkai-priangan.webp'),
         'bungaDepan' => asset('aset-tema/sunda-heritage/bunga-depan-sunda.webp'),
+        'videoHeroWebm' => file_exists($jalurVideoSundaWebm) ? asset('aset-tema/sunda-heritage/sunda-motion-hero.webm?v=1') : null,
         'videoHero' => file_exists($jalurVideoSunda) ? asset('aset-tema/sunda-heritage/sunda-motion-hero.mp4?v=4') : null,
     ];
 

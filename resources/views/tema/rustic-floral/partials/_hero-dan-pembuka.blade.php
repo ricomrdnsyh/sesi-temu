@@ -1,5 +1,5 @@
 @php
-    $pakaiVideoHeroRustic = ! empty($asetRustic['videoHero']) && empty($urlFotoLatarCustom);
+    $pakaiVideoHeroRustic = (! empty($asetRustic['videoHeroWebm']) || ! empty($asetRustic['videoHero'])) && empty($urlFotoLatarCustom);
 @endphp
 
 <section
@@ -99,22 +99,36 @@
             <video
                 x-ref="heroVideo"
                 x-show="!videoHeroGagal"
-                src="{{ $asetRustic['videoHero'] }}"
                 data-start-at="0"
                 data-motion-lead="850"
                 data-playback-rate="1"
                 data-reveal-at="11.6"
                 data-settled-at="14.2"
+                data-respect-save-data="1"
+                data-lazy-video="1"
                 muted
                 playsinline
                 webkit-playsinline
-                preload="auto"
+                disablepictureinpicture
+                disableremoteplayback
+                preload="metadata"
                 x-on:timeupdate="pantauVideoHero($event)"
                 x-on:ended="selesaiVideoHero()"
                 x-on:error="videoHeroGagal = true; teksHeroTampil = true; videoHeroSedangIntro = false;"
                 style="transform: translate3d(2.2%, 0, 0) scale(1.06);"
                 class="absolute inset-0 z-10 w-full h-full object-cover object-center bg-[#FBF7EE] pointer-events-none select-none"
-            ></video>
+            >
+                @if (!empty($asetRustic['videoHeroWebm']))
+                    <source src="{{ $asetRustic['videoHeroWebm'] }}" type="video/webm">
+                @endif
+                @if (!empty($asetRustic['videoHero']))
+                    <source
+                        src="{{ $asetRustic['videoHero'] }}"
+                        type="video/mp4"
+                        x-on:error="videoHeroGagal = true; teksHeroTampil = true; videoHeroSedangIntro = false;"
+                    >
+                @endif
+            </video>
 
             <div
                 x-show="!videoHeroGagal"

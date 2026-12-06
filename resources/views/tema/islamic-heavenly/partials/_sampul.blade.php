@@ -75,7 +75,9 @@
                     </div>
 
                     <div class="pt-1">
-                        <button type="button" @click="bukaUndangan()"
+                        <button type="button" @pointerenter.once="panaskanVideoHero && panaskanVideoHero()"
+                            @touchstart.once.passive="panaskanVideoHero && panaskanVideoHero()"
+                            @click="bukaUndangan()"
                             class="inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#CFA756] via-[#EED694] to-[#CFA756] border border-[#FFF6D8]/60 px-8 py-2.5 text-[11px] sm:text-xs font-semibold uppercase tracking-[0.2em] text-[#091322] shadow-[0_14px_30px_-8px_rgba(217,182,100,0.45)] hover:brightness-105 active:scale-[0.98] transition cursor-pointer">
                             <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                                 stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -163,7 +165,9 @@
                     </div>
 
                     <div class="pt-1">
-                        <button type="button" @click="bukaUndangan()"
+                        <button type="button" @pointerenter.once="panaskanVideoHero && panaskanVideoHero()"
+                            @touchstart.once.passive="panaskanVideoHero && panaskanVideoHero()"
+                            @click="bukaUndangan()"
                             class="inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#CFA756] via-[#EED694] to-[#CFA756] border border-[#FFF6D8]/60 px-8 py-2.5 text-[11px] sm:text-xs font-semibold uppercase tracking-[0.2em] text-[#091322] shadow-[0_14px_30px_-8px_rgba(0,0,0,0.68)] hover:brightness-105 active:scale-[0.98] transition cursor-pointer">
                             <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none"
                                 stroke="currentColor" stroke-width="2" stroke-linecap="round"
