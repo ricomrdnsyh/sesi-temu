@@ -90,6 +90,16 @@ class DatabaseSeeder extends Seeder
                     'aktif' => true,
                 ],
                 [
+                    'nama_tema' => 'Jawa Maroon Agung',
+                    'slug' => 'jawa-maroon',
+                    'kategori' => 'adat',
+                    'tier' => 'eksklusif',
+                    'harga' => 129000,
+                    'lokasi_view' => 'tema.jawa-maroon.index',
+                    'gambar_pratinjau' => 'aset-demo/tema-jawa-maroon.webp',
+                    'aktif' => true,
+                ],
+                [
                     'nama_tema' => 'Sunda Siger Heritage',
                     'slug' => 'sunda-heritage',
                     'kategori' => 'adat',

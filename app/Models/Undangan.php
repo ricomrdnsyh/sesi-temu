@@ -270,6 +270,7 @@ class Undangan extends Model
         'velvet-garden' => 'editorial_gilda',
         'adat-jawa' => 'java_heritage',
         'jawa-emerald' => 'java_heritage',
+        'jawa-maroon' => 'java_heritage',
         'sunda-heritage' => 'berkshire_adat',
         'islami-syari' => 'arabesque_amiri',
         'islamic-heavenly' => 'arabesque_amiri',
@@ -804,7 +805,7 @@ class Undangan extends Model
         ];
 
         $khususTema = match ($slugTema) {
-            'adat-jawa', 'jawa-emerald' => [
+            'adat-jawa', 'jawa-emerald', 'jawa-maroon' => [
                 'sampul_judul' => 'The Wedding of',
                 'judul_mempelai' => 'We Are Getting Married!',
                 'pengantar_mempelai' => 'Dengan memohon rahmat dan ridho Allah SWT, kami bermaksud menyelenggarakan upacara pernikahan putra-putri kami:',
@@ -904,6 +905,7 @@ class Undangan extends Model
 
         $mempelai = match ($slugTema) {
             'adat-jawa', 'jawa-emerald' => ['rasio' => round(176 / 288, 4), 'label' => 'Potret Kapsul (11:18)', 'bentuk' => 'pill'],
+            'jawa-maroon' => ['rasio' => round(4 / 4.8, 4), 'label' => '5:6 Editorial', 'bentuk' => 'rect'],
             'editorial-monokrom' => ['rasio' => 0.75, 'label' => '3:4 Editorial', 'bentuk' => 'rect'],
             'islami-syari' => ['rasio' => 0.8, 'label' => '4:5 Mihrab', 'bentuk' => 'arch'],
             'islamic-heavenly' => ['rasio' => round(4 / 4.35, 4), 'label' => 'Potret (~11:12)', 'bentuk' => 'rect'],
@@ -915,6 +917,7 @@ class Undangan extends Model
 
         $pembuka = match ($slugTema) {
             'adat-jawa', 'jawa-emerald' => ['rasio' => round(4 / 4.2, 4), 'label' => 'Hampir Kotak (~1:1)', 'bentuk' => 'rect'],
+            'jawa-maroon' => ['rasio' => round(4 / 3.5, 4), 'label' => 'Editorial (~8:7)', 'bentuk' => 'rect'],
             'editorial-monokrom' => ['rasio' => round(4 / 3, 4), 'label' => '4:3 Editorial', 'bentuk' => 'rect'],
             'luxury-noir' => ['rasio' => 1.6, 'label' => '16:10 Sinema', 'bentuk' => 'rect'],
             'islamic-heavenly' => ['rasio' => round(4 / 4.6, 4), 'label' => 'Potret (~7:8)', 'bentuk' => 'rect'],
@@ -924,12 +927,13 @@ class Undangan extends Model
         };
 
         $cerita = match ($slugTema) {
-            'adat-jawa', 'jawa-emerald', 'islami-syari' => ['rasio' => round(4 / 3, 4), 'label' => '4:3 Cerita', 'bentuk' => 'rect'],
+            'adat-jawa', 'jawa-emerald', 'jawa-maroon', 'islami-syari' => ['rasio' => round(4 / 3, 4), 'label' => '4:3 Cerita', 'bentuk' => 'rect'],
             default => ['rasio' => 1.6, 'label' => '16:10 Cerita', 'bentuk' => 'rect'],
         };
 
         $penutup = match ($slugTema) {
             'adat-jawa', 'jawa-emerald' => ['rasio' => round(4 / 4.5, 4), 'label' => 'Potret Lengkung', 'bentuk' => 'arch'],
+            'jawa-maroon' => ['rasio' => round(16 / 11, 4), 'label' => '16:11 Panoramik', 'bentuk' => 'rect'],
             'editorial-monokrom' => ['rasio' => 0.8, 'label' => '4:5 Editorial', 'bentuk' => 'rect'],
             'luxury-noir', 'royal-ivory' => ['rasio' => 0.75, 'label' => '3:4 Penutup', 'bentuk' => 'rect'],
             'rustic-floral', 'velvet-garden' => ['rasio' => round(780 / 960, 4), 'label' => '4:5 Lengkung', 'bentuk' => 'arch'],

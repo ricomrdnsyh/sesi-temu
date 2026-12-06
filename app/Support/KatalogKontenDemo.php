@@ -351,6 +351,111 @@ class KatalogKontenDemo
                 ],
             ],
 
+            'jawa-maroon' => [
+                'pria' => [
+                    'panggilan' => 'Prabu',
+                    'lengkap' => 'R.M. Prabu Danendra Kusuma, M.T.',
+                    'ayah' => 'Bpk. K.R.T. H. Danendra Kusuma',
+                    'ibu' => 'Ibu Hj. R.Ay. Retno Wulandari',
+                ],
+                'wanita' => [
+                    'panggilan' => 'Kirana',
+                    'lengkap' => 'R.Aj. Kirana Laraswati, S.Psi.',
+                    'ayah' => 'Bpk. H. Wibowo Sastroamidjojo',
+                    'ibu' => 'Ibu Hj. Endang Sulistyowati',
+                ],
+                'foto_pria' => 'aset-demo/galeri/jawa-maroon/pria.webp',
+                'foto_wanita' => 'aset-demo/galeri/jawa-maroon/wanita.webp',
+                'foto_sampul' => 'aset-demo/sampul-jawa-maroon.webp',
+                'foto_pembuka' => 'aset-demo/galeri/jawa-maroon/galeri-02.webp',
+                'foto_penutup' => 'aset-demo/galeri/jawa-maroon/galeri-04.webp',
+                'musik_latar' => 'musik/gamelan-lembut.mp3',
+                'hari_lagi' => 32,
+                'sosial_media' => [
+                    'instagram_pria' => 'prabu.danendra',
+                    'instagram_wanita' => 'kirana.laraswati',
+                ],
+                'dress_code' => [
+                    'catatan' => 'Disarankan mengenakan kebaya beludru marun, batik Truntum prada emas, atau busana gading hangat yang santun.',
+                    'warna' => ['#4A1120', '#7D2339', '#E5C57B', '#FCF7F1'],
+                ],
+                'turut_mengundang' => [
+                    'pihak_wanita' => "Keluarga Besar Bpk. H. Wibowo Sastroamidjojo\nKeluarga Besar Ibu Hj. Endang Sulistyowati\nTrah Sastroamidjojo Yogyakarta",
+                    'pihak_pria' => "Keluarga Besar Bpk. K.R.T. H. Danendra Kusuma\nKeluarga Besar Ibu Hj. R.Ay. Retno Wulandari\nPaguyuban Keraton Mataram",
+                ],
+                'kutipan_ayat' => 'Dan di antara tanda-tanda (kebesaran)-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang. (QS. Ar-Rum: 21)',
+                'cerita_cinta' => [
+                    [
+                        'judul' => 'Pertemuan di Pendopo Mataram',
+                        'tanggal' => 'Agustus 2023',
+                        'cerita' => 'Berawal dari perhelatan pameran batik klasik dan pagelaran karawitan di kawasan Keraton Yogyakarta.',
+                        'foto' => 'aset-demo/galeri/jawa-maroon/galeri-01.webp',
+                    ],
+                    [
+                        'judul' => 'Lamaran & Peningsetan',
+                        'tanggal' => 'Februari 2026',
+                        'cerita' => 'Dua keluarga besar bersatu dalam restu dan doa khidmat pada prosesi peningsetan bernuansa marun emas.',
+                        'foto' => 'aset-demo/galeri/jawa-maroon/galeri-04.webp',
+                    ],
+                    [
+                        'judul' => 'Pawiwahan Agung',
+                        'tanggal' => '2026',
+                        'cerita' => 'Melangkah menapaki lembaran baru rumah tangga melalui prosesi adat Panggih Yogyakarta yang sakral.',
+                        'foto' => 'aset-demo/galeri/jawa-maroon/galeri-06.webp',
+                    ],
+                ],
+                'live_streaming' => [
+                    'aktif' => true,
+                    'platform' => 'YouTube Live Keraton Mataram',
+                    'link' => 'https://youtube.com',
+                ],
+                'alamat_kado_fisik' => 'Ndalem Danendran Jl. Rotowijayan No. 48, Kraton, Yogyakarta 55132',
+                'acara' => [
+                    [
+                        'nama_acara' => 'Akad Nikah & Upacara Panggih',
+                        'waktu_mulai' => '08:00:00',
+                        'waktu_selesai' => '10:30:00',
+                        'zona_waktu' => 'WIB',
+                        'nama_tempat' => 'Pendopo Ageng Ndalem Pujokusuman',
+                        'alamat_lengkap' => 'Jl. Brigjen Katamso No. 45, Keparakan, Mergangsan, Yogyakarta',
+                        'link_maps' => 'https://maps.google.com/?q=Ndalem+Pujokusuman+Yogyakarta',
+                    ],
+                    [
+                        'nama_acara' => 'Resepsi Pahargyan Agung',
+                        'waktu_mulai' => '11:30:00',
+                        'waktu_selesai' => '15:00:00',
+                        'zona_waktu' => 'WIB',
+                        'nama_tempat' => 'Pendopo Agung Royal Ambarrukmo',
+                        'alamat_lengkap' => 'Jl. Laksda Adisucipto No. 81, Caturtunggal, Sleman, Yogyakarta',
+                        'link_maps' => 'https://maps.google.com/?q=Pendopo+Agung+Royal+Ambarrukmo+Yogyakarta',
+                    ],
+                ],
+                'galeri' => [
+                    ['lokasi_foto' => 'aset-demo/galeri/jawa-maroon/galeri-01.webp', 'keterangan' => 'Langkah Bersama di Pendopo Gebyok Marun'],
+                    ['lokasi_foto' => 'aset-demo/galeri/jawa-maroon/galeri-02.webp', 'keterangan' => 'Kehangatan Cahaya Lentera di Ndalem Mataram'],
+                    ['lokasi_foto' => 'aset-demo/galeri/jawa-maroon/galeri-03.webp', 'keterangan' => 'Genggaman Janji & Ronce Melati Suci'],
+                    ['lokasi_foto' => 'aset-demo/galeri/jawa-maroon/galeri-04.webp', 'keterangan' => 'Tatapan Hangat di Bawah Lentera Pendopo'],
+                    ['lokasi_foto' => 'aset-demo/galeri/jawa-maroon/galeri-05.webp', 'keterangan' => 'Anggunnya Beludru Marun & Sulam Prada Emas'],
+                    ['lokasi_foto' => 'aset-demo/galeri/jawa-maroon/galeri-06.webp', 'keterangan' => 'Sinar Pagi di Pendopo Agung Yogyakarta'],
+                    ['lokasi_foto' => 'aset-demo/galeri/jawa-maroon/galeri-07.webp', 'keterangan' => 'Harmoni Anggrek Putih & Tiang Jati Ukir'],
+                    ['lokasi_foto' => 'aset-demo/galeri/jawa-maroon/galeri-08.webp', 'keterangan' => 'Pesona Kebaya Beludru Marun & Ronce Melati'],
+                    ['lokasi_foto' => 'aset-demo/galeri/jawa-maroon/galeri-09.webp', 'keterangan' => 'Wibawa Beskap Beludru Marun & Keris Pusaka'],
+                    ['lokasi_foto' => 'aset-demo/galeri/jawa-maroon/galeri-10.webp', 'keterangan' => 'Momen Khidmat Menuju Pahargyan Agung'],
+                ],
+                'amplop' => [
+                    ['nama_bank' => 'BCA', 'nomor_rekening' => '8020394812', 'atas_nama' => 'Prabu Danendra Kusuma'],
+                    ['nama_bank' => 'Mandiri', 'nomor_rekening' => '1370019283745', 'atas_nama' => 'Kirana Laraswati'],
+                ],
+                'ucapan' => [
+                    ['nama_tamu' => 'K.R.T. Hadiwijoyo & Keluarga', 'status_kehadiran' => 'hadir', 'jumlah_tamu' => 2, 'ucapan_doa' => 'Sugeng manggih kabagyan kangge Mas Prabu lan Mbak Kirana. Mugi dados brayat sakinah mawaddah warahmah.'],
+                    ['nama_tamu' => 'Laras Puspita', 'status_kehadiran' => 'hadir', 'jumlah_tamu' => 2, 'ucapan_doa' => 'Ndherek bingah! Megah sekali nuansa marun emas dan Joglo keratonnya, insyaAllah rawuh di Yogyakarta.'],
+                    ['nama_tamu' => 'dr. Dimas Baskoro', 'status_kehadiran' => 'hadir', 'jumlah_tamu' => 2, 'ucapan_doa' => 'Barakallahu lakuma wa baraka alaikuma. Semoga selalu rukun, penuh kasih, dan diberkahi sepanjang masa.'],
+                    ['nama_tamu' => 'Nadia Maharani', 'status_kehadiran' => 'ragu', 'jumlah_tamu' => 1, 'ucapan_doa' => 'Selamat Mbak Kirana & Mas Prabu! Sedang menyesuaikan jadwal penerbangan ke Jogja, doa terbaik selalu menyertai.'],
+                    ['nama_tamu' => 'Bpk. H. Santoso & Ibu', 'status_kehadiran' => 'hadir', 'jumlah_tamu' => 2, 'ucapan_doa' => 'Wilujeng temantenan putra-putri terkasih. Mugi lancar sedaya prosesi ijab, panggih, lan pahargyan.'],
+                    ['nama_tamu' => 'Fajar Nugroho', 'status_kehadiran' => 'tidak_hadir', 'jumlah_tamu' => 1, 'ucapan_doa' => 'Mohon maaf belum bisa hadir langsung karena dinas luar kota, akan turut menyaksikan melalui YouTube Live!'],
+                ],
+            ],
+
             'sunda-heritage' => [
                 'pria' => [
                     'panggilan' => 'Bagja',

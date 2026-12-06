@@ -43,6 +43,15 @@ class TemaMotion3DTest extends TestCase
                 'penandaGerak' => 'animasi-debu-emas',
             ],
             [
+                'slug' => 'jawa-maroon',
+                'nama' => 'Jawa Maroon Agung',
+                'kategori' => 'adat',
+                'tier' => 'eksklusif',
+                'gaya' => 'maroon',
+                'ornamen' => 'aset-tema/jawa-maroon/gunungan-maroon.webp',
+                'penandaGerak' => 'animasi-debu-emas',
+            ],
+            [
                 'slug' => 'sunda-heritage',
                 'nama' => 'Sunda Siger Heritage',
                 'kategori' => 'adat',
@@ -192,6 +201,19 @@ class TemaMotion3DTest extends TestCase
                     ->assertSee('data-lenis-prevent', false);
 
                 // Mode embed (Studio Ganti Tema) tidak merender intro splash agar pergantian tema instan
+                $this->get('/demo/'.$item['slug'].'?kanvas=1&embed=1')
+                    ->assertOk()
+                    ->assertDontSee('class="intro-pembuka-tirai', false)
+                    ->assertDontSee('intro-seragam-panggung', false);
+            } elseif ($item['slug'] === 'jawa-maroon') {
+                $respon->assertSee('data-pilar-mihrab', false)
+                    ->assertSee('diorama-kamera-3d', false)
+                    ->assertSee('intro-seragam-panggung', false)
+                    ->assertSee('jawa-maroon-motion-hero.mp4', false)
+                    ->assertSee('data-sinema-gsap="jawa"', false)
+                    ->assertSee('data-gsap="potret"', false)
+                    ->assertSee('data-lenis-prevent', false);
+
                 $this->get('/demo/'.$item['slug'].'?kanvas=1&embed=1')
                     ->assertOk()
                     ->assertDontSee('class="intro-pembuka-tirai', false)
@@ -368,6 +390,96 @@ class TemaMotion3DTest extends TestCase
             ->assertDontSee('sampul-jawa-emerald.webp', false)
             ->assertDontSee('aset-demo/galeri/jawa-emerald/pria.webp', false)
             ->assertDontSee('aset-demo/galeri/jawa-emerald/wanita.webp', false);
+    }
+
+    /**
+     * Memastikan tema Jawa Maroon Agung memiliki video hero dual-format ringan, seluruh aset WebP valid,
+     * 13 seksi utuh (termasuk Laras Kisah Pilar Emas & mode hemat data), serta mode Tanpa Foto (?tf=1).
+     */
+    public function test_jawa_maroon_merender_video_terkompresi_dual_format_aset_dan_mode_tanpa_foto(): void
+    {
+        $pathWebm = public_path('aset-tema/jawa-maroon/jawa-maroon-motion-hero.webm');
+        $pathMp4 = public_path('aset-tema/jawa-maroon/jawa-maroon-motion-hero.mp4');
+
+        $this->assertFileExists($pathWebm);
+        $this->assertFileExists($pathMp4);
+        $this->assertGreaterThan(100_000, filesize($pathWebm));
+        $this->assertLessThan(2_800_000, filesize($pathWebm));
+        $this->assertGreaterThan(100_000, filesize($pathMp4));
+        $this->assertLessThan(2_900_000, filesize($pathMp4));
+
+        $asetWajib = [
+            'aset-tema/jawa-maroon/hero-poster.webp',
+            'aset-tema/jawa-maroon/latar-pendopo-maroon.webp',
+            'aset-tema/jawa-maroon/gunungan-maroon.webp',
+            'aset-tema/jawa-maroon/truntum-maroon.webp',
+            'aset-tema/jawa-maroon/batik-maroon-bg.webp',
+            'aset-tema/jawa-maroon/anggrek-sudut-maroon.webp',
+            'aset-demo/tema-jawa-maroon.webp',
+            'aset-demo/sampul-jawa-maroon.webp',
+            'aset-demo/galeri/jawa-maroon/pria.webp',
+            'aset-demo/galeri/jawa-maroon/wanita.webp',
+            'aset-demo/galeri/jawa-maroon/galeri-10.webp',
+        ];
+
+        foreach ($asetWajib as $jalur) {
+            $penuh = public_path($jalur);
+            $this->assertFileExists($penuh);
+            $this->assertGreaterThan(10_000, filesize($penuh));
+        }
+
+        Tema::create([
+            'nama_tema' => 'Jawa Maroon Agung',
+            'slug' => 'jawa-maroon',
+            'kategori' => 'adat',
+            'tier' => 'eksklusif',
+            'harga' => 129000,
+            'lokasi_view' => 'tema.jawa-maroon.index',
+            'gambar_pratinjau' => 'aset-demo/tema-jawa-maroon.webp',
+            'aktif' => true,
+        ]);
+
+        $respon = $this->get('/demo/jawa-maroon?kanvas=1&to=Raden+Mas+Prabu');
+        $respon->assertOk()
+            ->assertSee('Raden Mas Prabu', false)
+            ->assertSee('jawa-maroon-motion-hero.webm', false)
+            ->assertSee('jawa-maroon-motion-hero.mp4', false)
+            ->assertSee('truntum-maroon.webp', false)
+            ->assertSee('anggrek-sudut-maroon.webp', false)
+            ->assertSee('aset-demo/galeri/jawa-maroon/galeri-10.webp', false)
+            ->assertDontSee('aset-demo/galeri/adat-jawa/', false)
+            ->assertDontSee('aset-tema/adat-jawa/', false)
+            ->assertSee('type="video/webm"', false)
+            ->assertSee('type="video/mp4"', false)
+            ->assertSee('data-respect-save-data="1"', false)
+            ->assertSee('data-lazy-video="1"', false)
+            ->assertSee('preload="metadata"', false)
+            ->assertSee('data-reveal-at="11.5"', false)
+            ->assertSee('data-section-pembuka="maroon"', false)
+            ->assertSee('data-layout-mempelai="maroon"', false)
+            ->assertSee('data-layout-countdown="maroon"', false)
+            ->assertSee('data-layout-acara="maroon"', false)
+            ->assertSee('data-section-dress-code="maroon"', false)
+            ->assertSee('data-layout-cerita="maroon"', false)
+            ->assertSee('data-pilar-mihrab', false)
+            ->assertSee('data-layout-galeri="maroon"', false)
+            ->assertSee('data-section-doa-pengantin="maroon"', false)
+            ->assertSee('data-section-turut-mengundang="maroon"', false)
+            ->assertSee('data-layout-penutup="maroon"', false)
+            ->assertSee('Amplop Digital', false)
+            ->assertSee('prabu.danendra', false)
+            ->assertSee('kirana.laraswati', false);
+
+        // Mode Tanpa Foto (?tf=1) menyembunyikan foto mempelai & galeri tanpa merusak hero video
+        $this->get('/demo/jawa-maroon?kanvas=1&tf=1')
+            ->assertOk()
+            ->assertSee('Prabu', false)
+            ->assertSee('Kirana', false)
+            ->assertSee('aset-tema/jawa-maroon/latar-pendopo-maroon.webp', false)
+            ->assertSee('aset-tema/jawa-maroon/gunungan-maroon.webp', false)
+            ->assertDontSee('sampul-jawa-maroon.webp', false)
+            ->assertDontSee('aset-demo/galeri/jawa-maroon/pria.webp', false)
+            ->assertDontSee('aset-demo/galeri/jawa-maroon/wanita.webp', false);
     }
 
     /**
