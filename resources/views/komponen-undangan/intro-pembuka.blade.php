@@ -40,6 +40,17 @@
             'tajam' => false,
             'nama_class' => 'font-serif text-[1.95rem] sm:text-[2.2rem] font-semibold tracking-[0.05em]',
         ],
+        'adat-betawi' => [
+            'bg' => 'radial-gradient(circle at 50% 42%, #A8481F 0%, #762D12 58%, #451808 100%)',
+            'teks' => '#FCF8EE',
+            'aksen' => '#F5D984',
+            'aksen_lembut' => 'rgba(218, 166, 56, 0.34)',
+            'pendar' => 'rgba(245, 217, 132, 0.16)',
+            'eyebrow' => 'Adat Betawi · Palang Pintu',
+            'bismillah' => false,
+            'tajam' => false,
+            'nama_class' => 'font-serif text-[1.95rem] sm:text-[2.2rem] font-semibold tracking-[0.05em]',
+        ],
         'sunda-heritage' => [
             'bg' => 'radial-gradient(circle at 50% 42%, #5C1D1D 0%, #3E1212 58%, #220909 100%)',
             'teks' => '#FFFDF8',

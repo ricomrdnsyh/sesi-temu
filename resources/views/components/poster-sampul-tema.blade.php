@@ -16,6 +16,7 @@
     $adalahAdatJawa = $tema->slug === 'adat-jawa';
     $adalahJawaEmerald = $tema->slug === 'jawa-emerald';
     $adalahJawaMaroon = $tema->slug === 'jawa-maroon';
+    $adalahAdatBetawi = $tema->slug === 'adat-betawi';
     $adalahSundaHeritage = $tema->slug === 'sunda-heritage';
     $adalahIslamiSyari = $tema->slug === 'islami-syari';
     $adalahIslamicHeavenly = $tema->slug === 'islamic-heavenly';
@@ -55,6 +56,13 @@
         'heroPoster' => asset('aset-tema/jawa-maroon/hero-poster.webp?v=1'),
         'pendopo' => asset('aset-tema/jawa-maroon/latar-pendopo-maroon.webp?v=1'),
         'anggrekSudut' => asset('aset-tema/jawa-maroon/anggrek-sudut-maroon.webp?v=2'),
+    ] : [];
+
+    $asetPosterBetawi = $adalahAdatBetawi ? [
+        'crest' => asset('aset-tema/adat-betawi/kembang-kelapa-crest.webp?v=2'),
+        'heroPoster' => asset('aset-tema/adat-betawi/hero-poster.webp?v=1'),
+        'rumah' => asset('aset-tema/adat-betawi/latar-rumah-kebaya.webp?v=1'),
+        'gigiBalang' => asset('aset-tema/adat-betawi/gigi-balang-betawi.webp?v=2'),
     ] : [];
 
     $asetPosterSunda = $adalahSundaHeritage ? [
@@ -109,16 +117,16 @@
     $ukuranJudul = mb_strlen($tema->nama_tema) > 19 ? '4.4cqw' : '4.9cqw';
 
     $warnaTitanium = match (true) {
-        $adalahRoyalIvory, $adalahRusticFloral, $adalahAdatJawa, $adalahJawaEmerald, $adalahJawaMaroon, $adalahSundaHeritage => 'desert',
+        $adalahRoyalIvory, $adalahRusticFloral, $adalahAdatJawa, $adalahJawaEmerald, $adalahJawaMaroon, $adalahAdatBetawi, $adalahSundaHeritage => 'desert',
         $adalahEditorialMonokrom, $adalahIslamiSyari => 'natural',
         default => 'black',
     };
 
-    $statusHeroGelap = $adalahRusticFloral || $adalahRoyalIvory || $adalahJawaMaroon || (!$adalahAdatJawa && !$adalahJawaEmerald && !$adalahSundaHeritage && !$adalahIslamiSyari && !$adalahIslamicHeavenly && !$adalahVelvetGarden && !$adalahEditorialMonokrom && !$adalahLuxuryNoir && empty($poster['gelap']));
+    $statusHeroGelap = $adalahRusticFloral || $adalahRoyalIvory || $adalahJawaMaroon || $adalahAdatBetawi || (!$adalahAdatJawa && !$adalahJawaEmerald && !$adalahSundaHeritage && !$adalahIslamiSyari && !$adalahIslamicHeavenly && !$adalahVelvetGarden && !$adalahEditorialMonokrom && !$adalahLuxuryNoir && empty($poster['gelap']));
     $homeHeroGelap = $adalahRusticFloral;
 
-    $statusInteriorGelap = $adalahRusticFloral || $adalahRoyalIvory || $adalahEditorialMonokrom || $adalahIslamiSyari || $adalahSundaHeritage || (!$adalahLuxuryNoir && !$adalahVelvetGarden && !$adalahIslamicHeavenly && !$adalahAdatJawa && !$adalahJawaEmerald && !$adalahJawaMaroon && empty($poster['gelap']));
-    $homeInteriorGelap = $adalahRusticFloral || $adalahRoyalIvory || $adalahVelvetGarden || $adalahAdatJawa || $adalahJawaEmerald || $adalahJawaMaroon || $adalahSundaHeritage || $adalahIslamiSyari || (!$adalahLuxuryNoir && !$adalahEditorialMonokrom && !$adalahIslamicHeavenly && empty($poster['gelap']));
+    $statusInteriorGelap = $adalahRusticFloral || $adalahRoyalIvory || $adalahEditorialMonokrom || $adalahIslamiSyari || $adalahSundaHeritage || (!$adalahLuxuryNoir && !$adalahVelvetGarden && !$adalahIslamicHeavenly && !$adalahAdatJawa && !$adalahJawaEmerald && !$adalahJawaMaroon && !$adalahAdatBetawi && empty($poster['gelap']));
+    $homeInteriorGelap = $adalahRusticFloral || $adalahRoyalIvory || $adalahVelvetGarden || $adalahAdatJawa || $adalahJawaEmerald || $adalahJawaMaroon || $adalahAdatBetawi || $adalahSundaHeritage || $adalahIslamiSyari || (!$adalahLuxuryNoir && !$adalahEditorialMonokrom && !$adalahIslamicHeavenly && empty($poster['gelap']));
 
     $posisiIphoneKiri = 'left: 10.6cqw; bottom: 5.1cqw; width: 37.8cqw; height: 75.8cqw;';
     $posisiIphoneKanan = 'right: 10.6cqw; bottom: 10.4cqw; width: 36.2cqw; height: 72.6cqw;';
@@ -540,6 +548,37 @@
                             {{ $wanitaPanggilan }}
                         </p>
                         <p class="uppercase font-semibold leading-none" style="margin-top: 1.3cqw; padding: 0.32cqw 1.1cqw; border-radius: 9999px; background: rgba(74,17,32,0.88); font-size: 1.05cqw; letter-spacing: 0.22em; color: #FCF7F1;">
+                            {{ $poster['tanggal_pendek'] }}
+                        </p>
+                    </div>
+                </div>
+            @elseif ($adalahAdatBetawi)
+                <div class="relative w-full h-full overflow-hidden text-center" style="background: #762D12;">
+                    <img
+                        src="{{ $asetPosterBetawi['heroPoster'] }}"
+                        alt="{{ $tema->nama_tema }}"
+                        loading="lazy"
+                        class="absolute inset-0 w-full h-full object-cover object-center"
+                    >
+                    <div
+                        class="absolute z-20 flex flex-col items-center justify-center text-center"
+                        style="inset: 19% 17% 38% 17%; filter: drop-shadow(0 2px 8px rgba(255,255,255,0.92));"
+                    >
+                        <p class="uppercase font-bold leading-none" style="font-size: 1.05cqw; letter-spacing: 0.24em; color: #C94558;">
+                            Adat Betawi
+                        </p>
+                        <p class="font-serif-poster font-bold uppercase leading-[1.06]" style="margin-top: 1.0cqw; font-size: 3.65cqw; letter-spacing: 0.09em; color: #762D12;">
+                            {{ $priaPanggilan }}
+                        </p>
+                        <div class="flex items-center justify-center gap-[0.85cqw]" style="margin: 0.3cqw 0;">
+                            <span style="height: 0.15cqw; width: 2.7cqw; background: rgba(218,166,56,0.95);"></span>
+                            <span class="font-script leading-none" style="font-size: 2.9cqw; color: #2C7A4F;">&amp;</span>
+                            <span style="height: 0.15cqw; width: 2.7cqw; background: rgba(218,166,56,0.95);"></span>
+                        </div>
+                        <p class="font-serif-poster font-bold uppercase leading-[1.06]" style="font-size: 3.65cqw; letter-spacing: 0.09em; color: #762D12;">
+                            {{ $wanitaPanggilan }}
+                        </p>
+                        <p class="uppercase font-semibold leading-none" style="margin-top: 1.3cqw; padding: 0.32cqw 1.1cqw; border-radius: 9999px; background: #8F3B19; font-size: 1.05cqw; letter-spacing: 0.22em; color: #F5D984;">
                             {{ $poster['tanggal_pendek'] }}
                         </p>
                     </div>
@@ -1287,6 +1326,75 @@
                             <div
                                 class="inline-flex items-center justify-center uppercase font-bold"
                                 style="margin-top: 0.72cqw; padding: 0.36cqw 1.35cqw; font-size: 0.74cqw; letter-spacing: 0.14em; border-radius: 9999px; background: linear-gradient(135deg, #F4DFAA 0%, #CFA654 100%); color: #2A0812;"
+                            >
+                                Save The Date &middot; {{ $poster['tanggal_pendek'] }}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            @elseif ($adalahAdatBetawi)
+                <div
+                    class="relative w-full h-full overflow-hidden flex items-stretch justify-center"
+                    style="background-color: #762D12; padding: 4.5cqw 1.65cqw 0;"
+                >
+                    <img
+                        src="{{ $asetPosterBetawi['rumah'] }}"
+                        alt=""
+                        aria-hidden="true"
+                        loading="lazy"
+                        class="pointer-events-none absolute inset-0 w-full h-full object-cover object-top opacity-70"
+                    >
+
+                    <div
+                        class="relative z-10 w-full flex flex-col items-center justify-between text-center overflow-hidden shadow-lg"
+                        style="border-radius: 2.4cqw; border: 0.32cqw solid #DAA638; background-color: rgba(252,248,238,0.96); color: #4E1C0A; padding: 0 0 2.6cqw;"
+                    >
+                        <img
+                            src="{{ $asetPosterBetawi['gigiBalang'] }}"
+                            alt=""
+                            aria-hidden="true"
+                            loading="lazy"
+                            class="pointer-events-none w-full object-cover object-top"
+                            style="height: 3.6cqw;"
+                        >
+
+                        <div class="relative z-10 w-full px-1">
+                            <img
+                                src="{{ $asetPosterBetawi['crest'] }}"
+                                alt=""
+                                aria-hidden="true"
+                                loading="lazy"
+                                class="mx-auto"
+                                style="width: 7.2cqw;"
+                            >
+                            <p class="font-serif-poster font-bold leading-[1.08]" style="margin-top: 0.45cqw; font-size: 2.25cqw; color: #762D12;">
+                                Abang &amp; None<br>Betawi
+                            </p>
+                        </div>
+
+                        <div
+                            class="relative z-10 overflow-hidden shadow-md"
+                            style="width: 17.5cqw; height: 24cqw; border-radius: 1.8cqw; border: 0.3cqw solid #DAA638; box-shadow: 0 0.8cqw 2cqw rgba(118,45,18,0.28);"
+                        >
+                            <img
+                                src="{{ $fotoWanitaUrl }}"
+                                alt="{{ $wanitaLengkap }}"
+                                loading="lazy"
+                                class="w-full h-full object-cover"
+                                style="object-position: 50% 18%;"
+                            >
+                        </div>
+
+                        <div class="relative z-10 w-full px-1">
+                            <p class="font-serif-poster font-bold leading-none" style="font-size: 2.6cqw; color: #762D12;">
+                                {{ $wanitaPanggilan }}
+                            </p>
+                            <p class="font-serif-poster font-bold truncate leading-tight" style="margin-top: 0.35cqw; font-size: 1.2cqw;">
+                                {{ $wanitaLengkap }}
+                            </p>
+                            <div
+                                class="inline-flex items-center justify-center uppercase font-bold"
+                                style="margin-top: 0.7cqw; padding: 0.36cqw 1.35cqw; font-size: 0.74cqw; letter-spacing: 0.14em; border-radius: 9999px; background: #2C7A4F; color: #FCF8EE;"
                             >
                                 Save The Date &middot; {{ $poster['tanggal_pendek'] }}
                             </div>

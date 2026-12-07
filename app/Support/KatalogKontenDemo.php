@@ -456,6 +456,111 @@ class KatalogKontenDemo
                 ],
             ],
 
+            'adat-betawi' => [
+                'pria' => [
+                    'panggilan' => 'Farhan',
+                    'lengkap' => 'Farhan Mahendra, S.T.',
+                    'ayah' => 'Bpk. Mulyadi Santoso',
+                    'ibu' => 'Ibu Siti Rohmah',
+                ],
+                'wanita' => [
+                    'panggilan' => 'Salma',
+                    'lengkap' => 'Salma Kartika, S.E.',
+                    'ayah' => 'Bpk. Ridwan Hakim',
+                    'ibu' => 'Ibu Aminah Kartika',
+                ],
+                'foto_pria' => 'aset-demo/galeri/adat-betawi/pria.webp',
+                'foto_wanita' => 'aset-demo/galeri/adat-betawi/wanita.webp',
+                'foto_sampul' => 'aset-demo/sampul-adat-betawi.webp',
+                'foto_pembuka' => 'aset-demo/galeri/adat-betawi/galeri-01.webp',
+                'foto_penutup' => 'aset-demo/galeri/adat-betawi/galeri-02.webp',
+                'musik_latar' => 'musik/lagu-pernikahan-kita.mp3',
+                'hari_lagi' => 26,
+                'sosial_media' => [
+                    'instagram_pria' => 'farhan.mahendra',
+                    'instagram_wanita' => 'salma.kartika',
+                ],
+                'dress_code' => [
+                    'catatan' => 'Disarankan mengenakan kebaya encim, batik Betawi Pucuk Rebung, atau paduan warna terakota, kuning emas, hijau daun, dan krem gading.',
+                    'warna' => ['#9E441A', '#DAA638', '#2C7A4F', '#FCF8EE'],
+                ],
+                'turut_mengundang' => [
+                    'pihak_wanita' => "Keluarga Besar Bpk. Ridwan Hakim\nKeluarga Besar Ibu Aminah Kartika\nSesepuh Kampung Betawi Condet",
+                    'pihak_pria' => "Keluarga Besar Bpk. Mulyadi Santoso\nKeluarga Besar Ibu Siti Rohmah\nPaguyuban Keluarga Betawi Kemang",
+                ],
+                'kutipan_ayat' => 'Buah kecapi di atas meja, harum melati di tepi serambi. Dua hati berjanji setia, merajut kasih sepanjang hari dalam restu adat dan keluarga.',
+                'cerita_cinta' => [
+                    [
+                        'judul' => 'Berjumpa di Setu Babakan',
+                        'tanggal' => 'September 2023',
+                        'cerita' => 'Pertemuan hangat bermula dari kolaborasi festival budaya, tari topeng, dan kuliner tradisional Betawi di kawasan Setu Babakan, Jakarta Selatan.',
+                        'foto' => 'aset-demo/galeri/adat-betawi/galeri-01.webp',
+                    ],
+                    [
+                        'judul' => 'Ngedelengin & Nglamar',
+                        'tanggal' => 'Januari 2026',
+                        'cerita' => 'Kedua keluarga besar bersilaturahmi penuh kehangatan membawa roti buaya dan hantaran dalam tradisi lamaran khas Betawi.',
+                        'foto' => 'aset-demo/galeri/adat-betawi/galeri-04.webp',
+                    ],
+                    [
+                        'judul' => 'Buka Palang Pintu',
+                        'tanggal' => '2026',
+                        'cerita' => 'Melangkah menuju pelaminan Rumah Kebaya dalam balutan adat Betawi yang meriah, penuh pantun, Kembang Kelapa, dan restu keluarga.',
+                        'foto' => 'aset-demo/galeri/adat-betawi/galeri-06.webp',
+                    ],
+                ],
+                'live_streaming' => [
+                    'aktif' => true,
+                    'platform' => 'YouTube Live & Instagram',
+                    'link' => 'https://youtube.com',
+                ],
+                'alamat_kado_fisik' => 'Jl. Raya Condet No. 88, Batu Ampar, Kramat Jati, Jakarta Timur 13520',
+                'acara' => [
+                    [
+                        'nama_acara' => 'Akad Nikah & Palang Pintu',
+                        'waktu_mulai' => '08:00:00',
+                        'waktu_selesai' => '10:30:00',
+                        'zona_waktu' => 'WIB',
+                        'nama_tempat' => 'Pendopo Budaya Setu Babakan',
+                        'alamat_lengkap' => 'Jl. RM. Kahfi II, Srengseng Sawah, Jagakarsa, Jakarta Selatan',
+                        'link_maps' => 'https://maps.google.com/?q=Setu+Babakan+Jakarta+Selatan',
+                    ],
+                    [
+                        'nama_acara' => 'Resepsi Adat Betawi',
+                        'waktu_mulai' => '11:30:00',
+                        'waktu_selesai' => '15:00:00',
+                        'zona_waktu' => 'WIB',
+                        'nama_tempat' => 'Bale Betawi Pewayangan',
+                        'alamat_lengkap' => 'Jl. Raya Taman Mini Indonesia Indah, Cipayung, Jakarta Timur',
+                        'link_maps' => 'https://maps.google.com/?q=Taman+Mini+Indonesia+Indah+Jakarta',
+                    ],
+                ],
+                'galeri' => [
+                    ['lokasi_foto' => 'aset-demo/galeri/adat-betawi/galeri-01.webp', 'keterangan' => 'Abang & None di Pelataran Rumah Kebaya'],
+                    ['lokasi_foto' => 'aset-demo/galeri/adat-betawi/galeri-02.webp', 'keterangan' => 'Melangkah Bersama Berlatar Kembang Kelapa'],
+                    ['lokasi_foto' => 'aset-demo/galeri/adat-betawi/galeri-03.webp', 'keterangan' => 'Genggaman Hangat di Serambi Gigi Balang'],
+                    ['lokasi_foto' => 'aset-demo/galeri/adat-betawi/galeri-04.webp', 'keterangan' => 'Pelaminan Adat & Semarak Kembang Kelapa'],
+                    ['lokasi_foto' => 'aset-demo/galeri/adat-betawi/galeri-05.webp', 'keterangan' => 'Senyum Bahagia di Serambi Kuning Betawi'],
+                    ['lokasi_foto' => 'aset-demo/galeri/adat-betawi/galeri-06.webp', 'keterangan' => 'Pintu Ukir Betawi & Rona Emas Tradisi'],
+                    ['lokasi_foto' => 'aset-demo/galeri/adat-betawi/galeri-07.webp', 'keterangan' => 'Cincin Nikah, Ronce Melati & Kain Pucuk Rebung'],
+                    ['lokasi_foto' => 'aset-demo/galeri/adat-betawi/galeri-08.webp', 'keterangan' => 'Anggunnya Kebaya Kerancang & Kembang Goyang'],
+                    ['lokasi_foto' => 'aset-demo/galeri/adat-betawi/galeri-09.webp', 'keterangan' => 'Wibawa Jubah Terakota & Peci Sulam Emas'],
+                    ['lokasi_foto' => 'aset-demo/galeri/adat-betawi/galeri-10.webp', 'keterangan' => 'Restu & Kebersamaan Menuju Pelaminan'],
+                ],
+                'amplop' => [
+                    ['nama_bank' => 'BCA', 'nomor_rekening' => '5410293847', 'atas_nama' => 'Farhan Mahendra'],
+                    ['nama_bank' => 'Mandiri', 'nomor_rekening' => '1240019283745', 'atas_nama' => 'Salma Kartika'],
+                ],
+                'ucapan' => [
+                    ['nama_tamu' => 'Bang Syamsudin & Keluarga', 'status_kehadiran' => 'hadir', 'jumlah_tamu' => 2, 'ucapan_doa' => 'Selamat menempuh hidup baru Bang Farhan & Neng Salma! Semoga rumah tangganya rukun, bahagia, dan penuh rezeki.'],
+                    ['nama_tamu' => 'Mpok Nurhayati', 'status_kehadiran' => 'hadir', 'jumlah_tamu' => 2, 'ucapan_doa' => 'Cakep bener undangannya! Rumah Kebaya, Gigi Balang, sama Kembang Kelapanya kental banget nuansa Betawinya!'],
+                    ['nama_tamu' => 'dr. Reza Fadillah', 'status_kehadiran' => 'hadir', 'jumlah_tamu' => 2, 'ucapan_doa' => 'Lancar jaya prosesi palang pintu dan akad nikahnya Bang! Siap pantun balas di Setu Babakan!'],
+                    ['nama_tamu' => 'Nabila Azzahra', 'status_kehadiran' => 'ragu', 'jumlah_tamu' => 1, 'ucapan_doa' => 'Selamat Salma & Farhan! Sedang usahakan datang saat resepsi siang, doa terbaik selalu menyertai.'],
+                    ['nama_tamu' => 'Bpk. Taufik & Ibu', 'status_kehadiran' => 'hadir', 'jumlah_tamu' => 2, 'ucapan_doa' => 'Semoga kedua mempelai selalu dilimpahi kebahagiaan, kesehatan, dan keharmonisan sepanjang masa.'],
+                    ['nama_tamu' => 'Ilham Saputra', 'status_kehadiran' => 'tidak_hadir', 'jumlah_tamu' => 1, 'ucapan_doa' => 'Maaf belum bisa hadir langsung karena dinas luar kota, pasti ikut menyaksikan lewat YouTube Live!'],
+                ],
+            ],
+
             'sunda-heritage' => [
                 'pria' => [
                     'panggilan' => 'Bagja',

@@ -52,6 +52,15 @@ class TemaMotion3DTest extends TestCase
                 'penandaGerak' => 'animasi-debu-emas',
             ],
             [
+                'slug' => 'adat-betawi',
+                'nama' => 'Adat Betawi Kebaya',
+                'kategori' => 'adat',
+                'tier' => 'eksklusif',
+                'gaya' => 'betawi',
+                'ornamen' => 'aset-tema/adat-betawi/kembang-kelapa-crest.webp',
+                'penandaGerak' => 'animasi-debu-emas',
+            ],
+            [
                 'slug' => 'sunda-heritage',
                 'nama' => 'Sunda Siger Heritage',
                 'kategori' => 'adat',
@@ -210,6 +219,20 @@ class TemaMotion3DTest extends TestCase
                     ->assertSee('diorama-kamera-3d', false)
                     ->assertSee('intro-seragam-panggung', false)
                     ->assertSee('jawa-maroon-motion-hero.mp4', false)
+                    ->assertSee('data-sinema-gsap="jawa"', false)
+                    ->assertSee('data-gsap="potret"', false)
+                    ->assertSee('data-lenis-prevent', false);
+
+                $this->get('/demo/'.$item['slug'].'?kanvas=1&embed=1')
+                    ->assertOk()
+                    ->assertDontSee('class="intro-pembuka-tirai', false)
+                    ->assertDontSee('intro-seragam-panggung', false);
+            } elseif ($item['slug'] === 'adat-betawi') {
+                $respon->assertSee('adat-betawi-motion-hero.webm', false)
+                    ->assertSee('adat-betawi-motion-hero.mp4', false)
+                    ->assertSee('gigi-balang-betawi.webp', false)
+                    ->assertSee('diorama-kamera-3d', false)
+                    ->assertSee('intro-seragam-panggung', false)
                     ->assertSee('data-sinema-gsap="jawa"', false)
                     ->assertSee('data-gsap="potret"', false)
                     ->assertSee('data-lenis-prevent', false);
@@ -480,6 +503,115 @@ class TemaMotion3DTest extends TestCase
             ->assertDontSee('sampul-jawa-maroon.webp', false)
             ->assertDontSee('aset-demo/galeri/jawa-maroon/pria.webp', false)
             ->assertDontSee('aset-demo/galeri/jawa-maroon/wanita.webp', false);
+    }
+
+    /**
+     * Memastikan tema Adat Betawi Kebaya memiliki video dual-format ringan, seluruh aset original Betawi valid
+     * tanpa mengambil aset tema adat lain, 13 seksi utuh, serta aman pada mode Tanpa Foto (?tf=1).
+     */
+    public function test_adat_betawi_merender_video_terkompresi_dual_format_aset_dan_mode_tanpa_foto(): void
+    {
+        $pathWebm = public_path('aset-tema/adat-betawi/adat-betawi-motion-hero.webm');
+        $pathMp4 = public_path('aset-tema/adat-betawi/adat-betawi-motion-hero.mp4');
+
+        $this->assertFileExists($pathWebm);
+        $this->assertFileExists($pathMp4);
+        $this->assertGreaterThan(100_000, filesize($pathWebm));
+        $this->assertLessThan(2_500_000, filesize($pathWebm));
+        $this->assertGreaterThan(100_000, filesize($pathMp4));
+        $this->assertLessThan(2_800_000, filesize($pathMp4));
+
+        $asetWajib = [
+            'aset-tema/adat-betawi/hero-poster.webp',
+            'aset-tema/adat-betawi/latar-rumah-kebaya.webp',
+            'aset-tema/adat-betawi/gigi-balang-betawi.webp',
+            'aset-tema/adat-betawi/batik-pucuk-rebung.webp',
+            'aset-tema/adat-betawi/kembang-kelapa-crest.webp',
+            'aset-tema/adat-betawi/ornamen-sudut-betawi.webp',
+            'aset-demo/tema-adat-betawi.webp',
+            'aset-demo/sampul-adat-betawi.webp',
+            'aset-demo/galeri/adat-betawi/pria.webp',
+            'aset-demo/galeri/adat-betawi/wanita.webp',
+            'aset-demo/galeri/adat-betawi/galeri-10.webp',
+        ];
+
+        foreach ($asetWajib as $jalur) {
+            $penuh = public_path($jalur);
+            $this->assertFileExists($penuh);
+            $this->assertGreaterThan(10_000, filesize($penuh));
+        }
+
+        Tema::create([
+            'nama_tema' => 'Adat Betawi Kebaya',
+            'slug' => 'adat-betawi',
+            'kategori' => 'adat',
+            'tier' => 'eksklusif',
+            'harga' => 129000,
+            'lokasi_view' => 'tema.adat-betawi.index',
+            'gambar_pratinjau' => 'aset-demo/tema-adat-betawi.webp',
+            'aktif' => true,
+        ]);
+
+        $respon = $this->get('/demo/adat-betawi?kanvas=1&to=Bang+Udin');
+        $respon->assertOk()
+            ->assertSee('Bang Udin', false)
+            ->assertSee('adat-betawi-motion-hero.webm', false)
+            ->assertSee('adat-betawi-motion-hero.mp4', false)
+            ->assertSee('gigi-balang-betawi.webp', false)
+            ->assertSee('kembang-kelapa-crest.webp', false)
+            ->assertSee('aset-demo/galeri/adat-betawi/galeri-10.webp', false)
+            ->assertDontSee('aset-tema/adat-jawa/', false)
+            ->assertDontSee('aset-tema/jawa-emerald/', false)
+            ->assertDontSee('aset-tema/jawa-maroon/', false)
+            ->assertDontSee('aset-tema/sunda-heritage/', false)
+            ->assertDontSee('aset-tema/islami-syari/', false)
+            ->assertDontSee('barakallahu-lakuma.mp3', false)
+            ->assertDontSee('Walimatul Ursy', false)
+            ->assertSee('lagu-pernikahan-kita.mp3', false)
+            ->assertSee('type="video/webm"', false)
+            ->assertSee('type="video/mp4"', false)
+            ->assertSee('data-respect-save-data="1"', false)
+            ->assertSee('data-lazy-video="1"', false)
+            ->assertSee('preload="metadata"', false)
+            ->assertSee('data-reveal-at="15.2"', false)
+            ->assertSee('data-section-pembuka="betawi"', false)
+            ->assertSee('data-layout-mempelai="betawi"', false)
+            ->assertSee('data-layout-countdown="betawi"', false)
+            ->assertSee('data-layout-acara="betawi"', false)
+            ->assertSee('data-section-dress-code="betawi"', false)
+            ->assertSee('data-layout-cerita="betawi"', false)
+            ->assertSee('data-layout-galeri="betawi"', false)
+            ->assertSee('data-section-doa-pengantin="betawi"', false)
+            ->assertSee('data-section-turut-mengundang="betawi"', false)
+            ->assertSee('data-layout-penutup="betawi"', false)
+            ->assertSee('Amplop Digital', false)
+            ->assertSee('farhan.mahendra', false)
+            ->assertSee('salma.kartika', false);
+
+        // Pastikan aset demo Betawi tidak menyalin satu pun gambar tema islami-syari
+        $this->assertNotSame(
+            hash_file('sha256', public_path('aset-demo/sampul-adat-betawi.webp')),
+            hash_file('sha256', public_path('aset-demo/sampul-islami.webp'))
+        );
+        $this->assertNotSame(
+            hash_file('sha256', public_path('aset-demo/galeri/adat-betawi/pria.webp')),
+            hash_file('sha256', public_path('aset-demo/galeri/islami-syari/pria.webp'))
+        );
+        $this->assertNotSame(
+            hash_file('sha256', public_path('aset-demo/galeri/adat-betawi/wanita.webp')),
+            hash_file('sha256', public_path('aset-demo/galeri/islami-syari/wanita.webp'))
+        );
+
+        // Mode Tanpa Foto (?tf=1)
+        $this->get('/demo/adat-betawi?kanvas=1&tf=1')
+            ->assertOk()
+            ->assertSee('Farhan', false)
+            ->assertSee('Salma', false)
+            ->assertSee('aset-tema/adat-betawi/latar-rumah-kebaya.webp', false)
+            ->assertSee('aset-tema/adat-betawi/kembang-kelapa-crest.webp', false)
+            ->assertDontSee('sampul-adat-betawi.webp', false)
+            ->assertDontSee('aset-demo/galeri/adat-betawi/pria.webp', false)
+            ->assertDontSee('aset-demo/galeri/adat-betawi/wanita.webp', false);
     }
 
     /**

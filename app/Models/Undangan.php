@@ -271,6 +271,7 @@ class Undangan extends Model
         'adat-jawa' => 'java_heritage',
         'jawa-emerald' => 'java_heritage',
         'jawa-maroon' => 'java_heritage',
+        'adat-betawi' => 'berkshire_adat',
         'sunda-heritage' => 'berkshire_adat',
         'islami-syari' => 'arabesque_amiri',
         'islamic-heavenly' => 'arabesque_amiri',
@@ -828,6 +829,19 @@ class Undangan extends Model
                 'judul_penutup' => 'Hatur Nuhun',
                 'ucapan_penutup' => 'Mugia kahadiran sareng doa restu Bapa/Ibu/Saderek ngajantenkeun amal soleh sareng kabagjaan kangge rumah tangga sim kuring.',
             ],
+            'adat-betawi' => [
+                'sampul_judul' => 'Pernikahan Adat Betawi',
+                'judul_mempelai' => 'We Are Getting Married!',
+                'pengantar_mempelai' => 'Dengan penuh syukur dan kebahagiaan, kami mengundang Bapak/Ibu/Saudara/i untuk menghadiri upacara akad nikah serta palang pintu pernikahan putra-putri kami:',
+                'pengantar_hitung_mundur' => 'Merupakan kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir memberikan doa restu.',
+                'judul_acara' => 'Rangkaian Acara',
+                'judul_cerita' => 'Hikayat Cinta Kami',
+                'judul_galeri' => 'Our Gallery',
+                'pengantar_amplop' => 'Doa restu Bapak/Ibu/Saudara/i merupakan kado terindah bagi kami. Namun apabila ingin memberikan tanda kasih, dapat melalui:',
+                'judul_penutup' => 'Terima Kasih',
+                'ucapan_penutup' => 'Atas kehadiran dan doa restu Bapak/Ibu/Saudara/i, kami menghaturkan banyak terima kasih. Semoga kebahagiaan dan keberkahan senantiasa menyertai kita semua.',
+                'label_penutup' => 'Kami Yang Berbahagia',
+            ],
             'islami-syari' => [
                 'sampul_judul' => 'Walimatul Ursy',
                 'judul_mempelai' => 'Mempelai Pengantin',
@@ -906,6 +920,7 @@ class Undangan extends Model
         $mempelai = match ($slugTema) {
             'adat-jawa', 'jawa-emerald' => ['rasio' => round(176 / 288, 4), 'label' => 'Potret Kapsul (11:18)', 'bentuk' => 'pill'],
             'jawa-maroon' => ['rasio' => round(4 / 4.8, 4), 'label' => '5:6 Editorial', 'bentuk' => 'rect'],
+            'adat-betawi' => ['rasio' => round(4 / 4.6, 4), 'label' => 'Potret Lengkung Betawi', 'bentuk' => 'arch'],
             'editorial-monokrom' => ['rasio' => 0.75, 'label' => '3:4 Editorial', 'bentuk' => 'rect'],
             'islami-syari' => ['rasio' => 0.8, 'label' => '4:5 Mihrab', 'bentuk' => 'arch'],
             'islamic-heavenly' => ['rasio' => round(4 / 4.35, 4), 'label' => 'Potret (~11:12)', 'bentuk' => 'rect'],
@@ -918,6 +933,7 @@ class Undangan extends Model
         $pembuka = match ($slugTema) {
             'adat-jawa', 'jawa-emerald' => ['rasio' => round(4 / 4.2, 4), 'label' => 'Hampir Kotak (~1:1)', 'bentuk' => 'rect'],
             'jawa-maroon' => ['rasio' => round(4 / 3.5, 4), 'label' => 'Editorial (~8:7)', 'bentuk' => 'rect'],
+            'adat-betawi' => ['rasio' => 1.0, 'label' => '1:1 Medali Bulat', 'bentuk' => 'rect'],
             'editorial-monokrom' => ['rasio' => round(4 / 3, 4), 'label' => '4:3 Editorial', 'bentuk' => 'rect'],
             'luxury-noir' => ['rasio' => 1.6, 'label' => '16:10 Sinema', 'bentuk' => 'rect'],
             'islamic-heavenly' => ['rasio' => round(4 / 4.6, 4), 'label' => 'Potret (~7:8)', 'bentuk' => 'rect'],
@@ -934,6 +950,7 @@ class Undangan extends Model
         $penutup = match ($slugTema) {
             'adat-jawa', 'jawa-emerald' => ['rasio' => round(4 / 4.5, 4), 'label' => 'Potret Lengkung', 'bentuk' => 'arch'],
             'jawa-maroon' => ['rasio' => round(16 / 11, 4), 'label' => '16:11 Panoramik', 'bentuk' => 'rect'],
+            'adat-betawi' => ['rasio' => round(4 / 4.4, 4), 'label' => 'Potret Lengkung Betawi', 'bentuk' => 'arch'],
             'editorial-monokrom' => ['rasio' => 0.8, 'label' => '4:5 Editorial', 'bentuk' => 'rect'],
             'luxury-noir', 'royal-ivory' => ['rasio' => 0.75, 'label' => '3:4 Penutup', 'bentuk' => 'rect'],
             'rustic-floral', 'velvet-garden' => ['rasio' => round(780 / 960, 4), 'label' => '4:5 Lengkung', 'bentuk' => 'arch'],

@@ -100,6 +100,16 @@ class DatabaseSeeder extends Seeder
                     'aktif' => true,
                 ],
                 [
+                    'nama_tema' => 'Adat Betawi Kebaya',
+                    'slug' => 'adat-betawi',
+                    'kategori' => 'adat',
+                    'tier' => 'eksklusif',
+                    'harga' => 129000,
+                    'lokasi_view' => 'tema.adat-betawi.index',
+                    'gambar_pratinjau' => 'aset-demo/tema-adat-betawi.webp',
+                    'aktif' => true,
+                ],
+                [
                     'nama_tema' => 'Sunda Siger Heritage',
                     'slug' => 'sunda-heritage',
                     'kategori' => 'adat',
