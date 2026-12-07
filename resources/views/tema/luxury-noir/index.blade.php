@@ -201,7 +201,7 @@
         }
 
         .noir-font-judul {
-            font-family: 'Cinzel', Georgia, serif;
+            font-family: {{ $undangan->kodeGayaFontTerpilih() === 'bawaan' ? "'Cinzel', Georgia, serif" : 'var(--font-tema-judul)' }};
         }
 
         .noir-tombol-emas {
