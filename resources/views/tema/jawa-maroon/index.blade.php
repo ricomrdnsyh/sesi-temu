@@ -116,6 +116,25 @@
             animation: maroonSampulMasuk 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.38s both;
         }
 
+        @keyframes maroonPendarEmas {
+
+            0%,
+            100% {
+                opacity: 0.78;
+                transform: scale(0.98);
+            }
+
+            50% {
+                opacity: 1;
+                transform: scale(1.03);
+            }
+        }
+
+        .maroon-pendar-emas {
+            animation: maroonPendarEmas 7.2s ease-in-out infinite;
+            will-change: opacity, transform;
+        }
+
         .maroon-tombol-kilau::after {
             content: "";
             position: absolute;
@@ -204,6 +223,7 @@
             .maroon-masuk-1,
             .maroon-masuk-2,
             .maroon-masuk-3,
+            .maroon-pendar-emas,
             .maroon-tombol-kilau::after {
                 animation: none !important;
                 opacity: 1;

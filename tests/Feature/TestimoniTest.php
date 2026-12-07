@@ -27,7 +27,7 @@ class TestimoniTest extends TestCase
         ]);
     }
 
-    private function buatTema(string $nama = 'Adat Jawa Keraton', string $slug = 'adat-jawa'): Tema
+    private function buatTema(string $nama = 'Jawa Kedaton', string $slug = 'jawa-kedaton'): Tema
     {
         return Tema::create([
             'nama_tema' => $nama,
@@ -192,7 +192,7 @@ class TestimoniTest extends TestCase
             ->assertOk()
             ->assertSee('id="testimoni"', false)
             ->assertSee('Dodi &amp; Windy', false)
-            ->assertSee('Adat Jawa Keraton')
+            ->assertSee('Jawa Kedaton')
             ->assertSee('Desain adat jawanya elegan banget');
 
         $this->actingAs($client)
@@ -278,7 +278,7 @@ class TestimoniTest extends TestCase
 
     public function test_admin_crud_moderasi_unggulan_dan_cache_landing_berjalan_serta_client_ditolak(): void
     {
-        $tema1 = $this->buatTema('Adat Jawa Keraton', 'adat-jawa');
+        $tema1 = $this->buatTema('Jawa Kedaton', 'jawa-kedaton');
         $tema2 = $this->buatTema('Rustic Floral', 'rustic-floral');
         $admin = $this->buatPengguna('admin', 'admin@example.com', 'Admin Utama');
         $client = $this->buatPengguna('client', 'client@example.com', 'Raka');

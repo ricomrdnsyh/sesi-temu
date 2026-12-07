@@ -83,7 +83,15 @@ class HalamanUtamaController extends Controller
 
     public function demoTema(string $slugTema, Request $request): View
     {
-        $tema = Tema::daftarAktifTercache()->firstWhere('slug', $slugTema)
+        $slugKanonikal = match ($slugTema) {
+            'adat-jawa' => 'jawa-kedaton',
+            'sunda-heritage' => 'sunda-kancana',
+            default => $slugTema,
+        };
+
+        $tema = Tema::daftarAktifTercache()->firstWhere('slug', $slugKanonikal)
+            ?? Tema::where('slug', $slugKanonikal)->where('aktif', true)->first()
+            ?? Tema::daftarAktifTercache()->firstWhere('slug', $slugTema)
             ?? Tema::where('slug', $slugTema)->where('aktif', true)->firstOrFail();
 
         $namaTamu = Str::limit(trim((string) $request->query('to', '')), 100, '');

@@ -139,7 +139,7 @@ class KatalogKontenDemo
                 ],
             ],
 
-            'adat-jawa' => [
+            'jawa-kedaton' => [
                 'pria' => [
                     'panggilan' => 'Satria',
                     'lengkap' => 'R.M. Satria Wirawan Hadiningrat, S.T.',
@@ -561,7 +561,7 @@ class KatalogKontenDemo
                 ],
             ],
 
-            'sunda-heritage' => [
+            'sunda-kancana' => [
                 'pria' => [
                     'panggilan' => 'Bagja',
                     'lengkap' => 'Raden Bagja Natawijaya, M.B.A.',

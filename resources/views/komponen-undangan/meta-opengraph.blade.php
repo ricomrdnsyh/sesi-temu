@@ -25,7 +25,7 @@
             'option_selected_bg' => '#C5A059',
             'option_selected_text' => '#08221F',
         ],
-        'sunda-heritage' => [
+        'sunda-kancana' => [
             'bg' => '#FFFFFF',
             'bg_open' => '#FFFDF9',
             'text' => '#4A2020',
@@ -47,7 +47,7 @@
             'option_selected_bg' => '#C59B43',
             'option_selected_text' => '#3B1414',
         ],
-        'adat-jawa' => [
+        'jawa-kedaton' => [
             'bg' => '#FFFFFF',
             'bg_open' => '#FFFCF7',
             'text' => '#2B180F',

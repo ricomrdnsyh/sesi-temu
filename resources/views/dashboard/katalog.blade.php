@@ -239,7 +239,7 @@
                 </div>
             </section>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 gap-4 sm:gap-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-5">
                 @forelse ($daftarTema as $tema)
                     @php
                         $infoDesain = $tema->infoDesain();
@@ -256,7 +256,7 @@
                     @endphp
                     <div x-show="temaCocok(@js($infoKategori['kode']), @js($tema->nama_tema . ' ' . $tema->kategoriLabel()))"
                         x-transition
-                        class="group rounded-2xl bg-white {{ $infoKategori['card_ring'] }} flex flex-col transition duration-300 hover:shadow-xl hover:-translate-y-0.5 relative">
+                        class="group rounded-2xl bg-white {{ $infoKategori['card_ring'] }} flex flex-col transition duration-300 hover:shadow-lg hover:-translate-y-0.5 relative">
                         <button type="button" @click="bukaLightboxSampul('{{ $tema->slug }}')"
                             aria-label="Perbesar sampul {{ $tema->nama_tema }}"
                             class="group/poster relative block w-full overflow-hidden rounded-t-2xl bg-ivory text-left cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-sage">
@@ -265,8 +265,8 @@
                             </div>
 
                             <span
-                                class="pointer-events-none absolute bottom-2.5 right-2.5 z-20 inline-flex items-center gap-1 rounded-full bg-charcoal/80 px-2.5 py-1 text-[10px] font-semibold text-white backdrop-blur-xs shadow-sm opacity-90 group-hover/poster:opacity-100 group-hover/poster:bg-sage transition">
-                                <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                class="pointer-events-none absolute bottom-2 right-2 z-20 inline-flex items-center gap-1 rounded-full bg-charcoal/80 px-2 py-0.5 text-[9.5px] font-semibold text-white backdrop-blur-xs shadow-sm opacity-90 group-hover/poster:opacity-100 group-hover/poster:bg-sage transition">
+                                <svg class="w-2.5 h-2.5" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                                     stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                     <circle cx="11" cy="11" r="8" />
                                     <path d="m21 21-4.3-4.3" />
@@ -277,51 +277,51 @@
                             </span>
                         </button>
 
-                        <div class="p-4 sm:p-6 bg-white rounded-b-2xl flex-1 flex flex-col justify-between">
+                        <div class="p-3.5 sm:p-4 bg-white rounded-b-2xl flex-1 flex flex-col justify-between">
                             <div>
-                                <div class="flex flex-wrap items-center justify-between gap-2 text-[11px]">
+                                <div class="flex flex-wrap items-center justify-between gap-1.5 text-[10px]">
                                     <span
-                                        class="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider {{ $infoKategori['badge_class'] }}">
+                                        class="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[9.5px] font-bold uppercase tracking-wider {{ $infoKategori['badge_class'] }}">
                                         <span>{{ $infoKategori['label'] }}</span>
                                     </span>
                                     @if ($infoDesain['dukungan_tf'])
                                         <span
-                                            class="rounded-full bg-ivory px-2.5 py-0.5 font-medium text-charcoal/75 ring-1 ring-champagne/30">
+                                            class="rounded-full bg-ivory px-2 py-0.5 font-medium text-charcoal/75 ring-1 ring-champagne/30">
                                             Support Tanpa Foto
                                         </span>
                                     @endif
                                 </div>
 
                                 <h2
-                                    class="mt-2 font-logo text-xl sm:text-2xl font-bold text-charcoal leading-snug tracking-tight">
+                                    class="mt-1.5 font-logo text-base sm:text-lg font-bold text-charcoal leading-snug tracking-tight truncate">
                                     {{ $tema->nama_tema }}</h2>
-                                <p class="mt-1.5 text-xs sm:text-sm text-charcoal/65 leading-relaxed">
+                                <p class="mt-1 text-xs text-charcoal/65 leading-snug line-clamp-2">
                                     {{ $infoDesain['deskripsi'] }}</p>
 
-                                <div class="mt-3 pt-3 border-t border-champagne/15 flex items-end justify-between gap-2">
+                                <div class="mt-2.5 pt-2.5 border-t border-champagne/15 flex items-end justify-between gap-2">
                                     <div>
                                         @if ($tema->adaDiskon())
                                             <span
-                                                class="block font-sans tabular-nums text-[11px] text-charcoal/45 line-through leading-none mb-0.5">{{ $tema->hargaAsliFormatted() }}</span>
+                                                class="block font-sans tabular-nums text-[10px] text-charcoal/45 line-through leading-none mb-0.5">{{ $tema->hargaAsliFormatted() }}</span>
                                         @endif
                                         <div class="flex items-baseline gap-1">
                                             <span
                                                 class="font-sans tabular-nums text-base sm:text-lg font-bold tracking-tight {{ $tema->adaDiskon() ? 'text-rose-600' : 'text-charcoal' }}">{{ $tema->hargaFormatted() }}</span>
-                                            <span class="text-[11px] text-charcoal/55">/ {{ $durasiAktifBulan }}
+                                            <span class="text-[10px] text-charcoal/55">/ {{ $durasiAktifBulan }}
                                                 bln</span>
                                         </div>
                                     </div>
 
                                     <span
-                                        class="inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-[10px] font-semibold {{ $infoKategori['chip_class'] }}">
-                                        <span class="inline-block w-1.5 h-1.5 rounded-full"
+                                        class="inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-[9.5px] font-semibold {{ $infoKategori['chip_class'] }} max-w-[125px] truncate">
+                                        <span class="inline-block w-1.5 h-1.5 rounded-full shrink-0"
                                             style="background-color: {{ $infoDesain['warna_aksen'] }}"></span>
-                                        <span>{{ $infoKategori['ringkasan'] }}</span>
+                                        <span class="truncate">{{ $infoKategori['ringkasan'] }}</span>
                                     </span>
                                 </div>
                             </div>
 
-                            <div class="mt-5 space-y-2">
+                            <div class="mt-3.5 grid grid-cols-2 gap-2 items-center">
                                 <div class="relative"
                                     @click.away="if (previewTerbukaId === {{ $tema->id }}) previewTerbukaId = null"
                                     @keydown.escape.window="if (previewTerbukaId === {{ $tema->id }}) previewTerbukaId = null">
@@ -332,11 +332,11 @@
                                         x-transition:leave="transition ease-in duration-100"
                                         x-transition:leave-start="opacity-100 translate-y-0 scale-100"
                                         x-transition:leave-end="opacity-0 translate-y-1 scale-95"
-                                        class="absolute bottom-full inset-x-0 mb-2 z-30 rounded-2xl bg-white p-1.5 shadow-xl ring-1 ring-champagne/45 space-y-1.5">
+                                        class="absolute bottom-full left-0 min-w-[172px] mb-2 z-30 rounded-2xl bg-white p-1.5 shadow-xl ring-1 ring-champagne/45 space-y-1">
                                         <a href="{{ route('tema.demo', ['slugTema' => $tema->slug, 'dari' => 'katalog']) }}"
-                                            class="w-full flex items-center justify-between gap-2 rounded-xl bg-ivory/80 hover:bg-sage/10 px-3.5 py-2.5 text-xs sm:text-sm font-semibold text-charcoal hover:text-sage transition">
+                                            class="w-full flex items-center justify-between gap-2 rounded-xl bg-ivory/80 hover:bg-sage/10 px-3 py-2 text-xs font-semibold text-charcoal hover:text-sage transition">
                                             <span class="inline-flex items-center gap-2">
-                                                <svg class="w-4 h-4 text-sage shrink-0" viewBox="0 0 24 24"
+                                                <svg class="w-3.5 h-3.5 text-sage shrink-0" viewBox="0 0 24 24"
                                                     fill="none" stroke="currentColor" stroke-width="2"
                                                     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                                     <rect width="18" height="18" x="3" y="3" rx="2"
@@ -346,7 +346,7 @@
                                                 </svg>
                                                 <span>Pakai Foto</span>
                                             </span>
-                                            <svg class="w-3.5 h-3.5 text-charcoal/45 shrink-0" viewBox="0 0 24 24"
+                                            <svg class="w-3 h-3 text-charcoal/45 shrink-0" viewBox="0 0 24 24"
                                                 fill="none" stroke="currentColor" stroke-width="2"
                                                 stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                                 <path d="M5 12h14" />
@@ -355,9 +355,9 @@
                                         </a>
 
                                         <a href="{{ route('tema.demo', ['slugTema' => $tema->slug, 'tf' => 1, 'dari' => 'katalog']) }}"
-                                            class="w-full flex items-center justify-between gap-2 rounded-xl bg-ivory/80 hover:bg-champagne/15 px-3.5 py-2.5 text-xs sm:text-sm font-semibold text-charcoal hover:text-[#8A6D33] transition">
+                                            class="w-full flex items-center justify-between gap-2 rounded-xl bg-ivory/80 hover:bg-champagne/15 px-3 py-2 text-xs font-semibold text-charcoal hover:text-[#8A6D33] transition">
                                             <span class="inline-flex items-center gap-2">
-                                                <svg class="w-4 h-4 text-[#8A6D33] shrink-0" viewBox="0 0 24 24"
+                                                <svg class="w-3.5 h-3.5 text-[#8A6D33] shrink-0" viewBox="0 0 24 24"
                                                     fill="none" stroke="currentColor" stroke-width="2"
                                                     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                                     <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10" />
@@ -365,7 +365,7 @@
                                                 </svg>
                                                 <span>Tanpa Foto</span>
                                             </span>
-                                            <svg class="w-3.5 h-3.5 text-charcoal/45 shrink-0" viewBox="0 0 24 24"
+                                            <svg class="w-3 h-3 text-charcoal/45 shrink-0" viewBox="0 0 24 24"
                                                 fill="none" stroke="currentColor" stroke-width="2"
                                                 stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                                 <path d="M5 12h14" />
@@ -379,9 +379,9 @@
                                         :aria-expanded="(previewTerbukaId === {{ $tema->id }}).toString()"
                                         :class="previewTerbukaId === {{ $tema->id }} ? 'border-sage bg-sage/5 text-sage' :
                                             'border-champagne/55 bg-white text-charcoal hover:bg-champagne/10'"
-                                        class="w-full inline-flex items-center justify-between gap-2 rounded-xl border px-3.5 py-2.5 text-xs sm:text-sm font-semibold transition cursor-pointer">
-                                        <span class="inline-flex items-center gap-1.5">
-                                            <svg class="w-4 h-4 text-sage shrink-0" viewBox="0 0 24 24" fill="none"
+                                        class="w-full inline-flex items-center justify-between gap-1.5 rounded-xl border px-2.5 py-2 text-[11px] sm:text-xs font-semibold transition cursor-pointer">
+                                        <span class="inline-flex items-center gap-1">
+                                            <svg class="w-3.5 h-3.5 text-sage shrink-0" viewBox="0 0 24 24" fill="none"
                                                 stroke="currentColor" stroke-width="2" stroke-linecap="round"
                                                 stroke-linejoin="round" aria-hidden="true">
                                                 <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z" />
@@ -389,10 +389,10 @@
                                             </svg>
                                             <span>Preview</span>
                                         </span>
-                                        <span class="inline-flex items-center gap-1.5">
+                                        <span class="inline-flex items-center gap-1">
                                             <span
-                                                class="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-sage text-[10px] font-bold text-white px-1.5">2</span>
-                                            <svg class="w-3.5 h-3.5 transition-transform duration-200"
+                                                class="inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-sage text-[9.5px] font-bold text-white px-1">2</span>
+                                            <svg class="w-3 h-3 transition-transform duration-200"
                                                 :class="previewTerbukaId === {{ $tema->id }} ? 'rotate-180 text-sage' :
                                                     'text-charcoal/55'"
                                                 viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -406,7 +406,7 @@
 
                                 <button type="button" data-pakai-tema="{{ $tema->id }}"
                                     @click="bukaModalPakai(@js($payloadTema))"
-                                    class="w-full rounded-xl bg-sage px-3 sm:px-4 py-2.5 text-xs sm:text-sm font-bold text-white shadow-xs hover:bg-[#3b5047] transition cursor-pointer">
+                                    class="w-full rounded-xl bg-sage px-2.5 py-2 text-[11px] sm:text-xs font-bold text-white shadow-xs hover:bg-[#3b5047] transition cursor-pointer whitespace-nowrap">
                                     Pakai Tema Ini
                                 </button>
                             </div>

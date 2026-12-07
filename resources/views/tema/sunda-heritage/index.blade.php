@@ -350,6 +350,76 @@
             filter: brightness(1.06);
         }
 
+        @keyframes sundaSampulMasuk {
+            0% {
+                opacity: 0;
+                transform: translate3d(0, 16px, 0) scale(0.98);
+            }
+            100% {
+                opacity: 1;
+                transform: translate3d(0, 0, 0) scale(1);
+            }
+        }
+
+        @keyframes sundaPendarEmas {
+            0%, 100% {
+                opacity: 0.78;
+                transform: scale(0.98);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1.03);
+            }
+        }
+
+        @keyframes sundaTombolKilau {
+            0%, 25% {
+                transform: translate3d(-140%, 0, 0) skewX(-20deg);
+            }
+            60%, 100% {
+                transform: translate3d(260%, 0, 0) skewX(-20deg);
+            }
+        }
+
+        .sunda-sampul-masuk-1 {
+            animation: sundaSampulMasuk 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
+        }
+
+        .sunda-sampul-masuk-2 {
+            animation: sundaSampulMasuk 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.22s both;
+        }
+
+        .sunda-sampul-masuk-3 {
+            animation: sundaSampulMasuk 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.38s both;
+        }
+
+        .sunda-pendar-emas {
+            animation: sundaPendarEmas 7.2s ease-in-out infinite;
+            will-change: opacity, transform;
+        }
+
+        .sunda-sampul-melati-kiri {
+            transform-origin: top center;
+            animation: sundaMelatiAyun 6.2s ease-in-out infinite;
+            will-change: transform;
+        }
+
+        .sunda-sampul-melati-kanan {
+            transform-origin: top center;
+            animation: sundaMelatiAyunBalik 6.8s ease-in-out infinite;
+            will-change: transform;
+        }
+
+        .sunda-tombol-kilau::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            width: 42%;
+            background: linear-gradient(90deg, transparent, rgba(255, 250, 232, 0.48), transparent);
+            pointer-events: none;
+            animation: sundaTombolKilau 4.6s ease-in-out infinite;
+        }
+
         @media (prefers-reduced-motion: reduce) {
             .tirai-fade-halus.tirai-gulir-atas,
             .tirai-fade-halus.tirai-gulir-atas.tirai-terbuka {
@@ -374,7 +444,14 @@
             .sunda-teks-2,
             .sunda-teks-3,
             .sunda-teks-4,
-            .sunda-sinar-pagi {
+            .sunda-sinar-pagi,
+            .sunda-sampul-masuk-1,
+            .sunda-sampul-masuk-2,
+            .sunda-sampul-masuk-3,
+            .sunda-pendar-emas,
+            .sunda-sampul-melati-kiri,
+            .sunda-sampul-melati-kanan,
+            .sunda-tombol-kilau::after {
                 animation: none !important;
                 opacity: 1 !important;
                 transform: none !important;

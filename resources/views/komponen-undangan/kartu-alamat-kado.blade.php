@@ -68,7 +68,7 @@
             'tersalinTeks' => 'Alamat Tersalin!',
             'mono' => false,
         ],
-        'sunda-heritage' => [
+        'sunda-kancana', 'sunda-heritage' => [
             'kartu' => 'rounded-2xl border border-[#C59B43]/75 bg-gradient-to-br from-[#FFFDF9] via-[#FAF4E8] to-[#F3E5D0] shadow-[0_14px_30px_-12px_rgba(74,23,23,0.26)]',
             'header' => 'bg-gradient-to-r from-[#602121] via-[#5A1E1E] to-[#4A1717] border-b border-[#C59B43]/75',
             'ikonHeader' => 'rounded-full bg-[#C59B43]/20 border border-[#E7C87D]/55 text-[#F3E5AB]',

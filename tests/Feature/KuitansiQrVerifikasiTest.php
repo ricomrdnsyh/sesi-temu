@@ -33,7 +33,7 @@ class KuitansiQrVerifikasiTest extends TestCase
     private function buatTema(): Tema
     {
         return Tema::create([
-            'nama_tema' => 'Adat Jawa Keraton',
+            'nama_tema' => 'Jawa Kedaton',
             'slug' => 'adat-jawa-keraton',
             'kategori' => 'adat',
             'tier' => 'premium',
@@ -249,7 +249,7 @@ class KuitansiQrVerifikasiTest extends TestCase
             ->assertSee($trxLunas->kodeVerifikasiDokumen())
             ->assertSee('Dodi Dwi Riskianto')
             ->assertSee('Dodi &amp; Windy', false)
-            ->assertSee('Adat Jawa Keraton')
+            ->assertSee('Jawa Kedaton')
             ->assertSee('Rp 46.200')
             ->assertSee('Rico Mardiansyah')
             ->assertSee('Finance Lead SesiTemu')

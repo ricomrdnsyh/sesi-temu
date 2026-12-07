@@ -25,8 +25,8 @@ class Tahap3LandingDemoTest extends TestCase
         ]);
 
         Tema::create([
-            'nama_tema' => 'Adat Jawa Keraton',
-            'slug' => 'adat-jawa',
+            'nama_tema' => 'Jawa Kedaton',
+            'slug' => 'jawa-kedaton',
             'kategori' => 'adat',
             'lokasi_view' => 'tema.adat-jawa.index',
             'gambar_pratinjau' => 'aset-demo/tema-adat-jawa.webp',
@@ -65,7 +65,7 @@ class Tahap3LandingDemoTest extends TestCase
             ->assertSee('data-hero-typewriter', false)
             ->assertSee('data-hero-mockup-iphone="2"', false)
             ->assertSee('aset-tema/adat-jawa/hero-poster.webp', false)
-            ->assertSee('sunda-heritage', false)
+            ->assertSee('Sunda Kancana', false)
             ->assertSee('Bagja', false)
             ->assertSee('aset-tema/islami-syari/hero-poster.webp', false)
             ->assertSee('data-hero-preview-menu', false)
@@ -77,7 +77,7 @@ class Tahap3LandingDemoTest extends TestCase
             ->assertSee('text-[#223F2E]', false)
             ->assertSee('text-[#C29940]', false)
             ->assertSee('Rustic Floral')
-            ->assertSee('Adat Jawa Keraton')
+            ->assertSee('Jawa Kedaton')
             ->assertSee('Islami Syari')
             ->assertSee('Lihat Sampul')
             ->assertSee('Pratinjau sampul tema')
@@ -161,7 +161,7 @@ class Tahap3LandingDemoTest extends TestCase
             ->assertDontSee('<div data-bar-pratinjau', false)
             ->assertDontSee('Pilih Desain Font Demo');
 
-        $this->get('/demo/adat-jawa?kanvas=1')
+        $this->get('/demo/jawa-kedaton?kanvas=1')
             ->assertOk()
             ->assertSee('Budi Santoso & Partner')
             ->assertDontSee('Lewati Intro')
@@ -189,7 +189,7 @@ class Tahap3LandingDemoTest extends TestCase
             ->assertDontSee('galeri-1.webp');
 
         $this->get('/demo/velvet-garden?kanvas=1')->assertOk()->assertSee('animasi-melayang');
-        $this->get('/demo/sunda-heritage?kanvas=1')->assertOk()->assertSee('Sampurasun');
+        $this->get('/demo/sunda-kancana?kanvas=1')->assertOk()->assertSee('Sampurasun');
         $this->get('/demo/islamic-heavenly?kanvas=1')->assertOk()->assertSee('animasi-bintang');
     }
 

@@ -48,7 +48,7 @@ class GantiTemaVisualDanKunciTest extends TestCase
         $clientLain = Pengguna::factory()->create(['peran' => 'client']);
         $temaMurah = Tema::where('slug', 'rustic-floral')->firstOrFail();
         $temaMahal = Tema::where('slug', 'luxury-noir')->firstOrFail();
-        $temaAdat = Tema::where('slug', 'adat-jawa')->firstOrFail();
+        $temaAdat = Tema::where('slug', 'jawa-kedaton')->firstOrFail();
 
         $draft = $this->buatUndanganContoh($client, $temaMurah, [
             'slug' => 'draft-ganti-tema',
@@ -273,7 +273,7 @@ class GantiTemaVisualDanKunciTest extends TestCase
         $client = Pengguna::factory()->create(['peran' => 'client']);
         $temaBasic = Tema::where('slug', 'rustic-floral')->firstOrFail();
         $temaEksklusif = Tema::where('slug', 'luxury-noir')->firstOrFail();
-        $temaAdat = Tema::where('slug', 'adat-jawa')->firstOrFail();
+        $temaAdat = Tema::where('slug', 'jawa-kedaton')->firstOrFail();
 
         $aktif = $this->buatUndanganContoh($client, $temaBasic, [
             'slug' => 'admin-ubah-tema-aktif',

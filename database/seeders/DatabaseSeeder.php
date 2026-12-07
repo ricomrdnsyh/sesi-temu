@@ -70,8 +70,8 @@ class DatabaseSeeder extends Seeder
                     'aktif' => true,
                 ],
                 [
-                    'nama_tema' => 'Adat Jawa Keraton',
-                    'slug' => 'adat-jawa',
+                    'nama_tema' => 'Jawa Kedaton',
+                    'slug' => 'jawa-kedaton',
                     'kategori' => 'adat',
                     'tier' => 'premium',
                     'harga' => 89000,
@@ -80,7 +80,7 @@ class DatabaseSeeder extends Seeder
                     'aktif' => true,
                 ],
                 [
-                    'nama_tema' => 'Jawa Emerald Wayang',
+                    'nama_tema' => 'Jawa Pandawa',
                     'slug' => 'jawa-emerald',
                     'kategori' => 'adat',
                     'tier' => 'eksklusif',
@@ -90,7 +90,7 @@ class DatabaseSeeder extends Seeder
                     'aktif' => true,
                 ],
                 [
-                    'nama_tema' => 'Jawa Maroon Agung',
+                    'nama_tema' => 'Jawa Kusuma',
                     'slug' => 'jawa-maroon',
                     'kategori' => 'adat',
                     'tier' => 'eksklusif',
@@ -100,7 +100,7 @@ class DatabaseSeeder extends Seeder
                     'aktif' => true,
                 ],
                 [
-                    'nama_tema' => 'Adat Betawi Kebaya',
+                    'nama_tema' => 'Betawi Kembang',
                     'slug' => 'adat-betawi',
                     'kategori' => 'adat',
                     'tier' => 'eksklusif',
@@ -110,8 +110,8 @@ class DatabaseSeeder extends Seeder
                     'aktif' => true,
                 ],
                 [
-                    'nama_tema' => 'Sunda Siger Heritage',
-                    'slug' => 'sunda-heritage',
+                    'nama_tema' => 'Sunda Kancana',
+                    'slug' => 'sunda-kancana',
                     'kategori' => 'adat',
                     'tier' => 'premium',
                     'harga' => 89000,
@@ -142,6 +142,13 @@ class DatabaseSeeder extends Seeder
             ];
 
             $temaUtama = null;
+
+            foreach (['adat-jawa' => 'jawa-kedaton', 'sunda-heritage' => 'sunda-kancana'] as $slugLama => $slugBaru) {
+                $lama = Tema::where('slug', $slugLama)->first();
+                if ($lama && ! Tema::where('slug', $slugBaru)->exists()) {
+                    $lama->update(['slug' => $slugBaru]);
+                }
+            }
 
             foreach ($daftarTema as $dataTema) {
                 $tema = Tema::updateOrCreate(

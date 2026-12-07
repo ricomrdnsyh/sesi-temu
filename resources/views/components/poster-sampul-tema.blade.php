@@ -13,11 +13,11 @@
     $wanitaIbu = $demo['wanita']['ibu'] ?? null;
     $instagramWanita = $demo['sosial_media']['instagram_wanita'] ?? null;
 
-    $adalahAdatJawa = $tema->slug === 'adat-jawa';
+    $adalahAdatJawa = in_array($tema->slug, ['jawa-kedaton', 'adat-jawa'], true);
     $adalahJawaEmerald = $tema->slug === 'jawa-emerald';
     $adalahJawaMaroon = $tema->slug === 'jawa-maroon';
     $adalahAdatBetawi = $tema->slug === 'adat-betawi';
-    $adalahSundaHeritage = $tema->slug === 'sunda-heritage';
+    $adalahSundaHeritage = in_array($tema->slug, ['sunda-kancana', 'sunda-heritage'], true);
     $adalahIslamiSyari = $tema->slug === 'islami-syari';
     $adalahIslamicHeavenly = $tema->slug === 'islamic-heavenly';
     $adalahRusticFloral = $tema->slug === 'rustic-floral';

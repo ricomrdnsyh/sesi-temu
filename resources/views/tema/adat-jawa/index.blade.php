@@ -136,6 +136,25 @@
             will-change: transform;
         }
 
+        @keyframes jawaPendarEmas {
+
+            0%,
+            100% {
+                opacity: 0.78;
+                transform: scale(0.98);
+            }
+
+            50% {
+                opacity: 1;
+                transform: scale(1.03);
+            }
+        }
+
+        .jawa-pendar-emas {
+            animation: jawaPendarEmas 7.2s ease-in-out infinite;
+            will-change: opacity, transform;
+        }
+
         .jawa-tombol-kilau::after {
             content: "";
             position: absolute;
@@ -197,6 +216,7 @@
             .jawa-masuk-2,
             .jawa-masuk-3,
             .jawa-ayun-halus,
+            .jawa-pendar-emas,
             .jawa-tombol-kilau::after {
                 animation: none !important;
                 opacity: 1;

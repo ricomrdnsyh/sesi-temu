@@ -136,6 +136,24 @@
             animation: emeraldSampulMasuk 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.38s both;
         }
 
+        @keyframes emeraldPendarEmas {
+            0%,
+            100% {
+                opacity: 0.78;
+                transform: scale(0.98);
+            }
+
+            50% {
+                opacity: 1;
+                transform: scale(1.03);
+            }
+        }
+
+        .emerald-pendar-emas {
+            animation: emeraldPendarEmas 7.2s ease-in-out infinite;
+            will-change: opacity, transform;
+        }
+
         .emerald-ayun-halus {
             transform-origin: bottom center;
             animation: emeraldAyunHalus 7.8s ease-in-out infinite;
@@ -199,6 +217,7 @@
             .emerald-masuk-2,
             .emerald-masuk-3,
             .emerald-ayun-halus,
+            .emerald-pendar-emas,
             .emerald-tombol-kilau::after {
                 animation: none !important;
                 opacity: 1;

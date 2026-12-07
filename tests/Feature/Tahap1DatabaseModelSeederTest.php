@@ -168,11 +168,11 @@ class Tahap1DatabaseModelSeederTest extends TestCase
         $this->assertDatabaseHas('tema', ['slug' => 'luxury-noir', 'kategori' => 'elegan']);
         $this->assertDatabaseHas('tema', ['slug' => 'royal-ivory', 'kategori' => 'elegan']);
         $this->assertDatabaseHas('tema', ['slug' => 'velvet-garden', 'kategori' => 'floral']);
-        $this->assertDatabaseHas('tema', ['slug' => 'adat-jawa', 'kategori' => 'adat']);
+        $this->assertDatabaseHas('tema', ['slug' => 'jawa-kedaton', 'kategori' => 'adat']);
         $this->assertDatabaseHas('tema', ['slug' => 'jawa-emerald', 'kategori' => 'adat', 'tier' => 'eksklusif', 'harga' => 129000]);
         $this->assertDatabaseHas('tema', ['slug' => 'jawa-maroon', 'kategori' => 'adat', 'tier' => 'eksklusif', 'harga' => 129000]);
         $this->assertDatabaseHas('tema', ['slug' => 'adat-betawi', 'kategori' => 'adat', 'tier' => 'eksklusif', 'harga' => 129000]);
-        $this->assertDatabaseHas('tema', ['slug' => 'sunda-heritage', 'kategori' => 'adat']);
+        $this->assertDatabaseHas('tema', ['slug' => 'sunda-kancana', 'kategori' => 'adat']);
         $this->assertDatabaseHas('tema', ['slug' => 'islami-syari', 'kategori' => 'islami']);
         $this->assertDatabaseHas('tema', ['slug' => 'islamic-heavenly', 'kategori' => 'islami']);
 

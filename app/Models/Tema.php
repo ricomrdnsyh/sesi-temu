@@ -391,33 +391,33 @@ class Tema extends Model
                 'dukungan_tf' => true,
                 'warna_aksen' => '#C8A464',
             ],
-            'adat-jawa' => [
+            'jawa-kedaton' => [
                 'font_label' => 'Berkshire Swash + Marcellus',
-                'deskripsi' => 'Keagungan keraton Jawa bernuansa Joglo, wayang kulit, batik Kawung, dan bunga keraton klasik.',
+                'deskripsi' => 'Keagungan keraton Jawa dalam balutan krem keemasan, dengan joglo, wayang kulit, dan batik Kawung yang elegan.',
                 'dukungan_tf' => true,
                 'warna_aksen' => '#BFA15F',
             ],
             'jawa-emerald' => [
                 'font_label' => 'Pinyon Script + Cormorant Infant',
-                'deskripsi' => 'Kemewahan adat Jawa zamrud berlatar gerbang ukiran emas, wayang Arjuna–Srikandi, gunungan, dan anggrek putih.',
+                'deskripsi' => 'Kemewahan adat Jawa hijau zamrud dengan gerbang ukiran emas dan siluet wayang Arjuna, tenang sekaligus berwibawa.',
                 'dukungan_tf' => true,
                 'warna_aksen' => '#0C2B22',
             ],
             'jawa-maroon' => [
                 'font_label' => 'Pinyon Script + Cormorant Infant',
-                'deskripsi' => 'Keagungan adat Jawa marun keraton berlatar pendopo Joglo beratap marun, wayang Arjuna–Srikandi, anggrek putih, mawar marun, dan batik Truntum emas.',
+                'deskripsi' => 'Pendopo Joglo beratap marun berpadu bunga mawar dan ornamen emas, hangat, anggun, dan penuh makna.',
                 'dukungan_tf' => true,
                 'warna_aksen' => '#4A1120',
             ],
             'adat-betawi' => [
                 'font_label' => 'Berkshire Swash + Marcellus',
-                'deskripsi' => 'Kemeriahan adat Betawi Jakarta berlatar Rumah Kebaya, ukiran Gigi Balang, Kembang Kelapa, batik Pucuk Rebung, dan nuansa hijau zamrud emas.',
+                'deskripsi' => 'Kemeriahan adat Betawi Jakarta dengan Rumah Kebaya, ukiran Gigi Balang, dan warna-warna ceria yang hangat.',
                 'dukungan_tf' => true,
-                'warna_aksen' => '#134E3A',
+                'warna_aksen' => '#8F3B19',
             ],
-            'sunda-heritage' => [
+            'sunda-kancana' => [
                 'font_label' => 'Berkshire Swash + Marcellus',
-                'deskripsi' => 'Pesona adat Sunda priangan berlatar Julang Ngapak, ornamen siger emas, melati, dan Mega Mendung.',
+                'deskripsi' => 'Pesona adat Sunda priangan dengan mahkota siger emas, motif Julang Ngapak, dan rumah panggung khas Parahyangan.',
                 'dukungan_tf' => true,
                 'warna_aksen' => '#8B2635',
             ],
@@ -540,11 +540,11 @@ class Tema extends Model
             'editorial-monokrom' => 'musik/until-i-found-you.mp3',
             'luxury-noir' => 'musik/cant-help-falling-in-love.mp3',
             'royal-ivory' => 'musik/beautiful-in-white.mp3',
-            'adat-jawa' => 'musik/gamelan-lembut.mp3',
+            'jawa-kedaton' => 'musik/gamelan-lembut.mp3',
             'jawa-emerald' => 'musik/gamelan-lembut.mp3',
             'jawa-maroon' => 'musik/gamelan-lembut.mp3',
             'adat-betawi' => 'musik/lagu-pernikahan-kita.mp3',
-            'sunda-heritage' => 'musik/degung-sabilulungan.mp3',
+            'sunda-kancana' => 'musik/degung-sabilulungan.mp3',
             'islami-syari' => 'musik/barakallahu-lakuma.mp3',
             'islamic-heavenly' => 'musik/rahmatun-lil-alameen.mp3',
             default => 'musik/penjaga-hati.mp3',
@@ -690,7 +690,7 @@ class Tema extends Model
                 'editorial' => false,
                 'islami' => false,
             ],
-            'adat-jawa' => [
+            'jawa-kedaton' => [
                 'latar_css' => 'radial-gradient(circle at 50% 42%, #7D5337 0%, #472A1C 52%, #1E110A 100%)',
                 'lantai_hex' => '#F3EEE6',
                 'layar_kiri_bg' => 'linear-gradient(180deg, #472A1C 0%, #2B180F 100%)',
@@ -778,7 +778,7 @@ class Tema extends Model
                 'editorial' => false,
                 'islami' => false,
             ],
-            'sunda-heritage' => [
+            'sunda-kancana' => [
                 'latar_css' => 'radial-gradient(circle at 50% 42%, #922D3C 0%, #581822 52%, #290A10 100%)',
                 'lantai_hex' => '#F3EEE6',
                 'layar_kiri_bg' => 'linear-gradient(180deg, #5A1E1E 0%, #3E1212 100%)',

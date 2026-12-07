@@ -14,9 +14,12 @@
             )
             ->values();
 
-        $slugHeroJawa = $daftarTema->firstWhere('slug', 'adat-jawa')?->slug ?? ($daftarTema->first()?->slug ?? 'adat-jawa');
-        $slugHeroSunda = $daftarTema->firstWhere('slug', 'sunda-heritage')?->slug ?? ($daftarTema->skip(1)->first()?->slug ?? ($daftarTema->first()?->slug ?? 'sunda-heritage'));
-        $slugHeroSyari = $daftarTema->firstWhere('slug', 'islami-syari')?->slug ?? ($daftarTema->skip(2)->first()?->slug ?? ($daftarTema->first()?->slug ?? 'islami-syari'));
+        $slugHeroJawa =
+            $daftarTema->firstWhere('slug', 'jawa-kedaton')?->slug ?? ($daftarTema->firstWhere('slug', 'adat-jawa')?->slug ?? ($daftarTema->first()?->slug ?? 'jawa-kedaton'));
+        $slugHeroSunda =
+            $daftarTema->firstWhere('slug', 'sunda-kancana')?->slug ?? ($daftarTema->firstWhere('slug', 'sunda-heritage')?->slug ?? ($daftarTema->skip(1)->first()?->slug ?? ($daftarTema->first()?->slug ?? 'sunda-kancana')));
+        $slugHeroSyari =
+            $daftarTema->firstWhere('slug', 'islami-syari')?->slug ?? ($daftarTema->skip(2)->first()?->slug ?? ($daftarTema->first()?->slug ?? 'islami-syari'));
 
         $fallbackHeroSlides = [
             [
@@ -25,7 +28,7 @@
                 'url_demo_tanpa_foto' => route('tema.demo', ['slugTema' => $slugHeroJawa, 'tf' => 1]),
                 'label' => 'Adat Jawa',
                 'tagline' => 'The Wedding Of',
-                'nama_tema' => $daftarTema->firstWhere('slug', 'adat-jawa')?->nama_tema ?? 'Adat Jawa Keraton',
+                'nama_tema' => $daftarTema->firstWhere('slug', 'jawa-kedaton')?->nama_tema ?? ($daftarTema->firstWhere('slug', 'adat-jawa')?->nama_tema ?? 'Jawa Kedaton'),
                 'pria' => 'Satria',
                 'wanita' => 'Kinasih',
                 'pasangan' => 'Satria & Kinasih',
@@ -48,7 +51,7 @@
                 'url_demo_tanpa_foto' => route('tema.demo', ['slugTema' => $slugHeroSunda, 'tf' => 1]),
                 'label' => 'Sunda',
                 'tagline' => 'Wilujeng Sumping',
-                'nama_tema' => $daftarTema->firstWhere('slug', 'sunda-heritage')?->nama_tema ?? 'Sunda Siger Heritage',
+                'nama_tema' => $daftarTema->firstWhere('slug', 'sunda-kancana')?->nama_tema ?? ($daftarTema->firstWhere('slug', 'sunda-heritage')?->nama_tema ?? 'Sunda Kancana'),
                 'pria' => 'Bagja',
                 'wanita' => 'Nenden',
                 'pasangan' => 'Bagja & Nenden',
@@ -168,8 +171,7 @@
 
         <section id="beranda" :class="tabMobile === 'beranda' ? 'block' : 'hidden md:block'"
             class="relative overflow-hidden bg-gradient-to-br from-[#F8F3E8] via-[#FDFBF7] to-[#F3F6F4] pt-5 pb-8 sm:pt-9 sm:pb-12 lg:py-14 px-4 sm:px-6 lg:px-8">
-            <div aria-hidden="true"
-                class="hero-grid-halus pointer-events-none absolute inset-0">
+            <div aria-hidden="true" class="hero-grid-halus pointer-events-none absolute inset-0">
             </div>
             <div aria-hidden="true"
                 class="pointer-events-none absolute -top-28 -left-24 w-[26rem] sm:w-[34rem] h-[24rem] sm:h-[28rem] rounded-full bg-[#E2C68B]/22 blur-3xl">
@@ -241,9 +243,8 @@
                                     clearTimeout(this.timer);
                                 }
                             }
-                        }" data-hero-typewriter
-                            class="block min-h-[1.2em] text-sage"><span x-text="teks">Jadi Dulu, Baru Bayar</span><span
-                                aria-hidden="true"
+                        }" data-hero-typewriter class="block min-h-[1.2em] text-sage"><span
+                                x-text="teks">Jadi Dulu, Baru Bayar</span><span aria-hidden="true"
                                 class="kursor-ketik inline-block w-[3px] h-[0.86em] bg-champagne ml-1 align-[-0.08em] rounded-full"></span></span>
                     </h1>
 
@@ -318,8 +319,7 @@
                             </template>
                         </div>
 
-                        <div data-hero-mockup-iphone="2"
-                            class="relative w-full h-[460px] sm:h-[525px] xl:h-[550px]">
+                        <div data-hero-mockup-iphone="2" class="relative w-full h-[460px] sm:h-[525px] xl:h-[550px]">
                             <div aria-hidden="true"
                                 class="pointer-events-none absolute -bottom-3 left-2 w-[235px] sm:w-[270px] xl:w-[290px] h-7 rounded-full blur-lg bg-charcoal/20">
                             </div>
@@ -329,9 +329,9 @@
 
                             <button type="button" @click="heroTemaIndex = heroSlideKiriIdx; heroPreviewTerbuka = false"
                                 :aria-label="'Pilih pratinjau ' + heroSlideKiri.label"
-                                :style="heroSlideKiri.titanium === 'natural'
-                                    ? 'background: linear-gradient(145deg, #E2E2E6 0%, #9A9AA0 28%, #55555B 54%, #C6C6CC 82%, #74747A 100%); box-shadow: 0 22px 46px -14px rgba(17,24,39,0.28), inset 0 0 0 1px rgba(255,255,255,0.52);'
-                                    : 'background: linear-gradient(145deg, #DECDB1 0%, #9E8B6E 28%, #5F523E 54%, #C8B494 82%, #7D6C53 100%); box-shadow: 0 22px 46px -14px rgba(17,24,39,0.28), inset 0 0 0 1px rgba(255,248,232,0.5);'"
+                                :style="heroSlideKiri.titanium === 'natural' ?
+                                    'background: linear-gradient(145deg, #E2E2E6 0%, #9A9AA0 28%, #55555B 54%, #C6C6CC 82%, #74747A 100%); box-shadow: 0 22px 46px -14px rgba(17,24,39,0.28), inset 0 0 0 1px rgba(255,255,255,0.52);' :
+                                    'background: linear-gradient(145deg, #DECDB1 0%, #9E8B6E 28%, #5F523E 54%, #C8B494 82%, #7D6C53 100%); box-shadow: 0 22px 46px -14px rgba(17,24,39,0.28), inset 0 0 0 1px rgba(255,248,232,0.5);'"
                                 class="group/iphone2 absolute right-0 top-3 sm:top-4 z-10 w-[186px] sm:w-[222px] xl:w-[238px] h-[396px] sm:h-[466px] xl:h-[492px] rounded-[2.5rem] sm:rounded-[2.85rem] p-[3px] text-center opacity-95 hover:opacity-100 hover:-translate-y-1.5 transition duration-300 cursor-pointer">
                                 <span aria-hidden="true"
                                     :class="heroSlideKiri.titanium === 'natural' ? 'bg-[#9A9AA0]' : 'bg-[#9E8B6E]'"
@@ -349,34 +349,41 @@
                                 <div
                                     class="relative w-full h-full rounded-[2.32rem] sm:rounded-[2.65rem] bg-[#08080A] p-[5.5px] sm:p-[6.5px] shadow-[inset_0_0_0_1px_rgba(255,255,255,0.12)]">
                                     <div class="relative w-full h-full rounded-[1.95rem] sm:rounded-[2.25rem] overflow-hidden flex flex-col justify-end text-center transition-colors duration-300"
-                                        :style="'background-color: ' + heroSlideKiri.latar_bg + '; color: ' + heroSlideKiri.warna_teks">
+                                        :style="'background-color: ' + heroSlideKiri.latar_bg + '; color: ' + heroSlideKiri
+                                            .warna_teks">
                                         <div aria-hidden="true"
                                             class="pointer-events-none absolute inset-x-0 top-0 z-30 grid grid-cols-[1fr_auto_1fr] items-center px-3 pt-2.5 text-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.55)]">
-                                            <span class="justify-self-center font-sans text-[8.5px] sm:text-[9.5px] font-bold leading-none tabular-nums">9:41</span>
+                                            <span
+                                                class="justify-self-center font-sans text-[8.5px] sm:text-[9.5px] font-bold leading-none tabular-nums">9:41</span>
                                             <div data-dynamic-island="true"
                                                 class="justify-self-center flex items-center justify-end w-[52px] sm:w-[62px] h-[14px] sm:h-[16px] pr-[4px] rounded-full bg-[#050507] shadow-[0_0_0_0.75px_rgba(255,255,255,0.1)]">
-                                                <span
-                                                    class="block w-[6px] h-[6px] sm:w-[7px] sm:h-[7px] rounded-full"
+                                                <span class="block w-[6px] h-[6px] sm:w-[7px] sm:h-[7px] rounded-full"
                                                     style="background: radial-gradient(circle at 35% 32%, #3B66A8 0%, #111F3A 56%, #04060A 100%); box-shadow: inset 0 0 0 0.8px rgba(255,255,255,0.2);"></span>
                                             </div>
                                             <div class="justify-self-center flex items-center gap-1">
-                                                <svg viewBox="0 0 18 12" fill="currentColor" class="w-[11px] h-[7px] sm:w-[12px] sm:h-[8px]">
+                                                <svg viewBox="0 0 18 12" fill="currentColor"
+                                                    class="w-[11px] h-[7px] sm:w-[12px] sm:h-[8px]">
                                                     <rect x="0.5" y="7.5" width="2.8" height="4" rx="0.8" />
                                                     <rect x="5" y="5.2" width="2.8" height="6.3" rx="0.8" />
                                                     <rect x="9.5" y="2.8" width="2.8" height="8.7" rx="0.8" />
                                                     <rect x="14" y="0.6" width="2.8" height="10.9" rx="0.8" />
                                                 </svg>
-                                                <svg viewBox="0 0 26 13" fill="none" class="w-[16px] h-[8px] sm:w-[18px] sm:h-[9px]">
-                                                    <rect x="0.8" y="1" width="21" height="11" rx="3.2" stroke="currentColor" stroke-width="1.6" stroke-opacity="0.78" />
-                                                    <rect x="3" y="3.1" width="15.8" height="6.8" rx="1.6" fill="currentColor" />
-                                                    <path d="M23.4 4.3v4.4a1.6 1.6 0 0 0 0-4.4Z" fill="currentColor" fill-opacity="0.72" />
+                                                <svg viewBox="0 0 26 13" fill="none"
+                                                    class="w-[16px] h-[8px] sm:w-[18px] sm:h-[9px]">
+                                                    <rect x="0.8" y="1" width="21" height="11" rx="3.2"
+                                                        stroke="currentColor" stroke-width="1.6" stroke-opacity="0.78" />
+                                                    <rect x="3" y="3.1" width="15.8" height="6.8" rx="1.6"
+                                                        fill="currentColor" />
+                                                    <path d="M23.4 4.3v4.4a1.6 1.6 0 0 0 0-4.4Z" fill="currentColor"
+                                                        fill-opacity="0.72" />
                                                 </svg>
                                             </div>
                                         </div>
 
                                         <img :src="heroSlideKiri.gambar" :alt="heroSlideKiri.nama_tema"
                                             class="absolute inset-0 w-full h-full object-cover object-center transition-all duration-500">
-                                        <div class="absolute inset-0 pointer-events-none bg-gradient-to-b from-black/22 via-transparent to-black/72">
+                                        <div
+                                            class="absolute inset-0 pointer-events-none bg-gradient-to-b from-black/22 via-transparent to-black/72">
                                         </div>
 
                                         <div class="absolute z-10 flex flex-col items-center justify-center text-center px-2"
@@ -385,9 +392,11 @@
                                                 <p class="text-[6.5px] sm:text-[7.5px] font-bold uppercase tracking-[0.22em]"
                                                     :style="'color: ' + heroSlideKiri.warna_aksen"
                                                     x-text="heroSlideKiri.tagline"></p>
-                                                <p class="font-logo text-[0.95rem] sm:text-[1.15rem] font-semibold uppercase tracking-[0.08em] leading-[1.05]">
+                                                <p
+                                                    class="font-logo text-[0.95rem] sm:text-[1.15rem] font-semibold uppercase tracking-[0.08em] leading-[1.05]">
                                                     <span class="block truncate" x-text="heroSlideKiri.pria"></span>
-                                                    <span class="block font-serif italic normal-case font-normal text-[10px] sm:text-xs opacity-90"
+                                                    <span
+                                                        class="block font-serif italic normal-case font-normal text-[10px] sm:text-xs opacity-90"
                                                         :style="'color: ' + heroSlideKiri.warna_garis">&amp;</span>
                                                     <span class="block truncate" x-text="heroSlideKiri.wanita"></span>
                                                 </p>
@@ -401,15 +410,16 @@
                                             <span
                                                 class="inline-flex items-center gap-1.5 rounded-full bg-black/48 backdrop-blur-md border border-white/20 px-3 py-1 text-[9px] sm:text-[10px] font-semibold text-white group-hover/iphone2:bg-black/68 transition">
                                                 <span x-text="heroSlideKiri.label"></span>
-                                                <svg class="w-2.5 h-2.5 text-champagne" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                                <svg class="w-2.5 h-2.5 text-champagne" viewBox="0 0 24 24"
+                                                    fill="none" stroke="currentColor" stroke-width="2.4"
+                                                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                                     <path d="M5 12h14" />
                                                     <path d="m12 5 7 7-7 7" />
                                                 </svg>
                                             </span>
                                         </div>
 
-                                        <div aria-hidden="true"
-                                            class="pointer-events-none absolute inset-0 z-20"
+                                        <div aria-hidden="true" class="pointer-events-none absolute inset-0 z-20"
                                             style="background: linear-gradient(128deg, rgba(255,255,255,0.11) 0%, rgba(255,255,255,0.02) 26%, transparent 45%);">
                                         </div>
                                         <div aria-hidden="true"
@@ -419,10 +429,9 @@
                                 </div>
                             </button>
 
-                            <div
-                                :style="heroSlideAktif.titanium === 'natural'
-                                    ? 'background: linear-gradient(145deg, #E2E2E6 0%, #9A9AA0 28%, #55555B 54%, #C6C6CC 82%, #74747A 100%); box-shadow: 0 28px 60px -16px rgba(17,24,39,0.36), inset 0 0 0 1px rgba(255,255,255,0.55);'
-                                    : 'background: linear-gradient(145deg, #DECDB1 0%, #9E8B6E 28%, #5F523E 54%, #C8B494 82%, #7D6C53 100%); box-shadow: 0 28px 60px -16px rgba(17,24,39,0.36), inset 0 0 0 1px rgba(255,248,232,0.55);'"
+                            <div :style="heroSlideAktif.titanium === 'natural' ?
+                                'background: linear-gradient(145deg, #E2E2E6 0%, #9A9AA0 28%, #55555B 54%, #C6C6CC 82%, #74747A 100%); box-shadow: 0 28px 60px -16px rgba(17,24,39,0.36), inset 0 0 0 1px rgba(255,255,255,0.55);' :
+                                'background: linear-gradient(145deg, #DECDB1 0%, #9E8B6E 28%, #5F523E 54%, #C8B494 82%, #7D6C53 100%); box-shadow: 0 28px 60px -16px rgba(17,24,39,0.36), inset 0 0 0 1px rgba(255,248,232,0.55);'"
                                 class="absolute left-0 bottom-0 z-20 w-[230px] sm:w-[264px] xl:w-[278px] h-[452px] sm:h-[512px] xl:h-[536px] rounded-[2.75rem] sm:rounded-[3.05rem] p-[3.5px] transition-all duration-300">
                                 <span aria-hidden="true"
                                     :class="heroSlideAktif.titanium === 'natural' ? 'bg-[#9A9AA0]' : 'bg-[#9E8B6E]'"
@@ -440,34 +449,41 @@
                                 <div
                                     class="relative w-full h-full rounded-[2.54rem] sm:rounded-[2.82rem] bg-[#08080A] p-[6.5px] sm:p-[7.5px] shadow-[inset_0_0_0_1px_rgba(255,255,255,0.14)]">
                                     <div class="relative w-full h-full rounded-[2.12rem] sm:rounded-[2.36rem] overflow-hidden flex flex-col justify-end px-3 pb-5 sm:px-3.5 sm:pb-5.5 text-center transition-colors duration-300"
-                                        :style="'background-color: ' + heroSlideAktif.latar_bg + '; color: ' + heroSlideAktif.warna_teks">
+                                        :style="'background-color: ' + heroSlideAktif.latar_bg + '; color: ' + heroSlideAktif
+                                            .warna_teks">
                                         <div aria-hidden="true"
                                             class="pointer-events-none absolute inset-x-0 top-0 z-30 grid grid-cols-[1fr_auto_1fr] items-center px-3.5 pt-2.5 text-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.55)]">
-                                            <span class="justify-self-center font-sans text-[9.5px] sm:text-[10.5px] font-bold leading-none tabular-nums">9:41</span>
+                                            <span
+                                                class="justify-self-center font-sans text-[9.5px] sm:text-[10.5px] font-bold leading-none tabular-nums">9:41</span>
                                             <div data-dynamic-island="true"
                                                 class="justify-self-center flex items-center justify-end w-[62px] sm:w-[72px] h-[16px] sm:h-[18px] pr-[5px] rounded-full bg-[#050507] shadow-[0_0_0_0.75px_rgba(255,255,255,0.1)]">
-                                                <span
-                                                    class="block w-[7px] h-[7px] sm:w-[8px] sm:h-[8px] rounded-full"
+                                                <span class="block w-[7px] h-[7px] sm:w-[8px] sm:h-[8px] rounded-full"
                                                     style="background: radial-gradient(circle at 35% 32%, #3B66A8 0%, #111F3A 56%, #04060A 100%); box-shadow: inset 0 0 0 0.8px rgba(255,255,255,0.2);"></span>
                                             </div>
                                             <div class="justify-self-center flex items-center gap-1">
-                                                <svg viewBox="0 0 18 12" fill="currentColor" class="w-[12px] h-[8px] sm:w-[13px] sm:h-[8.5px]">
+                                                <svg viewBox="0 0 18 12" fill="currentColor"
+                                                    class="w-[12px] h-[8px] sm:w-[13px] sm:h-[8.5px]">
                                                     <rect x="0.5" y="7.5" width="2.8" height="4" rx="0.8" />
                                                     <rect x="5" y="5.2" width="2.8" height="6.3" rx="0.8" />
                                                     <rect x="9.5" y="2.8" width="2.8" height="8.7" rx="0.8" />
                                                     <rect x="14" y="0.6" width="2.8" height="10.9" rx="0.8" />
                                                 </svg>
-                                                <svg viewBox="0 0 26 13" fill="none" class="w-[18px] h-[9px] sm:w-[19px] sm:h-[9.5px]">
-                                                    <rect x="0.8" y="1" width="21" height="11" rx="3.2" stroke="currentColor" stroke-width="1.6" stroke-opacity="0.78" />
-                                                    <rect x="3" y="3.1" width="15.8" height="6.8" rx="1.6" fill="currentColor" />
-                                                    <path d="M23.4 4.3v4.4a1.6 1.6 0 0 0 0-4.4Z" fill="currentColor" fill-opacity="0.72" />
+                                                <svg viewBox="0 0 26 13" fill="none"
+                                                    class="w-[18px] h-[9px] sm:w-[19px] sm:h-[9.5px]">
+                                                    <rect x="0.8" y="1" width="21" height="11" rx="3.2"
+                                                        stroke="currentColor" stroke-width="1.6" stroke-opacity="0.78" />
+                                                    <rect x="3" y="3.1" width="15.8" height="6.8" rx="1.6"
+                                                        fill="currentColor" />
+                                                    <path d="M23.4 4.3v4.4a1.6 1.6 0 0 0 0-4.4Z" fill="currentColor"
+                                                        fill-opacity="0.72" />
                                                 </svg>
                                             </div>
                                         </div>
 
                                         <img :src="heroSlideAktif.gambar" :alt="heroSlideAktif.nama_tema"
                                             class="absolute inset-0 w-full h-full object-cover object-center transition-all duration-500">
-                                        <div class="absolute inset-0 pointer-events-none bg-gradient-to-b from-black/22 via-transparent to-black/62">
+                                        <div
+                                            class="absolute inset-0 pointer-events-none bg-gradient-to-b from-black/22 via-transparent to-black/62">
                                         </div>
 
                                         <div class="absolute z-10 flex flex-col items-center justify-center text-center px-1.5 transition-all duration-300"
@@ -477,12 +493,14 @@
                                                     :style="'color: ' + heroSlideAktif.warna_aksen"
                                                     x-text="heroSlideAktif.tagline">
                                                 </p>
-                                                <h2 class="font-logo text-[1.1rem] sm:text-[1.35rem] font-semibold uppercase tracking-[0.08em] leading-[1.04] pt-0.5">
+                                                <h2
+                                                    class="font-logo text-[1.1rem] sm:text-[1.35rem] font-semibold uppercase tracking-[0.08em] leading-[1.04] pt-0.5">
                                                     <span class="block truncate" x-text="heroSlideAktif.pria"></span>
                                                     <span class="my-0.5 flex items-center justify-center gap-1.5">
                                                         <span aria-hidden="true" class="h-px w-4 opacity-70"
                                                             :style="'background-color: ' + heroSlideAktif.warna_garis"></span>
-                                                        <span class="font-serif italic normal-case font-normal text-xs sm:text-sm leading-none"
+                                                        <span
+                                                            class="font-serif italic normal-case font-normal text-xs sm:text-sm leading-none"
                                                             :style="'color: ' + heroSlideAktif.warna_garis">&amp;</span>
                                                         <span aria-hidden="true" class="h-px w-4 opacity-70"
                                                             :style="'background-color: ' + heroSlideAktif.warna_garis"></span>
@@ -506,17 +524,20 @@
                                                 <div class="mt-1.5 grid grid-cols-3 gap-1.5 text-center border-t pt-1.5"
                                                     :class="heroSlideAktif.gelap ? 'border-white/15' : 'border-[#BFA15F]/30'">
                                                     <div>
-                                                        <p class="font-sans tabular-nums text-[10.5px] sm:text-xs font-bold">
+                                                        <p
+                                                            class="font-sans tabular-nums text-[10.5px] sm:text-xs font-bold">
                                                             14</p>
                                                         <p class="text-[7px] sm:text-[8px] opacity-70">Hari</p>
                                                     </div>
                                                     <div>
-                                                        <p class="font-sans tabular-nums text-[10.5px] sm:text-xs font-bold">
+                                                        <p
+                                                            class="font-sans tabular-nums text-[10.5px] sm:text-xs font-bold">
                                                             08</p>
                                                         <p class="text-[7px] sm:text-[8px] opacity-70">Jam</p>
                                                     </div>
                                                     <div>
-                                                        <p class="font-sans tabular-nums text-[10.5px] sm:text-xs font-bold">
+                                                        <p
+                                                            class="font-sans tabular-nums text-[10.5px] sm:text-xs font-bold">
                                                             25</p>
                                                         <p class="text-[7px] sm:text-[8px] opacity-70">Menit</p>
                                                     </div>
@@ -534,9 +555,8 @@
                                                     x-transition:leave-start="opacity-100 translate-y-0 scale-100"
                                                     x-transition:leave-end="opacity-0 translate-y-1 scale-95"
                                                     class="absolute bottom-full inset-x-0 mb-2 z-30 rounded-2xl bg-white p-1.5 shadow-xl ring-1 ring-champagne/45 space-y-1.5 text-left">
-                                                    <a :href="heroSlideAktif.url_demo_foto"
-                                                        target="_blank" rel="noopener"
-                                                        @click="heroPreviewTerbuka = false"
+                                                    <a :href="heroSlideAktif.url_demo_foto" target="_blank"
+                                                        rel="noopener" @click="heroPreviewTerbuka = false"
                                                         class="w-full flex items-center justify-between gap-2 rounded-xl bg-ivory/80 hover:bg-sage/10 px-3 py-2 text-xs font-semibold text-charcoal hover:text-sage transition">
                                                         <span class="inline-flex items-center gap-2">
                                                             <svg class="w-4 h-4 text-sage shrink-0" viewBox="0 0 24 24"
@@ -546,8 +566,7 @@
                                                                 <rect width="18" height="18" x="3" y="3"
                                                                     rx="2" ry="2" />
                                                                 <circle cx="9" cy="9" r="2" />
-                                                                <path
-                                                                    d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" />
+                                                                <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" />
                                                             </svg>
                                                             <span>Pakai Foto</span>
                                                         </span>
@@ -560,18 +579,15 @@
                                                         </svg>
                                                     </a>
 
-                                                    <a :href="heroSlideAktif.url_demo_tanpa_foto"
-                                                        target="_blank" rel="noopener"
-                                                        @click="heroPreviewTerbuka = false"
+                                                    <a :href="heroSlideAktif.url_demo_tanpa_foto" target="_blank"
+                                                        rel="noopener" @click="heroPreviewTerbuka = false"
                                                         class="w-full flex items-center justify-between gap-2 rounded-xl bg-ivory/80 hover:bg-champagne/15 px-3 py-2 text-xs font-semibold text-charcoal hover:text-[#8A6D33] transition">
                                                         <span class="inline-flex items-center gap-2">
                                                             <svg class="w-4 h-4 text-[#8A6D33] shrink-0"
-                                                                viewBox="0 0 24 24" fill="none"
-                                                                stroke="currentColor" stroke-width="2"
-                                                                stroke-linecap="round" stroke-linejoin="round"
-                                                                aria-hidden="true">
-                                                                <path
-                                                                    d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10" />
+                                                                viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                                                stroke-width="2" stroke-linecap="round"
+                                                                stroke-linejoin="round" aria-hidden="true">
+                                                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10" />
                                                                 <path d="m9 12 2 2 4-4" />
                                                             </svg>
                                                             <span>Tanpa Foto</span>
@@ -602,8 +618,7 @@
                                             </div>
                                         </div>
 
-                                        <div aria-hidden="true"
-                                            class="pointer-events-none absolute inset-0 z-10"
+                                        <div aria-hidden="true" class="pointer-events-none absolute inset-0 z-10"
                                             style="background: linear-gradient(128deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.02) 24%, transparent 44%);">
                                         </div>
                                         <div aria-hidden="true"
@@ -1064,8 +1079,7 @@
                     ];
                 }
             @endphp
-            <section id="testimoni"
-                :class="tabMobile === 'beranda' ? 'block' : 'hidden md:block'"
+            <section id="testimoni" :class="tabMobile === 'beranda' ? 'block' : 'hidden md:block'"
                 class="relative py-14 md:py-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-[#2B3D35] via-[#364B41] to-[#24342D] text-ivory overflow-hidden">
                 <div aria-hidden="true"
                     class="pointer-events-none absolute -top-28 left-1/2 -translate-x-1/2 h-64 w-[36rem] rounded-full bg-[#E5CE9A]/10 blur-3xl">
@@ -1082,7 +1096,8 @@
                         <h2 class="mt-2 font-logo text-[1.7rem] sm:text-4xl font-bold text-white tracking-tight">
                             Testimoni Pasangan Bahagia
                         </h2>
-                        <div class="mt-3 flex flex-wrap items-center justify-center gap-2 text-xs sm:text-sm text-ivory/80">
+                        <div
+                            class="mt-3 flex flex-wrap items-center justify-center gap-2 text-xs sm:text-sm text-ivory/80">
                             <span class="inline-flex items-center gap-0.5" aria-hidden="true">
                                 @for ($s = 1; $s <= 5; $s++)
                                     <svg class="h-3.5 w-3.5 sm:h-4 sm:w-4 {{ $s <= (int) round((float) ($rataRatingTestimoni ?? 5)) ? 'text-amber-300' : 'text-white/25' }}"
@@ -1110,170 +1125,157 @@
                             ])
                         </div>
                     @else
-                        <div
-                            data-testimoni-carousel
-                            x-data="{
-                                total: {{ $jumlahAsliTestimoni }},
-                                indeks: 0,
-                                dijeda: false,
-                                jedaMs: 3600,
-                                timerId: null,
-                                fallbackResetId: null,
-                                sentuhAwalX: null,
-                                observerUkuran: null,
-                                init() {
-                                    this.$nextTick(() => {
+                        <div data-testimoni-carousel x-data="{
+                            total: {{ $jumlahAsliTestimoni }},
+                            indeks: 0,
+                            dijeda: false,
+                            jedaMs: 3600,
+                            timerId: null,
+                            fallbackResetId: null,
+                            sentuhAwalX: null,
+                            observerUkuran: null,
+                            init() {
+                                this.$nextTick(() => {
+                                    this.terapkanPosisi(false);
+                                });
+                        
+                                if (typeof ResizeObserver !== 'undefined' && this.$refs.viewport) {
+                                    this.observerUkuran = new ResizeObserver(() => {
+                                        if (this.indeks >= this.total) {
+                                            this.indeks = this.indeks % this.total;
+                                        }
                                         this.terapkanPosisi(false);
                                     });
-
-                                    if (typeof ResizeObserver !== 'undefined' && this.$refs.viewport) {
-                                        this.observerUkuran = new ResizeObserver(() => {
-                                            if (this.indeks >= this.total) {
-                                                this.indeks = this.indeks % this.total;
-                                            }
-                                            this.terapkanPosisi(false);
-                                        });
-                                        this.observerUkuran.observe(this.$refs.viewport);
-                                    }
-
-                                    this.mulaiOtomatis();
-                                },
-                                destroy() {
-                                    this.hentiOtomatis();
+                                    this.observerUkuran.observe(this.$refs.viewport);
+                                }
+                        
+                                this.mulaiOtomatis();
+                            },
+                            destroy() {
+                                this.hentiOtomatis();
+                                this.bersihkanFallbackReset();
+                                this.observerUkuran?.disconnect();
+                            },
+                            lebarLangkah() {
+                                const track = this.$refs.track;
+                                if (!track || track.children.length === 0) {
+                                    return 0;
+                                }
+                                if (track.children.length >= 2) {
+                                    return track.children[1].offsetLeft - track.children[0].offsetLeft;
+                                }
+                                return track.children[0].offsetWidth;
+                            },
+                            terapkanPosisi(denganAnimasi = true) {
+                                const track = this.$refs.track;
+                                const langkah = this.lebarLangkah();
+                                if (!track || langkah <= 0) {
+                                    return;
+                                }
+                                const targetX = -Math.round(this.indeks * langkah);
+                                if (denganAnimasi) {
+                                    track.style.transition = 'transform 680ms cubic-bezier(0.25, 0.8, 0.25, 1)';
+                                    track.style.transform = `translate3d(${targetX}px, 0, 0)`;
+                                } else {
+                                    track.style.transition = 'none';
+                                    track.style.transform = `translate3d(${targetX}px, 0, 0)`;
+                                    void track.offsetHeight;
+                                }
+                            },
+                            bersihkanFallbackReset() {
+                                if (this.fallbackResetId !== null) {
+                                    window.clearTimeout(this.fallbackResetId);
+                                    this.fallbackResetId = null;
+                                }
+                            },
+                            rapikanJikaDiKlon() {
+                                if (this.indeks >= this.total) {
                                     this.bersihkanFallbackReset();
-                                    this.observerUkuran?.disconnect();
-                                },
-                                lebarLangkah() {
-                                    const track = this.$refs.track;
-                                    if (!track || track.children.length === 0) {
-                                        return 0;
-                                    }
-                                    if (track.children.length >= 2) {
-                                        return track.children[1].offsetLeft - track.children[0].offsetLeft;
-                                    }
-                                    return track.children[0].offsetWidth;
-                                },
-                                terapkanPosisi(denganAnimasi = true) {
-                                    const track = this.$refs.track;
-                                    const langkah = this.lebarLangkah();
-                                    if (!track || langkah <= 0) {
-                                        return;
-                                    }
-                                    const targetX = -Math.round(this.indeks * langkah);
-                                    if (denganAnimasi) {
-                                        track.style.transition = 'transform 680ms cubic-bezier(0.25, 0.8, 0.25, 1)';
-                                        track.style.transform = `translate3d(${targetX}px, 0, 0)`;
-                                    } else {
-                                        track.style.transition = 'none';
-                                        track.style.transform = `translate3d(${targetX}px, 0, 0)`;
-                                        void track.offsetHeight;
-                                    }
-                                },
-                                bersihkanFallbackReset() {
-                                    if (this.fallbackResetId !== null) {
-                                        window.clearTimeout(this.fallbackResetId);
-                                        this.fallbackResetId = null;
-                                    }
-                                },
-                                rapikanJikaDiKlon() {
-                                    if (this.indeks >= this.total) {
-                                        this.bersihkanFallbackReset();
-                                        this.indeks = this.indeks % this.total;
-                                        this.terapkanPosisi(false);
-                                    }
-                                },
-                                selesaiTransisi(event) {
-                                    if (event && event.target !== this.$refs.track) {
-                                        return;
-                                    }
-                                    if (this.indeks >= this.total) {
-                                        this.rapikanJikaDiKlon();
-                                    }
-                                },
-                                mulaiOtomatis() {
-                                    this.hentiOtomatis();
-                                    if (window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches) {
-                                        return;
-                                    }
-                                    this.timerId = window.setInterval(() => {
-                                        if (!this.dijeda && !document.hidden) {
-                                            this.berikutnya(false);
-                                        }
-                                    }, this.jedaMs);
-                                },
-                                hentiOtomatis() {
-                                    if (this.timerId !== null) {
-                                        window.clearInterval(this.timerId);
-                                        this.timerId = null;
-                                    }
-                                },
-                                berikutnya(resetTimer = true) {
+                                    this.indeks = this.indeks % this.total;
+                                    this.terapkanPosisi(false);
+                                }
+                            },
+                            selesaiTransisi(event) {
+                                if (event && event.target !== this.$refs.track) {
+                                    return;
+                                }
+                                if (this.indeks >= this.total) {
                                     this.rapikanJikaDiKlon();
-                                    this.indeks = this.indeks + 1;
-                                    this.terapkanPosisi(true);
-
-                                    if (this.indeks >= this.total) {
-                                        this.bersihkanFallbackReset();
-                                        this.fallbackResetId = window.setTimeout(() => {
-                                            this.rapikanJikaDiKlon();
-                                        }, 740);
+                                }
+                            },
+                            mulaiOtomatis() {
+                                this.hentiOtomatis();
+                                if (window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches) {
+                                    return;
+                                }
+                                this.timerId = window.setInterval(() => {
+                                    if (!this.dijeda && !document.hidden) {
+                                        this.berikutnya(false);
                                     }
-
-                                    if (resetTimer) {
-                                        this.mulaiOtomatis();
-                                    }
-                                },
-                                sebelumnya(resetTimer = true) {
+                                }, this.jedaMs);
+                            },
+                            hentiOtomatis() {
+                                if (this.timerId !== null) {
+                                    window.clearInterval(this.timerId);
+                                    this.timerId = null;
+                                }
+                            },
+                            berikutnya(resetTimer = true) {
+                                this.rapikanJikaDiKlon();
+                                this.indeks = this.indeks + 1;
+                                this.terapkanPosisi(true);
+                        
+                                if (this.indeks >= this.total) {
                                     this.bersihkanFallbackReset();
-                                    if (this.indeks <= 0) {
-                                        this.indeks = this.total;
-                                        this.terapkanPosisi(false);
-                                    }
-                                    this.indeks = this.indeks - 1;
-                                    this.terapkanPosisi(true);
-
-                                    if (resetTimer) {
-                                        this.mulaiOtomatis();
-                                    }
-                                },
-                                mulaiSentuh(e) {
-                                    this.dijeda = true;
-                                    this.hentiOtomatis();
-                                    this.sentuhAwalX = e.changedTouches?.[0]?.clientX ?? null;
-                                },
-                                akhirSentuh(e) {
-                                    const akhirX = e.changedTouches?.[0]?.clientX ?? null;
-                                    if (this.sentuhAwalX !== null && akhirX !== null) {
-                                        const selisih = akhirX - this.sentuhAwalX;
-                                        if (selisih > 42) {
-                                            this.sebelumnya(false);
-                                        } else if (selisih < -42) {
-                                            this.berikutnya(false);
-                                        }
-                                    }
-                                    this.sentuhAwalX = null;
-                                    this.dijeda = false;
+                                    this.fallbackResetId = window.setTimeout(() => {
+                                        this.rapikanJikaDiKlon();
+                                    }, 740);
+                                }
+                        
+                                if (resetTimer) {
                                     this.mulaiOtomatis();
-                                },
-                            }"
-                            @mouseenter="dijeda = true; hentiOtomatis()"
-                            @mouseleave="dijeda = false; mulaiOtomatis()"
-                            @focusin="dijeda = true; hentiOtomatis()"
-                            @focusout="dijeda = false; mulaiOtomatis()"
-                            @resize.window="terapkanPosisi(false)"
-                            class="mt-6 sm:mt-8 {{ $jumlahAsliTestimoni === 2 ? 'max-w-4xl mx-auto' : '' }}"
-                        >
-                            <div
-                                x-ref="viewport"
-                                @touchstart.passive="mulaiSentuh($event)"
-                                @touchend.passive="akhirSentuh($event)"
-                                class="overflow-hidden py-6"
-                            >
-                                <div
-                                    x-ref="track"
-                                    @transitionend="selesaiTransisi($event)"
-                                    class="flex items-stretch gap-5 will-change-transform"
-                                >
+                                }
+                            },
+                            sebelumnya(resetTimer = true) {
+                                this.bersihkanFallbackReset();
+                                if (this.indeks <= 0) {
+                                    this.indeks = this.total;
+                                    this.terapkanPosisi(false);
+                                }
+                                this.indeks = this.indeks - 1;
+                                this.terapkanPosisi(true);
+                        
+                                if (resetTimer) {
+                                    this.mulaiOtomatis();
+                                }
+                            },
+                            mulaiSentuh(e) {
+                                this.dijeda = true;
+                                this.hentiOtomatis();
+                                this.sentuhAwalX = e.changedTouches?.[0]?.clientX ?? null;
+                            },
+                            akhirSentuh(e) {
+                                const akhirX = e.changedTouches?.[0]?.clientX ?? null;
+                                if (this.sentuhAwalX !== null && akhirX !== null) {
+                                    const selisih = akhirX - this.sentuhAwalX;
+                                    if (selisih > 42) {
+                                        this.sebelumnya(false);
+                                    } else if (selisih < -42) {
+                                        this.berikutnya(false);
+                                    }
+                                }
+                                this.sentuhAwalX = null;
+                                this.dijeda = false;
+                                this.mulaiOtomatis();
+                            },
+                        }" @mouseenter="dijeda = true; hentiOtomatis()"
+                            @mouseleave="dijeda = false; mulaiOtomatis()" @focusin="dijeda = true; hentiOtomatis()"
+                            @focusout="dijeda = false; mulaiOtomatis()" @resize.window="terapkanPosisi(false)"
+                            class="mt-6 sm:mt-8 {{ $jumlahAsliTestimoni === 2 ? 'max-w-4xl mx-auto' : '' }}">
+                            <div x-ref="viewport" @touchstart.passive="mulaiSentuh($event)"
+                                @touchend.passive="akhirSentuh($event)" class="overflow-hidden py-6">
+                                <div x-ref="track" @transitionend="selesaiTransisi($event)"
+                                    class="flex items-stretch gap-5 will-change-transform">
                                     @foreach ($daftarSlideTestimoni as $slide)
                                         @include('partials._kartu-testimoni', [
                                             'item' => $slide['item'],
@@ -1293,8 +1295,9 @@
                         <a href="{{ route('halaman.testimoni') }}"
                             class="group inline-flex items-center justify-center gap-2 rounded-xl border border-white/30 bg-white/12 px-5 py-2.5 text-xs sm:text-sm font-semibold text-white hover:border-white hover:bg-white hover:text-sage hover:shadow-md hover:-translate-y-0.5 transition-all duration-200">
                             <span>Lihat semua testimoni</span>
-                            <svg class="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <svg class="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5"
+                                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                 <path d="M5 12h14" />
                                 <path d="m12 5 7 7-7 7" />
                             </svg>
@@ -1305,154 +1308,215 @@
         @endif
 
         <section id="katalog-tema" :class="tabMobile === 'tema' ? 'block' : 'hidden md:block'"
-            class="pt-5 pb-10 md:py-20 bg-white px-4 sm:px-6 lg:px-8">
+            class="pt-5 pb-10 md:py-14 bg-white px-4 sm:px-6 lg:px-8">
             <div class="max-w-7xl mx-auto">
-                <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-5">
-                    <div>
-                        <span class="text-xs font-semibold uppercase tracking-widest text-[#8A6D33]">Pilihan Desain
-                            Terkurasi</span>
-                        <h2 class="mt-1.5 font-logo text-3xl sm:text-4xl font-bold text-charcoal tracking-tight">
-                            Katalog Tema Undangan
-                        </h2>
-                        <p class="mt-1.5 text-xs sm:text-sm text-charcoal/65">
-                            Sentuh tombol <strong>Preview</strong> lalu pilih <strong>Pakai Foto</strong> atau
-                            <strong>Tanpa Foto</strong> untuk melihat contoh undangan.
-                        </p>
+                <div
+                    class="rounded-3xl border border-champagne/30 bg-gradient-to-br from-[#FDFBF7] via-white to-[#F7F1E3]/70 p-4 sm:p-6 shadow-xs space-y-5">
+                    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+                        <div class="space-y-1.5">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span
+                                    class="inline-flex items-center gap-1.5 rounded-full bg-champagne/18 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-[0.2em] text-[#8A6D33] ring-1 ring-champagne/30">
+                                    <span class="h-1.5 w-1.5 rounded-full bg-[#BFA15F]" aria-hidden="true"></span>
+                                    Pilihan Desain Terkurasi
+                                </span>
+                                <span
+                                    class="inline-flex items-center rounded-full bg-sage/10 px-2.5 py-0.5 text-[10px] font-semibold text-sage ring-1 ring-sage/20 tabular-nums">
+                                    {{ $daftarTema->count() }} Tema Siap Pakai
+                                </span>
+                            </div>
+                            <h2 class="font-logo text-2xl sm:text-3xl font-bold text-charcoal tracking-tight">
+                                Katalog Tema Undangan
+                            </h2>
+                            <p class="text-xs sm:text-sm text-charcoal/65 max-w-2xl">
+                                Sentuh tombol <strong>Preview</strong> lalu pilih <strong>Pakai Foto</strong> atau
+                                <strong>Tanpa Foto</strong> untuk melihat contoh undangan.
+                            </p>
+                        </div>
+
+                        <div class="relative w-full lg:w-[340px] shrink-0">
+                            <svg class="w-4 h-4 text-sage/70 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
+                                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <circle cx="11" cy="11" r="8" />
+                                <path d="m21 21-4.3-4.3" />
+                            </svg>
+                            <input type="search" x-model="kataCariTema"
+                                placeholder="Cari tema Jawa, Betawi, Sunda, Floral..." aria-label="Cari tema undangan"
+                                class="w-full rounded-2xl border border-champagne/40 bg-white pl-10 pr-9 py-2.5 text-xs sm:text-sm text-charcoal placeholder:text-charcoal/45 shadow-2xs focus:border-sage focus:outline-none focus:ring-2 focus:ring-sage/15 transition">
+                            <button type="button" x-show="kataCariTema.trim() !== ''" x-cloak @click="kataCariTema = ''"
+                                aria-label="Hapus pencarian"
+                                class="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-full p-1 text-charcoal/45 hover:bg-ivory hover:text-charcoal cursor-pointer transition">
+                                <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"
+                                    aria-hidden="true">
+                                    <path d="M18 6 6 18" />
+                                    <path d="m6 6 12 12" />
+                                </svg>
+                            </button>
+                        </div>
                     </div>
 
-                    <div class="relative w-full sm:w-72 shrink-0">
-                        <svg class="w-4 h-4 text-charcoal/45 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
-                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <circle cx="11" cy="11" r="8" />
-                            <path d="m21 21-4.3-4.3" />
-                        </svg>
-                        <input type="search" x-model="kataCariTema"
-                            placeholder="Cari tema (Jawa, Sunda, Floral, Elegan...)" aria-label="Cari tema undangan"
-                            class="w-full rounded-xl border border-champagne/40 bg-ivory/60 pl-9 pr-3.5 py-2.5 text-xs sm:text-sm text-charcoal placeholder:text-charcoal/45 focus:border-sage focus:bg-white focus:outline-none focus:ring-2 focus:ring-sage/15 transition">
-                    </div>
-                </div>
+                    <div data-filter-kategori-beranda
+                        class="pt-4 border-t border-champagne/20 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
+                        <button type="button" data-filter-kategori="semua" @click="kategoriAktif = 'semua'"
+                            :class="kategoriAktif === 'semua'
+                                ?
+                                'bg-white text-charcoal ring-2 ring-sage shadow-sm' :
+                                'bg-[#FAF7F0] text-charcoal/75 ring-1 ring-champagne/30 hover:bg-white hover:ring-champagne/65 hover:text-charcoal'"
+                            class="group flex items-center justify-between gap-2 rounded-2xl px-3 py-2.5 text-left transition-all duration-150 cursor-pointer">
+                            <span class="flex items-center gap-2.5 min-w-0">
+                                <span
+                                    :class="kategoriAktif === 'semua' ? 'bg-sage text-white shadow-2xs' :
+                                        'bg-white text-charcoal/55 ring-1 ring-champagne/25 group-hover:text-sage'"
+                                    class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xl transition-colors">
+                                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                        aria-hidden="true">
+                                        <rect width="7" height="7" x="3" y="3" rx="1.5" />
+                                        <rect width="7" height="7" x="14" y="3" rx="1.5" />
+                                        <rect width="7" height="7" x="14" y="14" rx="1.5" />
+                                        <rect width="7" height="7" x="3" y="14" rx="1.5" />
+                                    </svg>
+                                </span>
+                                <span class="min-w-0 leading-tight">
+                                    <span class="block text-xs font-bold tracking-tight truncate">Semua</span>
+                                    <span
+                                        class="block text-[10px] font-medium text-charcoal/50 tabular-nums">{{ $daftarTema->count() }}
+                                        tema</span>
+                                </span>
+                            </span>
+                            <span
+                                :class="kategoriAktif === 'semua' ? 'bg-sage ring-4 ring-sage/20' :
+                                    'bg-charcoal/15 group-hover:bg-sage/40'"
+                                class="h-2 w-2 rounded-full shrink-0 transition-all" aria-hidden="true"></span>
+                        </button>
 
-                <div data-filter-kategori-beranda
-                    class="mt-5 md:mt-6 flex flex-wrap items-center gap-2">
-                    <button type="button" data-filter-kategori="semua" @click="kategoriAktif = 'semua'"
-                        :class="kategoriAktif === 'semua'
-                            ?
-                            'bg-sage text-white ring-1 ring-sage shadow-xs' :
-                            'bg-[#FAF7F0] text-charcoal/75 ring-1 ring-champagne/35 hover:bg-white hover:ring-champagne/70 hover:text-charcoal'"
-                        class="group inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold transition-all duration-150 cursor-pointer">
-                        <svg class="w-3.5 h-3.5 shrink-0"
-                            :class="kategoriAktif === 'semua' ? 'text-white' : 'text-charcoal/55 group-hover:text-sage'"
-                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <rect width="7" height="7" x="3" y="3" rx="1.5" />
-                            <rect width="7" height="7" x="14" y="3" rx="1.5" />
-                            <rect width="7" height="7" x="14" y="14" rx="1.5" />
-                            <rect width="7" height="7" x="3" y="14" rx="1.5" />
-                        </svg>
-                        <span>Semua</span>
-                    </button>
-
-                    @foreach ([
+                        @foreach ([
             'adat' => [
                 'ikon' => 'landmark',
-                'active' => 'bg-gradient-to-r from-[#BFA15F] to-[#A68743] text-white ring-1 ring-champagne shadow-xs',
-                'icon_active' => 'text-white',
-                'icon_idle' => 'text-[#8A6D33]',
+                'active' => 'bg-gradient-to-r from-[#BFA15F] to-[#A68743] text-white ring-1 ring-champagne shadow-md shadow-champagne/25',
+                'icon_active' => 'bg-white/20 text-white',
+                'icon_idle' => 'bg-white text-[#8A6D33] ring-1 ring-champagne/25',
+                'sub_active' => 'text-white/85',
+                'dot_active' => 'bg-white ring-4 ring-white/25',
             ],
             'islami' => [
                 'ikon' => 'moon',
-                'active' => 'bg-gradient-to-r from-[#184D47] to-[#236B62] text-white ring-1 ring-[#184D47] shadow-xs',
-                'icon_active' => 'text-[#F3DFB0]',
-                'icon_idle' => 'text-[#184D47]',
+                'active' => 'bg-gradient-to-r from-[#184D47] to-[#236B62] text-white ring-1 ring-[#184D47] shadow-md shadow-[#184D47]/20',
+                'icon_active' => 'bg-white/15 text-[#F3DFB0]',
+                'icon_idle' => 'bg-white text-[#184D47] ring-1 ring-champagne/25',
+                'sub_active' => 'text-[#F3DFB0]/90',
+                'dot_active' => 'bg-[#F3DFB0] ring-4 ring-white/20',
             ],
             'floral' => [
                 'ikon' => 'leaf',
-                'active' => 'bg-gradient-to-r from-[#2D4439] to-sage text-white ring-1 ring-sage shadow-xs',
-                'icon_active' => 'text-ivory',
-                'icon_idle' => 'text-sage',
+                'active' => 'bg-gradient-to-r from-[#2D4439] to-sage text-white ring-1 ring-sage shadow-md shadow-sage/20',
+                'icon_active' => 'bg-white/15 text-ivory',
+                'icon_idle' => 'bg-white text-sage ring-1 ring-champagne/25',
+                'sub_active' => 'text-ivory/85',
+                'dot_active' => 'bg-[#F3DFB0] ring-4 ring-white/20',
             ],
             'elegan' => [
                 'ikon' => 'gem',
-                'active' => 'bg-gradient-to-r from-[#141C24] via-charcoal to-[#262E38] text-[#F3DFB0] ring-1 ring-champagne/65 shadow-xs',
-                'icon_active' => 'text-[#F3DFB0]',
-                'icon_idle' => 'text-charcoal/70',
+                'active' => 'bg-gradient-to-r from-[#141C24] via-charcoal to-[#262E38] text-[#F3DFB0] ring-2 ring-champagne/65 shadow-lg',
+                'icon_active' => 'bg-champagne/20 text-[#F3DFB0]',
+                'icon_idle' => 'bg-white text-charcoal ring-1 ring-champagne/25',
+                'sub_active' => 'text-[#F3DFB0]/80',
+                'dot_active' => 'bg-champagne ring-4 ring-champagne/25',
             ],
             'modern' => [
                 'ikon' => 'sparkles',
-                'active' => 'bg-gradient-to-r from-zinc-800 to-zinc-700 text-white ring-1 ring-zinc-700 shadow-xs',
-                'icon_active' => 'text-white',
-                'icon_idle' => 'text-zinc-600',
+                'active' => 'bg-gradient-to-r from-zinc-800 to-zinc-700 text-white ring-1 ring-zinc-700 shadow-md',
+                'icon_active' => 'bg-white/15 text-white',
+                'icon_idle' => 'bg-white text-zinc-700 ring-1 ring-champagne/25',
+                'sub_active' => 'text-white/80',
+                'dot_active' => 'bg-white ring-4 ring-white/25',
             ],
         ] as $kodeKategori => $metaKategori)
-                        @php $dataKategori = $ringkasanKategori[$kodeKategori]; @endphp
-                        <button type="button" data-filter-kategori="{{ $kodeKategori }}"
-                            @click="kategoriAktif = '{{ $kodeKategori }}'"
-                            :class="kategoriAktif === '{{ $kodeKategori }}'
-                                ?
-                                '{{ $metaKategori['active'] }}' :
-                                'bg-[#FAF7F0] text-charcoal/75 ring-1 ring-champagne/35 hover:bg-white hover:ring-champagne/70 hover:text-charcoal'"
-                            class="group inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold transition-all duration-150 cursor-pointer">
-                            <span
-                                :class="kategoriAktif === '{{ $kodeKategori }}' ? '{{ $metaKategori['icon_active'] }}' :
-                                    '{{ $metaKategori['icon_idle'] }}'"
-                                class="inline-flex shrink-0 items-center justify-center transition-colors">
-                                @if ($metaKategori['ikon'] === 'landmark')
-                                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                                        aria-hidden="true">
-                                        <path d="M12 2 3 7h18l-9-5Z" />
-                                        <path d="M5 10v8" />
-                                        <path d="M9 10v8" />
-                                        <path d="M15 10v8" />
-                                        <path d="M19 10v8" />
-                                        <path d="M3 21h18" />
-                                    </svg>
-                                @elseif ($metaKategori['ikon'] === 'moon')
-                                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                                        aria-hidden="true">
-                                        <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
-                                    </svg>
-                                @elseif ($metaKategori['ikon'] === 'leaf')
-                                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                                        aria-hidden="true">
-                                        <path
-                                            d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
-                                        <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" />
-                                    </svg>
-                                @elseif ($metaKategori['ikon'] === 'gem')
-                                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                                        aria-hidden="true">
-                                        <path d="M6 3h12l4 6-10 13L2 9Z" />
-                                        <path d="M11 3 8 9l4 13 4-13-3-6" />
-                                        <path d="M2 9h20" />
-                                    </svg>
-                                @else
-                                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                                        aria-hidden="true">
-                                        <path
-                                            d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z" />
-                                    </svg>
-                                @endif
-                            </span>
-                            <span>{{ $dataKategori['label'] }}</span>
-                        </button>
-                    @endforeach
+                            @php $dataKategori = $ringkasanKategori[$kodeKategori]; @endphp
+                            <button type="button" data-filter-kategori="{{ $kodeKategori }}"
+                                @click="kategoriAktif = '{{ $kodeKategori }}'"
+                                :class="kategoriAktif === '{{ $kodeKategori }}'
+                                    ?
+                                    '{{ $metaKategori['active'] }}' :
+                                    'bg-[#FAF7F0] text-charcoal/75 ring-1 ring-champagne/30 hover:bg-white hover:ring-champagne/65 hover:text-charcoal'"
+                                class="group flex items-center justify-between gap-2 rounded-2xl px-3 py-2.5 text-left transition-all duration-150 cursor-pointer">
+                                <span class="flex items-center gap-2.5 min-w-0">
+                                    <span
+                                        :class="kategoriAktif === '{{ $kodeKategori }}' ?
+                                            '{{ $metaKategori['icon_active'] }}' :
+                                            '{{ $metaKategori['icon_idle'] }}'"
+                                        class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xl transition-colors">
+                                        @if ($metaKategori['ikon'] === 'landmark')
+                                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none"
+                                                stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                                stroke-linejoin="round" aria-hidden="true">
+                                                <path d="M12 2 3 7h18l-9-5Z" />
+                                                <path d="M5 10v8" />
+                                                <path d="M9 10v8" />
+                                                <path d="M15 10v8" />
+                                                <path d="M19 10v8" />
+                                                <path d="M3 21h18" />
+                                            </svg>
+                                        @elseif ($metaKategori['ikon'] === 'moon')
+                                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none"
+                                                stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                                stroke-linejoin="round" aria-hidden="true">
+                                                <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+                                            </svg>
+                                        @elseif ($metaKategori['ikon'] === 'leaf')
+                                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none"
+                                                stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                                stroke-linejoin="round" aria-hidden="true">
+                                                <path
+                                                    d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
+                                                <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" />
+                                            </svg>
+                                        @elseif ($metaKategori['ikon'] === 'gem')
+                                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none"
+                                                stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                                stroke-linejoin="round" aria-hidden="true">
+                                                <path d="M6 3h12l4 6-10 13L2 9Z" />
+                                                <path d="M11 3 8 9l4 13 4-13-3-6" />
+                                                <path d="M2 9h20" />
+                                            </svg>
+                                        @else
+                                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none"
+                                                stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                                stroke-linejoin="round" aria-hidden="true">
+                                                <path
+                                                    d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z" />
+                                            </svg>
+                                        @endif
+                                    </span>
+                                    <span class="min-w-0 leading-tight">
+                                        <span
+                                            class="block text-xs font-bold tracking-tight truncate">{{ $dataKategori['label'] }}</span>
+                                        <span
+                                            :class="kategoriAktif === '{{ $kodeKategori }}' ?
+                                                '{{ $metaKategori['sub_active'] }}' : 'text-charcoal/50'"
+                                            class="block text-[10px] font-medium tabular-nums">{{ $dataKategori['jumlah'] }}
+                                            tema</span>
+                                    </span>
+                                </span>
+                                <span
+                                    :class="kategoriAktif === '{{ $kodeKategori }}' ? '{{ $metaKategori['dot_active'] }}' :
+                                        'bg-charcoal/15 group-hover:bg-champagne/60'"
+                                    class="h-2 w-2 rounded-full shrink-0 transition-all" aria-hidden="true"></span>
+                            </button>
+                        @endforeach
+                    </div>
                 </div>
 
-                <div class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-7">
+                <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-5">
                     @forelse ($daftarTema as $tema)
                         @php
                             $infoDesain = $tema->infoDesain();
                             $infoKategori = $tema->infoKategori();
                         @endphp
-                        <div x-show="temaCocok(@js($infoKategori['kode']), @js($tema->nama_tema . ' ' . $tema->kategoriLabel()))"
-                            x-transition
-                            class="group rounded-2xl bg-white border border-champagne/30 {{ $infoKategori['card_ring'] }} flex flex-col transition duration-300 hover:shadow-xl hover:-translate-y-0.5 relative">
+                        <div x-show="temaCocok(@js($infoKategori['kode']), @js($tema->nama_tema . ' ' . $tema->kategoriLabel()))" x-transition
+                            class="group rounded-2xl bg-white border border-champagne/30 {{ $infoKategori['card_ring'] }} flex flex-col transition duration-300 hover:shadow-lg hover:-translate-y-0.5 relative">
                             <button type="button" @click="bukaLightboxSampul('{{ $tema->slug }}')"
                                 aria-label="Perbesar sampul {{ $tema->nama_tema }}"
                                 class="group/poster relative block w-full overflow-hidden rounded-t-2xl bg-ivory text-left cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-sage">
@@ -1461,8 +1525,8 @@
                                 </div>
 
                                 <span
-                                    class="pointer-events-none absolute bottom-2.5 right-2.5 z-20 inline-flex items-center gap-1 rounded-full bg-charcoal/80 px-2.5 py-1 text-[10px] font-semibold text-white backdrop-blur-xs shadow-sm opacity-90 group-hover/poster:opacity-100 group-hover/poster:bg-sage transition">
-                                    <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    class="pointer-events-none absolute bottom-2 right-2 z-20 inline-flex items-center gap-1 rounded-full bg-charcoal/80 px-2 py-0.5 text-[9.5px] font-semibold text-white backdrop-blur-xs shadow-sm opacity-90 group-hover/poster:opacity-100 group-hover/poster:bg-sage transition">
+                                    <svg class="w-2.5 h-2.5" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                                         stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
                                         aria-hidden="true">
                                         <circle cx="11" cy="11" r="8" />
@@ -1474,55 +1538,55 @@
                                 </span>
                             </button>
 
-                            <div class="p-5 sm:p-6 bg-white rounded-b-2xl flex-1 flex flex-col justify-between">
+                            <div class="p-3.5 sm:p-4 bg-white rounded-b-2xl flex-1 flex flex-col justify-between">
                                 <div>
-                                    <div class="flex flex-wrap items-center justify-between gap-2 text-[11px]">
+                                    <div class="flex flex-wrap items-center justify-between gap-1.5 text-[10px]">
                                         <span
-                                            class="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider {{ $infoKategori['badge_class'] }}">
+                                            class="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[9.5px] font-bold uppercase tracking-wider {{ $infoKategori['badge_class'] }}">
                                             <span>{{ $infoKategori['label'] }}</span>
                                         </span>
                                         @if ($infoDesain['dukungan_tf'])
                                             <span
-                                                class="rounded-full bg-ivory px-2.5 py-0.5 font-medium text-charcoal/75 ring-1 ring-champagne/30">
+                                                class="rounded-full bg-ivory px-2 py-0.5 font-medium text-charcoal/75 ring-1 ring-champagne/30">
                                                 Support Tanpa Foto
                                             </span>
                                         @endif
                                     </div>
 
                                     <h3
-                                        class="mt-2 font-logo text-xl sm:text-2xl font-bold text-charcoal leading-snug tracking-tight">
+                                        class="mt-1.5 font-logo text-base sm:text-lg font-bold text-charcoal leading-snug tracking-tight truncate">
                                         {{ $tema->nama_tema }}
                                     </h3>
 
-                                    <p class="mt-1.5 text-xs sm:text-sm text-charcoal/65 leading-relaxed">
+                                    <p class="mt-1 text-xs text-charcoal/65 leading-snug line-clamp-2">
                                         {{ $infoDesain['deskripsi'] }}
                                     </p>
 
                                     <div
-                                        class="mt-3 pt-3 border-t border-champagne/15 flex items-end justify-between gap-2">
+                                        class="mt-2.5 pt-2.5 border-t border-champagne/15 flex items-end justify-between gap-2">
                                         <div>
                                             @if ($tema->adaDiskon())
                                                 <span
-                                                    class="block font-sans tabular-nums text-[11px] text-charcoal/45 line-through leading-none mb-0.5">{{ $tema->hargaAsliFormatted() }}</span>
+                                                    class="block font-sans tabular-nums text-[10px] text-charcoal/45 line-through leading-none mb-0.5">{{ $tema->hargaAsliFormatted() }}</span>
                                             @endif
                                             <div class="flex items-baseline gap-1">
                                                 <span
-                                                    class="font-sans tabular-nums text-lg sm:text-xl font-bold tracking-tight {{ $tema->adaDiskon() ? 'text-rose-600' : 'text-charcoal' }}">{{ $tema->hargaFormatted() }}</span>
-                                                <span class="text-[11px] text-charcoal/55">/ {{ $durasiTampil }}
+                                                    class="font-sans tabular-nums text-base sm:text-lg font-bold tracking-tight {{ $tema->adaDiskon() ? 'text-rose-600' : 'text-charcoal' }}">{{ $tema->hargaFormatted() }}</span>
+                                                <span class="text-[10px] text-charcoal/55">/ {{ $durasiTampil }}
                                                     bln</span>
                                             </div>
                                         </div>
 
                                         <span
-                                            class="inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-[10px] font-semibold {{ $infoKategori['chip_class'] }}">
-                                            <span class="inline-block w-1.5 h-1.5 rounded-full"
+                                            class="inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-[9.5px] font-semibold {{ $infoKategori['chip_class'] }} max-w-[125px] truncate">
+                                            <span class="inline-block w-1.5 h-1.5 rounded-full shrink-0"
                                                 style="background-color: {{ $infoDesain['warna_aksen'] }}"></span>
-                                            <span>{{ $infoKategori['ringkasan'] }}</span>
+                                            <span class="truncate">{{ $infoKategori['ringkasan'] }}</span>
                                         </span>
                                     </div>
                                 </div>
 
-                                <div class="mt-5 space-y-2">
+                                <div class="mt-3.5 grid grid-cols-2 gap-2 items-center">
                                     <div class="relative"
                                         @click.away="if (previewTerbukaId === {{ $tema->id }}) previewTerbukaId = null"
                                         @keydown.escape.window="if (previewTerbukaId === {{ $tema->id }}) previewTerbukaId = null">
@@ -1533,12 +1597,12 @@
                                             x-transition:leave="transition ease-in duration-100"
                                             x-transition:leave-start="opacity-100 translate-y-0 scale-100"
                                             x-transition:leave-end="opacity-0 translate-y-1 scale-95"
-                                            class="absolute bottom-full inset-x-0 mb-2 z-30 rounded-2xl bg-white p-1.5 shadow-xl ring-1 ring-champagne/45 space-y-1.5">
+                                            class="absolute bottom-full left-0 min-w-[172px] mb-2 z-30 rounded-2xl bg-white p-1.5 shadow-xl ring-1 ring-champagne/45 space-y-1">
                                             <a href="{{ route('tema.demo', ['slugTema' => $tema->slug]) }}"
                                                 target="_blank" rel="noopener" @click="previewTerbukaId = null"
-                                                class="w-full flex items-center justify-between gap-2 rounded-xl bg-ivory/80 hover:bg-sage/10 px-3.5 py-2.5 text-xs sm:text-sm font-semibold text-charcoal hover:text-sage transition">
+                                                class="w-full flex items-center justify-between gap-2 rounded-xl bg-ivory/80 hover:bg-sage/10 px-3 py-2 text-xs font-semibold text-charcoal hover:text-sage transition">
                                                 <span class="inline-flex items-center gap-2">
-                                                    <svg class="w-4 h-4 text-sage shrink-0" viewBox="0 0 24 24"
+                                                    <svg class="w-3.5 h-3.5 text-sage shrink-0" viewBox="0 0 24 24"
                                                         fill="none" stroke="currentColor" stroke-width="2"
                                                         stroke-linecap="round" stroke-linejoin="round"
                                                         aria-hidden="true">
@@ -1549,7 +1613,7 @@
                                                     </svg>
                                                     <span>Pakai Foto</span>
                                                 </span>
-                                                <svg class="w-3.5 h-3.5 text-charcoal/45 shrink-0" viewBox="0 0 24 24"
+                                                <svg class="w-3 h-3 text-charcoal/45 shrink-0" viewBox="0 0 24 24"
                                                     fill="none" stroke="currentColor" stroke-width="2"
                                                     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                                     <path d="M7 17 17 7" />
@@ -1559,9 +1623,9 @@
 
                                             <a href="{{ route('tema.demo', ['slugTema' => $tema->slug, 'tf' => 1]) }}"
                                                 target="_blank" rel="noopener" @click="previewTerbukaId = null"
-                                                class="w-full flex items-center justify-between gap-2 rounded-xl bg-ivory/80 hover:bg-champagne/15 px-3.5 py-2.5 text-xs sm:text-sm font-semibold text-charcoal hover:text-[#8A6D33] transition">
+                                                class="w-full flex items-center justify-between gap-2 rounded-xl bg-ivory/80 hover:bg-champagne/15 px-3 py-2 text-xs font-semibold text-charcoal hover:text-[#8A6D33] transition">
                                                 <span class="inline-flex items-center gap-2">
-                                                    <svg class="w-4 h-4 text-[#8A6D33] shrink-0" viewBox="0 0 24 24"
+                                                    <svg class="w-3.5 h-3.5 text-[#8A6D33] shrink-0" viewBox="0 0 24 24"
                                                         fill="none" stroke="currentColor" stroke-width="2"
                                                         stroke-linecap="round" stroke-linejoin="round"
                                                         aria-hidden="true">
@@ -1570,7 +1634,7 @@
                                                     </svg>
                                                     <span>Tanpa Foto</span>
                                                 </span>
-                                                <svg class="w-3.5 h-3.5 text-charcoal/45 shrink-0" viewBox="0 0 24 24"
+                                                <svg class="w-3 h-3 text-charcoal/45 shrink-0" viewBox="0 0 24 24"
                                                     fill="none" stroke="currentColor" stroke-width="2"
                                                     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                                     <path d="M7 17 17 7" />
@@ -1585,9 +1649,9 @@
                                             :class="previewTerbukaId === {{ $tema->id }} ?
                                                 'border-sage bg-sage/5 text-sage' :
                                                 'border-champagne/55 bg-white text-charcoal hover:bg-champagne/10'"
-                                            class="w-full inline-flex items-center justify-between gap-2 rounded-xl border px-3.5 py-2.5 text-xs sm:text-sm font-semibold transition cursor-pointer">
-                                            <span class="inline-flex items-center gap-1.5">
-                                                <svg class="w-4 h-4 text-sage shrink-0" viewBox="0 0 24 24"
+                                            class="w-full inline-flex items-center justify-between gap-1.5 rounded-xl border px-2.5 py-2 text-[11px] sm:text-xs font-semibold transition cursor-pointer">
+                                            <span class="inline-flex items-center gap-1">
+                                                <svg class="w-3.5 h-3.5 text-sage shrink-0" viewBox="0 0 24 24"
                                                     fill="none" stroke="currentColor" stroke-width="2"
                                                     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                                     <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z" />
@@ -1595,10 +1659,10 @@
                                                 </svg>
                                                 <span>Preview</span>
                                             </span>
-                                            <span class="inline-flex items-center gap-1.5">
+                                            <span class="inline-flex items-center gap-1">
                                                 <span
-                                                    class="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-sage text-[10px] font-bold text-white px-1.5">2</span>
-                                                <svg class="w-3.5 h-3.5 transition-transform duration-200"
+                                                    class="inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-sage text-[9.5px] font-bold text-white px-1">2</span>
+                                                <svg class="w-3 h-3 transition-transform duration-200"
                                                     :class="previewTerbukaId === {{ $tema->id }} ? 'rotate-180 text-sage' :
                                                         'text-charcoal/55'"
                                                     viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -1611,7 +1675,7 @@
                                     </div>
 
                                     <a href="{{ auth()->check() ? route('dashboard.katalog', ['pakai' => $tema->id]) : route('daftar', ['tema' => $tema->id]) }}"
-                                        class="block w-full text-center rounded-xl bg-sage px-4 py-2.5 text-xs sm:text-sm font-bold text-white shadow-xs hover:bg-[#3b5047] transition">
+                                        class="block w-full text-center rounded-xl bg-sage px-2.5 py-2 text-[11px] sm:text-xs font-bold text-white shadow-xs hover:bg-[#3b5047] transition whitespace-nowrap">
                                         Pakai Tema Ini
                                     </a>
                                 </div>
@@ -1709,7 +1773,8 @@
                                 Admin SesiTemu yang menginputkan semuanya hingga siap sebar.</p>
                             <div class="mt-6">
                                 <div class="flex flex-wrap items-baseline gap-2">
-                                    <span class="font-sans tabular-nums text-2xl sm:text-[2rem] font-bold tracking-tight leading-tight text-champagne">Harga Tema + {{ \App\Models\Tema::formatRupiah($biayaTerimaBeres) }}</span>
+                                    <span
+                                        class="font-sans tabular-nums text-2xl sm:text-[2rem] font-bold tracking-tight leading-tight text-champagne">Harga Tema + {{ \App\Models\Tema::formatRupiah($biayaTerimaBeres) }}</span>
                                 </div>
                                 <p class="mt-1 text-xs text-ivory/65">
                                     Total mulai {{ \App\Models\Tema::formatRupiah($hargaTermurah + $biayaTerimaBeres) }} /
@@ -1855,8 +1920,8 @@
                         <a href="{{ auth()->check() ? route('dashboard.katalog') : route('daftar') }}"
                             class="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl bg-champagne px-6 py-3 text-sm font-bold text-charcoal hover:bg-champagne/90 transition">
                             <svg class="w-4 h-4 text-charcoal shrink-0" viewBox="0 0 24 24" fill="none"
-                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                                aria-hidden="true">
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" aria-hidden="true">
                                 <path
                                     d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z" />
                                 <path d="M5 3v4" />
@@ -1900,8 +1965,8 @@
                     </div>
                     <button type="button" @click="sheetBuatTerbuka = false" aria-label="Tutup menu buat"
                         class="inline-flex h-8 w-8 items-center justify-center rounded-full bg-ivory text-charcoal/70 hover:text-charcoal cursor-pointer">
-                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                             <path d="M18 6 6 18" />
                             <path d="m6 6 12 12" />
                         </svg>
@@ -1922,8 +1987,8 @@
                         <button type="submit"
                             class="w-full inline-flex items-center justify-center gap-1.5 rounded-xl bg-sage px-4 py-2.5 text-xs font-bold text-white hover:bg-[#3b5047] transition cursor-pointer">
                             <svg class="w-3.5 h-3.5 text-champagne shrink-0" viewBox="0 0 24 24" fill="none"
-                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                                aria-hidden="true">
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" aria-hidden="true">
                                 <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
                                 <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
                             </svg>
@@ -1986,8 +2051,7 @@
         </div>
 
         <a href="{{ $urlWaKonsultasi ?? \App\Support\PengaturanSesiTemu::urlWaAdmin('Halo SesiTemu, saya ingin konsultasi mengenai undangan pernikahan digital.') }}"
-            x-show="!sheetBuatTerbuka" target="_blank" rel="noopener"
-            aria-label="Konsultasi WhatsApp SesiTemu"
+            x-show="!sheetBuatTerbuka" target="_blank" rel="noopener" aria-label="Konsultasi WhatsApp SesiTemu"
             class="group fixed bottom-20 right-3.5 md:bottom-5 md:right-5 z-40 inline-flex items-center rounded-full bg-sage p-3 md:p-3.5 text-white shadow-lg shadow-sage/30 ring-2 ring-white/85 hover:bg-[#3b5047] hover:pr-4 md:hover:pr-5 transition-all duration-300">
             <svg class="w-6 h-6 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 <path

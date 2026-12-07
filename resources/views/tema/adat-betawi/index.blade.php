@@ -125,6 +125,25 @@
             animation: betawiTombolKilau 4.6s ease-in-out infinite;
         }
 
+        @keyframes betawiPendarEmas {
+
+            0%,
+            100% {
+                opacity: 0.78;
+                transform: scale(0.98);
+            }
+
+            50% {
+                opacity: 1;
+                transform: scale(1.03);
+            }
+        }
+
+        .betawi-pendar-emas {
+            animation: betawiPendarEmas 7.2s ease-in-out infinite;
+            will-change: opacity, transform;
+        }
+
         .betawi-tombol-emas {
             background: linear-gradient(135deg, #F5D984 0%, #DAA638 56%, #BA811E 100%);
             color: #4E1C0A;
@@ -172,6 +191,7 @@
             .betawi-masuk-1,
             .betawi-masuk-2,
             .betawi-masuk-3,
+            .betawi-pendar-emas,
             .betawi-tombol-kilau::after {
                 animation: none !important;
                 opacity: 1;

@@ -25,7 +25,7 @@ class Tahap5UndanganPublikTemaTest extends TestCase
         $client = Pengguna::factory()->create();
 
         $lokasiView = match ($slugTema) {
-            'adat-jawa' => 'tema.adat-jawa.index',
+            'jawa-kedaton', 'adat-jawa' => 'tema.adat-jawa.index',
             'jawa-emerald' => 'tema.jawa-emerald.index',
             'jawa-maroon' => 'tema.jawa-maroon.index',
             'adat-betawi' => 'tema.adat-betawi.index',
@@ -34,13 +34,13 @@ class Tahap5UndanganPublikTemaTest extends TestCase
             'luxury-noir' => 'tema.luxury-noir.index',
             'royal-ivory' => 'tema.royal-ivory.index',
             'velvet-garden' => 'tema.velvet-garden.index',
-            'sunda-heritage' => 'tema.sunda-heritage.index',
+            'sunda-kancana', 'sunda-heritage' => 'tema.sunda-heritage.index',
             'islamic-heavenly' => 'tema.islamic-heavenly.index',
             default => 'tema.rustic-floral.index',
         };
 
         $kategori = match ($slugTema) {
-            'adat-jawa', 'jawa-emerald', 'jawa-maroon', 'adat-betawi', 'sunda-heritage' => 'adat',
+            'jawa-kedaton', 'adat-jawa', 'jawa-emerald', 'jawa-maroon', 'adat-betawi', 'sunda-kancana', 'sunda-heritage' => 'adat',
             'islami-syari', 'islamic-heavenly' => 'islami',
             'rustic-floral', 'velvet-garden' => 'floral',
             'luxury-noir', 'royal-ivory' => 'elegan',
@@ -152,7 +152,7 @@ class Tahap5UndanganPublikTemaTest extends TestCase
     public function test_ketiga_tema_dapat_dirender_untuk_undangan_publik(): void
     {
         $this->buatUndanganLengkap('rustic-floral', 'pasangan-rustic', true);
-        $this->buatUndanganLengkap('adat-jawa', 'pasangan-jawa', true);
+        $this->buatUndanganLengkap('jawa-kedaton', 'pasangan-jawa', true);
         $this->buatUndanganLengkap('islami-syari', 'pasangan-islami', true);
 
         $this->get('/pasangan-rustic')->assertOk()->assertSee('Dimas')->assertSee('Rani');
@@ -166,7 +166,7 @@ class Tahap5UndanganPublikTemaTest extends TestCase
         $this->buatUndanganLengkap('luxury-noir', 'pasangan-luxury', true);
         $this->buatUndanganLengkap('royal-ivory', 'pasangan-royal', true);
         $this->buatUndanganLengkap('velvet-garden', 'pasangan-velvet', true);
-        $this->buatUndanganLengkap('sunda-heritage', 'pasangan-sunda', true);
+        $this->buatUndanganLengkap('sunda-kancana', 'pasangan-sunda', true);
         $this->buatUndanganLengkap('islamic-heavenly', 'pasangan-heavenly', true);
 
         $this->get('/pasangan-editorial')->assertOk()->assertSee('Gilda+Display', false)->assertSee('The Wedding Edition');

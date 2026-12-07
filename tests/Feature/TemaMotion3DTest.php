@@ -25,8 +25,9 @@ class TemaMotion3DTest extends TestCase
     {
         $daftarTema = [
             [
-                'slug' => 'adat-jawa',
-                'nama' => 'Adat Jawa Keraton',
+                'slug' => 'jawa-kedaton',
+                'lokasi_view' => 'tema.adat-jawa.index',
+                'nama' => 'Jawa Kedaton',
                 'kategori' => 'adat',
                 'tier' => 'premium',
                 'gaya' => 'keraton',
@@ -35,7 +36,7 @@ class TemaMotion3DTest extends TestCase
             ],
             [
                 'slug' => 'jawa-emerald',
-                'nama' => 'Jawa Emerald Wayang',
+                'nama' => 'Jawa Pandawa',
                 'kategori' => 'adat',
                 'tier' => 'eksklusif',
                 'gaya' => 'emerald',
@@ -44,7 +45,7 @@ class TemaMotion3DTest extends TestCase
             ],
             [
                 'slug' => 'jawa-maroon',
-                'nama' => 'Jawa Maroon Agung',
+                'nama' => 'Jawa Kusuma',
                 'kategori' => 'adat',
                 'tier' => 'eksklusif',
                 'gaya' => 'maroon',
@@ -53,7 +54,7 @@ class TemaMotion3DTest extends TestCase
             ],
             [
                 'slug' => 'adat-betawi',
-                'nama' => 'Adat Betawi Kebaya',
+                'nama' => 'Betawi Kembang',
                 'kategori' => 'adat',
                 'tier' => 'eksklusif',
                 'gaya' => 'betawi',
@@ -61,8 +62,9 @@ class TemaMotion3DTest extends TestCase
                 'penandaGerak' => 'animasi-debu-emas',
             ],
             [
-                'slug' => 'sunda-heritage',
-                'nama' => 'Sunda Siger Heritage',
+                'slug' => 'sunda-kancana',
+                'lokasi_view' => 'tema.sunda-heritage.index',
+                'nama' => 'Sunda Kancana',
                 'kategori' => 'adat',
                 'tier' => 'premium',
                 'gaya' => 'priangan',
@@ -144,7 +146,7 @@ class TemaMotion3DTest extends TestCase
                 'slug' => $item['slug'],
                 'kategori' => $item['kategori'],
                 'tier' => $item['tier'],
-                'lokasi_view' => 'tema.'.$item['slug'].'.index',
+                'lokasi_view' => $item['lokasi_view'] ?? 'tema.'.$item['slug'].'.index',
                 'aktif' => true,
             ]);
 
@@ -200,7 +202,7 @@ class TemaMotion3DTest extends TestCase
                 $this->assertStringNotContainsString('panggung-3d', $cocokKolom[0]);
             }
 
-            if ($item['slug'] === 'adat-jawa') {
+            if ($item['slug'] === 'jawa-kedaton') {
                 $respon->assertSee('data-cerita-tumpuk', false)
                     ->assertSee('data-cerita-lembar', false)
                     ->assertSee('diorama-kamera-3d', false)
@@ -241,7 +243,7 @@ class TemaMotion3DTest extends TestCase
                     ->assertOk()
                     ->assertDontSee('class="intro-pembuka-tirai', false)
                     ->assertDontSee('intro-seragam-panggung', false);
-            } elseif ($item['slug'] === 'sunda-heritage') {
+            } elseif ($item['slug'] === 'sunda-kancana') {
                 $respon->assertSee('diorama-kamera-3d', false)
                     ->assertSee('rounded-t-[10.5rem]', false)
                     ->assertSee('sunda-motion-hero.mp4?v=4', false)
@@ -294,15 +296,15 @@ class TemaMotion3DTest extends TestCase
         $this->assertLessThan(2500000, filesize(public_path('aset-tema/adat-jawa/jawa-sogan-web.mp4')));
 
         Tema::create([
-            'nama_tema' => 'Adat Jawa Keraton',
-            'slug' => 'adat-jawa',
+            'nama_tema' => 'Jawa Kedaton',
+            'slug' => 'jawa-kedaton',
             'kategori' => 'adat',
             'tier' => 'premium',
             'lokasi_view' => 'tema.adat-jawa.index',
             'aktif' => true,
         ]);
 
-        $respon = $this->get('/demo/adat-jawa?kanvas=1&to=Raden+Bagus');
+        $respon = $this->get('/demo/jawa-kedaton?kanvas=1&to=Raden+Bagus');
         $respon->assertOk()
             ->assertSee('Raden Bagus', false)
             ->assertSee('Berkshire+Swash', false)
@@ -328,7 +330,7 @@ class TemaMotion3DTest extends TestCase
         }
 
         // Mode Tanpa Foto (?tf=1) menyembunyikan foto mempelai & galeri tanpa merusak hero
-        $this->get('/demo/adat-jawa?kanvas=1&tf=1')
+        $this->get('/demo/jawa-kedaton?kanvas=1&tf=1')
             ->assertOk()
             ->assertSee('aset-tema/adat-jawa/jawa-sogan-web.webm', false)
             ->assertSee('Satria', false)
@@ -374,7 +376,7 @@ class TemaMotion3DTest extends TestCase
         }
 
         Tema::create([
-            'nama_tema' => 'Jawa Emerald Wayang',
+            'nama_tema' => 'Jawa Pandawa',
             'slug' => 'jawa-emerald',
             'kategori' => 'adat',
             'tier' => 'eksklusif',
@@ -452,7 +454,7 @@ class TemaMotion3DTest extends TestCase
         }
 
         Tema::create([
-            'nama_tema' => 'Jawa Maroon Agung',
+            'nama_tema' => 'Jawa Kusuma',
             'slug' => 'jawa-maroon',
             'kategori' => 'adat',
             'tier' => 'eksklusif',
@@ -542,7 +544,7 @@ class TemaMotion3DTest extends TestCase
         }
 
         Tema::create([
-            'nama_tema' => 'Adat Betawi Kebaya',
+            'nama_tema' => 'Betawi Kembang',
             'slug' => 'adat-betawi',
             'kategori' => 'adat',
             'tier' => 'eksklusif',
@@ -622,8 +624,8 @@ class TemaMotion3DTest extends TestCase
     {
         $client = Pengguna::factory()->create(['peran' => 'client']);
         $tema = Tema::create([
-            'nama_tema' => 'Adat Jawa Keraton',
-            'slug' => 'adat-jawa',
+            'nama_tema' => 'Jawa Kedaton',
+            'slug' => 'jawa-kedaton',
             'kategori' => 'adat',
             'tier' => 'premium',
             'lokasi_view' => 'tema.adat-jawa.index',
@@ -713,8 +715,8 @@ class TemaMotion3DTest extends TestCase
 
         $client = Pengguna::factory()->create(['peran' => 'client']);
         $temaJawa = Tema::create([
-            'nama_tema' => 'Adat Jawa Keraton',
-            'slug' => 'adat-jawa',
+            'nama_tema' => 'Jawa Kedaton',
+            'slug' => 'jawa-kedaton',
             'kategori' => 'adat',
             'tier' => 'premium',
             'lokasi_view' => 'tema.adat-jawa.index',
@@ -722,8 +724,8 @@ class TemaMotion3DTest extends TestCase
         ]);
 
         $temaSunda = Tema::create([
-            'nama_tema' => 'Sunda Siger Heritage',
-            'slug' => 'sunda-heritage',
+            'nama_tema' => 'Sunda Kancana',
+            'slug' => 'sunda-kancana',
             'kategori' => 'adat',
             'tier' => 'premium',
             'lokasi_view' => 'tema.sunda-heritage.index',
@@ -973,7 +975,7 @@ class TemaMotion3DTest extends TestCase
     public function test_seluruh_9_tema_mandiri_dan_aset_diorama_gelombang_2_valid(): void
     {
         $asetGelombang2 = [
-            'sunda-heritage' => [
+            'sunda-kancana' => [
                 'aset-tema/sunda-heritage/gapura-priangan.webp',
             ],
             'islamic-heavenly' => [
@@ -1016,8 +1018,8 @@ class TemaMotion3DTest extends TestCase
                 [
                     'nama_tema' => ucwords(str_replace('-', ' ', $slug)),
                     'kategori' => 'elegan',
-                    'tier' => $slug === 'sunda-heritage' ? 'premium' : 'eksklusif',
-                    'lokasi_view' => "tema.{$slug}.index",
+                    'tier' => $slug === 'sunda-kancana' ? 'premium' : 'eksklusif',
+                    'lokasi_view' => $slug === 'sunda-kancana' ? 'tema.sunda-heritage.index' : "tema.{$slug}.index",
                     'aktif' => true,
                 ]
             );
@@ -1243,20 +1245,25 @@ class TemaMotion3DTest extends TestCase
             'editorial-monokrom' => 'musik/until-i-found-you.mp3',
             'luxury-noir' => 'musik/cant-help-falling-in-love.mp3',
             'royal-ivory' => 'musik/beautiful-in-white.mp3',
-            'adat-jawa' => 'musik/gamelan-lembut.mp3',
-            'sunda-heritage' => 'musik/degung-sabilulungan.mp3',
+            'jawa-kedaton' => 'musik/gamelan-lembut.mp3',
+            'sunda-kancana' => 'musik/degung-sabilulungan.mp3',
             'islami-syari' => 'musik/barakallahu-lakuma.mp3',
             'islamic-heavenly' => 'musik/rahmatun-lil-alameen.mp3',
         ];
 
         foreach ($petaEkspektasi as $slug => $jalurMusik) {
+            $lokasiView = match ($slug) {
+                'jawa-kedaton' => 'tema.adat-jawa.index',
+                'sunda-kancana' => 'tema.sunda-heritage.index',
+                default => "tema.{$slug}.index",
+            };
             Tema::create([
                 'nama_tema' => ucwords(str_replace('-', ' ', $slug)),
                 'slug' => $slug,
                 'kategori' => 'modern',
                 'tier' => 'premium',
                 'harga' => 79000,
-                'lokasi_view' => "tema.{$slug}.index",
+                'lokasi_view' => $lokasiView,
                 'aktif' => true,
             ]);
 

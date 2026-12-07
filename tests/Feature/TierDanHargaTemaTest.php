@@ -21,7 +21,7 @@ class TierDanHargaTemaTest extends TestCase
 
         $this->assertDatabaseHas('tema', ['slug' => 'rustic-floral', 'tier' => 'basic', 'harga' => 59000]);
         $this->assertDatabaseHas('tema', ['slug' => 'editorial-monokrom', 'tier' => 'premium', 'harga' => 79000]);
-        $this->assertDatabaseHas('tema', ['slug' => 'adat-jawa', 'tier' => 'premium', 'harga' => 89000]);
+        $this->assertDatabaseHas('tema', ['slug' => 'jawa-kedaton', 'tier' => 'premium', 'harga' => 89000]);
         $this->assertDatabaseHas('tema', ['slug' => 'royal-ivory', 'tier' => 'premium', 'harga' => 99000]);
         $this->assertDatabaseHas('tema', ['slug' => 'luxury-noir', 'tier' => 'eksklusif', 'harga' => 119000]);
         $this->assertDatabaseHas('tema', ['slug' => 'velvet-garden', 'tier' => 'eksklusif', 'harga' => 129000]);
@@ -175,13 +175,13 @@ class TierDanHargaTemaTest extends TestCase
             ->assertSee('scrollPersen')
             ->assertDontSee('shadow-lg efek-shimmer-kartu');
 
-        $this->get('/demo/adat-jawa?kanvas=1')
+        $this->get('/demo/jawa-kedaton?kanvas=1')
             ->assertOk()
             ->assertSee('tirai-fade-halus')
             ->assertSee('jawa-sogan-web.webm')
             ->assertSee('jawa-sogan-web.mp4');
 
-        $this->get('/demo/sunda-heritage?kanvas=1')
+        $this->get('/demo/sunda-kancana?kanvas=1')
             ->assertOk()
             ->assertSee('animasi-kelopak-3d')
             ->assertSee('animasi-awan')
@@ -220,7 +220,7 @@ class TierDanHargaTemaTest extends TestCase
     {
         $this->seed(DatabaseSeeder::class);
 
-        $this->get('/demo/adat-jawa?kanvas=1')
+        $this->get('/demo/jawa-kedaton?kanvas=1')
             ->assertOk()
             ->assertSee('Satria')
             ->assertSee('Kinasih')
@@ -238,7 +238,7 @@ class TierDanHargaTemaTest extends TestCase
             ->assertDontSee('Satria')
             ->assertDontSee('Pendopo Agung Royal Ambarrukmo');
 
-        $this->get('/demo/sunda-heritage?kanvas=1')
+        $this->get('/demo/sunda-kancana?kanvas=1')
             ->assertOk()
             ->assertSee('Bagja')
             ->assertSee('Nenden')
@@ -264,8 +264,8 @@ class TierDanHargaTemaTest extends TestCase
     {
         $this->seed(DatabaseSeeder::class);
 
-        foreach (['adat-jawa', 'luxury-noir', 'islami-syari'] as $slugTema) {
-            $latarDiharapkan = $slugTema === 'adat-jawa'
+        foreach (['jawa-kedaton', 'luxury-noir', 'islami-syari'] as $slugTema) {
+            $latarDiharapkan = $slugTema === 'jawa-kedaton'
                 ? 'aset-tema/adat-jawa/latar-joglo-sogan.webp'
                 : "aset-tema/{$slugTema}/latar-utama.webp";
 
@@ -286,7 +286,7 @@ class TierDanHargaTemaTest extends TestCase
         $this->seed(DatabaseSeeder::class);
 
         $client = Pengguna::factory()->create();
-        $tema = Tema::where('slug', 'adat-jawa')->firstOrFail();
+        $tema = Tema::where('slug', 'jawa-kedaton')->firstOrFail();
 
         $undangan = Undangan::create([
             'pengguna_id' => $client->id,
@@ -357,7 +357,7 @@ class TierDanHargaTemaTest extends TestCase
         $this->seed(DatabaseSeeder::class);
 
         $client = Pengguna::factory()->create();
-        $tema = Tema::where('slug', 'adat-jawa')->firstOrFail();
+        $tema = Tema::where('slug', 'jawa-kedaton')->firstOrFail();
 
         $undangan = Undangan::create([
             'pengguna_id' => $client->id,
@@ -946,7 +946,7 @@ class TierDanHargaTemaTest extends TestCase
         $this->seed(DatabaseSeeder::class);
 
         $client = Pengguna::factory()->create(['peran' => 'client']);
-        $temaJawa = Tema::where('slug', 'adat-jawa')->firstOrFail();
+        $temaJawa = Tema::where('slug', 'jawa-kedaton')->firstOrFail();
 
         $undangan = Undangan::create([
             'pengguna_id' => $client->id,
@@ -1091,7 +1091,7 @@ class TierDanHargaTemaTest extends TestCase
         $this->seed(DatabaseSeeder::class);
 
         $client = Pengguna::factory()->create(['peran' => 'client']);
-        $temaJawa = Tema::where('slug', 'adat-jawa')->firstOrFail();
+        $temaJawa = Tema::where('slug', 'jawa-kedaton')->firstOrFail();
 
         $undangan = Undangan::create([
             'pengguna_id' => $client->id,
@@ -1523,7 +1523,7 @@ class TierDanHargaTemaTest extends TestCase
     {
         $this->seed(DatabaseSeeder::class);
 
-        $tema = Tema::where('slug', 'adat-jawa')->firstOrFail();
+        $tema = Tema::where('slug', 'jawa-kedaton')->firstOrFail();
         $client = Pengguna::factory()->create(['peran' => 'client']);
 
         $pengaturan = Undangan::pengaturanBawaan();

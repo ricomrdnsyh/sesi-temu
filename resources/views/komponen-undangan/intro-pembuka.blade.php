@@ -7,7 +7,7 @@
     $tanggalIntro = $tanggalTitik ?? ($acaraIntro?->tanggal_acara?->format('d . m . y') ?? now()->format('d . m . y'));
 
     $daftarGayaIntro = [
-        'adat-jawa' => [
+        'jawa-kedaton' => [
             'bg' => 'radial-gradient(circle at 50% 42%, #392013 0%, #24130A 58%, #140904 100%)',
             'teks' => '#FFFBF4',
             'aksen' => '#E5C98B',
@@ -51,7 +51,7 @@
             'tajam' => false,
             'nama_class' => 'font-serif text-[1.95rem] sm:text-[2.2rem] font-semibold tracking-[0.05em]',
         ],
-        'sunda-heritage' => [
+        'sunda-kancana' => [
             'bg' => 'radial-gradient(circle at 50% 42%, #5C1D1D 0%, #3E1212 58%, #220909 100%)',
             'teks' => '#FFFDF8',
             'aksen' => '#E7C87D',
