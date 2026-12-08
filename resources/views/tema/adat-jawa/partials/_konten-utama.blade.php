@@ -647,7 +647,7 @@
 
 @if ($undangan->fiturAktif('cerita_cinta') && !empty($ceritaList))
     @php
-        $romawiBab = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'];
+        $romawiBab = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII'];
         $totalBabCerita = count($ceritaList);
     @endphp
     <section data-layout-cerita="keraton" class="relative py-14 px-4 sm:px-5 overflow-x-clip">
@@ -681,13 +681,13 @@
             <div data-cerita-tumpuk class="relative">
                 {{-- Bilah Indikator Bab Lengket di Atas Tumpukan --}}
                 <div class="sticky {{ $tampilBarDemo ? 'top-[4.25rem]' : 'top-4' }} z-40 mb-5 flex justify-center pointer-events-none">
-                    <div class="relative inline-flex items-center gap-3 rounded-full bg-[#FFFAF5]/92 backdrop-blur-md border border-[#D7BB83]/80 px-4 py-1.5 shadow-[0_10px_24px_-8px_rgba(43,24,15,0.32)]">
+                    <div class="no-scrollbar relative inline-flex items-center {{ $totalBabCerita > 6 ? 'gap-1.5 sm:gap-2 px-3' : 'gap-3 px-4' }} max-w-full overflow-x-auto rounded-full bg-[#FFFAF5]/92 backdrop-blur-md border border-[#D7BB83]/80 py-1.5 shadow-[0_10px_24px_-8px_rgba(43,24,15,0.32)]">
                         <span aria-hidden="true" class="absolute left-6 right-6 top-1/2 -translate-y-1/2 h-[1.5px] bg-[#D7BB83]/35 overflow-hidden rounded-full">
                             <span data-cerita-progres class="block h-full w-full origin-left bg-gradient-to-r from-[#8C6823] via-[#C69D4F] to-[#472A1C] transition-transform duration-300" style="transform: scaleX(0.08);"></span>
                         </span>
                         @foreach ($ceritaList as $idxInd => $itemInd)
                             <span data-cerita-indikator
-                                class="relative z-10 inline-flex h-6 min-w-6 px-1.5 items-center justify-center rounded-full bg-[#FFFAF5] border border-[#D7BB83]/75 text-[10px] font-serif font-bold text-[#6E482C]">
+                                class="relative z-10 shrink-0 inline-flex h-6 min-w-6 px-1.5 items-center justify-center rounded-full bg-[#FFFAF5] border border-[#D7BB83]/75 text-[10px] font-serif font-bold text-[#6E482C]">
                                 {{ $romawiBab[$idxInd] ?? ($idxInd + 1) }}
                             </span>
                         @endforeach

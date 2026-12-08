@@ -609,11 +609,22 @@
 {{-- Our Love Story: Hikayat Cinta Betawi (Interactive Chapter Storybook Switcher — Unik & Berbeda) --}}
 @if ($undangan->fiturAktif('cerita_cinta') && !empty($ceritaList))
     @php
-        $romawiBab = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'];
+        $romawiBab = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII'];
         $totalBabCerita = count($ceritaList);
     @endphp
     <section data-layout-cerita="betawi"
-        x-data="{ babAktif: 0, total: {{ $totalBabCerita }}, geser(d) { this.babAktif = (this.babAktif + d + this.total) % this.total; } }"
+        x-data="{
+            babAktif: 0,
+            total: {{ $totalBabCerita }},
+            pilihBab(idx) {
+                this.babAktif = idx;
+                this.$refs.daftarTabBab?.children?.[idx]?.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' });
+                window.SesiTemuSinema?.refresh(360);
+            },
+            geser(d) {
+                this.pilihBab((this.babAktif + d + this.total) % this.total);
+            },
+        }"
         class="relative py-14 px-4 sm:px-5 overflow-x-clip">
         <div class="max-w-[404px] mx-auto space-y-6">
             <div data-scroll-scrub class="text-center space-y-2 py-1">
@@ -637,18 +648,23 @@
                 </div>
             </div>
 
-            {{-- Tab Pilihan Bab Hikayat Interaktif --}}
-            <div class="flex flex-wrap items-center justify-center gap-2">
-                @foreach ($ceritaList as $idxTab => $itemTab)
-                    <button type="button" @click="babAktif = {{ $idxTab }}"
-                        class="rounded-full px-3.5 py-1.5 text-[10.5px] font-bold uppercase tracking-[0.18em] border transition cursor-pointer"
-                        :class="babAktif === {{ $idxTab }}
-                            ? 'bg-[#8F3B19] text-[#F5D984] border-[#DAA638] shadow-md scale-[1.03]'
-                            : 'bg-[#FFFDF8]/92 text-[#762D12]/80 border-[#DAA638]/60 hover:border-[#8F3B19]'">
-                        Bab {{ $romawiBab[$idxTab] ?? ($idxTab + 1) }}
-                    </button>
-                @endforeach
-            </div>
+            {{-- Tab Pilihan Bab Hikayat Interaktif (1 baris gulir horizontal, aman hingga 12 bab) --}}
+            @if ($totalBabCerita > 1)
+                <div
+                    x-ref="daftarTabBab"
+                    class="no-scrollbar mx-auto w-max max-w-full flex items-center flex-nowrap gap-2 overflow-x-auto scroll-smooth px-1 py-0.5"
+                >
+                    @foreach ($ceritaList as $idxTab => $itemTab)
+                        <button type="button" @click="pilihBab({{ $idxTab }})"
+                            class="shrink-0 rounded-full px-3.5 py-1.5 text-[10.5px] font-bold uppercase tracking-[0.18em] whitespace-nowrap border transition cursor-pointer"
+                            :class="babAktif === {{ $idxTab }}
+                                ? 'bg-[#8F3B19] text-[#F5D984] border-[#DAA638] shadow-md'
+                                : 'bg-[#FFFDF8]/92 text-[#762D12]/80 border-[#DAA638]/60 hover:border-[#8F3B19]'">
+                            Bab {{ $romawiBab[$idxTab] ?? ($idxTab + 1) }}
+                        </button>
+                    @endforeach
+                </div>
+            @endif
 
             {{-- Panggung Buku Hikayat Tunggal dengan Transisi Halus --}}
             <div class="relative rounded-[26px] border-2 border-[#DAA638]/90 bg-[#FFFDF8] shadow-[0_22px_48px_-14px_rgba(118,45,18,0.28)] overflow-hidden">
@@ -662,6 +678,7 @@
                     @endphp
 
                     <article x-show="babAktif === {{ $idx }}"
+                        @if ($idx > 0) x-cloak @endif
                         x-transition:enter="transition ease-out duration-300"
                         x-transition:enter-start="opacity-0 translate-y-2"
                         x-transition:enter-end="opacity-100 translate-y-0"
@@ -707,12 +724,19 @@
                             class="inline-flex items-center gap-1 rounded-full border border-[#8F3B19]/30 bg-white px-3.5 py-1.5 text-[11px] font-semibold text-[#762D12] hover:bg-[#8F3B19] hover:text-[#F5D984] transition cursor-pointer">
                             &larr; Sebelumnya
                         </button>
-                        <div class="flex items-center gap-1.5" aria-hidden="true">
-                            @for ($i = 0; $i < $totalBabCerita; $i++)
-                                <span class="h-2 rounded-full transition-all duration-300"
-                                    :class="babAktif === {{ $i }} ? 'w-5 bg-[#C94558]' : 'w-2 bg-[#8F3B19]/25'"></span>
-                            @endfor
-                        </div>
+                        @if ($totalBabCerita <= 5)
+                            <div class="flex items-center gap-1.5" aria-hidden="true">
+                                @for ($i = 0; $i < $totalBabCerita; $i++)
+                                    <span class="h-2 rounded-full transition-all duration-300"
+                                        :class="babAktif === {{ $i }} ? 'w-5 bg-[#C94558]' : 'w-2 bg-[#8F3B19]/25'"></span>
+                                @endfor
+                            </div>
+                        @else
+                            <span class="font-serif text-xs font-bold tracking-[0.14em] text-[#762D12] tabular-nums"
+                                x-text="String(babAktif + 1).padStart(2, '0') + ' / ' + String(total).padStart(2, '0')">
+                                01 / {{ str_pad((string) $totalBabCerita, 2, '0', STR_PAD_LEFT) }}
+                            </span>
+                        @endif
                         <button type="button" @click="geser(1)"
                             class="inline-flex items-center gap-1 rounded-full bg-[#8F3B19] px-3.5 py-1.5 text-[11px] font-semibold text-[#F5D984] hover:bg-[#6E2C12] transition cursor-pointer">
                             Berikutnya &rarr;

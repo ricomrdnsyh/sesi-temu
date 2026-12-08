@@ -40,6 +40,17 @@
             'tajam' => false,
             'nama_class' => 'font-serif text-[1.95rem] sm:text-[2.2rem] font-semibold tracking-[0.05em]',
         ],
+        'jawa-pusaka' => [
+            'bg' => 'radial-gradient(circle at 50% 42%, #28282E 0%, #161619 58%, #0B0B0D 100%)',
+            'teks' => '#F5F3EC',
+            'aksen' => '#D4AF37',
+            'aksen_lembut' => 'rgba(212, 175, 55, 0.32)',
+            'pendar' => 'rgba(212, 175, 55, 0.15)',
+            'eyebrow' => 'Pawiwahan Pusaka',
+            'bismillah' => false,
+            'tajam' => false,
+            'nama_class' => 'font-serif text-[1.95rem] sm:text-[2.2rem] font-semibold tracking-[0.05em]',
+        ],
         'adat-betawi' => [
             'bg' => 'radial-gradient(circle at 50% 42%, #A8481F 0%, #762D12 58%, #451808 100%)',
             'teks' => '#FCF8EE',

@@ -624,7 +624,7 @@
 {{-- Our Love Story: Laras Kisah Keraton Maroon (Scroll-Driven Central Golden Pillar Engine) --}}
 @if ($undangan->fiturAktif('cerita_cinta') && !empty($ceritaList))
     @php
-        $romawiBab = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'];
+        $romawiBab = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII'];
     @endphp
     <section data-layout-cerita="maroon" class="relative py-14 px-4 sm:px-5 overflow-x-clip">
         <div class="max-w-[404px] mx-auto">

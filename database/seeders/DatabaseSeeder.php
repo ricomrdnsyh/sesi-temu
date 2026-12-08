@@ -100,6 +100,16 @@ class DatabaseSeeder extends Seeder
                     'aktif' => true,
                 ],
                 [
+                    'nama_tema' => 'Jawa Pusaka',
+                    'slug' => 'jawa-pusaka',
+                    'kategori' => 'adat',
+                    'tier' => 'eksklusif',
+                    'harga' => 129000,
+                    'lokasi_view' => 'tema.jawa-pusaka.index',
+                    'gambar_pratinjau' => 'aset-demo/tema-jawa-pusaka.webp',
+                    'aktif' => true,
+                ],
+                [
                     'nama_tema' => 'Betawi Kembang',
                     'slug' => 'adat-betawi',
                     'kategori' => 'adat',
