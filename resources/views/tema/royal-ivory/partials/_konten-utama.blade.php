@@ -55,7 +55,7 @@
                         </div>
                         <p data-gsap="teks"
                             class="text-[9.5px] font-bold uppercase tracking-[0.24em] text-[#9E7B4F] pt-0.5">
-                            {{ $undangan->teksKustom('label_pria', 'Putra dari') }}</p>
+                            {{ $undangan->teksKustom('label_pria', 'Putra Pertama dari') }}</p>
                         <p data-gsap="teks" data-gsap-delay="0.06"
                             class="text-xs sm:text-[13px] text-[#3B2E25]/78 leading-relaxed max-w-xs mx-auto">
                             {{ $undangan->nama_ayah_pria }} &amp; {{ $undangan->nama_ibu_pria }}
@@ -130,7 +130,7 @@
                         </div>
                         <p data-gsap="teks"
                             class="text-[9.5px] font-bold uppercase tracking-[0.24em] text-[#9E7B4F] pt-0.5">
-                            {{ $undangan->teksKustom('label_wanita', 'Putri dari') }}</p>
+                            {{ $undangan->teksKustom('label_wanita', 'Putri Kedua dari') }}</p>
                         <p data-gsap="teks" data-gsap-delay="0.06"
                             class="text-xs sm:text-[13px] text-[#3B2E25]/78 leading-relaxed max-w-xs mx-auto">
                             {{ $undangan->nama_ayah_wanita }} &amp; {{ $undangan->nama_ibu_wanita }}

@@ -72,7 +72,7 @@
                     <div class="pt-1 border-l-2 border-[#D9B664]/55 pl-3.5 space-y-0.5">
                         <p data-gsap="teks"
                             class="text-[9.5px] font-semibold uppercase tracking-[0.26em] text-[#D9B664]">
-                            {{ $undangan->teksKustom('label_pria', 'Putra dari') }}
+                            {{ $undangan->teksKustom('label_pria', 'Putra Pertama dari') }}
                         </p>
                         <p data-gsap="teks" data-gsap-delay="0.06"
                             class="text-xs sm:text-[13px] text-[#E6EEF8]/82 leading-relaxed">
@@ -159,7 +159,7 @@
                     <div class="pt-1 border-r-2 border-[#D9B664]/55 pr-3.5 space-y-0.5">
                         <p data-gsap="teks"
                             class="text-[9.5px] font-semibold uppercase tracking-[0.26em] text-[#D9B664]">
-                            {{ $undangan->teksKustom('label_wanita', 'Putri dari') }}
+                            {{ $undangan->teksKustom('label_wanita', 'Putri Kedua dari') }}
                         </p>
                         <p data-gsap="teks" data-gsap-delay="0.06"
                             class="text-xs sm:text-[13px] text-[#E6EEF8]/82 leading-relaxed">
@@ -405,7 +405,7 @@
                                             <path
                                                 d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7Zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5Z" />
                                         </svg>
-                                        <span>Petunjuk Lokasi Maps</span>
+                                        <span>Buka Google Maps</span>
                                     </a>
                                 </div>
                             @endif

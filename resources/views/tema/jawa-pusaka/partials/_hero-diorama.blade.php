@@ -72,31 +72,38 @@
 
         {{-- Blok teks pasangan presisi di dalam bingkai oval gelap berbingkai emas video Jawa Pusaka --}}
         <div
-            class="absolute inset-x-[18%] top-[20%] bottom-[31%] z-20 flex flex-col items-center justify-center text-center px-3 pusaka-video-teks"
-            :class="({{ $pakaiVideoHeroPusaka ? 'teksHeroTampil' : 'undanganTerbuka' }}) ? 'opacity-100 scale-100 translate-y-0' : 'opacity-0 scale-95 translate-y-3 pointer-events-none'"
+            class="absolute inset-x-[18%] top-[20%] bottom-[31%] z-20 flex flex-col items-center justify-center text-center px-3 adat-hero-teks"
+            style="--adat-pendar: rgba(212, 175, 55, 0.22); --adat-kilau: rgba(246, 233, 188, 0.36);"
+            :class="({{ $pakaiVideoHeroPusaka ? 'undanganTerbuka && (teksHeroTampil || videoHeroGagal)' : 'undanganTerbuka' }}) ? ('adat-hero-teks-aktif' + ({{ $pakaiVideoHeroPusaka ? 'videoHeroGagal' : 'true' }} ? ' adat-hero-teks-jeda' : '')) : 'adat-hero-teks-diam'"
         >
-            <div class="space-y-2 drop-shadow-[0_4px_18px_rgba(0,0,0,0.88)]">
-                <div aria-hidden="true" class="flex items-center justify-center gap-2">
-                    <span class="h-px w-6 bg-gradient-to-r from-transparent to-[#D4AF37]/85"></span>
-                    <span class="w-1.5 h-1.5 rotate-45 bg-[#E8D08B]"></span>
-                    <span class="h-px w-6 bg-gradient-to-l from-transparent to-[#D4AF37]/85"></span>
+            <div aria-hidden="true" class="pointer-events-none absolute -inset-x-6 -inset-y-4 rounded-[999px] adat-hero-pendar"></div>
+            <div class="relative z-10 space-y-2 drop-shadow-[0_4px_18px_rgba(0,0,0,0.88)]">
+                <div class="space-y-2 adat-hero-eyebrow">
+                    <div aria-hidden="true" class="flex items-center justify-center gap-2">
+                        <span class="h-px w-6 bg-gradient-to-r from-transparent to-[#D4AF37]/85"></span>
+                        <span class="w-1.5 h-1.5 rotate-45 bg-[#E8D08B]"></span>
+                        <span class="h-px w-6 bg-gradient-to-l from-transparent to-[#D4AF37]/85"></span>
+                    </div>
+
+                    <p class="font-serif italic font-medium text-base sm:text-lg tracking-[0.08em] text-[#E8D08B] leading-tight">
+                        The Wedding of
+                    </p>
                 </div>
 
-                <p class="font-serif italic font-medium text-base sm:text-lg tracking-[0.08em] text-[#E8D08B] leading-tight">
-                    The Wedding of
-                </p>
-
-                <h2 class="font-serif text-[2.05rem] sm:text-[2.45rem] font-bold uppercase tracking-[0.11em] leading-[1.05] text-[#FAF8F2]">
-                    <span class="block">{{ $undangan->nama_panggilan_pria }}</span>
-                    <span class="my-0.5 flex items-center justify-center gap-2.5">
-                        <span aria-hidden="true" class="h-px w-7 bg-[#D4AF37]/80"></span>
-                        <span class="font-kaligrafi normal-case text-2xl sm:text-[1.7rem] text-[#E8D08B] leading-none">&amp;</span>
-                        <span aria-hidden="true" class="h-px w-7 bg-[#D4AF37]/80"></span>
+                <h2 class="relative font-serif text-[2.05rem] sm:text-[2.45rem] font-bold uppercase tracking-[0.11em] leading-[1.05] text-[#FAF8F2]">
+                    <span aria-hidden="true" class="pointer-events-none absolute -inset-x-6 -inset-y-3 z-10 overflow-hidden adat-hero-kilau-wadah">
+                        <span class="block h-full w-1/2 adat-hero-kilau-sapu"></span>
                     </span>
-                    <span class="block">{{ $undangan->nama_panggilan_wanita }}</span>
+                    <span class="block adat-hero-nama-pria">{{ $undangan->nama_panggilan_pria }}</span>
+                    <span class="my-0.5 flex items-center justify-center gap-2.5">
+                        <span aria-hidden="true" class="h-px w-7 bg-[#D4AF37]/80 adat-hero-garis-kiri"></span>
+                        <span class="font-kaligrafi normal-case text-2xl sm:text-[1.7rem] text-[#E8D08B] leading-none adat-hero-amp">&amp;</span>
+                        <span aria-hidden="true" class="h-px w-7 bg-[#D4AF37]/80 adat-hero-garis-kanan"></span>
+                    </span>
+                    <span class="block adat-hero-nama-wanita">{{ $undangan->nama_panggilan_wanita }}</span>
                 </h2>
 
-                <div class="pt-1.5 flex flex-col items-center gap-1.5">
+                <div class="pt-1.5 flex flex-col items-center gap-1.5 adat-hero-info">
                     <p class="inline-flex items-center rounded-full bg-[#111113]/78 border border-[#D4AF37]/75 px-3.5 py-0.5 text-[10px] font-semibold tracking-[0.28em] text-[#F6E9BC] shadow-sm">
                         {{ $tanggalTitik }}
                     </p>
@@ -105,7 +112,7 @@
                     </p>
                 </div>
 
-                <div aria-hidden="true" class="pt-2 flex flex-col items-center gap-1">
+                <div aria-hidden="true" class="pt-2 flex flex-col items-center gap-1 adat-hero-gulir">
                     <div class="w-4 h-7 rounded-full border-[1.5px] border-[#E8D08B]/75 bg-[#111113]/45 flex justify-center pt-1.5">
                         <span class="w-1 h-1.5 rounded-full bg-[#E8D08B] animasi-gulir-roda"></span>
                     </div>

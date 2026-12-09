@@ -2589,8 +2589,295 @@
         animation: none !important;
     }
 
+    /* === KOREOGRAFI TEKS HERO TEMA ADAT (MENYATU & BERLAPIS, 60FPS GPU-COMPOSITED) === */
+    @keyframes adatHeroPendarMasuk {
+        0% {
+            opacity: 0;
+            transform: scale(0.72);
+        }
+
+        55% {
+            opacity: 1;
+            transform: scale(1.03);
+        }
+
+        100% {
+            opacity: 0.9;
+            transform: scale(1);
+        }
+    }
+
+    @keyframes adatHeroEyebrowMasuk {
+        0% {
+            opacity: 0;
+            transform: translate3d(0, -12px, 0) scale(0.95);
+            filter: blur(3px);
+        }
+
+        100% {
+            opacity: 1;
+            transform: translate3d(0, 0, 0) scale(1);
+            filter: blur(0px);
+        }
+    }
+
+    @keyframes adatHeroNamaKiri {
+        0% {
+            opacity: 0;
+            transform: translate3d(-24px, 10px, 0) scale(0.94);
+            filter: blur(5px);
+        }
+
+        60% {
+            opacity: 1;
+            filter: blur(0.4px);
+        }
+
+        100% {
+            opacity: 1;
+            transform: translate3d(0, 0, 0) scale(1);
+            filter: blur(0px);
+        }
+    }
+
+    @keyframes adatHeroNamaKanan {
+        0% {
+            opacity: 0;
+            transform: translate3d(24px, 10px, 0) scale(0.94);
+            filter: blur(5px);
+        }
+
+        60% {
+            opacity: 1;
+            filter: blur(0.4px);
+        }
+
+        100% {
+            opacity: 1;
+            transform: translate3d(0, 0, 0) scale(1);
+            filter: blur(0px);
+        }
+    }
+
+    @keyframes adatHeroAmpMekar {
+        0% {
+            opacity: 0;
+            transform: scale(0.42) rotate(-14deg);
+            filter: blur(3px);
+        }
+
+        68% {
+            opacity: 1;
+            transform: scale(1.08) rotate(2deg);
+            filter: blur(0px);
+        }
+
+        100% {
+            opacity: 1;
+            transform: scale(1) rotate(0deg);
+            filter: blur(0px);
+        }
+    }
+
+    @keyframes adatHeroGarisBentang {
+        0% {
+            opacity: 0;
+            transform: scaleX(0);
+        }
+
+        100% {
+            opacity: 1;
+            transform: scaleX(1);
+        }
+    }
+
+    @keyframes adatHeroInfoNaik {
+        0% {
+            opacity: 0;
+            transform: translate3d(0, 14px, 0) scale(0.97);
+            filter: blur(3px);
+        }
+
+        100% {
+            opacity: 1;
+            transform: translate3d(0, 0, 0) scale(1);
+            filter: blur(0px);
+        }
+    }
+
+    @keyframes adatHeroKilauSapu {
+        0% {
+            opacity: 0;
+            transform: translate3d(-125%, 0, 0) skewX(-18deg);
+        }
+
+        24% {
+            opacity: 0.95;
+        }
+
+        76% {
+            opacity: 0.85;
+        }
+
+        100% {
+            opacity: 0;
+            transform: translate3d(175%, 0, 0) skewX(-18deg);
+        }
+    }
+
+    .adat-hero-teks {
+        --adat-jeda-awal: 0s;
+        --adat-pendar: rgba(230, 201, 135, 0.24);
+        --adat-kilau: rgba(255, 246, 214, 0.34);
+    }
+
+    .adat-hero-teks.adat-hero-teks-jeda {
+        --adat-jeda-awal: 0.72s;
+    }
+
+    .adat-hero-teks.adat-hero-teks-sunda25d {
+        --adat-jeda-awal: 2.75s;
+    }
+
+    .adat-hero-teks-diam {
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.45s ease;
+    }
+
+    .adat-hero-teks-aktif {
+        opacity: 1;
+    }
+
+    .adat-hero-teks-diam .adat-hero-pendar,
+    .adat-hero-teks-diam .adat-hero-eyebrow,
+    .adat-hero-teks-diam .adat-hero-nama-pria,
+    .adat-hero-teks-diam .adat-hero-amp,
+    .adat-hero-teks-diam .adat-hero-garis-kiri,
+    .adat-hero-teks-diam .adat-hero-garis-kanan,
+    .adat-hero-teks-diam .adat-hero-nama-wanita,
+    .adat-hero-teks-diam .adat-hero-info,
+    .adat-hero-teks-diam .adat-hero-gulir,
+    .adat-hero-teks-diam .adat-hero-kilau-sapu,
+    .adat-hero-teks-sunda25d .adat-hero-pendar,
+    .adat-hero-teks-sunda25d .adat-hero-eyebrow,
+    .adat-hero-teks-sunda25d .adat-hero-nama-pria,
+    .adat-hero-teks-sunda25d .adat-hero-amp,
+    .adat-hero-teks-sunda25d .adat-hero-garis-kiri,
+    .adat-hero-teks-sunda25d .adat-hero-garis-kanan,
+    .adat-hero-teks-sunda25d .adat-hero-nama-wanita,
+    .adat-hero-teks-sunda25d .adat-hero-info,
+    .adat-hero-teks-sunda25d .adat-hero-gulir,
+    .adat-hero-teks-sunda25d .adat-hero-kilau-sapu {
+        opacity: 0;
+        animation: none;
+    }
+
+    .adat-hero-pendar {
+        background: radial-gradient(ellipse 68% 58% at 50% 48%, var(--adat-pendar) 0%, transparent 74%);
+        filter: blur(8px);
+    }
+
+    .adat-hero-kilau-wadah {
+        -webkit-mask-image: radial-gradient(ellipse 76% 68% at 50% 50%, #000 32%, transparent 100%);
+        mask-image: radial-gradient(ellipse 76% 68% at 50% 50%, #000 32%, transparent 100%);
+    }
+
+    .adat-hero-kilau-sapu {
+        background: linear-gradient(90deg, transparent 0%, var(--adat-kilau) 50%, transparent 100%);
+        opacity: 0;
+    }
+
+    .adat-hero-teks-aktif .adat-hero-pendar,
+    .cinema-aktif .adat-hero-teks-sunda25d .adat-hero-pendar {
+        animation: adatHeroPendarMasuk 1.45s cubic-bezier(0.16, 1, 0.3, 1) var(--adat-jeda-awal) both;
+        will-change: transform, opacity;
+    }
+
+    .adat-hero-teks-aktif .adat-hero-eyebrow,
+    .cinema-aktif .adat-hero-teks-sunda25d .adat-hero-eyebrow {
+        animation: adatHeroEyebrowMasuk 0.95s cubic-bezier(0.16, 1, 0.3, 1) calc(var(--adat-jeda-awal) + 0.06s) both;
+        will-change: transform, opacity;
+    }
+
+    .adat-hero-teks-aktif .adat-hero-nama-pria,
+    .cinema-aktif .adat-hero-teks-sunda25d .adat-hero-nama-pria {
+        animation: adatHeroNamaKiri 1.15s cubic-bezier(0.16, 1, 0.3, 1) calc(var(--adat-jeda-awal) + 0.22s) both;
+        will-change: transform, opacity;
+    }
+
+    .adat-hero-teks-aktif .adat-hero-nama-wanita,
+    .cinema-aktif .adat-hero-teks-sunda25d .adat-hero-nama-wanita {
+        animation: adatHeroNamaKanan 1.15s cubic-bezier(0.16, 1, 0.3, 1) calc(var(--adat-jeda-awal) + 0.38s) both;
+        will-change: transform, opacity;
+    }
+
+    .adat-hero-teks-aktif .adat-hero-amp,
+    .cinema-aktif .adat-hero-teks-sunda25d .adat-hero-amp {
+        animation: adatHeroAmpMekar 0.95s cubic-bezier(0.16, 1, 0.3, 1) calc(var(--adat-jeda-awal) + 0.44s) both;
+        will-change: transform, opacity;
+    }
+
+    .adat-hero-teks-aktif .adat-hero-garis-kiri,
+    .cinema-aktif .adat-hero-teks-sunda25d .adat-hero-garis-kiri {
+        transform-origin: right center;
+        animation: adatHeroGarisBentang 0.85s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--adat-jeda-awal) + 0.56s) both;
+        will-change: transform, opacity;
+    }
+
+    .adat-hero-teks-aktif .adat-hero-garis-kanan,
+    .cinema-aktif .adat-hero-teks-sunda25d .adat-hero-garis-kanan {
+        transform-origin: left center;
+        animation: adatHeroGarisBentang 0.85s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--adat-jeda-awal) + 0.56s) both;
+        will-change: transform, opacity;
+    }
+
+    .adat-hero-teks-aktif .adat-hero-kilau-sapu,
+    .cinema-aktif .adat-hero-teks-sunda25d .adat-hero-kilau-sapu {
+        animation: adatHeroKilauSapu 1.35s cubic-bezier(0.25, 0.1, 0.25, 1) calc(var(--adat-jeda-awal) + 0.84s) both;
+        will-change: transform, opacity;
+    }
+
+    .adat-hero-teks-aktif .adat-hero-info,
+    .cinema-aktif .adat-hero-teks-sunda25d .adat-hero-info {
+        animation: adatHeroInfoNaik 0.95s cubic-bezier(0.16, 1, 0.3, 1) calc(var(--adat-jeda-awal) + 0.78s) both;
+        will-change: transform, opacity;
+    }
+
+    .adat-hero-teks-aktif .adat-hero-gulir,
+    .cinema-aktif .adat-hero-teks-sunda25d .adat-hero-gulir {
+        animation: adatHeroInfoNaik 0.85s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--adat-jeda-awal) + 1.02s) both;
+        will-change: transform, opacity;
+    }
+
     @media (prefers-reduced-motion: reduce) {
         .intro-pembuka-tirai {
+            display: none !important;
+        }
+
+        .adat-hero-teks,
+        .adat-hero-teks-aktif,
+        .adat-hero-teks .adat-hero-pendar,
+        .adat-hero-teks .adat-hero-eyebrow,
+        .adat-hero-teks .adat-hero-nama-pria,
+        .adat-hero-teks .adat-hero-amp,
+        .adat-hero-teks .adat-hero-garis-kiri,
+        .adat-hero-teks .adat-hero-garis-kanan,
+        .adat-hero-teks .adat-hero-nama-wanita,
+        .adat-hero-teks .adat-hero-info,
+        .adat-hero-teks .adat-hero-gulir {
+            animation: none !important;
+            transition: none !important;
+            opacity: 1 !important;
+            transform: none !important;
+            filter: none !important;
+        }
+
+        .adat-hero-teks-diam {
+            opacity: 0 !important;
+        }
+
+        .adat-hero-teks .adat-hero-kilau-sapu {
             display: none !important;
         }
     }

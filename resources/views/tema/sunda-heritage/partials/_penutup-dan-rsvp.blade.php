@@ -364,7 +364,7 @@
                     class="relative overflow-hidden rounded-t-[9.6rem] rounded-b-[1.35rem] border border-[#E7C87D]/70 bg-[#2E0E0E] shadow-[0_18px_38px_-12px_rgba(16,4,4,0.75)]">
                     <img src="{{ $urlFotoPenutup }}"
                         alt="Foto Penutup {{ $undangan->nama_panggilan_pria }} &amp; {{ $undangan->nama_panggilan_wanita }}"
-                        loading="lazy" decoding="async"
+                        data-gsap-scrub="foto" loading="lazy" decoding="async"
                         class="w-full h-[22.5rem] sm:h-[24.5rem] object-cover object-top">
                     <div aria-hidden="true" class="pointer-events-none absolute inset-0"
                         style="background: linear-gradient(180deg, rgba(43,14,14,0.08) 0%, rgba(43,14,14,0) 45%, rgba(59,20,20,0.48) 82%, rgba(74,23,23,0.92) 100%);">
@@ -431,17 +431,17 @@
         </div>
     </div>
 
-    <div data-gsap="kiri" data-gsap-delay="0.10" class="pointer-events-none absolute -bottom-1 -left-10 w-[62%] z-[18]">
+    <div data-gsap="bunga-kiri" data-gsap-delay="0.10" class="pointer-events-none absolute -bottom-1 -left-10 w-[62%] z-[18]">
         <img src="{{ $asetSunda['bungaDepan'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
             class="w-full opacity-80 drop-shadow-[0_-6px_14px_rgba(32,10,10,0.42)] bunga-penutup-ayun-balik">
     </div>
-    <div data-gsap="kanan" data-gsap-delay="0.10" class="pointer-events-none absolute -bottom-1 -right-10 w-[62%] z-[18]">
+    <div data-gsap="bunga-kanan" data-gsap-delay="0.10" class="pointer-events-none absolute -bottom-1 -right-10 w-[62%] z-[18]">
         <span class="block w-full -scale-x-100">
             <img src="{{ $asetSunda['bungaDepan'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
                 class="w-full opacity-80 drop-shadow-[0_-6px_14px_rgba(32,10,10,0.42)] bunga-penutup-ayun-balik">
         </span>
     </div>
-    <div data-gsap="naik" data-gsap-delay="0.06" class="pointer-events-none absolute -bottom-2 inset-x-0 w-full z-20">
+    <div data-gsap="bunga-mekar" data-gsap-delay="0.06" class="pointer-events-none absolute -bottom-2 inset-x-0 w-full z-20">
         <img src="{{ $asetSunda['bungaDepan'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
             class="w-full opacity-95 drop-shadow-[0_-8px_18px_rgba(32,10,10,0.45)] bunga-penutup-ayun">
     </div>

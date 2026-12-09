@@ -1,4 +1,4 @@
-<section data-layout-mempelai="priangan" class="relative px-4 py-14 overflow-hidden">
+<section data-layout-mempelai="priangan" class="relative bg-white/45 px-4 py-14 overflow-hidden">
     <div class="max-w-md mx-auto space-y-7">
         <div class="text-center space-y-2 px-2">
             <div data-gsap="turun">
@@ -67,9 +67,11 @@
                     <div
                         class="absolute inset-x-[13.5%] inset-y-[8.5%] rounded-[50%] overflow-hidden bg-[#2E0E0E] shadow-[0_14px_30px_rgba(16,4,4,0.65)]">
                         @if (!$tanpaFoto && $undangan->urlFotoWanita())
-                            <img src="{{ $undangan->urlFotoWanita() }}" alt="{{ $undangan->nama_lengkap_wanita }}"
-                                loading="lazy" decoding="async"
-                                class="w-full h-full object-cover object-top scale-[1.03] group-hover:scale-[1.07] transition duration-700">
+                            <div data-gsap-scrub="foto" class="w-full h-full">
+                                <img src="{{ $undangan->urlFotoWanita() }}" alt="{{ $undangan->nama_lengkap_wanita }}"
+                                    loading="lazy" decoding="async"
+                                    class="w-full h-full object-cover object-top scale-[1.03] group-hover:scale-[1.07] transition duration-700">
+                            </div>
                             <div aria-hidden="true"
                                 class="pointer-events-none absolute inset-0 rounded-[50%] shadow-[inset_0_0_24px_rgba(32,10,10,0.42)]">
                             </div>
@@ -89,7 +91,7 @@
                 </div>
 
                 <img src="{{ $asetSunda['bungaDepan'] }}" alt="" aria-hidden="true" loading="lazy"
-                    decoding="async" data-gsap="naik"
+                    decoding="async" data-gsap="bunga-mekar"
                     class="pointer-events-none absolute -bottom-2 inset-x-0 w-full z-20 drop-shadow-[0_-6px_14px_rgba(24,6,6,0.45)]">
             </div>
 
@@ -127,7 +129,7 @@
                         </div>
                         <p data-gsap="teks"
                             class="text-[10px] font-bold uppercase tracking-[0.24em] text-[#8E6620] pt-1">
-                            {{ $undangan->teksKustom('label_wanita', 'Putri ti') }}
+                            {{ $undangan->teksKustom('label_wanita', 'Putri Kedua ti') }}
                         </p>
                         <p data-gsap="teks" data-gsap-delay="0.06"
                             class="text-xs sm:text-[13px] font-medium text-[#4A2020]/85 leading-relaxed max-w-xs mx-auto">
@@ -210,9 +212,11 @@
                     <div
                         class="absolute inset-x-[13.5%] inset-y-[8.5%] rounded-[50%] overflow-hidden bg-[#2E0E0E] shadow-[0_14px_30px_rgba(16,4,4,0.65)]">
                         @if (!$tanpaFoto && $undangan->urlFotoPria())
-                            <img src="{{ $undangan->urlFotoPria() }}" alt="{{ $undangan->nama_lengkap_pria }}"
-                                loading="lazy" decoding="async"
-                                class="w-full h-full object-cover object-top scale-[1.03] group-hover:scale-[1.07] transition duration-700">
+                            <div data-gsap-scrub="foto" class="w-full h-full">
+                                <img src="{{ $undangan->urlFotoPria() }}" alt="{{ $undangan->nama_lengkap_pria }}"
+                                    loading="lazy" decoding="async"
+                                    class="w-full h-full object-cover object-top scale-[1.03] group-hover:scale-[1.07] transition duration-700">
+                            </div>
                             <div aria-hidden="true"
                                 class="pointer-events-none absolute inset-0 rounded-[50%] shadow-[inset_0_0_24px_rgba(32,10,10,0.42)]">
                             </div>
@@ -232,7 +236,7 @@
                 </div>
 
                 <img src="{{ $asetSunda['bungaDepan'] }}" alt="" aria-hidden="true" loading="lazy"
-                    decoding="async" data-gsap="naik"
+                    decoding="async" data-gsap="bunga-mekar"
                     class="pointer-events-none absolute -bottom-2 inset-x-0 w-full z-20 drop-shadow-[0_-6px_14px_rgba(24,6,6,0.45)]">
             </div>
 
@@ -270,7 +274,7 @@
                         </div>
                         <p data-gsap="teks"
                             class="text-[10px] font-bold uppercase tracking-[0.24em] text-[#8E6620] pt-1">
-                            {{ $undangan->teksKustom('label_pria', 'Putra ti') }}
+                            {{ $undangan->teksKustom('label_pria', 'Putra Pertama ti') }}
                         </p>
                         <p data-gsap="teks" data-gsap-delay="0.06"
                             class="text-xs sm:text-[13px] font-medium text-[#4A2020]/85 leading-relaxed max-w-xs mx-auto">
@@ -314,276 +318,339 @@
     </div>
 @endif
 
-@if ($undangan->fiturAktif('hitung_mundur') && $isoTarget)
-    <section data-layout-countdown="priangan" x-data="{
-        targetMs: new Date(@js($isoTarget)).getTime(),
-        hari: '00',
-        jam: '00',
-        menit: '00',
-        detik: '00',
-        perbarui() {
-            const selisih = Math.max(0, this.targetMs - Date.now());
-            this.hari = String(Math.floor(selisih / 86400000)).padStart(2, '0');
-            this.jam = String(Math.floor((selisih % 86400000) / 3600000)).padStart(2, '0');
-            this.menit = String(Math.floor((selisih % 3600000) / 60000)).padStart(2, '0');
-            this.detik = String(Math.floor((selisih % 60000) / 1000)).padStart(2, '0');
-        },
-        init() {
-            this.perbarui();
-            setInterval(() => this.perbarui(), 1000);
-        }
-    }"
-        class="relative bg-gradient-to-b from-[#5A1E1E] to-[#4B1818] shadow-[0_-2px_0_0_#5A1E1E] text-[#FAF4E8] px-6 py-12 text-center overflow-hidden">
-        <div class="max-w-md mx-auto space-y-5">
-            <img src="{{ $asetSunda['siger'] }}" alt="" loading="lazy" decoding="async" data-gsap="turun"
-                class="w-14 mx-auto drop-shadow-lg">
+@php
+    $tampilCountdownSunda = $undangan->fiturAktif('hitung_mundur') && $isoTarget;
+    $tampilAcaraSunda = $undangan->fiturAktif('acara') && $undangan->daftarAcara->isNotEmpty();
+@endphp
 
-            <div data-gsap="naik" class="space-y-1">
-                <h2 class="font-kaligrafi text-5xl text-white leading-tight">
-                    {{ $undangan->teksKustom('judul_hitung_mundur', 'Save The Date') }}</h2>
-            </div>
-
-            <div class="grid grid-cols-4 gap-2.5 pt-1 panggung-3d">
-                @foreach (['hari' => 'Hari', 'jam' => 'Jam', 'menit' => 'Menit', 'detik' => 'Detik'] as $var => $label)
-                    <div data-gsap="mekar" data-gsap-delay="{{ number_format($loop->index * 0.07, 2, '.', '') }}"
-                        class="rounded-2xl bg-[#E7C87D] text-[#3B1414] py-3.5 px-1.5 shadow-lg border border-[#F3E5AB]/65">
-                        <div class="font-serif text-2xl sm:text-3xl font-bold leading-none"
-                            x-text="{{ $var }}"
-                            x-effect="if ({{ $var }}) { $el.classList.remove('angka-flip-3d'); void $el.offsetWidth; $el.classList.add('angka-flip-3d'); }">
-                            00</div>
-                        <div class="mt-1.5 text-[10px] uppercase tracking-wider font-semibold text-[#5A1E1E]">
-                            {{ $label }}</div>
-                    </div>
-                @endforeach
-            </div>
-
-            <p data-gsap="teks" class="text-xs text-[#FAF4E8]/85 max-w-xs mx-auto leading-relaxed pt-1">
-                {{ $undangan->teksKustom('pengantar_hitung_mundur', 'Merupakan kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir untuk memberikan doa restu.') }}
-            </p>
-
-            @if ($googleCalUrl)
-                <div data-gsap="mekar" data-gsap-delay="0.06" class="pt-1">
-                    <a href="{{ $googleCalUrl }}" target="_blank" rel="noopener"
-                        class="sunda-tombol-emas inline-flex items-center gap-2 rounded-full px-7 py-2.5 text-xs sm:text-sm font-semibold transition">
-                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <rect width="18" height="18" x="3" y="4" rx="2" />
-                            <line x1="16" x2="16" y1="2" y2="6" />
-                            <line x1="8" x2="8" y1="2" y2="6" />
-                            <line x1="3" x2="21" y1="10" y2="10" />
-                        </svg>
-                        <span>Simpan ke Kalender</span>
-                    </a>
-                </div>
-            @endif
+@if ($tampilCountdownSunda || $tampilAcaraSunda)
+    {{-- Kanvas Marun Kancana Berkelanjutan: Save The Date & Rangkaian Acara dalam Satu Latar Tanpa Sambungan --}}
+    <div
+        class="relative bg-gradient-to-b from-[#5A1E1E] via-[#4D1717] to-[#431313] shadow-[0_-2px_0_0_#5A1E1E] border-b border-[#C59B43]/35 text-[#FAF4E8] overflow-hidden">
+        {{-- Tekstur Kawung Priangan Tunggal & Gapura Ambient Mulus Dari Atas ke Bawah --}}
+        <svg aria-hidden="true" class="pointer-events-none absolute inset-0 w-full h-full opacity-[0.075]"
+            style="-webkit-mask-image: linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.88) 10%, rgba(0,0,0,0.92) 90%, transparent 100%); mask-image: linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.88) 10%, rgba(0,0,0,0.92) 90%, transparent 100%);">
+            <defs>
+                <pattern id="sunda-priangan-kawung" width="48" height="48" patternUnits="userSpaceOnUse">
+                    <circle cx="24" cy="24" r="14" fill="none" stroke="#E7C87D" stroke-width="0.65" />
+                    <circle cx="0" cy="0" r="14" fill="none" stroke="#E7C87D" stroke-width="0.55" />
+                    <circle cx="48" cy="0" r="14" fill="none" stroke="#E7C87D" stroke-width="0.55" />
+                    <circle cx="0" cy="48" r="14" fill="none" stroke="#E7C87D" stroke-width="0.55" />
+                    <circle cx="48" cy="48" r="14" fill="none" stroke="#E7C87D" stroke-width="0.55" />
+                    <circle cx="24" cy="24" r="2.2" fill="#E7C87D" opacity="0.65" />
+                </pattern>
+            </defs>
+            <rect width="100%" height="100%" fill="url(#sunda-priangan-kawung)" />
+        </svg>
+        <div aria-hidden="true" class="pointer-events-none absolute inset-0"
+            style="background: radial-gradient(ellipse 80% 34% at 50% 22%, rgba(231,200,125,0.13) 0%, transparent 72%), radial-gradient(ellipse 85% 40% at 50% 72%, rgba(231,200,125,0.13) 0%, transparent 72%);">
         </div>
-    </section>
-@endif
 
-@if ($undangan->fiturAktif('acara') && $undangan->daftarAcara->isNotEmpty())
-    {{-- Rangkaian Acara: Balé Sawer Priangan (Kartu Beludru Marun Kancana, Ronce Melati & Lembar Gading Terbenam) --}}
-    <section data-layout-acara="priangan" class="relative px-4 py-14 overflow-hidden">
-        <div class="max-w-md mx-auto space-y-7">
-            <div class="text-center space-y-2">
-                <div data-gsap="turun" class="flex justify-center">
-                    <img src="{{ $asetSunda['siger'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
-                        class="w-20 sm:w-22 drop-shadow-[0_6px_14px_rgba(74,23,23,0.22)]">
-                </div>
-                <div data-gsap="turun" class="flex items-center justify-center gap-2.5">
-                    <span aria-hidden="true" class="h-px w-8 bg-gradient-to-r from-transparent to-[#C59B43]"></span>
-                    <p class="text-[10px] font-bold uppercase tracking-[0.34em] text-[#8E6620]">
-                        Waktos &amp; Tempat
+        @if ($tampilCountdownSunda)
+            <section data-layout-countdown="priangan" x-data="{
+                targetMs: new Date(@js($isoTarget)).getTime(),
+                hari: '00',
+                jam: '00',
+                menit: '00',
+                detik: '00',
+                perbarui() {
+                    const selisih = Math.max(0, this.targetMs - Date.now());
+                    this.hari = String(Math.floor(selisih / 86400000)).padStart(2, '0');
+                    this.jam = String(Math.floor((selisih % 86400000) / 3600000)).padStart(2, '0');
+                    this.menit = String(Math.floor((selisih % 3600000) / 60000)).padStart(2, '0');
+                    this.detik = String(Math.floor((selisih % 60000) / 1000)).padStart(2, '0');
+                },
+                init() {
+                    this.perbarui();
+                    setInterval(() => this.perbarui(), 1000);
+                }
+            }"
+                class="relative z-10 px-6 {{ $tampilAcaraSunda ? 'pt-12 pb-10' : 'py-12' }} text-center">
+                <div class="max-w-md mx-auto space-y-5">
+                    <img src="{{ $asetSunda['siger'] }}" alt="" loading="lazy" decoding="async" data-gsap="turun"
+                        class="w-14 mx-auto drop-shadow-lg">
+
+                    <div data-gsap="naik" class="space-y-1">
+                        <div class="flex items-center justify-center gap-2.5">
+                            <span aria-hidden="true" class="h-px w-7 bg-gradient-to-r from-transparent to-[#E7C87D]/80"></span>
+                            <p class="text-[9.5px] font-semibold uppercase tracking-[0.34em] text-[#E7C87D]">
+                                Ngitung Waktos Bagja
+                            </p>
+                            <span aria-hidden="true" class="h-px w-7 bg-gradient-to-l from-transparent to-[#E7C87D]/80"></span>
+                        </div>
+                        <h2
+                            class="font-kaligrafi text-[2.25rem] sm:text-[2.5rem] tracking-[0.02em] text-[#FAF4E8] leading-tight">
+                            {{ $undangan->teksKustom('judul_hitung_mundur', 'Save The Date') }}</h2>
+                    </div>
+
+                    {{-- Ronce Medali Lingkaran Priangan Beruntai Garis Emas --}}
+                    <div class="relative pt-2 panggung-3d">
+                        <span aria-hidden="true" data-gsap="garis"
+                            class="pointer-events-none absolute left-4 right-4 top-1/2 -translate-y-1/2 h-px bg-gradient-to-r from-transparent via-[#E7C87D]/65 to-transparent"></span>
+
+                        <div class="relative z-10 grid grid-cols-4 gap-2 sm:gap-3">
+                            @foreach (['hari' => 'Hari', 'jam' => 'Jam', 'menit' => 'Menit', 'detik' => 'Detik'] as $var => $label)
+                                <div data-gsap="mekar" data-gsap-delay="{{ number_format($loop->index * 0.07, 2, '.', '') }}"
+                                    class="relative aspect-square rounded-full bg-gradient-to-b from-[#6B2626] via-[#4A1717] to-[#320E0E] border-2 border-[#E7C87D]/90 shadow-[0_14px_28px_-10px_rgba(20,5,5,0.75)] flex flex-col items-center justify-center p-1">
+                                    <span aria-hidden="true"
+                                        class="pointer-events-none absolute inset-1 rounded-full border border-dashed border-[#F3E5AB]/40"></span>
+                                    <span aria-hidden="true"
+                                        class="pointer-events-none absolute -top-1 left-1/2 -translate-x-1/2 h-2 w-2 rotate-45 bg-[#E7C87D] border border-[#3B1414]"></span>
+
+                                    <div class="relative z-10 font-serif text-xl sm:text-2xl font-bold leading-none text-[#FFFDF8] tabular-nums"
+                                        x-text="{{ $var }}"
+                                        x-effect="if ({{ $var }}) { $el.classList.remove('angka-flip-3d'); void $el.offsetWidth; $el.classList.add('angka-flip-3d'); }">
+                                        00</div>
+                                    <div class="relative z-10 mt-1 text-[8.5px] sm:text-[9px] uppercase tracking-[0.2em] font-semibold text-[#E7C87D]">
+                                        {{ $label }}</div>
+                                </div>
+                            @endforeach
+                        </div>
+                    </div>
+
+                    <p data-gsap="teks" class="text-xs text-[#FAF4E8]/85 max-w-xs mx-auto leading-relaxed pt-1">
+                        {{ $undangan->teksKustom('pengantar_hitung_mundur', 'Merupakan kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir untuk memberikan doa restu.') }}
                     </p>
-                    <span aria-hidden="true" class="h-px w-8 bg-gradient-to-l from-transparent to-[#C59B43]"></span>
-                </div>
-                <h2 data-gsap="naik"
-                    class="font-serif text-[2rem] sm:text-[2.15rem] font-bold leading-tight text-[#5A1E1E]">
-                    {{ $undangan->teksKustom('judul_acara', 'Rangkaian Acara') }}
-                </h2>
-            </div>
 
-            <div class="space-y-7">
-                @foreach ($undangan->daftarAcara as $acara)
-                    @php
-                        $nomorProsesi = str_pad((string) $loop->iteration, 2, '0', STR_PAD_LEFT);
-                    @endphp
-
-                    <article
-                        class="relative rounded-[2rem] border-2 border-[#C59B43]/85 bg-gradient-to-b from-[#612222] via-[#4A1717] to-[#341010] text-[#FAF4E8] shadow-[0_24px_52px_-16px_rgba(59,20,20,0.52)] overflow-hidden kartu-3d">
-                        {{-- Tekstur Gapura Priangan Samar & Pendar Emas Lembut --}}
-                        <img src="{{ $asetSunda['gapura'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
-                            class="pointer-events-none absolute inset-x-0 top-0 w-full h-full object-cover object-top opacity-[0.11]">
-                        <div aria-hidden="true" class="pointer-events-none absolute inset-0"
-                            style="background: radial-gradient(ellipse 80% 45% at 50% 18%, rgba(231,200,125,0.20) 0%, transparent 72%);">
-                        </div>
-
-                        {{-- Garis Bingkai Dalam Emas Tipis --}}
-                        <div aria-hidden="true"
-                            class="pointer-events-none absolute inset-2.5 rounded-[1.5rem] border border-[#E7C87D]/35 z-10">
-                        </div>
-
-                        {{-- Ronce Melati Halus Menjuntai di Sudut Kiri & Kanan Atas --}}
-                        <svg aria-hidden="true" viewBox="0 0 42 110"
-                            class="pointer-events-none absolute top-0 left-3 w-7 opacity-75 z-10 ayun-kiri">
-                            <path d="M18 0 C16 32 21 64 17 96" stroke="#E7C87D" stroke-width="1" fill="none" />
-                            <g fill="#FFFDF8" stroke="#C59B43" stroke-width="0.55">
-                                <circle cx="18" cy="18" r="3" />
-                                <circle cx="17" cy="36" r="2.8" />
-                                <circle cx="19" cy="54" r="3.2" />
-                                <circle cx="18" cy="72" r="2.8" />
-                                <circle cx="17" cy="88" r="2.6" />
-                            </g>
-                            <path d="M14 96 L17 107 L20 96 Z" fill="#E7C87D" />
-                        </svg>
-                        <svg aria-hidden="true" viewBox="0 0 42 110"
-                            class="pointer-events-none absolute top-0 right-3 w-7 opacity-75 -scale-x-100 z-10 ayun-kanan">
-                            <path d="M18 0 C16 32 21 64 17 96" stroke="#E7C87D" stroke-width="1" fill="none" />
-                            <g fill="#FFFDF8" stroke="#C59B43" stroke-width="0.55">
-                                <circle cx="18" cy="18" r="3" />
-                                <circle cx="17" cy="36" r="2.8" />
-                                <circle cx="19" cy="54" r="3.2" />
-                                <circle cx="18" cy="72" r="2.8" />
-                                <circle cx="17" cy="88" r="2.6" />
-                            </g>
-                            <path d="M14 96 L17 107 L20 96 Z" fill="#E7C87D" />
-                        </svg>
-
-                        <div class="relative z-20 px-5 sm:px-6 pt-7 pb-6 text-center space-y-5">
-                            {{-- Tajuk Prosesi & Kaligrafi Emas Sampanye --}}
-                            <div class="space-y-1.5 px-4">
-                                <div data-gsap="turun">
-                                    <span
-                                        class="inline-flex items-center gap-2 rounded-full border border-[#E7C87D]/55 bg-[#341010]/70 px-3.5 py-1 text-[9px] font-bold uppercase tracking-[0.28em] text-[#F3E5AB]">
-                                        <span aria-hidden="true" class="h-1 w-1 rotate-45 bg-[#E7C87D]"></span>
-                                        <span>Prosesi {{ $nomorProsesi }}</span>
-                                        <span aria-hidden="true" class="h-1 w-1 rotate-45 bg-[#E7C87D]"></span>
-                                    </span>
-                                </div>
-
-                                <h3 data-gsap="mekar" data-gsap-delay="0.06"
-                                    class="font-kaligrafi text-[2.45rem] sm:text-[2.7rem] leading-[1.1] text-[#F3E5AB] drop-shadow-[0_3px_10px_rgba(24,6,6,0.65)] pt-0.5">
-                                    {{ $acara->nama_acara }}
-                                </h3>
-
-                                {{-- Aksen Mahkota Kancana Tipis --}}
-                                <div data-gsap="garis" aria-hidden="true" class="flex items-center justify-center gap-2 pt-0.5">
-                                    <span class="h-px w-10 bg-gradient-to-r from-transparent to-[#E7C87D]/70"></span>
-                                    <svg viewBox="0 0 36 12" fill="none" class="w-8 h-3 text-[#E7C87D]">
-                                        <path d="M2 10 C8 10 12 2 18 2 C24 2 28 10 34 10" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" />
-                                        <polygon points="18,4 21,7 18,10 15,7" fill="#E7C87D" />
-                                    </svg>
-                                    <span class="h-px w-10 bg-gradient-to-l from-transparent to-[#E7C87D]/70"></span>
-                                </div>
-                            </div>
-
-                            {{-- Lembar Gading Terbenam: Strip Tanggal-Jam 2 Kolom & Blok Lokasi --}}
-                            <div
-                                class="rounded-[1.35rem] bg-[#FFFBF4] text-[#4A2020] border border-[#E7C87D]/85 shadow-[0_14px_30px_-10px_rgba(24,6,6,0.55)] overflow-hidden">
-                                {{-- Strip Atas Tanggal & Waktu --}}
-                                <div
-                                    class="grid grid-cols-2 divide-x divide-[#C59B43]/35 bg-[#F8EFE0] border-b border-[#C59B43]/35">
-                                    <div data-gsap="kiri" class="px-3 py-3.5 text-center space-y-0.5">
-                                        <p class="text-[8.5px] font-bold uppercase tracking-[0.24em] text-[#8E6620]">
-                                            {{ $acara->tanggal_acara->locale('id')->translatedFormat('l') }}
-                                        </p>
-                                        <p class="font-serif text-[1.65rem] font-bold leading-none text-[#5A1E1E] tabular-nums">
-                                            {{ $acara->tanggal_acara->format('d') }}
-                                        </p>
-                                        <p class="text-[10px] font-bold uppercase tracking-[0.12em] text-[#6E3B28]">
-                                            {{ $acara->tanggal_acara->locale('id')->translatedFormat('F Y') }}
-                                        </p>
-                                    </div>
-
-                                    <div data-gsap="kanan" class="px-3 py-3.5 flex flex-col items-center justify-center space-y-1">
-                                        <p class="text-[8.5px] font-bold uppercase tracking-[0.24em] text-[#8E6620]">
-                                            Waktos
-                                        </p>
-                                        <p class="text-xs sm:text-[13px] font-bold text-[#5A1E1E] tabular-nums">
-                                            {{ \Illuminate\Support\Str::substr($acara->waktu_mulai, 0, 5) }}
-                                            @if ($acara->waktu_selesai)
-                                                &ndash; {{ \Illuminate\Support\Str::substr($acara->waktu_selesai, 0, 5) }}
-                                            @else
-                                                &ndash; Selesai
-                                            @endif
-                                        </p>
-                                        <span
-                                            class="inline-block rounded-full bg-[#5A1E1E]/[0.08] px-2.5 py-0.5 text-[9px] font-bold uppercase tracking-[0.18em] text-[#8E6620]">
-                                            {{ $acara->zona_waktu }}
-                                        </span>
-                                    </div>
-                                </div>
-
-                                {{-- Isi Lokasi di Bagian Bawah Lembar Gading --}}
-                                <div class="px-5 py-4.5 text-center space-y-1.5">
-                                    <div class="inline-flex items-center gap-1.5 text-[#8E6620]">
-                                        <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="currentColor"
-                                            aria-hidden="true">
-                                            <path
-                                                d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7Zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5Z" />
-                                        </svg>
-                                        <span class="text-[9px] font-bold uppercase tracking-[0.24em]">Tempat</span>
-                                    </div>
-                                    <p data-gsap="naik"
-                                        class="font-serif text-[1.04rem] sm:text-[1.1rem] font-bold text-[#5A1E1E] leading-snug">
-                                        {{ $acara->nama_tempat }}
-                                    </p>
-                                    <p data-gsap="teks" data-gsap-delay="0.06"
-                                        class="text-xs text-[#4A2020]/78 leading-relaxed max-w-[268px] mx-auto">
-                                        {{ $acara->alamat_lengkap }}
-                                    </p>
-                                </div>
-                            </div>
-
-                            {{-- Tombol Emas Kancana di Kaki Beludru --}}
-                            @if ($acara->link_maps)
-                                <div data-gsap="mekar" data-gsap-delay="0.08" class="pt-0.5">
-                                    <a href="{{ $acara->link_maps }}" target="_blank" rel="noopener"
-                                        class="sunda-tombol-emas inline-flex items-center gap-2 rounded-full px-6 py-2.5 text-xs font-bold uppercase tracking-[0.14em] transition active:scale-95">
-                                        <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="currentColor"
-                                            aria-hidden="true">
-                                            <path
-                                                d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7Zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5Z" />
-                                        </svg>
-                                        <span>Buka Google Maps</span>
-                                    </a>
-                                </div>
-                            @endif
-                        </div>
-                    </article>
-
-                    @if (!$loop->last)
-                        <div aria-hidden="true" class="flex items-center justify-center gap-3 py-0.5">
-                            <span class="h-px w-12 bg-gradient-to-r from-transparent to-[#C59B43]/75"></span>
-                            <span class="h-2 w-2 rotate-45 border border-[#C59B43] bg-[#5A1E1E]"></span>
-                            <span class="h-px w-12 bg-gradient-to-l from-transparent to-[#C59B43]/75"></span>
+                    @if ($googleCalUrl)
+                        <div data-gsap="mekar" data-gsap-delay="0.06" class="pt-1">
+                            <a href="{{ $googleCalUrl }}" target="_blank" rel="noopener"
+                                class="sunda-tombol-emas inline-flex items-center gap-2 rounded-full px-7 py-2.5 text-xs sm:text-sm font-semibold transition">
+                                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <rect width="18" height="18" x="3" y="4" rx="2" />
+                                    <line x1="16" x2="16" y1="2" y2="6" />
+                                    <line x1="8" x2="8" y1="2" y2="6" />
+                                    <line x1="3" x2="21" y1="10" y2="10" />
+                                </svg>
+                                <span>Simpan ke Kalender</span>
+                            </a>
                         </div>
                     @endif
-                @endforeach
-            </div>
-        </div>
-    </section>
+                </div>
+            </section>
+        @endif
+
+        @if ($tampilAcaraSunda)
+            {{-- Rangkaian Acara: Paviliun Julang Ngapak Priangan Clean di Atas Latar Marun Serasi --}}
+            <section data-layout-acara="priangan"
+                class="relative z-10 px-4 {{ $tampilCountdownSunda ? 'pt-3 pb-14' : 'py-14' }}">
+                <div class="max-w-[404px] mx-auto space-y-7">
+                    <div class="text-center space-y-2">
+                        @if (!$tampilCountdownSunda)
+                            <div data-gsap="turun" class="flex justify-center">
+                                <img src="{{ $asetSunda['siger'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
+                                    class="w-16 drop-shadow-[0_6px_16px_rgba(0,0,0,0.45)]">
+                            </div>
+                        @else
+                            <div data-gsap="garis" aria-hidden="true" class="flex items-center justify-center gap-3 pb-1">
+                                <span class="h-px w-12 bg-gradient-to-r from-transparent to-[#E7C87D]/60"></span>
+                                <span class="h-1.5 w-1.5 rotate-45 bg-[#E7C87D]"></span>
+                                <span class="h-px w-12 bg-gradient-to-l from-transparent to-[#E7C87D]/60"></span>
+                            </div>
+                        @endif
+
+                        <div data-gsap="turun" class="flex items-center justify-center gap-2.5">
+                            <span aria-hidden="true" class="h-px w-7 bg-gradient-to-r from-transparent to-[#E7C87D]/80"></span>
+                            <p class="text-[9.5px] font-semibold uppercase tracking-[0.34em] text-[#E7C87D]">
+                                Waktos &amp; Tempat
+                            </p>
+                            <span aria-hidden="true" class="h-px w-7 bg-gradient-to-l from-transparent to-[#E7C87D]/80"></span>
+                        </div>
+                        <h2 data-gsap="naik"
+                            class="font-kaligrafi text-[2.25rem] sm:text-[2.5rem] tracking-[0.02em] leading-tight text-[#FAF4E8]">
+                            {{ $undangan->teksKustom('judul_acara', 'Rangkaian Acara') }}
+                        </h2>
+                    </div>
+
+                    <div class="space-y-8">
+                        @foreach ($undangan->daftarAcara as $acara)
+                            @php
+                                $nomorProsesi = str_pad((string) $loop->iteration, 2, '0', STR_PAD_LEFT);
+                                $bulanAcara = $acara->tanggal_acara->locale('id')->translatedFormat('F');
+                            @endphp
+
+                            <article data-gsap="kartu" class="relative pt-1 drop-shadow-[0_24px_40px_rgba(16,4,4,0.62)] kartu-3d">
+                                {{-- Atap Julang Ngapak Khas Priangan Berlis Emas Kancana --}}
+                                <div class="relative z-20 leading-none">
+                                    <svg aria-hidden="true" viewBox="0 0 400 62" preserveAspectRatio="none"
+                                        class="block w-full h-14 sm:h-[60px]">
+                                        <defs>
+                                            <linearGradient id="julangRoof{{ $loop->index }}" x1="0" y1="0" x2="0"
+                                                y2="62" gradientUnits="userSpaceOnUse">
+                                                <stop offset="0%" stop-color="#2D0C0C" />
+                                                <stop offset="55%" stop-color="#4A1717" />
+                                                <stop offset="100%" stop-color="#320D0D" />
+                                            </linearGradient>
+                                        </defs>
+                                        {{-- Siluet Lengkung Sayap Julang Ngapak --}}
+                                        <path d="M 4,60 C 66,53 130,36 200,8 C 270,36 334,53 396,60 Z"
+                                            fill="url(#julangRoof{{ $loop->index }})" stroke="#E7C87D" stroke-width="1.6" />
+                                        <path d="M 24,56 C 78,49 136,35 200,14 C 264,35 322,49 376,56"
+                                            fill="none" stroke="#F3E5AB" stroke-width="0.8" opacity="0.45" />
+                                        {{-- Mustaka Belah Ketupat Emas di Puncak Bubungan --}}
+                                        <polygon points="200,2 206,8 200,14 194,8" fill="#E7C87D" stroke="#2D0C0C" stroke-width="1" />
+                                        <line x1="2" y1="60" x2="398" y2="60" stroke="#E7C87D" stroke-width="2" />
+                                    </svg>
+
+                                    {{-- Label Prosesi di Fasia Atap Julang Ngapak --}}
+                                    <div class="pointer-events-none absolute inset-x-0 bottom-2 flex items-center justify-center gap-2">
+                                        <span aria-hidden="true" class="h-1 w-1 rotate-45 bg-[#E7C87D]"></span>
+                                        <span class="text-[9px] font-bold uppercase tracking-[0.32em] text-[#F3E5AB]">
+                                            Prosesi {{ $nomorProsesi }}
+                                        </span>
+                                        <span aria-hidden="true" class="h-1 w-1 rotate-45 bg-[#E7C87D]"></span>
+                                    </div>
+                                </div>
+
+                                {{-- Badan Paviliun Gading Bersih Berbingkai Emas --}}
+                                <div
+                                    class="relative z-10 mx-1.5 rounded-b-[24px] border-x-2 border-b-2 border-[#E7C87D]/90 bg-[#FFFBF4] text-[#4A2020] overflow-hidden">
+                                    {{-- Latar Samar Gapura + Veil Gading Bersih --}}
+                                    <img src="{{ $asetSunda['gapura'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
+                                        class="pointer-events-none absolute inset-0 w-full h-full object-cover object-bottom opacity-[0.12]">
+                                    <div aria-hidden="true" class="pointer-events-none absolute inset-0"
+                                        style="background: linear-gradient(180deg, rgba(255,251,244,0.93) 0%, rgba(255,250,244,0.78) 55%, rgba(248,239,224,0.92) 100%);">
+                                    </div>
+
+                                    {{-- Garis Pilar Tipis Kiri & Kanan --}}
+                                    <span aria-hidden="true"
+                                        class="pointer-events-none absolute inset-y-2 left-2.5 w-px bg-gradient-to-b from-[#C59B43]/60 via-[#C59B43]/20 to-[#C59B43]/60"></span>
+                                    <span aria-hidden="true"
+                                        class="pointer-events-none absolute inset-y-2 right-2.5 w-px bg-gradient-to-b from-[#C59B43]/60 via-[#C59B43]/20 to-[#C59B43]/60"></span>
+
+                                    <div class="relative z-10 px-5 sm:px-6 pt-5 pb-6 text-center space-y-5">
+                                        {{-- Judul Acara Kaligrafi Marun --}}
+                                        <h3 data-gsap="mekar" data-gsap-delay="0.06"
+                                            class="font-kaligrafi text-[2.2rem] sm:text-[2.45rem] leading-[1.14] text-[#5A1E1E]">
+                                            {{ $acara->nama_acara }}
+                                        </h3>
+
+                                        {{-- Pita Medali Tanggal & Waktos (Gaya Tiket Kancana Bertakik Halus) --}}
+                                        <div
+                                            class="relative rounded-2xl bg-gradient-to-r from-[#4A1717] via-[#5E2020] to-[#4A1717] border border-[#E7C87D]/75 px-3 py-3.5 text-[#FAF4E8] shadow-[0_12px_26px_-10px_rgba(59,18,18,0.55)]">
+                                            {{-- Takik Setengah Lingkaran Kiri & Kanan --}}
+                                            <span aria-hidden="true"
+                                                class="pointer-events-none absolute top-1/2 -left-2 -translate-y-1/2 h-4 w-4 rounded-full bg-[#FFFBF4] border-r border-[#E7C87D]/75"></span>
+                                            <span aria-hidden="true"
+                                                class="pointer-events-none absolute top-1/2 -right-2 -translate-y-1/2 h-4 w-4 rounded-full bg-[#FFFBF4] border-l border-[#E7C87D]/75"></span>
+
+                                            <div class="grid grid-cols-[1fr_auto_1fr] items-center gap-2.5 px-1.5">
+                                                {{-- Kiri: Hari & Bulan Tahun --}}
+                                                <div data-gsap="kiri" class="text-right leading-tight space-y-0.5">
+                                                    <p class="text-[8.5px] font-bold uppercase tracking-[0.22em] text-[#E7C87D]">
+                                                        {{ $acara->tanggal_acara->locale('id')->translatedFormat('l') }}
+                                                    </p>
+                                                    <p class="font-serif text-[11px] sm:text-xs font-semibold uppercase tracking-[0.1em] text-[#FAF4E8]">
+                                                        {{ $bulanAcara }}
+                                                    </p>
+                                                    <p class="text-[10px] font-semibold tracking-[0.2em] text-[#F3E5AB]/85">
+                                                        {{ $acara->tanggal_acara->format('Y') }}
+                                                    </p>
+                                                </div>
+
+                                                {{-- Tengah: Medali Angka Tanggal Gading-Emas --}}
+                                                <div data-gsap="mekar"
+                                                    class="flex h-13 w-13 shrink-0 items-center justify-center rounded-full bg-[#FFFBF4] border-2 border-[#E7C87D] text-[#5A1E1E] shadow-inner">
+                                                    <span class="font-serif text-[1.45rem] font-bold leading-none tabular-nums">
+                                                        {{ $acara->tanggal_acara->format('d') }}
+                                                    </span>
+                                                </div>
+
+                                                {{-- Kanan: Waktos & Zona Waktu --}}
+                                                <div data-gsap="kanan" class="text-left leading-tight space-y-0.5">
+                                                    <p class="text-[8.5px] font-bold uppercase tracking-[0.22em] text-[#E7C87D]">
+                                                        Waktos
+                                                    </p>
+                                                    <p class="text-[11px] sm:text-xs font-bold text-[#FAF4E8] tabular-nums">
+                                                        {{ \Illuminate\Support\Str::substr($acara->waktu_mulai, 0, 5) }}
+                                                        @if ($acara->waktu_selesai)
+                                                            &ndash; {{ \Illuminate\Support\Str::substr($acara->waktu_selesai, 0, 5) }}
+                                                        @else
+                                                            &ndash; Selesai
+                                                        @endif
+                                                    </p>
+                                                    <p class="text-[9.5px] font-semibold uppercase tracking-[0.2em] text-[#F3E5AB]/85">
+                                                        {{ $acara->zona_waktu }}
+                                                    </p>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        {{-- Lokasi Clean --}}
+                                        <div class="px-2 space-y-1.5">
+                                            <div class="inline-flex items-center gap-1.5 text-[#8E6620]">
+                                                <span class="inline-flex h-5 w-5 items-center justify-center rounded-full bg-[#FAF2E3] border border-[#C59B43]/50">
+                                                    <svg class="w-3 h-3 shrink-0" viewBox="0 0 24 24" fill="currentColor"
+                                                        aria-hidden="true">
+                                                        <path
+                                                            d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7Zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5Z" />
+                                                    </svg>
+                                                </span>
+                                                <span class="text-[9px] font-bold uppercase tracking-[0.24em]">Tempat</span>
+                                            </div>
+                                            <p data-gsap="naik"
+                                                class="font-serif text-[1.06rem] sm:text-[1.12rem] font-bold text-[#5A1E1E] leading-snug">
+                                                {{ $acara->nama_tempat }}
+                                            </p>
+                                            <p data-gsap="teks" data-gsap-delay="0.06"
+                                                class="text-xs text-[#4A2020]/75 leading-relaxed max-w-[268px] mx-auto">
+                                                {{ $acara->alamat_lengkap }}
+                                            </p>
+                                        </div>
+
+                                        {{-- Tombol Maps Marun Kancana --}}
+                                        @if ($acara->link_maps)
+                                            <div data-gsap="mekar" data-gsap-delay="0.08" class="pt-0.5">
+                                                <a href="{{ $acara->link_maps }}" target="_blank" rel="noopener"
+                                                    class="sunda-tombol-marun inline-flex items-center gap-2 rounded-full px-6 py-2.5 text-xs font-semibold tracking-wide transition active:scale-95 shadow-sm">
+                                                    <svg class="w-3.5 h-3.5 shrink-0 text-[#E7C87D]" viewBox="0 0 24 24" fill="currentColor"
+                                                        aria-hidden="true">
+                                                        <path
+                                                            d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7Zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5Z" />
+                                                    </svg>
+                                                    <span>Buka Google Maps</span>
+                                                </a>
+                                            </div>
+                                        @endif
+                                    </div>
+                                </div>
+
+                                {{-- Umpak Plinth Emas Halus di Kaki Kartu --}}
+                                <div aria-hidden="true"
+                                    class="mx-8 h-2 rounded-b-xl bg-gradient-to-r from-[#381010] via-[#C59B43] to-[#381010] border-x border-b border-[#E7C87D]/65">
+                                </div>
+                            </article>
+                        @endforeach
+                    </div>
+                </div>
+            </section>
+        @endif
+    </div>
 @endif
 
 @if ($adaDressCode || (!empty($live['aktif']) && !empty($live['link'])))
-    <section class="relative bg-[#5A1E1E] text-[#FAF4E8] px-5 py-11 space-y-5 overflow-hidden">
+    <section class="relative py-12 px-5 space-y-6">
         @if ($adaDressCode)
-            <div data-section-dress-code="priangan"
-                class="max-w-md mx-auto rounded-3xl bg-[#3B1414]/80 border border-[#C59B43]/55 p-6 text-center space-y-3">
-                <p data-gsap="turun" class="text-[10px] font-bold uppercase tracking-[0.34em] text-[#E7C87D]">Raksukan
-                    / Dress Code</p>
+            <div data-section-dress-code="priangan" data-gsap="kartu"
+                class="relative max-w-md mx-auto rounded-[22px] border-[3px] border-[#C59B43] bg-[#FFFBF4]/95 px-6 py-9 text-center text-[#4A2020] shadow-xl space-y-4 overflow-hidden kartu-3d">
+                <div class="pointer-events-none absolute top-3 left-3 h-4 w-4 border-t border-l border-[#C59B43]/60"></div>
+                <div class="pointer-events-none absolute top-3 right-3 h-4 w-4 border-t border-r border-[#C59B43]/60"></div>
+                <div class="pointer-events-none absolute bottom-3 left-3 h-4 w-4 border-b border-l border-[#C59B43]/60"></div>
+                <div class="pointer-events-none absolute bottom-3 right-3 h-4 w-4 border-b border-r border-[#C59B43]/60"></div>
+
+                <h3 data-gsap="turun" class="relative font-kaligrafi text-[1.9rem] sm:text-[2.1rem] text-[#5A1E1E]">Dress Code</h3>
                 @if ($dressCodeCatatan !== '')
                     <p data-gsap="teks" data-gsap-delay="0.06"
-                        class="text-xs sm:text-sm text-[#FAF4E8]/90 leading-relaxed">{{ $dressCodeCatatan }}</p>
+                        class="relative text-xs sm:text-sm text-[#4A2020]/80 leading-relaxed">{{ $dressCodeCatatan }}</p>
                 @endif
                 @if (!empty($dressCodeWarna))
-                    <div class="flex flex-wrap items-center justify-center gap-3 pt-1">
+                    <div class="relative flex flex-wrap items-center justify-center gap-3 pt-1">
                         @foreach ($dressCodeWarna as $hex)
                             <div data-gsap="mekar"
-                                data-gsap-delay="{{ number_format($loop->index * 0.06, 2, '.', '') }}"
-                                class="flex flex-col items-center gap-1">
-                                <span class="h-9 w-9 rounded-full border-2 border-[#F3E5AB] shadow-md"
-                                    style="background-color: {{ $hex }};"></span>
-                                <span class="text-[9px] font-mono text-[#F3E5AB]/80">{{ $hex }}</span>
+                                data-gsap-delay="{{ number_format($loop->index * 0.06, 2, '.', '') }}">
+                                <span class="block h-11 w-11 rounded-full ring-2 ring-white shadow-[0_6px_14px_rgba(74,23,23,0.24)] border border-[#C59B43]/60"
+                                    style="background-color: {{ $hex }};" title="{{ $hex }}"></span>
                             </div>
                         @endforeach
                     </div>
@@ -592,17 +659,20 @@
         @endif
 
         @if (!empty($live['aktif']) && !empty($live['link']))
-            <div
-                class="max-w-md mx-auto rounded-3xl bg-[#FFFBF4] text-[#4A2020] border-2 border-[#C59B43]/70 p-6 text-center space-y-3 shadow-xl">
-                <p data-gsap="turun" class="text-[10px] font-bold uppercase tracking-[0.34em] text-[#8E6620]">Siaran
-                    Langsung</p>
-                <h3 data-gsap="naik" class="font-serif text-2xl font-bold text-[#5A1E1E]">Live Streaming</h3>
+            <div data-gsap="kartu"
+                class="relative max-w-md mx-auto rounded-[22px] border-[3px] border-[#C59B43] bg-[#FFFBF4]/95 px-6 py-9 text-center text-[#4A2020] shadow-xl space-y-3 overflow-hidden kartu-3d">
+                <div class="pointer-events-none absolute top-3 left-3 h-4 w-4 border-t border-l border-[#C59B43]/60"></div>
+                <div class="pointer-events-none absolute top-3 right-3 h-4 w-4 border-t border-r border-[#C59B43]/60"></div>
+                <div class="pointer-events-none absolute bottom-3 left-3 h-4 w-4 border-b border-l border-[#C59B43]/60"></div>
+                <div class="pointer-events-none absolute bottom-3 right-3 h-4 w-4 border-b border-r border-[#C59B43]/60"></div>
+
+                <h3 data-gsap="turun" class="relative font-kaligrafi text-[1.9rem] sm:text-[2.1rem] text-[#5A1E1E]">Live Streaming</h3>
                 <p data-gsap="teks" data-gsap-delay="0.06"
-                    class="text-xs sm:text-sm text-[#4A2020]/80 leading-relaxed max-w-xs mx-auto">
+                    class="relative text-xs sm:text-sm text-[#4A2020]/80 leading-relaxed max-w-xs mx-auto">
                     Bagi kerabat yang berhalangan hadir secara langsung, silakan menyaksikan momen bahagia kami via
                     {{ $live['platform'] ?? 'Online' }}.
                 </p>
-                <div data-gsap="mekar" data-gsap-delay="0.08" class="pt-1">
+                <div data-gsap="mekar" data-gsap-delay="0.08" class="relative pt-1">
                     <a href="{{ $live['link'] }}" target="_blank" rel="noopener"
                         class="sunda-tombol-marun inline-flex items-center gap-2 rounded-full px-6 py-2.5 text-xs font-semibold tracking-wide transition active:scale-95">
                         <svg class="w-4 h-4 shrink-0 text-[#E7C87D]" viewBox="0 0 24 24" fill="none"
@@ -625,16 +695,25 @@
             <div data-scroll-scrub class="text-center mb-6 overflow-hidden space-y-2 py-1">
                 <div data-gsap="turun">
                     <img src="{{ $asetSunda['siger'] }}" alt="" aria-hidden="true" loading="lazy"
-                        decoding="async" class="w-11 mx-auto opacity-90 drop-shadow-sm">
+                        decoding="async" class="w-12 mx-auto opacity-95 drop-shadow-sm animasi-ayun-3d">
                 </div>
-                <div data-gsap="kiri" class="flex items-center justify-center gap-2.5">
-                    <span aria-hidden="true" class="h-px w-8 bg-gradient-to-r from-transparent to-[#C59B43]"></span>
-                    <p class="scroll-scrub-kiri text-[10px] font-bold uppercase tracking-[0.34em] text-[#8E6620]">
-                        Lalakon Tresna
-                    </p>
+                <div data-gsap="kiri">
+                    <div class="scroll-scrub-kiri flex items-center justify-center gap-2.5">
+                        <span aria-hidden="true" class="h-px w-8 bg-gradient-to-r from-transparent to-[#5A1E1E]/65"></span>
+                        <p class="text-[10px] font-bold uppercase tracking-[0.34em] text-[#8E6620]">
+                            {{ $undangan->teksKustom('judul_cerita', 'Lalakon Tresna') }}
+                        </p>
+                        <span aria-hidden="true" class="h-px w-8 bg-gradient-to-l from-transparent to-[#5A1E1E]/65"></span>
+                    </div>
                 </div>
+                <div data-gsap="kanan" data-gsap-delay="0.06">
+                    <h2 class="scroll-scrub-kanan font-kaligrafi text-[2.35rem] sm:text-[2.6rem] leading-tight text-[#5A1E1E] drop-shadow-[0_2px_10px_rgba(250,244,232,0.95)]">
+                        {{ $undangan->nama_panggilan_pria }} &amp; {{ $undangan->nama_panggilan_wanita }}
+                    </h2>
+                </div>
+            </div>
 
-                <div data-alur-cerita class="relative pt-2 pb-4">
+            <div data-alur-cerita class="relative pt-2 pb-4">
                     <svg data-alur-svg aria-hidden="true" preserveAspectRatio="none"
                         class="pointer-events-none absolute inset-0 w-full h-full z-0 overflow-visible">
                         <defs>
@@ -692,10 +771,12 @@
                                     @if ($urlFotoBab)
                                         <div data-gsap="potret"
                                             class="relative overflow-hidden bg-[#3B1414] border-b border-[#C59B43]/55">
-                                            <img src="{{ $urlFotoBab }}"
-                                                alt="{{ $cerita['judul'] ?? 'Cerita Cinta' }}" loading="lazy"
-                                                decoding="async"
-                                                class="w-full aspect-[16/10] object-cover object-[50%_22%] group-hover:scale-105 transition duration-700">
+                                            <div data-gsap-scrub="foto" class="w-full">
+                                                <img src="{{ $urlFotoBab }}"
+                                                    alt="{{ $cerita['judul'] ?? 'Cerita Cinta' }}" loading="lazy"
+                                                    decoding="async"
+                                                    class="w-full aspect-[16/10] object-cover object-[50%_22%] group-hover:scale-105 transition duration-700">
+                                            </div>
                                             <div aria-hidden="true" class="pointer-events-none absolute inset-0"
                                                 style="background: linear-gradient(180deg, rgba(43,14,14,0.12) 0%, rgba(43,14,14,0) 42%, rgba(59,20,20,0.72) 100%);">
                                             </div>
@@ -768,7 +849,8 @@
                             Menuju Hari Bahagia
                         </p>
                     </div>
-                </div>
+            </div>
+        </div>
     </section>
 @endif
 

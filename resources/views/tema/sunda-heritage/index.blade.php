@@ -2,7 +2,7 @@
     $jalurVideoSundaWebm = public_path('aset-tema/sunda-heritage/sunda-motion-hero.webm');
     $jalurVideoSunda = public_path('aset-tema/sunda-heritage/sunda-motion-hero.mp4');
     $asetSunda = [
-        'latar' => asset('aset-tema/sunda-heritage/latar-utama.webp'),
+        'latar' => asset('aset-tema/sunda-heritage/latar-pendopo-sunda.webp?v=1'),
         'gapura' => asset('aset-tema/sunda-heritage/gapura-priangan.webp'),
         'siger' => asset('aset-tema/sunda-heritage/ornamen-siger.webp'),
         'tiraiKujang' => asset('aset-tema/sunda-heritage/tirai-kujang-pembuka.webp'),
@@ -207,17 +207,6 @@
             }
         }
 
-        @keyframes sundaTeksMuncul {
-            0% {
-                opacity: 0;
-                transform: translate3d(0, 14px, 0) scale(0.96);
-            }
-            100% {
-                opacity: 1;
-                transform: translate3d(0, 0, 0) scale(1);
-            }
-        }
-
         @keyframes sundaSinarSapu {
             0%, 100% {
                 opacity: 0.22;
@@ -247,11 +236,7 @@
         .sunda-gapura-masuk,
         .sunda-bunga-masuk,
         .sunda-bingkai-mekar,
-        .sunda-siger-mahkota,
-        .sunda-teks-1,
-        .sunda-teks-2,
-        .sunda-teks-3,
-        .sunda-teks-4 {
+        .sunda-siger-mahkota {
             opacity: 0;
             will-change: transform, opacity;
             backface-visibility: hidden;
@@ -297,18 +282,6 @@
         }
         .cinema-aktif .sunda-siger-mahkota {
             animation: sundaSigerTurun 1.15s cubic-bezier(0.16, 1, 0.3, 1) 2.55s both;
-        }
-        .cinema-aktif .sunda-teks-1 {
-            animation: sundaTeksMuncul 0.95s cubic-bezier(0.22, 1, 0.36, 1) 2.95s both;
-        }
-        .cinema-aktif .sunda-teks-2 {
-            animation: sundaTeksMuncul 1.1s cubic-bezier(0.22, 1, 0.36, 1) 3.2s both;
-        }
-        .cinema-aktif .sunda-teks-3 {
-            animation: sundaTeksMuncul 0.95s cubic-bezier(0.22, 1, 0.36, 1) 3.55s both;
-        }
-        .cinema-aktif .sunda-teks-4 {
-            animation: sundaTeksMuncul 0.9s cubic-bezier(0.22, 1, 0.36, 1) 3.85s both;
         }
 
         .sunda-sinar-pagi {
@@ -440,10 +413,6 @@
             .sunda-melati-kanan,
             .sunda-bingkai-mekar,
             .sunda-siger-mahkota,
-            .sunda-teks-1,
-            .sunda-teks-2,
-            .sunda-teks-3,
-            .sunda-teks-4,
             .sunda-sinar-pagi,
             .sunda-sampul-masuk-1,
             .sunda-sampul-masuk-2,
@@ -469,7 +438,7 @@
 
         <div
             data-kolom-undangan
-            class="w-full lg:w-[460px] xl:w-[490px] shrink-0 min-h-screen relative overflow-x-clip shadow-[0_0_70px_rgba(0,0,0,0.5)] lg:border-x border-[#C59B43]/45 bg-[#FAF4E8]">
+            class="w-full lg:w-[460px] xl:w-[490px] shrink-0 min-h-screen relative overflow-x-clip shadow-[0_0_70px_rgba(0,0,0,0.5)] lg:border-x border-[#C59B43]/45 bg-[#4A1717]">
             <div data-progres-undangan aria-hidden="true" x-show="undanganTerbuka" x-cloak
                 class="fixed top-0 inset-x-0 mx-auto w-full lg:w-[460px] xl:w-[490px] z-[60] h-[3px] bg-black/20">
                 <div class="h-full transition-all duration-150 bg-gradient-to-r from-[#6E2C2C] via-[#C59B43] to-[#F3E5AB]"
@@ -477,10 +446,12 @@
             </div>
 
             <div data-latar-undangan aria-hidden="true"
-                class="pointer-events-none fixed inset-y-0 inset-x-0 mx-auto w-full lg:w-[460px] xl:w-[490px] z-0 overflow-hidden bg-[#F3E8D6]">
-                <img src="{{ $urlFotoLatar }}" alt=""
-                    class="w-full h-full object-cover object-center opacity-28">
-                <div class="absolute inset-0 bg-gradient-to-b from-[#FAF4E8]/70 via-[#FAF4E8]/45 to-[#FAF4E8]/75"></div>
+                class="pointer-events-none fixed inset-y-0 inset-x-0 mx-auto w-full lg:w-[460px] xl:w-[490px] z-0 overflow-hidden bg-[#ECE1CE]">
+                <div data-latar-zoom class="relative w-full h-full overflow-hidden">
+                    <img src="{{ $urlFotoLatar }}" alt="" decoding="async"
+                        class="w-full h-full object-cover object-center">
+                    <div class="absolute inset-0 bg-gradient-to-b from-[#FAF4E8]/42 via-[#DFCBB0]/26 to-[#4A1717]/38"></div>
+                </div>
             </div>
 
             @include('komponen-undangan.intro-pembuka')

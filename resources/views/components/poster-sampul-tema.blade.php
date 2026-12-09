@@ -820,7 +820,7 @@
                                 {{ $wanitaLengkap }}
                             </p>
                             <p class="truncate w-full leading-tight" style="margin-top: 0.24cqw; font-size: 0.82cqw; color: rgba(245,239,230,0.68);">
-                                Putri dari {{ $wanitaAyah }}
+                                Putri Kedua dari {{ $wanitaAyah }}
                             </p>
                             <div
                                 class="inline-flex items-center justify-center uppercase font-bold"
@@ -878,7 +878,7 @@
                                 {{ $wanitaLengkap }}
                             </p>
                             <p class="truncate w-full leading-tight" style="margin-top: 0.22cqw; font-size: 0.84cqw; color: rgba(59,46,37,0.7);">
-                                Putri dari {{ $wanitaAyah }}
+                                Putri Kedua dari {{ $wanitaAyah }}
                             </p>
                             <div
                                 class="inline-flex items-center justify-center uppercase font-bold"

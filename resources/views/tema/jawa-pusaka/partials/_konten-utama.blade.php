@@ -43,7 +43,7 @@
                         <div class="pusaka-kartu-bevel-isi relative overflow-hidden bg-[#111113]">
                             <img src="{{ $urlFotoPembuka }}"
                                 alt="{{ $undangan->nama_panggilan_pria }} & {{ $undangan->nama_panggilan_wanita }}"
-                                loading="lazy" decoding="async"
+                                data-gsap-scrub="foto" loading="lazy" decoding="async"
                                 class="w-full aspect-[4/3.5] object-cover object-[50%_20%]">
                             <div aria-hidden="true" class="pointer-events-none absolute inset-0"
                                 style="background: linear-gradient(180deg, rgba(14,14,16,0.28) 0%, rgba(14,14,16,0) 36%, rgba(14,14,16,0.62) 100%);">
@@ -174,7 +174,7 @@
                     class="w-11 mx-auto drop-shadow-[0_4px_10px_rgba(17,17,19,0.22)] animasi-ayun-3d">
             </div>
 
-            <div class="flex items-center justify-center gap-2.5 pt-0.5">
+            <div data-gsap="turun" data-gsap-delay="0.04" class="flex items-center justify-center gap-2.5 pt-0.5">
                 <span aria-hidden="true" class="h-px w-9 bg-gradient-to-r from-transparent to-[#C9A23F]"></span>
                 <p class="text-[9.5px] font-bold uppercase tracking-[0.34em] text-[#8E6F24]">
                     Pawiwahan Agung
@@ -197,7 +197,7 @@
                     'nomor' => 'I',
                     'peran' => 'Mempelai Wanita',
                     'labelInggris' => 'The Bride',
-                    'labelOrtu' => $undangan->teksKustom('label_wanita', 'Putri dari'),
+                    'labelOrtu' => $undangan->teksKustom('label_wanita', 'Putri Kedua dari'),
                     'panggilan' => $undangan->nama_panggilan_wanita,
                     'lengkap' => $undangan->nama_lengkap_wanita,
                     'ayah' => $undangan->nama_ayah_wanita,
@@ -211,7 +211,7 @@
                     'nomor' => 'II',
                     'peran' => 'Mempelai Pria',
                     'labelInggris' => 'The Groom',
-                    'labelOrtu' => $undangan->teksKustom('label_pria', 'Putra dari'),
+                    'labelOrtu' => $undangan->teksKustom('label_pria', 'Putra Pertama dari'),
                     'panggilan' => $undangan->nama_panggilan_pria,
                     'lengkap' => $undangan->nama_lengkap_pria,
                     'ayah' => $undangan->nama_ayah_pria,
@@ -225,7 +225,7 @@
         @endphp
 
         @foreach ($daftarMempelaiPusaka as $m)
-            <article
+            <article data-gsap="kartu"
                 class="group relative rounded-[1.75rem] border border-[#C9A23F]/65 bg-[#FAF9F5] shadow-[0_24px_52px_-20px_rgba(14,14,16,0.34)] overflow-hidden">
                 {{-- Header Prasasti Obsidian Tipis di Puncak Kartu --}}
                 <div
@@ -286,9 +286,11 @@
                                     <div
                                         class="pusaka-bevel-foto relative aspect-[4/4.8] overflow-hidden bg-[#18181B]">
                                         @if (!$tanpaFoto && $m['foto'])
-                                            <img src="{{ $m['foto'] }}" alt="{{ $m['lengkap'] }}" loading="lazy"
-                                                decoding="async"
-                                                class="w-full h-full object-cover object-[50%_15%] scale-[1.02] group-hover:scale-[1.06] transition duration-700">
+                                            <div data-gsap-scrub="foto" class="w-full h-full">
+                                                <img src="{{ $m['foto'] }}" alt="{{ $m['lengkap'] }}" loading="lazy"
+                                                    decoding="async"
+                                                    class="w-full h-full object-cover object-[50%_15%] scale-[1.02] group-hover:scale-[1.06] transition duration-700">
+                                            </div>
                                             <div aria-hidden="true" class="pointer-events-none absolute inset-0"
                                                 style="background: linear-gradient(180deg, rgba(14,14,16,0.12) 0%, rgba(14,14,16,0) 42%, rgba(14,14,16,0.28) 100%);">
                                             </div>
@@ -431,23 +433,49 @@
                 decoding="async" class="w-14 mx-auto drop-shadow-lg">
 
             <div data-gsap="naik" class="space-y-1">
+                <div class="flex items-center justify-center gap-2.5">
+                    <span aria-hidden="true" class="h-px w-7 bg-gradient-to-r from-transparent to-[#D4B46A]/80"></span>
+                    <p class="text-[9.5px] font-semibold uppercase tracking-[0.34em] text-[#D4B46A]">
+                        Menuju Pawiwahan
+                    </p>
+                    <span aria-hidden="true" class="h-px w-7 bg-gradient-to-l from-transparent to-[#D4B46A]/80"></span>
+                </div>
                 <h2
                     class="font-kaligrafi text-[2.25rem] sm:text-[2.5rem] tracking-[0.02em] text-[#FAF8F2] leading-tight">
                     {{ $undangan->teksKustom('judul_hitung_mundur', 'Save The Date') }}</h2>
             </div>
 
-            <div class="grid grid-cols-4 gap-2.5 pt-1 panggung-3d">
-                @foreach (['hari' => 'Hari', 'jam' => 'Jam', 'menit' => 'Menit', 'detik' => 'Detik'] as $var => $label)
-                    <div data-gsap="mekar" data-gsap-delay="{{ number_format($loop->index * 0.07, 2, '.', '') }}"
-                        class="rounded-2xl bg-gradient-to-b from-[#F5E3A8] to-[#C99F38] text-[#141416] py-3.5 px-1.5 shadow-lg border border-[#FFF6D8]/65">
-                        <div class="font-serif text-2xl sm:text-3xl font-bold leading-none"
-                            x-text="{{ $var }}"
-                            x-effect="if ({{ $var }}) { $el.classList.remove('angka-flip-3d'); void $el.offsetWidth; $el.classList.add('angka-flip-3d'); }">
-                            00</div>
-                        <div class="mt-1.5 text-[10px] uppercase tracking-wider font-semibold text-[#18181B]">
-                            {{ $label }}</div>
+            {{-- Prasasti Bevel Obsidian-Emas Tunggal Khas Jawa Pusaka --}}
+            <div data-gsap="kartu" class="pusaka-kartu-bevel bg-gradient-to-br from-[#F3DF9E] via-[#C9A23F] to-[#8E6F24] p-[1.5px] shadow-[0_22px_48px_-14px_rgba(0,0,0,0.82)] panggung-3d">
+                <div class="pusaka-kartu-bevel-isi relative bg-[#121215] overflow-hidden">
+                    <div aria-hidden="true" class="pointer-events-none absolute inset-0 opacity-[0.14] pusaka-kawung-pola"></div>
+                    <div aria-hidden="true" class="pointer-events-none absolute inset-0"
+                        style="background: radial-gradient(ellipse 75% 65% at 50% 60%, rgba(212,175,55,0.16) 0%, transparent 72%);">
                     </div>
-                @endforeach
+
+                    <div class="relative z-10 flex items-center justify-center gap-2.5 border-b border-[#D4AF37]/35 bg-[#18181D]/90 px-4 py-2">
+                        <span aria-hidden="true" class="h-1 w-1 rotate-45 bg-[#D4AF37]"></span>
+                        <span class="text-[9.5px] font-bold uppercase tracking-[0.28em] text-[#E8D08B]">
+                            {{ $acaraPertama->tanggal_acara->locale('id')->translatedFormat('d F Y') }}
+                        </span>
+                        <span aria-hidden="true" class="h-1 w-1 rotate-45 bg-[#D4AF37]"></span>
+                    </div>
+
+                    <div class="relative z-10 grid grid-cols-4 divide-x divide-[#D4AF37]/25 py-5 px-2">
+                        @foreach (['hari' => 'Hari', 'jam' => 'Jam', 'menit' => 'Menit', 'detik' => 'Detik'] as $var => $label)
+                            <div data-gsap="mekar" data-gsap-delay="{{ number_format($loop->index * 0.06, 2, '.', '') }}"
+                                class="flex flex-col items-center px-1">
+                                <div class="font-serif text-[1.8rem] sm:text-[2.15rem] font-bold leading-none text-[#FAF8F2] tabular-nums drop-shadow-[0_2px_10px_rgba(212,175,55,0.22)]"
+                                    x-text="{{ $var }}"
+                                    x-effect="if ({{ $var }}) { $el.classList.remove('angka-flip-3d'); void $el.offsetWidth; $el.classList.add('angka-flip-3d'); }">
+                                    00</div>
+                                <span aria-hidden="true" class="my-2 h-1 w-1 rotate-45 bg-[#D4AF37]/80"></span>
+                                <div class="text-[9px] uppercase tracking-[0.22em] font-semibold text-[#E8D08B]">
+                                    {{ $label }}</div>
+                            </div>
+                        @endforeach
+                    </div>
+                </div>
             </div>
 
             <p data-gsap="teks" class="text-xs text-[#F5F3EC]/84 max-w-xs mx-auto leading-relaxed pt-1">
@@ -503,7 +531,7 @@
                         $nomorAcara = str_pad((string) $loop->iteration, 2, '0', STR_PAD_LEFT);
                     @endphp
 
-                    <article class="relative drop-shadow-[0_22px_36px_rgba(0,0,0,0.62)]">
+                    <article data-gsap="kartu" class="relative drop-shadow-[0_22px_36px_rgba(0,0,0,0.62)]">
                         <div
                             class="pusaka-kartu-bevel bg-gradient-to-br from-[#F3DF9E] via-[#C9A23F] to-[#8E6F24] p-[1.5px]">
                             <div class="pusaka-kartu-bevel-isi flex items-stretch bg-[#FAF9F5] overflow-hidden">
@@ -637,7 +665,7 @@
                                                         <path
                                                             d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7Zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5Z" />
                                                     </svg>
-                                                    <span>Petunjuk Google Maps</span>
+                                                    <span>Buka Google Maps</span>
                                                 </span>
                                                 <svg class="w-3.5 h-3.5 text-[#E8D08B]" viewBox="0 0 24 24"
                                                     fill="none" stroke="currentColor" stroke-width="2.2"
@@ -672,12 +700,16 @@
 @if ($adaDressCode || (!empty($live['aktif']) && !empty($live['link'])))
     <section class="relative py-12 px-5 space-y-6">
         @if ($adaDressCode)
-            <div data-section-dress-code="pusaka"
+            <div data-section-dress-code="pusaka" data-gsap="kartu"
                 class="relative rounded-[22px] border-[3px] border-[#C9A23F] bg-[#F8F7F4]/95 px-6 py-9 text-center text-[#1A1A1E] shadow-xl space-y-4 overflow-hidden kartu-3d">
-                <img src="{{ $asetPusaka['mawarSudut'] }}" alt="" aria-hidden="true" loading="lazy"
-                    decoding="async" class="pointer-events-none absolute top-0 left-0 w-18 opacity-50">
-                <img src="{{ $asetPusaka['mawarSudut'] }}" alt="" aria-hidden="true" loading="lazy"
-                    decoding="async" class="pointer-events-none absolute top-0 right-0 w-18 -scale-x-100 opacity-50">
+                <div aria-hidden="true" data-gsap="bunga-sudut-kiri" class="pointer-events-none absolute top-0 left-0 w-18">
+                    <img src="{{ $asetPusaka['mawarSudut'] }}" alt="" loading="lazy" decoding="async"
+                        class="w-full opacity-50">
+                </div>
+                <div aria-hidden="true" data-gsap="bunga-sudut-kanan" class="pointer-events-none absolute top-0 right-0 w-18">
+                    <img src="{{ $asetPusaka['mawarSudut'] }}" alt="" loading="lazy" decoding="async"
+                        class="w-full -scale-x-100 opacity-50">
+                </div>
                 <h2 data-gsap="naik"
                     class="relative z-10 font-kaligrafi text-[1.9rem] sm:text-[2.1rem] tracking-[0.01em] text-[#18181B] leading-tight">
                     Dress Code</h2>
@@ -702,7 +734,7 @@
         @endif
 
         @if (!empty($live['aktif']) && !empty($live['link']))
-            <div
+            <div data-gsap="kartu"
                 class="rounded-[22px] border-[3px] border-[#C9A23F] bg-[#F8F7F4]/95 px-6 py-9 text-center text-[#1A1A1E] shadow-xl space-y-3 kartu-3d">
                 <h2 data-gsap="naik"
                     class="font-kaligrafi text-[1.9rem] sm:text-[2.1rem] tracking-[0.01em] text-[#18181B] leading-tight">
@@ -814,7 +846,7 @@
 
             {{-- Pilihan Lompat Cepat Bab (1 baris gulir horizontal, aman hingga 12 bab) --}}
             @if ($totalBabCerita > 1)
-                <div class="mb-5 px-4">
+                <div data-gsap="turun" class="mb-5 px-4">
                     <div
                         x-ref="daftarTabBab"
                         class="no-scrollbar mx-auto w-max max-w-full flex items-center flex-nowrap gap-2 overflow-x-auto scroll-smooth px-1 py-0.5"
@@ -839,6 +871,7 @@
             {{-- Rel Horizontal Snap Carousel Lembar Folio Pusaka --}}
             <div
                 x-ref="relCerita"
+                data-gsap="kartu"
                 @scroll.debounce.40ms="pantauGulir()"
                 class="no-scrollbar flex items-start gap-3.5 overflow-x-auto snap-x snap-mandatory scroll-smooth px-[7%] pb-3 pt-1"
             >
@@ -925,7 +958,7 @@
 
             {{-- Panel Kontrol Navigasi & Progres Emas --}}
             @if ($totalBabCerita > 1)
-                <div class="mt-4 px-6 max-w-[404px] mx-auto flex items-center justify-between gap-4">
+                <div data-gsap="naik" class="mt-4 px-6 max-w-[404px] mx-auto flex items-center justify-between gap-4">
                     <div class="flex items-center gap-2.5 flex-1">
                         <span class="font-serif text-xs font-bold tracking-[0.18em] text-[#F6E9BC] tabular-nums"
                             x-text="String(babAktif + 1).padStart(2, '0') + ' / ' + String(totalBab).padStart(2, '0')">

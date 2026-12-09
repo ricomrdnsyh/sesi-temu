@@ -336,22 +336,23 @@
                         </p>
                     </div>
 
-                    <div class="betawi-masuk-2 space-y-1 pt-1">
-                        <span class="sr-only">Kepada Yth. {{ $namaTamu }}</span>
-                        <p class="text-[9.5px] font-medium tracking-[0.14em] text-[#F5D984]/90 leading-relaxed drop-shadow">
-                            @if ($undangan->teksKustom('sampul_sapaan') !== '')
-                                {{ $undangan->teksKustom('sampul_sapaan') }}
-                            @else
-                                Kepada Yth.<br>
-                                Bapak/Ibu/Saudara/i
-                            @endif
-                        </p>
-                        <p
-                            class="text-[1.32rem] sm:text-[1.42rem] font-normal tracking-[0.02em] text-[#FCF8EE] leading-snug pt-0.5 drop-shadow"
-                            style="font-family: 'Marcellus', Georgia, serif;"
-                        >
-                            {{ $namaTamu }}
-                        </p>
+                    <div class="betawi-masuk-2 pt-1">
+                        <div class="relative mx-auto max-w-[274px] rounded-xl border border-[#F5D984]/38 bg-[#2E0F05]/62 px-5 py-2 shadow-[0_10px_24px_-10px_rgba(32,10,3,0.75)]">
+                            <span aria-hidden="true" class="absolute top-1.5 left-1.5 w-1 h-1 rotate-45 bg-[#F5D984]/80"></span>
+                            <span aria-hidden="true" class="absolute top-1.5 right-1.5 w-1 h-1 rotate-45 bg-[#F5D984]/80"></span>
+                            <span aria-hidden="true" class="absolute bottom-1.5 left-1.5 w-1 h-1 rotate-45 bg-[#F5D984]/80"></span>
+                            <span aria-hidden="true" class="absolute bottom-1.5 right-1.5 w-1 h-1 rotate-45 bg-[#F5D984]/80"></span>
+                            <span class="sr-only">Kepada Yth. {{ $namaTamu }}</span>
+                            <p class="text-[8px] font-medium uppercase tracking-[0.26em] text-[#F5D984]/90">
+                                {{ $undangan->teksKustom('sampul_sapaan', 'Kepada Yth. Bapak/Ibu/Saudara/i') }}
+                            </p>
+                            <p
+                                class="mt-0.5 text-[1.22rem] sm:text-[1.32rem] font-normal tracking-[0.02em] text-[#FFFDF8] leading-snug drop-shadow-[0_2px_10px_rgba(44,15,5,0.75)]"
+                                style="font-family: 'Marcellus', Georgia, serif;"
+                            >
+                                {{ $namaTamu }}
+                            </p>
+                        </div>
                     </div>
 
                     <div class="betawi-masuk-3 space-y-2.5 pt-1">

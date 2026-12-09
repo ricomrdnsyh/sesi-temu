@@ -79,7 +79,7 @@
             </div>
         @else
             <img
-                src="{{ $asetEmerald['latarGerbang'] }}"
+                src="{{ $asetEmerald['latarLembah'] }}"
                 alt="Sampul Jawa Pandawa"
                 fetchpriority="high"
                 decoding="sync"
@@ -89,7 +89,7 @@
             <div
                 aria-hidden="true"
                 class="pointer-events-none absolute inset-0"
-                style="background: linear-gradient(180deg, rgba(7,26,20,0.76) 0%, rgba(12,43,34,0.62) 42%, rgba(9,32,25,0.72) 72%, rgba(5,18,14,0.92) 100%);"
+                style="background: linear-gradient(180deg, rgba(7,26,20,0.72) 0%, rgba(12,43,34,0.52) 42%, rgba(9,32,25,0.68) 72%, rgba(5,18,14,0.92) 100%);"
             ></div>
 
             <div
@@ -120,7 +120,7 @@
             <div
                 aria-hidden="true"
                 class="pointer-events-none absolute inset-0 z-[10]"
-                style="background: radial-gradient(ellipse 76% 52% at 50% 45%, rgba(6,22,17,0.52) 0%, transparent 100%);"
+                style="background: radial-gradient(ellipse 76% 52% at 50% 45%, rgba(6,22,17,0.38) 0%, transparent 100%);"
             ></div>
             <img
                 src="{{ $asetEmerald['bungaDepan'] }}"
@@ -343,19 +343,20 @@
                         </p>
                     </div>
 
-                    <div class="emerald-masuk-2 space-y-1 pt-1">
-                        <span class="sr-only">Kepada Yth. {{ $namaTamu }}</span>
-                        <p class="text-[9.5px] font-medium tracking-[0.14em] text-[#E5C987] leading-relaxed drop-shadow">
-                            @if ($undangan->teksKustom('sampul_sapaan') !== '')
-                                {{ $undangan->teksKustom('sampul_sapaan') }}
-                            @else
-                                Kepada Yth.<br>
-                                Bapak/Ibu/Saudara/i
-                            @endif
-                        </p>
-                        <p class="font-serif text-[1.32rem] sm:text-[1.42rem] font-bold text-[#FAF6EC] leading-snug pt-0.5 drop-shadow-[0_2px_12px_rgba(5,18,14,0.85)]">
-                            {{ $namaTamu }}
-                        </p>
+                    <div class="emerald-masuk-2 pt-1">
+                        <div class="relative mx-auto max-w-[274px] rounded-xl border border-[#D4B46A]/36 bg-[#04140F]/62 px-5 py-2 shadow-[0_10px_24px_-10px_rgba(2,12,9,0.75)]">
+                            <span aria-hidden="true" class="absolute top-1.5 left-1.5 w-1 h-1 rotate-45 bg-[#D4B46A]/78"></span>
+                            <span aria-hidden="true" class="absolute top-1.5 right-1.5 w-1 h-1 rotate-45 bg-[#D4B46A]/78"></span>
+                            <span aria-hidden="true" class="absolute bottom-1.5 left-1.5 w-1 h-1 rotate-45 bg-[#D4B46A]/78"></span>
+                            <span aria-hidden="true" class="absolute bottom-1.5 right-1.5 w-1 h-1 rotate-45 bg-[#D4B46A]/78"></span>
+                            <span class="sr-only">Kepada Yth. {{ $namaTamu }}</span>
+                            <p class="text-[8px] font-medium uppercase tracking-[0.26em] text-[#E5C987]/88">
+                                {{ $undangan->teksKustom('sampul_sapaan', 'Kepada Yth. Bapak/Ibu/Saudara/i') }}
+                            </p>
+                            <p class="mt-0.5 font-serif text-[1.24rem] sm:text-[1.35rem] font-semibold text-[#FFFDF7] leading-snug drop-shadow-[0_2px_10px_rgba(4,16,12,0.78)]">
+                                {{ $namaTamu }}
+                            </p>
+                        </div>
                     </div>
 
                     <div class="emerald-masuk-3 space-y-2.5 pt-1">

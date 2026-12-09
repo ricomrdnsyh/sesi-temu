@@ -389,14 +389,18 @@
     </div>
 
     {{-- Ranting anggrek putih & daun marun tajam lembut di sudut bawah kiri-kanan latar --}}
-    <img src="{{ $asetMaroon['anggrekSudut'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
-        class="pointer-events-none absolute bottom-0 left-0 w-24 sm:w-28 -scale-y-100 opacity-35 z-10">
-    <img src="{{ $asetMaroon['anggrekSudut'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
-        class="pointer-events-none absolute bottom-0 right-0 w-24 sm:w-28 -scale-x-100 -scale-y-100 opacity-35 z-10">
+    <div aria-hidden="true" data-gsap="bunga-kiri" class="pointer-events-none absolute bottom-0 left-0 w-24 sm:w-28 z-10">
+        <img src="{{ $asetMaroon['anggrekSudut'] }}" alt="" loading="lazy" decoding="async"
+            class="w-full -scale-y-100 opacity-35">
+    </div>
+    <div aria-hidden="true" data-gsap="bunga-kanan" class="pointer-events-none absolute bottom-0 right-0 w-24 sm:w-28 z-10">
+        <img src="{{ $asetMaroon['anggrekSudut'] }}" alt="" loading="lazy" decoding="async"
+            class="w-full -scale-x-100 -scale-y-100 opacity-35">
+    </div>
 
     <div class="relative z-20 max-w-[388px] mx-auto">
         {{-- Lapisan kartu tipis emas bergeser di belakang (kedalaman ala surat kehormatan keraton) --}}
-        <div aria-hidden="true"
+        <div aria-hidden="true" data-gsap-scrub="kartu-miring"
             class="pointer-events-none absolute -inset-x-1.5 top-3 -bottom-2 rounded-[2rem] border border-[#E5C57B]/35 bg-[#3A0C18]/45 -rotate-[1.1deg]">
         </div>
 
@@ -410,7 +414,7 @@
                     <div class="relative aspect-[4/3.1] w-full overflow-hidden">
                         <img src="{{ $urlFotoPenutup }}"
                             alt="{{ $undangan->nama_panggilan_pria }} &amp; {{ $undangan->nama_panggilan_wanita }}"
-                            loading="lazy" decoding="async"
+                            data-gsap-scrub="foto" loading="lazy" decoding="async"
                             class="w-full h-full object-cover object-[50%_22%]">
                         <div aria-hidden="true" class="pointer-events-none absolute inset-0"
                             style="background: linear-gradient(180deg, rgba(34,6,13,0.10) 0%, rgba(34,6,13,0) 50%, rgba(34,6,13,0.48) 100%);">
@@ -488,7 +492,7 @@
                     </div>
 
                     {{-- Filigree Vektor Prada Emas Tajam di Dasar Kartu --}}
-                    <div aria-hidden="true" class="pt-2 flex justify-center">
+                    <div data-gsap="mekar" aria-hidden="true" class="pt-2 flex justify-center">
                         <svg viewBox="0 0 180 18" fill="none" class="w-36 h-4 text-[#CFA654]">
                             <path d="M4 9 H68 M112 9 H176" stroke="currentColor" stroke-width="0.9" stroke-linecap="round" opacity="0.65" />
                             <path d="M68 9 C76 2 84 2 90 9 C96 2 104 2 112 9" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" />

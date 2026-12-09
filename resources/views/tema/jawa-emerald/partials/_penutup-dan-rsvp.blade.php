@@ -408,7 +408,7 @@
                 <div class="relative overflow-hidden rounded-t-[9.7rem] bg-[#071D17]">
                     <img src="{{ $urlFotoPenutup }}"
                         alt="{{ $undangan->nama_panggilan_pria }} &amp; {{ $undangan->nama_panggilan_wanita }}"
-                        loading="lazy" decoding="async"
+                        data-gsap-scrub="foto" loading="lazy" decoding="async"
                         class="w-full h-[22.5rem] sm:h-[24.5rem] object-cover object-top">
                     {{-- Gradasi halus meleburkan potret langsung ke badan kartu zamrud tanpa garis potong --}}
                     <div aria-hidden="true" class="pointer-events-none absolute inset-0"
@@ -472,7 +472,7 @@
         </div>
     </div>
 
-    <div data-gsap="naik" data-gsap-delay="0.08" class="pointer-events-none absolute -bottom-2 inset-x-0 w-full z-[25]">
+    <div data-gsap="bunga-mekar" data-gsap-delay="0.06" class="pointer-events-none absolute -bottom-2 inset-x-0 w-full z-[25]">
         <img src="{{ $asetEmerald['bungaDepan'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
             class="w-full opacity-98 drop-shadow-[0_-8px_18px_rgba(5,18,14,0.48)] bunga-penutup-ayun">
     </div>

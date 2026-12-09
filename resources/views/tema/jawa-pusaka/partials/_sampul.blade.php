@@ -305,19 +305,20 @@
                         </p>
                     </div>
 
-                    <div class="pusaka-masuk-2 space-y-1 pt-1">
-                        <span class="sr-only">Kepada Yth. {{ $namaTamu }}</span>
-                        <p class="text-[9.5px] font-medium tracking-[0.14em] text-[#E8D08B]/90 leading-relaxed drop-shadow">
-                            @if ($undangan->teksKustom('sampul_sapaan') !== '')
-                                {{ $undangan->teksKustom('sampul_sapaan') }}
-                            @else
-                                Kepada Yth.<br>
-                                Bapak/Ibu/Saudara/i
-                            @endif
-                        </p>
-                        <p class="font-serif text-[1.32rem] sm:text-[1.42rem] font-bold text-[#FAF8F2] leading-snug pt-0.5 drop-shadow-[0_2px_12px_rgba(0,0,0,0.85)]">
-                            {{ $namaTamu }}
-                        </p>
+                    <div class="pusaka-masuk-2 pt-1">
+                        <div class="relative mx-auto max-w-[274px] rounded-xl border border-[#D4AF37]/38 bg-[#0E0E10]/72 px-5 py-2 shadow-[0_10px_24px_-10px_rgba(0,0,0,0.8)]">
+                            <span aria-hidden="true" class="absolute top-1.5 left-1.5 w-1 h-1 rotate-45 bg-[#D4AF37]/80"></span>
+                            <span aria-hidden="true" class="absolute top-1.5 right-1.5 w-1 h-1 rotate-45 bg-[#D4AF37]/80"></span>
+                            <span aria-hidden="true" class="absolute bottom-1.5 left-1.5 w-1 h-1 rotate-45 bg-[#D4AF37]/80"></span>
+                            <span aria-hidden="true" class="absolute bottom-1.5 right-1.5 w-1 h-1 rotate-45 bg-[#D4AF37]/80"></span>
+                            <span class="sr-only">Kepada Yth. {{ $namaTamu }}</span>
+                            <p class="text-[8px] font-medium uppercase tracking-[0.26em] text-[#E8D08B]/90">
+                                {{ $undangan->teksKustom('sampul_sapaan', 'Kepada Yth. Bapak/Ibu/Saudara/i') }}
+                            </p>
+                            <p class="mt-0.5 font-serif text-[1.24rem] sm:text-[1.35rem] font-semibold text-[#FAF8F2] leading-snug drop-shadow-[0_2px_10px_rgba(0,0,0,0.82)]">
+                                {{ $namaTamu }}
+                            </p>
+                        </div>
                     </div>
 
                     <div class="pusaka-masuk-3 space-y-2.5 pt-1">

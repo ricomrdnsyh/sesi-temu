@@ -648,7 +648,7 @@
                                 type="text"
                                 name="teks[label_pria]"
                                 value="{{ $nilaiTeksEditor('label_pria') }}"
-                                placeholder="{{ $teksBawaanTema['label_pria'] ?: 'Putra dari' }}"
+                                placeholder="{{ $teksBawaanTema['label_pria'] ?: 'Putra Pertama dari' }}"
                                 class="mt-1 w-full rounded-xl border border-charcoal/15 bg-white px-3 py-2 text-sm focus:border-sage focus:outline-none"
                             >
                         </div>
@@ -658,7 +658,7 @@
                                 type="text"
                                 name="teks[label_wanita]"
                                 value="{{ $nilaiTeksEditor('label_wanita') }}"
-                                placeholder="{{ $teksBawaanTema['label_wanita'] ?: 'Putri dari' }}"
+                                placeholder="{{ $teksBawaanTema['label_wanita'] ?: 'Putri Kedua dari' }}"
                                 class="mt-1 w-full rounded-xl border border-charcoal/15 bg-white px-3 py-2 text-sm focus:border-sage focus:outline-none"
                             >
                         </div>

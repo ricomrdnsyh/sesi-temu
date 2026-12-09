@@ -71,32 +71,39 @@
 
         {{-- Blok teks pasangan presisi di dalam bingkai lengkung ukiran sogan di atas atap Joglo --}}
         <div
-            class="absolute inset-x-[17%] top-[21%] bottom-[44%] z-20 flex flex-col items-center justify-center text-center px-3 jawa-video-teks"
-            :class="({{ $pakaiVideoHeroJawa ? 'teksHeroTampil' : 'undanganTerbuka' }}) ? 'opacity-100 scale-100 translate-y-0' : 'opacity-0 scale-95 translate-y-3 pointer-events-none'"
+            class="absolute inset-x-[17%] top-[21%] bottom-[44%] z-20 flex flex-col items-center justify-center text-center px-3 adat-hero-teks"
+            style="--adat-pendar: rgba(230, 201, 135, 0.24); --adat-kilau: rgba(255, 246, 214, 0.34);"
+            :class="({{ $pakaiVideoHeroJawa ? 'undanganTerbuka && (teksHeroTampil || videoHeroGagal)' : 'undanganTerbuka' }}) ? ('adat-hero-teks-aktif' + ({{ $pakaiVideoHeroJawa ? 'videoHeroGagal' : 'true' }} ? ' adat-hero-teks-jeda' : '')) : 'adat-hero-teks-diam'"
         >
-            <div class="space-y-1.5 drop-shadow-[0_3px_14px_rgba(32,18,10,0.78)]">
-                <p class="font-serif italic font-medium text-lg sm:text-xl tracking-[0.06em] text-[#FFF8EC] leading-tight">
+            <div aria-hidden="true" class="pointer-events-none absolute -inset-x-6 -inset-y-4 rounded-[999px] adat-hero-pendar"></div>
+            <div class="relative z-10 space-y-1.5 drop-shadow-[0_3px_14px_rgba(32,18,10,0.78)]">
+                <p class="font-serif italic font-medium text-lg sm:text-xl tracking-[0.06em] text-[#FFF8EC] leading-tight adat-hero-eyebrow">
                     The Wedding of
                 </p>
 
-                <h2 class="font-serif text-[2rem] sm:text-[2.4rem] font-semibold uppercase tracking-[0.12em] leading-[1.06] text-[#F3E5AB]">
-                    <span class="block">{{ $undangan->nama_panggilan_pria }}</span>
-                    <span class="my-0.5 flex items-center justify-center gap-2.5">
-                        <span aria-hidden="true" class="h-px w-7 bg-[#D7BB83]/80"></span>
-                        <span class="font-kaligrafi normal-case text-2xl text-[#E6C987] leading-none">&amp;</span>
-                        <span aria-hidden="true" class="h-px w-7 bg-[#D7BB83]/80"></span>
+                <h2 class="relative font-serif text-[2rem] sm:text-[2.4rem] font-semibold uppercase tracking-[0.12em] leading-[1.06] text-[#F3E5AB]">
+                    <span aria-hidden="true" class="pointer-events-none absolute -inset-x-6 -inset-y-3 z-10 overflow-hidden adat-hero-kilau-wadah">
+                        <span class="block h-full w-1/2 adat-hero-kilau-sapu"></span>
                     </span>
-                    <span class="block">{{ $undangan->nama_panggilan_wanita }}</span>
+                    <span class="block adat-hero-nama-pria">{{ $undangan->nama_panggilan_pria }}</span>
+                    <span class="my-0.5 flex items-center justify-center gap-2.5">
+                        <span aria-hidden="true" class="h-px w-7 bg-[#D7BB83]/80 adat-hero-garis-kiri"></span>
+                        <span class="font-kaligrafi normal-case text-2xl text-[#E6C987] leading-none adat-hero-amp">&amp;</span>
+                        <span aria-hidden="true" class="h-px w-7 bg-[#D7BB83]/80 adat-hero-garis-kanan"></span>
+                    </span>
+                    <span class="block adat-hero-nama-wanita">{{ $undangan->nama_panggilan_wanita }}</span>
                 </h2>
 
-                <p class="text-[11px] font-semibold tracking-[0.34em] text-[#FFFAF5] pt-1.5">
-                    {{ $tanggalTitik }}
-                </p>
-                <p class="text-[10.5px] font-medium tracking-[0.16em] text-[#F3E5AB]/95">
-                    {{ $hashtagPasangan }}
-                </p>
+                <div class="space-y-1 pt-1.5 adat-hero-info">
+                    <p class="text-[11px] font-semibold tracking-[0.34em] text-[#FFFAF5]">
+                        {{ $tanggalTitik }}
+                    </p>
+                    <p class="text-[10.5px] font-medium tracking-[0.16em] text-[#F3E5AB]/95">
+                        {{ $hashtagPasangan }}
+                    </p>
+                </div>
 
-                <div aria-hidden="true" class="pt-2.5 flex flex-col items-center gap-1">
+                <div aria-hidden="true" class="pt-2.5 flex flex-col items-center gap-1 adat-hero-gulir">
                     <div class="w-4 h-7 rounded-full border-[1.5px] border-[#F3E5AB]/85 flex justify-center pt-1.5">
                         <span class="w-1 h-1.5 rounded-full bg-[#F3E5AB] animasi-gulir-roda"></span>
                     </div>

@@ -47,7 +47,7 @@
                     @if ($undangan->nama_ayah_pria || $undangan->nama_ibu_pria)
                         <p data-gsap="teks" data-gsap-delay="0.11"
                             class="text-xs text-[#52525B] leading-relaxed border-l-2 border-[#18181B]/25 pl-2.5">
-                            {{ $undangan->teksKustom('label_pria', 'Putra dari') }} {{ $undangan->nama_ayah_pria }}
+                            {{ $undangan->teksKustom('label_pria', 'Putra Pertama dari') }} {{ $undangan->nama_ayah_pria }}
                             &amp; {{ $undangan->nama_ibu_pria }}
                         </p>
                     @endif
@@ -94,7 +94,7 @@
                     @if ($undangan->nama_ayah_wanita || $undangan->nama_ibu_wanita)
                         <p data-gsap="teks" data-gsap-delay="0.11"
                             class="text-xs text-white/70 leading-relaxed border-l-2 border-white/30 pl-2.5">
-                            {{ $undangan->teksKustom('label_wanita', 'Putri dari') }}
+                            {{ $undangan->teksKustom('label_wanita', 'Putri Kedua dari') }}
                             {{ $undangan->nama_ayah_wanita }} &amp; {{ $undangan->nama_ibu_wanita }}
                         </p>
                     @endif
@@ -337,7 +337,7 @@
                             <a data-gsap="mekar" data-gsap-delay="0.16" href="{{ $acara->link_maps }}"
                                 target="_blank" rel="noopener"
                                 class="ed-btn-invert flex items-center justify-between w-full bg-[#18181B] text-white px-4 py-2.5 text-[10.5px] font-bold uppercase tracking-[0.24em] hover:bg-black transition">
-                                <span>Open Google Maps</span>
+                                <span>Buka Google Maps</span>
                                 <span class="ed-mono">&rarr;</span>
                             </a>
                         @endif

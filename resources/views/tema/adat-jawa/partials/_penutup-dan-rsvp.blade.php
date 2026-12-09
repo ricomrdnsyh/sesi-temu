@@ -404,22 +404,26 @@
             </div>
 
             {{-- Lengkungan janur halus mengapit sisi kiri & kanan medali --}}
-            <div data-gsap="kiri" data-gsap-delay="0.08"
-                class="pointer-events-none absolute -bottom-3 -left-14 w-24 sm:w-28 opacity-75 z-0">
+            <div data-gsap="bunga-kiri" data-gsap-delay="0.08"
+                class="pointer-events-none absolute -bottom-3 -left-14 w-24 sm:w-28 z-0">
                 <img src="{{ $asetJawa['janur'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
-                    class="w-full drop-shadow-[0_8px_16px_rgba(18,9,4,0.45)] jawa-ayun-halus">
+                    class="w-full opacity-75 drop-shadow-[0_8px_16px_rgba(18,9,4,0.45)] jawa-ayun-halus">
             </div>
-            <div data-gsap="kanan" data-gsap-delay="0.08"
-                class="pointer-events-none absolute -bottom-3 -right-14 w-24 sm:w-28 opacity-75 z-0">
-                <span class="block w-full -scale-x-100">
+            <div data-gsap="bunga-kanan" data-gsap-delay="0.08"
+                class="pointer-events-none absolute -bottom-3 -right-14 w-24 sm:w-28 z-0">
+                <span class="block w-full -scale-x-100 opacity-75">
                     <img src="{{ $asetJawa['janur'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
                         class="w-full drop-shadow-[0_8px_16px_rgba(18,9,4,0.45)] jawa-ayun-halus">
                 </span>
             </div>
 
             {{-- Mahkota Gunungan Wayang bertengger manis di puncak oval --}}
-            <img src="{{ $asetJawa['gunungan'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
-                class="pointer-events-none absolute -top-6 left-1/2 -translate-x-1/2 w-10 sm:w-11 z-30 drop-shadow-[0_6px_14px_rgba(14,7,3,0.75)] animasi-ayun-3d">
+            <div class="pointer-events-none absolute -top-6 inset-x-0 flex justify-center z-30">
+                <div data-gsap="turun" data-gsap-delay="0.08">
+                    <img src="{{ $asetJawa['gunungan'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
+                        class="w-10 sm:w-11 drop-shadow-[0_6px_14px_rgba(14,7,3,0.75)] animasi-ayun-3d">
+                </div>
+            </div>
 
             {{-- Cincin ganda prada emas di sekeliling oval --}}
             <span aria-hidden="true"
@@ -432,7 +436,7 @@
                     class="relative z-20 w-full h-full rounded-[50%] overflow-hidden border-2 border-[#F3E5AB]/85 bg-[#2B180F] shadow-[0_22px_44px_-12px_rgba(10,5,2,0.8)]">
                     <img src="{{ $urlFotoPenutup }}"
                         alt="{{ $undangan->nama_panggilan_pria }} &amp; {{ $undangan->nama_panggilan_wanita }}"
-                        loading="lazy" decoding="async"
+                        data-gsap-scrub="foto" loading="lazy" decoding="async"
                         class="w-full h-full object-cover object-top">
                     <div aria-hidden="true"
                         class="pointer-events-none absolute inset-0 rounded-[50%] shadow-[inset_0_0_24px_rgba(24,12,6,0.35)]">
@@ -489,7 +493,7 @@
     </div>
 
     {{-- Hamparan Bunga Sogan Menutup Bagian Bawah dengan Jarak Lega --}}
-    <div data-gsap="naik" data-gsap-delay="0.08" class="pointer-events-none absolute -bottom-2 inset-x-0 w-full z-[25]">
+    <div data-gsap="bunga-mekar" data-gsap-delay="0.06" class="pointer-events-none absolute -bottom-2 inset-x-0 w-full z-[25]">
         <img src="{{ $asetJawa['bungaDepan'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
             class="w-full opacity-95 drop-shadow-[0_-8px_18px_rgba(18,9,4,0.5)] bunga-penutup-ayun">
     </div>

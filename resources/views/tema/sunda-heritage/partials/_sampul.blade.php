@@ -8,7 +8,7 @@
     class="tirai-fade-halus tirai-gulir-atas fixed inset-0 mx-auto h-dvh w-full lg:w-[460px] xl:w-[490px] z-40 {{ $tampilBarDemo ? 'pt-28 sm:pt-20 lg:pt-14' : '' }}"
     style="height: 100dvh;" :class="undanganTerbuka ? 'tirai-terbuka pointer-events-none' : ''">
     <div
-        class="relative w-full h-full flex flex-col justify-between overflow-hidden {{ $pakaiFotoSampul ? 'bg-gradient-to-b from-[#3A1012] via-[#4C1719] to-[#22080A]' : 'bg-[#F3ECE1]' }}">
+        class="relative w-full h-full flex flex-col justify-between overflow-hidden {{ $pakaiFotoSampul ? 'bg-gradient-to-b from-[#3A1012] via-[#4C1719] to-[#22080A]' : 'bg-[#2C090B]' }}">
         @if ($pakaiFotoSampul)
             {{-- Siluet lembut Gapura Priangan & tenunan motif Mega Mendung emas di tepian kanvas marun --}}
             <img src="{{ $asetSunda['gapura'] }}" alt="" aria-hidden="true" decoding="async"
@@ -86,25 +86,67 @@
             </div>
         @else
             <img src="{{ $urlFotoLatar }}" alt="Sampul Sunda Kancana" fetchpriority="high" decoding="sync"
-                class="absolute inset-0 w-full h-full object-cover object-bottom opacity-22">
+                class="absolute inset-0 w-full h-full object-cover object-center animasi-nafas">
+
             <div aria-hidden="true" class="pointer-events-none absolute inset-0"
-                style="background: linear-gradient(180deg, rgba(243,236,225,0.86) 0%, rgba(250,244,232,0.78) 48%, rgba(243,236,225,0.62) 100%);">
+                style="background: linear-gradient(180deg, rgba(42,11,13,0.68) 0%, rgba(62,20,22,0.44) 42%, rgba(44,13,15,0.60) 72%, rgba(24,6,7,0.92) 100%);">
+            </div>
+
+            {{-- Tenunan Mega Mendung emas halus di bagian langit atas sampul --}}
+            <div aria-hidden="true" class="pointer-events-none absolute inset-x-0 top-0 h-[48%] z-[6] opacity-[0.24]"
+                style="background-image: url(&quot;data:image/svg+xml,{{ $polaMegaMendungSunda }}&quot;); background-size: 112px 60px; background-repeat: repeat; -webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.5) 56%, transparent 100%); mask-image: linear-gradient(180deg, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.5) 56%, transparent 100%);">
             </div>
 
             <div aria-hidden="true"
-                class="pointer-events-none absolute inset-x-3.5 top-5 bottom-4 rounded-t-[13rem] rounded-b-[2rem] border-[2px] border-[#C59B43]/85 bg-[#FAF4E8]/90 shadow-[0_24px_60px_-20px_rgba(74,23,23,0.28)] overflow-hidden z-[8]">
-                <img src="{{ $urlFotoLatar }}" alt=""
-                    class="absolute inset-0 w-full h-full object-cover object-bottom opacity-24">
-                <div class="absolute inset-0"
-                    style="background: linear-gradient(180deg, #FAF4E8 0%, rgba(250,244,232,0.94) 48%, rgba(250,244,232,0.68) 76%, rgba(250,244,232,0.22) 100%);">
+                class="pointer-events-none absolute inset-3 sm:inset-3.5 rounded-t-[10rem] rounded-b-[1.5rem] border border-[#E7C87D]/48 z-[10]">
+                <div class="absolute inset-[5px] rounded-t-[9.6rem] rounded-b-[1.2rem] border border-[#E7C87D]/20">
                 </div>
-                <div class="absolute inset-2 rounded-t-[12.4rem] rounded-b-[1.6rem] border border-[#C59B43]/35"></div>
+                <span
+                    class="absolute -top-[3.5px] left-1/2 -translate-x-1/2 w-2 h-2 rotate-45 bg-[#3A1012] border border-[#F3E5AB]"></span>
+
+                {{-- Mahkota Ukiran Lengkung Kancana di puncak kubah sampul --}}
+                <svg viewBox="0 0 160 28" fill="none"
+                    class="absolute top-3 left-1/2 -translate-x-1/2 w-36 sm:w-40 text-[#E7C87D]/82">
+                    <path d="M12 24 C34 22 52 12 80 5 C108 12 126 22 148 24" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" />
+                    <path d="M32 25 C50 22 62 15 80 11 C98 15 110 22 128 25" stroke="#F3E5AB" stroke-width="0.75" stroke-opacity="0.65" stroke-linecap="round" />
+                    <polygon points="80,1 84.5,5.5 80,10 75.5,5.5" fill="#F3E5AB" />
+                    <circle cx="12" cy="24" r="1.6" fill="currentColor" />
+                    <circle cx="148" cy="24" r="1.6" fill="currentColor" />
+                </svg>
             </div>
 
-            <img src="{{ $asetSunda['bungaDepan'] }}" alt="" aria-hidden="true"
-                class="pointer-events-none absolute -top-4 inset-x-0 w-full rotate-180 opacity-92 drop-shadow-[0_6px_14px_rgba(59,20,20,0.25)] z-[14]">
-            <img src="{{ $asetSunda['bungaDepan'] }}" alt="" aria-hidden="true"
-                class="pointer-events-none absolute -bottom-1 inset-x-0 w-full opacity-96 drop-shadow-[0_-8px_18px_rgba(59,20,20,0.3)] z-[14]">
+            {{-- Ronce Melati Priangan menjuntai di sudut kiri & kanan atas --}}
+            <svg aria-hidden="true" viewBox="0 0 64 176"
+                class="pointer-events-none absolute top-4 left-4 sm:left-5 w-9 sm:w-10 opacity-90 z-[13] sunda-sampul-melati-kiri drop-shadow-[0_4px_10px_rgba(24,6,6,0.6)]"
+                fill="none">
+                <path d="M18 0 C16 44 22 92 17 148" stroke="#E7C87D" stroke-width="1" stroke-opacity="0.85" />
+                <path d="M36 0 C38 30 33 64 36 104" stroke="#E7C87D" stroke-width="0.85" stroke-opacity="0.65" />
+                <g fill="#FFFDF8" stroke="#C59B43" stroke-width="0.55">
+                    <circle cx="18" cy="18" r="3.6" /><circle cx="17" cy="36" r="3.3" /><circle cx="19" cy="54" r="3.7" /><circle cx="18" cy="72" r="3.3" /><circle cx="19" cy="90" r="3.6" /><circle cx="18" cy="108" r="3.2" /><circle cx="17" cy="126" r="3.4" />
+                    <circle cx="36" cy="22" r="3" /><circle cx="35" cy="40" r="2.8" /><circle cx="36" cy="58" r="3" /><circle cx="35" cy="76" r="2.8" />
+                </g>
+                <path d="M13 142 L17 162 L21 142 Z" fill="#E7C87D" />
+                <path d="M33 98 L36 113 L39 98 Z" fill="#E7C87D" fill-opacity="0.85" />
+            </svg>
+            <svg aria-hidden="true" viewBox="0 0 64 176"
+                class="pointer-events-none absolute top-4 right-4 sm:right-5 w-9 sm:w-10 opacity-90 z-[13] sunda-sampul-melati-kanan drop-shadow-[0_4px_10px_rgba(24,6,6,0.6)]"
+                fill="none">
+                <path d="M18 0 C16 44 22 92 17 148" stroke="#E7C87D" stroke-width="1" stroke-opacity="0.85" />
+                <path d="M36 0 C38 30 33 64 36 104" stroke="#E7C87D" stroke-width="0.85" stroke-opacity="0.65" />
+                <g fill="#FFFDF8" stroke="#C59B43" stroke-width="0.55">
+                    <circle cx="18" cy="18" r="3.6" /><circle cx="17" cy="36" r="3.3" /><circle cx="19" cy="54" r="3.7" /><circle cx="18" cy="72" r="3.3" /><circle cx="19" cy="90" r="3.6" /><circle cx="18" cy="108" r="3.2" /><circle cx="17" cy="126" r="3.4" />
+                    <circle cx="36" cy="22" r="3" /><circle cx="35" cy="40" r="2.8" /><circle cx="36" cy="58" r="3" /><circle cx="35" cy="76" r="2.8" />
+                </g>
+                <path d="M13 142 L17 162 L21 142 Z" fill="#E7C87D" />
+                <path d="M33 98 L36 113 L39 98 Z" fill="#E7C87D" fill-opacity="0.85" />
+            </svg>
+
+            <div aria-hidden="true" class="pointer-events-none absolute inset-0 z-[10]"
+                style="background: radial-gradient(ellipse 74% 48% at 50% 44%, rgba(30,7,8,0.36) 0%, transparent 100%);">
+            </div>
+
+            <img src="{{ $asetSunda['bungaDepan'] }}" alt="" aria-hidden="true" decoding="async"
+                class="pointer-events-none absolute -bottom-2 inset-x-0 w-full opacity-90 drop-shadow-[0_-8px_18px_rgba(24,6,6,0.55)] z-[13]">
         @endif
 
         @include('komponen-undangan.lapisan-motion', [
@@ -188,11 +230,16 @@
             {{-- Blok Plakat Tamu & Tombol Kancana Emas --}}
             <div class="relative z-20 shrink-0 px-7 pt-2 pb-6 sm:pb-7 text-center text-[#FAF4E8]">
                 <div class="sunda-sampul-masuk-3 space-y-2.5">
-                    <div class="relative mx-auto max-w-[274px] rounded-xl border border-[#E7C87D]/36 bg-[#240809]/62 px-5 py-2 shadow-[0_10px_24px_-10px_rgba(20,5,5,0.75)]">
-                        <span aria-hidden="true" class="absolute top-1.5 left-1.5 w-1 h-1 rotate-45 bg-[#E7C87D]/78"></span>
-                        <span aria-hidden="true" class="absolute top-1.5 right-1.5 w-1 h-1 rotate-45 bg-[#E7C87D]/78"></span>
-                        <span aria-hidden="true" class="absolute bottom-1.5 left-1.5 w-1 h-1 rotate-45 bg-[#E7C87D]/78"></span>
-                        <span aria-hidden="true" class="absolute bottom-1.5 right-1.5 w-1 h-1 rotate-45 bg-[#E7C87D]/78"></span>
+                    <div
+                        class="relative mx-auto max-w-[274px] rounded-xl border border-[#E7C87D]/36 bg-[#240809]/62 px-5 py-2 shadow-[0_10px_24px_-10px_rgba(20,5,5,0.75)]">
+                        <span aria-hidden="true"
+                            class="absolute top-1.5 left-1.5 w-1 h-1 rotate-45 bg-[#E7C87D]/78"></span>
+                        <span aria-hidden="true"
+                            class="absolute top-1.5 right-1.5 w-1 h-1 rotate-45 bg-[#E7C87D]/78"></span>
+                        <span aria-hidden="true"
+                            class="absolute bottom-1.5 left-1.5 w-1 h-1 rotate-45 bg-[#E7C87D]/78"></span>
+                        <span aria-hidden="true"
+                            class="absolute bottom-1.5 right-1.5 w-1 h-1 rotate-45 bg-[#E7C87D]/78"></span>
                         <span class="sr-only">Kepada Yth. {{ $namaTamu }}</span>
                         <p class="text-[8px] font-medium uppercase tracking-[0.26em] text-[#E7C87D]/88">
                             {{ $undangan->teksKustom('sampul_sapaan', 'Kepada Yth. Bapak/Ibu/Saudara/i') }}
@@ -226,49 +273,59 @@
             </div>
         @else
             <div
-                class="relative z-20 flex-1 flex flex-col items-center justify-center px-9 pt-20 pb-28 text-center text-[#4A2020]">
+                class="relative z-20 flex-1 flex flex-col items-center justify-center px-8 pt-12 pb-24 text-center text-[#FAF4E8]">
                 <div class="w-full max-w-[300px] space-y-5">
-                    <div class="sunda-sampul-masuk-1 space-y-2">
-                        <img src="{{ $asetSunda['siger'] }}" alt=""
-                            class="w-12 sm:w-13 mx-auto opacity-95 drop-shadow-[0_4px_10px_rgba(90,30,30,0.2)] animasi-ayun-3d">
-                        <p class="text-[9.5px] font-semibold uppercase tracking-[0.34em] text-[#8E6620]">
+                    <div class="sunda-sampul-masuk-1 space-y-1.5">
+                        <img src="{{ $asetSunda['siger'] }}" alt="" aria-hidden="true" decoding="async"
+                            class="w-12 sm:w-13 mx-auto opacity-95 drop-shadow-[0_4px_14px_rgba(20,5,5,0.85)] animasi-ayun-3d">
+                        <p
+                            class="pt-1 font-serif italic font-medium text-[1.2rem] sm:text-[1.35rem] tracking-[0.06em] leading-none text-[#F3E5AB] drop-shadow-[0_2px_10px_rgba(20,5,5,0.8)]">
                             {{ $undangan->teksKustom('sampul_judul', 'The Wedding Of') }}
                         </p>
                         <h1
-                            class="font-serif text-[2.35rem] sm:text-[2.65rem] font-semibold uppercase tracking-[0.1em] leading-[1.08] text-[#5A1E1E] pt-0.5">
+                            class="font-serif text-[2.35rem] sm:text-[2.65rem] font-semibold tracking-[0.04em] leading-[1.06] text-[#FAF4E8] drop-shadow-[0_4px_16px_rgba(20,5,5,0.85)] pt-0.5">
                             <span class="block">{{ $undangan->nama_panggilan_pria }}</span>
-                            <span
-                                class="block font-kaligrafi normal-case font-normal text-3xl text-[#B58931] my-0.5">&amp;</span>
+                            <span class="block font-kaligrafi font-normal text-2xl text-[#E7C87D] my-0.5">&amp;</span>
                             <span class="block">{{ $undangan->nama_panggilan_wanita }}</span>
                         </h1>
-                        <p class="text-[10.5px] font-medium uppercase tracking-[0.22em] text-[#5A1E1E]/75 pt-1">
+                        <div aria-hidden="true"
+                            class="mx-auto my-2 h-px w-12 bg-gradient-to-r from-transparent via-[#F3E5AB]/75 to-transparent">
+                        </div>
+                        <p class="text-[10px] font-medium uppercase tracking-[0.26em] text-[#FAF4E8]/92 drop-shadow">
                             {{ $tanggalLengkap }}
                         </p>
                     </div>
 
-                    <div class="sunda-sampul-masuk-2 space-y-1.5 pt-2">
-                        <span class="sr-only">Kepada Yth. {{ $namaTamu }}</span>
-                        <p class="text-[10px] font-medium tracking-[0.12em] text-[#6E3434]/85 leading-relaxed">
-                            @if ($undangan->teksKustom('sampul_sapaan') !== '')
-                                {{ $undangan->teksKustom('sampul_sapaan') }}
-                            @else
-                                Kepada Yth.<br>
-                                Bapak/Ibu/Saudara/i
-                            @endif
-                        </p>
-                        <p class="font-serif text-xl sm:text-[1.4rem] font-bold text-[#4A1818] leading-snug pt-0.5">
-                            {{ $namaTamu }}
-                        </p>
+                    <div class="sunda-sampul-masuk-2 pt-1">
+                        <div
+                            class="relative mx-auto max-w-[274px] rounded-xl border border-[#E7C87D]/36 bg-[#240809]/62 px-5 py-2 shadow-[0_10px_24px_-10px_rgba(20,5,5,0.75)]">
+                            <span aria-hidden="true"
+                                class="absolute top-1.5 left-1.5 w-1 h-1 rotate-45 bg-[#E7C87D]/78"></span>
+                            <span aria-hidden="true"
+                                class="absolute top-1.5 right-1.5 w-1 h-1 rotate-45 bg-[#E7C87D]/78"></span>
+                            <span aria-hidden="true"
+                                class="absolute bottom-1.5 left-1.5 w-1 h-1 rotate-45 bg-[#E7C87D]/78"></span>
+                            <span aria-hidden="true"
+                                class="absolute bottom-1.5 right-1.5 w-1 h-1 rotate-45 bg-[#E7C87D]/78"></span>
+                            <span class="sr-only">Kepada Yth. {{ $namaTamu }}</span>
+                            <p class="text-[8px] font-medium uppercase tracking-[0.26em] text-[#E7C87D]/88">
+                                {{ $undangan->teksKustom('sampul_sapaan', 'Kepada Yth. Bapak/Ibu/Saudara/i') }}
+                            </p>
+                            <p class="mt-0.5 text-[1.22rem] sm:text-[1.32rem] font-normal tracking-[0.02em] text-[#FFFDF8] leading-snug drop-shadow-[0_2px_10px_rgba(24,6,6,0.75)]"
+                                style="font-family: 'Marcellus', Georgia, serif;">
+                                {{ $namaTamu }}
+                            </p>
+                        </div>
                     </div>
 
-                    <div class="sunda-sampul-masuk-3 pt-1.5 space-y-2.5">
+                    <div class="sunda-sampul-masuk-3 pt-1 space-y-2.5">
                         <div>
                             <button type="button" @pointerenter.once="panaskanVideoHero && panaskanVideoHero()"
                                 @touchstart.once.passive="panaskanVideoHero && panaskanVideoHero()"
                                 @click="bukaUndangan()"
-                                class="sunda-tombol-marun sunda-tombol-kilau relative overflow-hidden inline-flex items-center justify-center gap-2 rounded-full px-8 py-2.5 text-[11px] sm:text-xs font-bold uppercase tracking-[0.2em] shadow-[0_12px_26px_-8px_rgba(90,30,30,0.55)] active:scale-[0.98] transition cursor-pointer">
-                                <svg class="w-3.5 h-3.5 text-[#F3E5AB]" viewBox="0 0 24 24" fill="none"
-                                    stroke="currentColor" stroke-width="1.9" stroke-linecap="round"
+                                class="sunda-tombol-kilau relative overflow-hidden inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#BE9239] via-[#F2DC9B] to-[#C69A42] border border-[#FFF7D8]/75 px-8 py-2.5 text-[10.5px] sm:text-[11px] font-bold uppercase tracking-[0.22em] text-[#381112] shadow-[0_14px_30px_-8px_rgba(0,0,0,0.75)] hover:brightness-105 active:scale-[0.98] transition cursor-pointer">
+                                <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2" stroke-linecap="round"
                                     stroke-linejoin="round" aria-hidden="true">
                                     <rect width="20" height="16" x="2" y="4" rx="2" />
                                     <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
@@ -277,7 +334,8 @@
                             </button>
                         </div>
 
-                        <p class="text-[9.5px] italic text-[#4A2020]/68 max-w-[230px] mx-auto leading-relaxed">
+                        <p
+                            class="text-[8.5px] italic text-[#FAF4E8]/74 tracking-wide max-w-[235px] mx-auto leading-snug drop-shadow-[0_1px_6px_rgba(24,6,6,0.85)]">
                             {{ $undangan->teksKustom('sampul_catatan', 'Mohon maaf apabila ada kesalahan penulisan nama/gelar') }}
                         </p>
                     </div>

@@ -388,7 +388,7 @@
     </div>
 
     <div class="relative z-20 max-w-[388px] mx-auto">
-        <div aria-hidden="true"
+        <div aria-hidden="true" data-gsap-scrub="kartu-miring"
             class="pointer-events-none absolute -inset-x-1.5 top-3 -bottom-2 rounded-[2rem] border border-[#D4AF37]/38 bg-[#1E1E24]/55 -rotate-[1.1deg]">
         </div>
 
@@ -400,7 +400,7 @@
                     <div class="relative aspect-[4/3.1] w-full overflow-hidden">
                         <img src="{{ $urlFotoPenutup }}"
                             alt="{{ $undangan->nama_panggilan_pria }} &amp; {{ $undangan->nama_panggilan_wanita }}"
-                            loading="lazy" decoding="async"
+                            data-gsap-scrub="foto" loading="lazy" decoding="async"
                             class="w-full h-full object-cover object-[50%_22%]">
                         <div aria-hidden="true" class="pointer-events-none absolute inset-0"
                             style="background: linear-gradient(180deg, rgba(17,17,19,0.10) 0%, rgba(17,17,19,0) 50%, rgba(17,17,19,0.48) 100%);">
@@ -473,7 +473,7 @@
                         </div>
                     </div>
 
-                    <div aria-hidden="true" class="pt-2 flex justify-center">
+                    <div data-gsap="mekar" aria-hidden="true" class="pt-2 flex justify-center">
                         <svg viewBox="0 0 180 18" fill="none" class="w-36 h-4 text-[#C9A23F]">
                             <path d="M4 9 H68 M112 9 H176" stroke="currentColor" stroke-width="0.9" stroke-linecap="round" opacity="0.65" />
                             <path d="M68 9 C76 2 84 2 90 9 C96 2 104 2 112 9" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" />
@@ -494,8 +494,10 @@
     </div>
 
     {{-- Rangkaian Bunga Monokrom & Kupu-Kupu Emas di Lapisan Depan Penutup --}}
-    <img src="{{ $asetPusaka['bungaBawah'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
-        class="pointer-events-none absolute -bottom-1 inset-x-0 w-full z-30 opacity-95 drop-shadow-[0_-10px_22px_rgba(0,0,0,0.62)]">
+    <div data-gsap="bunga-mekar" data-gsap-delay="0.06" class="pointer-events-none absolute -bottom-1 inset-x-0 w-full z-30">
+        <img src="{{ $asetPusaka['bungaBawah'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
+            class="w-full opacity-95 drop-shadow-[0_-10px_22px_rgba(0,0,0,0.62)] bunga-penutup-ayun">
+    </div>
 </section>
 
 @include('komponen-undangan.footer-tema', [

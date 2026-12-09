@@ -65,7 +65,7 @@
                     {{ $undangan->nama_lengkap_pria }}</p>
                 @if ($undangan->nama_ayah_pria || $undangan->nama_ibu_pria)
                     <p data-gsap="teks" data-gsap-delay="0.09" class="text-xs text-[#1F3431]/75 leading-relaxed">
-                        {{ $undangan->teksKustom('label_pria', 'Putra dari') }} {{ $undangan->nama_ayah_pria }} &amp;
+                        {{ $undangan->teksKustom('label_pria', 'Putra Pertama dari') }} {{ $undangan->nama_ayah_pria }} &amp;
                         {{ $undangan->nama_ibu_pria }}
                     </p>
                 @endif
@@ -143,7 +143,7 @@
                     {{ $undangan->nama_lengkap_wanita }}</p>
                 @if ($undangan->nama_ayah_wanita || $undangan->nama_ibu_wanita)
                     <p data-gsap="teks" data-gsap-delay="0.09" class="text-xs text-[#1F3431]/75 leading-relaxed">
-                        {{ $undangan->teksKustom('label_wanita', 'Putri dari') }} {{ $undangan->nama_ayah_wanita }}
+                        {{ $undangan->teksKustom('label_wanita', 'Putri Kedua dari') }} {{ $undangan->nama_ayah_wanita }}
                         &amp; {{ $undangan->nama_ibu_wanita }}
                     </p>
                 @endif

@@ -382,10 +382,14 @@
         style="background-image: url('{{ $asetBetawi['batikPucuk'] }}'); background-size: 300px auto; background-repeat: repeat; -webkit-mask-image: linear-gradient(180deg, transparent 18%, rgba(0,0,0,0.95) 52%, rgba(0,0,0,0.95) 100%); mask-image: linear-gradient(180deg, transparent 18%, rgba(0,0,0,0.95) 52%, rgba(0,0,0,0.95) 100%);">
     </div>
 
-    <img src="{{ $asetBetawi['ornamenSudut'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
-        class="pointer-events-none absolute bottom-3 left-3 w-24 opacity-50 z-10 -scale-y-100">
-    <img src="{{ $asetBetawi['ornamenSudut'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
-        class="pointer-events-none absolute bottom-3 right-3 w-24 opacity-50 z-10 -scale-x-100 -scale-y-100">
+    <div aria-hidden="true" data-gsap="bunga-kiri" class="pointer-events-none absolute bottom-3 left-3 w-24 z-10">
+        <img src="{{ $asetBetawi['ornamenSudut'] }}" alt="" loading="lazy" decoding="async"
+            class="w-full opacity-50 -scale-y-100">
+    </div>
+    <div aria-hidden="true" data-gsap="bunga-kanan" class="pointer-events-none absolute bottom-3 right-3 w-24 z-10">
+        <img src="{{ $asetBetawi['ornamenSudut'] }}" alt="" loading="lazy" decoding="async"
+            class="w-full opacity-50 -scale-x-100 -scale-y-100">
+    </div>
 
     <div class="relative z-20 max-w-sm mx-auto text-center">
         {{-- Mahkota Kembang Kelapa Betawi di atas bingkai berundak --}}
@@ -400,7 +404,7 @@
                 @if (!$tanpaFoto && !empty($urlFotoPenutup))
                     <img src="{{ $urlFotoPenutup }}"
                         alt="{{ $undangan->nama_panggilan_pria }} &amp; {{ $undangan->nama_panggilan_wanita }}"
-                        loading="lazy" decoding="async"
+                        data-gsap-scrub="foto" loading="lazy" decoding="async"
                         class="w-full h-full object-cover object-[50%_18%]">
                 @else
                     <div class="w-full h-full flex flex-col items-center justify-center gap-1.5 bg-gradient-to-b from-[#9E441A] via-[#762D12] to-[#4A1B09] text-[#F5D984]">

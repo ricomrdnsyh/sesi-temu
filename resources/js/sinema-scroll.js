@@ -646,42 +646,68 @@ export function buatPengendaliSinemaScroll() {
         switch (jenis) {
             case 'turun':
                 return {
-                    durasiMasuk: 0.72,
+                    durasiMasuk: 0.76,
                     easeMasuk: 'power3.out',
-                    masukBawah: { opacity: 0, y: -26, x: 0, scale: 0.94, rotate: 0 },
-                    masukAtas: { opacity: 0, y: -28, x: 0, scale: 0.94, rotate: 0 },
+                    masukBawah: { opacity: 0, y: -28, x: 0, scale: 0.93, rotate: 0 },
+                    masukAtas: { opacity: 0, y: -28, x: 0, scale: 0.93, rotate: 0 },
                 };
             case 'kiri':
                 return {
-                    durasiMasuk: 0.76,
+                    durasiMasuk: 0.8,
                     easeMasuk: 'power3.out',
-                    masukBawah: { opacity: 0, x: -38, y: 10, scale: 0.98, rotate: 0 },
-                    masukAtas: { opacity: 0, x: -38, y: -10, scale: 0.98, rotate: 0 },
+                    masukBawah: { opacity: 0, x: -44, y: 12, scale: 0.95, rotate: 0 },
+                    masukAtas: { opacity: 0, x: -44, y: -12, scale: 0.95, rotate: 0 },
                 };
             case 'kanan':
                 return {
-                    durasiMasuk: 0.76,
+                    durasiMasuk: 0.8,
                     easeMasuk: 'power3.out',
-                    masukBawah: { opacity: 0, x: 38, y: 10, scale: 0.98, rotate: 0 },
-                    masukAtas: { opacity: 0, x: 38, y: -10, scale: 0.98, rotate: 0 },
+                    masukBawah: { opacity: 0, x: 44, y: 12, scale: 0.95, rotate: 0 },
+                    masukAtas: { opacity: 0, x: 44, y: -12, scale: 0.95, rotate: 0 },
                 };
             case 'mekar':
                 return {
-                    durasiMasuk: 0.74,
-                    easeMasuk: 'back.out(1.32)',
-                    masukBawah: { opacity: 0, y: 18, x: 0, scale: 0.84, rotate: 0 },
-                    masukAtas: { opacity: 0, y: -18, x: 0, scale: 0.84, rotate: 0 },
+                    durasiMasuk: 0.78,
+                    easeMasuk: 'back.out(1.42)',
+                    masukBawah: { opacity: 0, y: 22, x: 0, scale: 0.8, rotate: 0 },
+                    masukAtas: { opacity: 0, y: -20, x: 0, scale: 0.82, rotate: 0 },
                 };
             case 'potret':
                 return {
-                    durasiMasuk: 0.88,
+                    durasiMasuk: 0.92,
                     easeMasuk: 'power3.out',
-                    masukBawah: { opacity: 0, y: 28, x: 0, scale: 0.91, rotate: 0 },
-                    masukAtas: { opacity: 0, y: -26, x: 0, scale: 0.91, rotate: 0 },
+                    masukBawah: { opacity: 0, y: 34, x: 0, scale: 0.88, rotate: 0 },
+                    masukAtas: { opacity: 0, y: -30, x: 0, scale: 0.9, rotate: 0 },
+                };
+            case 'kartu':
+                return {
+                    durasiMasuk: 0.84,
+                    easeMasuk: 'power3.out',
+                    start: 'top bottom-=16',
+                    masukBawah: { opacity: 0, y: 36, x: 0, scale: 0.94, rotate: 0 },
+                    masukAtas: { opacity: 0, y: -30, x: 0, scale: 0.95, rotate: 0 },
+                };
+            case 'jendela-kiri':
+                return {
+                    durasiMasuk: 1.05,
+                    easeMasuk: 'power3.out',
+                    start: 'top 90%',
+                    masukBawah: { opacity: 0, x: 8, y: 0, scale: 0.96, rotateY: 4, transformOrigin: 'right center' },
+                    masukAtas: { opacity: 0, x: 8, y: 0, scale: 0.96, rotateY: 4, transformOrigin: 'right center' },
+                    aktif: { opacity: 1, x: 0, y: 0, scale: 1, rotateY: 38, transformOrigin: 'right center' },
+                };
+            case 'jendela-kanan':
+                return {
+                    durasiMasuk: 1.05,
+                    easeMasuk: 'power3.out',
+                    start: 'top 90%',
+                    masukBawah: { opacity: 0, x: -8, y: 0, scale: 0.96, rotateY: -4, transformOrigin: 'left center' },
+                    masukAtas: { opacity: 0, x: -8, y: 0, scale: 0.96, rotateY: -4, transformOrigin: 'left center' },
+                    aktif: { opacity: 1, x: 0, y: 0, scale: 1, rotateY: -38, transformOrigin: 'left center' },
                 };
             case 'garis':
                 return {
-                    durasiMasuk: 0.82,
+                    durasiMasuk: 0.88,
                     easeMasuk: 'power3.out',
                     masukBawah: { opacity: 0, scaleX: 0, transformOrigin: 'center center' },
                     masukAtas: { opacity: 0, scaleX: 0, transformOrigin: 'center center' },
@@ -689,47 +715,112 @@ export function buatPengendaliSinemaScroll() {
                 };
             case 'teks':
                 return {
-                    durasiMasuk: 0.66,
+                    durasiMasuk: 0.7,
                     easeMasuk: 'power3.out',
-                    masukBawah: { opacity: 0, y: 20, x: 0, scale: 1, rotate: 0 },
-                    masukAtas: { opacity: 0, y: -20, x: 0, scale: 1, rotate: 0 },
+                    masukBawah: { opacity: 0, y: 22, x: 0, scale: 0.985, rotate: 0 },
+                    masukAtas: { opacity: 0, y: -22, x: 0, scale: 0.985, rotate: 0 },
                 };
             case 'bunga-mekar':
                 return {
-                    durasiMasuk: 1.32,
-                    easeMasuk: 'back.out(1.2)',
-                    start: 'top 93%',
-                    masukBawah: { opacity: 0, x: 0, y: 86, scale: 0.74, rotate: 0, transformOrigin: 'bottom center' },
-                    masukAtas: { opacity: 0, x: 0, y: 40, scale: 0.86, rotate: 0, transformOrigin: 'bottom center' },
+                    durasiMasuk: 1.15,
+                    easeMasuk: 'power3.out',
+                    start: 'top bottom-=4',
+                    masukBawah: { opacity: 0, x: 0, y: 48, scale: 0.84, rotate: 0, transformOrigin: 'bottom center' },
+                    masukAtas: { opacity: 0, x: 0, y: 24, scale: 0.9, rotate: 0, transformOrigin: 'bottom center' },
                     aktif: { opacity: 1, x: 0, y: 0, scale: 1, rotate: 0, transformOrigin: 'bottom center' },
                 };
             case 'bunga-kiri':
                 return {
-                    durasiMasuk: 1.24,
-                    easeMasuk: 'back.out(1.24)',
-                    start: 'top 93%',
-                    masukBawah: { opacity: 0, x: -76, y: 52, scale: 0.72, rotate: -14, transformOrigin: 'bottom left' },
-                    masukAtas: { opacity: 0, x: -42, y: 24, scale: 0.84, rotate: -7, transformOrigin: 'bottom left' },
+                    durasiMasuk: 1.05,
+                    easeMasuk: 'power3.out',
+                    start: 'top bottom-=4',
+                    masukBawah: { opacity: 0, x: -36, y: 24, scale: 0.84, rotate: -7, transformOrigin: 'bottom left' },
+                    masukAtas: { opacity: 0, x: -24, y: 12, scale: 0.9, rotate: -4, transformOrigin: 'bottom left' },
                     aktif: { opacity: 1, x: 0, y: 0, scale: 1, rotate: 0, transformOrigin: 'bottom left' },
                 };
             case 'bunga-kanan':
                 return {
-                    durasiMasuk: 1.24,
-                    easeMasuk: 'back.out(1.24)',
-                    start: 'top 93%',
-                    masukBawah: { opacity: 0, x: 76, y: 52, scale: 0.72, rotate: 14, transformOrigin: 'bottom right' },
-                    masukAtas: { opacity: 0, x: 42, y: 24, scale: 0.84, rotate: 7, transformOrigin: 'bottom right' },
+                    durasiMasuk: 1.05,
+                    easeMasuk: 'power3.out',
+                    start: 'top bottom-=4',
+                    masukBawah: { opacity: 0, x: 36, y: 24, scale: 0.84, rotate: 7, transformOrigin: 'bottom right' },
+                    masukAtas: { opacity: 0, x: 24, y: 12, scale: 0.9, rotate: 4, transformOrigin: 'bottom right' },
                     aktif: { opacity: 1, x: 0, y: 0, scale: 1, rotate: 0, transformOrigin: 'bottom right' },
+                };
+            case 'bunga-sudut-kiri':
+                return {
+                    durasiMasuk: 0.95,
+                    easeMasuk: 'power3.out',
+                    start: 'top bottom-=4',
+                    masukBawah: { opacity: 0, x: -16, y: -12, scale: 0.86, rotate: 5, transformOrigin: 'top left' },
+                    masukAtas: { opacity: 0, x: -12, y: -10, scale: 0.9, rotate: 3, transformOrigin: 'top left' },
+                    aktif: { opacity: 1, x: 0, y: 0, scale: 1, rotate: 0, transformOrigin: 'top left' },
+                };
+            case 'bunga-sudut-kanan':
+                return {
+                    durasiMasuk: 0.95,
+                    easeMasuk: 'power3.out',
+                    start: 'top bottom-=4',
+                    masukBawah: { opacity: 0, x: 16, y: -12, scale: 0.86, rotate: -5, transformOrigin: 'top right' },
+                    masukAtas: { opacity: 0, x: 12, y: -10, scale: 0.9, rotate: -3, transformOrigin: 'top right' },
+                    aktif: { opacity: 1, x: 0, y: 0, scale: 1, rotate: 0, transformOrigin: 'top right' },
                 };
             case 'naik':
             default:
                 return {
-                    durasiMasuk: 0.74,
+                    durasiMasuk: 0.78,
                     easeMasuk: 'power3.out',
-                    masukBawah: { opacity: 0, y: 30, x: 0, scale: 0.97, rotate: 0 },
-                    masukAtas: { opacity: 0, y: -28, x: 0, scale: 0.97, rotate: 0 },
+                    masukBawah: { opacity: 0, y: 32, x: 0, scale: 0.96, rotate: 0 },
+                    masukAtas: { opacity: 0, y: -28, x: 0, scale: 0.96, rotate: 0 },
                 };
         }
+    }
+
+    function inisialisasiScrubAdat(panggung, statis = false) {
+        const semuaScrub = Array.from(panggung.querySelectorAll('[data-gsap-scrub]'));
+        if (!semuaScrub.length) {
+            return;
+        }
+
+        semuaScrub.forEach((el) => {
+            if (statis) {
+                gsap.set(el, { clearProps: 'transform' });
+                return;
+            }
+            if (el.dataset.scrubBound === '1') {
+                return;
+            }
+            el.dataset.scrubBound = '1';
+
+            const tipe = (el.dataset.gsapScrub || '').trim();
+            const pemicu = el.closest('[data-gsap="potret"], article, section') || el.parentElement || el;
+
+            let dari = { y: -10 };
+            let ke = { y: 10 };
+            if (tipe === 'foto') {
+                dari = { yPercent: -4.5, scale: 1.07 };
+                ke = { yPercent: 4.5, scale: 1.07 };
+            } else if (tipe === 'kartu-miring') {
+                dari = { rotate: -2.4, y: 10 };
+                ke = { rotate: 0.6, y: -6 };
+            }
+
+            const tweenScrub = gsap.fromTo(el, dari, {
+                ...ke,
+                ease: 'none',
+                scrollTrigger: {
+                    trigger: pemicu,
+                    start: 'top bottom',
+                    end: 'bottom top',
+                    scrub: 0.55,
+                    invalidateOnRefresh: true,
+                },
+            });
+
+            if (tweenScrub.scrollTrigger) {
+                daftarTrigger.push(tweenScrub.scrollTrigger);
+            }
+        });
     }
 
     function inisialisasi() {
@@ -749,12 +840,17 @@ export function buatPengendaliSinemaScroll() {
 
         if (kurangiGerak() || adalahEmbed()) {
             semuaTarget.forEach((el) => {
-                // Bersihkan properti gerak saja agar inline style (mis. warna dress code & font Amiri) tetap utuh
+                // Bersihkan properti gerak saja agar inline style (mis. warna dress code, font Amiri & daun jendela 3D) tetap utuh
+                if (el.dataset.gsap === 'jendela-kiri' || el.dataset.gsap === 'jendela-kanan') {
+                    gsap.set(el, { opacity: 1 });
+                    return;
+                }
                 gsap.set(el, { clearProps: 'transform,transformOrigin', opacity: 1 });
             });
             inisialisasiAlurCerita(panggung, true);
             inisialisasiPilarMihrab(panggung, true);
             inisialisasiCeritaTumpuk(panggung, true);
+            inisialisasiScrubAdat(panggung, true);
             return;
         }
 
@@ -810,11 +906,16 @@ export function buatPengendaliSinemaScroll() {
 
             const sedangFokus = () =>
                 Boolean(document.activeElement && el.contains(document.activeElement));
+            const sedangMenutupTengah = () => {
+                const r = el.getBoundingClientRect();
+                const tinggiLayar = window.innerHeight || 800;
+                return r.top < tinggiLayar * 0.45 && r.bottom > tinggiLayar * 0.55;
+            };
 
             const st = ScrollTrigger.create({
                 trigger: el,
-                start: profil.start || 'top bottom-=6',
-                end: 'bottom top+=6',
+                start: profil.start || 'top bottom-=14',
+                end: profil.end || 'bottom top+=20',
                 invalidateOnRefresh: true,
                 onEnter: () => {
                     if (el.offsetParent === null) {
@@ -830,16 +931,21 @@ export function buatPengendaliSinemaScroll() {
                     });
                 },
                 onLeave: () => {
-                    if (sedangFokus() || el.offsetParent === null) {
+                    if (sedangFokus() || el.offsetParent === null || sedangMenutupTengah()) {
                         return;
                     }
                     const r = el.getBoundingClientRect();
-                    if (r.bottom > 10) {
+                    if (r.bottom > 42) {
                         gsap.set(el, keadaanAktif);
                         return;
                     }
                     gsap.killTweensOf(el);
-                    gsap.set(el, profil.masukAtas);
+                    gsap.to(el, {
+                        ...profil.masukAtas,
+                        duration: 0.34,
+                        ease: 'power2.in',
+                        overwrite: 'auto',
+                    });
                 },
                 onEnterBack: () => {
                     if (el.offsetParent === null) {
@@ -855,18 +961,23 @@ export function buatPengendaliSinemaScroll() {
                     });
                 },
                 onLeaveBack: () => {
-                    if (sedangFokus() || el.offsetParent === null) {
+                    if (sedangFokus() || el.offsetParent === null || sedangMenutupTengah()) {
                         return;
                     }
                     const r = el.getBoundingClientRect();
                     const tinggiLayar = window.innerHeight || 800;
-                    const ambangKembali = profil.start ? tinggiLayar * 0.88 : tinggiLayar - 10;
+                    const ambangKembali = profil.start ? tinggiLayar * 0.88 : tinggiLayar - 24;
                     if (r.top < ambangKembali) {
                         gsap.set(el, keadaanAktif);
                         return;
                     }
                     gsap.killTweensOf(el);
-                    gsap.set(el, profil.masukBawah);
+                    gsap.to(el, {
+                        ...profil.masukBawah,
+                        duration: 0.32,
+                        ease: 'power2.in',
+                        overwrite: 'auto',
+                    });
                 },
             });
 
@@ -878,6 +989,7 @@ export function buatPengendaliSinemaScroll() {
         inisialisasiAlurCerita(panggung, false);
         inisialisasiPilarMihrab(panggung, false);
         inisialisasiCeritaTumpuk(panggung, false);
+        inisialisasiScrubAdat(panggung, false);
 
         if ('ResizeObserver' in window) {
             let tinggiTerakhir = panggung.offsetHeight || 0;
