@@ -112,9 +112,9 @@
             <path d="M14 116 L17 130 L20 116 Z" fill="#F2E2B2" />
         </svg>
 
-        <div class="relative z-20 px-6 pt-12 pb-32 sm:pb-36 text-center space-y-8">
+        <div class="relative z-20 px-4 sm:px-5 pt-12 pb-32 sm:pb-36 text-center space-y-7">
             {{-- Tajuk Pembuka Mempelai --}}
-            <div class="space-y-2.5">
+            <div class="space-y-2.5 px-2">
                 <div data-gsap="turun">
                     <img src="{{ $asetEmerald['gununganEmas'] }}" alt="" loading="lazy" decoding="async"
                         class="w-12 sm:w-13 mx-auto drop-shadow-[0_6px_16px_rgba(4,16,12,0.75)] animasi-ayun-3d">
@@ -174,140 +174,163 @@
                 ];
             @endphp
 
-            @foreach ($daftarMempelaiEmerald as $m)
-                <article class="group space-y-4">
-                    {{-- Bingkai Potret Oval Ukiran Prada Emas + Mahkota Gunungan + Permata Zamrud --}}
-                    <div data-gsap="potret"
-                        class="relative mx-auto w-[238px] sm:w-[254px] aspect-[3/4] flex items-center justify-center">
-                        <img src="{{ $asetEmerald['gununganEmas'] }}" alt="" aria-hidden="true" loading="lazy"
-                            decoding="async"
-                            class="pointer-events-none absolute -top-5 left-1/2 -translate-x-1/2 w-10 sm:w-11 z-30 drop-shadow-[0_4px_12px_rgba(4,16,12,0.85)]">
+            {{-- Definisi Clip-Path Kubah Lancip Keraton (Pointed Ogee Arch) Eksklusif Jawa Pandawa --}}
+            <svg aria-hidden="true" width="0" height="0" class="absolute pointer-events-none">
+                <defs>
+                    <clipPath id="pandawaKubahClip" clipPathUnits="objectBoundingBox">
+                        <path
+                            d="M 0.5,0.025 C 0.34,0.055 0.10,0.155 0.025,0.34 L 0.025,0.985 L 0.975,0.985 L 0.975,0.34 C 0.90,0.155 0.66,0.055 0.5,0.025 Z" />
+                    </clipPath>
+                </defs>
+            </svg>
 
-                        <div
-                            class="absolute inset-x-[13%] inset-y-[9%] rounded-[50%] overflow-hidden bg-[#081F18] shadow-[0_18px_36px_rgba(4,14,10,0.75)]">
-                            @if (!$tanpaFoto && $m['foto'])
-                                <img src="{{ $m['foto'] }}" alt="{{ $m['lengkap'] }}" loading="lazy"
-                                    decoding="async"
-                                    class="w-full h-full object-cover object-top scale-[1.03] group-hover:scale-[1.07] transition duration-700">
-                                <div aria-hidden="true"
-                                    class="pointer-events-none absolute inset-0 rounded-[50%] shadow-[inset_0_0_24px_rgba(7,26,20,0.38)]">
+            <div class="space-y-8">
+                @foreach ($daftarMempelaiEmerald as $m)
+                    {{-- Kubah Lancip Zamrud + Pita Nama Gading Melintang + Pedestal Silsilah --}}
+                    <article class="group relative">
+                        {{-- Bingkai Kubah Lancip Keraton (Pointed Arch) Berukuran Penuh --}}
+                        <div data-gsap="potret" class="relative mx-auto w-[252px] sm:w-[272px] aspect-[280/360]">
+                            {{-- Pendar hangat emas di belakang kubah --}}
+                            <div aria-hidden="true" class="pointer-events-none absolute -inset-4 opacity-55"
+                                style="background: radial-gradient(ellipse 68% 62% at 50% 42%, rgba(242,226,178,0.28) 0%, transparent 72%);">
+                            </div>
+
+                            {{-- Foto / Monogram dalam Clip-Path Kubah Lancip --}}
+                            <div class="absolute inset-0 bg-[#081F18] drop-shadow-[0_22px_36px_rgba(3,12,9,0.75)]"
+                                style="clip-path: url(#pandawaKubahClip);">
+                                @if (!$tanpaFoto && $m['foto'])
+                                    <img src="{{ $m['foto'] }}" alt="{{ $m['lengkap'] }}" loading="lazy"
+                                        decoding="async"
+                                        class="w-full h-full object-cover object-[50%_14%] scale-[1.02] group-hover:scale-[1.06] transition duration-700">
+                                    <div aria-hidden="true" class="pointer-events-none absolute inset-0"
+                                        style="background: linear-gradient(180deg, rgba(6,22,17,0.18) 0%, rgba(6,22,17,0) 34%, rgba(6,22,17,0.38) 100%);">
+                                    </div>
+                                @else
+                                    <div
+                                        class="w-full h-full flex flex-col items-center justify-center gap-2 pb-6 bg-gradient-to-b from-[#1A4B3C] via-[#0C2B22] to-[#071D17] text-[#F2E2B2]">
+                                        <span
+                                            class="text-[9px] font-semibold uppercase tracking-[0.34em] text-[#D4B46A]/90">{{ $m['peran'] }}</span>
+                                        <span
+                                            class="font-serif text-7xl font-bold leading-none drop-shadow">{{ $m['inisial'] }}</span>
+                                        <span aria-hidden="true" class="h-px w-12 bg-[#D4B46A]/65 mt-1"></span>
+                                    </div>
+                                @endif
+                            </div>
+
+                            {{-- Bingkai Garis Ganda Prada Emas Mengikuti Kontur Kubah Lancip --}}
+                            <svg aria-hidden="true" viewBox="0 0 280 360" fill="none"
+                                class="pointer-events-none relative z-20 w-full h-full drop-shadow-[0_6px_14px_rgba(3,12,9,0.65)]">
+                                <defs>
+                                    <linearGradient id="pandawaArchGold{{ $loop->index }}" x1="0" y1="0"
+                                        x2="280" y2="360" gradientUnits="userSpaceOnUse">
+                                        <stop offset="0%" stop-color="#F6E6B4" />
+                                        <stop offset="45%" stop-color="#D4B46A" />
+                                        <stop offset="78%" stop-color="#B08938" />
+                                        <stop offset="100%" stop-color="#F2E2B2" />
+                                    </linearGradient>
+                                </defs>
+                                <path
+                                    d="M 140,2 C 92,13 22,50 1.5,120 L 1.5,358 L 278.5,358 L 278.5,120 C 258,50 188,13 140,2 Z"
+                                    stroke="url(#pandawaArchGold{{ $loop->index }})" stroke-width="0.9"
+                                    stroke-dasharray="3 4" opacity="0.65" />
+                                <path
+                                    d="M 140,9 C 95.2,19.8 28,55.8 7,122.4 L 7,354.6 L 273,354.6 L 273,122.4 C 252,55.8 184.8,19.8 140,9 Z"
+                                    stroke="url(#pandawaArchGold{{ $loop->index }})" stroke-width="2.2" />
+                                <path
+                                    d="M 140,16 C 99,26 35,61 13,125 L 13,348 L 267,348 L 267,125 C 245,61 181,26 140,16 Z"
+                                    stroke="#FAF6EC" stroke-width="0.8" opacity="0.48" />
+                                {{-- Permata Zamrud di Puncak Kubah & Kedua Bahu --}}
+                                <polygon points="140,2 146,9 140,16 134,9" fill="#175943" stroke="#F6E6B4"
+                                    stroke-width="1.3" />
+                                <circle cx="7" cy="122" r="2.6" fill="#F2E2B2" />
+                                <circle cx="273" cy="122" r="2.6" fill="#F2E2B2" />
+                            </svg>
+                        </div>
+
+                        {{-- Pita Prasasti Gading Melintang di Bibir Bawah Kubah (Kontras Tinggi) --}}
+                        <div data-gsap="{{ $m['arah'] }}" class="relative z-30 -mt-5 mx-1">
+                            {{-- Lipatan pita bayangan di kiri-kanan belakang --}}
+                            <span aria-hidden="true"
+                                class="pointer-events-none absolute -bottom-2 left-2.5 h-3 w-4 bg-[#051410] -skew-y-12 border-l border-[#D4B46A]/45"></span>
+                            <span aria-hidden="true"
+                                class="pointer-events-none absolute -bottom-2 right-2.5 h-3 w-4 bg-[#051410] skew-y-12 border-r border-[#D4B46A]/45"></span>
+
+                            <div
+                                class="relative rounded-2xl border-2 border-[#D4B46A] bg-[#FAF6EC] px-5 py-4 text-center text-[#0C2B22] shadow-[0_18px_36px_-10px_rgba(3,12,9,0.78)]">
+                                <span aria-hidden="true"
+                                    class="pointer-events-none absolute inset-1.5 rounded-xl border border-[#D4B46A]/40"></span>
+
+                                <div class="relative z-10 space-y-1">
+                                    <div class="flex items-center justify-center gap-2">
+                                        <span aria-hidden="true" class="h-px w-6 bg-gradient-to-r from-transparent to-[#B89242]"></span>
+                                        <span class="text-[9px] font-bold uppercase tracking-[0.28em] text-[#8A6922]">
+                                            {{ $m['peran'] }}
+                                        </span>
+                                        <span aria-hidden="true" class="h-px w-6 bg-gradient-to-l from-transparent to-[#B89242]"></span>
+                                    </div>
+
+                                    <h3
+                                        class="font-kaligrafi text-[2.75rem] sm:text-[3rem] leading-[1.06] text-[#0C2B22] pt-0.5">
+                                        {{ $m['panggilan'] }}
+                                    </h3>
+
+                                    <p class="font-serif text-[14.5px] sm:text-[15.5px] font-bold tracking-[0.01em] text-[#143B2F] leading-snug">
+                                        {{ $m['lengkap'] }}
+                                    </p>
                                 </div>
-                            @else
-                                <div
-                                    class="w-full h-full flex flex-col items-center justify-center gap-1.5 bg-gradient-to-b from-[#1A4B3C] via-[#0C2B22] to-[#071D17] text-[#F2E2B2]">
-                                    <span class="text-[9px] uppercase tracking-[0.3em] text-[#D4B46A]/90">Mempelai</span>
-                                    <span class="font-serif text-6xl font-bold leading-none drop-shadow">{{ $m['inisial'] }}</span>
+                            </div>
+                        </div>
+
+                        {{-- Pedestal Zamrud Gelap di Bawah Pita: Silsilah Orang Tua & Instagram --}}
+                        <div data-gsap="naik"
+                            class="relative z-20 mx-5 -mt-1 rounded-b-2xl border-x border-b border-[#D4B46A]/45 bg-[#061813]/82 px-5 pt-5 pb-5 text-center space-y-3 shadow-[0_16px_30px_-14px_rgba(3,12,9,0.7)]">
+                            @if ($m['ayah'] || $m['ibu'])
+                                <div class="space-y-1">
+                                    <p class="text-[9.5px] font-semibold uppercase tracking-[0.26em] text-[#D4B46A]">
+                                        {{ $m['labelOrtu'] }}
+                                    </p>
+                                    <p class="text-xs sm:text-[13px] text-[#FAF6EC]/88 leading-relaxed">
+                                        {{ $m['ayah'] }} &amp; {{ $m['ibu'] }}
+                                    </p>
+                                </div>
+                            @endif
+
+                            @if ($m['instagram'] !== '')
+                                <div class="pt-0.5">
+                                    <a href="https://instagram.com/{{ $m['instagram'] }}" target="_blank" rel="noopener"
+                                        class="emerald-tombol-emas inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-[11px] font-bold tracking-wide transition active:scale-95">
+                                        <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none"
+                                            stroke="currentColor" stroke-width="2.1" stroke-linecap="round"
+                                            stroke-linejoin="round" aria-hidden="true">
+                                            <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+                                            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                                            <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+                                        </svg>
+                                        <span>{{ $m['instagram'] }}</span>
+                                    </a>
                                 </div>
                             @endif
                         </div>
+                    </article>
 
-                        <svg aria-hidden="true" viewBox="0 0 300 400" fill="none"
-                            class="pointer-events-none relative z-20 w-full h-full drop-shadow-[0_8px_18px_rgba(4,16,12,0.7)]">
-                            <defs>
-                                <linearGradient id="goldPrada{{ $loop->index }}" x1="0" y1="0" x2="300" y2="400" gradientUnits="userSpaceOnUse">
-                                    <stop offset="0%" stop-color="#F6E6B4" />
-                                    <stop offset="45%" stop-color="#D4B46A" />
-                                    <stop offset="75%" stop-color="#B08938" />
-                                    <stop offset="100%" stop-color="#F2E2B2" />
-                                </linearGradient>
-                            </defs>
-
-                            <ellipse cx="150" cy="200" rx="122" ry="171" stroke="url(#goldPrada{{ $loop->index }})" stroke-width="1.2" stroke-dasharray="3 5" opacity="0.72" />
-                            <ellipse cx="150" cy="200" rx="115" ry="165" stroke="url(#goldPrada{{ $loop->index }})" stroke-width="2.4" />
-                            <ellipse cx="150" cy="200" rx="108" ry="158" stroke="#FAF6EC" stroke-width="0.9" opacity="0.55" />
-
-                            <path d="M35 148 C18 164 16 184 26 200 C16 216 18 236 35 252" stroke="url(#goldPrada{{ $loop->index }})" stroke-width="2" stroke-linecap="round" />
-                            <path d="M38 166 C24 176 23 190 31 200 C23 210 24 224 38 234" stroke="url(#goldPrada{{ $loop->index }})" stroke-width="1.3" stroke-linecap="round" />
-                            <path d="M26 200 C14 196 10 184 18 176 C22 172 28 176 26 184" stroke="url(#goldPrada{{ $loop->index }})" stroke-width="1.4" stroke-linecap="round" />
-                            <path d="M26 200 C14 204 10 216 18 224 C22 228 28 224 26 216" stroke="url(#goldPrada{{ $loop->index }})" stroke-width="1.4" stroke-linecap="round" />
-                            <polygon points="24,194 31,200 24,206 17,200" fill="#175943" stroke="#F2E2B2" stroke-width="1.2" />
-
-                            <path d="M265 148 C282 164 284 184 274 200 C284 216 282 236 265 252" stroke="url(#goldPrada{{ $loop->index }})" stroke-width="2" stroke-linecap="round" />
-                            <path d="M262 166 C276 176 277 190 269 200 C277 210 276 224 262 234" stroke="url(#goldPrada{{ $loop->index }})" stroke-width="1.3" stroke-linecap="round" />
-                            <path d="M274 200 C286 196 290 184 282 176 C278 172 272 176 274 184" stroke="url(#goldPrada{{ $loop->index }})" stroke-width="1.4" stroke-linecap="round" />
-                            <path d="M274 200 C286 204 290 216 282 224 C278 228 272 224 274 216" stroke="url(#goldPrada{{ $loop->index }})" stroke-width="1.4" stroke-linecap="round" />
-                            <polygon points="276,194 283,200 276,206 269,200" fill="#175943" stroke="#F2E2B2" stroke-width="1.2" />
-
-                            <path d="M114 39 C128 26 140 22 150 28 C160 22 172 26 186 39" stroke="url(#goldPrada{{ $loop->index }})" stroke-width="1.8" stroke-linecap="round" />
-                            <circle cx="110" cy="43" r="2.6" fill="#F2E2B2" />
-                            <circle cx="190" cy="43" r="2.6" fill="#F2E2B2" />
-
-                            <path d="M112 361 C128 375 140 378 150 371 C160 378 172 375 188 361" stroke="url(#goldPrada{{ $loop->index }})" stroke-width="1.8" stroke-linecap="round" />
-                            <polygon points="150,358 158,366 150,374 142,366" fill="#175943" stroke="#F2E2B2" stroke-width="1.3" />
-                            <circle cx="108" cy="357" r="2.6" fill="#F2E2B2" />
-                            <circle cx="192" cy="357" r="2.6" fill="#F2E2B2" />
-                        </svg>
-                    </div>
-
-                    {{-- Pill Peran & Biodata Terintegrasi di dalam satu kartu zamrud --}}
-                    <div class="space-y-2">
-                        <div data-gsap="mekar">
-                            <span
-                                class="inline-flex items-center gap-2 rounded-full border border-[#D4B46A]/70 bg-[#071D17]/80 px-4 py-1 text-[9.5px] font-semibold uppercase tracking-[0.28em] text-[#F2E2B2] shadow-sm">
-                                <span aria-hidden="true" class="w-1 h-1 rotate-45 bg-[#D4B46A]"></span>
-                                <span>{{ $m['peran'] }}</span>
-                                <span aria-hidden="true" class="w-1 h-1 rotate-45 bg-[#D4B46A]"></span>
-                            </span>
+                    @if ($loop->first)
+                        <div class="flex items-center justify-center gap-3.5 py-1" aria-hidden="true">
+                            <span data-gsap="garis"
+                                class="h-px flex-1 max-w-[92px] bg-gradient-to-r from-transparent via-[#D4B46A]/65 to-[#F2E2B2]"></span>
+                            <div data-gsap="mekar" class="relative w-12 h-12 flex items-center justify-center">
+                                <span
+                                    class="absolute -inset-1 rounded-full border border-dashed border-[#D4B46A]/70 animasi-orbit"></span>
+                                <div
+                                    class="w-10 h-10 rounded-full bg-gradient-to-b from-[#174638] to-[#081F18] border-[1.5px] border-[#D4B46A] shadow-[0_10px_24px_-6px_rgba(4,16,12,0.75)] flex items-center justify-center">
+                                    <span class="font-kaligrafi text-2xl text-[#F2E2B2] leading-none pt-0.5">&amp;</span>
+                                </div>
+                            </div>
+                            <span data-gsap="garis"
+                                class="h-px flex-1 max-w-[92px] bg-gradient-to-l from-transparent via-[#D4B46A]/65 to-[#F2E2B2]"></span>
                         </div>
-
-                        <h3 data-gsap="{{ $m['arah'] }}"
-                            class="font-kaligrafi text-[2.85rem] sm:text-[3.1rem] leading-[1.08] text-[#F2E2B2] drop-shadow-[0_3px_12px_rgba(4,16,12,0.65)] pt-0.5">
-                            {{ $m['panggilan'] }}
-                        </h3>
-
-                        <p data-gsap="teks" data-gsap-delay="0.06"
-                            class="font-serif text-base sm:text-[1.08rem] font-semibold tracking-wide text-[#FAF6EC]">
-                            {{ $m['lengkap'] }}
-                        </p>
-
-                        @if ($m['ayah'] || $m['ibu'])
-                            <div class="pt-1 space-y-1">
-                                <p data-gsap="teks"
-                                    class="text-[10px] font-semibold uppercase tracking-[0.24em] text-[#D4B46A]">
-                                    {{ $m['labelOrtu'] }}
-                                </p>
-                                <p data-gsap="teks" data-gsap-delay="0.06"
-                                    class="text-xs sm:text-[13px] text-[#FAF6EC]/85 leading-relaxed max-w-[270px] mx-auto">
-                                    {{ $m['ayah'] }} &amp; {{ $m['ibu'] }}
-                                </p>
-                            </div>
-                        @endif
-
-                        @if ($m['instagram'] !== '')
-                            <div data-gsap="mekar" data-gsap-delay="0.08" class="pt-2">
-                                <a href="https://instagram.com/{{ $m['instagram'] }}" target="_blank" rel="noopener"
-                                    class="emerald-tombol-emas inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-[11px] font-bold tracking-wide transition active:scale-95">
-                                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none"
-                                        stroke="currentColor" stroke-width="2.1" stroke-linecap="round"
-                                        stroke-linejoin="round" aria-hidden="true">
-                                        <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
-                                        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
-                                        <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
-                                    </svg>
-                                    <span>{{ $m['instagram'] }}</span>
-                                </a>
-                            </div>
-                        @endif
-                    </div>
-                </article>
-
-                @if ($loop->first)
-                    <div class="flex items-center justify-center gap-4 py-2" aria-hidden="true">
-                        <span data-gsap="garis"
-                            class="h-px flex-1 max-w-[82px] bg-gradient-to-r from-transparent via-[#D4B46A]/65 to-[#F2E2B2]"></span>
-                        <div data-gsap="mekar" class="relative w-14 h-14 flex items-center justify-center">
-                            <span
-                                class="absolute -inset-1.5 rounded-full border border-dashed border-[#D4B46A]/70 animasi-orbit"></span>
-                            <div
-                                class="w-12 h-12 rounded-full bg-gradient-to-b from-[#174638] to-[#081F18] border-2 border-[#D4B46A] shadow-[0_10px_24px_-6px_rgba(4,16,12,0.75)] flex items-center justify-center">
-                                <span class="font-kaligrafi text-3xl text-[#F2E2B2] leading-none pt-0.5">&amp;</span>
-                            </div>
-                        </div>
-                        <span data-gsap="garis"
-                            class="h-px flex-1 max-w-[82px] bg-gradient-to-l from-transparent via-[#D4B46A]/65 to-[#F2E2B2]"></span>
-                    </div>
-                @endif
-            @endforeach
+                    @endif
+                @endforeach
+            </div>
         </div>
 
         {{-- Hamparan buket anggrek putih & mawar champagne asli dari video membingkai dasar kartu utuh --}}

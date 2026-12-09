@@ -140,7 +140,7 @@
                 >
 
                 <p class="mt-0.5 text-[8px] sm:text-[8.5px] font-bold uppercase tracking-[0.34em] text-[#F5D984]/94">
-                    {{ $undangan->teksKustom('sampul_judul', 'Palang Pintu • Adat Betawi') }}
+                    {{ $undangan->teksKustom('sampul_judul', 'The Wedding of') }}
                 </p>
 
                 <h1 class="mt-0.5 flex flex-wrap items-baseline justify-center gap-x-2 text-[#FFFBF4] drop-shadow-[0_4px_18px_rgba(44,15,5,0.82)]">
@@ -323,7 +323,7 @@
                             class="w-26 mx-auto opacity-95 drop-shadow-[0_4px_12px_rgba(56,19,6,0.75)]"
                         >
                         <p class="pt-1 font-serif italic font-medium text-[1.15rem] sm:text-[1.3rem] tracking-[0.06em] leading-none text-[#F5D984] drop-shadow">
-                            {{ $undangan->teksKustom('sampul_judul', 'Pernikahan Adat Betawi') }}
+                            {{ $undangan->teksKustom('sampul_judul', 'The Wedding of') }}
                         </p>
                         <h1 class="font-serif text-[2.35rem] sm:text-[2.65rem] font-semibold tracking-[0.04em] leading-[1.06] text-[#FCF8EE] drop-shadow-[0_4px_16px_rgba(56,19,6,0.82)] pt-0.5">
                             <span class="block">{{ $undangan->nama_panggilan_pria }}</span>

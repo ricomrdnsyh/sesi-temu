@@ -77,9 +77,6 @@
         >
             @if (empty($urlFotoLatarCustom))
                 <div class="space-y-1.5 drop-shadow-[0_2px_10px_rgba(255,255,255,0.92)]">
-                    <p class="text-[9px] font-bold uppercase tracking-[0.34em] text-[#C94558]">
-                        Adat Betawi
-                    </p>
                     <p class="font-serif italic font-semibold text-base sm:text-lg tracking-[0.06em] text-[#2C7A4F] leading-tight">
                         The Wedding of
                     </p>

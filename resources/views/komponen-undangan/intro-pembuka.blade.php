@@ -57,7 +57,7 @@
             'aksen' => '#F5D984',
             'aksen_lembut' => 'rgba(218, 166, 56, 0.34)',
             'pendar' => 'rgba(245, 217, 132, 0.16)',
-            'eyebrow' => 'Adat Betawi · Palang Pintu',
+            'eyebrow' => 'The Wedding Of',
             'bismillah' => false,
             'tajam' => false,
             'nama_class' => 'font-serif text-[1.95rem] sm:text-[2.2rem] font-semibold tracking-[0.05em]',
