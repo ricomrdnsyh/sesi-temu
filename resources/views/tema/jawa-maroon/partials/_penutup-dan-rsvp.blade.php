@@ -1,13 +1,19 @@
 @if ($undangan->fiturAktif('amplop_digital') && ($undangan->daftarAmplop->isNotEmpty() || $alamatKado !== ''))
     <section data-layout-amplop x-data="{ amplopTerbuka: false }" class="relative py-12 px-5">
         <div
-            class="rounded-[22px] border-[3px] border-[#CFA654] bg-[#FCF7F1]/94 px-6 py-9 text-center text-[#2E0B14] shadow-2xl space-y-4 kartu-3d">
-            <div class="space-y-1">
+            class="relative overflow-hidden rounded-[22px] border-[3px] border-[#CFA654] bg-[#FCF7F1]/94 px-6 py-9 text-center text-[#2E0B14] shadow-2xl space-y-4 kartu-3d">
+            <img src="{{ $asetMaroon['sudutEmas'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
+                class="pointer-events-none absolute top-2 left-2 w-14 sm:w-16 opacity-60">
+            <img src="{{ $asetMaroon['sudutEmas'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
+                class="pointer-events-none absolute top-2 right-2 w-14 sm:w-16 -scale-x-100 opacity-60">
+            <div class="relative z-10 space-y-1">
                 <p data-gsap="turun" class="text-[10px] font-bold uppercase tracking-[0.32em] text-[#8C6323]">Tanda Kasih
                 </p>
                 <h2 data-gsap="naik"
                     class="font-kaligrafi text-[1.95rem] sm:text-[2.15rem] tracking-[0.01em] text-[#4A1120] leading-tight">
                     {{ $undangan->teksKustom('judul_amplop', 'Amplop Digital') }}</h2>
+                <img src="{{ $asetMaroon['ukiranPembatas'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
+                    class="w-36 mx-auto pt-1 opacity-85">
             </div>
             <p data-gsap="teks" data-gsap-delay="0.06"
                 class="text-xs sm:text-sm text-[#4A1120]/85 leading-relaxed max-w-xs mx-auto">
@@ -59,6 +65,12 @@
         class="pointer-events-none absolute inset-0 opacity-[0.10]"
         style="background-image: url('{{ $asetMaroon['batikLatar'] }}'); background-size: 320px auto; background-repeat: repeat; -webkit-mask-image: linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.9) 16%, rgba(0,0,0,0.9) 84%, transparent 100%); mask-image: linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.9) 16%, rgba(0,0,0,0.9) 84%, transparent 100%);">
     </div>
+    <img src="{{ $asetMaroon['wayangKiri'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
+        class="pointer-events-none absolute top-6 -left-2 w-20 sm:w-24 opacity-[0.18]"
+        style="-webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,1) 65%, transparent 100%); mask-image: linear-gradient(180deg, rgba(0,0,0,1) 65%, transparent 100%);">
+    <img src="{{ $asetMaroon['wayangKanan'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
+        class="pointer-events-none absolute top-6 -right-2 w-20 sm:w-24 opacity-[0.18]"
+        style="-webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,1) 65%, transparent 100%); mask-image: linear-gradient(180deg, rgba(0,0,0,1) 65%, transparent 100%);">
     <div class="relative z-10 max-w-md mx-auto">
         <div class="text-center space-y-2">
             <img src="{{ $asetMaroon['gunungan'] }}" alt="" data-gsap="turun" loading="lazy" decoding="async"
@@ -312,11 +324,17 @@
     <section class="relative py-12 px-5 space-y-6">
         @if ($undangan->fiturAktif('doa_pengantin'))
             <div data-section-doa-pengantin="maroon"
-                class="rounded-[22px] border-[4px] border-[#CFA654] bg-[#FCF7F1]/94 px-6 py-10 text-center text-[#2E0B14] shadow-xl space-y-4 kartu-3d">
+                class="relative overflow-hidden rounded-[22px] border-[4px] border-[#CFA654] bg-[#FCF7F1]/94 px-6 py-10 text-center text-[#2E0B14] shadow-xl space-y-4 kartu-3d">
+                <img src="{{ $asetMaroon['sudutEmas'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
+                    class="pointer-events-none absolute top-2 left-2 w-14 opacity-55">
+                <img src="{{ $asetMaroon['sudutEmas'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
+                    class="pointer-events-none absolute top-2 right-2 w-14 -scale-x-100 opacity-55">
                 <h2 data-gsap="naik"
-                    class="font-serif text-2xl sm:text-3xl font-bold uppercase tracking-[0.14em] text-[#2E0B14]">
+                    class="relative z-10 font-serif text-2xl sm:text-3xl font-bold uppercase tracking-[0.14em] text-[#2E0B14]">
                     {{ $doaPengantin['judul'] }}
                 </h2>
+                <img src="{{ $asetMaroon['ukiranPembatas'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
+                    class="relative z-10 w-36 mx-auto opacity-80">
                 @if ($doaPengantin['arab'] !== '')
                     <p data-gsap="mekar" data-gsap-delay="0.06"
                         class="text-xl sm:text-2xl leading-loose text-[#4A1120]" style="font-family: 'Amiri', serif;"
@@ -338,11 +356,19 @@
 
         @if ($adaTurutMengundang)
             <div data-section-turut-mengundang="maroon"
-                class="rounded-[22px] border-[4px] border-[#CFA654] bg-[#FCF7F1]/94 px-6 py-10 text-center text-[#2E0B14] shadow-xl space-y-6 kartu-3d">
-                <h2 data-gsap="naik"
-                    class="font-serif text-2xl sm:text-3xl font-bold uppercase tracking-[0.14em] text-[#2E0B14]">
-                    {{ $undangan->teksKustom('judul_turut_mengundang', 'Turut Mengundang') }}
-                </h2>
+                class="relative overflow-hidden rounded-[22px] border-[4px] border-[#CFA654] bg-[#FCF7F1]/94 px-6 py-10 text-center text-[#2E0B14] shadow-xl space-y-6 kartu-3d">
+                <img src="{{ $asetMaroon['sudutEmas'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
+                    class="pointer-events-none absolute top-2 left-2 w-14 opacity-55">
+                <img src="{{ $asetMaroon['sudutEmas'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
+                    class="pointer-events-none absolute top-2 right-2 w-14 -scale-x-100 opacity-55">
+                <div class="relative z-10 space-y-2">
+                    <h2 data-gsap="naik"
+                        class="font-serif text-2xl sm:text-3xl font-bold uppercase tracking-[0.14em] text-[#2E0B14]">
+                        {{ $undangan->teksKustom('judul_turut_mengundang', 'Turut Mengundang') }}
+                    </h2>
+                    <img src="{{ $asetMaroon['ukiranPembatas'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
+                        class="w-36 mx-auto opacity-80">
+                </div>
 
                 @if (!empty($turutWanita))
                     <div class="space-y-1.5">
@@ -491,14 +517,10 @@
                         </div>
                     </div>
 
-                    {{-- Filigree Vektor Prada Emas Tajam di Dasar Kartu --}}
+                    {{-- Ornamen Ukiran Emas Prada di Dasar Kartu --}}
                     <div data-gsap="mekar" aria-hidden="true" class="pt-2 flex justify-center">
-                        <svg viewBox="0 0 180 18" fill="none" class="w-36 h-4 text-[#CFA654]">
-                            <path d="M4 9 H68 M112 9 H176" stroke="currentColor" stroke-width="0.9" stroke-linecap="round" opacity="0.65" />
-                            <path d="M68 9 C76 2 84 2 90 9 C96 2 104 2 112 9" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" />
-                            <path d="M74 9 C80 15 86 15 90 9 C94 15 100 15 106 9" stroke="currentColor" stroke-width="1" stroke-linecap="round" opacity="0.75" />
-                            <polygon points="90,5 94,9 90,13 86,9" fill="#4A1120" stroke="currentColor" stroke-width="1" />
-                        </svg>
+                        <img src="{{ $asetMaroon['ukiranPembatas'] }}" alt="" loading="lazy" decoding="async"
+                            class="w-44 sm:w-48 opacity-85">
                     </div>
                 </div>
             </div>

@@ -13,7 +13,11 @@
             style="background: radial-gradient(ellipse 70% 55% at 50% 40%, rgba(229,197,123,0.18) 0%, transparent 72%);">
         </div>
 
-        {{-- Aksen anggrek putih & daun marun lembut di sudut bawah kiri/kanan --}}
+        {{-- Aksen Ukiran Emas Sudut Atas & Anggrek Putih di Sudut Bawah --}}
+        <img src="{{ $asetMaroon['sudutEmas'] }}" alt="" aria-hidden="true" loading="lazy"
+            decoding="async" class="pointer-events-none absolute top-2 left-2 w-16 sm:w-20 opacity-40">
+        <img src="{{ $asetMaroon['sudutEmas'] }}" alt="" aria-hidden="true" loading="lazy"
+            decoding="async" class="pointer-events-none absolute top-2 right-2 w-16 sm:w-20 -scale-x-100 opacity-40">
         <img src="{{ $asetMaroon['anggrekSudut'] }}" alt="" aria-hidden="true" loading="lazy"
             decoding="async" class="pointer-events-none absolute bottom-0 left-0 w-24 sm:w-28 -scale-y-100 opacity-30">
         <img src="{{ $asetMaroon['anggrekSudut'] }}" alt="" aria-hidden="true" loading="lazy"
@@ -92,11 +96,9 @@
                         {{ $undangan->kutipan_ayat }}
                     </blockquote>
 
-                    <div data-gsap="garis" aria-hidden="true"
-                        class="mt-5 mx-auto flex items-center justify-center gap-2.5 max-w-[140px]">
-                        <span class="h-px flex-1 bg-gradient-to-r from-transparent to-[#E5C57B]/70"></span>
-                        <span class="w-1.5 h-1.5 rotate-45 bg-[#E5C57B]"></span>
-                        <span class="h-px flex-1 bg-gradient-to-l from-transparent to-[#E5C57B]/70"></span>
+                    <div data-gsap="garis" aria-hidden="true" class="mt-5 flex justify-center">
+                        <img src="{{ $asetMaroon['ukiranPembatas'] }}" alt="" loading="lazy" decoding="async"
+                            class="w-44 sm:w-52 opacity-85">
                     </div>
                 </div>
             @endif
@@ -347,6 +349,12 @@
             class="pointer-events-none absolute inset-0 opacity-[0.11]"
             style="background-image: url('{{ $asetMaroon['batikLatar'] }}'); background-size: 320px auto; background-repeat: repeat; -webkit-mask-image: linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.9) 22%, rgba(0,0,0,0.9) 78%, transparent 100%); mask-image: linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.9) 22%, rgba(0,0,0,0.9) 78%, transparent 100%);">
         </div>
+        <img src="{{ $asetMaroon['wayangKiri'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
+            class="pointer-events-none absolute bottom-0 -left-2 w-20 sm:w-24 opacity-[0.20]"
+            style="-webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,1) 65%, transparent 100%); mask-image: linear-gradient(180deg, rgba(0,0,0,1) 65%, transparent 100%);">
+        <img src="{{ $asetMaroon['wayangKanan'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
+            class="pointer-events-none absolute bottom-0 -right-2 w-20 sm:w-24 opacity-[0.20]"
+            style="-webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,1) 65%, transparent 100%); mask-image: linear-gradient(180deg, rgba(0,0,0,1) 65%, transparent 100%);">
 
         <div class="relative z-10 max-w-md mx-auto space-y-5">
             <img src="{{ $asetMaroon['gunungan'] }}" alt="" data-gsap="turun" loading="lazy"
@@ -794,10 +802,14 @@
         </div>
 
         <div data-gsap="garis"
-            class="mt-7 flex items-center justify-center gap-3 text-[10px] font-semibold uppercase tracking-[0.34em] text-[#E5C57B]/85">
-            <span class="h-px w-10 bg-[#E5C57B]/50"></span>
-            <span>{{ $undangan->nama_panggilan_pria }} &amp; {{ $undangan->nama_panggilan_wanita }}</span>
-            <span class="h-px w-10 bg-[#E5C57B]/50"></span>
+            class="mt-7 flex flex-col items-center justify-center gap-3 text-[10px] font-semibold uppercase tracking-[0.34em] text-[#E5C57B]/85">
+            <div class="flex items-center justify-center gap-3">
+                <span class="h-px w-10 bg-[#E5C57B]/50"></span>
+                <span>{{ $undangan->nama_panggilan_pria }} &amp; {{ $undangan->nama_panggilan_wanita }}</span>
+                <span class="h-px w-10 bg-[#E5C57B]/50"></span>
+            </div>
+            <img src="{{ $asetMaroon['ukiranPembatas'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
+                class="w-44 sm:w-52 opacity-80">
         </div>
     </section>
 @endif

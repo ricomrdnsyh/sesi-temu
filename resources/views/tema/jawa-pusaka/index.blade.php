@@ -7,8 +7,10 @@
         'bungaBawah' => asset('aset-tema/jawa-pusaka/bunga-bawah-pusaka.webp?v=1'),
         'lisPusaka' => asset('aset-tema/jawa-pusaka/lis-pusaka.webp?v=1'),
         'batikLatar' => asset('aset-tema/jawa-pusaka/batik-pusaka-bg.webp?v=1'),
-        'wayangKiri' => asset('aset-tema/jawa-pusaka/wayang-kiri-pusaka.webp?v=1'),
-        'wayangKanan' => asset('aset-tema/jawa-pusaka/wayang-kanan-pusaka.webp?v=1'),
+        'wayangKiri' => asset('aset-tema/jawa-pusaka/wayang-kiri-pusaka.webp?v=2'),
+        'wayangKanan' => asset('aset-tema/jawa-pusaka/wayang-kanan-pusaka.webp?v=2'),
+        'ukiranPembatas' => asset('aset-tema/jawa-pusaka/ukiran-pusaka-pembatas.webp?v=1'),
+        'sudutEmas' => asset('aset-tema/jawa-pusaka/sudut-ukiran-emas.webp?v=1'),
         'videoHeroWebm' => file_exists(public_path('aset-tema/jawa-pusaka/jawa-pusaka-motion-hero.webm'))
             ? asset('aset-tema/jawa-pusaka/jawa-pusaka-motion-hero.webm?v=1')
             : null,

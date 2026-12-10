@@ -8,6 +8,10 @@
         'bungaDepan' => asset('aset-tema/adat-jawa/bunga-depan-sogan.webp?v=4'),
         'kawungSogan' => asset('aset-tema/adat-jawa/kawung-sogan.webp?v=3'),
         'batikLatar' => asset('aset-tema/adat-jawa/batik-sogan-bg.webp?v=3'),
+        'wayangKiri' => asset('aset-tema/adat-jawa/wayang-kiri-sogan.webp?v=1'),
+        'wayangKanan' => asset('aset-tema/adat-jawa/wayang-kanan-sogan.webp?v=1'),
+        'ukiranPembatas' => asset('aset-tema/adat-jawa/ukiran-sogan-pembatas.webp?v=1'),
+        'sudutEmas' => asset('aset-tema/adat-jawa/sudut-ukiran-sogan.webp?v=1'),
         'videoHeroWebm' => file_exists(public_path('aset-tema/adat-jawa/jawa-sogan-web.webm'))
             ? asset('aset-tema/adat-jawa/jawa-sogan-web.webm?v=4')
             : null,

@@ -13,6 +13,23 @@
     <div aria-hidden="true" class="pointer-events-none absolute inset-y-0 right-0 w-10 bg-gradient-to-l from-black/45 to-transparent z-30"></div>
     <div aria-hidden="true" class="pointer-events-none absolute inset-5 xl:inset-7 {{ $tampilBarDemo ? 'top-18 xl:top-20' : '' }} rounded-3xl border border-[#D4B46A]/26 z-10"></div>
 
+    <img
+        src="{{ $asetEmerald['sudutEmas'] }}"
+        alt=""
+        aria-hidden="true"
+        loading="lazy"
+        decoding="async"
+        class="pointer-events-none absolute top-6 left-6 w-28 xl:w-32 opacity-40 z-10"
+    >
+    <img
+        src="{{ $asetEmerald['wayangKiri'] }}"
+        alt=""
+        aria-hidden="true"
+        loading="lazy"
+        decoding="async"
+        class="pointer-events-none absolute bottom-2 left-4 w-32 xl:w-40 opacity-40 drop-shadow-[0_10px_24px_rgba(0,0,0,0.65)] z-10"
+    >
+
     @include('komponen-undangan.lapisan-motion', ['efekMotion' => 'wayang-flora', 'konteks' => 'panggung'])
 
     <div class="lapis-3d relative z-20 w-full max-w-[270px] xl:max-w-[330px] mx-auto px-6 flex flex-col items-center justify-center text-center text-[#FAF6EC]" style="--depth: 8px; --pz: 20px;">

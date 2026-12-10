@@ -6,6 +6,7 @@
         'batikPucuk' => asset('aset-tema/adat-betawi/batik-pucuk-rebung.webp?v=2'),
         'kembangKelapa' => asset('aset-tema/adat-betawi/kembang-kelapa-crest.webp?v=2'),
         'ornamenSudut' => asset('aset-tema/adat-betawi/ornamen-sudut-betawi.webp?v=2'),
+        'ukiranPembatas' => asset('aset-tema/adat-betawi/ukiran-betawi-pembatas.webp?v=1'),
         'videoHeroWebm' => file_exists(public_path('aset-tema/adat-betawi/adat-betawi-motion-hero.webm'))
             ? asset('aset-tema/adat-betawi/adat-betawi-motion-hero.webm?v=1')
             : null,
@@ -30,6 +31,7 @@
 
 <head>
     @include('komponen-undangan.meta-opengraph')
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet">
     <style>
         .betawi-hero-layar-penuh {
             height: 100svh;

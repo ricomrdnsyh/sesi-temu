@@ -8,6 +8,8 @@
         'tiraiKujang' => asset('aset-tema/sunda-heritage/tirai-kujang-pembuka.webp'),
         'bingkaiPriangan' => asset('aset-tema/sunda-heritage/bingkai-priangan.webp'),
         'bungaDepan' => asset('aset-tema/sunda-heritage/bunga-depan-sunda.webp'),
+        'ukiranPembatas' => asset('aset-tema/sunda-heritage/ukiran-sunda-pembatas.webp?v=1'),
+        'sudutEmas' => asset('aset-tema/sunda-heritage/sudut-ukiran-sunda.webp?v=1'),
         'videoHeroWebm' => file_exists($jalurVideoSundaWebm) ? asset('aset-tema/sunda-heritage/sunda-motion-hero.webm?v=1') : null,
         'videoHero' => file_exists($jalurVideoSunda) ? asset('aset-tema/sunda-heritage/sunda-motion-hero.mp4?v=4') : null,
     ];

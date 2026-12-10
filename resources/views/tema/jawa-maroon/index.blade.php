@@ -6,6 +6,10 @@
         'anggrekSudut' => asset('aset-tema/jawa-maroon/anggrek-sudut-maroon.webp?v=2'),
         'truntumMaroon' => asset('aset-tema/jawa-maroon/truntum-maroon.webp?v=2'),
         'batikLatar' => asset('aset-tema/jawa-maroon/batik-maroon-bg.webp?v=2'),
+        'wayangKiri' => asset('aset-tema/jawa-maroon/wayang-kiri-maroon.webp?v=1'),
+        'wayangKanan' => asset('aset-tema/jawa-maroon/wayang-kanan-maroon.webp?v=1'),
+        'ukiranPembatas' => asset('aset-tema/jawa-maroon/ukiran-maroon-pembatas.webp?v=1'),
+        'sudutEmas' => asset('aset-tema/jawa-maroon/sudut-ukiran-maroon.webp?v=1'),
         'videoHeroWebm' => file_exists(public_path('aset-tema/jawa-maroon/jawa-maroon-motion-hero.webm'))
             ? asset('aset-tema/jawa-maroon/jawa-maroon-motion-hero.webm?v=1')
             : null,

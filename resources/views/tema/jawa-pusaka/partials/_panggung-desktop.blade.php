@@ -29,7 +29,7 @@
         aria-hidden="true"
         loading="lazy"
         decoding="async"
-        class="pointer-events-none absolute bottom-2 left-4 w-32 xl:w-40 opacity-34 z-10"
+        class="pointer-events-none absolute bottom-2 left-4 w-32 xl:w-40 opacity-45 drop-shadow-[0_10px_24px_rgba(0,0,0,0.65)] z-10"
     >
     <img
         src="{{ $asetPusaka['bungaBawah'] }}"

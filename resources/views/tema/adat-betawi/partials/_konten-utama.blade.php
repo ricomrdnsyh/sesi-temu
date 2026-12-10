@@ -420,6 +420,10 @@
             class="pointer-events-none absolute inset-x-0 -inset-y-12 opacity-[0.12]"
             style="background-image: url('{{ $asetBetawi['batikPucuk'] }}'); background-size: 300px auto; background-repeat: repeat; -webkit-mask-image: linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.9) 22%, rgba(0,0,0,0.9) 78%, transparent 100%); mask-image: linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.9) 22%, rgba(0,0,0,0.9) 78%, transparent 100%);">
         </div>
+        <img src="{{ $asetBetawi['ornamenSudut'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
+            class="pointer-events-none absolute bottom-2 left-2 w-16 sm:w-20 -scale-y-100 opacity-45">
+        <img src="{{ $asetBetawi['ornamenSudut'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
+            class="pointer-events-none absolute bottom-2 right-2 w-16 sm:w-20 -scale-x-100 -scale-y-100 opacity-45">
 
         <div class="relative z-10 max-w-md mx-auto space-y-5">
             <img src="{{ $asetBetawi['kembangKelapa'] }}" alt="" data-gsap="turun" loading="lazy"
@@ -877,10 +881,14 @@
         </div>
 
         <div data-gsap="garis"
-            class="mt-7 flex items-center justify-center gap-3 text-[10px] font-semibold uppercase tracking-[0.34em] text-[#F5D984]/88">
-            <span class="h-px w-10 bg-[#DAA638]/60"></span>
-            <span>{{ $undangan->nama_panggilan_pria }} &amp; {{ $undangan->nama_panggilan_wanita }}</span>
-            <span class="h-px w-10 bg-[#DAA638]/60"></span>
+            class="mt-7 flex flex-col items-center justify-center gap-3 text-[10px] font-semibold uppercase tracking-[0.34em] text-[#F5D984]/88">
+            <div class="flex items-center justify-center gap-3">
+                <span class="h-px w-10 bg-[#DAA638]/60"></span>
+                <span>{{ $undangan->nama_panggilan_pria }} &amp; {{ $undangan->nama_panggilan_wanita }}</span>
+                <span class="h-px w-10 bg-[#DAA638]/60"></span>
+            </div>
+            <img src="{{ $asetBetawi['ukiranPembatas'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
+                class="w-44 sm:w-52 opacity-85">
         </div>
     </section>
 @endif

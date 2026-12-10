@@ -3,38 +3,39 @@
         <div
             class="max-w-md mx-auto rounded-[1.75rem] bg-[#FFFBF4] border border-[#C59B43]/70 overflow-hidden shadow-[0_18px_42px_-16px_rgba(74,23,23,0.24)] kartu-3d">
             <div
-                class="relative bg-gradient-to-b from-[#602121] to-[#4A1717] px-6 py-5 text-center text-[#FAF4E8] border-b border-[#C59B43]/65">
-                <span aria-hidden="true"
-                    class="pointer-events-none absolute top-2.5 left-2.5 h-3 w-3 border-t border-l border-[#E7C87D]/55 rounded-tl-sm"></span>
-                <span aria-hidden="true"
-                    class="pointer-events-none absolute top-2.5 right-2.5 h-3 w-3 border-t border-r border-[#E7C87D]/55 rounded-tr-sm"></span>
+                class="relative overflow-hidden bg-gradient-to-b from-[#602121] to-[#4A1717] px-6 py-5 text-center text-[#FAF4E8] border-b border-[#C59B43]/65">
+                <img src="{{ $asetSunda['sudutEmas'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
+                    class="pointer-events-none absolute top-1.5 left-1.5 w-12 opacity-55">
+                <img src="{{ $asetSunda['sudutEmas'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
+                    class="pointer-events-none absolute top-1.5 right-1.5 w-12 -scale-x-100 opacity-55">
 
-                <p data-gsap="turun" class="text-[9.5px] font-bold uppercase tracking-[0.32em] text-[#E7C87D]">Tanda Kasih
+                <p data-gsap="turun" class="relative z-10 text-[9.5px] font-bold uppercase tracking-[0.32em] text-[#E7C87D]">Tanda Kasih
                 </p>
                 <h2 data-gsap="mekar" data-gsap-delay="0.06"
-                    class="mt-1 font-kaligrafi text-[2.45rem] sm:text-[2.65rem] leading-[1.08] text-[#FFFDF8]">
+                    class="relative z-10 mt-1 font-kaligrafi text-[2.45rem] sm:text-[2.65rem] leading-[1.08] text-[#FFFDF8]">
                     {{ $undangan->teksKustom('judul_amplop', 'Amplop Digital') }}
                 </h2>
+                <img src="{{ $asetSunda['ukiranPembatas'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
+                    class="relative z-10 w-36 mx-auto pt-1 opacity-85">
             </div>
 
             <div class="px-5 sm:px-6 py-7 text-center text-[#4A2020] space-y-5">
                 <p data-gsap="teks" class="text-xs sm:text-[13px] text-[#4A2020]/78 leading-relaxed max-w-xs mx-auto">
-                    {{ $undangan->teksKustom('pengantar_amplop', 'Doa restu Bapa/Ibu/Saderek mangrupikeun kado pangsaena. Bilih kersa ngintun tanda kasih, mangga tiasa liwat:') }}
+                    {{ $undangan->teksKustom('pengantar_amplop', 'Tanpa mengurangi rasa hormat, bagi Bapak/Ibu/Saudara/i yang ingin memberikan tanda kasih untuk kami, dapat melalui:') }}
                 </p>
 
                 <div data-gsap="mekar" data-gsap-delay="0.08">
                     <button type="button" @click="amplopTerbuka = !amplopTerbuka; window.SesiTemuSinema?.refresh(360)"
                         :aria-expanded="amplopTerbuka.toString()"
                         class="sunda-tombol-marun inline-flex items-center justify-center gap-2 rounded-full px-6 py-2.5 text-xs font-bold uppercase tracking-[0.14em] transition active:scale-95 cursor-pointer">
-                        <svg class="h-3.5 w-3.5 text-[#E7C87D]" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        <svg class="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                             stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <rect x="3" y="8" width="18" height="4" rx="1" />
-                            <path d="M12 8v13" />
-                            <path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7" />
-                            <path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5" />
+                            <rect width="20" height="16" x="2" y="4" rx="2" />
+                            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
                         </svg>
-                        <span x-text="amplopTerbuka ? 'Tutup Rekening' : 'Buka Amplop Digital'"></span>
-                        <svg class="h-3.5 w-3.5 text-[#E7C87D] transition-transform duration-300"
+                        <span x-text="amplopTerbuka ? 'Tutup Amplop Digital' : 'Buka Amplop Digital'">Buka Amplop
+                            Digital</span>
+                        <svg class="h-3.5 w-3.5 shrink-0 transition-transform duration-300"
                             :class="amplopTerbuka ? 'rotate-180' : ''" viewBox="0 0 24 24" fill="none"
                             stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"
                             aria-hidden="true">
@@ -71,7 +72,13 @@
 
     <section id="buku-tamu"
         class="relative bg-[#5A1E1E] shadow-[0_0_0_2px_#5A1E1E] text-[#FAF4E8] py-14 px-5 overflow-hidden">
-        <div class="max-w-md mx-auto">
+        <img src="{{ $asetSunda['tiraiKujang'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
+            class="pointer-events-none absolute top-4 -left-3 w-20 sm:w-24 opacity-[0.16]"
+            style="-webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,1) 65%, transparent 100%); mask-image: linear-gradient(180deg, rgba(0,0,0,1) 65%, transparent 100%);">
+        <img src="{{ $asetSunda['tiraiKujang'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
+            class="pointer-events-none absolute top-4 -right-3 w-20 sm:w-24 -scale-x-100 opacity-[0.16]"
+            style="-webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,1) 65%, transparent 100%); mask-image: linear-gradient(180deg, rgba(0,0,0,1) 65%, transparent 100%);">
+        <div class="relative z-10 max-w-md mx-auto">
             <div class="text-center space-y-2">
                 <img src="{{ $asetSunda['siger'] }}" alt="" loading="lazy" decoding="async"
                     data-gsap="turun" class="w-14 mx-auto drop-shadow-lg">
@@ -292,13 +299,19 @@
     <section class="relative px-4 py-12 space-y-6 overflow-hidden">
         @if ($undangan->fiturAktif('doa_pengantin'))
             <div data-section-doa-pengantin="priangan"
-                class="max-w-md mx-auto rounded-[1.75rem] border-2 border-[#C59B43]/75 bg-[#FFFBF4] px-6 py-9 text-center text-[#4A2020] shadow-[0_18px_42px_-16px_rgba(74,23,23,0.22)] space-y-4 kartu-3d">
-                <p data-gsap="turun" class="text-[10px] font-bold uppercase tracking-[0.34em] text-[#8E6620]">Doa
+                class="relative overflow-hidden max-w-md mx-auto rounded-[1.75rem] border-2 border-[#C59B43]/75 bg-[#FFFBF4] px-6 py-9 text-center text-[#4A2020] shadow-[0_18px_42px_-16px_rgba(74,23,23,0.22)] space-y-4 kartu-3d">
+                <img src="{{ $asetSunda['sudutEmas'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
+                    class="pointer-events-none absolute top-2 left-2 w-14 opacity-55">
+                <img src="{{ $asetSunda['sudutEmas'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
+                    class="pointer-events-none absolute top-2 right-2 w-14 -scale-x-100 opacity-55">
+                <p data-gsap="turun" class="relative z-10 text-[10px] font-bold uppercase tracking-[0.34em] text-[#8E6620]">Doa
                     Restu</p>
                 <h2 data-gsap="naik"
-                    class="font-serif text-2xl sm:text-3xl font-bold uppercase tracking-[0.12em] text-[#5A1E1E]">
+                    class="relative z-10 font-serif text-2xl sm:text-3xl font-bold uppercase tracking-[0.12em] text-[#5A1E1E]">
                     {{ $doaPengantin['judul'] }}
                 </h2>
+                <img src="{{ $asetSunda['ukiranPembatas'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
+                    class="relative z-10 w-36 mx-auto opacity-80">
                 @if ($doaPengantin['arab'] !== '')
                     <p data-gsap="mekar" data-gsap-delay="0.06"
                         class="text-xl sm:text-2xl leading-loose text-[#5A1E1E]" style="font-family: 'Amiri', serif;"
@@ -320,11 +333,17 @@
 
         @if ($adaTurutMengundang)
             <div data-section-turut-mengundang="priangan"
-                class="max-w-md mx-auto rounded-[1.75rem] bg-[#5A1E1E] text-[#FAF4E8] border-2 border-[#C59B43]/65 p-6 text-center shadow-xl space-y-4 kartu-3d">
-                <p data-gsap="turun" class="text-[10px] font-bold uppercase tracking-[0.34em] text-[#E7C87D]">Keluarga
+                class="relative overflow-hidden max-w-md mx-auto rounded-[1.75rem] bg-[#5A1E1E] text-[#FAF4E8] border-2 border-[#C59B43]/65 p-6 text-center shadow-xl space-y-4 kartu-3d">
+                <img src="{{ $asetSunda['sudutEmas'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
+                    class="pointer-events-none absolute top-2 left-2 w-14 opacity-45">
+                <img src="{{ $asetSunda['sudutEmas'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
+                    class="pointer-events-none absolute top-2 right-2 w-14 -scale-x-100 opacity-45">
+                <p data-gsap="turun" class="relative z-10 text-[10px] font-bold uppercase tracking-[0.34em] text-[#E7C87D]">Keluarga
                     Besar</p>
-                <h2 data-gsap="naik" class="font-serif text-2xl font-bold text-white">
+                <h2 data-gsap="naik" class="relative z-10 font-serif text-2xl font-bold text-white">
                     {{ $undangan->teksKustom('judul_turut_mengundang', 'Turut Mengundang') }}</h2>
+                <img src="{{ $asetSunda['ukiranPembatas'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
+                    class="relative z-10 w-36 mx-auto opacity-80">
                 <div class="grid grid-cols-1 {{ !empty($turutWanita) && !empty($turutPria) ? 'sm:grid-cols-2' : '' }} gap-4 text-xs">
                     @if (!empty($turutWanita))
                         <div data-gsap="kiri"
@@ -427,6 +446,10 @@
                     class="inline-block rounded-full border border-[#E7C87D]/35 bg-[#3B1414]/65 px-3.5 py-1 text-[10px] font-medium uppercase tracking-[0.22em] text-[#F3E5AB]">
                     {{ $hashtagPasangan }}
                 </p>
+                <div data-gsap="mekar" aria-hidden="true" class="pt-2 flex justify-center">
+                    <img src="{{ $asetSunda['ukiranPembatas'] }}" alt="" loading="lazy" decoding="async"
+                        class="w-44 sm:w-48 opacity-85">
+                </div>
             </div>
         </div>
     </div>

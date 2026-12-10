@@ -365,8 +365,14 @@
                     setInterval(() => this.perbarui(), 1000);
                 }
             }"
-                class="relative z-10 px-6 {{ $tampilAcaraSunda ? 'pt-12 pb-10' : 'py-12' }} text-center">
-                <div class="max-w-md mx-auto space-y-5">
+                class="relative z-10 px-6 {{ $tampilAcaraSunda ? 'pt-12 pb-10' : 'py-12' }} text-center overflow-hidden">
+                <img src="{{ $asetSunda['tiraiKujang'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
+                    class="pointer-events-none absolute bottom-0 -left-3 w-20 sm:w-24 opacity-[0.18]"
+                    style="-webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,1) 65%, transparent 100%); mask-image: linear-gradient(180deg, rgba(0,0,0,1) 65%, transparent 100%);">
+                <img src="{{ $asetSunda['tiraiKujang'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
+                    class="pointer-events-none absolute bottom-0 -right-3 w-20 sm:w-24 -scale-x-100 opacity-[0.18]"
+                    style="-webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,1) 65%, transparent 100%); mask-image: linear-gradient(180deg, rgba(0,0,0,1) 65%, transparent 100%);">
+                <div class="relative z-10 max-w-md mx-auto space-y-5">
                     <img src="{{ $asetSunda['siger'] }}" alt="" loading="lazy" decoding="async" data-gsap="turun"
                         class="w-14 mx-auto drop-shadow-lg">
 
@@ -893,10 +899,14 @@
         </div>
 
         <div data-gsap="garis"
-            class="mt-7 flex items-center justify-center gap-3 text-[10px] font-semibold uppercase tracking-[0.34em] text-[#E7C87D]/85">
-            <span class="h-px w-10 bg-[#E7C87D]/50"></span>
-            <span>{{ $undangan->nama_panggilan_pria }} &amp; {{ $undangan->nama_panggilan_wanita }}</span>
-            <span class="h-px w-10 bg-[#E7C87D]/50"></span>
+            class="mt-7 flex flex-col items-center justify-center gap-3 text-[10px] font-semibold uppercase tracking-[0.34em] text-[#E7C87D]/85">
+            <div class="flex items-center justify-center gap-3">
+                <span class="h-px w-10 bg-[#E7C87D]/50"></span>
+                <span>{{ $undangan->nama_panggilan_pria }} &amp; {{ $undangan->nama_panggilan_wanita }}</span>
+                <span class="h-px w-10 bg-[#E7C87D]/50"></span>
+            </div>
+            <img src="{{ $asetSunda['ukiranPembatas'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
+                class="w-44 sm:w-52 opacity-80">
         </div>
     </section>
 @endif

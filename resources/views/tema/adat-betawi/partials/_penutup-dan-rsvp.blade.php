@@ -1,12 +1,18 @@
 @if ($undangan->fiturAktif('amplop_digital') && ($undangan->daftarAmplop->isNotEmpty() || $alamatKado !== ''))
     <section data-layout-amplop x-data="{ amplopTerbuka: false }" class="relative py-12 px-5">
         <div
-            class="rounded-[22px] border-[3px] border-[#DAA638] bg-[#FFFDF8]/96 px-6 py-9 text-center text-[#4E1C0A] shadow-2xl space-y-4 kartu-3d">
-            <div class="space-y-1">
+            class="relative overflow-hidden rounded-[22px] border-[3px] border-[#DAA638] bg-[#FFFDF8]/96 px-6 py-9 text-center text-[#4E1C0A] shadow-2xl space-y-4 kartu-3d">
+            <img src="{{ $asetBetawi['ornamenSudut'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
+                class="pointer-events-none absolute top-2 left-2 w-14 sm:w-16 opacity-65">
+            <img src="{{ $asetBetawi['ornamenSudut'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
+                class="pointer-events-none absolute top-2 right-2 w-14 sm:w-16 -scale-x-100 opacity-65">
+            <div class="relative z-10 space-y-1">
                 <p data-gsap="turun" class="text-[10px] font-bold uppercase tracking-[0.32em] text-[#C94558]">Tanda Kasih</p>
                 <h2 data-gsap="naik"
                     class="font-kaligrafi text-[1.95rem] sm:text-[2.15rem] tracking-[0.01em] text-[#762D12] leading-tight">
                     {{ $undangan->teksKustom('judul_amplop', 'Amplop Digital') }}</h2>
+                <img src="{{ $asetBetawi['ukiranPembatas'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
+                    class="w-36 mx-auto pt-1 opacity-85">
             </div>
             <p data-gsap="teks" data-gsap-delay="0.06"
                 class="text-xs sm:text-sm text-[#5E2813]/85 leading-relaxed max-w-xs mx-auto">
@@ -57,6 +63,10 @@
         class="pointer-events-none absolute inset-0 opacity-[0.10]"
         style="background-image: url('{{ $asetBetawi['batikPucuk'] }}'); background-size: 300px auto; background-repeat: repeat; -webkit-mask-image: linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.9) 16%, rgba(0,0,0,0.9) 84%, transparent 100%); mask-image: linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.9) 16%, rgba(0,0,0,0.9) 84%, transparent 100%);">
     </div>
+    <img src="{{ $asetBetawi['ornamenSudut'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
+        class="pointer-events-none absolute top-3 left-3 w-16 sm:w-20 opacity-45">
+    <img src="{{ $asetBetawi['ornamenSudut'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
+        class="pointer-events-none absolute top-3 right-3 w-16 sm:w-20 -scale-x-100 opacity-45">
     <div class="relative z-10 max-w-md mx-auto">
         <div class="text-center space-y-2">
             <img src="{{ $asetBetawi['kembangKelapa'] }}" alt="" data-gsap="turun" loading="lazy" decoding="async"
@@ -307,14 +317,20 @@
     <section class="relative py-12 px-5 space-y-6">
         @if ($undangan->fiturAktif('doa_pengantin'))
             <div data-section-doa-pengantin="betawi"
-                class="rounded-[22px] border-[4px] border-[#DAA638] bg-[#FFFDF8]/96 px-6 py-10 text-center text-[#4E1C0A] shadow-xl space-y-4 kartu-3d">
+                class="relative overflow-hidden rounded-[22px] border-[4px] border-[#DAA638] bg-[#FFFDF8]/96 px-6 py-10 text-center text-[#4E1C0A] shadow-xl space-y-4 kartu-3d">
+                <img src="{{ $asetBetawi['ornamenSudut'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
+                    class="pointer-events-none absolute top-2 left-2 w-14 opacity-60">
+                <img src="{{ $asetBetawi['ornamenSudut'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
+                    class="pointer-events-none absolute top-2 right-2 w-14 -scale-x-100 opacity-60">
                 <h2 data-gsap="naik"
-                    class="font-serif text-2xl sm:text-3xl font-bold uppercase tracking-[0.14em] text-[#762D12]">
+                    class="relative z-10 font-serif text-2xl sm:text-3xl font-bold uppercase tracking-[0.14em] text-[#762D12]">
                     {{ $doaPengantin['judul'] }}
                 </h2>
+                <img src="{{ $asetBetawi['ukiranPembatas'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
+                    class="relative z-10 w-36 mx-auto opacity-85">
                 @if ($doaPengantin['arab'] !== '')
                     <p data-gsap="mekar" data-gsap-delay="0.06"
-                        class="font-serif text-xl sm:text-2xl leading-loose text-[#762D12]"
+                        class="text-xl sm:text-2xl leading-loose text-[#762D12]" style="font-family: 'Amiri', serif;"
                         dir="rtl">
                         {{ $doaPengantin['arab'] }}
                     </p>
@@ -333,11 +349,19 @@
 
         @if ($adaTurutMengundang)
             <div data-section-turut-mengundang="betawi"
-                class="rounded-[22px] border-[4px] border-[#DAA638] bg-[#FFFDF8]/96 px-6 py-10 text-center text-[#4E1C0A] shadow-xl space-y-6 kartu-3d">
-                <h2 data-gsap="naik"
-                    class="font-serif text-2xl sm:text-3xl font-bold uppercase tracking-[0.14em] text-[#762D12]">
-                    {{ $undangan->teksKustom('judul_turut_mengundang', 'Turut Mengundang') }}
-                </h2>
+                class="relative overflow-hidden rounded-[22px] border-[4px] border-[#DAA638] bg-[#FFFDF8]/96 px-6 py-10 text-center text-[#4E1C0A] shadow-xl space-y-6 kartu-3d">
+                <img src="{{ $asetBetawi['ornamenSudut'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
+                    class="pointer-events-none absolute top-2 left-2 w-14 opacity-60">
+                <img src="{{ $asetBetawi['ornamenSudut'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
+                    class="pointer-events-none absolute top-2 right-2 w-14 -scale-x-100 opacity-60">
+                <div class="relative z-10 space-y-2">
+                    <h2 data-gsap="naik"
+                        class="font-serif text-2xl sm:text-3xl font-bold uppercase tracking-[0.14em] text-[#762D12]">
+                        {{ $undangan->teksKustom('judul_turut_mengundang', 'Turut Mengundang') }}
+                    </h2>
+                    <img src="{{ $asetBetawi['ukiranPembatas'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
+                        class="w-36 mx-auto opacity-85">
+                </div>
 
                 @if (!empty($turutWanita))
                     <div class="space-y-1.5">

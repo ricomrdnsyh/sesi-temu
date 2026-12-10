@@ -39,12 +39,9 @@
                         </span>
                     </div>
 
-                    <div data-gsap="garis" aria-hidden="true" class="flex items-center justify-center gap-2.5 max-w-[160px] mx-auto">
-                        <span class="h-px flex-1 bg-gradient-to-r from-transparent to-[#D4B46A]/85"></span>
-                        <svg class="w-5 h-5 text-[#B89242]" viewBox="0 0 24 24" fill="currentColor">
-                            <path d="M12 3c2 4 3.5 6.5 3.5 9.5a3.5 3.5 0 0 1-7 0C8.5 9.5 10 7 12 3Zm-6.8 6.8c3.2 1.2 5.1 3.1 5.6 5.6-2.5-.5-4.4-2.4-5.6-5.6Zm13.6 0c-1.2 3.2-3.1 5.1-5.6 5.6.5-2.5 2.4-4.4 5.6-5.6ZM7 18.5h10v1.5H7z"/>
-                        </svg>
-                        <span class="h-px flex-1 bg-gradient-to-l from-transparent to-[#D4B46A]/85"></span>
+                    <div data-gsap="garis" aria-hidden="true" class="flex justify-center">
+                        <img src="{{ $asetEmerald['ukiranPembatas'] }}" alt="" loading="lazy" decoding="async"
+                            class="w-44 sm:w-52 opacity-85">
                     </div>
 
                     @if ($undangan->kutipan_ayat)
@@ -379,6 +376,12 @@
         <img src="{{ $asetEmerald['latarGerbang'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
             class="pointer-events-none absolute inset-0 w-full h-full object-cover opacity-[0.045]"
             style="-webkit-mask-image: linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.85) 26%, rgba(0,0,0,0.85) 74%, transparent 100%); mask-image: linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.85) 26%, rgba(0,0,0,0.85) 74%, transparent 100%);">
+        <img src="{{ $asetEmerald['wayangKiri'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
+            class="pointer-events-none absolute bottom-0 -left-2 w-20 sm:w-24 opacity-[0.20]"
+            style="-webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,1) 65%, transparent 100%); mask-image: linear-gradient(180deg, rgba(0,0,0,1) 65%, transparent 100%);">
+        <img src="{{ $asetEmerald['wayangKanan'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
+            class="pointer-events-none absolute bottom-0 -right-2 w-20 sm:w-24 opacity-[0.20]"
+            style="-webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,1) 65%, transparent 100%); mask-image: linear-gradient(180deg, rgba(0,0,0,1) 65%, transparent 100%);">
 
         <div class="relative z-10 max-w-md mx-auto space-y-5">
             <img src="{{ $asetEmerald['gununganEmas'] }}" alt="" data-gsap="turun"
@@ -874,10 +877,14 @@
         </div>
 
         <div data-gsap="garis"
-            class="mt-7 flex items-center justify-center gap-3 text-[10px] font-semibold uppercase tracking-[0.34em] text-[#D4B46A]/85">
-            <span class="h-px w-10 bg-[#D4B46A]/50"></span>
-            <span>{{ $undangan->nama_panggilan_pria }} &amp; {{ $undangan->nama_panggilan_wanita }}</span>
-            <span class="h-px w-10 bg-[#D4B46A]/50"></span>
+            class="mt-7 flex flex-col items-center justify-center gap-3 text-[10px] font-semibold uppercase tracking-[0.34em] text-[#D4B46A]/85">
+            <div class="flex items-center justify-center gap-3">
+                <span class="h-px w-10 bg-[#D4B46A]/50"></span>
+                <span>{{ $undangan->nama_panggilan_pria }} &amp; {{ $undangan->nama_panggilan_wanita }}</span>
+                <span class="h-px w-10 bg-[#D4B46A]/50"></span>
+            </div>
+            <img src="{{ $asetEmerald['ukiranPembatas'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
+                class="w-44 sm:w-52 opacity-80">
         </div>
     </section>
 @endif

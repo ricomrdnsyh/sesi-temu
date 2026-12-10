@@ -23,6 +23,14 @@
         decoding="async"
         class="pointer-events-none absolute top-0 right-0 w-36 xl:w-44 -scale-x-100 opacity-45 z-10"
     >
+    <img
+        src="{{ $asetJawa['wayangKanan'] }}"
+        alt=""
+        aria-hidden="true"
+        loading="lazy"
+        decoding="async"
+        class="pointer-events-none absolute bottom-2 right-4 w-32 xl:w-40 opacity-40 drop-shadow-[0_10px_24px_rgba(0,0,0,0.65)] z-10"
+    >
 
     <div class="lapis-3d relative z-20 w-full max-w-[270px] xl:max-w-[330px] mx-auto px-6 flex flex-col items-center justify-center text-center text-[#FAF3E6]" style="--depth: 8px; --pz: 20px;">
         <div class="relative w-40 h-40 xl:w-48 xl:h-48 flex items-center justify-center">

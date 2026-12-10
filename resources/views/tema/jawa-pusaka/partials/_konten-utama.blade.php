@@ -11,7 +11,13 @@
             style="background: radial-gradient(ellipse 72% 58% at 50% 38%, rgba(212,175,55,0.16) 0%, transparent 72%);">
         </div>
 
-        {{-- Aksen Mawar Halus di Sudut Bawah Latar Obsidian --}}
+        {{-- Aksen Ukiran Emas Sudut Atas & Mawar Halus di Sudut Bawah Latar Obsidian --}}
+        <img src="{{ $asetPusaka['sudutEmas'] }}" alt="" aria-hidden="true" loading="lazy"
+            decoding="async"
+            class="pointer-events-none absolute top-2 left-2 w-16 sm:w-20 opacity-40">
+        <img src="{{ $asetPusaka['sudutEmas'] }}" alt="" aria-hidden="true" loading="lazy"
+            decoding="async"
+            class="pointer-events-none absolute top-2 right-2 w-16 sm:w-20 -scale-x-100 opacity-40">
         <img src="{{ $asetPusaka['mawarSudut'] }}" alt="" aria-hidden="true" loading="lazy"
             decoding="async"
             class="pointer-events-none absolute bottom-4 left-0 w-24 sm:w-28 -scale-y-100 opacity-[0.26]">
@@ -122,22 +128,11 @@
                 </div>
             @endif
 
-            {{-- Ornamen Filigree Pengunci Bawah (Tanpa Teks Tambahan) --}}
-            <div aria-hidden="true" data-gsap="naik" class="relative z-10 pt-5 pb-1 flex flex-col items-center gap-2.5">
-                <span class="h-4 w-px bg-gradient-to-b from-[#D4AF37]/80 to-[#D4AF37]/20"></span>
-
-                <div class="w-full max-w-[260px] flex items-center justify-center gap-3">
-                    <span class="h-px flex-1 bg-gradient-to-r from-transparent via-[#D4AF37]/40 to-[#D4AF37]/80"></span>
-                    <svg viewBox="0 0 96 22" fill="none" class="w-24 h-5 shrink-0">
-                        <path d="M4 11 H32 L40 4 L48 11 L40 18 L32 11" stroke="#D4AF37" stroke-width="1.1" opacity="0.85" />
-                        <path d="M92 11 H64 L56 4 L48 11 L56 18 L64 11" stroke="#D4AF37" stroke-width="1.1" opacity="0.85" />
-                        <polygon points="48,3 56,11 48,19 40,11" fill="#17171B" stroke="#F6E9BC" stroke-width="1.25" />
-                        <polygon points="48,7.5 51.5,11 48,14.5 44.5,11" fill="#D4AF37" />
-                        <circle cx="24" cy="11" r="1.5" fill="#E8D08B" />
-                        <circle cx="72" cy="11" r="1.5" fill="#E8D08B" />
-                    </svg>
-                    <span class="h-px flex-1 bg-gradient-to-l from-transparent via-[#D4AF37]/40 to-[#D4AF37]/80"></span>
-                </div>
+            {{-- Ornamen Ukiran Emas Pengunci Bawah --}}
+            <div aria-hidden="true" data-gsap="naik" class="relative z-10 pt-5 pb-1 flex flex-col items-center gap-2">
+                <span class="h-3.5 w-px bg-gradient-to-b from-[#D4AF37]/80 to-[#D4AF37]/20"></span>
+                <img src="{{ $asetPusaka['ukiranPembatas'] }}" alt="" loading="lazy" decoding="async"
+                    class="w-56 sm:w-64 opacity-90 drop-shadow-[0_4px_12px_rgba(0,0,0,0.65)]">
             </div>
         </div>
 
@@ -427,6 +422,12 @@
             class="pointer-events-none absolute inset-0 opacity-[0.12] pusaka-kawung-pola"
             style="-webkit-mask-image: linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.9) 22%, rgba(0,0,0,0.9) 78%, transparent 100%); mask-image: linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.9) 22%, rgba(0,0,0,0.9) 78%, transparent 100%);">
         </div>
+        <img src="{{ $asetPusaka['wayangKiri'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
+            class="pointer-events-none absolute bottom-0 -left-2 w-20 sm:w-24 opacity-[0.20]"
+            style="-webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,1) 65%, transparent 100%); mask-image: linear-gradient(180deg, rgba(0,0,0,1) 65%, transparent 100%);">
+        <img src="{{ $asetPusaka['wayangKanan'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
+            class="pointer-events-none absolute bottom-0 -right-2 w-20 sm:w-24 opacity-[0.20]"
+            style="-webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,1) 65%, transparent 100%); mask-image: linear-gradient(180deg, rgba(0,0,0,1) 65%, transparent 100%);">
 
         <div class="relative z-10 max-w-md mx-auto space-y-5">
             <img src="{{ $asetPusaka['gunungan'] }}" alt="" data-gsap="turun" loading="lazy"
@@ -1043,10 +1044,14 @@
         </div>
 
         <div data-gsap="garis"
-            class="mt-7 flex items-center justify-center gap-3 text-[10px] font-semibold uppercase tracking-[0.34em] text-[#E8D08B]/85">
-            <span class="h-px w-10 bg-[#D4AF37]/50"></span>
-            <span>{{ $undangan->nama_panggilan_pria }} &amp; {{ $undangan->nama_panggilan_wanita }}</span>
-            <span class="h-px w-10 bg-[#D4AF37]/50"></span>
+            class="mt-7 flex flex-col items-center justify-center gap-3 text-[10px] font-semibold uppercase tracking-[0.34em] text-[#E8D08B]/85">
+            <div class="flex items-center justify-center gap-3">
+                <span class="h-px w-10 bg-[#D4AF37]/50"></span>
+                <span>{{ $undangan->nama_panggilan_pria }} &amp; {{ $undangan->nama_panggilan_wanita }}</span>
+                <span class="h-px w-10 bg-[#D4AF37]/50"></span>
+            </div>
+            <img src="{{ $asetPusaka['ukiranPembatas'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
+                class="w-44 sm:w-52 opacity-80">
         </div>
     </section>
 @endif

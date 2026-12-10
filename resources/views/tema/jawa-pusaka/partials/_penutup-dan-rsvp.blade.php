@@ -1,13 +1,19 @@
 @if ($undangan->fiturAktif('amplop_digital') && ($undangan->daftarAmplop->isNotEmpty() || $alamatKado !== ''))
     <section data-layout-amplop x-data="{ amplopTerbuka: false }" class="relative py-12 px-5">
         <div
-            class="rounded-[22px] border-[3px] border-[#C9A23F] bg-[#F8F7F4]/95 px-6 py-9 text-center text-[#1A1A1E] shadow-2xl space-y-4 kartu-3d">
-            <div class="space-y-1">
+            class="relative overflow-hidden rounded-[22px] border-[3px] border-[#C9A23F] bg-[#F8F7F4]/95 px-6 py-9 text-center text-[#1A1A1E] shadow-2xl space-y-4 kartu-3d">
+            <img src="{{ $asetPusaka['sudutEmas'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
+                class="pointer-events-none absolute top-2 left-2 w-14 sm:w-16 opacity-60">
+            <img src="{{ $asetPusaka['sudutEmas'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
+                class="pointer-events-none absolute top-2 right-2 w-14 sm:w-16 -scale-x-100 opacity-60">
+            <div class="relative z-10 space-y-1">
                 <p data-gsap="turun" class="text-[10px] font-bold uppercase tracking-[0.32em] text-[#8E6F24]">Tanda Kasih
                 </p>
                 <h2 data-gsap="naik"
                     class="font-kaligrafi text-[1.95rem] sm:text-[2.15rem] tracking-[0.01em] text-[#18181B] leading-tight">
                     {{ $undangan->teksKustom('judul_amplop', 'Amplop Digital') }}</h2>
+                <img src="{{ $asetPusaka['ukiranPembatas'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
+                    class="w-36 mx-auto pt-1 opacity-85">
             </div>
             <p data-gsap="teks" data-gsap-delay="0.06"
                 class="text-xs sm:text-sm text-[#3A3A42] leading-relaxed max-w-xs mx-auto">
@@ -59,6 +65,12 @@
         class="pointer-events-none absolute inset-0 opacity-[0.10] pusaka-kawung-pola"
         style="-webkit-mask-image: linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.9) 16%, rgba(0,0,0,0.9) 84%, transparent 100%); mask-image: linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.9) 16%, rgba(0,0,0,0.9) 84%, transparent 100%);">
     </div>
+    <img src="{{ $asetPusaka['wayangKiri'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
+        class="pointer-events-none absolute top-6 -left-2 w-20 sm:w-24 opacity-[0.18]"
+        style="-webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,1) 65%, transparent 100%); mask-image: linear-gradient(180deg, rgba(0,0,0,1) 65%, transparent 100%);">
+    <img src="{{ $asetPusaka['wayangKanan'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
+        class="pointer-events-none absolute top-6 -right-2 w-20 sm:w-24 opacity-[0.18]"
+        style="-webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,1) 65%, transparent 100%); mask-image: linear-gradient(180deg, rgba(0,0,0,1) 65%, transparent 100%);">
     <div class="relative z-10 max-w-md mx-auto">
         <div class="text-center space-y-2">
             <img src="{{ $asetPusaka['gunungan'] }}" alt="" data-gsap="turun" loading="lazy" decoding="async"
@@ -312,11 +324,17 @@
     <section class="relative py-12 px-5 space-y-6">
         @if ($undangan->fiturAktif('doa_pengantin'))
             <div data-section-doa-pengantin="pusaka"
-                class="rounded-[22px] border-[4px] border-[#C9A23F] bg-[#F8F7F4]/95 px-6 py-10 text-center text-[#1A1A1E] shadow-xl space-y-4 kartu-3d">
+                class="relative overflow-hidden rounded-[22px] border-[4px] border-[#C9A23F] bg-[#F8F7F4]/95 px-6 py-10 text-center text-[#1A1A1E] shadow-xl space-y-4 kartu-3d">
+                <img src="{{ $asetPusaka['sudutEmas'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
+                    class="pointer-events-none absolute top-2 left-2 w-14 opacity-55">
+                <img src="{{ $asetPusaka['sudutEmas'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
+                    class="pointer-events-none absolute top-2 right-2 w-14 -scale-x-100 opacity-55">
                 <h2 data-gsap="naik"
-                    class="font-serif text-2xl sm:text-3xl font-bold uppercase tracking-[0.14em] text-[#18181B]">
+                    class="relative z-10 font-serif text-2xl sm:text-3xl font-bold uppercase tracking-[0.14em] text-[#18181B]">
                     {{ $doaPengantin['judul'] }}
                 </h2>
+                <img src="{{ $asetPusaka['ukiranPembatas'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
+                    class="relative z-10 w-36 mx-auto opacity-80">
                 @if ($doaPengantin['arab'] !== '')
                     <p data-gsap="mekar" data-gsap-delay="0.06"
                         class="text-xl sm:text-2xl leading-loose text-[#18181B]" style="font-family: 'Amiri', serif;"
@@ -338,11 +356,19 @@
 
         @if ($adaTurutMengundang)
             <div data-section-turut-mengundang="pusaka"
-                class="rounded-[22px] border-[4px] border-[#C9A23F] bg-[#F8F7F4]/95 px-6 py-10 text-center text-[#1A1A1E] shadow-xl space-y-6 kartu-3d">
-                <h2 data-gsap="naik"
-                    class="font-serif text-2xl sm:text-3xl font-bold uppercase tracking-[0.14em] text-[#18181B]">
-                    {{ $undangan->teksKustom('judul_turut_mengundang', 'Turut Mengundang') }}
-                </h2>
+                class="relative overflow-hidden rounded-[22px] border-[4px] border-[#C9A23F] bg-[#F8F7F4]/95 px-6 py-10 text-center text-[#1A1A1E] shadow-xl space-y-6 kartu-3d">
+                <img src="{{ $asetPusaka['sudutEmas'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
+                    class="pointer-events-none absolute top-2 left-2 w-14 opacity-55">
+                <img src="{{ $asetPusaka['sudutEmas'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
+                    class="pointer-events-none absolute top-2 right-2 w-14 -scale-x-100 opacity-55">
+                <div class="relative z-10 space-y-2">
+                    <h2 data-gsap="naik"
+                        class="font-serif text-2xl sm:text-3xl font-bold uppercase tracking-[0.14em] text-[#18181B]">
+                        {{ $undangan->teksKustom('judul_turut_mengundang', 'Turut Mengundang') }}
+                    </h2>
+                    <img src="{{ $asetPusaka['ukiranPembatas'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
+                        class="w-36 mx-auto opacity-80">
+                </div>
 
                 @if (!empty($turutWanita))
                     <div class="space-y-1.5">
@@ -376,15 +402,25 @@
     </section>
 @endif
 
-{{-- Penutup: Kartu Pamit Jawa Pusaka --}}
+{{-- Penutup: Kartu Pamit Jawa Pusaka (Editorial Bersih Tanpa Strip Bunga Bawah, selaras Jawa Kusuma) --}}
 <section data-layout-penutup="pusaka"
-    class="relative px-5 pt-20 pb-16 sm:pb-20 overflow-hidden text-[#F5F3EC]">
+    class="relative px-5 pt-20 pb-16 overflow-hidden text-[#F5F3EC]">
     <div aria-hidden="true" class="pointer-events-none absolute inset-0 z-0"
         style="background: linear-gradient(180deg, rgba(17,17,19,0) 0%, rgba(17,17,19,0.22) 12%, rgba(17,17,19,0.6) 26%, rgba(17,17,19,0.9) 42%, #141416 58%, #0E0E10 100%);">
     </div>
     <div aria-hidden="true"
         class="pointer-events-none absolute inset-0 z-0 opacity-[0.14] pusaka-kawung-pola"
         style="-webkit-mask-image: linear-gradient(180deg, transparent 18%, rgba(0,0,0,0.95) 52%, rgba(0,0,0,0.95) 100%); mask-image: linear-gradient(180deg, transparent 18%, rgba(0,0,0,0.95) 52%, rgba(0,0,0,0.95) 100%);">
+    </div>
+
+    {{-- Aksen mawar monokrom lembut di sudut bawah kiri-kanan latar (selaras Jawa Kusuma) --}}
+    <div aria-hidden="true" data-gsap="bunga-kiri" class="pointer-events-none absolute bottom-0 left-0 w-24 sm:w-28 z-10">
+        <img src="{{ $asetPusaka['mawarSudut'] }}" alt="" loading="lazy" decoding="async"
+            class="w-full -scale-y-100 opacity-35">
+    </div>
+    <div aria-hidden="true" data-gsap="bunga-kanan" class="pointer-events-none absolute bottom-0 right-0 w-24 sm:w-28 z-10">
+        <img src="{{ $asetPusaka['mawarSudut'] }}" alt="" loading="lazy" decoding="async"
+            class="w-full -scale-x-100 -scale-y-100 opacity-35">
     </div>
 
     <div class="relative z-20 max-w-[388px] mx-auto">
@@ -431,7 +467,7 @@
                 </div>
             </div>
 
-            <div class="relative px-6 pt-4 pb-10 text-center overflow-hidden">
+            <div class="relative px-6 pt-4 pb-8 text-center overflow-hidden">
                 <span aria-hidden="true"
                     class="pointer-events-none absolute bottom-3 left-3 h-4 w-4 border-b border-l border-[#C9A23F]/65 rounded-bl-sm"></span>
                 <span aria-hidden="true"
@@ -474,29 +510,20 @@
                     </div>
 
                     <div data-gsap="mekar" aria-hidden="true" class="pt-2 flex justify-center">
-                        <svg viewBox="0 0 180 18" fill="none" class="w-36 h-4 text-[#C9A23F]">
-                            <path d="M4 9 H68 M112 9 H176" stroke="currentColor" stroke-width="0.9" stroke-linecap="round" opacity="0.65" />
-                            <path d="M68 9 C76 2 84 2 90 9 C96 2 104 2 112 9" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" />
-                            <path d="M74 9 C80 15 86 15 90 9 C94 15 100 15 106 9" stroke="currentColor" stroke-width="1" stroke-linecap="round" opacity="0.75" />
-                            <polygon points="90,5 94,9 90,13 86,9" fill="#18181B" stroke="currentColor" stroke-width="1" />
-                        </svg>
+                        <img src="{{ $asetPusaka['ukiranPembatas'] }}" alt="" loading="lazy" decoding="async"
+                            class="w-44 sm:w-48 opacity-85">
                     </div>
                 </div>
             </div>
         </div>
 
-        <div data-gsap="naik" data-gsap-delay="0.08" class="relative z-40 mt-4 flex items-center justify-center gap-4">
+        {{-- Mahkota Gunungan Emas Penutup Tenang di Bawah Kartu --}}
+        <div data-gsap="naik" data-gsap-delay="0.08" class="mt-8 flex items-center justify-center gap-4">
             <span aria-hidden="true" class="h-px w-14 bg-gradient-to-r from-transparent to-[#D4AF37]/55"></span>
             <img src="{{ $asetPusaka['gunungan'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
-                class="w-8 opacity-95 drop-shadow-[0_4px_12px_rgba(0,0,0,0.85)]">
+                class="w-9 opacity-90 drop-shadow-[0_4px_12px_rgba(0,0,0,0.85)]">
             <span aria-hidden="true" class="h-px w-14 bg-gradient-to-l from-transparent to-[#D4AF37]/55"></span>
         </div>
-    </div>
-
-    {{-- Rangkaian Bunga Monokrom & Kupu-Kupu Emas di Lapisan Depan Penutup --}}
-    <div data-gsap="bunga-mekar" data-gsap-delay="0.06" class="pointer-events-none absolute -bottom-1 inset-x-0 w-full z-30">
-        <img src="{{ $asetPusaka['bungaBawah'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
-            class="w-full opacity-95 drop-shadow-[0_-10px_22px_rgba(0,0,0,0.62)] bunga-penutup-ayun">
     </div>
 </section>
 

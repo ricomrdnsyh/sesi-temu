@@ -43,11 +43,9 @@
                         </span>
                     </div>
 
-                    <div data-gsap="garis" aria-hidden="true"
-                        class="mx-auto flex items-center justify-center gap-2.5 max-w-[155px]">
-                        <span class="h-px flex-1 bg-gradient-to-r from-transparent to-[#C5A467]/80"></span>
-                        <span class="w-1.5 h-1.5 rotate-45 bg-[#B89242]"></span>
-                        <span class="h-px flex-1 bg-gradient-to-l from-transparent to-[#C5A467]/80"></span>
+                    <div data-gsap="garis" aria-hidden="true" class="flex justify-center">
+                        <img src="{{ $asetJawa['ukiranPembatas'] }}" alt="" loading="lazy" decoding="async"
+                            class="w-44 sm:w-52 opacity-85">
                     </div>
 
                     @if ($undangan->kutipan_ayat)
@@ -378,6 +376,12 @@
             class="pointer-events-none absolute inset-0 opacity-[0.14]"
             style="background-image: url('{{ $asetJawa['batikLatar'] }}'); background-size: 320px auto; background-repeat: repeat; -webkit-mask-image: linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.9) 22%, rgba(0,0,0,0.9) 78%, transparent 100%); mask-image: linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.9) 22%, rgba(0,0,0,0.9) 78%, transparent 100%);">
         </div>
+        <img src="{{ $asetJawa['wayangKiri'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
+            class="pointer-events-none absolute bottom-0 -left-2 w-20 sm:w-24 opacity-[0.20]"
+            style="-webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,1) 65%, transparent 100%); mask-image: linear-gradient(180deg, rgba(0,0,0,1) 65%, transparent 100%);">
+        <img src="{{ $asetJawa['wayangKanan'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
+            class="pointer-events-none absolute bottom-0 -right-2 w-20 sm:w-24 opacity-[0.20]"
+            style="-webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,1) 65%, transparent 100%); mask-image: linear-gradient(180deg, rgba(0,0,0,1) 65%, transparent 100%);">
 
         <div class="relative z-10 max-w-md mx-auto space-y-5">
             <img src="{{ $asetJawa['gunungan'] }}" alt="" data-gsap="turun" loading="lazy"
@@ -895,10 +899,14 @@
         </div>
 
         <div data-gsap="garis"
-            class="mt-7 flex items-center justify-center gap-3 text-[10px] font-semibold uppercase tracking-[0.34em] text-[#D7BB83]/85">
-            <span class="h-px w-10 bg-[#D7BB83]/50"></span>
-            <span>{{ $undangan->nama_panggilan_pria }} &amp; {{ $undangan->nama_panggilan_wanita }}</span>
-            <span class="h-px w-10 bg-[#D7BB83]/50"></span>
+            class="mt-7 flex flex-col items-center justify-center gap-3 text-[10px] font-semibold uppercase tracking-[0.34em] text-[#D7BB83]/85">
+            <div class="flex items-center justify-center gap-3">
+                <span class="h-px w-10 bg-[#D7BB83]/50"></span>
+                <span>{{ $undangan->nama_panggilan_pria }} &amp; {{ $undangan->nama_panggilan_wanita }}</span>
+                <span class="h-px w-10 bg-[#D7BB83]/50"></span>
+            </div>
+            <img src="{{ $asetJawa['ukiranPembatas'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
+                class="w-44 sm:w-52 opacity-80">
         </div>
     </section>
 @endif
