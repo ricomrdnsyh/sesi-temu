@@ -16,7 +16,7 @@
             >
             <div
                 aria-hidden="true"
-                class="pointer-events-none absolute inset-0 z-[2] opacity-[0.26]"
+                class="pointer-events-none absolute inset-0 z-[2] opacity-[0.08]"
                 style="background-image: url('{{ $asetMaroon['batikLatar'] }}'); background-size: 210px auto; background-repeat: repeat; -webkit-mask-image: radial-gradient(ellipse 62% 54% at 50% 47%, rgba(0,0,0,0.12) 0%, rgba(0,0,0,0.88) 76%, rgba(0,0,0,1) 100%); mask-image: radial-gradient(ellipse 62% 54% at 50% 47%, rgba(0,0,0,0.12) 0%, rgba(0,0,0,0.88) 76%, rgba(0,0,0,1) 100%);"
             ></div>
 

@@ -110,6 +110,16 @@ class DatabaseSeeder extends Seeder
                     'aktif' => true,
                 ],
                 [
+                    'nama_tema' => 'Jawa Nila',
+                    'slug' => 'jawa-nila',
+                    'kategori' => 'adat',
+                    'tier' => 'eksklusif',
+                    'harga' => 129000,
+                    'lokasi_view' => 'tema.jawa-nila.index',
+                    'gambar_pratinjau' => 'aset-demo/tema-jawa-nila.webp',
+                    'aktif' => true,
+                ],
+                [
                     'nama_tema' => 'Betawi Kembang',
                     'slug' => 'adat-betawi',
                     'kategori' => 'adat',

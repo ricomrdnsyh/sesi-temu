@@ -184,7 +184,7 @@
             <div data-gsap="turun" data-gsap-delay="0.04" class="flex items-center justify-center gap-2.5">
                 <span aria-hidden="true" class="h-px w-8 bg-gradient-to-r from-transparent to-[#DAA638]"></span>
                 <p class="text-[9.5px] font-bold uppercase tracking-[0.34em] text-[#C94558]">
-                    Abang &amp; None Betawi
+                    The Bride &amp; Groom
                 </p>
                 <span aria-hidden="true" class="h-px w-8 bg-gradient-to-l from-transparent to-[#DAA638]"></span>
             </div>

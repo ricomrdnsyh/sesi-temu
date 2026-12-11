@@ -1,7 +1,8 @@
 @php
     $asetJawa = [
         'latarJoglo' => asset('aset-tema/adat-jawa/latar-joglo-sogan.webp?v=4'),
-        'heroPoster' => asset('aset-tema/adat-jawa/hero-poster.webp?v=4'),
+        'heroPoster' => asset('aset-tema/adat-jawa/hero-poster.webp?v=5'),
+        'heroAkhirHd' => asset('aset-tema/adat-jawa/hero-akhir-hd.webp?v=1'),
         'gunungan' => asset('aset-tema/adat-jawa/gunungan-sogan.webp?v=4'),
         'daunSudut' => asset('aset-tema/adat-jawa/daun-sudut-emas.webp?v=4'),
         'janur' => asset('aset-tema/adat-jawa/janur-sogan.webp?v=4'),
@@ -16,7 +17,7 @@
             ? asset('aset-tema/adat-jawa/jawa-sogan-web.webm?v=4')
             : null,
         'videoHeroMp4' => file_exists(public_path('aset-tema/adat-jawa/jawa-sogan-web.mp4'))
-            ? asset('aset-tema/adat-jawa/jawa-sogan-web.mp4?v=4')
+            ? asset('aset-tema/adat-jawa/jawa-sogan-web.mp4?v=5')
             : null,
     ];
 

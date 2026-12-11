@@ -2,7 +2,8 @@
     $asetEmerald = [
         'latarGerbang' => asset('aset-tema/jawa-emerald/latar-gerbang.webp'),
         'latarLembah' => asset('aset-tema/jawa-emerald/latar-lembah.webp?v=3'),
-        'heroPoster' => asset('aset-tema/jawa-emerald/hero-poster.webp'),
+        'heroPoster' => asset('aset-tema/jawa-emerald/hero-poster.webp?v=4'),
+        'heroAkhirHd' => asset('aset-tema/jawa-emerald/hero-akhir-hd.webp?v=1'),
         'gununganEmas' => asset('aset-tema/jawa-emerald/gunungan-emas.webp?v=3'),
         'kawungEmerald' => asset('aset-tema/jawa-emerald/kawung-emerald.webp'),
         'anggrekSudut' => asset('aset-tema/jawa-emerald/anggrek-sudut.webp?v=3'),
@@ -15,7 +16,7 @@
             ? asset('aset-tema/jawa-emerald/jawa-emerald-motion-hero.webm?v=3')
             : null,
         'videoHeroMp4' => file_exists(public_path('aset-tema/jawa-emerald/jawa-emerald-motion-hero.mp4'))
-            ? asset('aset-tema/jawa-emerald/jawa-emerald-motion-hero.mp4?v=3')
+            ? asset('aset-tema/jawa-emerald/jawa-emerald-motion-hero.mp4?v=4')
             : null,
     ];
 

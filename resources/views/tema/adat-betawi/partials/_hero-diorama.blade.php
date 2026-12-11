@@ -57,17 +57,29 @@
                 style="transform: translateZ(0);"
                 class="absolute inset-0 z-10 w-full h-full object-cover object-center bg-[#F4E9D3] pointer-events-none select-none"
             >
-                @if (!empty($asetBetawi['videoHeroWebm']))
-                    <source src="{{ $asetBetawi['videoHeroWebm'] }}" type="video/webm">
-                @endif
                 @if (!empty($asetBetawi['videoHeroMp4']))
+                    <source src="{{ $asetBetawi['videoHeroMp4'] }}" type="video/mp4">
+                @endif
+                @if (!empty($asetBetawi['videoHeroWebm']))
                     <source
-                        src="{{ $asetBetawi['videoHeroMp4'] }}"
-                        type="video/mp4"
+                        src="{{ $asetBetawi['videoHeroWebm'] }}"
+                        type="video/webm"
                         x-on:error="videoHeroGagal = true; teksHeroTampil = true; videoHeroSedangIntro = false;"
                     >
                 @endif
             </video>
+            @if (!empty($asetBetawi['heroAkhirHd']))
+                <img
+                    src="{{ $asetBetawi['heroAkhirHd'] }}"
+                    alt=""
+                    aria-hidden="true"
+                    x-show="videoHeroSelesai && !videoHeroGagal"
+                    x-transition.opacity.duration.500ms
+                    x-cloak
+                    decoding="async"
+                    class="absolute inset-0 z-[11] w-full h-full object-cover object-center pointer-events-none select-none"
+                >
+            @endif
         @endif
 
         {{-- Blok teks pasangan presisi di dalam bingkai lengkung berundak putih-emas di atas Rumah Kebaya --}}

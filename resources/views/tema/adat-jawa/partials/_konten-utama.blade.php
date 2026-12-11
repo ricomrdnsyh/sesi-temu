@@ -72,10 +72,16 @@
             class="pointer-events-none absolute inset-2.5 rounded-t-[3.9rem] rounded-b-[1.7rem] border border-[#D7BB83]/50 z-10">
         </div>
 
-        <img src="{{ $asetJawa['daunSudut'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
-            class="pointer-events-none absolute top-0 left-0 w-24 sm:w-28 opacity-75 z-10">
-        <img src="{{ $asetJawa['daunSudut'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
-            class="pointer-events-none absolute top-0 right-0 w-24 sm:w-28 -scale-x-100 opacity-75 z-10">
+        <div aria-hidden="true" data-gsap="bunga-sudut-kiri"
+            class="pointer-events-none absolute top-0 left-0 w-24 sm:w-28 z-10">
+            <img src="{{ $asetJawa['daunSudut'] }}" alt="" loading="lazy" decoding="async"
+                class="w-full opacity-75">
+        </div>
+        <div aria-hidden="true" data-gsap="bunga-sudut-kanan"
+            class="pointer-events-none absolute top-0 right-0 w-24 sm:w-28 z-10">
+            <img src="{{ $asetJawa['daunSudut'] }}" alt="" loading="lazy" decoding="async"
+                class="w-full -scale-x-100 opacity-75">
+        </div>
 
         <div class="relative z-20 space-y-8">
             <div class="space-y-2.5">
@@ -87,7 +93,7 @@
                 <div data-gsap="turun" data-gsap-delay="0.04" class="flex items-center justify-center gap-2.5 pt-0.5">
                     <span aria-hidden="true" class="h-px w-8 bg-gradient-to-r from-transparent to-[#C5A467]/85"></span>
                     <p class="text-[9.5px] font-semibold uppercase tracking-[0.34em] text-[#8C6823]">
-                        Pawiwahan Ageng
+                        The Bride &amp; Groom
                     </p>
                     <span aria-hidden="true" class="h-px w-8 bg-gradient-to-l from-transparent to-[#C5A467]/85"></span>
                 </div>
@@ -133,8 +139,8 @@
             @foreach ($daftarMempelaiKeraton as $m)
                 <article class="group space-y-4">
                     {{-- Bingkai Medali Oval Ukiran Keraton Prada Emas + Mahkota Gunungan + Ronce Melati + Bunga Sogan --}}
-                    <div data-gsap="potret"
-                        class="relative mx-auto w-[244px] sm:w-[260px] aspect-[3/4] flex items-center justify-center">
+                    <div class="relative mx-auto w-[244px] sm:w-[260px] aspect-[3/4] flex items-center justify-center">
+                        <div data-gsap="potret" class="relative w-full h-full flex items-center justify-center">
                         {{-- Pendar hangat emas lembut di belakang bingkai --}}
                         <div aria-hidden="true" class="pointer-events-none absolute inset-4 rounded-[50%] opacity-65"
                             style="background: radial-gradient(ellipse at center, rgba(215,187,131,0.34) 0%, rgba(215,187,131,0) 72%);">
@@ -263,11 +269,14 @@
                             <polygon points="150,356 157,363 150,370 143,363" fill="#472A1C" stroke="#EBD197"
                                 stroke-width="1.2" />
                         </svg>
+                        </div>
 
-                        {{-- Karangan bunga mawar & melati sogan melengkung memeluk dasar bingkai oval --}}
-                        <img src="{{ $asetJawa['bungaDepan'] }}" alt="" aria-hidden="true" loading="lazy"
-                            decoding="async"
-                            class="pointer-events-none absolute -bottom-3 left-1/2 -translate-x-1/2 w-[114%] max-w-none z-30 drop-shadow-[0_6px_12px_rgba(43,24,15,0.22)]">
+                        {{-- Karangan bunga mawar & melati sogan mekar halus memeluk dasar bingkai oval --}}
+                        <div data-gsap="bunga-mekar" data-gsap-delay="0.14" aria-hidden="true"
+                            class="pointer-events-none absolute -bottom-3 -inset-x-[7%] w-[114%] max-w-none z-30 origin-bottom">
+                            <img src="{{ $asetJawa['bungaDepan'] }}" alt="" loading="lazy" decoding="async"
+                                class="block w-full drop-shadow-[0_6px_12px_rgba(43,24,15,0.22)]">
+                        </div>
                     </div>
 
                     <div class="pt-2 space-y-1.5">
@@ -332,7 +341,7 @@
         </div>
 
         <img src="{{ $asetJawa['bungaDepan'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
-            data-gsap="naik"
+            data-gsap="bunga-mekar"
             class="pointer-events-none absolute -bottom-1 inset-x-0 w-full z-20 opacity-95 drop-shadow-[0_-6px_14px_rgba(43,24,15,0.2)]">
     </div>
 </section>
@@ -373,7 +382,7 @@
     }"
         class="relative -mt-px bg-[#472A1C] shadow-[0_0_0_2px_#472A1C] text-[#FFFAF5] px-6 py-12 text-center overflow-hidden">
         <div aria-hidden="true"
-            class="pointer-events-none absolute inset-0 opacity-[0.14]"
+            class="pointer-events-none absolute inset-0 opacity-[0.05]"
             style="background-image: url('{{ $asetJawa['batikLatar'] }}'); background-size: 320px auto; background-repeat: repeat; -webkit-mask-image: linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.9) 22%, rgba(0,0,0,0.9) 78%, transparent 100%); mask-image: linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.9) 22%, rgba(0,0,0,0.9) 78%, transparent 100%);">
         </div>
         <img src="{{ $asetJawa['wayangKiri'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
@@ -391,7 +400,7 @@
                 <div class="flex items-center justify-center gap-2.5">
                     <span aria-hidden="true" class="h-px w-7 bg-gradient-to-r from-transparent to-[#D7BB83]/80"></span>
                     <p class="text-[9.5px] font-semibold uppercase tracking-[0.34em] text-[#E6C987]">
-                        Menuju Pawiwahan
+                        Menuju Hari Bahagia
                     </p>
                     <span aria-hidden="true" class="h-px w-7 bg-gradient-to-l from-transparent to-[#D7BB83]/80"></span>
                 </div>
@@ -451,7 +460,7 @@
     <section data-layout-acara="keraton"
         class="relative bg-[#472A1C] shadow-[0_0_0_2px_#472A1C] px-5 pt-4 pb-16 space-y-8 overflow-hidden">
         <div aria-hidden="true"
-            class="pointer-events-none absolute inset-0 opacity-[0.11]"
+            class="pointer-events-none absolute inset-0 opacity-[0.05]"
             style="background-image: url('{{ $asetJawa['batikLatar'] }}'); background-size: 320px auto; background-repeat: repeat; -webkit-mask-image: linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.9) 14%, rgba(0,0,0,0.9) 86%, transparent 100%); mask-image: linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.9) 14%, rgba(0,0,0,0.9) 86%, transparent 100%);">
         </div>
 

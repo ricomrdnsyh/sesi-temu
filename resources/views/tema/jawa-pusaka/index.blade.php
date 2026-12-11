@@ -1,7 +1,8 @@
 @php
     $asetPusaka = [
         'latarPusaka' => asset('aset-tema/jawa-pusaka/latar-pusaka.webp?v=1'),
-        'heroPoster' => asset('aset-tema/jawa-pusaka/hero-poster.webp?v=1'),
+        'heroPoster' => asset('aset-tema/jawa-pusaka/hero-poster.webp?v=2'),
+        'heroAkhirHd' => asset('aset-tema/jawa-pusaka/hero-akhir-hd.webp?v=1'),
         'gunungan' => asset('aset-tema/jawa-pusaka/gunungan-pusaka.webp?v=2'),
         'mawarSudut' => asset('aset-tema/jawa-pusaka/mawar-sudut-pusaka.webp?v=1'),
         'bungaBawah' => asset('aset-tema/jawa-pusaka/bunga-bawah-pusaka.webp?v=1'),
@@ -15,7 +16,7 @@
             ? asset('aset-tema/jawa-pusaka/jawa-pusaka-motion-hero.webm?v=1')
             : null,
         'videoHeroMp4' => file_exists(public_path('aset-tema/jawa-pusaka/jawa-pusaka-motion-hero.mp4'))
-            ? asset('aset-tema/jawa-pusaka/jawa-pusaka-motion-hero.mp4?v=1')
+            ? asset('aset-tema/jawa-pusaka/jawa-pusaka-motion-hero.mp4?v=2')
             : null,
     ];
 

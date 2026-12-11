@@ -57,17 +57,29 @@
                 style="transform: translateZ(0);"
                 class="absolute inset-0 z-10 w-full h-full object-cover object-center bg-[#380C18] pointer-events-none select-none"
             >
-                @if (!empty($asetMaroon['videoHeroWebm']))
-                    <source src="{{ $asetMaroon['videoHeroWebm'] }}" type="video/webm">
-                @endif
                 @if (!empty($asetMaroon['videoHeroMp4']))
+                    <source src="{{ $asetMaroon['videoHeroMp4'] }}" type="video/mp4">
+                @endif
+                @if (!empty($asetMaroon['videoHeroWebm']))
                     <source
-                        src="{{ $asetMaroon['videoHeroMp4'] }}"
-                        type="video/mp4"
+                        src="{{ $asetMaroon['videoHeroWebm'] }}"
+                        type="video/webm"
                         x-on:error="videoHeroGagal = true; teksHeroTampil = true; videoHeroSedangIntro = false;"
                     >
                 @endif
             </video>
+            @if (!empty($asetMaroon['heroAkhirHd']))
+                <img
+                    src="{{ $asetMaroon['heroAkhirHd'] }}"
+                    alt=""
+                    aria-hidden="true"
+                    x-show="videoHeroSelesai && !videoHeroGagal"
+                    x-transition.opacity.duration.500ms
+                    x-cloak
+                    decoding="async"
+                    class="absolute inset-0 z-[11] w-full h-full object-cover object-center pointer-events-none select-none"
+                >
+            @endif
         @endif
 
         {{-- Blok teks pasangan presisi di ruang langit Kawung krem-cerah di atas atap Joglo Maroon --}}

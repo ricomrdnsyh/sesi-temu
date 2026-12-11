@@ -415,6 +415,12 @@ class Tema extends Model
                 'dukungan_tf' => true,
                 'warna_aksen' => '#18181B',
             ],
+            'jawa-nila' => [
+                'font_label' => 'Pinyon Script + Cormorant Infant',
+                'deskripsi' => 'Gerbang gebyok biru nila yang membuka lanskap Joglo porselen bergaya Toile de Jouy, palem merah muda, dan bingkai keraton yang anggun.',
+                'dukungan_tf' => true,
+                'warna_aksen' => '#2A415E',
+            ],
             'adat-betawi' => [
                 'font_label' => 'Berkshire Swash + Marcellus',
                 'deskripsi' => 'Kemeriahan adat Betawi Jakarta dengan Rumah Kebaya, ukiran Gigi Balang, dan warna-warna ceria yang hangat.',
@@ -533,32 +539,39 @@ class Tema extends Model
                 'urutan' => 10,
             ],
             [
+                'judul' => 'Puspita Kang Manis Ayu',
+                'artis' => 'Adat Jawa Romantis',
+                'path_file' => 'musik/puspita-kang-manis-ayu.mp3',
+                'kategori' => 'Adat Jawa Modern',
+                'urutan' => 11,
+            ],
+            [
                 'judul' => 'Gending Temanten Kebo Giro',
                 'artis' => 'Karawitan Adat Jawa',
                 'path_file' => 'musik/gamelan-lembut.mp3',
                 'kategori' => 'Adat Jawa Klasik',
-                'urutan' => 11,
+                'urutan' => 12,
             ],
             [
                 'judul' => 'Degung Sabilulungan',
                 'artis' => 'Kacapi Suling Priangan',
                 'path_file' => 'musik/degung-sabilulungan.mp3',
                 'kategori' => 'Adat Sunda',
-                'urutan' => 12,
+                'urutan' => 13,
             ],
             [
                 'judul' => 'Barakallahu Lakuma',
                 'artis' => 'Maher Zain',
                 'path_file' => 'musik/barakallahu-lakuma.mp3',
                 'kategori' => 'Islami & Walimah',
-                'urutan' => 13,
+                'urutan' => 14,
             ],
             [
                 'judul' => "Rahmatun Lil'Alameen",
                 'artis' => 'Maher Zain',
                 'path_file' => 'musik/rahmatun-lil-alameen.mp3',
                 'kategori' => 'Islami & Syahdu',
-                'urutan' => 14,
+                'urutan' => 15,
             ],
         ];
     }
@@ -578,12 +591,46 @@ class Tema extends Model
             'jawa-emerald' => 'musik/widodari-wedding-instrumental.mp3',
             'jawa-maroon' => 'musik/cundamani-keroncong.mp3',
             'jawa-pusaka' => 'musik/sinarengan-denny-caknan.mp3',
+            'jawa-nila' => 'musik/puspita-kang-manis-ayu.mp3',
             'adat-betawi' => 'musik/lagu-pernikahan-kita.mp3',
             'sunda-kancana' => 'musik/degung-sabilulungan.mp3',
             'islami-syari' => 'musik/barakallahu-lakuma.mp3',
             'islamic-heavenly' => 'musik/rahmatun-lil-alameen.mp3',
             default => 'musik/penjaga-hati.mp3',
         };
+    }
+
+    /**
+     * Warna chrome browser HP (address bar Chrome/Android, status bar & overscroll Safari iOS)
+     * agar menyatu dengan palet masing-masing tema undangan.
+     */
+    public static function warnaBrowserUntukSlug(?string $slug): string
+    {
+        return match ($slug) {
+            'jawa-nila' => '#1D2F47',
+            'jawa-pusaka' => '#141416',
+            'jawa-maroon' => '#4A1120',
+            'jawa-emerald' => '#0C2B22',
+            'jawa-kedaton', 'adat-jawa' => '#2B180F',
+            'adat-betawi' => '#762D12',
+            'sunda-kancana', 'sunda-heritage' => '#4A1717',
+            'islami-syari' => '#0E3A36',
+            'islamic-heavenly' => '#091322',
+            'luxury-noir' => '#0B0B0F',
+            'royal-ivory' => '#FBF8F3',
+            'rustic-floral' => '#2E4238',
+            'velvet-garden' => '#12261F',
+            'editorial-monokrom' => '#141418',
+            default => '#1D2F47',
+        };
+    }
+
+    /**
+     * Menentukan apakah warna browser tema tergolong gelap untuk status bar iOS.
+     */
+    public static function statusBarBrowserGelap(?string $slug): bool
+    {
+        return ! in_array($slug, ['royal-ivory'], true);
     }
 
     /**
@@ -742,7 +789,7 @@ class Tema extends Model
                 'kanan_bg' => '#FFFAF5',
                 'kanan_teks' => '#2B180F',
                 'tanggal_pendek' => '28 · 12 · 26',
-                'tagline' => 'Pawiwahan',
+                'tagline' => 'The Wedding Of',
                 'gelap' => true,
                 'editorial' => false,
                 'islami' => false,
@@ -764,7 +811,7 @@ class Tema extends Model
                 'kanan_bg' => '#FAF6EC',
                 'kanan_teks' => '#0C2B22',
                 'tanggal_pendek' => '30 · 12 · 26',
-                'tagline' => 'Pawiwahan Ageng',
+                'tagline' => 'The Wedding Of',
                 'gelap' => true,
                 'editorial' => false,
                 'islami' => false,
@@ -786,7 +833,7 @@ class Tema extends Model
                 'kanan_bg' => '#FCF7F1',
                 'kanan_teks' => '#380C18',
                 'tanggal_pendek' => '21 · 11 · 26',
-                'tagline' => 'Pawiwahan Agung',
+                'tagline' => 'The Wedding Of',
                 'gelap' => true,
                 'editorial' => false,
                 'islami' => false,
@@ -808,8 +855,30 @@ class Tema extends Model
                 'kanan_bg' => '#F8F7F4',
                 'kanan_teks' => '#18181B',
                 'tanggal_pendek' => '28 · 11 · 26',
-                'tagline' => 'Pawiwahan Pusaka',
+                'tagline' => 'The Wedding Of',
                 'gelap' => true,
+                'editorial' => false,
+                'islami' => false,
+            ],
+            'jawa-nila' => [
+                'latar_css' => 'radial-gradient(circle at 50% 42%, #476487 0%, #263B56 54%, #132133 100%)',
+                'lantai_hex' => '#EDF4F9',
+                'layar_kiri_bg' => 'linear-gradient(180deg, #273E5A 0%, #17273B 100%)',
+                'layar_kiri_teks' => '#F4F8FB',
+                'kotak_countdown_bg' => '#D9A7AE',
+                'kotak_countdown_teks' => '#1D2F47',
+                'tombol_kiri_bg' => 'linear-gradient(135deg, #F7FAFD 0%, #DCE7F2 100%)',
+                'tombol_kiri_teks' => '#1D2F47',
+                'kartu_arch_bg' => '#F6F9FC',
+                'kartu_arch_teks' => '#1D2F47',
+                'tengah_scrim' => 'linear-gradient(180deg, rgba(29,47,71,0.34) 0%, rgba(29,47,71,0.06) 22%, rgba(29,47,71,0.0) 48%, rgba(29,47,71,0.18) 66%, rgba(29,47,71,0.78) 84%, rgba(19,33,51,0.92) 100%)',
+                'tengah_teks' => '#1D2F47',
+                'tengah_aksen' => '#C4838E',
+                'kanan_bg' => '#F6F9FC',
+                'kanan_teks' => '#1D2F47',
+                'tanggal_pendek' => '19 · 12 · 26',
+                'tagline' => 'The Wedding Of',
+                'gelap' => false,
                 'editorial' => false,
                 'islami' => false,
             ],
@@ -830,7 +899,7 @@ class Tema extends Model
                 'kanan_bg' => '#FCF8EE',
                 'kanan_teks' => '#4E1C0A',
                 'tanggal_pendek' => '14 · 11 · 26',
-                'tagline' => 'Adat Betawi',
+                'tagline' => 'The Wedding Of',
                 'gelap' => true,
                 'editorial' => false,
                 'islami' => false,
@@ -852,7 +921,7 @@ class Tema extends Model
                 'kanan_bg' => '#FAF4E8',
                 'kanan_teks' => '#4A2020',
                 'tanggal_pendek' => '19 · 12 · 26',
-                'tagline' => 'Sampurasun',
+                'tagline' => 'The Wedding Of',
                 'gelap' => true,
                 'editorial' => false,
                 'islami' => false,

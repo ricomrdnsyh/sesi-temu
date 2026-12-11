@@ -62,7 +62,7 @@
 <section id="buku-tamu"
     class="relative bg-[#4A1120] shadow-[0_0_0_2px_#4A1120] text-[#FCF7F1] py-14 px-5 overflow-hidden">
     <div aria-hidden="true"
-        class="pointer-events-none absolute inset-0 opacity-[0.10]"
+        class="pointer-events-none absolute inset-0 opacity-[0.045]"
         style="background-image: url('{{ $asetMaroon['batikLatar'] }}'); background-size: 320px auto; background-repeat: repeat; -webkit-mask-image: linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.9) 16%, rgba(0,0,0,0.9) 84%, transparent 100%); mask-image: linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.9) 16%, rgba(0,0,0,0.9) 84%, transparent 100%);">
     </div>
     <img src="{{ $asetMaroon['wayangKiri'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
@@ -456,7 +456,7 @@
                         <img src="{{ $asetMaroon['gunungan'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
                             class="relative z-10 w-12 mx-auto drop-shadow-[0_6px_14px_rgba(18,3,7,0.7)] animasi-ayun-3d">
                         <p class="relative z-10 mt-2.5 text-[9.5px] font-semibold uppercase tracking-[0.38em] text-[#E5C57B]">
-                            Pawiwahan Agung
+                            The Wedding Of
                         </p>
                     </div>
                 @endif

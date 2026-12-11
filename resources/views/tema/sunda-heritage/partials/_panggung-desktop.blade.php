@@ -42,7 +42,7 @@
         </div>
 
         <p class="mt-4 text-[10px] xl:text-[11px] font-semibold uppercase tracking-[0.34em] text-[#F3E5AB]">
-            Sampurasun &bull; Sunda Heritage
+            The Wedding Of
         </p>
 
         <h2 class="mt-3 font-serif text-3xl xl:text-4xl 2xl:text-5xl font-bold leading-tight text-white drop-shadow">

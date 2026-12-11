@@ -1,7 +1,8 @@
 @php
     $asetBetawi = [
         'latarRumah' => asset('aset-tema/adat-betawi/latar-rumah-kebaya.webp?v=1'),
-        'heroPoster' => asset('aset-tema/adat-betawi/hero-poster.webp?v=1'),
+        'heroPoster' => asset('aset-tema/adat-betawi/hero-poster.webp?v=2'),
+        'heroAkhirHd' => asset('aset-tema/adat-betawi/hero-akhir-hd.webp?v=1'),
         'gigiBalang' => asset('aset-tema/adat-betawi/gigi-balang-betawi.webp?v=2'),
         'batikPucuk' => asset('aset-tema/adat-betawi/batik-pucuk-rebung.webp?v=2'),
         'kembangKelapa' => asset('aset-tema/adat-betawi/kembang-kelapa-crest.webp?v=2'),
@@ -11,7 +12,7 @@
             ? asset('aset-tema/adat-betawi/adat-betawi-motion-hero.webm?v=1')
             : null,
         'videoHeroMp4' => file_exists(public_path('aset-tema/adat-betawi/adat-betawi-motion-hero.mp4'))
-            ? asset('aset-tema/adat-betawi/adat-betawi-motion-hero.mp4?v=1')
+            ? asset('aset-tema/adat-betawi/adat-betawi-motion-hero.mp4?v=2')
             : null,
     ];
 

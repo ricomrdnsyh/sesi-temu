@@ -1,5 +1,7 @@
 @php
     $tanpaFoto = $undangan->modeTanpaFoto();
+    $warnaBrowserTema = \App\Models\Tema::warnaBrowserUntukSlug($tema->slug);
+    $statusBarBrowserGelap = \App\Models\Tema::statusBarBrowserGelap($tema->slug);
     $ogJudul = 'Pratinjau '.$tema->nama_tema.' — SesiTemu';
     $ogDeskripsi = 'Pratinjau live demo tema '.$tema->nama_tema.' — The Wedding of '.$undangan->nama_panggilan_pria.' & '.$undangan->nama_panggilan_wanita.'.';
     $ogGambar = $tanpaFoto
@@ -12,7 +14,11 @@
 
 <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="{{ $warnaBrowserTema }}">
+    <meta name="msapplication-navbutton-color" content="{{ $warnaBrowserTema }}">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="{{ $statusBarBrowserGelap ? 'black-translucent' : 'default' }}">
     <title>{{ $ogJudul }}</title>
     <link rel="icon" type="image/png" href="{{ asset('favicon.png') }}">
     <link rel="apple-touch-icon" href="{{ asset('favicon.png') }}">

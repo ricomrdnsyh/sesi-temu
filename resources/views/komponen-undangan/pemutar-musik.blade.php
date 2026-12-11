@@ -15,6 +15,7 @@
             'jawa-emerald' => 'rounded-full border-2 border-[#D4B46A] bg-[#0C2B22]/92 text-[#F2E2B2] shadow-lg',
             'jawa-maroon' => 'rounded-full border-2 border-[#E5C57B] bg-[#4A1120]/92 text-[#F6E6B8] shadow-lg',
             'jawa-pusaka' => 'rounded-full border-2 border-[#D4AF37] bg-[#141416]/92 text-[#F6E9BC] shadow-lg',
+            'jawa-nila' => 'rounded-full border-2 border-[#D9A7AE] bg-[#1D2F47]/92 text-[#F4F8FB] shadow-lg',
             'adat-betawi' => 'rounded-full border-2 border-[#DAA638] bg-[#762D12]/92 text-[#F5D984] shadow-lg',
             'sunda-kancana', 'sunda-heritage' => 'rounded-full border-2 border-[#E7C87D] bg-[#3B1414]/92 text-[#F3E5AB] shadow-lg',
             'islami-syari' => 'rounded-full border-2 border-[#C5A059] bg-[#0A2B28]/92 text-[#F3E5AB] shadow-lg',

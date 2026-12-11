@@ -36,7 +36,7 @@
         </div>
 
         <p class="mt-4 text-[10px] xl:text-[11px] font-semibold uppercase tracking-[0.36em] text-[#F5D984]">
-            Pernikahan Adat Betawi
+            The Wedding Of
         </p>
 
         <h2 class="mt-3 font-kaligrafi text-3xl xl:text-4xl 2xl:text-[2.75rem] font-normal leading-[1.18] text-white drop-shadow-[0_4px_14px_rgba(48,16,5,0.68)]">

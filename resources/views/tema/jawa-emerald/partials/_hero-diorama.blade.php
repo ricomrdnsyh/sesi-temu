@@ -56,17 +56,29 @@
                 style="transform: translateZ(0);"
                 class="absolute inset-0 z-10 w-full h-full object-cover object-center bg-[#0C2B22] pointer-events-none select-none"
             >
-                @if (!empty($asetEmerald['videoHeroWebm']))
-                    <source src="{{ $asetEmerald['videoHeroWebm'] }}" type="video/webm">
-                @endif
                 @if (!empty($asetEmerald['videoHeroMp4']))
+                    <source src="{{ $asetEmerald['videoHeroMp4'] }}" type="video/mp4">
+                @endif
+                @if (!empty($asetEmerald['videoHeroWebm']))
                     <source
-                        src="{{ $asetEmerald['videoHeroMp4'] }}"
-                        type="video/mp4"
+                        src="{{ $asetEmerald['videoHeroWebm'] }}"
+                        type="video/webm"
                         x-on:error="videoHeroGagal = true; teksHeroTampil = true; videoHeroSedangIntro = false;"
                     >
                 @endif
             </video>
+            @if (!empty($asetEmerald['heroAkhirHd']))
+                <img
+                    src="{{ $asetEmerald['heroAkhirHd'] }}"
+                    alt=""
+                    aria-hidden="true"
+                    x-show="videoHeroSelesai && !videoHeroGagal"
+                    x-transition.opacity.duration.500ms
+                    x-cloak
+                    decoding="async"
+                    class="absolute inset-0 z-[11] w-full h-full object-cover object-center pointer-events-none select-none"
+                >
+            @endif
         @endif
 
         {{-- Blok teks pasangan presisi di area langit berbintang dalam bingkai oval zamrud --}}

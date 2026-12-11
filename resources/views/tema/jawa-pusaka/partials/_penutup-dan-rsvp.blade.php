@@ -450,7 +450,7 @@
                         <img src="{{ $asetPusaka['gunungan'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
                             class="relative z-10 w-12 mx-auto drop-shadow-[0_6px_14px_rgba(0,0,0,0.75)] animasi-ayun-3d">
                         <p class="relative z-10 mt-2.5 text-[9.5px] font-semibold uppercase tracking-[0.38em] text-[#D4AF37]">
-                            Pawiwahan Agung
+                            The Wedding Of
                         </p>
                     </div>
                 @endif

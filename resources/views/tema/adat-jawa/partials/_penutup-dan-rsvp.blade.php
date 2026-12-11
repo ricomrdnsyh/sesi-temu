@@ -61,7 +61,7 @@
 
     <section id="buku-tamu" class="relative bg-[#472A1C] shadow-[0_0_0_2px_#472A1C] text-[#FFFAF5] py-14 px-5 overflow-hidden">
         <div aria-hidden="true"
-            class="pointer-events-none absolute inset-0 opacity-[0.11]"
+            class="pointer-events-none absolute inset-0 opacity-[0.05]"
             style="background-image: url('{{ $asetJawa['batikLatar'] }}'); background-size: 320px auto; background-repeat: repeat; -webkit-mask-image: linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.9) 16%, rgba(0,0,0,0.9) 84%, transparent 100%); mask-image: linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.9) 16%, rgba(0,0,0,0.9) 84%, transparent 100%);">
         </div>
         <img src="{{ $asetJawa['wayangKiri'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
@@ -407,7 +407,7 @@
         style="background: linear-gradient(180deg, rgba(53,29,18,0) 0%, rgba(53,29,18,0.16) 12%, rgba(53,29,18,0.52) 26%, rgba(53,29,18,0.86) 42%, #351D12 58%, #2B180F 100%);">
     </div>
     <div aria-hidden="true"
-        class="pointer-events-none absolute inset-0 z-0 opacity-[0.09]"
+        class="pointer-events-none absolute inset-0 z-0 opacity-[0.05]"
         style="background-image: url('{{ $asetJawa['batikLatar'] }}'); background-size: 320px auto; background-repeat: repeat; -webkit-mask-image: linear-gradient(180deg, transparent 18%, rgba(0,0,0,0.95) 52%, rgba(0,0,0,0.95) 100%); mask-image: linear-gradient(180deg, transparent 18%, rgba(0,0,0,0.95) 52%, rgba(0,0,0,0.95) 100%);">
     </div>
 

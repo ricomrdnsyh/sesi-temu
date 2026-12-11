@@ -1,7 +1,8 @@
 @php
     $asetMaroon = [
         'latarPendopo' => asset('aset-tema/jawa-maroon/latar-pendopo-maroon.webp?v=1'),
-        'heroPoster' => asset('aset-tema/jawa-maroon/hero-poster.webp?v=1'),
+        'heroPoster' => asset('aset-tema/jawa-maroon/hero-poster.webp?v=2'),
+        'heroAkhirHd' => asset('aset-tema/jawa-maroon/hero-akhir-hd.webp?v=1'),
         'gunungan' => asset('aset-tema/jawa-maroon/gunungan-maroon.webp?v=2'),
         'anggrekSudut' => asset('aset-tema/jawa-maroon/anggrek-sudut-maroon.webp?v=2'),
         'truntumMaroon' => asset('aset-tema/jawa-maroon/truntum-maroon.webp?v=2'),
@@ -14,7 +15,7 @@
             ? asset('aset-tema/jawa-maroon/jawa-maroon-motion-hero.webm?v=1')
             : null,
         'videoHeroMp4' => file_exists(public_path('aset-tema/jawa-maroon/jawa-maroon-motion-hero.mp4'))
-            ? asset('aset-tema/jawa-maroon/jawa-maroon-motion-hero.mp4?v=1')
+            ? asset('aset-tema/jawa-maroon/jawa-maroon-motion-hero.mp4?v=2')
             : null,
     ];
 

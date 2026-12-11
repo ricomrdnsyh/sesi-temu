@@ -29,7 +29,7 @@
                 <div data-gsap="turun" class="flex items-center justify-center gap-2.5">
                     <span aria-hidden="true" class="h-px w-9 bg-gradient-to-r from-transparent to-[#E5C57B]/75"></span>
                     <p class="text-[9.5px] font-semibold uppercase tracking-[0.36em] text-[#E5C57B]">
-                        Serat Kasih
+                        The Wedding Of
                     </p>
                     <span aria-hidden="true" class="h-px w-9 bg-gradient-to-l from-transparent to-[#E5C57B]/75"></span>
                 </div>
@@ -138,7 +138,7 @@
             <div data-gsap="turun" data-gsap-delay="0.04" class="flex items-center justify-center gap-2.5 pt-0.5">
                 <span aria-hidden="true" class="h-px w-9 bg-gradient-to-r from-transparent to-[#CFA654]"></span>
                 <p class="text-[9.5px] font-bold uppercase tracking-[0.34em] text-[#8C6323]">
-                    Pawiwahan Agung
+                    The Bride &amp; Groom
                 </p>
                 <span aria-hidden="true" class="h-px w-9 bg-gradient-to-l from-transparent to-[#CFA654]"></span>
             </div>
@@ -346,7 +346,7 @@
     }"
         class="relative -mt-px bg-[#4A1120] shadow-[0_0_0_2px_#4A1120] text-[#FCF7F1] px-6 py-12 text-center overflow-hidden">
         <div aria-hidden="true"
-            class="pointer-events-none absolute inset-0 opacity-[0.11]"
+            class="pointer-events-none absolute inset-0 opacity-[0.045]"
             style="background-image: url('{{ $asetMaroon['batikLatar'] }}'); background-size: 320px auto; background-repeat: repeat; -webkit-mask-image: linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.9) 22%, rgba(0,0,0,0.9) 78%, transparent 100%); mask-image: linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.9) 22%, rgba(0,0,0,0.9) 78%, transparent 100%);">
         </div>
         <img src="{{ $asetMaroon['wayangKiri'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
@@ -417,7 +417,7 @@
     <section data-layout-acara="maroon"
         class="relative bg-[#4A1120] shadow-[0_0_0_2px_#4A1120] px-5 pt-4 pb-16 overflow-hidden">
         <div aria-hidden="true"
-            class="pointer-events-none absolute inset-0 opacity-[0.10]"
+            class="pointer-events-none absolute inset-0 opacity-[0.045]"
             style="background-image: url('{{ $asetMaroon['batikLatar'] }}'); background-size: 320px auto; background-repeat: repeat; -webkit-mask-image: linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.9) 14%, rgba(0,0,0,0.9) 86%, transparent 100%); mask-image: linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.9) 14%, rgba(0,0,0,0.9) 86%, transparent 100%);">
         </div>
 
@@ -538,15 +538,12 @@
                                 {{-- Panel Lokasi Terbungkus Halus --}}
                                 <div
                                     class="rounded-2xl border border-[#CFA654]/45 bg-white/75 backdrop-blur-[2px] px-4 py-4 space-y-1.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.8)]">
-                                    <div class="flex items-center justify-center gap-1.5 text-[#8C6323]">
-                                        <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="currentColor"
+                                    <div class="flex justify-center text-[#8C6323]">
+                                        <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="currentColor"
                                             aria-hidden="true">
                                             <path
                                                 d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7Zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5Z" />
                                         </svg>
-                                        <span class="text-[9px] font-bold uppercase tracking-[0.26em]">
-                                            Lokasi Acara
-                                        </span>
                                     </div>
                                     <p data-gsap="naik"
                                         class="font-serif text-[1.04rem] sm:text-[1.1rem] font-bold text-[#2E0B14] leading-snug">

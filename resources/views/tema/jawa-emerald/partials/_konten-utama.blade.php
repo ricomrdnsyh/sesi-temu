@@ -120,7 +120,7 @@
                 <div data-gsap="turun" data-gsap-delay="0.04" class="flex items-center justify-center gap-2.5 pt-0.5">
                     <span aria-hidden="true" class="h-px w-8 bg-gradient-to-r from-transparent to-[#D4B46A]/85"></span>
                     <p class="text-[9.5px] font-semibold uppercase tracking-[0.36em] text-[#E5C987]">
-                        Pawiwahan Ageng
+                        The Bride &amp; Groom
                     </p>
                     <span aria-hidden="true" class="h-px w-8 bg-gradient-to-l from-transparent to-[#D4B46A]/85"></span>
                 </div>

@@ -135,6 +135,28 @@
             'option_selected_bg' => '#D4AF37',
             'option_selected_text' => '#141416',
         ],
+        'jawa-nila' => [
+            'bg' => '#FFFFFF',
+            'bg_open' => '#F6F9FC',
+            'text' => '#1D2F47',
+            'border' => 'rgba(29, 47, 71, 0.22)',
+            'border_hover' => 'rgba(141, 162, 188, 0.88)',
+            'focus_border' => '#2A415E',
+            'focus_ring' => 'rgba(42, 65, 94, 0.16)',
+            'arrow' => 'rgba(29, 47, 71, 0.68)',
+            'arrow_open' => '#B36B78',
+            'radius' => '0.75rem',
+            'option_radius' => '0.5rem',
+            'dropdown_bg' => 'linear-gradient(180deg, #273E5A 0%, #152438 100%)',
+            'dropdown_border' => 'rgba(217, 167, 174, 0.55)',
+            'dropdown_shadow' => '0 16px 36px -10px rgba(19, 33, 51, 0.56)',
+            'search_bg' => '#1D2F47',
+            'option_text' => '#F4F8FB',
+            'option_hover_bg' => 'rgba(217, 167, 174, 0.18)',
+            'option_hover_text' => '#F6F9FC',
+            'option_selected_bg' => '#D9A7AE',
+            'option_selected_text' => '#1D2F47',
+        ],
         'adat-betawi' => [
             'bg' => '#FFFFFF',
             'bg_open' => '#F8FAF5',
@@ -291,6 +313,8 @@
         ],
     ];
     $paletSelect = $daftarPaletSelectTema[$slugTemaSelect] ?? $daftarPaletSelectTema['rustic-floral'];
+    $warnaBrowserTema = \App\Models\Tema::warnaBrowserUntukSlug($slugTemaSelect);
+    $statusBarBrowserGelap = \App\Models\Tema::statusBarBrowserGelap($slugTemaSelect);
     $ogJudul = 'The Wedding of ' . $undangan->nama_panggilan_pria . ' & ' . $undangan->nama_panggilan_wanita;
     $ogDeskripsi =
         'Kepada Yth. ' .
@@ -305,7 +329,11 @@
 @endphp
 
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="{{ $warnaBrowserTema }}">
+<meta name="msapplication-navbutton-color" content="{{ $warnaBrowserTema }}">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="{{ $statusBarBrowserGelap ? 'black-translucent' : 'default' }}">
 <title>{{ $ogJudul }}</title>
 <link rel="icon" type="image/png" href="{{ asset('favicon.png') }}">
 <link rel="apple-touch-icon" href="{{ asset('favicon.png') }}">
@@ -338,6 +366,10 @@
 @endif
 
 <style>
+    html {
+        background-color: {{ $warnaBrowserTema }};
+    }
+
     :root {
         --font-tema-judul: {!! $gayaFont['judul_css'] !!};
         --font-tema-isi: {!! $gayaFont['isi_css'] !!};

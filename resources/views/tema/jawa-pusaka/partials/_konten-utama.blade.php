@@ -31,7 +31,7 @@
                 <div class="flex items-center gap-2">
                     <span aria-hidden="true" class="h-1.5 w-1.5 rotate-45 bg-[#D4AF37]"></span>
                     <p class="text-[9.5px] font-bold uppercase tracking-[0.34em] text-[#E8D08B]">
-                        Serat Pusaka
+                        The Wedding Of
                     </p>
                 </div>
                 <span aria-hidden="true"
@@ -172,7 +172,7 @@
             <div data-gsap="turun" data-gsap-delay="0.04" class="flex items-center justify-center gap-2.5 pt-0.5">
                 <span aria-hidden="true" class="h-px w-9 bg-gradient-to-r from-transparent to-[#C9A23F]"></span>
                 <p class="text-[9.5px] font-bold uppercase tracking-[0.34em] text-[#8E6F24]">
-                    Pawiwahan Agung
+                    The Bride &amp; Groom
                 </p>
                 <span aria-hidden="true" class="h-px w-9 bg-gradient-to-l from-transparent to-[#C9A23F]"></span>
             </div>
@@ -437,7 +437,7 @@
                 <div class="flex items-center justify-center gap-2.5">
                     <span aria-hidden="true" class="h-px w-7 bg-gradient-to-r from-transparent to-[#D4B46A]/80"></span>
                     <p class="text-[9.5px] font-semibold uppercase tracking-[0.34em] text-[#D4B46A]">
-                        Menuju Pawiwahan
+                        Menuju Hari Bahagia
                     </p>
                     <span aria-hidden="true" class="h-px w-7 bg-gradient-to-l from-transparent to-[#D4B46A]/80"></span>
                 </div>

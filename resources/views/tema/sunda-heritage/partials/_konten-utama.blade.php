@@ -9,7 +9,7 @@
                 <span aria-hidden="true" class="h-px w-8 bg-gradient-to-r from-transparent to-[#C59B43]"></span>
                 <span aria-hidden="true" class="w-1.5 h-1.5 rotate-45 bg-[#C59B43]"></span>
                 <p class="text-[10px] font-bold uppercase tracking-[0.34em] text-[#8E6620]">
-                    Pasangan Panganten
+                    The Bride &amp; Groom
                 </p>
                 <span aria-hidden="true" class="w-1.5 h-1.5 rotate-45 bg-[#C59B43]"></span>
                 <span aria-hidden="true" class="h-px w-8 bg-gradient-to-l from-transparent to-[#C59B43]"></span>
