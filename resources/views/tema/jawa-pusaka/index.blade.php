@@ -249,12 +249,10 @@
             </div>
 
             <div data-latar-undangan aria-hidden="true"
-                class="pointer-events-none fixed inset-y-0 inset-x-0 mx-auto w-full lg:w-[460px] xl:w-[490px] z-0 overflow-hidden bg-[#EAE8E1]">
+                class="pointer-events-none fixed inset-y-0 inset-x-0 mx-auto w-full lg:w-[460px] xl:w-[490px] z-0 overflow-hidden bg-[#141416]">
                 <div data-latar-zoom class="relative w-full h-full overflow-hidden">
                     <img src="{{ $urlFotoLatar }}" alt="" decoding="async"
-                        class="w-full h-full object-cover object-center grayscale opacity-55">
-                    <div class="absolute inset-0 bg-gradient-to-b from-[#F4F3EE]/72 via-[#E7E5DE]/56 to-[#141416]/48">
-                    </div>
+                        class="w-full h-full object-cover object-center grayscale">
                 </div>
             </div>
 

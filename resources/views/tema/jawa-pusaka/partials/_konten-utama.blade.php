@@ -240,82 +240,87 @@
                     </div>
                 </div>
 
-                {{-- Panggung Potret Split-Backdrop (50% Atas Obsidian Kawung, 50% Bawah Alabaster) --}}
-                <div class="relative pt-6 pb-4 px-5">
-                    {{-- Latar Atas Obsidian dengan Tekstur Kawung & Pendar Emas --}}
+                {{-- Panggung Potret Split-Backdrop (Kanopi Obsidian Joglo-Kawung & Alas Alabaster) --}}
+                <div class="relative pt-7 pb-6 px-5">
+                    {{-- Kanopi Atas Obsidian dengan Sketsa Pendopo Joglo, Batik Kawung & Pendar Emas --}}
                     <div aria-hidden="true"
-                        class="pointer-events-none absolute inset-x-0 top-0 h-[52%] bg-gradient-to-b from-[#161619] via-[#1C1C21] to-[#141416] overflow-hidden">
-                        <div class="absolute inset-0 opacity-[0.13] pusaka-kawung-pola"></div>
-                        <div class="absolute inset-0 opacity-65"
-                            style="background: radial-gradient(ellipse 72% 85% at 50% 42%, rgba(212,175,55,0.18) 0%, transparent 72%);">
+                        class="pointer-events-none absolute inset-x-0 top-0 h-[55%] bg-gradient-to-b from-[#151518] via-[#1B1B20] to-[#131316] overflow-hidden">
+                        <img src="{{ $asetPusaka['latarPusaka'] }}" alt="" loading="lazy" decoding="async"
+                            class="absolute inset-0 w-full h-full object-cover object-bottom grayscale opacity-[0.18]">
+                        <div class="absolute inset-0 opacity-[0.11] pusaka-kawung-pola"></div>
+                        <div class="absolute inset-0 opacity-75"
+                            style="background: radial-gradient(ellipse 74% 85% at 50% 45%, rgba(212,175,55,0.22) 0%, transparent 72%);">
                         </div>
                         {{-- Watermark Monogram Halus di Latar Gelap --}}
                         <span
                             class="absolute -bottom-6 {{ $loop->first ? '-left-3' : '-right-3' }} font-serif text-[8.5rem] font-bold leading-none text-[#F6E9BC]/[0.05] select-none">
                             {{ $m['inisial'] }}
                         </span>
-                        <div class="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-[#C9A23F]/20 via-[#D4AF37]/75 to-[#C9A23F]/20">
+                        <div class="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-[#C9A23F]/20 via-[#D4AF37]/80 to-[#C9A23F]/20">
                         </div>
                     </div>
 
-                    {{-- Garis Siku Tipis di Tepi Bawah Zona Alabaster --}}
-                    <span aria-hidden="true"
-                        class="pointer-events-none absolute left-4 top-[55%] h-5 w-5 border-b border-l border-[#C9A23F]/40"></span>
-                    <span aria-hidden="true"
-                        class="pointer-events-none absolute right-4 top-[55%] h-5 w-5 border-b border-r border-[#C9A23F]/40"></span>
-
-                    {{-- Bingkai Potret Potongan Sudut Oktagonal (Chamfered Heritage Frame, Rasio 5:6) --}}
+                    {{-- Bingkai Potret Kubah Gapura Pusaka + Rangkaian Mawar Monokrom & Kupu Emas --}}
                     <div data-gsap="potret"
-                        class="relative z-10 mx-auto w-[236px] sm:w-[252px] drop-shadow-[0_20px_30px_rgba(14,14,16,0.34)]">
-                        {{-- Pin Wajik Emas Pengunci Puncak & Alas Bingkai --}}
+                        class="relative z-10 mx-auto w-[238px] sm:w-[254px]">
+                        {{-- Permata Wajik Halus di Puncak Kubah Gapura --}}
                         <span aria-hidden="true"
-                            class="pointer-events-none absolute -top-1.5 left-1/2 -translate-x-1/2 z-30 w-3 h-3 rotate-45 bg-[#141416] border border-[#E8D08B] shadow-sm"></span>
-                        <span aria-hidden="true"
-                            class="pointer-events-none absolute -bottom-1.5 left-1/2 -translate-x-1/2 z-30 w-3 h-3 rotate-45 bg-[#141416] border border-[#E8D08B] shadow-sm"></span>
+                            class="pointer-events-none absolute -top-2 left-1/2 -translate-x-1/2 z-30 flex h-4 w-4 rotate-45 items-center justify-center bg-[#141416] border border-[#E8D08B] shadow-[0_4px_10px_rgba(0,0,0,0.6)]">
+                            <span class="h-1.5 w-1.5 bg-[#E8D08B]"></span>
+                        </span>
 
+                        {{-- Bingkai Kubah Lengkung Obsidian-Prada Emas Ramping & Modern --}}
                         <div
-                            class="pusaka-bevel-luar bg-gradient-to-br from-[#F3DF9E] via-[#C9A23F] to-[#8E6F24] p-[1.5px]">
-                            <div class="pusaka-bevel-matte bg-[#161619] p-[6px]">
+                            class="relative rounded-t-[8rem] rounded-b-[1.35rem] bg-gradient-to-b from-[#F3DF9E] via-[#C9A23F] to-[#8E6F24] p-[1.5px] shadow-[0_22px_44px_-14px_rgba(12,12,15,0.48)]">
+                            <div class="rounded-t-[7.9rem] rounded-b-[1.25rem] bg-[#141416] p-[5px]">
                                 <div
-                                    class="pusaka-bevel-dalam bg-gradient-to-b from-[#E8D08B]/75 via-[#C9A23F]/45 to-[#E8D08B]/75 p-[1px]">
-                                    <div
-                                        class="pusaka-bevel-foto relative aspect-[4/4.8] overflow-hidden bg-[#18181B]">
-                                        @if (!$tanpaFoto && $m['foto'])
-                                            <div data-gsap-scrub="foto" class="w-full h-full">
-                                                <img src="{{ $m['foto'] }}" alt="{{ $m['lengkap'] }}" loading="lazy"
-                                                    decoding="async"
-                                                    class="w-full h-full object-cover object-[50%_15%] scale-[1.02] group-hover:scale-[1.06] transition duration-700">
+                                    class="relative aspect-[4/4.95] rounded-t-[7.6rem] rounded-b-[1rem] overflow-hidden bg-[#18181B]">
+                                    @if (!$tanpaFoto && $m['foto'])
+                                        <div data-gsap-scrub="foto" class="w-full h-full">
+                                            <img src="{{ $m['foto'] }}" alt="{{ $m['lengkap'] }}" loading="lazy"
+                                                decoding="async"
+                                                class="w-full h-full object-cover object-[50%_15%] scale-[1.02] group-hover:scale-[1.06] transition duration-700">
+                                        </div>
+                                        <div aria-hidden="true" class="pointer-events-none absolute inset-0"
+                                            style="background: linear-gradient(180deg, rgba(14,14,16,0.12) 0%, rgba(14,14,16,0) 44%, rgba(14,14,16,0.30) 100%);">
+                                        </div>
+                                    @else
+                                        <div
+                                            class="relative w-full h-full flex flex-col items-center justify-center gap-2.5 bg-gradient-to-b from-[#26262C] via-[#19191D] to-[#111113] text-[#F6E9BC]">
+                                            <div aria-hidden="true"
+                                                class="pointer-events-none absolute inset-0 opacity-[0.14] pusaka-kawung-pola">
                                             </div>
-                                            <div aria-hidden="true" class="pointer-events-none absolute inset-0"
-                                                style="background: linear-gradient(180deg, rgba(14,14,16,0.12) 0%, rgba(14,14,16,0) 42%, rgba(14,14,16,0.28) 100%);">
-                                            </div>
-                                        @else
-                                            <div
-                                                class="relative w-full h-full flex flex-col items-center justify-center gap-2.5 bg-gradient-to-b from-[#26262C] via-[#19191D] to-[#111113] text-[#F6E9BC]">
-                                                <div aria-hidden="true"
-                                                    class="pointer-events-none absolute inset-0 opacity-[0.14] pusaka-kawung-pola">
-                                                </div>
-                                                <span
-                                                    class="relative z-10 text-[9px] font-semibold uppercase tracking-[0.34em] text-[#D4AF37]">
-                                                    {{ $m['labelInggris'] }}
-                                                </span>
-                                                <span
-                                                    class="relative z-10 font-serif text-6xl font-semibold leading-none">
-                                                    {{ $m['inisial'] }}
-                                                </span>
-                                                <span aria-hidden="true"
-                                                    class="relative z-10 h-px w-12 bg-gradient-to-r from-transparent via-[#D4AF37]/80 to-transparent"></span>
-                                            </div>
-                                        @endif
-                                    </div>
+                                            <span
+                                                class="relative z-10 text-[9px] font-semibold uppercase tracking-[0.34em] text-[#D4AF37]">
+                                                {{ $m['labelInggris'] }}
+                                            </span>
+                                            <span
+                                                class="relative z-10 font-serif text-6xl font-semibold leading-none">
+                                                {{ $m['inisial'] }}
+                                            </span>
+                                            <span aria-hidden="true"
+                                                class="relative z-10 h-px w-12 bg-gradient-to-r from-transparent via-[#D4AF37]/80 to-transparent"></span>
+                                        </div>
+                                    @endif
+
+                                    {{-- Garis Prada Emas Halus di Dalam Kubah --}}
+                                    <span aria-hidden="true"
+                                        class="pointer-events-none absolute inset-2 rounded-t-[7.2rem] rounded-b-[0.75rem] border border-[#F6E9BC]/40"></span>
                                 </div>
                             </div>
+                        </div>
+
+                        {{-- Rangkaian Mawar Monokrom, Lili Putih & Kupu Emas Memeluk Alas Bingkai --}}
+                        <div data-gsap="bunga-mekar" data-gsap-delay="0.10" aria-hidden="true"
+                            class="pointer-events-none absolute -bottom-5 -inset-x-6 z-30 w-[calc(100%+48px)] max-w-none origin-bottom">
+                            <img src="{{ $asetPusaka['bungaBawah'] }}" alt="" loading="lazy" decoding="async"
+                                class="block w-full drop-shadow-[0_6px_12px_rgba(14,14,16,0.22)]">
                         </div>
                     </div>
                 </div>
 
                 {{-- Prasasti Biodata Mempelai (Bersih & Lapang Tanpa Menutupi Foto) --}}
-                <div data-gsap="{{ $m['arah'] }}" class="relative px-6 pt-2 pb-7 text-center space-y-2.5">
+                <div data-gsap="{{ $m['arah'] }}" class="relative px-6 pt-4 pb-7 text-center space-y-2.5">
                     <div class="space-y-1">
                         <p
                             class="font-kaligrafi text-[2.6rem] sm:text-[2.85rem] text-[#141416] leading-[1.06] pt-0.5">
@@ -384,16 +389,17 @@
 </section>
 
 @if ($fotoGaleriSlideshow->isNotEmpty())
-    <div data-gsap="potret" x-data="slideshowGaleri({ jumlah: {{ $fotoGaleriSlideshow->count() }} })" class="relative h-72 w-full overflow-hidden bg-[#18181B]">
+    <div data-gsap="potret" x-data="slideshowGaleri({ jumlah: {{ $fotoGaleriSlideshow->count() }} })"
+        class="relative h-80 sm:h-[22rem] w-full overflow-hidden bg-[#18181B]">
         @foreach ($fotoGaleriSlideshow as $idxSlide => $urlSlide)
             <img src="{{ $urlSlide }}"
                 alt="Momen Bahagia {{ $undangan->nama_panggilan_pria }} & {{ $undangan->nama_panggilan_wanita }}"
                 loading="lazy" decoding="async"
-                class="slideshow-sinema-img absolute inset-0 w-full h-full object-cover object-top"
+                class="slideshow-sinema-img absolute inset-0 w-full h-full object-cover object-[50%_40%]"
                 :class="kelasSlide({{ $idxSlide }})">
         @endforeach
         <div aria-hidden="true" class="pointer-events-none absolute inset-0 z-[3]"
-            style="background: linear-gradient(180deg, rgba(234,232,225,0.22) 0%, rgba(24,24,27,0.48) 55%, #18181B 100%);">
+            style="background: linear-gradient(180deg, rgba(244,243,238,0.55) 0%, rgba(244,243,238,0.14) 10%, rgba(24,24,27,0) 22%, rgba(24,24,27,0) 74%, rgba(24,24,27,0.58) 89%, #18181B 100%);">
         </div>
     </div>
 @endif
@@ -422,12 +428,9 @@
             class="pointer-events-none absolute inset-0 opacity-[0.12] pusaka-kawung-pola"
             style="-webkit-mask-image: linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.9) 22%, rgba(0,0,0,0.9) 78%, transparent 100%); mask-image: linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.9) 22%, rgba(0,0,0,0.9) 78%, transparent 100%);">
         </div>
-        <img src="{{ $asetPusaka['wayangKiri'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
-            class="pointer-events-none absolute bottom-0 -left-2 w-20 sm:w-24 opacity-[0.20]"
-            style="-webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,1) 65%, transparent 100%); mask-image: linear-gradient(180deg, rgba(0,0,0,1) 65%, transparent 100%);">
-        <img src="{{ $asetPusaka['wayangKanan'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
-            class="pointer-events-none absolute bottom-0 -right-2 w-20 sm:w-24 opacity-[0.20]"
-            style="-webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,1) 65%, transparent 100%); mask-image: linear-gradient(180deg, rgba(0,0,0,1) 65%, transparent 100%);">
+        <div aria-hidden="true" class="pointer-events-none absolute inset-0"
+            style="background: radial-gradient(ellipse 74% 56% at 50% 48%, rgba(212,175,55,0.12) 0%, transparent 74%);">
+        </div>
 
         <div class="relative z-10 max-w-md mx-auto space-y-5">
             <img src="{{ $asetPusaka['gunungan'] }}" alt="" data-gsap="turun" loading="lazy"

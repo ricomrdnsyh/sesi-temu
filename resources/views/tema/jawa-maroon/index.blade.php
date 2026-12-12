@@ -178,41 +178,6 @@
             contain: layout style;
         }
 
-        /* Laras Kisah Keraton Maroon (scroll-driven central gold pillar) */
-        [data-layout-cerita="maroon"] [data-pilar-mahkota] {
-            transition: background-color 0.35s ease, border-color 0.35s ease, color 0.35s ease, transform 0.35s ease, box-shadow 0.35s ease;
-        }
-
-        [data-layout-cerita="maroon"] [data-pilar-mahkota].is-menyala {
-            background: linear-gradient(135deg, #6D1D32 0%, #380C18 100%);
-            border-color: #E5C57B;
-            color: #FFF4D2;
-            transform: scale(1.1);
-            box-shadow: 0 0 0 4px rgba(229, 197, 123, 0.32), 0 8px 18px -4px rgba(56, 12, 24, 0.45);
-        }
-
-        [data-layout-cerita="maroon"] [data-pilar-kartu] {
-            transition: border-color 0.4s ease, box-shadow 0.4s ease, transform 0.4s ease;
-        }
-
-        [data-layout-cerita="maroon"] [data-pilar-kartu].is-menyala {
-            border-color: rgba(207, 166, 84, 0.9);
-        }
-
-        [data-layout-cerita="maroon"] [data-pilar-kartu].is-aktif-pilar {
-            box-shadow: 0 22px 46px -14px rgba(56, 12, 24, 0.42), 0 0 0 1px rgba(229, 197, 123, 0.55);
-            transform: translateY(-2px);
-        }
-
-        [data-layout-cerita="maroon"] [data-pilar-akhir] {
-            transition: transform 0.4s ease, box-shadow 0.4s ease, background-color 0.4s ease;
-        }
-
-        [data-layout-cerita="maroon"] [data-pilar-akhir].is-menyala {
-            transform: scale(1.08);
-            box-shadow: 0 0 0 5px rgba(229, 197, 123, 0.35), 0 12px 24px -6px rgba(56, 12, 24, 0.5);
-        }
-
         @media (prefers-reduced-motion: reduce) {
 
             .tirai-fade-halus.tirai-gulir-atas,

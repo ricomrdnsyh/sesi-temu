@@ -366,12 +366,9 @@
                 }
             }"
                 class="relative z-10 px-6 {{ $tampilAcaraSunda ? 'pt-12 pb-10' : 'py-12' }} text-center overflow-hidden">
-                <img src="{{ $asetSunda['tiraiKujang'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
-                    class="pointer-events-none absolute bottom-0 -left-3 w-20 sm:w-24 opacity-[0.18]"
-                    style="-webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,1) 65%, transparent 100%); mask-image: linear-gradient(180deg, rgba(0,0,0,1) 65%, transparent 100%);">
-                <img src="{{ $asetSunda['tiraiKujang'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
-                    class="pointer-events-none absolute bottom-0 -right-3 w-20 sm:w-24 -scale-x-100 opacity-[0.18]"
-                    style="-webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,1) 65%, transparent 100%); mask-image: linear-gradient(180deg, rgba(0,0,0,1) 65%, transparent 100%);">
+                <div aria-hidden="true" class="pointer-events-none absolute inset-0"
+                    style="background: radial-gradient(ellipse 74% 56% at 50% 48%, rgba(231,200,125,0.12) 0%, transparent 74%);">
+                </div>
                 <div class="relative z-10 max-w-md mx-auto space-y-5">
                     <img src="{{ $asetSunda['siger'] }}" alt="" loading="lazy" decoding="async" data-gsap="turun"
                         class="w-14 mx-auto drop-shadow-lg">

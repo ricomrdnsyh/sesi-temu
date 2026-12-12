@@ -65,12 +65,10 @@
         class="pointer-events-none absolute inset-0 opacity-[0.10] pusaka-kawung-pola"
         style="-webkit-mask-image: linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.9) 16%, rgba(0,0,0,0.9) 84%, transparent 100%); mask-image: linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.9) 16%, rgba(0,0,0,0.9) 84%, transparent 100%);">
     </div>
-    <img src="{{ $asetPusaka['wayangKiri'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
-        class="pointer-events-none absolute top-6 -left-2 w-20 sm:w-24 opacity-[0.18]"
-        style="-webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,1) 65%, transparent 100%); mask-image: linear-gradient(180deg, rgba(0,0,0,1) 65%, transparent 100%);">
-    <img src="{{ $asetPusaka['wayangKanan'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
-        class="pointer-events-none absolute top-6 -right-2 w-20 sm:w-24 opacity-[0.18]"
-        style="-webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,1) 65%, transparent 100%); mask-image: linear-gradient(180deg, rgba(0,0,0,1) 65%, transparent 100%);">
+    <img src="{{ $asetPusaka['mawarSudut'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
+        class="pointer-events-none absolute top-2 left-0 w-24 sm:w-28 opacity-35">
+    <img src="{{ $asetPusaka['mawarSudut'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
+        class="pointer-events-none absolute top-2 right-0 w-24 sm:w-28 -scale-x-100 opacity-35">
     <div class="relative z-10 max-w-md mx-auto">
         <div class="text-center space-y-2">
             <img src="{{ $asetPusaka['gunungan'] }}" alt="" data-gsap="turun" loading="lazy" decoding="async"
@@ -515,14 +513,6 @@
                     </div>
                 </div>
             </div>
-        </div>
-
-        {{-- Mahkota Gunungan Emas Penutup Tenang di Bawah Kartu --}}
-        <div data-gsap="naik" data-gsap-delay="0.08" class="mt-8 flex items-center justify-center gap-4">
-            <span aria-hidden="true" class="h-px w-14 bg-gradient-to-r from-transparent to-[#D4AF37]/55"></span>
-            <img src="{{ $asetPusaka['gunungan'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
-                class="w-9 opacity-90 drop-shadow-[0_4px_12px_rgba(0,0,0,0.85)]">
-            <span aria-hidden="true" class="h-px w-14 bg-gradient-to-l from-transparent to-[#D4AF37]/55"></span>
         </div>
     </div>
 </section>

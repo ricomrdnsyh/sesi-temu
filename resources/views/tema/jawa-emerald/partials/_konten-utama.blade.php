@@ -61,244 +61,189 @@
     </section>
 @endif
 
-{{-- Profil Mempelai: satu kartu utuh Royal Deep Emerald dari atas ke bawah, menyatu dengan Ayat di atas & Countdown di bawah --}}
-<section data-layout-mempelai="emerald" class="relative py-12 px-5 overflow-hidden">
-    <div
-        class="relative mx-auto max-w-[404px] rounded-t-[4.25rem] rounded-b-[2.25rem] border-2 border-[#D4B46A]/85 bg-gradient-to-b from-[#12392E] via-[#0C2B22] to-[#071D17] text-[#FAF6EC] shadow-[0_28px_60px_-16px_rgba(4,16,12,0.72)] overflow-hidden kartu-3d">
-        {{-- Tekstur ukiran gerbang zamrud sangat samar + pendar emas lembut --}}
-        <img src="{{ $asetEmerald['latarGerbang'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
-            class="pointer-events-none absolute inset-0 w-full h-full object-cover object-center opacity-[0.025]">
-        <div aria-hidden="true" class="pointer-events-none absolute inset-0"
-            style="background: radial-gradient(ellipse 85% 32% at 50% 18%, rgba(242,226,178,0.14) 0%, transparent 72%), radial-gradient(ellipse 80% 26% at 50% 45%, rgba(242,226,178,0.16) 0%, transparent 70%), radial-gradient(ellipse 80% 26% at 50% 76%, rgba(242,226,178,0.16) 0%, transparent 70%);">
-        </div>
+{{-- Profil Mempelai: Paviliun Gebyok Pandawa (Kanopi Ukiran Gebyok Zamrud-Emas & Plakat Gading Keraton) --}}
+<section data-layout-mempelai="emerald"
+    class="relative py-14 px-5 overflow-hidden backdrop-blur-[2px]"
+    style="background: linear-gradient(180deg, rgba(250,246,236,0.90) 0%, rgba(250,246,236,0.82) 52%, rgba(250,246,236,0.88) 100%);">
+    <img src="{{ $asetEmerald['anggrekSudut'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
+        class="pointer-events-none absolute top-1 left-0 w-20 sm:w-24 opacity-40">
+    <img src="{{ $asetEmerald['anggrekSudut'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
+        class="pointer-events-none absolute top-1 right-0 w-20 sm:w-24 -scale-x-100 opacity-40">
 
-        {{-- Garis bingkai dalam prada emas melingkupi satu kartu utuh --}}
-        <div aria-hidden="true"
-            class="pointer-events-none absolute inset-3 rounded-t-[3.6rem] rounded-b-[1.75rem] border border-[#D4B46A]/35 z-10">
-        </div>
-
-        {{-- Ranting anggrek putih & daun emas di puncak kartu --}}
-        <img src="{{ $asetEmerald['anggrekSudut'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
-            class="pointer-events-none absolute top-0 left-0 w-24 sm:w-28 opacity-90 z-10">
-        <img src="{{ $asetEmerald['anggrekSudut'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
-            class="pointer-events-none absolute top-0 right-0 w-24 sm:w-28 -scale-x-100 opacity-90 z-10">
-
-        {{-- Ronce melati emas menjuntai lembut di sisi kiri & kanan atas --}}
-        <svg aria-hidden="true" viewBox="0 0 42 135"
-            class="pointer-events-none absolute top-14 left-3 w-7 opacity-80 z-10 emerald-ayun-halus">
-            <path d="M18 0 C16 38 22 78 17 118" stroke="#D4B46A" stroke-width="1" fill="none" />
-            <g fill="#FAF6EC" stroke="#D4B46A" stroke-width="0.6">
-                <circle cx="18" cy="18" r="3.4" />
-                <circle cx="17" cy="39" r="3.1" />
-                <circle cx="19" cy="60" r="3.5" />
-                <circle cx="18" cy="81" r="3.1" />
-                <circle cx="17" cy="102" r="3.4" />
-            </g>
-            <path d="M14 116 L17 130 L20 116 Z" fill="#F2E2B2" />
-        </svg>
-        <svg aria-hidden="true" viewBox="0 0 42 135"
-            class="pointer-events-none absolute top-14 right-3 w-7 opacity-80 -scale-x-100 z-10 emerald-ayun-halus">
-            <path d="M18 0 C16 38 22 78 17 118" stroke="#D4B46A" stroke-width="1" fill="none" />
-            <g fill="#FAF6EC" stroke="#D4B46A" stroke-width="0.6">
-                <circle cx="18" cy="18" r="3.4" />
-                <circle cx="17" cy="39" r="3.1" />
-                <circle cx="19" cy="60" r="3.5" />
-                <circle cx="18" cy="81" r="3.1" />
-                <circle cx="17" cy="102" r="3.4" />
-            </g>
-            <path d="M14 116 L17 130 L20 116 Z" fill="#F2E2B2" />
-        </svg>
-
-        <div class="relative z-20 px-4 sm:px-5 pt-12 pb-32 sm:pb-36 text-center space-y-7">
-            {{-- Tajuk Pembuka Mempelai --}}
-            <div class="space-y-2.5 px-2">
-                <div data-gsap="turun">
-                    <img src="{{ $asetEmerald['gununganEmas'] }}" alt="" loading="lazy" decoding="async"
-                        class="w-12 sm:w-13 mx-auto drop-shadow-[0_6px_16px_rgba(4,16,12,0.75)] animasi-ayun-3d">
-                </div>
-
-                <div data-gsap="turun" data-gsap-delay="0.04" class="flex items-center justify-center gap-2.5 pt-0.5">
-                    <span aria-hidden="true" class="h-px w-8 bg-gradient-to-r from-transparent to-[#D4B46A]/85"></span>
-                    <p class="text-[9.5px] font-semibold uppercase tracking-[0.36em] text-[#E5C987]">
-                        The Bride &amp; Groom
-                    </p>
-                    <span aria-hidden="true" class="h-px w-8 bg-gradient-to-l from-transparent to-[#D4B46A]/85"></span>
-                </div>
-
-                <h2 data-gsap="naik"
-                    class="font-kaligrafi text-[2.25rem] sm:text-[2.5rem] leading-[1.14] text-[#F2E2B2] drop-shadow-[0_3px_12px_rgba(4,16,12,0.7)]">
-                    {{ $undangan->teksKustom('judul_mempelai', 'We Are Getting Married!') }}
-                </h2>
-
-                <p data-gsap="teks" data-gsap-delay="0.08"
-                    class="mx-auto max-w-[300px] text-xs text-[#FAF6EC]/85 leading-relaxed">
-                    {{ $undangan->teksKustom('pengantar_mempelai', 'Dengan memohon rahmat dan ridho Allah SWT, kami bermaksud menyelenggarakan upacara pernikahan putra-putri kami:') }}
-                </p>
-
-                <div data-gsap="garis" aria-hidden="true" class="pt-1 flex items-center justify-center gap-2.5 max-w-[150px] mx-auto">
-                    <span class="h-px flex-1 bg-gradient-to-r from-transparent to-[#D4B46A]/70"></span>
-                    <span class="w-1.5 h-1.5 rotate-45 bg-[#F2E2B2]"></span>
-                    <span class="h-px flex-1 bg-gradient-to-l from-transparent to-[#D4B46A]/70"></span>
-                </div>
+    <div class="relative z-10 mx-auto max-w-[404px] space-y-9 text-center">
+        {{-- Tajuk Pembuka Mempelai Terbuka (Tanpa Kotak Kartu) --}}
+        <div class="px-2 space-y-2.5">
+            <div data-gsap="turun">
+                <img src="{{ $asetEmerald['gununganEmas'] }}" alt="" loading="lazy" decoding="async"
+                    class="w-11 mx-auto drop-shadow-[0_4px_10px_rgba(12,43,34,0.25)] animasi-ayun-3d">
             </div>
 
-            @php
-                $daftarMempelaiEmerald = [
-                    [
-                        'peran' => 'Mempelai Wanita',
-                        'labelOrtu' => $undangan->teksKustom('label_wanita', 'Putri Kedua dari'),
-                        'panggilan' => $undangan->nama_panggilan_wanita,
-                        'lengkap' => $undangan->nama_lengkap_wanita,
-                        'ayah' => $undangan->nama_ayah_wanita,
-                        'ibu' => $undangan->nama_ibu_wanita,
-                        'foto' => $undangan->urlFotoWanita(),
-                        'inisial' => $undangan->inisialWanita(),
-                        'instagram' => $instagramWanita,
-                        'arah' => 'kiri',
-                    ],
-                    [
-                        'peran' => 'Mempelai Pria',
-                        'labelOrtu' => $undangan->teksKustom('label_pria', 'Putra Pertama dari'),
-                        'panggilan' => $undangan->nama_panggilan_pria,
-                        'lengkap' => $undangan->nama_lengkap_pria,
-                        'ayah' => $undangan->nama_ayah_pria,
-                        'ibu' => $undangan->nama_ibu_pria,
-                        'foto' => $undangan->urlFotoPria(),
-                        'inisial' => $undangan->inisialPria(),
-                        'instagram' => $instagramPria,
-                        'arah' => 'kanan',
-                    ],
-                ];
-            @endphp
+            <div data-gsap="turun" data-gsap-delay="0.04" class="flex items-center justify-center gap-2.5 pt-0.5">
+                <span aria-hidden="true" class="h-px w-8 bg-gradient-to-r from-transparent to-[#B89242]"></span>
+                <p class="text-[9.5px] font-bold uppercase tracking-[0.34em] text-[#8A6922]">
+                    The Bride &amp; Groom
+                </p>
+                <span aria-hidden="true" class="h-px w-8 bg-gradient-to-l from-transparent to-[#B89242]"></span>
+            </div>
 
-            {{-- Definisi Clip-Path Kubah Lancip Keraton (Pointed Ogee Arch) Eksklusif Jawa Pandawa --}}
-            <svg aria-hidden="true" width="0" height="0" class="absolute pointer-events-none">
-                <defs>
-                    <clipPath id="pandawaKubahClip" clipPathUnits="objectBoundingBox">
-                        <path
-                            d="M 0.5,0.025 C 0.34,0.055 0.10,0.155 0.025,0.34 L 0.025,0.985 L 0.975,0.985 L 0.975,0.34 C 0.90,0.155 0.66,0.055 0.5,0.025 Z" />
-                    </clipPath>
-                </defs>
-            </svg>
+            <h2 data-gsap="naik"
+                class="font-kaligrafi text-[2.35rem] sm:text-[2.6rem] leading-[1.12] text-[#0C2B22]">
+                {{ $undangan->teksKustom('judul_mempelai', 'We Are Getting Married!') }}
+            </h2>
 
-            <div class="space-y-8">
-                @foreach ($daftarMempelaiEmerald as $m)
-                    {{-- Kubah Lancip Zamrud + Pita Nama Gading Melintang + Pedestal Silsilah --}}
-                    <article class="group relative">
-                        {{-- Bingkai Kubah Lancip Keraton (Pointed Arch) Berukuran Penuh --}}
-                        <div data-gsap="potret" class="relative mx-auto w-[252px] sm:w-[272px] aspect-[280/360]">
-                            {{-- Pendar hangat emas di belakang kubah --}}
-                            <div aria-hidden="true" class="pointer-events-none absolute -inset-4 opacity-55"
-                                style="background: radial-gradient(ellipse 68% 62% at 50% 42%, rgba(242,226,178,0.28) 0%, transparent 72%);">
-                            </div>
+            <p data-gsap="teks" data-gsap-delay="0.08"
+                class="mx-auto max-w-[305px] text-xs text-[#143B2F]/85 leading-relaxed">
+                {{ $undangan->teksKustom('pengantar_mempelai', 'Dengan memohon rahmat dan ridho Allah SWT, kami bermaksud menyelenggarakan upacara pernikahan putra-putri kami:') }}
+            </p>
 
-                            {{-- Foto / Monogram dalam Clip-Path Kubah Lancip --}}
-                            <div class="absolute inset-0 bg-[#081F18] drop-shadow-[0_22px_36px_rgba(3,12,9,0.75)]"
-                                style="clip-path: url(#pandawaKubahClip);">
-                                @if (!$tanpaFoto && $m['foto'])
-                                    <div data-gsap-scrub="foto" class="w-full h-full">
-                                        <img src="{{ $m['foto'] }}" alt="{{ $m['lengkap'] }}" loading="lazy"
-                                            decoding="async"
-                                            class="w-full h-full object-cover object-[50%_14%] scale-[1.02] group-hover:scale-[1.06] transition duration-700">
-                                    </div>
-                                    <div aria-hidden="true" class="pointer-events-none absolute inset-0"
-                                        style="background: linear-gradient(180deg, rgba(6,22,17,0.18) 0%, rgba(6,22,17,0) 34%, rgba(6,22,17,0.38) 100%);">
-                                    </div>
-                                @else
-                                    <div
-                                        class="w-full h-full flex flex-col items-center justify-center gap-2 pb-6 bg-gradient-to-b from-[#1A4B3C] via-[#0C2B22] to-[#071D17] text-[#F2E2B2]">
-                                        <span
-                                            class="text-[9px] font-semibold uppercase tracking-[0.34em] text-[#D4B46A]/90">{{ $m['peran'] }}</span>
-                                        <span
-                                            class="font-serif text-7xl font-bold leading-none drop-shadow">{{ $m['inisial'] }}</span>
-                                        <span aria-hidden="true" class="h-px w-12 bg-[#D4B46A]/65 mt-1"></span>
-                                    </div>
-                                @endif
-                            </div>
+            <div data-gsap="garis" aria-hidden="true" class="pt-1 flex justify-center">
+                <img src="{{ $asetEmerald['ukiranPembatas'] }}" alt="" loading="lazy" decoding="async"
+                    class="w-36 sm:w-40 opacity-85">
+            </div>
+        </div>
 
-                            {{-- Bingkai Garis Ganda Prada Emas Mengikuti Kontur Kubah Lancip --}}
-                            <svg aria-hidden="true" viewBox="0 0 280 360" fill="none"
-                                class="pointer-events-none relative z-20 w-full h-full drop-shadow-[0_6px_14px_rgba(3,12,9,0.65)]">
-                                <defs>
-                                    <linearGradient id="pandawaArchGold{{ $loop->index }}" x1="0" y1="0"
-                                        x2="280" y2="360" gradientUnits="userSpaceOnUse">
-                                        <stop offset="0%" stop-color="#F6E6B4" />
-                                        <stop offset="45%" stop-color="#D4B46A" />
-                                        <stop offset="78%" stop-color="#B08938" />
-                                        <stop offset="100%" stop-color="#F2E2B2" />
-                                    </linearGradient>
-                                </defs>
-                                <path
-                                    d="M 140,2 C 92,13 22,50 1.5,120 L 1.5,358 L 278.5,358 L 278.5,120 C 258,50 188,13 140,2 Z"
-                                    stroke="url(#pandawaArchGold{{ $loop->index }})" stroke-width="0.9"
-                                    stroke-dasharray="3 4" opacity="0.65" />
-                                <path
-                                    d="M 140,9 C 95.2,19.8 28,55.8 7,122.4 L 7,354.6 L 273,354.6 L 273,122.4 C 252,55.8 184.8,19.8 140,9 Z"
-                                    stroke="url(#pandawaArchGold{{ $loop->index }})" stroke-width="2.2" />
-                                <path
-                                    d="M 140,16 C 99,26 35,61 13,125 L 13,348 L 267,348 L 267,125 C 245,61 181,26 140,16 Z"
-                                    stroke="#FAF6EC" stroke-width="0.8" opacity="0.48" />
-                                {{-- Permata Zamrud di Puncak Kubah & Kedua Bahu --}}
-                                <polygon points="140,2 146,9 140,16 134,9" fill="#175943" stroke="#F6E6B4"
-                                    stroke-width="1.3" />
-                                <circle cx="7" cy="122" r="2.6" fill="#F2E2B2" />
-                                <circle cx="273" cy="122" r="2.6" fill="#F2E2B2" />
-                            </svg>
+        @php
+            $daftarMempelaiEmerald = [
+                [
+                    'nomor' => '01',
+                    'peran' => 'Mempelai Wanita',
+                    'labelInggris' => 'The Bride',
+                    'labelOrtu' => $undangan->teksKustom('label_wanita', 'Putri Kedua dari'),
+                    'panggilan' => $undangan->nama_panggilan_wanita,
+                    'lengkap' => $undangan->nama_lengkap_wanita,
+                    'ayah' => $undangan->nama_ayah_wanita,
+                    'ibu' => $undangan->nama_ibu_wanita,
+                    'foto' => $undangan->urlFotoWanita(),
+                    'inisial' => $undangan->inisialWanita(),
+                    'instagram' => $instagramWanita,
+                    'arah' => 'kiri',
+                ],
+                [
+                    'nomor' => '02',
+                    'peran' => 'Mempelai Pria',
+                    'labelInggris' => 'The Groom',
+                    'labelOrtu' => $undangan->teksKustom('label_pria', 'Putra Pertama dari'),
+                    'panggilan' => $undangan->nama_panggilan_pria,
+                    'lengkap' => $undangan->nama_lengkap_pria,
+                    'ayah' => $undangan->nama_ayah_pria,
+                    'ibu' => $undangan->nama_ibu_pria,
+                    'foto' => $undangan->urlFotoPria(),
+                    'inisial' => $undangan->inisialPria(),
+                    'instagram' => $instagramPria,
+                    'arah' => 'kanan',
+                ],
+            ];
+        @endphp
+
+        <div class="space-y-8">
+            @foreach ($daftarMempelaiEmerald as $m)
+                {{-- Kartu Paviliun Gebyok Pandawa: Kanopi Ukiran Gebyok Zamrud + Plakat Gading --}}
+                <article data-gsap="kartu"
+                    class="group relative rounded-[2rem] border-2 border-[#D4B46A]/85 bg-[#FAF6EC] text-[#0C2B22] shadow-[0_26px_54px_-16px_rgba(4,16,12,0.48)] overflow-hidden kartu-3d">
+
+                    {{-- Bagian Atas: Panggung Gebyok Zamrud Gelap --}}
+                    <div class="relative bg-[#0C2B22] pt-20 sm:pt-24 pb-8 px-5 overflow-hidden">
+                        {{-- Kanopi Ukiran Gebyok Kudus-Surakarta (Zamrud & Emas Prada) --}}
+                        <img src="{{ $asetEmerald['mahkotaGebyok'] }}" alt="" aria-hidden="true" loading="lazy"
+                            decoding="async"
+                            class="pointer-events-none absolute inset-x-0 top-0 w-full h-auto object-cover object-top z-10"
+                            style="-webkit-mask-image: linear-gradient(180deg, #000 58%, transparent 100%); mask-image: linear-gradient(180deg, #000 58%, transparent 100%);">
+
+                        {{-- Pendar Emas Lembut di Balik Potret --}}
+                        <div aria-hidden="true" class="pointer-events-none absolute inset-0 z-0"
+                            style="background: radial-gradient(ellipse 72% 62% at 50% 62%, rgba(212,180,106,0.22) 0%, transparent 72%);">
                         </div>
 
-                        {{-- Pita Prasasti Gading Melintang di Bibir Bawah Kubah (Kontras Tinggi) --}}
-                        <div data-gsap="{{ $m['arah'] }}" class="relative z-30 -mt-5 mx-1">
-                            {{-- Lipatan pita bayangan di kiri-kanan belakang --}}
-                            <span aria-hidden="true"
-                                class="pointer-events-none absolute -bottom-2 left-2.5 h-3 w-4 bg-[#051410] -skew-y-12 border-l border-[#D4B46A]/45"></span>
-                            <span aria-hidden="true"
-                                class="pointer-events-none absolute -bottom-2 right-2.5 h-3 w-4 bg-[#051410] skew-y-12 border-r border-[#D4B46A]/45"></span>
-
+                        {{-- Potret Kubah Lengkung Ramping Tepat di Bawah Lengkung Gebyok --}}
+                        <div data-gsap="potret" class="relative z-20 mx-auto w-[224px] sm:w-[242px]">
                             <div
-                                class="relative rounded-2xl border-2 border-[#D4B46A] bg-[#FAF6EC] px-5 py-4 text-center text-[#0C2B22] shadow-[0_18px_36px_-10px_rgba(3,12,9,0.78)]">
-                                <span aria-hidden="true"
-                                    class="pointer-events-none absolute inset-1.5 rounded-xl border border-[#D4B46A]/40"></span>
+                                class="rounded-t-[7.5rem] rounded-b-[1.35rem] bg-gradient-to-b from-[#F2E2B2] via-[#D4B46A] to-[#9E7A30] p-[2px] shadow-[0_20px_40px_-12px_rgba(3,12,9,0.85)]">
+                                <div class="rounded-t-[7.35rem] rounded-b-[1.22rem] bg-[#081F18] p-[4px]">
+                                    <div
+                                        class="relative aspect-[4/4.85] rounded-t-[7.1rem] rounded-b-[1rem] overflow-hidden bg-[#081F18]">
+                                        @if (!$tanpaFoto && $m['foto'])
+                                            <div data-gsap-scrub="foto" class="w-full h-full">
+                                                <img src="{{ $m['foto'] }}" alt="{{ $m['lengkap'] }}" loading="lazy"
+                                                    decoding="async"
+                                                    class="w-full h-full object-cover object-[50%_14%] scale-[1.02] group-hover:scale-[1.06] transition duration-700">
+                                            </div>
+                                            <div aria-hidden="true" class="pointer-events-none absolute inset-0"
+                                                style="background: linear-gradient(180deg, rgba(6,22,17,0.12) 0%, rgba(6,22,17,0) 42%, rgba(6,22,17,0.28) 100%);">
+                                            </div>
+                                        @else
+                                            <div
+                                                class="w-full h-full flex flex-col items-center justify-center gap-2 bg-gradient-to-b from-[#1A4B3C] via-[#0C2B22] to-[#071D17] text-[#F2E2B2]">
+                                                <span
+                                                    class="text-[9px] font-semibold uppercase tracking-[0.34em] text-[#D4B46A]/90">{{ $m['labelInggris'] }}</span>
+                                                <span
+                                                    class="font-serif text-7xl font-bold leading-none drop-shadow">{{ $m['inisial'] }}</span>
+                                                <span aria-hidden="true" class="h-px w-12 bg-[#D4B46A]/65 mt-1"></span>
+                                            </div>
+                                        @endif
 
-                                <div class="relative z-10 space-y-1">
-                                    <div class="flex items-center justify-center gap-2">
-                                        <span aria-hidden="true" class="h-px w-6 bg-gradient-to-r from-transparent to-[#B89242]"></span>
-                                        <span class="text-[9px] font-bold uppercase tracking-[0.28em] text-[#8A6922]">
-                                            {{ $m['peran'] }}
-                                        </span>
-                                        <span aria-hidden="true" class="h-px w-6 bg-gradient-to-l from-transparent to-[#B89242]"></span>
+                                        <span aria-hidden="true"
+                                            class="pointer-events-none absolute inset-2 rounded-t-[6.6rem] rounded-b-[0.75rem] border border-[#F2E2B2]/38"></span>
                                     </div>
-
-                                    <h3
-                                        class="font-kaligrafi text-[2.75rem] sm:text-[3rem] leading-[1.06] text-[#0C2B22] pt-0.5">
-                                        {{ $m['panggilan'] }}
-                                    </h3>
-
-                                    <p class="font-serif text-[14.5px] sm:text-[15.5px] font-bold tracking-[0.01em] text-[#143B2F] leading-snug">
-                                        {{ $m['lengkap'] }}
-                                    </p>
                                 </div>
                             </div>
                         </div>
 
-                        {{-- Pedestal Zamrud Gelap di Bawah Pita: Silsilah Orang Tua & Instagram --}}
-                        <div data-gsap="naik"
-                            class="relative z-20 mx-5 -mt-1 rounded-b-2xl border-x border-b border-[#D4B46A]/45 bg-[#061813]/82 px-5 pt-5 pb-5 text-center space-y-3 shadow-[0_16px_30px_-14px_rgba(3,12,9,0.7)]">
+                        {{-- Garis Molding Prada Emas Pemisah Panggung Gebyok & Plakat Gading --}}
+                        <div aria-hidden="true"
+                            class="pointer-events-none absolute inset-x-0 bottom-0 h-[3px] bg-gradient-to-r from-[#0C2B22] via-[#E5C987] to-[#0C2B22] z-20">
+                        </div>
+                    </div>
+
+                    {{-- Lencana Peran Mengapung di Pertemuan Panggung Gebyok & Plakat Gading --}}
+                    <div data-gsap="mekar" class="relative z-30 -mt-3.5 flex justify-center">
+                        <span
+                            class="inline-flex items-center gap-2 rounded-full bg-[#0C2B22] border border-[#E5C987]/90 px-4 py-1 text-[9px] font-bold uppercase tracking-[0.26em] text-[#F2E2B2] shadow-[0_8px_18px_-6px_rgba(4,16,12,0.75)]">
+                            <span class="text-[#D4B46A]">{{ $m['nomor'] }}</span>
+                            <span aria-hidden="true" class="w-1 h-1 rotate-45 bg-[#E5C987]"></span>
+                            <span>{{ $m['peran'] }}</span>
+                        </span>
+                    </div>
+
+                    {{-- Bagian Bawah: Plakat Biodata Gading Keraton --}}
+                    <div data-gsap="{{ $m['arah'] }}"
+                        class="relative bg-gradient-to-b from-[#FAF6EC] to-[#F2E8D5] px-6 pt-4 pb-7 text-center overflow-hidden">
+                        <img src="{{ $asetEmerald['sudutEmas'] }}" alt="" aria-hidden="true" loading="lazy"
+                            decoding="async"
+                            class="pointer-events-none absolute bottom-1.5 left-1.5 w-12 -scale-y-100 opacity-30">
+                        <img src="{{ $asetEmerald['sudutEmas'] }}" alt="" aria-hidden="true" loading="lazy"
+                            decoding="async"
+                            class="pointer-events-none absolute bottom-1.5 right-1.5 w-12 -scale-x-100 -scale-y-100 opacity-30">
+
+                        <div class="relative z-10 space-y-2">
+                            <h3 class="font-kaligrafi text-[2.7rem] sm:text-[2.95rem] leading-[1.06] text-[#0C2B22]">
+                                {{ $m['panggilan'] }}
+                            </h3>
+
+                            <p class="font-serif text-[14.5px] sm:text-[15.5px] font-bold tracking-[0.01em] text-[#143B2F] leading-snug">
+                                {{ $m['lengkap'] }}
+                            </p>
+
+                            <div aria-hidden="true" class="flex justify-center pt-0.5">
+                                <img src="{{ $asetEmerald['ukiranPembatas'] }}" alt="" loading="lazy" decoding="async"
+                                    class="w-32 sm:w-36 opacity-80">
+                            </div>
+
                             @if ($m['ayah'] || $m['ibu'])
-                                <div class="space-y-1">
-                                    <p class="text-[9.5px] font-semibold uppercase tracking-[0.26em] text-[#D4B46A]">
+                                <div class="pt-1 space-y-0.5">
+                                    <p class="text-[9.5px] font-bold uppercase tracking-[0.26em] text-[#8A6922]">
                                         {{ $m['labelOrtu'] }}
                                     </p>
-                                    <p class="text-xs sm:text-[13px] text-[#FAF6EC]/88 leading-relaxed">
+                                    <p class="text-xs sm:text-[13px] text-[#143B2F]/88 leading-relaxed max-w-[290px] mx-auto">
                                         {{ $m['ayah'] }} &amp; {{ $m['ibu'] }}
                                     </p>
                                 </div>
                             @endif
 
                             @if ($m['instagram'] !== '')
-                                <div class="pt-0.5">
+                                <div class="pt-2">
                                     <a href="https://instagram.com/{{ $m['instagram'] }}" target="_blank" rel="noopener"
-                                        class="emerald-tombol-emas inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-[11px] font-bold tracking-wide transition active:scale-95">
-                                        <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none"
+                                        class="inline-flex items-center gap-1.5 rounded-full bg-[#0C2B22] border border-[#D4B46A]/80 px-4 py-1.5 text-[11px] font-semibold tracking-wide text-[#F2E2B2] shadow-sm hover:bg-[#143B2F] active:scale-95 transition">
+                                        <svg class="w-3.5 h-3.5 text-[#D4B46A] shrink-0" viewBox="0 0 24 24" fill="none"
                                             stroke="currentColor" stroke-width="2.1" stroke-linecap="round"
                                             stroke-linejoin="round" aria-hidden="true">
                                             <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
@@ -310,45 +255,41 @@
                                 </div>
                             @endif
                         </div>
-                    </article>
+                    </div>
+                </article>
 
-                    @if ($loop->first)
-                        <div class="flex items-center justify-center gap-3.5 py-1" aria-hidden="true">
-                            <span data-gsap="garis"
-                                class="h-px flex-1 max-w-[92px] bg-gradient-to-r from-transparent via-[#D4B46A]/65 to-[#F2E2B2]"></span>
-                            <div data-gsap="mekar" class="relative w-12 h-12 flex items-center justify-center">
-                                <span
-                                    class="absolute -inset-1 rounded-full border border-dashed border-[#D4B46A]/70 animasi-orbit"></span>
-                                <div
-                                    class="w-10 h-10 rounded-full bg-gradient-to-b from-[#174638] to-[#081F18] border-[1.5px] border-[#D4B46A] shadow-[0_10px_24px_-6px_rgba(4,16,12,0.75)] flex items-center justify-center">
-                                    <span class="font-kaligrafi text-2xl text-[#F2E2B2] leading-none pt-0.5">&amp;</span>
-                                </div>
+                @if ($loop->first)
+                    <div class="flex items-center justify-center gap-3.5 py-1" aria-hidden="true">
+                        <span data-gsap="garis"
+                            class="h-px flex-1 max-w-[92px] bg-gradient-to-r from-transparent via-[#B89242] to-[#0C2B22]/75"></span>
+                        <div data-gsap="mekar" class="relative w-12 h-12 flex items-center justify-center">
+                            <span
+                                class="absolute -inset-1 rounded-full border border-dashed border-[#D4B46A]/85 animasi-orbit"></span>
+                            <div
+                                class="w-10 h-10 rounded-full bg-gradient-to-b from-[#174638] to-[#081F18] border-[1.5px] border-[#D4B46A] shadow-[0_10px_24px_-6px_rgba(4,16,12,0.65)] flex items-center justify-center">
+                                <span class="font-kaligrafi text-2xl text-[#F2E2B2] leading-none pt-0.5">&amp;</span>
                             </div>
-                            <span data-gsap="garis"
-                                class="h-px flex-1 max-w-[92px] bg-gradient-to-l from-transparent via-[#D4B46A]/65 to-[#F2E2B2]"></span>
                         </div>
-                    @endif
-                @endforeach
-            </div>
+                        <span data-gsap="garis"
+                            class="h-px flex-1 max-w-[92px] bg-gradient-to-l from-transparent via-[#B89242] to-[#0C2B22]/75"></span>
+                    </div>
+                @endif
+            @endforeach
         </div>
-
-        {{-- Hamparan buket anggrek putih & mawar champagne asli dari video membingkai dasar kartu utuh --}}
-        <img src="{{ $asetEmerald['bungaDepan'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
-            data-gsap="naik"
-            class="pointer-events-none absolute -bottom-2 inset-x-0 w-full z-20 drop-shadow-[0_-10px_22px_rgba(4,16,12,0.58)]">
     </div>
 </section>
 
 @if ($fotoGaleriSlideshow->isNotEmpty())
-    <div data-gsap="potret" x-data="slideshowGaleri({ jumlah: {{ $fotoGaleriSlideshow->count() }} })" class="relative h-76 sm:h-80 w-full overflow-hidden bg-[#0C2B22]">
+    <div data-gsap="potret" x-data="slideshowGaleri({ jumlah: {{ $fotoGaleriSlideshow->count() }} })"
+        class="relative h-80 sm:h-[22rem] w-full overflow-hidden bg-[#0C2B22]">
         @foreach ($fotoGaleriSlideshow as $idxSlide => $urlSlide)
             <img src="{{ $urlSlide }}"
                 alt="Momen Bahagia {{ $undangan->nama_panggilan_pria }} & {{ $undangan->nama_panggilan_wanita }}"
-                decoding="async" class="slideshow-sinema-img absolute inset-0 w-full h-full object-cover object-top"
+                decoding="async" class="slideshow-sinema-img absolute inset-0 w-full h-full object-cover object-[50%_40%]"
                 :class="kelasSlide({{ $idxSlide }})">
         @endforeach
         <div aria-hidden="true" class="pointer-events-none absolute inset-0 z-[3]"
-            style="background: linear-gradient(180deg, rgba(12,43,34,0.0) 0%, rgba(12,43,34,0.08) 38%, rgba(12,43,34,0.48) 66%, rgba(12,43,34,0.86) 86%, #0C2B22 100%);">
+            style="background: linear-gradient(180deg, rgba(12,43,34,0) 0%, rgba(12,43,34,0) 72%, rgba(12,43,34,0.58) 88%, #0C2B22 100%);">
         </div>
     </div>
 @endif
@@ -376,12 +317,9 @@
         <img src="{{ $asetEmerald['latarGerbang'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
             class="pointer-events-none absolute inset-0 w-full h-full object-cover opacity-[0.045]"
             style="-webkit-mask-image: linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.85) 26%, rgba(0,0,0,0.85) 74%, transparent 100%); mask-image: linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.85) 26%, rgba(0,0,0,0.85) 74%, transparent 100%);">
-        <img src="{{ $asetEmerald['wayangKiri'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
-            class="pointer-events-none absolute bottom-0 -left-2 w-20 sm:w-24 opacity-[0.20]"
-            style="-webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,1) 65%, transparent 100%); mask-image: linear-gradient(180deg, rgba(0,0,0,1) 65%, transparent 100%);">
-        <img src="{{ $asetEmerald['wayangKanan'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
-            class="pointer-events-none absolute bottom-0 -right-2 w-20 sm:w-24 opacity-[0.20]"
-            style="-webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,1) 65%, transparent 100%); mask-image: linear-gradient(180deg, rgba(0,0,0,1) 65%, transparent 100%);">
+        <div aria-hidden="true" class="pointer-events-none absolute inset-0"
+            style="background: radial-gradient(ellipse 74% 56% at 50% 48%, rgba(212,180,106,0.12) 0%, transparent 74%);">
+        </div>
 
         <div class="relative z-10 max-w-md mx-auto space-y-5">
             <img src="{{ $asetEmerald['gununganEmas'] }}" alt="" data-gsap="turun"

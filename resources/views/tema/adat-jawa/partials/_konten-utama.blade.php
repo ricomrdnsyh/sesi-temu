@@ -347,16 +347,17 @@
 </section>
 
 @if ($fotoGaleriSlideshow->isNotEmpty())
-    <div data-gsap="potret" x-data="slideshowGaleri({ jumlah: {{ $fotoGaleriSlideshow->count() }} })" class="relative h-72 w-full overflow-hidden bg-[#472A1C]">
+    <div data-gsap="potret" x-data="slideshowGaleri({ jumlah: {{ $fotoGaleriSlideshow->count() }} })"
+        class="relative h-80 sm:h-[22rem] w-full overflow-hidden bg-[#472A1C]">
         @foreach ($fotoGaleriSlideshow as $idxSlide => $urlSlide)
             <img src="{{ $urlSlide }}"
                 alt="Momen Bahagia {{ $undangan->nama_panggilan_pria }} & {{ $undangan->nama_panggilan_wanita }}"
                 loading="lazy" decoding="async"
-                class="slideshow-sinema-img absolute inset-0 w-full h-full object-cover object-top"
+                class="slideshow-sinema-img absolute inset-0 w-full h-full object-cover object-[50%_40%]"
                 :class="kelasSlide({{ $idxSlide }})">
         @endforeach
         <div aria-hidden="true" class="pointer-events-none absolute inset-0 z-[3]"
-            style="background: linear-gradient(180deg, rgba(222,202,180,0.22) 0%, rgba(71,42,28,0.45) 55%, #472A1C 100%);">
+            style="background: linear-gradient(180deg, rgba(222,202,180,0.45) 0%, rgba(71,42,28,0) 20%, rgba(71,42,28,0) 74%, rgba(71,42,28,0.58) 89%, #472A1C 100%);">
         </div>
     </div>
 @endif
@@ -385,12 +386,9 @@
             class="pointer-events-none absolute inset-0 opacity-[0.05]"
             style="background-image: url('{{ $asetJawa['batikLatar'] }}'); background-size: 320px auto; background-repeat: repeat; -webkit-mask-image: linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.9) 22%, rgba(0,0,0,0.9) 78%, transparent 100%); mask-image: linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.9) 22%, rgba(0,0,0,0.9) 78%, transparent 100%);">
         </div>
-        <img src="{{ $asetJawa['wayangKiri'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
-            class="pointer-events-none absolute bottom-0 -left-2 w-20 sm:w-24 opacity-[0.20]"
-            style="-webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,1) 65%, transparent 100%); mask-image: linear-gradient(180deg, rgba(0,0,0,1) 65%, transparent 100%);">
-        <img src="{{ $asetJawa['wayangKanan'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
-            class="pointer-events-none absolute bottom-0 -right-2 w-20 sm:w-24 opacity-[0.20]"
-            style="-webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,1) 65%, transparent 100%); mask-image: linear-gradient(180deg, rgba(0,0,0,1) 65%, transparent 100%);">
+        <div aria-hidden="true" class="pointer-events-none absolute inset-0"
+            style="background: radial-gradient(ellipse 74% 56% at 50% 48%, rgba(230,201,135,0.12) 0%, transparent 74%);">
+        </div>
 
         <div class="relative z-10 max-w-md mx-auto space-y-5">
             <img src="{{ $asetJawa['gunungan'] }}" alt="" data-gsap="turun" loading="lazy"

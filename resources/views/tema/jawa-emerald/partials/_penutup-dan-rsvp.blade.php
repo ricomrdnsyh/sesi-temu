@@ -63,12 +63,10 @@
     <img src="{{ $asetEmerald['latarGerbang'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
         class="pointer-events-none absolute inset-0 w-full h-full object-cover opacity-[0.045]"
         style="-webkit-mask-image: linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.85) 20%, rgba(0,0,0,0.85) 80%, transparent 100%); mask-image: linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.85) 20%, rgba(0,0,0,0.85) 80%, transparent 100%);">
-    <img src="{{ $asetEmerald['wayangKiri'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
-        class="pointer-events-none absolute top-6 -left-2 w-20 sm:w-24 opacity-[0.18]"
-        style="-webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,1) 65%, transparent 100%); mask-image: linear-gradient(180deg, rgba(0,0,0,1) 65%, transparent 100%);">
-    <img src="{{ $asetEmerald['wayangKanan'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
-        class="pointer-events-none absolute top-6 -right-2 w-20 sm:w-24 opacity-[0.18]"
-        style="-webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,1) 65%, transparent 100%); mask-image: linear-gradient(180deg, rgba(0,0,0,1) 65%, transparent 100%);">
+    <img src="{{ $asetEmerald['anggrekSudut'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
+        class="pointer-events-none absolute top-2 left-0 w-24 sm:w-28 opacity-35">
+    <img src="{{ $asetEmerald['anggrekSudut'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
+        class="pointer-events-none absolute top-2 right-0 w-24 sm:w-28 -scale-x-100 opacity-35">
     <div class="relative z-10 max-w-md mx-auto">
         <div class="text-center space-y-2">
             <img src="{{ $asetEmerald['gununganEmas'] }}" alt="" data-gsap="turun" class="w-14 mx-auto">

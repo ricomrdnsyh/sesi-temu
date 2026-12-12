@@ -7,13 +7,14 @@
             <img src="{{ $asetJawa['sudutEmas'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
                 class="pointer-events-none absolute top-2 right-2 w-14 sm:w-16 -scale-x-100 opacity-60">
             <div class="relative z-10 space-y-1">
-                <p data-gsap="turun" class="text-[10px] font-bold uppercase tracking-[0.32em] text-[#8C6823]">Tanda Kasih
+                <p data-gsap="turun" class="text-[10px] font-bold uppercase tracking-[0.32em] text-[#8C6823]">Tanda
+                    Kasih
                 </p>
                 <h2 data-gsap="naik"
                     class="font-kaligrafi text-[1.95rem] sm:text-[2.15rem] tracking-[0.01em] text-[#472A1C] leading-tight">
                     {{ $undangan->teksKustom('judul_amplop', 'Amplop Digital') }}</h2>
-                <img src="{{ $asetJawa['ukiranPembatas'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
-                    class="w-36 mx-auto pt-1 opacity-85">
+                <img src="{{ $asetJawa['ukiranPembatas'] }}" alt="" aria-hidden="true" loading="lazy"
+                    decoding="async" class="w-36 mx-auto pt-1 opacity-85">
             </div>
             <p data-gsap="teks" data-gsap-delay="0.06"
                 class="text-xs sm:text-sm text-[#472A1C]/85 leading-relaxed max-w-xs mx-auto">
@@ -59,263 +60,260 @@
     </section>
 @endif
 
-    <section id="buku-tamu" class="relative bg-[#472A1C] shadow-[0_0_0_2px_#472A1C] text-[#FFFAF5] py-14 px-5 overflow-hidden">
-        <div aria-hidden="true"
-            class="pointer-events-none absolute inset-0 opacity-[0.05]"
-            style="background-image: url('{{ $asetJawa['batikLatar'] }}'); background-size: 320px auto; background-repeat: repeat; -webkit-mask-image: linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.9) 16%, rgba(0,0,0,0.9) 84%, transparent 100%); mask-image: linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.9) 16%, rgba(0,0,0,0.9) 84%, transparent 100%);">
+<section id="buku-tamu"
+    class="relative bg-[#472A1C] shadow-[0_0_0_2px_#472A1C] text-[#FFFAF5] py-14 px-5 overflow-hidden">
+    <div aria-hidden="true" class="pointer-events-none absolute inset-0 opacity-[0.05]"
+        style="background-image: url('{{ $asetJawa['batikLatar'] }}'); background-size: 320px auto; background-repeat: repeat; -webkit-mask-image: linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.9) 16%, rgba(0,0,0,0.9) 84%, transparent 100%); mask-image: linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.9) 16%, rgba(0,0,0,0.9) 84%, transparent 100%);">
+    </div>
+    <img src="{{ $asetJawa['daunSudut'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
+        class="pointer-events-none absolute top-2 left-0 w-24 sm:w-28 opacity-35">
+    <img src="{{ $asetJawa['daunSudut'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
+        class="pointer-events-none absolute top-2 right-0 w-24 sm:w-28 -scale-x-100 opacity-35">
+    <div class="relative z-10 max-w-md mx-auto">
+        <div class="text-center space-y-2">
+            <img src="{{ $asetJawa['gunungan'] }}" alt="" data-gsap="turun" loading="lazy" decoding="async"
+                class="w-14 mx-auto">
+            <h2 data-gsap="mekar"
+                class="font-serif text-4xl sm:text-5xl font-bold uppercase tracking-[0.12em] text-white leading-tight">
+                {{ $undangan->teksKustom('judul_buku_tamu', 'RSVP & Wishes') }}
+            </h2>
+            <p data-gsap="teks" data-gsap-delay="0.06"
+                class="text-xs text-[#FFFAF5]/80 max-w-xs mx-auto leading-relaxed">
+                Kami mempersilakan Bapak/Ibu/Saudara/i untuk menyampaikan ucapan selamat, doa restu, serta
+                konfirmasi kehadiran.
+            </p>
+            <div data-gsap="garis" aria-hidden="true" class="mx-auto w-24 h-px bg-[#D7BB83]/55 pt-1"></div>
         </div>
-        <img src="{{ $asetJawa['wayangKiri'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
-            class="pointer-events-none absolute top-6 -left-2 w-20 sm:w-24 opacity-[0.18]"
-            style="-webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,1) 65%, transparent 100%); mask-image: linear-gradient(180deg, rgba(0,0,0,1) 65%, transparent 100%);">
-        <img src="{{ $asetJawa['wayangKanan'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
-            class="pointer-events-none absolute top-6 -right-2 w-20 sm:w-24 opacity-[0.18]"
-            style="-webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,1) 65%, transparent 100%); mask-image: linear-gradient(180deg, rgba(0,0,0,1) 65%, transparent 100%);">
-        <div class="relative z-10 max-w-md mx-auto">
-            <div class="text-center space-y-2">
-                <img src="{{ $asetJawa['gunungan'] }}" alt="" data-gsap="turun" loading="lazy" decoding="async"
-                    class="w-14 mx-auto">
-                <h2 data-gsap="mekar"
-                    class="font-serif text-4xl sm:text-5xl font-bold uppercase tracking-[0.12em] text-white leading-tight">
-                    {{ $undangan->teksKustom('judul_buku_tamu', 'RSVP & Wishes') }}
-                </h2>
-                <p data-gsap="teks" data-gsap-delay="0.06"
-                    class="text-xs text-[#FFFAF5]/80 max-w-xs mx-auto leading-relaxed">
-                    Kami mempersilakan Bapak/Ibu/Saudara/i untuk menyampaikan ucapan selamat, doa restu, serta
-                    konfirmasi kehadiran.
-                </p>
-                <div data-gsap="garis" aria-hidden="true" class="mx-auto w-24 h-px bg-[#D7BB83]/55 pt-1"></div>
-            </div>
 
-            <div data-gsap="naik"
-                class="mt-7 relative rounded-[22px] bg-[#FFFAF5]/95 p-5 sm:p-6 text-[#2B180F] shadow-2xl border border-[#D7BB83]/50 overflow-hidden kartu-3d">
-                <img src="{{ $urlFotoLatar }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
-                    class="pointer-events-none absolute inset-0 w-full h-full object-cover opacity-10">
+        <div data-gsap="naik"
+            class="mt-7 relative rounded-[22px] bg-[#FFFAF5]/95 p-5 sm:p-6 text-[#2B180F] shadow-2xl border border-[#D7BB83]/50 overflow-hidden kartu-3d">
+            <img src="{{ $urlFotoLatar }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
+                class="pointer-events-none absolute inset-0 w-full h-full object-cover opacity-10">
 
-                <div class="relative z-10">
-                    @if (session('sukses_ucapan'))
-                        <div data-swal-success="{{ session('sukses_ucapan') }}" hidden aria-hidden="true"></div>
-                    @endif
+            <div class="relative z-10">
+                @if (session('sukses_ucapan'))
+                    <div data-swal-success="{{ session('sukses_ucapan') }}" hidden aria-hidden="true"></div>
+                @endif
 
-                    @if ($errors->any())
-                        <div data-swal-errors="{{ json_encode($errors->all(), JSON_UNESCAPED_UNICODE) }}" hidden
-                            aria-hidden="true"></div>
-                    @endif
+                @if ($errors->any())
+                    <div data-swal-errors="{{ json_encode($errors->all(), JSON_UNESCAPED_UNICODE) }}" hidden
+                        aria-hidden="true"></div>
+                @endif
 
-                    @if (!empty($modeDemo))
-                        <div x-data="bukuTamuDemo(@js($daftarUcapanAwal), @js($namaTamu))" class="space-y-5">
-                            <form @submit.prevent="kirimUcapanDemo()" class="space-y-3.5 text-left">
+                @if (!empty($modeDemo))
+                    <div x-data="bukuTamuDemo(@js($daftarUcapanAwal), @js($namaTamu))" class="space-y-5">
+                        <form @submit.prevent="kirimUcapanDemo()" class="space-y-3.5 text-left">
+                            <div>
+                                <label
+                                    class="block text-xs font-semibold uppercase tracking-wider text-[#472A1C]/80">Nama
+                                    Lengkap</label>
+                                <input type="text" x-model="namaTamu" required
+                                    class="mt-1 w-full rounded-xl border border-[#472A1C]/20 bg-white px-4 py-2.5 text-sm"
+                                    placeholder="Nama Anda">
+                            </div>
+                            <div class="grid gap-3"
+                                :class="statusKehadiran === 'hadir' ? 'grid-cols-2' : 'grid-cols-1'">
+                                <div>
+                                    <label
+                                        class="block text-xs font-semibold uppercase tracking-wider text-[#472A1C]/80">Kehadiran</label>
+                                    <select x-ref="selectKehadiran" x-model="statusKehadiran"
+                                        @change="statusKehadiran = $event.target.value"
+                                        class="mt-1 w-full rounded-xl border border-[#472A1C]/20 bg-white px-3.5 py-2.5 text-sm">
+                                        <option value="hadir">Hadir</option>
+                                        <option value="ragu">Masih Ragu</option>
+                                        <option value="tidak_hadir">Tidak Hadir</option>
+                                    </select>
+                                </div>
+                                <div x-show="statusKehadiran === 'hadir'" x-cloak>
+                                    <label
+                                        class="block text-xs font-semibold uppercase tracking-wider text-[#472A1C]/80">Jumlah</label>
+                                    <input type="number" x-model.number="jumlahTamu" min="1" max="20"
+                                        :required="statusKehadiran === 'hadir'"
+                                        :disabled="statusKehadiran !== 'hadir'"
+                                        class="mt-1 w-full rounded-xl border border-[#472A1C]/20 bg-white px-3.5 py-2.5 text-sm">
+                                </div>
+                            </div>
+                            <div>
+                                <label
+                                    class="block text-xs font-semibold uppercase tracking-wider text-[#472A1C]/80">Ucapan
+                                    &amp; Doa</label>
+                                <textarea x-model="ucapanDoa" rows="3" required
+                                    class="mt-1 w-full rounded-xl border border-[#472A1C]/20 bg-white px-4 py-2.5 text-sm"
+                                    placeholder="Tulis ucapan &amp; doa terbaik..."></textarea>
+                            </div>
+                            <button type="submit"
+                                class="w-full rounded-xl bg-[#472A1C] px-6 py-3 text-sm font-semibold text-[#F3E5AB] hover:bg-[#382015] transition cursor-pointer">
+                                Kirim Konfirmasi &amp; Doa
+                            </button>
+                            <p x-show="pesanGalat" x-cloak x-text="pesanGalat"
+                                class="text-xs text-rose-700 font-semibold text-center"></p>
+                            <p x-show="pesanSukses" x-cloak x-text="pesanSukses"
+                                class="rounded-xl bg-emerald-50 border border-emerald-200 px-3 py-2 text-[11px] text-emerald-800 font-semibold text-center">
+                            </p>
+                        </form>
+
+                        <div class="pt-5 border-t border-[#472A1C]/15 space-y-3">
+                            <div class="flex items-center justify-between gap-2">
+                                <h3 class="font-serif text-lg font-bold text-[#472A1C]">
+                                    Doa &amp; Ucapan (<span
+                                        x-text="daftarUcapan.length">{{ count($daftarUcapanAwal) }}</span>)
+                                </h3>
+                                <span class="text-[10px] uppercase tracking-wider text-[#8C6823]">Gulir untuk
+                                    lainnya</span>
+                            </div>
+                            <div x-ref="daftarUcapanScroll" data-lenis-prevent
+                                class="buku-tamu-scroll max-h-80 overflow-y-auto pr-1.5 space-y-2.5">
+                                <template x-for="ucapan in daftarUcapan" :key="ucapan.id">
+                                    <div class="rounded-2xl p-4 border bg-white/85 space-y-1.5 transition"
+                                        :class="ucapan.baru ? 'border-[#472A1C]/60 ring-1 ring-[#D7BB83]/60' :
+                                            'border-[#D7BB83]/40'">
+                                        <div class="flex items-center justify-between gap-2">
+                                            <p class="font-semibold text-sm text-[#2B180F]" x-text="ucapan.nama_tamu">
+                                            </p>
+                                            <span class="shrink-0 rounded-full px-2.5 py-0.5 text-[10px] font-semibold"
+                                                :class="kelasStatus(ucapan.status_kehadiran, false,
+                                                    'bg-[#472A1C]/10 text-[#472A1C]')"
+                                                x-text="labelStatus(ucapan.status_kehadiran)"></span>
+                                        </div>
+                                        <p class="text-xs sm:text-sm text-[#472A1C]/85 leading-relaxed"
+                                            x-text="ucapan.ucapan_doa"></p>
+                                        <p class="text-[10px] text-[#8C6823]/80" x-text="ucapan.waktu"></p>
+                                    </div>
+                                </template>
+                            </div>
+                        </div>
+                    @else
+                        @if (!empty($modePratinjau) || !$undangan->sudahAktifPublik())
+                            <div
+                                class="rounded-2xl border border-amber-300/70 bg-amber-50/95 p-5 text-[#2B180F] space-y-3">
+                                <p class="text-sm font-bold">Mode Pratinjau — Buku Tamu &amp; RSVP Dikunci</p>
+                                <p class="text-xs opacity-75 leading-relaxed">
+                                    Formulir konfirmasi kehadiran dan pengiriman ucapan doa baru dapat diisi tamu
+                                    setelah undangan dibayar dan diaktifkan.
+                                </p>
+                                @if ($undangan->bolehDipratinjauOleh(auth()->user()))
+                                    <a href="{{ route('dashboard.undangan.kelola', [$undangan, 'tab' => 'aktivasi']) }}"
+                                        class="inline-flex items-center gap-1.5 rounded-xl bg-[#472A1C] px-4 py-2 text-xs font-semibold text-[#F3E5AB] hover:bg-[#382015] transition">
+                                        Bayar &amp; Aktifkan Undangan &rarr;
+                                    </a>
+                                @endif
+                            </div>
+                        @else
+                            <form x-data="{ statusKehadiran: @js(old('status_kehadiran', 'hadir')) }" action="{{ route('undangan.ucapan', $undangan->slug) }}"
+                                method="POST" class="space-y-4">
+                                @csrf
                                 <div>
                                     <label
                                         class="block text-xs font-semibold uppercase tracking-wider text-[#472A1C]/80">Nama
                                         Lengkap</label>
-                                    <input type="text" x-model="namaTamu" required
-                                        class="mt-1 w-full rounded-xl border border-[#472A1C]/20 bg-white px-4 py-2.5 text-sm"
-                                        placeholder="Nama Anda">
+                                    <input type="text" name="nama_tamu"
+                                        value="{{ old('nama_tamu', $namaTamu !== 'Tamu Undangan' ? $namaTamu : '') }}"
+                                        required placeholder="Masukkan nama Anda"
+                                        class="mt-1.5 w-full rounded-xl border border-[#472A1C]/20 bg-white px-4 py-2.5 text-sm">
                                 </div>
-                                <div class="grid gap-3"
-                                    :class="statusKehadiran === 'hadir' ? 'grid-cols-2' : 'grid-cols-1'">
+
+                                <div class="grid grid-cols-1 gap-3.5"
+                                    :class="statusKehadiran === 'hadir' ? 'sm:grid-cols-2' : 'sm:grid-cols-1'">
                                     <div>
                                         <label
-                                            class="block text-xs font-semibold uppercase tracking-wider text-[#472A1C]/80">Kehadiran</label>
-                                        <select x-ref="selectKehadiran" x-model="statusKehadiran"
-                                            @change="statusKehadiran = $event.target.value"
-                                            class="mt-1 w-full rounded-xl border border-[#472A1C]/20 bg-white px-3.5 py-2.5 text-sm">
-                                            <option value="hadir">Hadir</option>
-                                            <option value="ragu">Masih Ragu</option>
-                                            <option value="tidak_hadir">Tidak Hadir</option>
+                                            class="block text-xs font-semibold uppercase tracking-wider text-[#472A1C]/80">Konfirmasi
+                                            Kehadiran</label>
+                                        <select name="status_kehadiran" data-select2-variant="inherit"
+                                            x-model="statusKehadiran" @change="statusKehadiran = $event.target.value"
+                                            class="mt-1.5 w-full rounded-xl border border-[#472A1C]/20 bg-white px-3.5 py-2.5 text-sm">
+                                            <option value="hadir" @selected(old('status_kehadiran', 'hadir') === 'hadir')>InsyaAllah Hadir
+                                            </option>
+                                            <option value="ragu" @selected(old('status_kehadiran') === 'ragu')>Masih Ragu</option>
+                                            <option value="tidak_hadir" @selected(old('status_kehadiran') === 'tidak_hadir')>Tidak Dapat
+                                                Hadir
+                                            </option>
                                         </select>
                                     </div>
                                     <div x-show="statusKehadiran === 'hadir'" x-cloak>
                                         <label
-                                            class="block text-xs font-semibold uppercase tracking-wider text-[#472A1C]/80">Jumlah</label>
-                                        <input type="number" x-model.number="jumlahTamu" min="1"
-                                            max="20" :required="statusKehadiran === 'hadir'"
+                                            class="block text-xs font-semibold uppercase tracking-wider text-[#472A1C]/80">Jumlah
+                                            Tamu</label>
+                                        <input type="number" name="jumlah_tamu" value="{{ old('jumlah_tamu', 1) }}"
+                                            min="1" max="20" :required="statusKehadiran === 'hadir'"
                                             :disabled="statusKehadiran !== 'hadir'"
-                                            class="mt-1 w-full rounded-xl border border-[#472A1C]/20 bg-white px-3.5 py-2.5 text-sm">
+                                            class="mt-1.5 w-full rounded-xl border border-[#472A1C]/20 bg-white px-3.5 py-2.5 text-sm">
                                     </div>
                                 </div>
+
                                 <div>
                                     <label
                                         class="block text-xs font-semibold uppercase tracking-wider text-[#472A1C]/80">Ucapan
-                                        &amp; Doa</label>
-                                    <textarea x-model="ucapanDoa" rows="3" required
-                                        class="mt-1 w-full rounded-xl border border-[#472A1C]/20 bg-white px-4 py-2.5 text-sm"
-                                        placeholder="Tulis ucapan &amp; doa terbaik..."></textarea>
+                                        &amp; Doa Restu</label>
+                                    <textarea name="ucapan_doa" rows="3" required placeholder="Tuliskan doa terbaik untuk kedua mempelai..."
+                                        class="mt-1.5 w-full rounded-xl border border-[#472A1C]/20 bg-white px-4 py-2.5 text-sm">{{ old('ucapan_doa') }}</textarea>
                                 </div>
+
                                 <button type="submit"
                                     class="w-full rounded-xl bg-[#472A1C] px-6 py-3 text-sm font-semibold text-[#F3E5AB] hover:bg-[#382015] transition cursor-pointer">
                                     Kirim Konfirmasi &amp; Doa
                                 </button>
-                                <p x-show="pesanGalat" x-cloak x-text="pesanGalat"
-                                    class="text-xs text-rose-700 font-semibold text-center"></p>
-                                <p x-show="pesanSukses" x-cloak x-text="pesanSukses"
-                                    class="rounded-xl bg-emerald-50 border border-emerald-200 px-3 py-2 text-[11px] text-emerald-800 font-semibold text-center">
-                                </p>
                             </form>
+                        @endif
 
-                            <div class="pt-5 border-t border-[#472A1C]/15 space-y-3">
-                                <div class="flex items-center justify-between gap-2">
-                                    <h3 class="font-serif text-lg font-bold text-[#472A1C]">
-                                        Doa &amp; Ucapan (<span
-                                            x-text="daftarUcapan.length">{{ count($daftarUcapanAwal) }}</span>)
-                                    </h3>
-                                    <span class="text-[10px] uppercase tracking-wider text-[#8C6823]">Gulir untuk
-                                        lainnya</span>
-                                </div>
-                                <div x-ref="daftarUcapanScroll" data-lenis-prevent
-                                    class="buku-tamu-scroll max-h-80 overflow-y-auto pr-1.5 space-y-2.5">
-                                    <template x-for="ucapan in daftarUcapan" :key="ucapan.id">
-                                        <div class="rounded-2xl p-4 border bg-white/85 space-y-1.5 transition"
-                                            :class="ucapan.baru ? 'border-[#472A1C]/60 ring-1 ring-[#D7BB83]/60' :
-                                                'border-[#D7BB83]/40'">
-                                            <div class="flex items-center justify-between gap-2">
-                                                <p class="font-semibold text-sm text-[#2B180F]"
-                                                    x-text="ucapan.nama_tamu"></p>
-                                                <span
-                                                    class="shrink-0 rounded-full px-2.5 py-0.5 text-[10px] font-semibold"
-                                                    :class="kelasStatus(ucapan.status_kehadiran, false,
-                                                        'bg-[#472A1C]/10 text-[#472A1C]')"
-                                                    x-text="labelStatus(ucapan.status_kehadiran)"></span>
-                                            </div>
-                                            <p class="text-xs sm:text-sm text-[#472A1C]/85 leading-relaxed"
-                                                x-text="ucapan.ucapan_doa"></p>
-                                            <p class="text-[10px] text-[#8C6823]/80" x-text="ucapan.waktu"></p>
+                        @php
+                            $totalUcapanTampil =
+                                (int) ($totalBukuTamu ?? ($undangan->buku_tamu_count ?? $undangan->bukuTamu->count()));
+                            $urlEndpointUcapan = $undangan->slug ? route('undangan.ucapan.index', $undangan->slug) : '';
+                        @endphp
+                        <div x-data="bukuTamuPublik(@js($urlEndpointUcapan), @js(!empty($adaLebihBanyakUcapan)), {{ $totalUcapanTampil }})" class="mt-7 pt-5 border-t border-[#472A1C]/15 space-y-3">
+                            <h3 class="font-serif text-lg font-bold text-[#472A1C]">
+                                Doa &amp; Ucapan (<span x-text="totalUcapan">{{ $totalUcapanTampil }}</span>)
+                            </h3>
+                            <div data-lenis-prevent
+                                class="buku-tamu-scroll max-h-80 overflow-y-auto pr-1.5 space-y-2.5">
+                                @forelse ($undangan->bukuTamu as $ucapan)
+                                    <div class="rounded-2xl p-4 border border-[#D7BB83]/40 bg-white/80 space-y-1.5">
+                                        <div class="flex items-center justify-between gap-2">
+                                            <p class="font-semibold text-sm text-[#2B180F]">
+                                                {{ $ucapan->nama_tamu }}
+                                            </p>
+                                            <span
+                                                class="rounded-full px-2.5 py-0.5 text-[10px] font-semibold bg-[#472A1C]/10 text-[#472A1C]">
+                                                {{ str_replace('_', ' ', ucfirst($ucapan->status_kehadiran)) }}
+                                            </span>
                                         </div>
-                                    </template>
-                                </div>
-                            </div>
-                        @else
-                            @if (!empty($modePratinjau) || !$undangan->sudahAktifPublik())
-                                <div
-                                    class="rounded-2xl border border-amber-300/70 bg-amber-50/95 p-5 text-[#2B180F] space-y-3">
-                                    <p class="text-sm font-bold">Mode Pratinjau — Buku Tamu &amp; RSVP Dikunci</p>
-                                    <p class="text-xs opacity-75 leading-relaxed">
-                                        Formulir konfirmasi kehadiran dan pengiriman ucapan doa baru dapat diisi tamu
-                                        setelah undangan dibayar dan diaktifkan.
+                                        <p class="text-xs sm:text-sm text-[#472A1C]/85 leading-relaxed">
+                                            {{ $ucapan->ucapan_doa }}</p>
+                                    </div>
+                                @empty
+                                    <p class="text-xs text-[#472A1C]/65">Jadilah yang pertama memberikan doa restu.
                                     </p>
-                                    @if ($undangan->bolehDipratinjauOleh(auth()->user()))
-                                        <a href="{{ route('dashboard.undangan.kelola', [$undangan, 'tab' => 'aktivasi']) }}"
-                                            class="inline-flex items-center gap-1.5 rounded-xl bg-[#472A1C] px-4 py-2 text-xs font-semibold text-[#F3E5AB] hover:bg-[#382015] transition">
-                                            Bayar &amp; Aktifkan Undangan &rarr;
-                                        </a>
-                                    @endif
-                                </div>
-                            @else
-                                <form x-data="{ statusKehadiran: @js(old('status_kehadiran', 'hadir')) }"
-                                    action="{{ route('undangan.ucapan', $undangan->slug) }}" method="POST"
-                                    class="space-y-4">
-                                    @csrf
-                                    <div>
-                                        <label
-                                            class="block text-xs font-semibold uppercase tracking-wider text-[#472A1C]/80">Nama
-                                            Lengkap</label>
-                                        <input type="text" name="nama_tamu"
-                                            value="{{ old('nama_tamu', $namaTamu !== 'Tamu Undangan' ? $namaTamu : '') }}"
-                                            required placeholder="Masukkan nama Anda"
-                                            class="mt-1.5 w-full rounded-xl border border-[#472A1C]/20 bg-white px-4 py-2.5 text-sm">
+                                @endforelse
+                                <template x-for="ucapan in daftarTambahan" :key="ucapan.id">
+                                    <div class="rounded-2xl p-4 border border-[#D7BB83]/40 bg-white/80 space-y-1.5">
+                                        <div class="flex items-center justify-between gap-2">
+                                            <p class="font-semibold text-sm text-[#2B180F]" x-text="ucapan.nama_tamu">
+                                            </p>
+                                            <span class="shrink-0 rounded-full px-2.5 py-0.5 text-[10px] font-semibold"
+                                                :class="kelasStatus(ucapan.status_kehadiran, false,
+                                                    'bg-[#472A1C]/10 text-[#472A1C]')"
+                                                x-text="labelStatus(ucapan.status_kehadiran)"></span>
+                                        </div>
+                                        <p class="text-xs sm:text-sm text-[#472A1C]/85 leading-relaxed"
+                                            x-text="ucapan.ucapan_doa"></p>
+                                        <p class="text-[10px] text-[#8C6823]/80" x-text="ucapan.waktu"></p>
                                     </div>
-
-                                    <div class="grid grid-cols-1 gap-3.5"
-                                        :class="statusKehadiran === 'hadir' ? 'sm:grid-cols-2' : 'sm:grid-cols-1'">
-                                        <div>
-                                            <label
-                                                class="block text-xs font-semibold uppercase tracking-wider text-[#472A1C]/80">Konfirmasi
-                                                Kehadiran</label>
-                                            <select name="status_kehadiran" data-select2-variant="inherit"
-                                                x-model="statusKehadiran"
-                                                @change="statusKehadiran = $event.target.value"
-                                                class="mt-1.5 w-full rounded-xl border border-[#472A1C]/20 bg-white px-3.5 py-2.5 text-sm">
-                                                <option value="hadir" @selected(old('status_kehadiran', 'hadir') === 'hadir')>InsyaAllah Hadir
-                                                </option>
-                                                <option value="ragu" @selected(old('status_kehadiran') === 'ragu')>Masih Ragu</option>
-                                                <option value="tidak_hadir" @selected(old('status_kehadiran') === 'tidak_hadir')>Tidak Dapat
-                                                    Hadir
-                                                </option>
-                                            </select>
-                                        </div>
-                                        <div x-show="statusKehadiran === 'hadir'" x-cloak>
-                                            <label
-                                                class="block text-xs font-semibold uppercase tracking-wider text-[#472A1C]/80">Jumlah
-                                                Tamu</label>
-                                            <input type="number" name="jumlah_tamu"
-                                                value="{{ old('jumlah_tamu', 1) }}" min="1" max="20"
-                                                :required="statusKehadiran === 'hadir'"
-                                                :disabled="statusKehadiran !== 'hadir'"
-                                                class="mt-1.5 w-full rounded-xl border border-[#472A1C]/20 bg-white px-3.5 py-2.5 text-sm">
-                                        </div>
-                                    </div>
-
-                                    <div>
-                                        <label
-                                            class="block text-xs font-semibold uppercase tracking-wider text-[#472A1C]/80">Ucapan
-                                            &amp; Doa Restu</label>
-                                        <textarea name="ucapan_doa" rows="3" required placeholder="Tuliskan doa terbaik untuk kedua mempelai..."
-                                            class="mt-1.5 w-full rounded-xl border border-[#472A1C]/20 bg-white px-4 py-2.5 text-sm">{{ old('ucapan_doa') }}</textarea>
-                                    </div>
-
-                                    <button type="submit"
-                                        class="w-full rounded-xl bg-[#472A1C] px-6 py-3 text-sm font-semibold text-[#F3E5AB] hover:bg-[#382015] transition cursor-pointer">
-                                        Kirim Konfirmasi &amp; Doa
-                                    </button>
-                                </form>
-                            @endif
-
-                            @php
-                                $totalUcapanTampil = (int) ($totalBukuTamu ?? $undangan->buku_tamu_count ?? $undangan->bukuTamu->count());
-                                $urlEndpointUcapan = $undangan->slug ? route('undangan.ucapan.index', $undangan->slug) : '';
-                            @endphp
-                            <div x-data="bukuTamuPublik(@js($urlEndpointUcapan), @js(!empty($adaLebihBanyakUcapan)), {{ $totalUcapanTampil }})"
-                                class="mt-7 pt-5 border-t border-[#472A1C]/15 space-y-3">
-                                <h3 class="font-serif text-lg font-bold text-[#472A1C]">
-                                    Doa &amp; Ucapan (<span x-text="totalUcapan">{{ $totalUcapanTampil }}</span>)
-                                </h3>
-                                <div data-lenis-prevent
-                                    class="buku-tamu-scroll max-h-80 overflow-y-auto pr-1.5 space-y-2.5">
-                                    @forelse ($undangan->bukuTamu as $ucapan)
-                                        <div
-                                            class="rounded-2xl p-4 border border-[#D7BB83]/40 bg-white/80 space-y-1.5">
-                                            <div class="flex items-center justify-between gap-2">
-                                                <p class="font-semibold text-sm text-[#2B180F]">
-                                                    {{ $ucapan->nama_tamu }}
-                                                </p>
-                                                <span
-                                                    class="rounded-full px-2.5 py-0.5 text-[10px] font-semibold bg-[#472A1C]/10 text-[#472A1C]">
-                                                    {{ str_replace('_', ' ', ucfirst($ucapan->status_kehadiran)) }}
-                                                </span>
-                                            </div>
-                                            <p class="text-xs sm:text-sm text-[#472A1C]/85 leading-relaxed">
-                                                {{ $ucapan->ucapan_doa }}</p>
-                                        </div>
-                                    @empty
-                                        <p class="text-xs text-[#472A1C]/65">Jadilah yang pertama memberikan doa restu.
-                                        </p>
-                                    @endforelse
-                                    <template x-for="ucapan in daftarTambahan" :key="ucapan.id">
-                                        <div class="rounded-2xl p-4 border border-[#D7BB83]/40 bg-white/80 space-y-1.5">
-                                            <div class="flex items-center justify-between gap-2">
-                                                <p class="font-semibold text-sm text-[#2B180F]" x-text="ucapan.nama_tamu"></p>
-                                                <span class="shrink-0 rounded-full px-2.5 py-0.5 text-[10px] font-semibold"
-                                                    :class="kelasStatus(ucapan.status_kehadiran, false, 'bg-[#472A1C]/10 text-[#472A1C]')"
-                                                    x-text="labelStatus(ucapan.status_kehadiran)"></span>
-                                            </div>
-                                            <p class="text-xs sm:text-sm text-[#472A1C]/85 leading-relaxed" x-text="ucapan.ucapan_doa"></p>
-                                            <p class="text-[10px] text-[#8C6823]/80" x-text="ucapan.waktu"></p>
-                                        </div>
-                                    </template>
-                                </div>
-                                <div x-show="adaLebihBanyak" x-cloak class="pt-1 text-center">
-                                    <button type="button" @click="muatLebihBanyak()" :disabled="sedangMemuat"
-                                        class="inline-flex items-center justify-center rounded-full border border-[#472A1C]/30 bg-white px-4 py-1.5 text-[11px] font-semibold text-[#472A1C] hover:bg-[#472A1C] hover:text-[#F3E5AB] transition cursor-pointer disabled:opacity-50">
-                                        <span x-text="sedangMemuat ? 'Memuat...' : 'Muat Lebih Banyak'"></span>
-                                    </button>
-                                </div>
-                                <p x-show="galatMuat" x-cloak x-text="galatMuat" class="text-[11px] text-rose-700 text-center"></p>
+                                </template>
                             </div>
-                    @endif
-                </div>
+                            <div x-show="adaLebihBanyak" x-cloak class="pt-1 text-center">
+                                <button type="button" @click="muatLebihBanyak()" :disabled="sedangMemuat"
+                                    class="inline-flex items-center justify-center rounded-full border border-[#472A1C]/30 bg-white px-4 py-1.5 text-[11px] font-semibold text-[#472A1C] hover:bg-[#472A1C] hover:text-[#F3E5AB] transition cursor-pointer disabled:opacity-50">
+                                    <span x-text="sedangMemuat ? 'Memuat...' : 'Muat Lebih Banyak'"></span>
+                                </button>
+                            </div>
+                            <p x-show="galatMuat" x-cloak x-text="galatMuat"
+                                class="text-[11px] text-rose-700 text-center"></p>
+                        </div>
+                @endif
             </div>
         </div>
-    </section>
+    </div>
+</section>
 
 @php $doaPengantin = $undangan->doaPengantin(); @endphp
 @if ($undangan->fiturAktif('doa_pengantin') || $adaTurutMengundang)
@@ -323,16 +321,16 @@
         @if ($undangan->fiturAktif('doa_pengantin'))
             <div data-section-doa-pengantin="keraton"
                 class="relative overflow-hidden rounded-[22px] border-[4px] border-[#D7BB83] bg-[#FFFAF5]/94 px-6 py-10 text-center text-[#2B180F] shadow-xl space-y-4 kartu-3d">
-                <img src="{{ $asetJawa['sudutEmas'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
-                    class="pointer-events-none absolute top-2 left-2 w-14 opacity-55">
-                <img src="{{ $asetJawa['sudutEmas'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
-                    class="pointer-events-none absolute top-2 right-2 w-14 -scale-x-100 opacity-55">
+                <img src="{{ $asetJawa['sudutEmas'] }}" alt="" aria-hidden="true" loading="lazy"
+                    decoding="async" class="pointer-events-none absolute top-2 left-2 w-14 opacity-55">
+                <img src="{{ $asetJawa['sudutEmas'] }}" alt="" aria-hidden="true" loading="lazy"
+                    decoding="async" class="pointer-events-none absolute top-2 right-2 w-14 -scale-x-100 opacity-55">
                 <h2 data-gsap="naik"
                     class="relative z-10 font-serif text-2xl sm:text-3xl font-bold uppercase tracking-[0.14em] text-[#2B180F]">
                     {{ $doaPengantin['judul'] }}
                 </h2>
-                <img src="{{ $asetJawa['ukiranPembatas'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
-                    class="relative z-10 w-36 mx-auto opacity-80">
+                <img src="{{ $asetJawa['ukiranPembatas'] }}" alt="" aria-hidden="true" loading="lazy"
+                    decoding="async" class="relative z-10 w-36 mx-auto opacity-80">
                 @if ($doaPengantin['arab'] !== '')
                     <p data-gsap="mekar" data-gsap-delay="0.06"
                         class="text-xl sm:text-2xl leading-loose text-[#472A1C]" style="font-family: 'Amiri', serif;"
@@ -355,17 +353,17 @@
         @if ($adaTurutMengundang)
             <div data-section-turut-mengundang="keraton"
                 class="relative overflow-hidden rounded-[22px] border-[4px] border-[#D7BB83] bg-[#FFFAF5]/94 px-6 py-10 text-center text-[#2B180F] shadow-xl space-y-6 kartu-3d">
-                <img src="{{ $asetJawa['sudutEmas'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
-                    class="pointer-events-none absolute top-2 left-2 w-14 opacity-55">
-                <img src="{{ $asetJawa['sudutEmas'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
-                    class="pointer-events-none absolute top-2 right-2 w-14 -scale-x-100 opacity-55">
+                <img src="{{ $asetJawa['sudutEmas'] }}" alt="" aria-hidden="true" loading="lazy"
+                    decoding="async" class="pointer-events-none absolute top-2 left-2 w-14 opacity-55">
+                <img src="{{ $asetJawa['sudutEmas'] }}" alt="" aria-hidden="true" loading="lazy"
+                    decoding="async" class="pointer-events-none absolute top-2 right-2 w-14 -scale-x-100 opacity-55">
                 <div class="relative z-10 space-y-2">
                     <h2 data-gsap="naik"
                         class="font-serif text-2xl sm:text-3xl font-bold uppercase tracking-[0.14em] text-[#2B180F]">
                         {{ $undangan->teksKustom('judul_turut_mengundang', 'Turut Mengundang') }}
                     </h2>
-                    <img src="{{ $asetJawa['ukiranPembatas'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
-                        class="w-36 mx-auto opacity-80">
+                    <img src="{{ $asetJawa['ukiranPembatas'] }}" alt="" aria-hidden="true" loading="lazy"
+                        decoding="async" class="w-36 mx-auto opacity-80">
                 </div>
 
                 @if (!empty($turutWanita))
@@ -400,14 +398,12 @@
     </section>
 @endif
 
-<section data-layout-penutup="keraton"
-    class="relative px-6 pt-20 pb-32 overflow-hidden text-[#FFFBF4]">
+<section data-layout-penutup="keraton" class="relative px-6 pt-20 pb-32 overflow-hidden text-[#FFFBF4]">
     {{-- Transisi latar lembut bertahap dari kabut gading menuju panggung sogan gelap bertekstur batik --}}
     <div aria-hidden="true" class="pointer-events-none absolute inset-0 z-0"
         style="background: linear-gradient(180deg, rgba(53,29,18,0) 0%, rgba(53,29,18,0.16) 12%, rgba(53,29,18,0.52) 26%, rgba(53,29,18,0.86) 42%, #351D12 58%, #2B180F 100%);">
     </div>
-    <div aria-hidden="true"
-        class="pointer-events-none absolute inset-0 z-0 opacity-[0.05]"
+    <div aria-hidden="true" class="pointer-events-none absolute inset-0 z-0 opacity-[0.05]"
         style="background-image: url('{{ $asetJawa['batikLatar'] }}'); background-size: 320px auto; background-repeat: repeat; -webkit-mask-image: linear-gradient(180deg, transparent 18%, rgba(0,0,0,0.95) 52%, rgba(0,0,0,0.95) 100%); mask-image: linear-gradient(180deg, transparent 18%, rgba(0,0,0,0.95) 52%, rgba(0,0,0,0.95) 100%);">
     </div>
 
@@ -423,7 +419,8 @@
 
     <div class="relative z-20 max-w-sm mx-auto text-center">
         {{-- Potret Medali Oval Keraton yang Rapi & Lega (Tanpa Tertimpa Teks) --}}
-        <div data-gsap="potret" class="relative mx-auto w-[212px] sm:w-[228px] aspect-[4/4.7] flex items-center justify-center">
+        <div data-gsap="potret"
+            class="relative mx-auto w-[212px] sm:w-[228px] aspect-[4/4.7] flex items-center justify-center">
             {{-- Pendar hangat emas di belakang medali --}}
             <div aria-hidden="true" class="pointer-events-none absolute -inset-4 rounded-[50%]"
                 style="background: radial-gradient(ellipse at center, rgba(232,202,131,0.22) 0%, rgba(232,202,131,0) 70%);">
@@ -432,21 +429,23 @@
             {{-- Lengkungan janur halus mengapit sisi kiri & kanan medali --}}
             <div data-gsap="bunga-kiri" data-gsap-delay="0.08"
                 class="pointer-events-none absolute -bottom-3 -left-14 w-24 sm:w-28 z-0">
-                <img src="{{ $asetJawa['janur'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
+                <img src="{{ $asetJawa['janur'] }}" alt="" aria-hidden="true" loading="lazy"
+                    decoding="async"
                     class="w-full opacity-75 drop-shadow-[0_8px_16px_rgba(18,9,4,0.45)] jawa-ayun-halus">
             </div>
             <div data-gsap="bunga-kanan" data-gsap-delay="0.08"
                 class="pointer-events-none absolute -bottom-3 -right-14 w-24 sm:w-28 z-0">
                 <span class="block w-full -scale-x-100 opacity-75">
-                    <img src="{{ $asetJawa['janur'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
-                        class="w-full drop-shadow-[0_8px_16px_rgba(18,9,4,0.45)] jawa-ayun-halus">
+                    <img src="{{ $asetJawa['janur'] }}" alt="" aria-hidden="true" loading="lazy"
+                        decoding="async" class="w-full drop-shadow-[0_8px_16px_rgba(18,9,4,0.45)] jawa-ayun-halus">
                 </span>
             </div>
 
             {{-- Mahkota Gunungan Wayang bertengger manis di puncak oval --}}
             <div class="pointer-events-none absolute -top-6 inset-x-0 flex justify-center z-30">
                 <div data-gsap="turun" data-gsap-delay="0.08">
-                    <img src="{{ $asetJawa['gunungan'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
+                    <img src="{{ $asetJawa['gunungan'] }}" alt="" aria-hidden="true" loading="lazy"
+                        decoding="async"
                         class="w-10 sm:w-11 drop-shadow-[0_6px_14px_rgba(14,7,3,0.75)] animasi-ayun-3d">
                 </div>
             </div>
@@ -471,7 +470,8 @@
             @else
                 <div
                     class="relative z-20 w-full h-full rounded-[50%] border-2 border-[#E8CA83]/85 bg-gradient-to-b from-[#5A3523] via-[#3E2215] to-[#24120A] shadow-[0_22px_44px_-12px_rgba(10,5,2,0.8)] flex flex-col items-center justify-center gap-1.5 text-[#F3E5AB]">
-                    <span class="text-[8.5px] font-semibold uppercase tracking-[0.32em] text-[#D7BB83]">Pawiwahan</span>
+                    <span
+                        class="text-[8.5px] font-semibold uppercase tracking-[0.32em] text-[#D7BB83]">Pawiwahan</span>
                     <span class="font-serif text-4xl font-bold tracking-wider">
                         {{ $undangan->inisialPria() }} &amp; {{ $undangan->inisialWanita() }}
                     </span>
@@ -519,7 +519,8 @@
     </div>
 
     {{-- Hamparan Bunga Sogan Menutup Bagian Bawah dengan Jarak Lega --}}
-    <div data-gsap="bunga-mekar" data-gsap-delay="0.06" class="pointer-events-none absolute -bottom-2 inset-x-0 w-full z-[25]">
+    <div data-gsap="bunga-mekar" data-gsap-delay="0.06"
+        class="pointer-events-none absolute -bottom-2 inset-x-0 w-full z-[25]">
         <img src="{{ $asetJawa['bungaDepan'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
             class="w-full opacity-95 drop-shadow-[0_-8px_18px_rgba(18,9,4,0.5)] bunga-penutup-ayun">
     </div>

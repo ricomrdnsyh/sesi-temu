@@ -72,12 +72,10 @@
 
     <section id="buku-tamu"
         class="relative bg-[#5A1E1E] shadow-[0_0_0_2px_#5A1E1E] text-[#FAF4E8] py-14 px-5 overflow-hidden">
-        <img src="{{ $asetSunda['tiraiKujang'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
-            class="pointer-events-none absolute top-4 -left-3 w-20 sm:w-24 opacity-[0.16]"
-            style="-webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,1) 65%, transparent 100%); mask-image: linear-gradient(180deg, rgba(0,0,0,1) 65%, transparent 100%);">
-        <img src="{{ $asetSunda['tiraiKujang'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
-            class="pointer-events-none absolute top-4 -right-3 w-20 sm:w-24 -scale-x-100 opacity-[0.16]"
-            style="-webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,1) 65%, transparent 100%); mask-image: linear-gradient(180deg, rgba(0,0,0,1) 65%, transparent 100%);">
+        <img src="{{ $asetSunda['sudutEmas'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
+            class="pointer-events-none absolute top-2 left-2 w-16 sm:w-20 opacity-40">
+        <img src="{{ $asetSunda['sudutEmas'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
+            class="pointer-events-none absolute top-2 right-2 w-16 sm:w-20 -scale-x-100 opacity-40">
         <div class="relative z-10 max-w-md mx-auto">
             <div class="text-center space-y-2">
                 <img src="{{ $asetSunda['siger'] }}" alt="" loading="lazy" decoding="async"

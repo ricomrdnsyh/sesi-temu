@@ -11,6 +11,7 @@
         'wayangKiri' => asset('aset-tema/jawa-emerald/wayang-kiri-emerald.webp?v=1'),
         'wayangKanan' => asset('aset-tema/jawa-emerald/wayang-kanan-emerald.webp?v=1'),
         'ukiranPembatas' => asset('aset-tema/jawa-emerald/ukiran-emerald-pembatas.webp?v=1'),
+        'mahkotaGebyok' => asset('aset-tema/jawa-emerald/mahkota-gebyok-emerald.webp?v=1'),
         'sudutEmas' => asset('aset-tema/jawa-emerald/sudut-ukiran-emerald.webp?v=1'),
         'videoHeroWebm' => file_exists(public_path('aset-tema/jawa-emerald/jawa-emerald-motion-hero.webm'))
             ? asset('aset-tema/jawa-emerald/jawa-emerald-motion-hero.webm?v=3')
