@@ -1249,6 +1249,7 @@ class TemaMotion3DTest extends TestCase
             'jawa-emerald' => 'musik/widodari-wedding-instrumental.mp3',
             'jawa-maroon' => 'musik/cundamani-keroncong.mp3',
             'jawa-pusaka' => 'musik/sinarengan-denny-caknan.mp3',
+            'jawa-tentrem' => 'musik/niken-salindry-pujaningsih.mp3',
             'sunda-kancana' => 'musik/degung-sabilulungan.mp3',
             'islami-syari' => 'musik/barakallahu-lakuma.mp3',
             'islamic-heavenly' => 'musik/rahmatun-lil-alameen.mp3',
@@ -1579,5 +1580,100 @@ class TemaMotion3DTest extends TestCase
             ->assertSee('data-iphone-frame="interior"', false)
             ->assertSee('aset-tema/luxury-noir/bingkai-artdeco.webp', false)
             ->assertSee('aset-tema/royal-ivory/ornamen-katedral.webp', false);
+    }
+
+    public function test_jawa_tentrem_merender_video_aset_musik_dan_mode_tanpa_foto(): void
+    {
+        $daftarFileWajib = [
+            'aset-tema/jawa-tentrem/jawa-tentrem-motion-hero.mp4',
+            'aset-tema/jawa-tentrem/jawa-tentrem-motion-hero.webm',
+            'aset-tema/jawa-tentrem/hero-poster.webp',
+            'aset-tema/jawa-tentrem/hero-akhir-hd.webp',
+            'aset-tema/jawa-tentrem/latar-tentrem.webp',
+            'aset-tema/jawa-tentrem/gunungan-tentrem.webp',
+            'aset-tema/jawa-tentrem/bunga-sudut-tentrem.webp',
+            'aset-tema/jawa-tentrem/bunga-bawah-tentrem.webp',
+            'aset-tema/jawa-tentrem/joglo-ukir-tentrem.webp',
+            'aset-tema/jawa-tentrem/ukiran-pembatas-tentrem.webp',
+            'aset-tema/jawa-tentrem/sudut-ukiran-tentrem.webp',
+            'aset-tema/jawa-tentrem/lis-tentrem.webp',
+            'aset-tema/jawa-tentrem/batik-tentrem-gelap.webp',
+            'aset-tema/jawa-tentrem/batik-tentrem-terang.webp',
+            'aset-demo/tema-jawa-tentrem.webp',
+            'aset-demo/sampul-jawa-tentrem.webp',
+            'aset-demo/galeri/jawa-tentrem/pria.webp',
+            'aset-demo/galeri/jawa-tentrem/wanita.webp',
+            'musik/niken-salindry-pujaningsih.mp3',
+        ];
+
+        foreach ($daftarFileWajib as $jalur) {
+            $this->assertFileExists(public_path($jalur), "Aset Jawa Tentrem {$jalur} wajib ada.");
+        }
+
+        Tema::create([
+            'nama_tema' => 'Jawa Tentrem',
+            'slug' => 'jawa-tentrem',
+            'kategori' => 'adat',
+            'tier' => 'eksklusif',
+            'harga' => 129000,
+            'lokasi_view' => 'tema.jawa-tentrem.index',
+            'gambar_pratinjau' => 'aset-demo/tema-jawa-tentrem.webp',
+            'aktif' => true,
+        ]);
+
+        $respon = $this->get('/demo/jawa-tentrem?kanvas=1')
+            ->assertOk()
+            ->assertSee('aset-tema/jawa-tentrem/jawa-tentrem-motion-hero.mp4', false)
+            ->assertSee('aset-tema/jawa-tentrem/jawa-tentrem-motion-hero.webm', false)
+            ->assertSee('aset-tema/jawa-tentrem/gunungan-tentrem.webp', false)
+            ->assertSee('aset-tema/jawa-tentrem/bunga-bawah-tentrem.webp', false)
+            ->assertSee('aset-tema/jawa-tentrem/joglo-ukir-tentrem.webp', false)
+            ->assertSee('aset-demo/galeri/jawa-tentrem/pria.webp', false)
+            ->assertSee('aset-demo/galeri/jawa-tentrem/wanita.webp', false)
+            ->assertSee('musik/niken-salindry-pujaningsih.mp3', false)
+            ->assertSee('Raka', false)
+            ->assertSee('Kinanti', false)
+            ->assertSee('data-section-pembuka="tentrem"', false)
+            ->assertSee('data-layout-mempelai="tentrem"', false)
+            ->assertSee('data-layout-countdown="tentrem"', false)
+            ->assertSee('data-layout-acara="tentrem"', false)
+            ->assertSee('data-layout-cerita="tentrem"', false)
+            ->assertSee('data-layout-galeri="tentrem"', false)
+            ->assertSee('data-layout-penutup="tentrem"', false);
+
+        $html = $respon->getContent();
+        $urutan = [
+            strpos($html, 'data-section-pembuka="tentrem"'),
+            strpos($html, 'data-layout-mempelai="tentrem"'),
+            strpos($html, 'slideshowGaleri('),
+            strpos($html, 'data-layout-countdown="tentrem"'),
+            strpos($html, 'data-layout-acara="tentrem"'),
+            strpos($html, 'data-section-dress-code="tentrem"'),
+            strpos($html, 'data-layout-cerita="tentrem"'),
+            strpos($html, 'data-layout-galeri="tentrem"'),
+            strpos($html, 'data-layout-amplop'),
+            strpos($html, 'id="buku-tamu"'),
+            strpos($html, 'data-section-doa-pengantin="tentrem"'),
+            strpos($html, 'data-section-turut-mengundang="tentrem"'),
+            strpos($html, 'data-layout-penutup="tentrem"'),
+        ];
+
+        for ($i = 0; $i < count($urutan); $i++) {
+            $this->assertNotFalse($urutan[$i], "Seksi ke-{$i} harus terender pada tema Jawa Tentrem.");
+            if ($i > 0) {
+                $this->assertGreaterThan($urutan[$i - 1], $urutan[$i], "Urutan seksi ke-{$i} harus setelah seksi sebelumnya.");
+            }
+        }
+
+        $this->get('/demo/jawa-tentrem?kanvas=1&tf=1')
+            ->assertOk()
+            ->assertDontSee('aset-demo/galeri/jawa-tentrem/pria.webp', false)
+            ->assertDontSee('aset-demo/sampul-jawa-tentrem.webp', false);
+
+        $this->get('/')
+            ->assertOk()
+            ->assertSee('Jawa Tentrem', false)
+            ->assertSee('aset-tema/jawa-tentrem/hero-poster.webp', false)
+            ->assertSee('aset-tema/jawa-tentrem/bunga-sudut-tentrem.webp', false);
     }
 }

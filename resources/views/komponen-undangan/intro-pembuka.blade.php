@@ -62,6 +62,17 @@
             'tajam' => false,
             'nama_class' => 'font-serif text-[1.95rem] sm:text-[2.2rem] font-semibold tracking-[0.05em]',
         ],
+        'jawa-tentrem' => [
+            'bg' => 'radial-gradient(circle at 50% 42%, #32442B 0%, #212F1C 58%, #131C10 100%)',
+            'teks' => '#FAF4E6',
+            'aksen' => '#E3C698',
+            'aksen_lembut' => 'rgba(223, 201, 166, 0.34)',
+            'pendar' => 'rgba(139, 35, 48, 0.22)',
+            'eyebrow' => 'The Wedding Of',
+            'bismillah' => false,
+            'tajam' => false,
+            'nama_class' => 'font-serif text-[1.95rem] sm:text-[2.2rem] font-semibold tracking-[0.05em]',
+        ],
         'adat-betawi' => [
             'bg' => 'radial-gradient(circle at 50% 42%, #A8481F 0%, #762D12 58%, #451808 100%)',
             'teks' => '#FCF8EE',

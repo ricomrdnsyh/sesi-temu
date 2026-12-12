@@ -399,6 +399,7 @@ class Undangan extends Model
         'jawa-maroon' => 'java_heritage',
         'jawa-pusaka' => 'pinyon_cormorant',
         'jawa-nila' => 'pinyon_cormorant',
+        'jawa-tentrem' => 'allura_baskerville',
         'adat-betawi' => 'berkshire_adat',
         'sunda-kancana' => 'berkshire_adat',
         'islami-syari' => 'arabesque_amiri',

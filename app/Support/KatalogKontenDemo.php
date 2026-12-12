@@ -662,6 +662,109 @@ class KatalogKontenDemo
                 ],
             ],
 
+            'jawa-tentrem' => [
+                'pria' => [
+                    'panggilan' => 'Raka',
+                    'lengkap' => 'R.M. Raka Prawira Kusuma, S.Ars.',
+                    'ayah' => 'Bpk. K.R.T. H. Prawira Kusuma',
+                    'ibu' => 'Ibu Hj. R.Ay. Sri Rahayu',
+                ],
+                'wanita' => [
+                    'panggilan' => 'Kinanti',
+                    'lengkap' => 'R.Aj. Kinanti Ayu Saraswati, S.Psi.',
+                    'ayah' => 'Bpk. H. Bambang Setyawan',
+                    'ibu' => 'Ibu Hj. Ratna Dewi Lestari',
+                ],
+                'foto_pria' => 'aset-demo/galeri/jawa-tentrem/pria.webp',
+                'foto_wanita' => 'aset-demo/galeri/jawa-tentrem/wanita.webp',
+                'foto_sampul' => 'aset-demo/sampul-jawa-tentrem.webp',
+                'foto_pembuka' => 'aset-demo/galeri/jawa-tentrem/galeri-02.webp',
+                'foto_penutup' => 'aset-demo/galeri/jawa-tentrem/galeri-04.webp',
+                'musik_latar' => 'musik/niken-salindry-pujaningsih.mp3',
+                'hari_lagi' => 45,
+                'sosial_media' => [
+                    'instagram_pria' => 'raka.prawira',
+                    'instagram_wanita' => 'kinanti.saraswati',
+                ],
+                'dress_code' => [
+                    'catatan' => 'Disarankan mengenakan busana bernuansa Hijau Hutan Jawa, Merah Marun Crimson, Terakota Hangat, atau Batik Sogan Gading yang teduh dan santun.',
+                    'warna' => ['#24321F', '#7A1D26', '#C96F44', '#F7F1E3'],
+                ],
+                'turut_mengundang' => [
+                    'pihak_wanita' => "Keluarga Besar Bpk. H. Bambang Setyawan\nKeluarga Besar Ibu Hj. Ratna Dewi Lestari\nTrah Setyawan Magelang & Yogyakarta",
+                    'pihak_pria' => "Keluarga Besar Bpk. K.R.T. H. Prawira Kusuma\nKeluarga Besar Ibu Hj. R.Ay. Sri Rahayu\nPaguyuban Ndalem Prawiran Surakarta",
+                ],
+                'kutipan_ayat' => 'Dan di antara tanda-tanda (kebesaran)-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang. (QS. Ar-Rum: 21)',
+                'cerita_cinta' => [
+                    [
+                        'judul' => 'Teduh Pagi di Lembah Menoreh',
+                        'tanggal' => 'Oktober 2023',
+                        'cerita' => 'Berawal dari perjumpaan hangat di sebuah pendopo cagar budaya kawasan Magelang, saat diskusi pelestarian arsitektur Joglo dan taman botani Jawa.',
+                        'foto' => 'aset-demo/galeri/jawa-tentrem/galeri-01.webp',
+                    ],
+                    [
+                        'judul' => 'Paningsetan & Restu Keluarga',
+                        'tanggal' => 'Mei 2026',
+                        'cerita' => 'Kedua keluarga besar duduk bersama di serambi Joglo jati, menyatukan doa dan niat suci dalam balutan batik sogan serta harum melati.',
+                        'foto' => 'aset-demo/galeri/jawa-tentrem/galeri-02.webp',
+                    ],
+                    [
+                        'judul' => 'Menapaki Rumah Tentrem',
+                        'tanggal' => 'Desember 2026',
+                        'cerita' => 'Dengan syukur dan doa restu orang tua serta sahabat terkasih, kami melangkah menuju ikatan suci pernikahan adat Jawa yang khidmat dan damai.',
+                        'foto' => 'aset-demo/galeri/jawa-tentrem/galeri-08.webp',
+                    ],
+                ],
+                'live_streaming' => [
+                    'aktif' => true,
+                    'platform' => 'YouTube Live Pernikahan',
+                    'link' => 'https://youtube.com',
+                ],
+                'alamat_kado_fisik' => 'Ndalem Prawiran Jl. Tirtodipuran No. 32, Mantrijeron, Kota Yogyakarta 55143',
+                'acara' => [
+                    [
+                        'nama_acara' => 'Akad Nikah & Upacara Panggih',
+                        'waktu_mulai' => '08:00:00',
+                        'waktu_selesai' => '10:30:00',
+                        'zona_waktu' => 'WIB',
+                        'nama_tempat' => 'Pendopo Taman Plataran Borobudur',
+                        'alamat_lengkap' => 'Dusun Tanjungan, Borobudur, Magelang, Jawa Tengah',
+                        'link_maps' => 'https://maps.google.com/?q=Plataran+Borobudur+Magelang',
+                    ],
+                    [
+                        'nama_acara' => 'Resepsi Pahargyan Agung',
+                        'waktu_mulai' => '11:30:00',
+                        'waktu_selesai' => '15:00:00',
+                        'zona_waktu' => 'WIB',
+                        'nama_tempat' => 'Joglo Heritage Menoreh Pavilion',
+                        'alamat_lengkap' => 'Dusun Tanjungan, Borobudur, Magelang, Jawa Tengah',
+                        'link_maps' => 'https://maps.google.com/?q=Plataran+Borobudur+Magelang',
+                    ],
+                ],
+                'galeri' => [
+                    ['lokasi_foto' => 'aset-demo/galeri/jawa-tentrem/galeri-02.webp', 'keterangan' => 'Tatapan Teduh di Serambi Joglo Menoreh'],
+                    ['lokasi_foto' => 'aset-demo/galeri/jawa-tentrem/galeri-01.webp', 'keterangan' => 'Langkah Bersama di Taman Pendopo Jati'],
+                    ['lokasi_foto' => 'aset-demo/galeri/jawa-tentrem/galeri-04.webp', 'keterangan' => 'Cahaya Pagi di Teras Gebyok Ukir'],
+                    ['lokasi_foto' => 'aset-demo/galeri/jawa-tentrem/galeri-03.webp', 'keterangan' => 'Batik Sogan, Melati & Segel Undangan'],
+                    ['lokasi_foto' => 'aset-demo/galeri/jawa-tentrem/galeri-08.webp', 'keterangan' => 'Senyum Hangat di Tengah Mawar Merah'],
+                    ['lokasi_foto' => 'aset-demo/galeri/jawa-tentrem/galeri-06.webp', 'keterangan' => 'Berbagi Kasih di Bangku Jati Ukir'],
+                    ['lokasi_foto' => 'aset-demo/galeri/jawa-tentrem/galeri-05.webp', 'keterangan' => 'Wibawa Beskap Hijau & Blangkon Solo'],
+                    ['lokasi_foto' => 'aset-demo/galeri/jawa-tentrem/galeri-07.webp', 'keterangan' => 'Anggunnya Kebaya Gading & Ronce Melati'],
+                    ['lokasi_foto' => 'aset-demo/galeri/jawa-tentrem/galeri-09.webp', 'keterangan' => 'Detail Mawar Crimson & Segel Lilin'],
+                    ['lokasi_foto' => 'aset-demo/galeri/jawa-tentrem/galeri-10.webp', 'keterangan' => 'Genggaman Janji Menuju Hari Bahagia'],
+                ],
+                'amplop' => [
+                    ['nama_bank' => 'BCA', 'nomor_rekening' => '8120493827', 'atas_nama' => 'Raka Prawira Kusuma'],
+                    ['nama_bank' => 'Mandiri', 'nomor_rekening' => '1370084729103', 'atas_nama' => 'Kinanti Ayu Saraswati'],
+                ],
+                'ucapan' => [
+                    ['nama_tamu' => 'K.R.T. Hadiwinoto & Keluarga', 'status_kehadiran' => 'hadir', 'jumlah_tamu' => 2, 'ucapan_doa' => 'Sugeng manggih kabagyan kangge Mas Raka lan Mbak Kinanti. Mugi tansah pinaringan katentreman, rahayu, lan berkah.'],
+                    ['nama_tamu' => 'Sekar Puspitasari', 'status_kehadiran' => 'hadir', 'jumlah_tamu' => 2, 'ucapan_doa' => 'Teduh dan syahdu sekali nuansa Jawa Tentrem-nya! InsyaAllah rawuh di Borobudur.'],
+                    ['nama_tamu' => 'dr. Arya Kusuma', 'status_kehadiran' => 'hadir', 'jumlah_tamu' => 2, 'ucapan_doa' => 'Barakallahu lakuma wa baraka alaikuma. Semoga menjadi keluarga yang rukun dan penuh kasih sepanjang masa.'],
+                    ['nama_tamu' => 'Nadia Pramesti', 'status_kehadiran' => 'ragu', 'jumlah_tamu' => 1, 'ucapan_doa' => 'Selamat Mas Raka & Mbak Kinanti, doa terbaik selalu menyertai langkah baru kalian!'],
+                ],
+            ],
+
             'adat-betawi' => [
                 'pria' => [
                     'panggilan' => 'Farhan',
