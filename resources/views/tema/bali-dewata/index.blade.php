@@ -1,6 +1,6 @@
 @php
     $asetBali = [
-        'latarBali' => asset('aset-tema/bali-dewata/latar-bali.webp?v=1'),
+        'latarBali' => asset('aset-tema/bali-dewata/latar-bali.webp?v=2'),
         'heroPoster' => asset('aset-tema/bali-dewata/hero-poster.webp?v=1'),
         'heroAkhirHd' => asset('aset-tema/bali-dewata/hero-akhir-hd.webp?v=1'),
         'puraMeru' => asset('aset-tema/bali-dewata/pura-meru-bali.webp?v=2'),
@@ -246,11 +246,10 @@
             </div>
 
             <div data-latar-undangan aria-hidden="true"
-                class="pointer-events-none fixed inset-y-0 inset-x-0 mx-auto w-full lg:w-[460px] xl:w-[490px] z-0 overflow-hidden bg-[#241020]">
+                class="pointer-events-none fixed inset-y-0 inset-x-0 mx-auto w-full lg:w-[460px] xl:w-[490px] z-0 overflow-hidden bg-[#FAF3F8]">
                 <div data-latar-zoom class="relative w-full h-full overflow-hidden">
                     <img src="{{ $urlFotoLatar }}" alt="" decoding="async"
-                        class="w-full h-full object-cover object-center opacity-75">
-                    <div class="absolute inset-0 bg-gradient-to-b from-[#1F0D1B]/38 via-[#2B1526]/18 to-[#1F0D1B]/42"></div>
+                        class="w-full h-full object-cover object-center">
                 </div>
             </div>
 

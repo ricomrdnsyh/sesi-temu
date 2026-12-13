@@ -1,6 +1,6 @@
 @php
     $asetTentrem = [
-        'latarTentrem' => asset('aset-tema/jawa-tentrem/latar-tentrem.webp?v=1'),
+        'latarTentrem' => asset('aset-tema/jawa-tentrem/latar-tentrem.webp?v=2'),
         'heroPoster' => asset('aset-tema/jawa-tentrem/hero-poster.webp?v=1'),
         'heroAkhirHd' => asset('aset-tema/jawa-tentrem/hero-akhir-hd.webp?v=1'),
         'gunungan' => asset('aset-tema/jawa-tentrem/gunungan-tentrem.webp?v=1'),
@@ -317,7 +317,7 @@
                 class="pointer-events-none fixed inset-y-0 inset-x-0 mx-auto w-full lg:w-[460px] xl:w-[490px] z-0 overflow-hidden bg-[#F6EFE1]">
                 <div data-latar-zoom class="relative w-full h-full overflow-hidden">
                     <img src="{{ $urlFotoLatar }}" alt="" decoding="async"
-                        class="w-full h-full object-cover object-center opacity-55">
+                        class="w-full h-full object-cover object-center">
                 </div>
             </div>
 

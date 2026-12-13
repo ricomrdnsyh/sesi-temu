@@ -1723,6 +1723,111 @@ class KatalogKontenDemo
                     ['nama_tamu' => 'Gede Bagus Pranata', 'status_kehadiran' => 'tidak_hadir', 'jumlah_tamu' => 1, 'ucapan_doa' => 'Mohon maaf belum bisa hadir langsung karena dinas di luar negeri, akan turut mendoakan lewat Live Streaming!'],
                 ],
             ],
+
+            'melayu-serumpun' => [
+                'pria' => [
+                    'panggilan' => 'Raihan',
+                    'lengkap' => 'Tengku Raihan Syahputra, S.T.',
+                    'ayah' => 'Tengku H. Iskandar Muda',
+                    'ibu' => 'Hj. Wan Rohana',
+                ],
+                'wanita' => [
+                    'panggilan' => 'Aisyah',
+                    'lengkap' => 'Wan Aisyah Humaira, S.Ked.',
+                    'ayah' => 'Datuk H. Zulkifli Hasan',
+                    'ibu' => 'Hj. Tengku Mariana',
+                ],
+                'foto_pria' => 'aset-demo/galeri/melayu-serumpun/pria.webp',
+                'foto_wanita' => 'aset-demo/galeri/melayu-serumpun/wanita.webp',
+                'foto_sampul' => 'aset-demo/sampul-melayu-serumpun.webp',
+                'foto_pembuka' => 'aset-demo/galeri/melayu-serumpun/galeri-01.webp',
+                'foto_penutup' => 'aset-demo/galeri/melayu-serumpun/galeri-03.webp',
+                'musik_latar' => 'musik/zapin-melayu-instrumental.mp3',
+                'hari_lagi' => 36,
+                'sosial_media' => [
+                    'instagram_pria' => 'tengku.raihan',
+                    'instagram_wanita' => 'wan.aisyahh',
+                ],
+                'dress_code' => [
+                    'catatan' => 'Disarankan mengenakan busana Melayu, Baju Kurung, Teluk Belanga, atau tenun Songket bernuansa Merah Marun Istana, Kuning Diraja, Hijau Serumpun, atau Gading Melati.',
+                    'warna' => ['#6E1F14', '#D9A73E', '#234B36', '#FCF8F0'],
+                ],
+                'turut_mengundang' => [
+                    'pihak_wanita' => "Keluarga Besar Datuk H. Zulkifli Hasan\nKeluarga Besar Hj. Tengku Mariana\nLembaga Adat Melayu Riau, Pekanbaru",
+                    'pihak_pria' => "Keluarga Besar Tengku H. Iskandar Muda\nKeluarga Besar Hj. Wan Rohana\nKeluarga Besar Siak Sri Indrapura",
+                ],
+                'kutipan_ayat' => 'Dan di antara tanda-tanda kebesaran-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang. (QS. Ar-Rum: 21)',
+                'cerita_cinta' => [
+                    [
+                        'judul' => 'Bertemu di Bumi Lancang Kuning',
+                        'tanggal' => 'November 2022',
+                        'cerita' => 'Berawal dari kegiatan bakti budaya dan pameran tenun Songket Siak di Pekanbaru, sapaan hangat di serambi Balai Adat menjadi pembuka kisah kami.',
+                        'foto' => 'aset-demo/galeri/melayu-serumpun/galeri-01.webp',
+                    ],
+                    [
+                        'judul' => 'Merisik & Meminang',
+                        'tanggal' => 'Maret 2026',
+                        'cerita' => 'Dengan berbalas pantun penuh adab dan tepak sirih yang disambut kedua keluarga besar, kami resmi mengikat tali pertunangan menuju mahligai rumah tangga.',
+                        'foto' => 'aset-demo/galeri/melayu-serumpun/galeri-02.webp',
+                    ],
+                    [
+                        'judul' => 'Menuju Pelaminan Serumpun',
+                        'tanggal' => '2026',
+                        'cerita' => 'Dengan memohon ridho Allah SWT dan doa restu seluruh kerabat, kami melangkah bersama membina keluarga yang sakinah, mawaddah, warahmah.',
+                        'foto' => 'aset-demo/galeri/melayu-serumpun/galeri-06.webp',
+                    ],
+                ],
+                'live_streaming' => [
+                    'aktif' => true,
+                    'platform' => 'YouTube Live Melayu Serumpun',
+                    'link' => 'https://youtube.com',
+                ],
+                'alamat_kado_fisik' => 'Jl. Diponegoro No. 48, Kelurahan Simpang Empat, Kecamatan Pekanbaru Kota, Riau 28116',
+                'acara' => [
+                    [
+                        'nama_acara' => 'Akad Nikah & Tepung Tawar',
+                        'waktu_mulai' => '08:30:00',
+                        'waktu_selesai' => '10:30:00',
+                        'zona_waktu' => 'WIB',
+                        'nama_tempat' => 'Balai Adat Melayu Riau',
+                        'alamat_lengkap' => 'Jl. Diponegoro No. 39, Simpang Empat, Pekanbaru, Riau',
+                        'link_maps' => 'https://maps.google.com/?q=Balai+Adat+Melayu+Riau+Pekanbaru',
+                    ],
+                    [
+                        'nama_acara' => 'Walimatul Ursy & Bersanding',
+                        'waktu_mulai' => '11:00:00',
+                        'waktu_selesai' => '15:00:00',
+                        'zona_waktu' => 'WIB',
+                        'nama_tempat' => 'Anjung Seni Idrus Tintin',
+                        'alamat_lengkap' => 'Jl. Jenderal Sudirman, Komplek Bandar Serai, Pekanbaru, Riau',
+                        'link_maps' => 'https://maps.google.com/?q=Anjung+Seni+Idrus+Tintin+Pekanbaru',
+                    ],
+                ],
+                'galeri' => [
+                    ['lokasi_foto' => 'aset-demo/galeri/melayu-serumpun/galeri-01.webp', 'keterangan' => 'Langkah Bersama di Tangga Rumah Selaso Jatuh Kembar'],
+                    ['lokasi_foto' => 'aset-demo/galeri/melayu-serumpun/galeri-02.webp', 'keterangan' => 'Tatapan Kasih di Balik Tingkap Berukir Melayu'],
+                    ['lokasi_foto' => 'aset-demo/galeri/melayu-serumpun/galeri-03.webp', 'keterangan' => 'Bersanding Anggun di Pelaminan Songket Diraja'],
+                    ['lokasi_foto' => 'aset-demo/galeri/melayu-serumpun/galeri-04.webp', 'keterangan' => 'Senyum Bahagia di Laman Bunga Raya Senja'],
+                    ['lokasi_foto' => 'aset-demo/galeri/melayu-serumpun/galeri-05.webp', 'keterangan' => 'Tepak Sirih, Cincin Nikah & Tenun Pucuk Rebung'],
+                    ['lokasi_foto' => 'aset-demo/galeri/melayu-serumpun/galeri-06.webp', 'keterangan' => 'Teduhnya Senja di Serambi Istana Siak'],
+                    ['lokasi_foto' => 'aset-demo/galeri/melayu-serumpun/galeri-07.webp', 'keterangan' => 'Wibawa Tanjak Emas & Teluk Belanga Marun'],
+                    ['lokasi_foto' => 'aset-demo/galeri/melayu-serumpun/galeri-08.webp', 'keterangan' => 'Keanggunan Sunting Melayu & Selendang Songket'],
+                    ['lokasi_foto' => 'aset-demo/galeri/melayu-serumpun/galeri-09.webp', 'keterangan' => 'Khidmat Doa & Restu Prosesi Tepung Tawar'],
+                    ['lokasi_foto' => 'aset-demo/galeri/melayu-serumpun/galeri-10.webp', 'keterangan' => 'Janji Suci Merangkai Bahagia Serumpun'],
+                ],
+                'amplop' => [
+                    ['nama_bank' => 'BSI', 'nomor_rekening' => '7140298812', 'atas_nama' => 'Tengku Raihan Syahputra'],
+                    ['nama_bank' => 'BCA', 'nomor_rekening' => '8290441720', 'atas_nama' => 'Wan Aisyah Humaira'],
+                ],
+                'ucapan' => [
+                    ['nama_tamu' => 'Datuk Seri Syamsuar & Keluarga', 'status_kehadiran' => 'hadir', 'jumlah_tamu' => 2, 'ucapan_doa' => 'Tahniah Tengku Raihan & Wan Aisyah! Semoga berkekalan hingga ke jannah dan senantiasa dilimpahi keberkahan.'],
+                    ['nama_tamu' => 'Tengku Nabila Putri', 'status_kehadiran' => 'hadir', 'jumlah_tamu' => 2, 'ucapan_doa' => 'MasyaAllah serasi sekali berbusana Songket Marun Emas! InsyaAllah hadir bersama keluarga di Balai Adat.'],
+                    ['nama_tamu' => 'dr. Muhammad Farhan', 'status_kehadiran' => 'hadir', 'jumlah_tamu' => 2, 'ucapan_doa' => 'Barakallahu lakuma wa baraka alaikuma wa jama’a bainakuma fi khair. Selamat menempuh hidup baru!'],
+                    ['nama_tamu' => 'Wan Hidayat & Istri', 'status_kehadiran' => 'hadir', 'jumlah_tamu' => 2, 'ucapan_doa' => 'Bunga melati di tepi laman, harum semerbak di pagi hari. Selamat bersanding di pelaminan, semoga sakinah sampai akhir nanti.'],
+                    ['nama_tamu' => 'Siti Nurhaliza Rahman', 'status_kehadiran' => 'ragu', 'jumlah_tamu' => 1, 'ucapan_doa' => 'Selamat ya Aisyah! InsyaAllah diusahakan terbang dari Batam ke Pekanbaru untuk hari bahagianya.'],
+                    ['nama_tamu' => 'Hendra Kusuma', 'status_kehadiran' => 'tidak_hadir', 'jumlah_tamu' => 1, 'ucapan_doa' => 'Mohon maaf berhalangan hadir langsung, akan turut menyaksikan dan mendoakan melalui Live Streaming.'],
+                ],
+            ],
         ];
     }
 }

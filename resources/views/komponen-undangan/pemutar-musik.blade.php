@@ -20,6 +20,7 @@
             'adat-betawi' => 'rounded-full border-2 border-[#DAA638] bg-[#762D12]/92 text-[#F5D984] shadow-lg',
             'sunda-kancana', 'sunda-heritage' => 'rounded-full border-2 border-[#E7C87D] bg-[#3B1414]/92 text-[#F3E5AB] shadow-lg',
             'bali-dewata' => 'rounded-full border-2 border-[#E8CE82] bg-[#3A1C33]/92 text-[#F0DA96] shadow-lg',
+            'melayu-serumpun' => 'rounded-full border-2 border-[#F0CF7B] bg-[#54160D]/92 text-[#F5DC93] shadow-lg',
             'islami-syari' => 'rounded-full border-2 border-[#C5A059] bg-[#0A2B28]/92 text-[#F3E5AB] shadow-lg',
             'islamic-heavenly' => 'rounded-full border-2 border-[#D9B664] bg-[#091322]/92 text-[#F3E5AB] shadow-lg',
             'rustic-floral' => 'rounded-full border-2 border-[#D9BE7B] bg-[#2C3C34]/92 text-[#FDFBF7] shadow-lg',

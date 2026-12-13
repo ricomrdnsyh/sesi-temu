@@ -22,6 +22,7 @@
     $adalahAdatBetawi = $tema->slug === 'adat-betawi';
     $adalahSundaHeritage = in_array($tema->slug, ['sunda-kancana', 'sunda-heritage'], true);
     $adalahBaliDewata = $tema->slug === 'bali-dewata';
+    $adalahMelayuSerumpun = $tema->slug === 'melayu-serumpun';
     $adalahIslamiSyari = $tema->slug === 'islami-syari';
     $adalahIslamicHeavenly = $tema->slug === 'islamic-heavenly';
     $adalahRusticFloral = $tema->slug === 'rustic-floral';
@@ -79,7 +80,7 @@
     $asetPosterTentrem = $adalahJawaTentrem ? [
         'gunungan' => asset('aset-tema/jawa-tentrem/gunungan-tentrem.webp?v=1'),
         'heroPoster' => asset('aset-tema/jawa-tentrem/hero-poster.webp?v=1'),
-        'latar' => asset('aset-tema/jawa-tentrem/latar-tentrem.webp?v=1'),
+        'latar' => asset('aset-tema/jawa-tentrem/latar-tentrem.webp?v=2'),
         'bungaSudut' => asset('aset-tema/jawa-tentrem/bunga-sudut-tentrem.webp?v=1'),
     ] : [];
 
@@ -100,11 +101,21 @@
     $asetPosterBali = $adalahBaliDewata ? [
         'meru' => asset('aset-tema/bali-dewata/pura-meru-bali.webp?v=2'),
         'heroPoster' => asset('aset-tema/bali-dewata/hero-poster.webp?v=1'),
-        'latar' => asset('aset-tema/bali-dewata/latar-bali.webp?v=1'),
+        'latar' => asset('aset-tema/bali-dewata/latar-bali.webp?v=2'),
         'anggrekSudut' => asset('aset-tema/bali-dewata/anggrek-sudut-bali.webp?v=4'),
         'songketGelap' => asset('aset-tema/bali-dewata/songket-bali-gelap.webp?v=3'),
         'ukiranPembatas' => asset('aset-tema/bali-dewata/ukiran-pembatas-bali.webp?v=5'),
         'lisBali' => asset('aset-tema/bali-dewata/lis-bali.webp?v=4'),
+    ] : [];
+
+    $asetPosterMelayu = $adalahMelayuSerumpun ? [
+        'crest' => asset('aset-tema/melayu-serumpun/rumah-melayu-crest.webp?v=2'),
+        'heroPoster' => asset('aset-tema/melayu-serumpun/hero-poster.webp?v=1'),
+        'latar' => asset('aset-tema/melayu-serumpun/latar-melayu.webp?v=2'),
+        'bungaSudut' => asset('aset-tema/melayu-serumpun/bunga-sudut-melayu.webp?v=1'),
+        'songketGelap' => asset('aset-tema/melayu-serumpun/songket-melayu-gelap.webp?v=1'),
+        'ukiranPembatas' => asset('aset-tema/melayu-serumpun/ukiran-melayu-pembatas.webp?v=1'),
+        'lisMelayu' => asset('aset-tema/melayu-serumpun/lis-melayu.webp?v=1'),
     ] : [];
 
     $asetPosterSyari = $adalahIslamiSyari ? [
@@ -152,16 +163,16 @@
     $ukuranJudul = mb_strlen($tema->nama_tema) > 19 ? '4.4cqw' : '4.9cqw';
 
     $warnaTitanium = match (true) {
-        $adalahRoyalIvory, $adalahRusticFloral, $adalahAdatJawa, $adalahJawaEmerald, $adalahJawaMaroon, $adalahJawaTentrem, $adalahAdatBetawi, $adalahSundaHeritage, $adalahBaliDewata => 'desert',
+        $adalahRoyalIvory, $adalahRusticFloral, $adalahAdatJawa, $adalahJawaEmerald, $adalahJawaMaroon, $adalahJawaTentrem, $adalahAdatBetawi, $adalahSundaHeritage, $adalahBaliDewata, $adalahMelayuSerumpun => 'desert',
         $adalahEditorialMonokrom, $adalahIslamiSyari => 'natural',
         default => 'black',
     };
 
-    $statusHeroGelap = $adalahRusticFloral || $adalahRoyalIvory || $adalahJawaMaroon || $adalahJawaNila || $adalahJawaTentrem || $adalahAdatBetawi || (!$adalahAdatJawa && !$adalahJawaEmerald && !$adalahJawaPusaka && !$adalahSundaHeritage && !$adalahBaliDewata && !$adalahIslamiSyari && !$adalahIslamicHeavenly && !$adalahVelvetGarden && !$adalahEditorialMonokrom && !$adalahLuxuryNoir && empty($poster['gelap']));
+    $statusHeroGelap = $adalahRusticFloral || $adalahRoyalIvory || $adalahJawaMaroon || $adalahJawaNila || $adalahJawaTentrem || $adalahAdatBetawi || $adalahMelayuSerumpun || (!$adalahAdatJawa && !$adalahJawaEmerald && !$adalahJawaPusaka && !$adalahSundaHeritage && !$adalahBaliDewata && !$adalahMelayuSerumpun && !$adalahIslamiSyari && !$adalahIslamicHeavenly && !$adalahVelvetGarden && !$adalahEditorialMonokrom && !$adalahLuxuryNoir && empty($poster['gelap']));
     $homeHeroGelap = $adalahRusticFloral;
 
-    $statusInteriorGelap = $adalahRusticFloral || $adalahRoyalIvory || $adalahEditorialMonokrom || $adalahIslamiSyari || (!$adalahLuxuryNoir && !$adalahVelvetGarden && !$adalahIslamicHeavenly && !$adalahAdatJawa && !$adalahJawaEmerald && !$adalahJawaMaroon && !$adalahJawaPusaka && !$adalahJawaNila && !$adalahJawaTentrem && !$adalahAdatBetawi && !$adalahSundaHeritage && !$adalahBaliDewata && empty($poster['gelap']));
-    $homeInteriorGelap = $adalahRusticFloral || $adalahRoyalIvory || $adalahVelvetGarden || $adalahIslamiSyari || (!$adalahLuxuryNoir && !$adalahEditorialMonokrom && !$adalahIslamicHeavenly && !$adalahAdatJawa && !$adalahJawaEmerald && !$adalahJawaMaroon && !$adalahJawaPusaka && !$adalahJawaNila && !$adalahJawaTentrem && !$adalahAdatBetawi && !$adalahSundaHeritage && !$adalahBaliDewata && empty($poster['gelap']));
+    $statusInteriorGelap = $adalahRusticFloral || $adalahRoyalIvory || $adalahEditorialMonokrom || $adalahIslamiSyari || (!$adalahLuxuryNoir && !$adalahVelvetGarden && !$adalahIslamicHeavenly && !$adalahAdatJawa && !$adalahJawaEmerald && !$adalahJawaMaroon && !$adalahJawaPusaka && !$adalahJawaNila && !$adalahJawaTentrem && !$adalahAdatBetawi && !$adalahSundaHeritage && !$adalahBaliDewata && !$adalahMelayuSerumpun && empty($poster['gelap']));
+    $homeInteriorGelap = $adalahRusticFloral || $adalahRoyalIvory || $adalahVelvetGarden || $adalahIslamiSyari || (!$adalahLuxuryNoir && !$adalahEditorialMonokrom && !$adalahIslamicHeavenly && !$adalahAdatJawa && !$adalahJawaEmerald && !$adalahJawaMaroon && !$adalahJawaPusaka && !$adalahJawaNila && !$adalahJawaTentrem && !$adalahAdatBetawi && !$adalahSundaHeritage && !$adalahBaliDewata && !$adalahMelayuSerumpun && empty($poster['gelap']));
 
     $posisiIphoneKiri = 'left: 10.6cqw; bottom: 5.1cqw; width: 37.8cqw; height: 75.8cqw;';
     $posisiIphoneKanan = 'right: 10.6cqw; bottom: 10.4cqw; width: 36.2cqw; height: 72.6cqw;';
@@ -711,6 +722,37 @@
                         </p>
                     </div>
                 </div>
+            @elseif ($adalahMelayuSerumpun)
+                <div class="relative w-full h-full overflow-hidden text-center" style="background: #F6EFE2;">
+                    <img
+                        src="{{ $asetPosterMelayu['heroPoster'] }}"
+                        alt="{{ $tema->nama_tema }}"
+                        loading="lazy"
+                        class="absolute inset-0 w-full h-full object-cover object-center"
+                    >
+                    <div
+                        class="absolute z-20 flex flex-col items-center justify-center text-center"
+                        style="inset: 15% 17% 39% 17%; filter: drop-shadow(0 2px 8px rgba(255,252,246,0.94));"
+                    >
+                        <p class="uppercase font-bold leading-none" style="font-size: 1.02cqw; letter-spacing: 0.24em; color: #234B36;">
+                            Adat Melayu
+                        </p>
+                        <p class="font-serif-poster font-bold uppercase leading-[1.06]" style="margin-top: 0.95cqw; font-size: 3.55cqw; letter-spacing: 0.09em; color: #5E1910;">
+                            {{ $priaPanggilan }}
+                        </p>
+                        <div class="flex items-center justify-center gap-[0.85cqw]" style="margin: 0.28cqw 0;">
+                            <span style="height: 0.15cqw; width: 2.7cqw; background: rgba(201,150,46,0.92);"></span>
+                            <span class="font-script leading-none" style="font-size: 2.9cqw; color: #B88628;">&amp;</span>
+                            <span style="height: 0.15cqw; width: 2.7cqw; background: rgba(201,150,46,0.92);"></span>
+                        </div>
+                        <p class="font-serif-poster font-bold uppercase leading-[1.06]" style="font-size: 3.55cqw; letter-spacing: 0.09em; color: #5E1910;">
+                            {{ $wanitaPanggilan }}
+                        </p>
+                        <p class="uppercase font-semibold leading-none" style="margin-top: 1.25cqw; padding: 0.32cqw 1.1cqw; border-radius: 9999px; background: #6E1F14; border: 0.14cqw solid rgba(240,207,123,0.85); font-size: 1.02cqw; letter-spacing: 0.22em; color: #F5DC93;">
+                            {{ $poster['tanggal_pendek'] }}
+                        </p>
+                    </div>
+                </div>
             @elseif ($adalahAdatBetawi)
                 <div class="relative w-full h-full overflow-hidden text-center" style="background: #762D12;">
                     <img
@@ -1253,7 +1295,7 @@
                         </div>
                     </div>
                 </div>
-            @elseif ($adalahAdatJawa || $adalahJawaEmerald || $adalahJawaMaroon || $adalahJawaPusaka || $adalahJawaNila || $adalahJawaTentrem || $adalahBaliDewata || $adalahAdatBetawi || $adalahSundaHeritage)
+            @elseif ($adalahAdatJawa || $adalahJawaEmerald || $adalahJawaMaroon || $adalahJawaPusaka || $adalahJawaNila || $adalahJawaTentrem || $adalahBaliDewata || $adalahMelayuSerumpun || $adalahAdatBetawi || $adalahSundaHeritage)
                 @php
                     $folderSampulMockupAdat = match (true) {
                         $adalahAdatJawa => 'adat-jawa',
@@ -1263,6 +1305,7 @@
                         $adalahJawaNila => 'jawa-nila',
                         $adalahJawaTentrem => 'jawa-tentrem',
                         $adalahBaliDewata => 'bali-dewata',
+                        $adalahMelayuSerumpun => 'melayu-serumpun',
                         $adalahAdatBetawi => 'adat-betawi',
                         default => 'sunda-heritage',
                     };

@@ -160,6 +160,16 @@ class DatabaseSeeder extends Seeder
                     'aktif' => true,
                 ],
                 [
+                    'nama_tema' => 'Melayu Serumpun',
+                    'slug' => 'melayu-serumpun',
+                    'kategori' => 'adat',
+                    'tier' => 'eksklusif',
+                    'harga' => 129000,
+                    'lokasi_view' => 'tema.melayu-serumpun.index',
+                    'gambar_pratinjau' => 'aset-demo/tema-melayu-serumpun.webp',
+                    'aktif' => true,
+                ],
+                [
                     'nama_tema' => 'Islami Syari',
                     'slug' => 'islami-syari',
                     'kategori' => 'islami',

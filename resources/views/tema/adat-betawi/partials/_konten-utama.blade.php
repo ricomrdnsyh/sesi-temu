@@ -712,7 +712,7 @@
         geser(d) {
             this.pilihBab((this.babAktif + d + this.total) % this.total);
         },
-    }" class="relative py-14 px-4 sm:px-5 overflow-x-clip">
+    }" class="relative py-14 px-4 sm:px-5 overflow-x-clip bg-gradient-to-b from-[#FCF8EE]/78 via-[#F6EEDC]/72 to-[#F1E2C6]/78 backdrop-blur-[2px]">
         <div class="max-w-[404px] mx-auto space-y-6">
             <div data-scroll-scrub class="text-center space-y-2 py-1">
                 <div data-gsap="turun">

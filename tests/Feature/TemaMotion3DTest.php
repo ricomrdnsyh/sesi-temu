@@ -1252,6 +1252,7 @@ class TemaMotion3DTest extends TestCase
             'jawa-tentrem' => 'musik/niken-salindry-pujaningsih.mp3',
             'sunda-kancana' => 'musik/degung-sabilulungan.mp3',
             'bali-dewata' => 'musik/sacred-of-instrument-bali.mp3',
+            'melayu-serumpun' => 'musik/zapin-melayu-instrumental.mp3',
             'islami-syari' => 'musik/barakallahu-lakuma.mp3',
             'islamic-heavenly' => 'musik/rahmatun-lil-alameen.mp3',
         ];
@@ -1774,5 +1775,107 @@ class TemaMotion3DTest extends TestCase
             ->assertSee('Bali Dewata', false)
             ->assertSee('aset-tema/bali-dewata/hero-poster.webp', false)
             ->assertSee('aset-tema/bali-dewata/sampul-mockup.webp', false);
+    }
+
+    public function test_melayu_serumpun_merender_video_aset_musik_dan_mode_tanpa_foto(): void
+    {
+        $daftarFileWajib = [
+            'aset-tema/melayu-serumpun/melayu-serumpun-motion-hero.mp4',
+            'aset-tema/melayu-serumpun/melayu-serumpun-motion-hero.webm',
+            'aset-tema/melayu-serumpun/hero-poster.webp',
+            'aset-tema/melayu-serumpun/hero-akhir-hd.webp',
+            'aset-tema/melayu-serumpun/sampul-mockup.webp',
+            'aset-tema/melayu-serumpun/latar-melayu.webp',
+            'aset-tema/melayu-serumpun/rumah-melayu-crest.webp',
+            'aset-tema/melayu-serumpun/bunga-sudut-melayu.webp',
+            'aset-tema/melayu-serumpun/bunga-bawah-melayu.webp',
+            'aset-tema/melayu-serumpun/siluet-rumah-melayu.webp',
+            'aset-tema/melayu-serumpun/ukiran-melayu-pembatas.webp',
+            'aset-tema/melayu-serumpun/sudut-ukiran-melayu.webp',
+            'aset-tema/melayu-serumpun/lis-melayu.webp',
+            'aset-tema/melayu-serumpun/songket-melayu-gelap.webp',
+            'aset-tema/melayu-serumpun/songket-melayu-terang.webp',
+            'aset-demo/tema-melayu-serumpun.webp',
+            'aset-demo/sampul-melayu-serumpun.webp',
+            'aset-demo/galeri/melayu-serumpun/pria.webp',
+            'aset-demo/galeri/melayu-serumpun/wanita.webp',
+            'aset-demo/galeri/melayu-serumpun/galeri-01.webp',
+            'aset-demo/galeri/melayu-serumpun/galeri-10.webp',
+            'musik/zapin-melayu-instrumental.mp3',
+        ];
+
+        foreach ($daftarFileWajib as $jalur) {
+            $this->assertFileExists(public_path($jalur), "Aset Melayu Serumpun {$jalur} wajib ada.");
+        }
+
+        Tema::create([
+            'nama_tema' => 'Melayu Serumpun',
+            'slug' => 'melayu-serumpun',
+            'kategori' => 'adat',
+            'tier' => 'eksklusif',
+            'harga' => 129000,
+            'lokasi_view' => 'tema.melayu-serumpun.index',
+            'gambar_pratinjau' => 'aset-demo/tema-melayu-serumpun.webp',
+            'aktif' => true,
+        ]);
+
+        $respon = $this->get('/demo/melayu-serumpun?kanvas=1')
+            ->assertOk()
+            ->assertSee('aset-tema/melayu-serumpun/melayu-serumpun-motion-hero.mp4', false)
+            ->assertSee('aset-tema/melayu-serumpun/melayu-serumpun-motion-hero.webm', false)
+            ->assertSee('aset-tema/melayu-serumpun/rumah-melayu-crest.webp', false)
+            ->assertSee('aset-tema/melayu-serumpun/bunga-bawah-melayu.webp', false)
+            ->assertSee('aset-tema/melayu-serumpun/siluet-rumah-melayu.webp', false)
+            ->assertSee('aset-demo/galeri/melayu-serumpun/pria.webp', false)
+            ->assertSee('aset-demo/galeri/melayu-serumpun/wanita.webp', false)
+            ->assertSee('musik/zapin-melayu-instrumental.mp3', false)
+            ->assertSee('Raihan', false)
+            ->assertSee('Aisyah', false)
+            ->assertSee('data-section-pembuka="melayu-serumpun"', false)
+            ->assertSee('data-layout-mempelai="melayu-serumpun"', false)
+            ->assertSee('data-layout-countdown="melayu-serumpun"', false)
+            ->assertSee('data-layout-acara="melayu-serumpun"', false)
+            ->assertSee('data-layout-cerita="melayu-serumpun"', false)
+            ->assertSee('data-layout-galeri="melayu-serumpun"', false)
+            ->assertSee('data-layout-penutup="melayu-serumpun"', false)
+            ->assertDontSee('aset-tema/jawa-', false)
+            ->assertDontSee('aset-tema/sunda-', false)
+            ->assertDontSee('aset-tema/adat-', false)
+            ->assertDontSee('aset-tema/bali-', false);
+
+        $html = $respon->getContent();
+        $urutan = [
+            strpos($html, 'data-section-pembuka="melayu-serumpun"'),
+            strpos($html, 'data-layout-mempelai="melayu-serumpun"'),
+            strpos($html, 'slideshowGaleri('),
+            strpos($html, 'data-layout-countdown="melayu-serumpun"'),
+            strpos($html, 'data-layout-acara="melayu-serumpun"'),
+            strpos($html, 'data-section-dress-code="melayu-serumpun"'),
+            strpos($html, 'data-layout-cerita="melayu-serumpun"'),
+            strpos($html, 'data-layout-galeri="melayu-serumpun"'),
+            strpos($html, 'data-layout-amplop'),
+            strpos($html, 'id="buku-tamu"'),
+            strpos($html, 'data-section-doa-pengantin="melayu-serumpun"'),
+            strpos($html, 'data-section-turut-mengundang="melayu-serumpun"'),
+            strpos($html, 'data-layout-penutup="melayu-serumpun"'),
+        ];
+
+        for ($i = 0; $i < count($urutan); $i++) {
+            $this->assertNotFalse($urutan[$i], "Seksi ke-{$i} harus terender pada tema Melayu Serumpun.");
+            if ($i > 0) {
+                $this->assertGreaterThan($urutan[$i - 1], $urutan[$i], "Urutan seksi ke-{$i} harus setelah seksi sebelumnya.");
+            }
+        }
+
+        $this->get('/demo/melayu-serumpun?kanvas=1&tf=1')
+            ->assertOk()
+            ->assertDontSee('aset-demo/galeri/melayu-serumpun/pria.webp', false)
+            ->assertDontSee('aset-demo/sampul-melayu-serumpun.webp', false);
+
+        $this->get('/')
+            ->assertOk()
+            ->assertSee('Melayu Serumpun', false)
+            ->assertSee('aset-tema/melayu-serumpun/hero-poster.webp', false)
+            ->assertSee('aset-tema/melayu-serumpun/sampul-mockup.webp', false);
     }
 }

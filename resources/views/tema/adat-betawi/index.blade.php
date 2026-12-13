@@ -222,9 +222,7 @@
                 class="pointer-events-none fixed inset-y-0 inset-x-0 mx-auto w-full lg:w-[460px] xl:w-[490px] z-0 overflow-hidden bg-[#FCF8EE]">
                 <div data-latar-zoom class="relative w-full h-full overflow-hidden">
                     <img src="{{ $urlFotoLatar }}" alt="" decoding="async"
-                        class="w-full h-full object-cover object-center opacity-55">
-                    <div class="absolute inset-0 bg-gradient-to-b from-[#FCF8EE]/68 via-[#F6EEDC]/52 to-[#F1E2C6]/65">
-                    </div>
+                        class="w-full h-full object-cover object-center">
                 </div>
             </div>
 
