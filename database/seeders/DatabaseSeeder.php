@@ -150,6 +150,16 @@ class DatabaseSeeder extends Seeder
                     'aktif' => true,
                 ],
                 [
+                    'nama_tema' => 'Bali Dewata',
+                    'slug' => 'bali-dewata',
+                    'kategori' => 'adat',
+                    'tier' => 'eksklusif',
+                    'harga' => 129000,
+                    'lokasi_view' => 'tema.bali-dewata.index',
+                    'gambar_pratinjau' => 'aset-demo/tema-bali-dewata.webp',
+                    'aktif' => true,
+                ],
+                [
                     'nama_tema' => 'Islami Syari',
                     'slug' => 'islami-syari',
                     'kategori' => 'islami',

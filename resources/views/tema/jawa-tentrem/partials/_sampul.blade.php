@@ -122,7 +122,7 @@
             </header>
 
             {{-- Bingkai Potret Kartus Bertakik (Notched Botanical Cameo) --}}
-            <div class="relative z-20 flex-1 min-h-0 w-full flex items-center justify-center px-6 py-2 [container-type:size] tentrem-masuk-2">
+            <div class="relative z-20 flex-1 min-h-0 w-full flex items-center justify-center px-6 pt-0 pb-6 [container-type:size] tentrem-masuk-2">
                 <div
                     class="relative mx-auto flex items-center justify-center"
                     style="width: min(68cqw, 248px, calc(90cqh * 0.72)); aspect-ratio: 248 / 344;"
@@ -169,7 +169,7 @@
                 </div>
             </div>
 
-            <div class="relative z-20 shrink-0 px-7 pt-2 pb-6 sm:pb-7 text-center text-[#FAF4E6]">
+            <div class="relative z-20 shrink-0 px-7 pt-0 pb-14 sm:pb-16 text-center text-[#FAF4E6]">
                 <div class="tentrem-masuk-3 space-y-2.5">
                     {{-- Kartu Sapaan Tamu Bergaya Kertas Perkamen Gading --}}
                     <div class="relative mx-auto max-w-[278px] rounded-xl border border-[#DFC9A6]/85 bg-[#FAF4E6]/95 px-5 py-2.5 text-[#253320] shadow-[0_14px_28px_-10px_rgba(10,16,8,0.82)]">
@@ -209,7 +209,7 @@
                 </div>
             </div>
         @else
-            <div class="relative z-20 flex-1 flex flex-col items-center justify-center px-8 pt-10 pb-20 text-center text-[#FAF4E6]">
+            <div class="relative z-20 flex-1 flex flex-col items-center justify-center px-8 pt-8 pb-24 text-center text-[#FAF4E6]">
                 <div class="w-full max-w-[300px] space-y-5">
                     <div class="tentrem-masuk-1 space-y-1.5">
                         <img

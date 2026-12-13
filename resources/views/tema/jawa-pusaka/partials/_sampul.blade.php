@@ -186,7 +186,7 @@
             </header>
 
             {{-- Potret Mempelai dalam Bingkai Kapsul Emas Minimalis (selaras garis bingkai oval video Jawa Pusaka) --}}
-            <div class="relative z-20 flex-1 min-h-0 w-full flex items-center justify-center px-6 py-2.5 [container-type:size] pusaka-masuk-2">
+            <div class="relative z-20 flex-1 min-h-0 w-full flex items-center justify-center px-6 pt-0 pb-6 [container-type:size] pusaka-masuk-2">
                 <div
                     class="relative mx-auto flex items-center justify-center"
                     style="width: min(68cqw, 244px, calc(90cqh * 0.72)); aspect-ratio: 244 / 338;"
@@ -243,7 +243,7 @@
             </div>
 
             {{-- Blok Plakat Tamu Obsidian & Tombol Emas Pusaka --}}
-            <div class="relative z-20 shrink-0 px-7 pt-2 pb-6 sm:pb-7 text-center text-[#F5F3EC]">
+            <div class="relative z-20 shrink-0 px-7 pt-0 pb-14 sm:pb-16 text-center text-[#F5F3EC]">
                 <div class="pusaka-masuk-3 space-y-2.5">
                     <div class="relative mx-auto max-w-[274px] rounded-xl border border-[#D4AF37]/38 bg-[#0E0E10]/72 px-5 py-2 shadow-[0_10px_24px_-10px_rgba(0,0,0,0.8)]">
                         <span aria-hidden="true" class="absolute top-1.5 left-1.5 w-1 h-1 rotate-45 bg-[#D4AF37]/80"></span>
@@ -281,7 +281,7 @@
                 </div>
             </div>
         @else
-            <div class="relative z-20 flex-1 flex flex-col items-center justify-center px-8 pt-10 pb-24 text-center text-[#F5F3EC]">
+            <div class="relative z-20 flex-1 flex flex-col items-center justify-center px-8 pt-8 pb-28 text-center text-[#F5F3EC]">
                 <div class="w-full max-w-[300px] space-y-5">
                     <div class="pusaka-masuk-1 space-y-1.5">
                         <img

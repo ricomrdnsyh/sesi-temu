@@ -163,10 +163,10 @@ class Tahap3LandingDemoTest extends TestCase
 
         $this->get('/demo/jawa-kedaton?kanvas=1')
             ->assertOk()
-            ->assertSee('Budi Santoso & Partner')
+            ->assertSee('Tamu Undangan')
             ->assertDontSee('Lewati Intro')
             ->assertDontSee('<div data-bar-pratinjau', false);
-        $this->get('/demo/islami-syari?kanvas=1')->assertOk()->assertSee('Budi Santoso & Partner');
+        $this->get('/demo/islami-syari?kanvas=1')->assertOk()->assertSee('Tamu Undangan');
         $this->get('/demo/tema-tidak-ada')->assertNotFound();
 
         $this->assertDatabaseCount('undangan', 0);

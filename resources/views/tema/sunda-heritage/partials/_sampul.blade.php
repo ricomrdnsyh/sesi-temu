@@ -191,7 +191,7 @@
 
             {{-- Potret Mempelai di dalam Bingkai Oval Ukiran Priangan & Mega Mendung Asli --}}
             <div
-                class="relative z-20 flex-1 min-h-0 w-full flex items-center justify-center px-6 py-2 [container-type:size] sunda-sampul-masuk-2">
+                class="relative z-20 flex-1 min-h-0 w-full flex items-center justify-center px-6 pt-0 pb-6 [container-type:size] sunda-sampul-masuk-2">
                 <div class="relative mx-auto flex items-center justify-center"
                     style="width: min(78cqw, 268px, calc(92cqh * 0.748)); aspect-ratio: 780 / 1043;">
                     {{-- Pendar hangat emas di belakang bingkai ukiran Priangan --}}
@@ -228,7 +228,7 @@
             </div>
 
             {{-- Blok Plakat Tamu & Tombol Kancana Emas --}}
-            <div class="relative z-20 shrink-0 px-7 pt-2 pb-6 sm:pb-7 text-center text-[#FAF4E8]">
+            <div class="relative z-20 shrink-0 px-7 pt-0 pb-14 sm:pb-16 text-center text-[#FAF4E8]">
                 <div class="sunda-sampul-masuk-3 space-y-2.5">
                     <div
                         class="relative mx-auto max-w-[274px] rounded-xl border border-[#E7C87D]/36 bg-[#240809]/62 px-5 py-2 shadow-[0_10px_24px_-10px_rgba(20,5,5,0.75)]">
@@ -273,7 +273,7 @@
             </div>
         @else
             <div
-                class="relative z-20 flex-1 flex flex-col items-center justify-center px-8 pt-12 pb-24 text-center text-[#FAF4E8]">
+                class="relative z-20 flex-1 flex flex-col items-center justify-center px-8 pt-8 pb-28 text-center text-[#FAF4E8]">
                 <div class="w-full max-w-[300px] space-y-5">
                     <div class="sunda-sampul-masuk-1 space-y-1.5">
                         <img src="{{ $asetSunda['siger'] }}" alt="" aria-hidden="true" decoding="async"

@@ -96,7 +96,7 @@ class HalamanUtamaController extends Controller
 
         $namaTamu = Str::limit(trim((string) $request->query('to', '')), 100, '');
         if ($namaTamu === '') {
-            $namaTamu = 'Budi Santoso & Partner';
+            $namaTamu = 'Tamu Undangan';
         }
 
         $tanpaFoto = $request->boolean('tf');

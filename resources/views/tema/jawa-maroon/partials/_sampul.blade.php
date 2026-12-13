@@ -204,7 +204,7 @@
             </header>
 
             {{-- Potret Mempelai di dalam Bingkai Cermin Keraton Sudut Cekung & Roset Truntum --}}
-            <div class="relative z-20 flex-1 min-h-0 w-full flex items-center justify-center px-6 py-2.5 [container-type:size] maroon-masuk-2">
+            <div class="relative z-20 flex-1 min-h-0 w-full flex items-center justify-center px-6 pt-0 pb-6 [container-type:size] maroon-masuk-2">
                 <div
                     class="relative mx-auto flex items-center justify-center"
                     style="width: min(76cqw, 260px, calc(88cqh * 0.789)); aspect-ratio: 300 / 380;"
@@ -314,7 +314,7 @@
             </div>
 
             {{-- Blok Plakat Tamu Beludru & Tombol Prada Emas --}}
-            <div class="relative z-20 shrink-0 px-7 pt-1.5 pb-6 sm:pb-7 text-center text-[#FCF7F1]">
+            <div class="relative z-20 shrink-0 px-7 pt-0 pb-14 sm:pb-16 text-center text-[#FCF7F1]">
                 <div class="maroon-masuk-3 space-y-2.5">
                     <div class="relative mx-auto max-w-[274px] rounded-xl border border-[#E5C57B]/35 bg-[#1B040A]/62 px-5 py-2 shadow-[0_10px_24px_-10px_rgba(14,2,6,0.75)]">
                         <span aria-hidden="true" class="absolute top-1.5 left-1.5 w-1 h-1 rotate-45 bg-[#E5C57B]/75"></span>
@@ -352,7 +352,7 @@
                 </div>
             </div>
         @else
-            <div class="relative z-20 flex-1 flex flex-col items-center justify-center px-8 pt-10 pb-28 text-center text-[#FCF7F1]">
+            <div class="relative z-20 flex-1 flex flex-col items-center justify-center px-8 pt-8 pb-28 text-center text-[#FCF7F1]">
                 <div class="w-full max-w-[300px] space-y-5">
                     <div class="maroon-masuk-1 space-y-1.5">
                         <img

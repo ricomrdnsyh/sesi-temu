@@ -132,7 +132,7 @@
 
             {{-- Potret Mempelai di dalam Gapura Lengkung Keraton Prada Emas --}}
             <div
-                class="relative z-20 flex-1 min-h-0 w-full flex items-center justify-center px-6 py-2.5 [container-type:size] jawa-masuk-2">
+                class="relative z-20 flex-1 min-h-0 w-full flex items-center justify-center px-6 pt-0 pb-6 [container-type:size] jawa-masuk-2">
                 <div class="relative mx-auto flex items-center justify-center"
                     style="width: min(76cqw, 260px, calc(90cqh * 0.74)); aspect-ratio: 3 / 4.05;">
                     {{-- Pendar hangat emas di belakang lengkung gapura --}}
@@ -195,7 +195,7 @@
             </div>
 
             {{-- Blok Plakat Tamu & Tombol Prada Emas --}}
-            <div class="relative z-20 shrink-0 px-7 pt-2 pb-6 sm:pb-7 text-center text-[#FFFBF4]">
+            <div class="relative z-20 shrink-0 px-7 pt-0 pb-14 sm:pb-16 text-center text-[#FFFBF4]">
                 <div class="jawa-masuk-3 space-y-2.5">
                     <div
                         class="relative mx-auto max-w-[274px] rounded-xl border border-[#E6C987]/35 bg-[#160A04]/62 px-5 py-2 shadow-[0_10px_24px_-10px_rgba(12,5,2,0.75)]">
@@ -240,7 +240,7 @@
             </div>
         @else
             <div
-                class="relative z-20 flex-1 flex flex-col items-center justify-center px-8 pt-10 pb-28 text-center text-[#FFFBF4]">
+                class="relative z-20 flex-1 flex flex-col items-center justify-center px-8 pt-8 pb-28 text-center text-[#FFFBF4]">
                 <div class="w-full max-w-[290px] space-y-4">
                     <div class="jawa-masuk-1 space-y-1.5">
                         <div class="inline-flex items-center justify-center gap-2.5">
@@ -280,16 +280,22 @@
                     </div>
 
                     <div class="jawa-masuk-2">
-                        <div class="relative mx-auto max-w-[274px] rounded-xl border border-[#E6C987]/35 bg-[#160A04]/62 px-5 py-2 shadow-[0_10px_24px_-10px_rgba(12,5,2,0.75)]">
-                            <span aria-hidden="true" class="absolute top-1.5 left-1.5 w-1 h-1 rotate-45 bg-[#E6C987]/75"></span>
-                            <span aria-hidden="true" class="absolute top-1.5 right-1.5 w-1 h-1 rotate-45 bg-[#E6C987]/75"></span>
-                            <span aria-hidden="true" class="absolute bottom-1.5 left-1.5 w-1 h-1 rotate-45 bg-[#E6C987]/75"></span>
-                            <span aria-hidden="true" class="absolute bottom-1.5 right-1.5 w-1 h-1 rotate-45 bg-[#E6C987]/75"></span>
+                        <div
+                            class="relative mx-auto max-w-[274px] rounded-xl border border-[#E6C987]/35 bg-[#160A04]/62 px-5 py-2 shadow-[0_10px_24px_-10px_rgba(12,5,2,0.75)]">
+                            <span aria-hidden="true"
+                                class="absolute top-1.5 left-1.5 w-1 h-1 rotate-45 bg-[#E6C987]/75"></span>
+                            <span aria-hidden="true"
+                                class="absolute top-1.5 right-1.5 w-1 h-1 rotate-45 bg-[#E6C987]/75"></span>
+                            <span aria-hidden="true"
+                                class="absolute bottom-1.5 left-1.5 w-1 h-1 rotate-45 bg-[#E6C987]/75"></span>
+                            <span aria-hidden="true"
+                                class="absolute bottom-1.5 right-1.5 w-1 h-1 rotate-45 bg-[#E6C987]/75"></span>
                             <span class="sr-only">Kepada Yth. {{ $namaTamu }}</span>
                             <p class="text-[8px] font-medium uppercase tracking-[0.26em] text-[#E6C987]/86">
                                 {{ $undangan->teksKustom('sampul_sapaan', 'Kepada Yth. Bapak/Ibu/Saudara/i') }}
                             </p>
-                            <p class="mt-0.5 font-serif text-[1.24rem] sm:text-[1.35rem] font-semibold text-[#FFFDF7] leading-snug drop-shadow-[0_2px_10px_rgba(0,0,0,0.72)]">
+                            <p
+                                class="mt-0.5 font-serif text-[1.24rem] sm:text-[1.35rem] font-semibold text-[#FFFDF7] leading-snug drop-shadow-[0_2px_10px_rgba(0,0,0,0.72)]">
                                 {{ $namaTamu }}
                             </p>
                         </div>

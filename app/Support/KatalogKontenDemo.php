@@ -1618,6 +1618,111 @@ class KatalogKontenDemo
                     ['nama_tamu' => 'Rizka & Fajar', 'status_kehadiran' => 'hadir', 'jumlah_tamu' => 2, 'ucapan_doa' => 'Selamat berbahagia Farhan & Hana! Semoga selalu saling menjaga dalam taat hingga surga-Nya.'],
                 ],
             ],
+
+            'bali-dewata' => [
+                'pria' => [
+                    'panggilan' => 'Putu',
+                    'lengkap' => 'I Putu Mahendra Kusuma, S.Ars.',
+                    'ayah' => 'I Made Suryawan',
+                    'ibu' => 'Ni Nyoman Ratna Dewi',
+                ],
+                'wanita' => [
+                    'panggilan' => 'Ayu',
+                    'lengkap' => 'Ni Luh Ayu Saraswati, S.Psi.',
+                    'ayah' => 'I Wayan Dharmaputra',
+                    'ibu' => 'Ni Ketut Sriasih',
+                ],
+                'foto_pria' => 'aset-demo/galeri/bali-dewata/pria.webp',
+                'foto_wanita' => 'aset-demo/galeri/bali-dewata/wanita.webp',
+                'foto_sampul' => 'aset-demo/sampul-bali-dewata.webp',
+                'foto_pembuka' => 'aset-demo/galeri/bali-dewata/galeri-02.webp',
+                'foto_penutup' => 'aset-demo/galeri/bali-dewata/galeri-03.webp',
+                'musik_latar' => 'musik/sacred-of-instrument-bali.mp3',
+                'hari_lagi' => 34,
+                'sosial_media' => [
+                    'instagram_pria' => 'putu.mahendra',
+                    'instagram_wanita' => 'ayu.saraswati',
+                ],
+                'dress_code' => [
+                    'catatan' => 'Disarankan mengenakan busana adat Bali atau kebaya & endek bernuansa Royal Plum, Lilac Anggrek, Emas Prada, atau Putih Mutiara.',
+                    'warna' => ['#3E1F36', '#8E547E', '#C9A043', '#FBF6FA'],
+                ],
+                'turut_mengundang' => [
+                    'pihak_wanita' => "Keluarga Besar I Wayan Dharmaputra\nKeluarga Besar Ni Ketut Sriasih\nBanjar Adat Pengosekan, Ubud",
+                    'pihak_pria' => "Keluarga Besar I Made Suryawan\nKeluarga Besar Ni Nyoman Ratna Dewi\nPuri Agung Sayan, Gianyar",
+                ],
+                'kutipan_ayat' => 'Ya Tuhanku Yang Maha Pengasih, anugerahkanlah kepada pasangan pengantin ini kebahagiaan, bersatu tidak terpisahkan, panjang umur, dan tinggal di rumah yang penuh kegembiraan bersama keturunannya. (Rg Veda X.85.42)',
+                'cerita_cinta' => [
+                    [
+                        'judul' => 'Pertemuan di Ubud',
+                        'tanggal' => 'Oktober 2022',
+                        'cerita' => 'Kami dipertemukan dalam pameran arsitektur pura dan seni ukir Bali di kawasan Ubud yang sejuk dan penuh kehangatan.',
+                        'foto' => 'aset-demo/galeri/bali-dewata/galeri-01.webp',
+                    ],
+                    [
+                        'judul' => 'Upacara Memadik',
+                        'tanggal' => 'Februari 2026',
+                        'cerita' => 'Dengan restu kedua keluarga besar di Banjar Pengosekan, kami mengikat janji suci melalui prosesi adat Memadik yang khidmat.',
+                        'foto' => 'aset-demo/galeri/bali-dewata/galeri-02.webp',
+                    ],
+                    [
+                        'judul' => 'Menuju Hari Bahagia',
+                        'tanggal' => '2026',
+                        'cerita' => 'Atas Asung Kertha Wara Nugraha Ida Sang Hyang Widhi Wasa, kami siap menapaki babak baru Grehasta Asrama bersama.',
+                        'foto' => 'aset-demo/galeri/bali-dewata/galeri-04.webp',
+                    ],
+                ],
+                'live_streaming' => [
+                    'aktif' => true,
+                    'platform' => 'YouTube Live Dewata Heritage',
+                    'link' => 'https://youtube.com',
+                ],
+                'alamat_kado_fisik' => 'Jl. Raya Pengosekan No. 88, Kecamatan Ubud, Kabupaten Gianyar, Bali 80571',
+                'acara' => [
+                    [
+                        'nama_acara' => 'Upacara Pernikahan',
+                        'waktu_mulai' => '09:00:00',
+                        'waktu_selesai' => '12:00:00',
+                        'zona_waktu' => 'WITA',
+                        'nama_tempat' => 'Bale Agung Puri Sayan Ubud',
+                        'alamat_lengkap' => 'Jl. Raya Sayan No. 28, Sayan, Kecamatan Ubud, Gianyar, Bali',
+                        'link_maps' => 'https://maps.google.com/?q=Sayan+Ubud+Gianyar+Bali',
+                    ],
+                    [
+                        'nama_acara' => 'Resepsi & Ramah Tamah',
+                        'waktu_mulai' => '16:00:00',
+                        'waktu_selesai' => '20:00:00',
+                        'zona_waktu' => 'WITA',
+                        'nama_tempat' => 'Taman Anggrek Dewata Pavilion',
+                        'alamat_lengkap' => 'Jl. Raya Pengosekan No. 88, Ubud, Kabupaten Gianyar, Bali',
+                        'link_maps' => 'https://maps.google.com/?q=Pengosekan+Ubud+Gianyar+Bali',
+                    ],
+                ],
+                'galeri' => [
+                    ['lokasi_foto' => 'aset-demo/galeri/bali-dewata/galeri-01.webp', 'keterangan' => 'Langkah Bersama di Gerbang Candi Bentar & Penjor Emas'],
+                    ['lokasi_foto' => 'aset-demo/galeri/bali-dewata/galeri-02.webp', 'keterangan' => 'Tatapan Kasih Putu & Ayu di Tengah Anggrek Ungu'],
+                    ['lokasi_foto' => 'aset-demo/galeri/bali-dewata/galeri-03.webp', 'keterangan' => 'Senyum Bahagia di Pelataran Meru Senja'],
+                    ['lokasi_foto' => 'aset-demo/galeri/bali-dewata/galeri-04.webp', 'keterangan' => 'Kehangatan Cahaya Sore & Bunga Jepun Suci'],
+                    ['lokasi_foto' => 'aset-demo/galeri/bali-dewata/galeri-05.webp', 'keterangan' => 'Detail Keris Pusaka & Songket Prada Emas Bali'],
+                    ['lokasi_foto' => 'aset-demo/galeri/bali-dewata/galeri-06.webp', 'keterangan' => 'Menuruni Undag Pura dalam Balutan Payas Agung'],
+                    ['lokasi_foto' => 'aset-demo/galeri/bali-dewata/galeri-07.webp', 'keterangan' => 'Wibawa Mempelai Pria dalam Payas Agung Plum Emas'],
+                    ['lokasi_foto' => 'aset-demo/galeri/bali-dewata/galeri-08.webp', 'keterangan' => 'Keanggunan Gelungan Emas & Bunga Kamboja Pengantin'],
+                    ['lokasi_foto' => 'aset-demo/galeri/bali-dewata/galeri-09.webp', 'keterangan' => 'Simetri Suci di Ambang Candi Bentar Ubud'],
+                    ['lokasi_foto' => 'aset-demo/galeri/bali-dewata/galeri-10.webp', 'keterangan' => 'Janji Setia Grehasta Asrama Menuju Kebahagiaan'],
+                ],
+                'amplop' => [
+                    ['nama_bank' => 'BCA', 'nomor_rekening' => '7720183945', 'atas_nama' => 'I Putu Mahendra Kusuma'],
+                    ['nama_bank' => 'BPD Bali', 'nomor_rekening' => '0100283910421', 'atas_nama' => 'Ni Luh Ayu Saraswati'],
+                ],
+                'ucapan' => [
+                    ['nama_tamu' => 'Cokorda Gde & Keluarga', 'status_kehadiran' => 'hadir', 'jumlah_tamu' => 2, 'ucapan_doa' => 'Rahajeng nyanggra Grehasta Asrama Putu & Ayu! Dumogi langgeng riwekasan lan setata rahayu.'],
+                    ['nama_tamu' => 'Kadek Wulandari', 'status_kehadiran' => 'hadir', 'jumlah_tamu' => 2, 'ucapan_doa' => 'Ayu cantik banget pakai Payas Agung plum-emasnya! Astungkara hadir di Bale Agung Ubud.'],
+                    ['nama_tamu' => 'dr. Komang Aditya', 'status_kehadiran' => 'hadir', 'jumlah_tamu' => 2, 'ucapan_doa' => 'Om Swastyastu, selamat menempuh hidup baru Bli Putu & Mbok Ayu. Semoga selalu harmonis dan penuh berkah!'],
+                    ['nama_tamu' => 'Made Wiratama & Istri', 'status_kehadiran' => 'hadir', 'jumlah_tamu' => 2, 'ucapan_doa' => 'Selamat menempuh hidup baru! Semoga menjadi keluarga sukhinah bhawantu dan selalu dilindungi Ida Sang Hyang Widhi Wasa.'],
+                    ['nama_tamu' => 'Luh Putu Pratiwi', 'status_kehadiran' => 'ragu', 'jumlah_tamu' => 1, 'ucapan_doa' => 'Selamat ya Ayu sayang! Sedang atur jadwal penerbangan dari Jakarta ke Denpasar, semoga bisa hadir langsung!'],
+                    ['nama_tamu' => 'Gede Bagus Pranata', 'status_kehadiran' => 'tidak_hadir', 'jumlah_tamu' => 1, 'ucapan_doa' => 'Mohon maaf belum bisa hadir langsung karena dinas di luar negeri, akan turut mendoakan lewat Live Streaming!'],
+                ],
+            ],
         ];
     }
 }

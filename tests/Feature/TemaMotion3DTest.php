@@ -146,18 +146,18 @@ class TemaMotion3DTest extends TestCase
                 'slug' => $item['slug'],
                 'kategori' => $item['kategori'],
                 'tier' => $item['tier'],
-                'lokasi_view' => $item['lokasi_view'] ?? 'tema.'.$item['slug'].'.index',
+                'lokasi_view' => $item['lokasi_view'] ?? 'tema.' . $item['slug'] . '.index',
                 'aktif' => true,
             ]);
 
-            $respon = $this->get('/demo/'.$item['slug'].'?kanvas=1');
+            $respon = $this->get('/demo/' . $item['slug'] . '?kanvas=1');
             $respon->assertOk()
                 ->assertSee('panggung-3d', false)
                 ->assertSee('kartu-3d', false)
                 ->assertSee('animasi-ayun-3d', false)
                 ->assertSee('data-panggung-3d', false)
-                ->assertSee('data-diorama-3d="'.$item['tier'].'"', false)
-                ->assertSee('data-intro-pembuka="'.$item['slug'].'"', false)
+                ->assertSee('data-diorama-3d="' . $item['tier'] . '"', false)
+                ->assertSee('data-intro-pembuka="' . $item['slug'] . '"', false)
                 ->assertSee('data-intro-keluar="fade-halus"', false)
                 ->assertSee('data-intro-keluar-ms="1350"', false)
                 ->assertSee('intro-seragam-panggung', false)
@@ -168,10 +168,10 @@ class TemaMotion3DTest extends TestCase
                 ->assertSee('data-sinema-gsap=', false)
                 ->assertSee('data-gsap="potret"', false)
                 ->assertSee('data-lenis-prevent', false)
-                ->assertSee('data-layout-mempelai="'.$item['gaya'].'"', false)
-                ->assertSee('data-layout-countdown="'.$item['gaya'].'"', false)
-                ->assertSee('data-layout-acara="'.$item['gaya'].'"', false)
-                ->assertSee('data-layout-penutup="'.$item['gaya'].'"', false)
+                ->assertSee('data-layout-mempelai="' . $item['gaya'] . '"', false)
+                ->assertSee('data-layout-countdown="' . $item['gaya'] . '"', false)
+                ->assertSee('data-layout-acara="' . $item['gaya'] . '"', false)
+                ->assertSee('data-layout-penutup="' . $item['gaya'] . '"', false)
                 ->assertSee('fx-slide-left', false)
                 ->assertSee('fx-slide-right', false)
                 ->assertSee('Buka Undangan', false)
@@ -212,7 +212,7 @@ class TemaMotion3DTest extends TestCase
                     ->assertSee('data-lenis-prevent', false);
 
                 // Mode embed (Studio Ganti Tema) tidak merender intro splash agar pergantian tema instan
-                $this->get('/demo/'.$item['slug'].'?kanvas=1&embed=1')
+                $this->get('/demo/' . $item['slug'] . '?kanvas=1&embed=1')
                     ->assertOk()
                     ->assertDontSee('class="intro-pembuka-tirai', false)
                     ->assertDontSee('intro-seragam-panggung', false);
@@ -225,7 +225,7 @@ class TemaMotion3DTest extends TestCase
                     ->assertSee('data-gsap="potret"', false)
                     ->assertSee('data-lenis-prevent', false);
 
-                $this->get('/demo/'.$item['slug'].'?kanvas=1&embed=1')
+                $this->get('/demo/' . $item['slug'] . '?kanvas=1&embed=1')
                     ->assertOk()
                     ->assertDontSee('class="intro-pembuka-tirai', false)
                     ->assertDontSee('intro-seragam-panggung', false);
@@ -239,7 +239,7 @@ class TemaMotion3DTest extends TestCase
                     ->assertSee('data-gsap="potret"', false)
                     ->assertSee('data-lenis-prevent', false);
 
-                $this->get('/demo/'.$item['slug'].'?kanvas=1&embed=1')
+                $this->get('/demo/' . $item['slug'] . '?kanvas=1&embed=1')
                     ->assertOk()
                     ->assertDontSee('class="intro-pembuka-tirai', false)
                     ->assertDontSee('intro-seragam-panggung', false);
@@ -1251,6 +1251,7 @@ class TemaMotion3DTest extends TestCase
             'jawa-pusaka' => 'musik/sinarengan-denny-caknan.mp3',
             'jawa-tentrem' => 'musik/niken-salindry-pujaningsih.mp3',
             'sunda-kancana' => 'musik/degung-sabilulungan.mp3',
+            'bali-dewata' => 'musik/sacred-of-instrument-bali.mp3',
             'islami-syari' => 'musik/barakallahu-lakuma.mp3',
             'islamic-heavenly' => 'musik/rahmatun-lil-alameen.mp3',
         ];
@@ -1524,7 +1525,7 @@ class TemaMotion3DTest extends TestCase
                 $this->assertGreaterThan(12000, filesize($fullPath), "Aset {$relPath} terlalu kecil.");
                 $hash = md5_file($fullPath);
                 $this->assertNotFalse($hash);
-                $this->assertArrayNotHasKey($hash, $semuaHashFotoElegan, "Duplikasi file foto terdeteksi antara {$relPath} dan ".($semuaHashFotoElegan[$hash] ?? ''));
+                $this->assertArrayNotHasKey($hash, $semuaHashFotoElegan, "Duplikasi file foto terdeteksi antara {$relPath} dan " . ($semuaHashFotoElegan[$hash] ?? ''));
                 $semuaHashFotoElegan[$hash] = $relPath;
             }
 
@@ -1674,6 +1675,104 @@ class TemaMotion3DTest extends TestCase
             ->assertOk()
             ->assertSee('Jawa Tentrem', false)
             ->assertSee('aset-tema/jawa-tentrem/hero-poster.webp', false)
-            ->assertSee('aset-tema/jawa-tentrem/bunga-sudut-tentrem.webp', false);
+            ->assertSee('aset-tema/jawa-tentrem/sampul-mockup.webp', false);
+    }
+
+    public function test_bali_dewata_merender_video_aset_musik_dan_mode_tanpa_foto(): void
+    {
+        $daftarFileWajib = [
+            'aset-tema/bali-dewata/bali-dewata-motion-hero.mp4',
+            'aset-tema/bali-dewata/bali-dewata-motion-hero.webm',
+            'aset-tema/bali-dewata/hero-poster.webp',
+            'aset-tema/bali-dewata/hero-akhir-hd.webp',
+            'aset-tema/bali-dewata/latar-bali.webp',
+            'aset-tema/bali-dewata/pura-meru-bali.webp',
+            'aset-tema/bali-dewata/anggrek-sudut-bali.webp',
+            'aset-tema/bali-dewata/anggrek-bawah-bali.webp',
+            'aset-tema/bali-dewata/candi-ukir-bali.webp',
+            'aset-tema/bali-dewata/ukiran-pembatas-bali.webp',
+            'aset-tema/bali-dewata/sudut-ukiran-bali.webp',
+            'aset-tema/bali-dewata/lis-bali.webp',
+            'aset-tema/bali-dewata/songket-bali-gelap.webp',
+            'aset-tema/bali-dewata/songket-bali-terang.webp',
+            'aset-demo/tema-bali-dewata.webp',
+            'aset-demo/sampul-bali-dewata.webp',
+            'aset-demo/galeri/bali-dewata/pria.webp',
+            'aset-demo/galeri/bali-dewata/wanita.webp',
+            'musik/sacred-of-instrument-bali.mp3',
+        ];
+
+        foreach ($daftarFileWajib as $jalur) {
+            $this->assertFileExists(public_path($jalur), "Aset Bali Dewata {$jalur} wajib ada.");
+        }
+
+        Tema::create([
+            'nama_tema' => 'Bali Dewata',
+            'slug' => 'bali-dewata',
+            'kategori' => 'adat',
+            'tier' => 'eksklusif',
+            'harga' => 129000,
+            'lokasi_view' => 'tema.bali-dewata.index',
+            'gambar_pratinjau' => 'aset-demo/tema-bali-dewata.webp',
+            'aktif' => true,
+        ]);
+
+        $respon = $this->get('/demo/bali-dewata?kanvas=1')
+            ->assertOk()
+            ->assertSee('aset-tema/bali-dewata/bali-dewata-motion-hero.mp4', false)
+            ->assertSee('aset-tema/bali-dewata/bali-dewata-motion-hero.webm', false)
+            ->assertSee('aset-tema/bali-dewata/pura-meru-bali.webp', false)
+            ->assertSee('aset-tema/bali-dewata/anggrek-bawah-bali.webp', false)
+            ->assertSee('aset-tema/bali-dewata/candi-ukir-bali.webp', false)
+            ->assertSee('aset-demo/galeri/bali-dewata/pria.webp', false)
+            ->assertSee('aset-demo/galeri/bali-dewata/wanita.webp', false)
+            ->assertSee('musik/sacred-of-instrument-bali.mp3', false)
+            ->assertSee('Putu', false)
+            ->assertSee('Ayu', false)
+            ->assertSee('data-section-pembuka="bali-dewata"', false)
+            ->assertSee('data-layout-mempelai="bali-dewata"', false)
+            ->assertSee('data-layout-countdown="bali-dewata"', false)
+            ->assertSee('data-layout-acara="bali-dewata"', false)
+            ->assertSee('data-layout-cerita="bali-dewata"', false)
+            ->assertSee('data-layout-galeri="bali-dewata"', false)
+            ->assertSee('data-layout-penutup="bali-dewata"', false)
+            ->assertDontSee('aset-tema/jawa-', false)
+            ->assertDontSee('aset-tema/sunda-', false)
+            ->assertDontSee('aset-tema/adat-', false);
+
+        $html = $respon->getContent();
+        $urutan = [
+            strpos($html, 'data-section-pembuka="bali-dewata"'),
+            strpos($html, 'data-layout-mempelai="bali-dewata"'),
+            strpos($html, 'slideshowGaleri('),
+            strpos($html, 'data-layout-countdown="bali-dewata"'),
+            strpos($html, 'data-layout-acara="bali-dewata"'),
+            strpos($html, 'data-section-dress-code="bali-dewata"'),
+            strpos($html, 'data-layout-cerita="bali-dewata"'),
+            strpos($html, 'data-layout-galeri="bali-dewata"'),
+            strpos($html, 'data-layout-amplop'),
+            strpos($html, 'id="buku-tamu"'),
+            strpos($html, 'data-section-doa-pengantin="bali-dewata"'),
+            strpos($html, 'data-section-turut-mengundang="bali-dewata"'),
+            strpos($html, 'data-layout-penutup="bali-dewata"'),
+        ];
+
+        for ($i = 0; $i < count($urutan); $i++) {
+            $this->assertNotFalse($urutan[$i], "Seksi ke-{$i} harus terender pada tema Bali Dewata.");
+            if ($i > 0) {
+                $this->assertGreaterThan($urutan[$i - 1], $urutan[$i], "Urutan seksi ke-{$i} harus setelah seksi sebelumnya.");
+            }
+        }
+
+        $this->get('/demo/bali-dewata?kanvas=1&tf=1')
+            ->assertOk()
+            ->assertDontSee('aset-demo/galeri/bali-dewata/pria.webp', false)
+            ->assertDontSee('aset-demo/sampul-bali-dewata.webp', false);
+
+        $this->get('/')
+            ->assertOk()
+            ->assertSee('Bali Dewata', false)
+            ->assertSee('aset-tema/bali-dewata/hero-poster.webp', false)
+            ->assertSee('aset-tema/bali-dewata/sampul-mockup.webp', false);
     }
 }
