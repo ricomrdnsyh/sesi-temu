@@ -46,7 +46,7 @@ class GantiTemaVisualDanKunciTest extends TestCase
 
         $client = Pengguna::factory()->create(['peran' => 'client']);
         $clientLain = Pengguna::factory()->create(['peran' => 'client']);
-        $temaMurah = Tema::where('slug', 'rustic-floral')->firstOrFail();
+        $temaMurah = Tema::where('slug', 'classic-floral')->firstOrFail();
         $temaMahal = Tema::where('slug', 'luxury-noir')->firstOrFail();
         $temaAdat = Tema::where('slug', 'jawa-kedaton')->firstOrFail();
 
@@ -141,7 +141,7 @@ class GantiTemaVisualDanKunciTest extends TestCase
         $this->seed(DatabaseSeeder::class);
 
         $client = Pengguna::factory()->create(['peran' => 'client']);
-        $temaBasic = Tema::where('slug', 'rustic-floral')->firstOrFail();
+        $temaBasic = Tema::where('slug', 'classic-floral')->firstOrFail();
         $temaMahal = Tema::where('slug', 'islamic-heavenly')->firstOrFail();
 
         $aktif = $this->buatUndanganContoh($client, $temaBasic, [
@@ -228,8 +228,8 @@ class GantiTemaVisualDanKunciTest extends TestCase
         $this->seed(DatabaseSeeder::class);
 
         $client = Pengguna::factory()->create(['peran' => 'client']);
-        $temaBasic = Tema::where('slug', 'rustic-floral')->firstOrFail();
-        $temaMahal = Tema::where('slug', 'velvet-garden')->firstOrFail();
+        $temaBasic = Tema::where('slug', 'classic-floral')->firstOrFail();
+        $temaMahal = Tema::where('slug', 'enchanted-floral')->firstOrFail();
 
         $draftVerifikasi = $this->buatUndanganContoh($client, $temaBasic, [
             'slug' => 'sedang-verifikasi-tema',
@@ -271,7 +271,7 @@ class GantiTemaVisualDanKunciTest extends TestCase
 
         $admin = Pengguna::factory()->admin()->create();
         $client = Pengguna::factory()->create(['peran' => 'client']);
-        $temaBasic = Tema::where('slug', 'rustic-floral')->firstOrFail();
+        $temaBasic = Tema::where('slug', 'classic-floral')->firstOrFail();
         $temaEksklusif = Tema::where('slug', 'luxury-noir')->firstOrFail();
         $temaAdat = Tema::where('slug', 'jawa-kedaton')->firstOrFail();
 

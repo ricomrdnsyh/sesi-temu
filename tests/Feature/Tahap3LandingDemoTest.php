@@ -16,11 +16,11 @@ class Tahap3LandingDemoTest extends TestCase
     private function buatTemaBawaan(): void
     {
         Tema::create([
-            'nama_tema' => 'Rustic Floral',
-            'slug' => 'rustic-floral',
+            'nama_tema' => 'Classic Floral',
+            'slug' => 'classic-floral',
             'kategori' => 'modern',
-            'lokasi_view' => 'tema.rustic-floral.index',
-            'gambar_pratinjau' => 'aset-demo/tema-rustic-floral.webp',
+            'lokasi_view' => 'tema.classic-floral.index',
+            'gambar_pratinjau' => 'aset-demo/tema-classic-floral.webp',
             'aktif' => true,
         ]);
 
@@ -46,7 +46,7 @@ class Tahap3LandingDemoTest extends TestCase
             'nama_tema' => 'Tema Nonaktif',
             'slug' => 'tema-nonaktif',
             'kategori' => 'modern',
-            'lokasi_view' => 'tema.rustic-floral.index',
+            'lokasi_view' => 'tema.classic-floral.index',
             'aktif' => false,
         ]);
     }
@@ -76,12 +76,12 @@ class Tahap3LandingDemoTest extends TestCase
             ->assertSeeText('Mengapa Memilih SesiTemu?')
             ->assertSee('text-[#223F2E]', false)
             ->assertSee('text-[#C29940]', false)
-            ->assertSee('Rustic Floral')
+            ->assertSee('Classic Floral')
             ->assertSee('Jawa Kedaton')
             ->assertSee('Islami Syari')
             ->assertSee('Lihat Sampul')
             ->assertSee('Pratinjau sampul tema')
-            ->assertSee('aset-tema/rustic-floral/latar-utama.webp', false)
+            ->assertSee('aset-tema/classic-floral/sampul-mockup.webp', false)
             ->assertSee('Save The Date')
             ->assertSee('The Wedding Of')
             ->assertDontSee('Tema Nonaktif')
@@ -115,7 +115,7 @@ class Tahap3LandingDemoTest extends TestCase
     {
         $this->buatTemaBawaan();
         $client = Pengguna::factory()->create();
-        $tema = Tema::where('slug', 'rustic-floral')->firstOrFail();
+        $tema = Tema::where('slug', 'classic-floral')->firstOrFail();
 
         Undangan::create([
             'pengguna_id' => $client->id,
@@ -141,10 +141,10 @@ class Tahap3LandingDemoTest extends TestCase
         $this->buatTemaBawaan();
 
         // Halaman utama live demo menampilkan pratinjau perangkat (Handphone / Tablet / Desktop)
-        $this->get('/demo/rustic-floral?to=Andi+Wijaya')
+        $this->get('/demo/classic-floral?to=Andi+Wijaya')
             ->assertOk()
             ->assertSee('Pratinjau Tema')
-            ->assertSee('Rustic Floral')
+            ->assertSee('Classic Floral')
             ->assertSee('Handphone')
             ->assertSee('Tablet')
             ->assertSee('Desktop')
@@ -153,7 +153,7 @@ class Tahap3LandingDemoTest extends TestCase
             ->assertDontSee('Pilih Desain Font Demo');
 
         // Kanvas undangan di dalam pratinjau tetap merender konten demo lengkap tanpa bar lama
-        $this->get('/demo/rustic-floral?kanvas=1&to=Andi+Wijaya')
+        $this->get('/demo/classic-floral?kanvas=1&to=Andi+Wijaya')
             ->assertOk()
             ->assertSee('Dimas')
             ->assertSee('Rani')
@@ -188,7 +188,7 @@ class Tahap3LandingDemoTest extends TestCase
             ->assertDontSee('mempelai-pria.webp')
             ->assertDontSee('galeri-1.webp');
 
-        $this->get('/demo/velvet-garden?kanvas=1')->assertOk()->assertSee('animasi-melayang');
+        $this->get('/demo/enchanted-floral?kanvas=1')->assertOk()->assertSee('animasi-melayang');
         $this->get('/demo/sunda-kancana?kanvas=1')->assertOk()->assertSee('Sampurasun');
         $this->get('/demo/islamic-heavenly?kanvas=1')->assertOk()->assertSee('animasi-bintang');
     }

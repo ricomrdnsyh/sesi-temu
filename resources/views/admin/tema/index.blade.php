@@ -10,9 +10,9 @@
     $modeAwalEdit = $galatDariModalTema && old('_modal_mode') === 'edit';
     $biayaTerimaBeres = \App\Support\PengaturanSesiTemu::biayaTerimaBeres();
     $daftarLokasiView = $daftarLokasiView ?? \App\Models\Tema::daftarLokasiViewTersedia();
-    $lokasiViewBawaan = array_key_exists('tema.rustic-floral.index', $daftarLokasiView)
-        ? 'tema.rustic-floral.index'
-        : (array_key_first($daftarLokasiView) ?? 'tema.rustic-floral.index');
+    $lokasiViewBawaan = array_key_exists('tema.classic-floral.index', $daftarLokasiView)
+        ? 'tema.classic-floral.index'
+        : (array_key_first($daftarLokasiView) ?? 'tema.classic-floral.index');
 
     $totalTema = $daftarTema->count();
     $hitungPerKategori = $daftarTema->groupBy(fn ($t) => $t->kategoriKode())->map->count();
@@ -62,12 +62,12 @@
         namaFileDipilih: '',
         ukuranFileDipilih: '',
         biayaTerimaBeres: 50000,
-        lokasiViewBawaan: 'tema.rustic-floral.index',
+        lokasiViewBawaan: 'tema.classic-floral.index',
         form: {
             nama_tema: '',
             slug: '',
             kategori: 'adat',
-            lokasi_view: 'tema.rustic-floral.index',
+            lokasi_view: 'tema.classic-floral.index',
             harga: 59000,
             diskon_tipe: '',
             diskon_nilai: 0,
@@ -84,7 +84,7 @@
                 this.modalDiskonMassalTerbuka = Boolean(data.modalDiskonMassalTerbuka);
                 this.modeEdit = Boolean(data.modeEdit);
                 this.editId = data.editId ?? null;
-                this.lokasiViewBawaan = data.lokasiViewBawaan ?? 'tema.rustic-floral.index';
+                this.lokasiViewBawaan = data.lokasiViewBawaan ?? 'tema.classic-floral.index';
                 this.form = { ...this.form, ...(data.form ?? {}) };
                 this.biayaTerimaBeres = Number(data.biayaTerimaBeres ?? 50000);
                 this.storeUrl = data.storeUrl ?? '';

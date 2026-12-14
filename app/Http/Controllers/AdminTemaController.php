@@ -32,9 +32,9 @@ class AdminTemaController extends Controller
     public function create(): View
     {
         $daftarLokasiView = Tema::daftarLokasiViewTersedia();
-        $lokasiBawaan = array_key_exists('tema.rustic-floral.index', $daftarLokasiView)
-            ? 'tema.rustic-floral.index'
-            : (array_key_first($daftarLokasiView) ?? 'tema.rustic-floral.index');
+        $lokasiBawaan = array_key_exists('tema.classic-floral.index', $daftarLokasiView)
+            ? 'tema.classic-floral.index'
+            : (array_key_first($daftarLokasiView) ?? 'tema.classic-floral.index');
 
         return view('admin.tema.form', [
             'tema' => new Tema([

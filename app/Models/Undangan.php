@@ -389,11 +389,11 @@ class Undangan extends Model
      * @var array<string, string>
      */
     public const FONT_BAWAAN_TEMA = [
-        'rustic-floral' => 'kaligrafi_vibes',
+        'classic-floral' => 'kaligrafi_vibes',
         'editorial-monokrom' => 'editorial_gilda',
         'luxury-noir' => 'ningrat_cinzel',
         'royal-ivory' => 'royal_playfair',
-        'velvet-garden' => 'editorial_gilda',
+        'enchanted-floral' => 'pinyon_cormorant',
         'jawa-kedaton' => 'java_heritage',
         'jawa-emerald' => 'java_heritage',
         'jawa-maroon' => 'java_heritage',
@@ -910,7 +910,7 @@ class Undangan extends Model
      */
     public function teksBawaanTema(): array
     {
-        $slugTema = $this->tema?->slug ?? 'rustic-floral';
+        $slugTema = $this->tema?->slug ?? 'classic-floral';
         $tanpaFoto = $this->modeTanpaFoto();
 
         $umum = [
@@ -1050,8 +1050,8 @@ class Undangan extends Model
                 'pengantar_amplop' => 'Doa restu dan kehadiran Bapak/Ibu/Saudara/i adalah kado terindah. Apabila berkenan memberikan tanda kasih, dapat melalui:',
                 'ucapan_penutup' => 'Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir serta memberikan doa restu pada hari bahagia kami.',
             ],
-            'velvet-garden' => [
-                'sampul_judul' => 'Velvet Garden Motion',
+            'enchanted-floral' => [
+                'sampul_judul' => 'The Wedding Of',
                 'pengantar_hitung_mundur' => 'Merupakan kehormatan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir pada rangkaian acara berikut:',
                 'pengantar_amplop' => 'Doa restu Bapak/Ibu/Saudara/i merupakan hadiah terindah bagi kami. Namun apabila ingin memberikan tanda kasih, dapat disalurkan melalui:',
                 'ucapan_penutup' => 'Atas kehadiran dan doa restu Bapak/Ibu/Saudara/i, kami menghaturkan terima kasih yang sebesar-besarnya.',
@@ -1072,7 +1072,7 @@ class Undangan extends Model
      */
     public function rasioFotoTema(): array
     {
-        $slugTema = $this->tema?->slug ?? 'rustic-floral';
+        $slugTema = $this->tema?->slug ?? 'classic-floral';
 
         $mempelai = match ($slugTema) {
             'jawa-kedaton', 'jawa-emerald' => ['rasio' => round(176 / 288, 4), 'label' => 'Potret Kapsul (11:18)', 'bentuk' => 'pill'],
@@ -1101,7 +1101,7 @@ class Undangan extends Model
             'luxury-noir' => ['rasio' => 1.6, 'label' => '16:10 Sinema', 'bentuk' => 'rect'],
             'islamic-heavenly' => ['rasio' => round(4 / 4.6, 4), 'label' => 'Potret (~7:8)', 'bentuk' => 'rect'],
             'sunda-kancana' => ['rasio' => 0.8, 'label' => '4:5 Kapsul', 'bentuk' => 'pill'],
-            'rustic-floral' => ['rasio' => 0.8, 'label' => '4:5 Polaroid', 'bentuk' => 'rect'],
+            'classic-floral' => ['rasio' => 0.8, 'label' => '4:5 Polaroid', 'bentuk' => 'rect'],
             default => ['rasio' => 0.8, 'label' => '4:5 Lengkung', 'bentuk' => 'arch'],
         };
 
@@ -1118,7 +1118,7 @@ class Undangan extends Model
             'melayu-serumpun' => ['rasio' => 0.75, 'label' => '3:4 Lengkung Balai', 'bentuk' => 'arch'],
             'editorial-monokrom' => ['rasio' => 0.8, 'label' => '4:5 Editorial', 'bentuk' => 'rect'],
             'luxury-noir', 'royal-ivory' => ['rasio' => 0.75, 'label' => '3:4 Penutup', 'bentuk' => 'rect'],
-            'rustic-floral', 'velvet-garden' => ['rasio' => round(780 / 960, 4), 'label' => '4:5 Lengkung', 'bentuk' => 'arch'],
+            'classic-floral', 'enchanted-floral' => ['rasio' => round(780 / 960, 4), 'label' => '4:5 Lengkung', 'bentuk' => 'arch'],
             default => ['rasio' => 0.8, 'label' => '4:5 Lengkung', 'bentuk' => 'arch'],
         };
 
@@ -1200,7 +1200,7 @@ class Undangan extends Model
         $kodeDipilih = $kodeOverride ?: $this->kodeGayaFontTerpilih();
 
         if ($kodeDipilih === 'bawaan' || ! array_key_exists($kodeDipilih, self::GAYA_FONT_TERSEDIA)) {
-            $slugTema = $this->tema?->slug ?? 'rustic-floral';
+            $slugTema = $this->tema?->slug ?? 'classic-floral';
             $kodeEfektif = self::FONT_BAWAAN_TEMA[$slugTema] ?? 'kaligrafi_vibes';
         } else {
             $kodeEfektif = $kodeDipilih;

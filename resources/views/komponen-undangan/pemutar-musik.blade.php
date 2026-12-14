@@ -23,8 +23,8 @@
             'melayu-serumpun' => 'rounded-full border-2 border-[#F0CF7B] bg-[#54160D]/92 text-[#F5DC93] shadow-lg',
             'islami-syari' => 'rounded-full border-2 border-[#C5A059] bg-[#0A2B28]/92 text-[#F3E5AB] shadow-lg',
             'islamic-heavenly' => 'rounded-full border-2 border-[#D9B664] bg-[#091322]/92 text-[#F3E5AB] shadow-lg',
-            'rustic-floral' => 'rounded-full border-2 border-[#D9BE7B] bg-[#2C3C34]/92 text-[#FDFBF7] shadow-lg',
-            'velvet-garden' => 'rounded-full border-2 border-[#C8A464] bg-[#112420]/92 text-[#F3DFA2] shadow-lg',
+            'classic-floral' => 'rounded-full border-2 border-[#D6BF89] bg-[#2C3D31]/92 text-[#FAF8F4] shadow-lg',
+            'enchanted-floral' => 'rounded-full border-2 border-[#DFCCA4] bg-[#1E3E3A]/92 text-[#F4F9F6] shadow-lg',
             'royal-ivory' => 'rounded-full border-2 border-[#E5C99B] bg-[#3B2E25]/92 text-[#FAF6EE] shadow-lg',
             default => 'rounded-full border-2 border-[#D4AF37] bg-[#141418]/92 text-[#F3E5AB] shadow-lg',
         };

@@ -1,6 +1,6 @@
 @if (! request()->boolean('embed') && empty($livePreviewState) && ! (empty($modeDemo) && (session()->has('sukses_ucapan') || $errors->hasAny(['nama_tamu', 'status_kehadiran', 'jumlah_tamu', 'ucapan_doa']))))
 @php
-    $slugIntro = $undangan->tema?->slug ?? 'rustic-floral';
+    $slugIntro = $undangan->tema?->slug ?? 'classic-floral';
     $inisialPriaIntro = $undangan->inisialPria();
     $inisialWanitaIntro = $undangan->inisialWanita();
     $acaraIntro = $acaraPertama ?? $undangan->acaraTerdekat();
@@ -139,23 +139,23 @@
             'tajam' => false,
             'nama_class' => 'font-serif text-[1.95rem] sm:text-[2.2rem] font-semibold tracking-[0.05em]',
         ],
-        'rustic-floral' => [
-            'bg' => 'radial-gradient(circle at 50% 42%, #FDFBF7 0%, #F4ECE0 58%, #EAE0D0 100%)',
-            'teks' => '#2F4037',
-            'aksen' => '#9E7D44',
-            'aksen_lembut' => 'rgba(75, 99, 88, 0.24)',
-            'pendar' => 'rgba(191, 161, 95, 0.12)',
+        'classic-floral' => [
+            'bg' => 'radial-gradient(circle at 50% 42%, #39503F 0%, #2B3D30 58%, #1C2A20 100%)',
+            'teks' => '#FBF9F5',
+            'aksen' => '#E6BBC9',
+            'aksen_lembut' => 'rgba(223, 204, 164, 0.34)',
+            'pendar' => 'rgba(230, 187, 201, 0.16)',
             'eyebrow' => 'The Wedding Of',
             'bismillah' => false,
             'tajam' => false,
             'nama_class' => 'font-serif text-[1.95rem] sm:text-[2.2rem] font-semibold tracking-[0.04em]',
         ],
-        'velvet-garden' => [
-            'bg' => 'radial-gradient(circle at 50% 42%, #213D3A 0%, #142926 58%, #0B1917 100%)',
-            'teks' => '#F7FAF8',
-            'aksen' => '#D8B776',
-            'aksen_lembut' => 'rgba(216, 183, 118, 0.28)',
-            'pendar' => 'rgba(216, 183, 118, 0.13)',
+        'enchanted-floral' => [
+            'bg' => 'radial-gradient(circle at 50% 42%, #244944 0%, #193430 58%, #0E201E 100%)',
+            'teks' => '#F5FAF7',
+            'aksen' => '#E89EB7',
+            'aksen_lembut' => 'rgba(223, 204, 164, 0.32)',
+            'pendar' => 'rgba(232, 158, 183, 0.16)',
             'eyebrow' => 'The Wedding Of',
             'bismillah' => false,
             'tajam' => false,
@@ -196,7 +196,7 @@
         ],
     ];
 
-    $gayaIntro = $daftarGayaIntro[$slugIntro] ?? $daftarGayaIntro['rustic-floral'];
+    $gayaIntro = $daftarGayaIntro[$slugIntro] ?? $daftarGayaIntro['classic-floral'];
     $lebarKolomIntro = $lebarKolomIntro ?? 'lg:w-[460px] xl:w-[490px]';
     $durasiIntroMs = 3100;
     $durasiKeluarMs = 1350;

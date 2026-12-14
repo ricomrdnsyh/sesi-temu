@@ -5,8 +5,8 @@
     $ogJudul = 'Pratinjau '.$tema->nama_tema.' — SesiTemu';
     $ogDeskripsi = 'Pratinjau live demo tema '.$tema->nama_tema.' — The Wedding of '.$undangan->nama_panggilan_pria.' & '.$undangan->nama_panggilan_wanita.'.';
     $ogGambar = $tanpaFoto
-        ? ($tema->urlGambarPratinjau() ?? asset('aset-demo/tema-rustic-floral.webp'))
-        : ($undangan->urlFotoSampul() ?? ($tema->urlGambarPratinjau() ?? asset('aset-demo/tema-rustic-floral.webp')));
+        ? ($tema->urlGambarPratinjau() ?? asset('aset-demo/tema-classic-floral.webp'))
+        : ($undangan->urlFotoSampul() ?? ($tema->urlGambarPratinjau() ?? asset('aset-demo/tema-classic-floral.webp')));
 @endphp
 
 <!DOCTYPE html>

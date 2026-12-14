@@ -19,17 +19,17 @@ class TierDanHargaTemaTest extends TestCase
     {
         $this->seed(DatabaseSeeder::class);
 
-        $this->assertDatabaseHas('tema', ['slug' => 'rustic-floral', 'tier' => 'basic', 'harga' => 59000]);
+        $this->assertDatabaseHas('tema', ['slug' => 'classic-floral', 'tier' => 'basic', 'harga' => 59000]);
         $this->assertDatabaseHas('tema', ['slug' => 'editorial-monokrom', 'tier' => 'premium', 'harga' => 79000]);
         $this->assertDatabaseHas('tema', ['slug' => 'jawa-kedaton', 'tier' => 'premium', 'harga' => 89000]);
         $this->assertDatabaseHas('tema', ['slug' => 'royal-ivory', 'tier' => 'premium', 'harga' => 99000]);
         $this->assertDatabaseHas('tema', ['slug' => 'luxury-noir', 'tier' => 'eksklusif', 'harga' => 119000]);
-        $this->assertDatabaseHas('tema', ['slug' => 'velvet-garden', 'tier' => 'eksklusif', 'harga' => 129000]);
+        $this->assertDatabaseHas('tema', ['slug' => 'enchanted-floral', 'tier' => 'eksklusif', 'harga' => 129000]);
 
-        $temaVelvet = Tema::where('slug', 'velvet-garden')->firstOrFail();
-        $this->assertSame('Eksklusif', $temaVelvet->tierLabel());
-        $this->assertSame('Rp 129.000', $temaVelvet->hargaFormatted());
-        $this->assertSame('Rp 179.000', $temaVelvet->hargaTerimaBeresFormatted());
+        $temaEnchanted = Tema::where('slug', 'enchanted-floral')->firstOrFail();
+        $this->assertSame('Eksklusif', $temaEnchanted->tierLabel());
+        $this->assertSame('Rp 129.000', $temaEnchanted->hargaFormatted());
+        $this->assertSame('Rp 179.000', $temaEnchanted->hargaTerimaBeresFormatted());
     }
 
     public function test_beranda_menampilkan_label_harga_tier_filter_dan_paket_harga_sinkron_dari_database(): void
@@ -95,7 +95,7 @@ class TierDanHargaTemaTest extends TestCase
                 'kategori' => 'modern',
                 'tier' => 'premium',
                 'harga' => 85000,
-                'lokasi_view' => 'tema.rustic-floral.index',
+                'lokasi_view' => 'tema.classic-floral.index',
                 'aktif' => '1',
             ])
             ->assertRedirect('/admin/tema');
@@ -111,7 +111,7 @@ class TierDanHargaTemaTest extends TestCase
                 'kategori' => 'modern',
                 'tier' => 'eksklusif',
                 'harga' => 135000,
-                'lokasi_view' => 'tema.rustic-floral.index',
+                'lokasi_view' => 'tema.classic-floral.index',
                 'aktif' => '1',
             ])
             ->assertRedirect('/admin/tema');
@@ -127,7 +127,7 @@ class TierDanHargaTemaTest extends TestCase
                 'kategori' => 'modern',
                 'tier' => 'vip_tidak_sah',
                 'harga' => -5000,
-                'lokasi_view' => 'tema.rustic-floral.index',
+                'lokasi_view' => 'tema.classic-floral.index',
             ])
             ->assertSessionHasErrors(['tier', 'harga']);
     }
@@ -155,7 +155,7 @@ class TierDanHargaTemaTest extends TestCase
         $this->seed(DatabaseSeeder::class);
 
         // Basic: bersih & ringan tanpa marquee/shimmer pada elemen kartu
-        $this->get('/demo/rustic-floral?kanvas=1')
+        $this->get('/demo/classic-floral?kanvas=1')
             ->assertOk()
             ->assertSee('animasi-melayang')
             ->assertDontSee('animasi-marquee flex')
@@ -200,7 +200,7 @@ class TierDanHargaTemaTest extends TestCase
             ->assertSee('efek-shimmer-kartu')
             ->assertSee('col-span-2 aspect-[16/10]');
 
-        $this->get('/demo/velvet-garden?kanvas=1')
+        $this->get('/demo/enchanted-floral?kanvas=1')
             ->assertOk()
             ->assertSee('animasi-kelopak-3d')
             ->assertSee('animasi-kunang')

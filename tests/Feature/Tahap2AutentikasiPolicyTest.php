@@ -36,10 +36,10 @@ class Tahap2AutentikasiPolicyTest extends TestCase
     public function test_registrasi_client_baru_berhasil_dan_membuat_draft_otomatis_jika_ada_slug_atau_tema(): void
     {
         $tema = Tema::create([
-            'nama_tema' => 'Rustic Floral',
-            'slug' => 'rustic-floral',
+            'nama_tema' => 'Classic Floral',
+            'slug' => 'classic-floral',
             'kategori' => 'modern',
-            'lokasi_view' => 'tema.rustic-floral.index',
+            'lokasi_view' => 'tema.classic-floral.index',
             'aktif' => true,
         ]);
 
@@ -47,7 +47,7 @@ class Tahap2AutentikasiPolicyTest extends TestCase
         $this->get('/daftar?slug=andi-sinta&tema='.$tema->id)
             ->assertOk()
             ->assertSee('Draft Undangan Awal Anda Siap Dibuat')
-            ->assertSee('Rustic Floral');
+            ->assertSee('Classic Floral');
 
         $response = $this->post('/daftar', [
             'nama' => 'Andi Pratama',
@@ -141,10 +141,10 @@ class Tahap2AutentikasiPolicyTest extends TestCase
         $orangLain = Pengguna::factory()->create();
 
         $tema = Tema::create([
-            'nama_tema' => 'Rustic Floral',
-            'slug' => 'rustic-floral',
+            'nama_tema' => 'Classic Floral',
+            'slug' => 'classic-floral',
             'kategori' => 'modern',
-            'lokasi_view' => 'tema.rustic-floral.index',
+            'lokasi_view' => 'tema.classic-floral.index',
             'aktif' => true,
         ]);
 

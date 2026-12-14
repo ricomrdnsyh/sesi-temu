@@ -70,7 +70,7 @@
                                 {{ $temaAktifEditor?->kategoriLabel() }}
                             </span>
                             <p class="mt-0.5 font-sans text-sm font-bold text-charcoal truncate">
-                                {{ $temaAktifEditor?->nama_tema ?? 'Rustic Floral' }}
+                                {{ $temaAktifEditor?->nama_tema ?? 'Classic Floral' }}
                             </p>
                             <div class="flex flex-wrap items-center gap-x-1.5 font-sans tabular-nums text-xs">
                                 @if ($temaAktifEditor?->adaDiskon())

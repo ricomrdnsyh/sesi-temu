@@ -29,7 +29,7 @@ class OptimasiBigDataDanKeamananTest extends TestCase
 {
     use RefreshDatabase;
 
-    private function buatTema(string $slug = 'rustic-floral', string $lokasiView = 'tema.rustic-floral.index'): Tema
+    private function buatTema(string $slug = 'classic-floral', string $lokasiView = 'tema.classic-floral.index'): Tema
     {
         return Tema::firstOrCreate(
             ['slug' => $slug],

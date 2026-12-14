@@ -279,7 +279,7 @@ class TestimoniTest extends TestCase
     public function test_admin_crud_moderasi_unggulan_dan_cache_landing_berjalan_serta_client_ditolak(): void
     {
         $tema1 = $this->buatTema('Jawa Kedaton', 'jawa-kedaton');
-        $tema2 = $this->buatTema('Rustic Floral', 'rustic-floral');
+        $tema2 = $this->buatTema('Classic Floral', 'classic-floral');
         $admin = $this->buatPengguna('admin', 'admin@example.com', 'Admin Utama');
         $client = $this->buatPengguna('client', 'client@example.com', 'Raka');
         $undangan = $this->buatUndangan($client, $tema1, true, 'raka-sari');

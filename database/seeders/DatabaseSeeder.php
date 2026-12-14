@@ -20,13 +20,13 @@ class DatabaseSeeder extends Seeder
         DB::transaction(function (): void {
             $daftarTema = [
                 [
-                    'nama_tema' => 'Rustic Floral',
-                    'slug' => 'rustic-floral',
+                    'nama_tema' => 'Classic Floral',
+                    'slug' => 'classic-floral',
                     'kategori' => 'floral',
                     'tier' => 'basic',
                     'harga' => 59000,
-                    'lokasi_view' => 'tema.rustic-floral.index',
-                    'gambar_pratinjau' => 'aset-demo/tema-rustic-floral.webp',
+                    'lokasi_view' => 'tema.classic-floral.index',
+                    'gambar_pratinjau' => 'aset-demo/tema-classic-floral.webp',
                     'aktif' => true,
                 ],
                 [
@@ -60,13 +60,13 @@ class DatabaseSeeder extends Seeder
                     'aktif' => true,
                 ],
                 [
-                    'nama_tema' => 'Velvet Garden Motion',
-                    'slug' => 'velvet-garden',
+                    'nama_tema' => 'Enchanted Floral',
+                    'slug' => 'enchanted-floral',
                     'kategori' => 'floral',
                     'tier' => 'eksklusif',
                     'harga' => 129000,
-                    'lokasi_view' => 'tema.velvet-garden.index',
-                    'gambar_pratinjau' => 'aset-demo/tema-velvet-garden.webp',
+                    'lokasi_view' => 'tema.enchanted-floral.index',
+                    'gambar_pratinjau' => 'aset-demo/tema-enchanted-floral.webp',
                     'aktif' => true,
                 ],
                 [
@@ -206,7 +206,7 @@ class DatabaseSeeder extends Seeder
                     $dataTema
                 );
 
-                if ($tema->slug === 'rustic-floral') {
+                if ($tema->slug === 'classic-floral') {
                     $temaUtama = $tema;
                 }
             }

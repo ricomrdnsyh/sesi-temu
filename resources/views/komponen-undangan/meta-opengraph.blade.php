@@ -1,7 +1,7 @@
 @php
     $gayaFont = $undangan->resolusiGayaFont();
     $tanpaFoto = $undangan->modeTanpaFoto();
-    $slugTemaSelect = $undangan->tema?->slug ?? 'rustic-floral';
+    $slugTemaSelect = $undangan->tema?->slug ?? 'classic-floral';
     $daftarPaletSelectTema = [
         'islami-syari' => [
             'bg' => '#F7FBF8',
@@ -311,49 +311,49 @@
             'option_selected_bg' => '#E5C99B',
             'option_selected_text' => '#3B2E25',
         ],
-        'rustic-floral' => [
-            'bg' => '#FDFBF7',
+        'classic-floral' => [
+            'bg' => '#FAF8F4',
             'bg_open' => '#FFFFFF',
-            'text' => '#2F4037',
-            'border' => 'rgba(75, 99, 88, 0.32)',
-            'border_hover' => 'rgba(191, 161, 95, 0.78)',
-            'focus_border' => '#4B6358',
-            'focus_ring' => 'rgba(75, 99, 88, 0.18)',
-            'arrow' => 'rgba(47, 64, 55, 0.65)',
-            'arrow_open' => '#BFA15F',
+            'text' => '#2C3D31',
+            'border' => 'rgba(70, 93, 76, 0.32)',
+            'border_hover' => 'rgba(185, 158, 103, 0.80)',
+            'focus_border' => '#3D5242',
+            'focus_ring' => 'rgba(70, 93, 76, 0.18)',
+            'arrow' => 'rgba(44, 61, 49, 0.65)',
+            'arrow_open' => '#A95F73',
             'radius' => '0.75rem',
             'option_radius' => '0.5rem',
-            'dropdown_bg' => 'linear-gradient(180deg, #2E4238 0%, #1B2922 100%)',
-            'dropdown_border' => 'rgba(217, 190, 123, 0.5)',
-            'dropdown_shadow' => '0 16px 36px -10px rgba(27, 41, 34, 0.55)',
-            'search_bg' => '#24362D',
-            'option_text' => '#F6F1E7',
-            'option_hover_bg' => 'rgba(217, 190, 123, 0.18)',
-            'option_hover_text' => '#F3E2B3',
-            'option_selected_bg' => '#D9BE7B',
-            'option_selected_text' => '#1B2922',
+            'dropdown_bg' => 'linear-gradient(180deg, #2C3D31 0%, #1B271F 100%)',
+            'dropdown_border' => 'rgba(214, 191, 137, 0.52)',
+            'dropdown_shadow' => '0 16px 36px -10px rgba(26, 37, 29, 0.55)',
+            'search_bg' => '#223026',
+            'option_text' => '#FAF8F4',
+            'option_hover_bg' => 'rgba(214, 191, 137, 0.18)',
+            'option_hover_text' => '#F2E5C6',
+            'option_selected_bg' => '#D6BF89',
+            'option_selected_text' => '#1A251D',
         ],
-        'velvet-garden' => [
+        'enchanted-floral' => [
             'bg' => '#FFFFFF',
-            'bg_open' => '#F8FBF9',
-            'text' => '#1F3431',
-            'border' => 'rgba(200, 164, 100, 0.55)',
-            'border_hover' => 'rgba(200, 164, 100, 0.88)',
-            'focus_border' => '#1F3431',
-            'focus_ring' => 'rgba(31, 52, 49, 0.18)',
-            'arrow' => 'rgba(31, 52, 49, 0.68)',
-            'arrow_open' => '#C8A464',
+            'bg_open' => '#F4F9F6',
+            'text' => '#1B3733',
+            'border' => 'rgba(198, 179, 137, 0.55)',
+            'border_hover' => 'rgba(198, 179, 137, 0.88)',
+            'focus_border' => '#244A45',
+            'focus_ring' => 'rgba(36, 74, 69, 0.18)',
+            'arrow' => 'rgba(27, 55, 51, 0.68)',
+            'arrow_open' => '#C95A82',
             'radius' => '0.75rem',
             'option_radius' => '0.5rem',
-            'dropdown_bg' => 'linear-gradient(180deg, #12261F 0%, #08130F 100%)',
-            'dropdown_border' => 'rgba(200, 164, 100, 0.55)',
-            'dropdown_shadow' => '0 16px 36px -10px rgba(8, 19, 15, 0.64)',
-            'search_bg' => '#0D1D17',
-            'option_text' => '#F4F8F6',
-            'option_hover_bg' => 'rgba(200, 164, 100, 0.18)',
-            'option_hover_text' => '#F3DFA2',
-            'option_selected_bg' => '#C8A464',
-            'option_selected_text' => '#0A1712',
+            'dropdown_bg' => 'linear-gradient(180deg, #1E3E3A 0%, #122825 100%)',
+            'dropdown_border' => 'rgba(223, 204, 164, 0.52)',
+            'dropdown_shadow' => '0 16px 36px -10px rgba(14, 32, 30, 0.58)',
+            'search_bg' => '#16302D',
+            'option_text' => '#F4F9F6',
+            'option_hover_bg' => 'rgba(232, 158, 183, 0.18)',
+            'option_hover_text' => '#F8DCE6',
+            'option_selected_bg' => '#DFCCA4',
+            'option_selected_text' => '#142926',
         ],
         'editorial-monokrom' => [
             'bg' => '#FAF9F6',
@@ -378,7 +378,7 @@
             'option_selected_text' => '#0A0A0C',
         ],
     ];
-    $paletSelect = $daftarPaletSelectTema[$slugTemaSelect] ?? $daftarPaletSelectTema['rustic-floral'];
+    $paletSelect = $daftarPaletSelectTema[$slugTemaSelect] ?? $daftarPaletSelectTema['classic-floral'];
     $warnaBrowserTema = \App\Models\Tema::warnaBrowserUntukSlug($slugTemaSelect);
     $statusBarBrowserGelap = \App\Models\Tema::statusBarBrowserGelap($slugTemaSelect);
     $ogJudul = 'The Wedding of ' . $undangan->nama_panggilan_pria . ' & ' . $undangan->nama_panggilan_wanita;
@@ -387,11 +387,11 @@
         $namaTamu .
         '. Tanpa mengurangi rasa hormat, kami mengundang Anda untuk hadir di acara pernikahan kami.';
     $ogGambar = $tanpaFoto
-        ? $undangan->tema?->urlGambarPratinjau() ?? asset('aset-demo/tema-rustic-floral.webp')
+        ? $undangan->tema?->urlGambarPratinjau() ?? asset('aset-demo/tema-classic-floral.webp')
         : $undangan->urlFotoSampul() ??
             ($undangan->urlFotoPria() ??
                 ($undangan->urlFotoWanita() ??
-                    ($undangan->tema?->urlGambarPratinjau() ?? asset('aset-demo/tema-rustic-floral.webp'))));
+                    ($undangan->tema?->urlGambarPratinjau() ?? asset('aset-demo/tema-classic-floral.webp'))));
 @endphp
 
 <meta charset="utf-8">

@@ -85,7 +85,7 @@ class UndanganPublikController extends Controller
             $tamuTerdeteksi->catatkanDibuka();
         }
 
-        $lokasiView = $undangan->tema?->lokasi_view ?: 'tema.rustic-floral.index';
+        $lokasiView = $undangan->tema?->lokasi_view ?: 'tema.classic-floral.index';
         $totalBukuTamu = (int) $undangan->buku_tamu_count;
 
         return view($lokasiView, [

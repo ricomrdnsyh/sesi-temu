@@ -19,10 +19,10 @@ class ValidasiKeamananUnggahanTest extends TestCase
     {
         $client = Pengguna::factory()->create();
         $tema = Tema::create([
-            'nama_tema' => 'Rustic Floral',
+            'nama_tema' => 'Classic Floral',
             'slug' => 'rustic-security-'.uniqid(),
             'kategori' => 'modern',
-            'lokasi_view' => 'tema.rustic-floral.index',
+            'lokasi_view' => 'tema.classic-floral.index',
             'harga' => 75000,
             'aktif' => true,
         ]);

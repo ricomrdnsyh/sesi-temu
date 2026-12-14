@@ -23,12 +23,12 @@ class PanelAdminEkspansiTest extends TestCase
     private function buatTemaContoh(): Tema
     {
         return Tema::create([
-            'nama_tema' => 'Velvet Garden',
-            'slug' => 'velvet-garden-uji',
+            'nama_tema' => 'Enchanted Floral',
+            'slug' => 'enchanted-floral-uji',
             'kategori' => 'elegan',
             'tier' => 'eksklusif',
             'harga' => 129000,
-            'lokasi_view' => 'tema.velvet-garden.index',
+            'lokasi_view' => 'tema.enchanted-floral.index',
             'aktif' => true,
         ]);
     }
@@ -249,7 +249,7 @@ class PanelAdminEkspansiTest extends TestCase
             ->get('/admin/laporan')
             ->assertOk()
             ->assertSee('Rp 149.000')
-            ->assertSee('Velvet Garden');
+            ->assertSee('Enchanted Floral');
 
         $ekspor = $this->actingAs($admin)->get('/admin/laporan/ekspor');
         $ekspor->assertOk();
@@ -427,7 +427,7 @@ class PanelAdminEkspansiTest extends TestCase
             'kategori' => 'modern',
             'tier' => 'basic',
             'harga' => 60000,
-            'lokasi_view' => 'tema.rustic-floral.index',
+            'lokasi_view' => 'tema.classic-floral.index',
             'aktif' => true,
         ]);
 
@@ -569,7 +569,7 @@ class PanelAdminEkspansiTest extends TestCase
         $admin = Pengguna::factory()->admin()->create();
 
         $daftarView = Tema::daftarLokasiViewTersedia();
-        $this->assertArrayHasKey('tema.rustic-floral.index', $daftarView);
+        $this->assertArrayHasKey('tema.classic-floral.index', $daftarView);
         $this->assertArrayHasKey('tema.luxury-noir.index', $daftarView);
 
         $this->actingAs($admin)
@@ -577,13 +577,13 @@ class PanelAdminEkspansiTest extends TestCase
             ->assertOk()
             ->assertSee('<select', false)
             ->assertSee('id="modal_lokasi_view"', false)
-            ->assertSee('tema.rustic-floral.index');
+            ->assertSee('tema.classic-floral.index');
 
         $this->actingAs($admin)
             ->get('/admin/tema/create')
             ->assertOk()
             ->assertSee('id="lokasi_view"', false)
-            ->assertSee('tema.velvet-garden.index');
+            ->assertSee('tema.enchanted-floral.index');
 
         // View yang file Blade-nya belum dibuat ditolak
         $this->actingAs($admin)
@@ -815,7 +815,7 @@ class PanelAdminEkspansiTest extends TestCase
             'kategori' => 'modern',
             'tier' => 'basic',
             'harga' => 59000,
-            'lokasi_view' => 'tema.rustic-floral.index',
+            'lokasi_view' => 'tema.classic-floral.index',
             'aktif' => true,
         ]);
 

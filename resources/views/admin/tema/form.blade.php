@@ -30,7 +30,7 @@
 
         <div>
             <label for="slug" class="block text-sm font-medium text-charcoal">Slug Tema</label>
-            <input id="slug" name="slug" type="text" value="{{ old('slug', $tema->slug) }}" placeholder="rustic-floral" class="mt-1.5 w-full rounded-xl px-3.5 py-2.5 text-sm sm:rounded-lg sm:px-3 sm:py-1.5 sm:text-xs border border-charcoal/15 bg-ivory/60">
+            <input id="slug" name="slug" type="text" value="{{ old('slug', $tema->slug) }}" placeholder="classic-floral" class="mt-1.5 w-full rounded-xl px-3.5 py-2.5 text-sm sm:rounded-lg sm:px-3 sm:py-1.5 sm:text-xs border border-charcoal/15 bg-ivory/60">
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -65,7 +65,7 @@
             <label for="lokasi_view" class="block text-sm font-medium text-charcoal">Template View Blade</label>
             @php
                 $daftarLokasiView = $daftarLokasiView ?? \App\Models\Tema::daftarLokasiViewTersedia();
-                $nilaiLokasiView = old('lokasi_view', $tema->lokasi_view ?: 'tema.rustic-floral.index');
+                $nilaiLokasiView = old('lokasi_view', $tema->lokasi_view ?: 'tema.classic-floral.index');
             @endphp
             <select id="lokasi_view" name="lokasi_view" required class="mt-1.5 w-full rounded-xl px-3.5 py-2.5 text-sm sm:rounded-lg sm:px-3 sm:py-1.5 sm:text-xs border border-charcoal/15 bg-ivory/60">
                 @foreach ($daftarLokasiView as $viewDot => $viewLabel)

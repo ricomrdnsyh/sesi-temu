@@ -17,10 +17,10 @@ class TamuUndanganPelacakanTest extends TestCase
     private function buatUndangan(Pengguna $pemilik, bool $aktif = true): Undangan
     {
         $tema = Tema::create([
-            'nama_tema' => 'Rustic Floral',
-            'slug' => 'rustic-floral-'.uniqid(),
+            'nama_tema' => 'Classic Floral',
+            'slug' => 'classic-floral-'.uniqid(),
             'kategori' => 'modern',
-            'lokasi_view' => 'tema.rustic-floral.index',
+            'lokasi_view' => 'tema.classic-floral.index',
             'aktif' => true,
         ]);
 

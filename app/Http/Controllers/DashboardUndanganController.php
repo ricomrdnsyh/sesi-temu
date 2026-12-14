@@ -537,7 +537,7 @@ class DashboardUndanganController extends Controller
         $pratinjau->tema_id = $tema->id;
         $pratinjau->setRelation('tema', $tema);
 
-        $lokasiView = $tema->lokasi_view ?: 'tema.rustic-floral.index';
+        $lokasiView = $tema->lokasi_view ?: 'tema.classic-floral.index';
 
         return view($lokasiView, [
             'undangan' => $pratinjau,
@@ -770,7 +770,7 @@ class DashboardUndanganController extends Controller
             $fokusBagian = '';
         }
 
-        $lokasiView = $pratinjau->tema?->lokasi_view ?: 'tema.rustic-floral.index';
+        $lokasiView = $pratinjau->tema?->lokasi_view ?: 'tema.classic-floral.index';
 
         return view($lokasiView, [
             'undangan' => $pratinjau,

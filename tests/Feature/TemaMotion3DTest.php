@@ -108,21 +108,21 @@ class TemaMotion3DTest extends TestCase
                 'penandaGerak' => 'animasi-sinar',
             ],
             [
-                'slug' => 'velvet-garden',
-                'nama' => 'Velvet Garden Motion',
+                'slug' => 'enchanted-floral',
+                'nama' => 'Enchanted Floral',
                 'kategori' => 'floral',
                 'tier' => 'eksklusif',
-                'gaya' => 'taman',
-                'ornamen' => 'aset-tema/velvet-garden/ornamen-botani.webp',
+                'gaya' => 'enchanted',
+                'ornamen' => 'aset-tema/enchanted-floral/ornamen-sudut.webp',
                 'penandaGerak' => 'animasi-kelopak-3d',
             ],
             [
-                'slug' => 'rustic-floral',
-                'nama' => 'Rustic Floral',
+                'slug' => 'classic-floral',
+                'nama' => 'Classic Floral',
                 'kategori' => 'floral',
                 'tier' => 'basic',
                 'gaya' => 'klasik',
-                'ornamen' => 'aset-tema/rustic-floral/ornamen-sudut.webp',
+                'ornamen' => 'aset-tema/classic-floral/ornamen-sudut.webp',
                 'penandaGerak' => 'animasi-kelopak-3d',
             ],
             [
@@ -985,8 +985,8 @@ class TemaMotion3DTest extends TestCase
             'luxury-noir' => [
                 'aset-tema/luxury-noir/bingkai-artdeco.webp',
             ],
-            'velvet-garden' => [
-                'aset-tema/velvet-garden/lengkungan-konservatori.webp',
+            'enchanted-floral' => [
+                'aset-tema/enchanted-floral/daun-kanopi.webp',
             ],
         ];
 
@@ -995,11 +995,11 @@ class TemaMotion3DTest extends TestCase
             'sunda-heritage',
             'islamic-heavenly',
             'luxury-noir',
-            'velvet-garden',
+            'enchanted-floral',
             'royal-ivory',
             'editorial-monokrom',
             'islami-syari',
-            'rustic-floral',
+            'classic-floral',
         ];
 
         foreach ($semuaSlug as $slug) {
@@ -1240,8 +1240,8 @@ class TemaMotion3DTest extends TestCase
         }
 
         $petaEkspektasi = [
-            'rustic-floral' => 'musik/penjaga-hati.mp3',
-            'velvet-garden' => 'musik/a-thousand-years.mp3',
+            'classic-floral' => 'musik/penjaga-hati.mp3',
+            'enchanted-floral' => 'musik/a-thousand-years.mp3',
             'editorial-monokrom' => 'musik/until-i-found-you.mp3',
             'luxury-noir' => 'musik/cant-help-falling-in-love.mp3',
             'royal-ivory' => 'musik/beautiful-in-white.mp3',
@@ -1283,45 +1283,51 @@ class TemaMotion3DTest extends TestCase
     }
 
     /**
-     * Tema Rustic Floral merender video motion hero Watercolor Garden 15 detik,
+     * Tema Classic Floral merender video motion hero Taman Istana Eropa 20 detik,
      * poster katalog triple-phone, slideshow foto di atas countdown, amplop buka-tutup,
-     * galeri kolase bervariasi rasio, doa pengantin, turut mengundang, dan aman Mode Tanpa Foto.
+     * galeri kolase bervariasi rasio, ornamen bunga pendukung, doa pengantin, turut mengundang, dan aman Mode Tanpa Foto.
      */
-    public function test_rustic_floral_merender_video_hero_poster_dan_seksi_lengkap(): void
+    public function test_classic_floral_merender_video_hero_poster_dan_seksi_lengkap(): void
     {
-        $this->assertFileExists(public_path('aset-tema/rustic-floral/rustic-floral-motion-hero.mp4'));
-        $this->assertFileExists(public_path('aset-tema/rustic-floral/hero-poster.webp'));
-        $this->assertFileExists(public_path('aset-tema/rustic-floral/bingkai-bunga-mempelai.webp'));
-        $this->assertFileExists(public_path('aset-tema/rustic-floral/bunga-depan-penutup.webp'));
-        $this->assertFileExists(public_path('aset-tema/rustic-floral/garland-bunga-rustic.webp'));
+        $this->assertFileExists(public_path('aset-tema/classic-floral/classic-floral-motion-hero.mp4'));
+        $this->assertFileExists(public_path('aset-tema/classic-floral/classic-floral-motion-hero.webm'));
+        $this->assertFileExists(public_path('aset-tema/classic-floral/hero-poster.webp'));
+        $this->assertFileExists(public_path('aset-tema/classic-floral/bingkai-bunga-mempelai.webp'));
+        $this->assertFileExists(public_path('aset-tema/classic-floral/bunga-depan-penutup.webp'));
+        $this->assertFileExists(public_path('aset-tema/classic-floral/garland-bunga-klasik.webp'));
+        $this->assertFileExists(public_path('aset-tema/classic-floral/wisteria-gantung.webp'));
+        $this->assertFileExists(public_path('aset-tema/classic-floral/mahkota-klasik.webp'));
+        $this->assertFileExists(public_path('aset-tema/classic-floral/kupu-kupu-pastel.webp'));
 
         Tema::create([
-            'nama_tema' => 'Rustic Floral',
-            'slug' => 'rustic-floral',
+            'nama_tema' => 'Classic Floral',
+            'slug' => 'classic-floral',
             'kategori' => 'floral',
             'tier' => 'basic',
             'harga' => 59000,
-            'lokasi_view' => 'tema.rustic-floral.index',
+            'lokasi_view' => 'tema.classic-floral.index',
             'aktif' => true,
         ]);
 
-        $respon = $this->get('/demo/rustic-floral?kanvas=1')
+        $respon = $this->get('/demo/classic-floral?kanvas=1')
             ->assertOk()
-            ->assertSee('aset-tema/rustic-floral/rustic-floral-motion-hero.mp4', false)
-            ->assertSee('aset-tema/rustic-floral/bingkai-bunga-mempelai.webp', false)
-            ->assertSee('aset-tema/rustic-floral/bunga-depan-penutup.webp', false)
-            ->assertSee('aset-tema/rustic-floral/garland-bunga-rustic.webp', false)
-            ->assertSee('translate3d(2.2%, 0, 0) scale(1.06)', false)
+            ->assertSee('aset-tema/classic-floral/classic-floral-motion-hero.mp4', false)
+            ->assertSee('aset-tema/classic-floral/bingkai-bunga-mempelai.webp', false)
+            ->assertSee('aset-tema/classic-floral/bunga-depan-penutup.webp', false)
+            ->assertSee('aset-tema/classic-floral/garland-bunga-klasik.webp', false)
+            ->assertSee('aset-tema/classic-floral/wisteria-gantung.webp', false)
+            ->assertSee('aset-tema/classic-floral/mahkota-klasik.webp', false)
+            ->assertSee('aset-tema/classic-floral/kupu-kupu-pastel.webp', false)
             ->assertSee('data-start-at="0"', false)
             ->assertSee('data-playback-rate="1"', false)
-            ->assertSee('data-reveal-at="11.6"', false)
-            ->assertSee('data-settled-at="14.2"', false)
+            ->assertSee('data-reveal-at="10.8"', false)
+            ->assertSee('data-settled-at="15.0"', false)
             ->assertSee('putarUlangVideoHero()', false)
-            ->assertSee('data-slideshow-rustic', false)
-            ->assertSee('data-acara-paviliun-rustic', false)
-            ->assertSee('data-cerita-herbarium-rustic', false)
+            ->assertSee('data-slideshow-classic', false)
+            ->assertSee('data-acara-paviliun-classic', false)
+            ->assertSee('data-cerita-herbarium-classic', false)
             ->assertSee('M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z', false)
-            ->assertSee('data-galeri-kolase-rustic', false)
+            ->assertSee('data-galeri-kolase-classic', false)
             ->assertSee('aspect-[16/10]', false)
             ->assertSee('h-48 sm:h-56', false)
             ->assertSee('Buka Amplop Digital', false)
@@ -1332,7 +1338,7 @@ class TemaMotion3DTest extends TestCase
 
         $html = $respon->getContent();
         $posMempelai = strpos($html, 'data-layout-mempelai="klasik"');
-        $posSlideshow = strpos($html, 'data-slideshow-rustic');
+        $posSlideshow = strpos($html, 'data-slideshow-classic');
         $posCountdown = strpos($html, 'data-layout-countdown="klasik"');
         $posAcara = strpos($html, 'data-layout-acara="klasik"');
         $posRsvp = strpos($html, 'id="buku-tamu"');
@@ -1355,78 +1361,83 @@ class TemaMotion3DTest extends TestCase
         $this->assertLessThan($posTurut, $posDoa);
         $this->assertLessThan($posPenutup, $posTurut);
 
-        $this->get('/demo/rustic-floral?kanvas=1&tf=1')
+        $this->get('/demo/classic-floral?kanvas=1&tf=1')
             ->assertOk()
-            ->assertSee('aset-tema/rustic-floral/rustic-floral-motion-hero.mp4', false)
-            ->assertDontSee('data-slideshow-rustic', false)
-            ->assertDontSee('sampul-rustic.webp', false);
+            ->assertSee('aset-tema/classic-floral/classic-floral-motion-hero.mp4', false)
+            ->assertDontSee('data-slideshow-classic', false)
+            ->assertDontSee('sampul-classic-floral.webp', false);
 
         $this->get('/')
             ->assertOk()
             ->assertSee('data-mockup-iphone="2"', false)
-            ->assertSee('aset-tema/rustic-floral/hero-poster.webp', false)
-            ->assertSee('aset-tema/rustic-floral/garland-bunga-rustic.webp', false)
-            ->assertSee('aset-tema/rustic-floral/bingkai-bunga-mempelai.webp', false)
+            ->assertSee('aset-tema/classic-floral/hero-poster.webp', false)
+            ->assertSee('aset-tema/classic-floral/garland-bunga-klasik.webp', false)
+            ->assertSee('aset-tema/classic-floral/bingkai-bunga-mempelai.webp', false)
             ->assertSee('Mempelai Wanita', false)
             ->assertSee('Save The Date', false);
     }
 
     /**
-     * Tema Velvet Garden Motion merender video motion hero Konservatori 15 detik,
-     * poster katalog triple-phone, susunan seksi seragam (Mempelai -> Slideshow -> Save The Date -> Acara -> ... -> RSVP -> Doa -> Turut -> Penutup),
+     * Tema Enchanted Floral merender video motion hero taman paviliun kaca,
+     * poster katalog dual-phone, susunan seksi seragam (Mempelai -> Slideshow -> Save The Date -> Acara -> ... -> RSVP -> Doa -> Turut -> Penutup),
      * amplop buka-tutup, hamparan bunga penutup di atas footer, serta aman pada Mode Tanpa Foto.
      */
-    public function test_velvet_garden_merender_video_hero_poster_dan_seksi_lengkap(): void
+    public function test_enchanted_floral_merender_video_hero_poster_dan_seksi_lengkap(): void
     {
-        $this->assertFileExists(public_path('aset-tema/velvet-garden/velvet-garden-motion-hero.mp4'));
-        $this->assertFileExists(public_path('aset-tema/velvet-garden/hero-poster.webp'));
-        $this->assertFileExists(public_path('aset-tema/velvet-garden/bingkai-konservatori-mempelai.webp'));
-        $this->assertFileExists(public_path('aset-tema/velvet-garden/garland-velvet.webp'));
-        $this->assertFileExists(public_path('aset-tema/velvet-garden/bunga-depan-penutup.webp'));
+        $this->assertFileExists(public_path('aset-tema/enchanted-floral/enchanted-floral-motion-hero.mp4'));
+        $this->assertFileExists(public_path('aset-tema/enchanted-floral/hero-poster.webp'));
+        $this->assertFileExists(public_path('aset-tema/enchanted-floral/bingkai-enchanted-mempelai.webp'));
+        $this->assertFileExists(public_path('aset-tema/enchanted-floral/garland-enchanted.webp'));
+        $this->assertFileExists(public_path('aset-tema/enchanted-floral/bunga-depan-penutup.webp'));
+        $this->assertFileExists(public_path('aset-tema/enchanted-floral/daun-kanopi.webp'));
+        $this->assertFileExists(public_path('aset-tema/enchanted-floral/mahkota-enchanted.webp'));
+        $this->assertFileExists(public_path('aset-tema/enchanted-floral/ornamen-sudut.webp'));
 
         Tema::create([
-            'nama_tema' => 'Velvet Garden Motion',
-            'slug' => 'velvet-garden',
+            'nama_tema' => 'Enchanted Floral',
+            'slug' => 'enchanted-floral',
             'kategori' => 'floral',
             'tier' => 'eksklusif',
-            'harga' => 119000,
-            'lokasi_view' => 'tema.velvet-garden.index',
+            'harga' => 129000,
+            'lokasi_view' => 'tema.enchanted-floral.index',
             'aktif' => true,
         ]);
 
-        $respon = $this->get('/demo/velvet-garden?kanvas=1')
+        $respon = $this->get('/demo/enchanted-floral?kanvas=1')
             ->assertOk()
-            ->assertSee('aset-tema/velvet-garden/velvet-garden-motion-hero.mp4', false)
-            ->assertSee('aset-tema/velvet-garden/bingkai-konservatori-mempelai.webp', false)
-            ->assertSee('aset-tema/velvet-garden/garland-velvet.webp', false)
-            ->assertSee('aset-tema/velvet-garden/bunga-depan-penutup.webp', false)
+            ->assertSee('aset-tema/enchanted-floral/enchanted-floral-motion-hero.mp4', false)
+            ->assertSee('aset-tema/enchanted-floral/bingkai-enchanted-mempelai.webp', false)
+            ->assertSee('aset-tema/enchanted-floral/garland-enchanted.webp', false)
+            ->assertSee('aset-tema/enchanted-floral/bunga-depan-penutup.webp', false)
+            ->assertSee('aset-tema/enchanted-floral/daun-kanopi.webp', false)
+            ->assertSee('aset-tema/enchanted-floral/mahkota-enchanted.webp', false)
             ->assertSee('data-start-at="0"', false)
             ->assertSee('data-playback-rate="1"', false)
-            ->assertSee('data-reveal-at="10.4"', false)
-            ->assertSee('data-settled-at="14.2"', false)
+            ->assertSee('data-reveal-at="9.8"', false)
+            ->assertSee('data-settled-at="12.5"', false)
             ->assertSee('putarUlangVideoHero()', false)
-            ->assertSee('data-slideshow-velvet', false)
-            ->assertSee('data-acara-konservatori-velvet', false)
-            ->assertSee('data-cerita-konservatori-velvet', false)
-            ->assertSee('data-galeri-kolase-velvet', false)
+            ->assertSee('data-slideshow-enchanted', false)
+            ->assertSee('data-acara-paviliun-enchanted', false)
+            ->assertSee('data-cerita-herbarium-enchanted', false)
+            ->assertSee('data-galeri-kolase-enchanted', false)
             ->assertSee('M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z', false)
             ->assertSee('aspect-[16/10]', false)
             ->assertSee('h-48 sm:h-56', false)
             ->assertSee('Buka Amplop Digital', false)
             ->assertSee('RSVP &amp; Wishes', false)
-            ->assertSee('data-section-doa-pengantin="taman"', false)
+            ->assertSee('data-section-doa-pengantin="enchanted"', false)
             ->assertSee('Doa Untuk Pengantin', false)
-            ->assertSee('data-section-turut-mengundang="taman"', false);
+            ->assertSee('data-section-turut-mengundang="enchanted"', false);
 
         $html = $respon->getContent();
-        $posMempelai = strpos($html, 'data-layout-mempelai="taman"');
-        $posSlideshow = strpos($html, 'data-slideshow-velvet');
-        $posCountdown = strpos($html, 'data-layout-countdown="taman"');
-        $posAcara = strpos($html, 'data-layout-acara="taman"');
+        $posMempelai = strpos($html, 'data-layout-mempelai="enchanted"');
+        $posSlideshow = strpos($html, 'data-slideshow-enchanted');
+        $posCountdown = strpos($html, 'data-layout-countdown="enchanted"');
+        $posAcara = strpos($html, 'data-layout-acara="enchanted"');
         $posRsvp = strpos($html, 'id="buku-tamu"');
-        $posDoa = strpos($html, 'data-section-doa-pengantin="taman"');
-        $posTurut = strpos($html, 'data-section-turut-mengundang="taman"');
-        $posPenutup = strpos($html, 'data-layout-penutup="taman"');
+        $posDoa = strpos($html, 'data-section-doa-pengantin="enchanted"');
+        $posTurut = strpos($html, 'data-section-turut-mengundang="enchanted"');
+        $posPenutup = strpos($html, 'data-layout-penutup="enchanted"');
 
         $this->assertNotFalse($posMempelai);
         $this->assertNotFalse($posSlideshow);
@@ -1443,18 +1454,18 @@ class TemaMotion3DTest extends TestCase
         $this->assertLessThan($posTurut, $posDoa);
         $this->assertLessThan($posPenutup, $posTurut);
 
-        $this->get('/demo/velvet-garden?kanvas=1&tf=1')
+        $this->get('/demo/enchanted-floral?kanvas=1&tf=1')
             ->assertOk()
-            ->assertSee('aset-tema/velvet-garden/velvet-garden-motion-hero.mp4', false)
-            ->assertSee('aset-tema/velvet-garden/bunga-depan-penutup.webp', false)
-            ->assertDontSee('data-slideshow-velvet', false)
-            ->assertDontSee('sampul-garden.webp', false);
+            ->assertSee('aset-tema/enchanted-floral/enchanted-floral-motion-hero.mp4', false)
+            ->assertSee('aset-tema/enchanted-floral/bunga-depan-penutup.webp', false)
+            ->assertDontSee('data-slideshow-enchanted', false)
+            ->assertDontSee('sampul-enchanted-floral.webp', false);
 
         $this->get('/')
             ->assertOk()
-            ->assertSee('aset-tema/velvet-garden/hero-poster.webp', false)
-            ->assertSee('aset-tema/velvet-garden/bingkai-konservatori-mempelai.webp', false)
-            ->assertSee('aset-tema/velvet-garden/garland-velvet.webp', false);
+            ->assertSee('aset-tema/enchanted-floral/hero-poster.webp', false)
+            ->assertSee('aset-tema/enchanted-floral/bingkai-enchanted-mempelai.webp', false)
+            ->assertSee('aset-tema/enchanted-floral/garland-enchanted.webp', false);
     }
 
     /**

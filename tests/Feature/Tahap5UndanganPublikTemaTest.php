@@ -17,7 +17,7 @@ class Tahap5UndanganPublikTemaTest extends TestCase
     use RefreshDatabase;
 
     private function buatUndanganLengkap(
-        string $slugTema = 'rustic-floral',
+        string $slugTema = 'classic-floral',
         string $slugUndangan = 'dimas-rani',
         bool $publikasi = true,
         ?Carbon $berlakuSampai = null
@@ -33,16 +33,16 @@ class Tahap5UndanganPublikTemaTest extends TestCase
             'editorial-monokrom' => 'tema.editorial-monokrom.index',
             'luxury-noir' => 'tema.luxury-noir.index',
             'royal-ivory' => 'tema.royal-ivory.index',
-            'velvet-garden' => 'tema.velvet-garden.index',
+            'enchanted-floral' => 'tema.enchanted-floral.index',
             'sunda-kancana', 'sunda-heritage' => 'tema.sunda-heritage.index',
             'islamic-heavenly' => 'tema.islamic-heavenly.index',
-            default => 'tema.rustic-floral.index',
+            default => 'tema.classic-floral.index',
         };
 
         $kategori = match ($slugTema) {
             'jawa-kedaton', 'adat-jawa', 'jawa-emerald', 'jawa-maroon', 'adat-betawi', 'sunda-kancana', 'sunda-heritage' => 'adat',
             'islami-syari', 'islamic-heavenly' => 'islami',
-            'rustic-floral', 'velvet-garden' => 'floral',
+            'classic-floral', 'enchanted-floral' => 'floral',
             'luxury-noir', 'royal-ivory' => 'elegan',
             default => 'modern',
         };
@@ -127,7 +127,7 @@ class Tahap5UndanganPublikTemaTest extends TestCase
 
     public function test_halaman_undangan_publik_merender_opengraph_animasi_kalender_dan_amplop(): void
     {
-        $this->buatUndanganLengkap('rustic-floral', 'dimas-rani', true);
+        $this->buatUndanganLengkap('classic-floral', 'dimas-rani', true);
 
         $response = $this->get('/dimas-rani?to=Bapak+Surya');
 
@@ -151,7 +151,7 @@ class Tahap5UndanganPublikTemaTest extends TestCase
 
     public function test_ketiga_tema_dapat_dirender_untuk_undangan_publik(): void
     {
-        $this->buatUndanganLengkap('rustic-floral', 'pasangan-rustic', true);
+        $this->buatUndanganLengkap('classic-floral', 'pasangan-rustic', true);
         $this->buatUndanganLengkap('jawa-kedaton', 'pasangan-jawa', true);
         $this->buatUndanganLengkap('islami-syari', 'pasangan-islami', true);
 
@@ -165,14 +165,14 @@ class Tahap5UndanganPublikTemaTest extends TestCase
         $this->buatUndanganLengkap('editorial-monokrom', 'pasangan-editorial', true);
         $this->buatUndanganLengkap('luxury-noir', 'pasangan-luxury', true);
         $this->buatUndanganLengkap('royal-ivory', 'pasangan-royal', true);
-        $this->buatUndanganLengkap('velvet-garden', 'pasangan-velvet', true);
+        $this->buatUndanganLengkap('enchanted-floral', 'pasangan-enchanted', true);
         $this->buatUndanganLengkap('sunda-kancana', 'pasangan-sunda', true);
         $this->buatUndanganLengkap('islamic-heavenly', 'pasangan-heavenly', true);
 
         $this->get('/pasangan-editorial')->assertOk()->assertSee('Gilda+Display', false)->assertSee('The Wedding Edition');
         $this->get('/pasangan-luxury')->assertOk()->assertSee('Cinzel', false)->assertSee('The Grand Celebration');
         $this->get('/pasangan-royal')->assertOk()->assertSee('Playfair+Display', false)->assertSee('The Royal Wedding');
-        $this->get('/pasangan-velvet')->assertOk()->assertSee('Velvet Garden Motion')->assertSee('animasi-melayang');
+        $this->get('/pasangan-enchanted')->assertOk()->assertSee('Enchanted Floral')->assertSee('animasi-melayang');
         $this->get('/pasangan-sunda')->assertOk()->assertSee('Sampurasun')->assertSee('Wilujeng Sumping');
         $this->get('/pasangan-heavenly')->assertOk()->assertSee('Amiri', false)->assertSee('Celestial Night');
 
@@ -191,8 +191,8 @@ class Tahap5UndanganPublikTemaTest extends TestCase
 
     public function test_undangan_draft_hanya_bisa_dipratinjau_pemilik_atau_admin_dan_rsvp_dikunci(): void
     {
-        $draft = $this->buatUndanganLengkap('rustic-floral', 'undangan-draft', false);
-        $this->buatUndanganLengkap('rustic-floral', 'undangan-habis', true, now()->subDay());
+        $draft = $this->buatUndanganLengkap('classic-floral', 'undangan-draft', false);
+        $this->buatUndanganLengkap('classic-floral', 'undangan-habis', true, now()->subDay());
         $orangLain = Pengguna::factory()->create();
         $admin = Pengguna::factory()->admin()->create();
 
@@ -246,7 +246,7 @@ class Tahap5UndanganPublikTemaTest extends TestCase
 
     public function test_simpan_ucapan_buku_tamu_dan_proteksi_anti_spam_throttle(): void
     {
-        $undangan = $this->buatUndanganLengkap('rustic-floral', 'dimas-rani', true);
+        $undangan = $this->buatUndanganLengkap('classic-floral', 'dimas-rani', true);
 
         for ($i = 1; $i <= 5; $i++) {
             $this->post('/dimas-rani/buku-tamu', [

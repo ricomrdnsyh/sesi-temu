@@ -24,10 +24,10 @@ class Tahap4DashboardAdminWebpTest extends TestCase
     private function buatTema(): Tema
     {
         return Tema::create([
-            'nama_tema' => 'Rustic Floral',
-            'slug' => 'rustic-floral',
+            'nama_tema' => 'Classic Floral',
+            'slug' => 'classic-floral',
             'kategori' => 'modern',
-            'lokasi_view' => 'tema.rustic-floral.index',
+            'lokasi_view' => 'tema.classic-floral.index',
             'aktif' => true,
         ]);
     }
@@ -291,7 +291,7 @@ class Tahap4DashboardAdminWebpTest extends TestCase
         // Admin akses dashboard, daftar undangan, tema, dan pengguna
         $this->actingAs($admin)->get('/admin')->assertOk()->assertSee('Dashboard');
         $this->actingAs($admin)->get('/admin/undangan')->assertOk()->assertSee('draft-client');
-        $this->actingAs($admin)->get('/admin/tema')->assertOk()->assertSee('Rustic Floral');
+        $this->actingAs($admin)->get('/admin/tema')->assertOk()->assertSee('Classic Floral');
         $this->actingAs($admin)->get('/admin/tema/create')->assertOk()->assertSee('Tambah Tema Baru');
         $this->actingAs($admin)->get('/admin/pengguna')->assertOk()->assertSee($client->email);
 
@@ -321,7 +321,7 @@ class Tahap4DashboardAdminWebpTest extends TestCase
                 'nama_tema' => 'Minimalist Sage',
                 'slug' => 'minimalist-sage',
                 'kategori' => 'modern',
-                'lokasi_view' => 'tema.rustic-floral.index',
+                'lokasi_view' => 'tema.classic-floral.index',
                 'aktif' => '1',
             ])
             ->assertRedirect('/admin/tema');

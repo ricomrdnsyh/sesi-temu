@@ -361,11 +361,11 @@ class Tema extends Model
     public function infoDesain(): array
     {
         $katalog = [
-            'rustic-floral' => [
+            'classic-floral' => [
                 'font_label' => 'Cormorant Garamond + Great Vibes',
-                'deskripsi' => 'Botanical pastel hangat dengan ornamen floral goyang lembut dan aksen kaligrafi.',
+                'deskripsi' => 'Taman istana Eropa klasik dengan gerbang marmer, wisteria ungu pastel, mawar blush, hydrangea biru lembut, dan aksen kaligrafi.',
                 'dukungan_tf' => true,
-                'warna_aksen' => '#4B6358',
+                'warna_aksen' => '#3D5242',
             ],
             'editorial-monokrom' => [
                 'font_label' => 'Gilda Display + Inter Editorial',
@@ -385,11 +385,11 @@ class Tema extends Model
                 'dukungan_tf' => true,
                 'warna_aksen' => '#9E7B4F',
             ],
-            'velvet-garden' => [
-                'font_label' => 'Gilda Display + Great Vibes Motion',
-                'deskripsi' => 'Taman beludru zamrud dengan kelopak melayang, kilau kunang-kunang, dan transisi halus.',
+            'enchanted-floral' => [
+                'font_label' => 'Cormorant Garamond + Great Vibes Motion',
+                'deskripsi' => 'Taman konservatori berkabut celadon dengan paviliun kaca, angsa di danau, merak biru, dan bunga hibiscus merah muda.',
                 'dukungan_tf' => true,
-                'warna_aksen' => '#C8A464',
+                'warna_aksen' => '#C95A82',
             ],
             'jawa-kedaton' => [
                 'font_label' => 'Berkshire Swash + Marcellus',
@@ -621,8 +621,8 @@ class Tema extends Model
     public static function musikBawaanUntukSlug(?string $slug): string
     {
         return match ($slug) {
-            'rustic-floral' => 'musik/penjaga-hati.mp3',
-            'velvet-garden' => 'musik/a-thousand-years.mp3',
+            'classic-floral' => 'musik/penjaga-hati.mp3',
+            'enchanted-floral' => 'musik/a-thousand-years.mp3',
             'editorial-monokrom' => 'musik/until-i-found-you.mp3',
             'luxury-noir' => 'musik/cant-help-falling-in-love.mp3',
             'royal-ivory' => 'musik/beautiful-in-white.mp3',
@@ -663,8 +663,8 @@ class Tema extends Model
             'islamic-heavenly' => '#091322',
             'luxury-noir' => '#0B0B0F',
             'royal-ivory' => '#FBF8F3',
-            'rustic-floral' => '#2E4238',
-            'velvet-garden' => '#12261F',
+            'classic-floral' => '#2C3D31',
+            'enchanted-floral' => '#1D3B37',
             'editorial-monokrom' => '#141418',
             default => '#1D2F47',
         };
@@ -707,22 +707,22 @@ class Tema extends Model
     public function infoPoster(): array
     {
         $palet = [
-            'rustic-floral' => [
-                'latar_css' => 'radial-gradient(circle at 50% 42%, #637D70 0%, #3E5349 54%, #1F2E27 100%)',
-                'lantai_hex' => '#F3EEE6',
-                'layar_kiri_bg' => 'linear-gradient(180deg, #4B6358 0%, #2C3C34 100%)',
-                'layar_kiri_teks' => '#FDFBF7',
-                'kotak_countdown_bg' => '#FDFBF7',
-                'kotak_countdown_teks' => '#2F4037',
-                'tombol_kiri_bg' => '#FDFBF7',
-                'tombol_kiri_teks' => '#2F4037',
-                'kartu_arch_bg' => '#FDFBF7',
-                'kartu_arch_teks' => '#1F2937',
-                'tengah_scrim' => 'radial-gradient(ellipse at center, rgba(253,251,247,0.92) 30%, rgba(253,251,247,0.48) 74%, rgba(253,251,247,0.02) 100%)',
-                'tengah_teks' => '#223029',
-                'tengah_aksen' => '#B86B4B',
-                'kanan_bg' => '#FDFBF7',
-                'kanan_teks' => '#1F2937',
+            'classic-floral' => [
+                'latar_css' => 'radial-gradient(circle at 50% 42%, #59725F 0%, #374B3C 54%, #1E2C22 100%)',
+                'lantai_hex' => '#F3F0E8',
+                'layar_kiri_bg' => 'linear-gradient(180deg, #465D4C 0%, #2B3B2F 100%)',
+                'layar_kiri_teks' => '#FAF8F4',
+                'kotak_countdown_bg' => '#FAF8F4',
+                'kotak_countdown_teks' => '#2C3D31',
+                'tombol_kiri_bg' => '#FAF8F4',
+                'tombol_kiri_teks' => '#2C3D31',
+                'kartu_arch_bg' => '#FAF8F4',
+                'kartu_arch_teks' => '#233027',
+                'tengah_scrim' => 'radial-gradient(ellipse at center, rgba(250,248,244,0.92) 30%, rgba(250,248,244,0.48) 74%, rgba(250,248,244,0.02) 100%)',
+                'tengah_teks' => '#233027',
+                'tengah_aksen' => '#A95F73',
+                'kanan_bg' => '#FAF8F4',
+                'kanan_teks' => '#233027',
                 'tanggal_pendek' => '24 · 10 · 26',
                 'tagline' => 'The Wedding Of',
                 'gelap' => false,
@@ -795,25 +795,25 @@ class Tema extends Model
                 'editorial' => false,
                 'islami' => false,
             ],
-            'velvet-garden' => [
-                'latar_css' => 'radial-gradient(circle at 50% 38%, #2E524B 0%, #17302B 54%, #0B1916 100%)',
-                'lantai_hex' => '#F3EEE6',
-                'layar_kiri_bg' => 'linear-gradient(180deg, #294443 0%, #132623 100%)',
-                'layar_kiri_teks' => '#FDFBF7',
-                'kotak_countdown_bg' => '#FDFBF7',
-                'kotak_countdown_teks' => '#132623',
-                'tombol_kiri_bg' => '#DFC285',
-                'tombol_kiri_teks' => '#132623',
-                'kartu_arch_bg' => '#FDFBF7',
-                'kartu_arch_teks' => '#1F3431',
-                'tengah_scrim' => 'radial-gradient(ellipse at center, rgba(14,30,24,0.68) 28%, rgba(14,30,24,0.34) 68%, rgba(14,30,24,0.02) 100%)',
-                'tengah_teks' => '#FFFFFF',
-                'tengah_aksen' => '#F3DFA2',
-                'kanan_bg' => '#132623',
-                'kanan_teks' => '#F4F8F6',
+            'enchanted-floral' => [
+                'latar_css' => 'radial-gradient(circle at 50% 38%, #34605A 0%, #1F413D 54%, #122826 100%)',
+                'lantai_hex' => '#EFF5F2',
+                'layar_kiri_bg' => 'linear-gradient(180deg, #E8F2EE 0%, #F6FAF8 100%)',
+                'layar_kiri_teks' => '#1D3834',
+                'kotak_countdown_bg' => '#FFFFFF',
+                'kotak_countdown_teks' => '#1D3834',
+                'tombol_kiri_bg' => '#C95A82',
+                'tombol_kiri_teks' => '#FFFFFF',
+                'kartu_arch_bg' => '#F7FBF9',
+                'kartu_arch_teks' => '#1D3834',
+                'tengah_scrim' => 'radial-gradient(ellipse at center, rgba(246,250,248,0.88) 28%, rgba(246,250,248,0.42) 68%, rgba(246,250,248,0.05) 100%)',
+                'tengah_teks' => '#1D3834',
+                'tengah_aksen' => '#C95A82',
+                'kanan_bg' => '#E5F0EC',
+                'kanan_teks' => '#1D3834',
                 'tanggal_pendek' => '11 · 12 · 26',
-                'tagline' => 'Velvet Garden Motion',
-                'gelap' => true,
+                'tagline' => 'Enchanted Floral',
+                'gelap' => false,
                 'editorial' => false,
                 'islami' => false,
             ],
@@ -1083,7 +1083,7 @@ class Tema extends Model
             ],
         ];
 
-        return $palet[$this->slug] ?? $palet['rustic-floral'];
+        return $palet[$this->slug] ?? $palet['classic-floral'];
     }
 
     /**
