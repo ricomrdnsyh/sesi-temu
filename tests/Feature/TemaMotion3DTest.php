@@ -1984,4 +1984,107 @@ class TemaMotion3DTest extends TestCase
             ->assertSee('aset-tema/melayu-serumpun/hero-poster.webp', false)
             ->assertSee('aset-tema/melayu-serumpun/sampul-mockup.webp', false);
     }
+
+    public function test_azure_floral_merender_video_hero_poster_dan_seksi_lengkap(): void
+    {
+        $daftarFileWajib = [
+            'aset-tema/azure-floral/hero-video.mp4',
+            'aset-tema/azure-floral/hero-video.webm',
+            'aset-tema/azure-floral/hero-poster.webp',
+            'aset-tema/azure-floral/sampul-mockup.webp',
+            'aset-tema/azure-floral/latar-hero-polos.webp',
+            'aset-tema/azure-floral/latar-utama.webp',
+            'aset-tema/azure-floral/mahkota-azure.webp',
+            'aset-tema/azure-floral/garland-azure.webp',
+            'aset-tema/azure-floral/bingkai-azure-sampul.webp',
+            'aset-tema/azure-floral/bingkai-azure-mempelai.webp',
+            'aset-tema/azure-floral/bunga-sudut-azure.webp',
+            'aset-tema/azure-floral/bunga-penutup-azure.webp',
+            'aset-tema/azure-floral/merak-azure.webp',
+            'aset-demo/tema-azure-floral.webp',
+            'aset-demo/sampul-azure-floral.webp',
+            'aset-demo/galeri/azure-floral/pria.webp',
+            'aset-demo/galeri/azure-floral/wanita.webp',
+            'aset-demo/galeri/azure-floral/galeri-01.webp',
+            'aset-demo/galeri/azure-floral/galeri-10.webp',
+        ];
+
+        foreach ($daftarFileWajib as $jalur) {
+            $this->assertFileExists(public_path($jalur), "Aset Azure Floral {$jalur} wajib ada.");
+        }
+
+        Tema::updateOrCreate(
+            ['slug' => 'azure-floral'],
+            [
+                'nama_tema' => 'Azure Floral',
+                'kategori' => 'floral',
+                'tier' => 'eksklusif',
+                'harga' => 129000,
+                'lokasi_view' => 'tema.azure-floral.index',
+                'gambar_pratinjau' => 'aset-demo/tema-azure-floral.webp',
+                'aktif' => true,
+            ]
+        );
+
+        $respon = $this->get('/demo/azure-floral?kanvas=1')
+            ->assertOk()
+            ->assertSee('aset-tema/azure-floral/hero-video.mp4', false)
+            ->assertSee('aset-tema/azure-floral/hero-video.webm', false)
+            ->assertSee('aset-tema/azure-floral/latar-hero-polos.webp', false)
+            ->assertSee('aset-tema/azure-floral/mahkota-azure.webp', false)
+            ->assertSee('aset-tema/azure-floral/bingkai-azure-sampul.webp', false)
+            ->assertSee('aset-tema/azure-floral/bingkai-azure-mempelai.webp', false)
+            ->assertSee('aset-tema/azure-floral/merak-azure.webp', false)
+            ->assertSee('aset-demo/galeri/azure-floral/pria.webp', false)
+            ->assertSee('aset-demo/galeri/azure-floral/wanita.webp', false)
+            ->assertSee('aset-demo/galeri/azure-floral/galeri-10.webp', false)
+            ->assertSee('Kevan', false)
+            ->assertSee('Elara', false)
+            ->assertSee('data-section-pembuka="azure"', false)
+            ->assertSee('data-layout-mempelai="azure"', false)
+            ->assertSee('data-layout-countdown="azure"', false)
+            ->assertSee('data-layout-acara="azure"', false)
+            ->assertSee('data-layout-cerita="azure"', false)
+            ->assertSee('data-layout-galeri="azure"', false)
+            ->assertSee('data-layout-penutup="azure"', false)
+            ->assertSee('data-alur-cerita', false)
+            ->assertDontSee('aset-tema/classic-floral/', false)
+            ->assertDontSee('aset-tema/enchanted-floral/', false)
+            ->assertDontSee('aset-tema/rose-floral/', false);
+
+        $html = $respon->getContent();
+        $urutan = [
+            strpos($html, 'data-section-pembuka="azure"'),
+            strpos($html, 'data-layout-mempelai="azure"'),
+            strpos($html, 'slideshowGaleri('),
+            strpos($html, 'data-layout-countdown="azure"'),
+            strpos($html, 'data-layout-acara="azure"'),
+            strpos($html, 'data-section-dress-code="azure"'),
+            strpos($html, 'data-cerita-azure-floral'),
+            strpos($html, 'data-layout-galeri="azure"'),
+            strpos($html, 'data-layout-amplop'),
+            strpos($html, 'id="buku-tamu"'),
+            strpos($html, 'data-section-doa-pengantin="azure"'),
+            strpos($html, 'data-section-turut-mengundang="azure"'),
+            strpos($html, 'data-layout-penutup="azure"'),
+        ];
+
+        for ($i = 0; $i < count($urutan); $i++) {
+            $this->assertNotFalse($urutan[$i], "Seksi ke-{$i} harus terender pada tema Azure Floral.");
+            if ($i > 0) {
+                $this->assertGreaterThan($urutan[$i - 1], $urutan[$i], "Urutan seksi ke-{$i} harus setelah seksi sebelumnya.");
+            }
+        }
+
+        $this->get('/demo/azure-floral?kanvas=1&tf=1')
+            ->assertOk()
+            ->assertDontSee('aset-demo/galeri/azure-floral/pria.webp', false)
+            ->assertDontSee('aset-demo/sampul-azure-floral.webp', false);
+
+        $this->get('/')
+            ->assertOk()
+            ->assertSee('Azure Floral', false)
+            ->assertSee('aset-tema/azure-floral/hero-poster.webp', false)
+            ->assertSee('aset-tema/azure-floral/sampul-mockup.webp', false);
+    }
 }

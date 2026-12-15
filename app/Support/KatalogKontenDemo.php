@@ -1510,6 +1510,111 @@ class KatalogKontenDemo
                 ],
             ],
 
+            'azure-floral' => [
+                'pria' => [
+                    'panggilan' => 'Kevan',
+                    'lengkap' => 'Kevan Ardiansyah Pratama, S.Ars.',
+                    'ayah' => 'Bpk. Hendrawan Pratama',
+                    'ibu' => 'Ibu Larasati Wulandari',
+                ],
+                'wanita' => [
+                    'panggilan' => 'Elara',
+                    'lengkap' => 'Elara Putri Maharani, M.Sn.',
+                    'ayah' => 'Bpk. Prasetyo Wibowo',
+                    'ibu' => 'Ibu Sekar Ningrum',
+                ],
+                'foto_pria' => 'aset-demo/galeri/azure-floral/pria.webp',
+                'foto_wanita' => 'aset-demo/galeri/azure-floral/wanita.webp',
+                'foto_sampul' => 'aset-demo/sampul-azure-floral.webp',
+                'foto_pembuka' => 'aset-demo/galeri/azure-floral/galeri-08.webp',
+                'foto_penutup' => 'aset-demo/galeri/azure-floral/galeri-03.webp',
+                'musik_latar' => 'musik/a-thousand-years.mp3',
+                'hari_lagi' => 41,
+                'sosial_media' => [
+                    'instagram_pria' => 'kevan.pratama',
+                    'instagram_wanita' => 'elara.maharani',
+                ],
+                'dress_code' => [
+                    'catatan' => 'Azure Castle Garden — Twilight Violet, Periwinkle Lavender, Sakura Blush, Silver Mist, atau Gading Mutiara.',
+                    'warna' => ['#352F5C', '#7D70AD', '#E8B8CF', '#F8F6FB'],
+                ],
+                'turut_mengundang' => [
+                    'pihak_wanita' => "Keluarga Besar Bpk. Prasetyo Wibowo\nKeluarga Besar Ibu Sekar Ningrum",
+                    'pihak_pria' => "Keluarga Besar Bpk. Hendrawan Pratama\nKeluarga Besar Ibu Larasati Wulandari",
+                ],
+                'kutipan_ayat' => 'Dan di antara tanda-tanda kebesaran-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang. (QS. Ar-Rum: 21)',
+                'cerita_cinta' => [
+                    [
+                        'judul' => 'Di Bawah Kelopak Sakura',
+                        'tanggal' => 'April 2023',
+                        'cerita' => 'Berawal dari kolaborasi desain galeri seni yang mempertemukan dua sudut pandang hingga tumbuh menjadi rasa percaya.',
+                        'foto' => 'aset-demo/galeri/azure-floral/galeri-01.webp',
+                    ],
+                    [
+                        'judul' => 'Janji di Teras Kastil',
+                        'tanggal' => 'Maret 2026',
+                        'cerita' => 'Dikelilingi bunga hydrangea biru dan sakura lembut, kedua keluarga besar mengikat doa restu menuju ikatan suci.',
+                        'foto' => 'aset-demo/galeri/azure-floral/galeri-06.webp',
+                    ],
+                    [
+                        'judul' => 'Langkah Menuju Selamanya',
+                        'tanggal' => 'Januari 2027',
+                        'cerita' => 'Dengan cinta yang tenang seluas langit biru, kami siap melangkah bersama membangun rumah tangga penuh rahmat.',
+                        'foto' => 'aset-demo/galeri/azure-floral/galeri-07.webp',
+                    ],
+                ],
+                'live_streaming' => [
+                    'aktif' => true,
+                    'platform' => 'YouTube Live Azure Castle',
+                    'link' => 'https://youtube.com',
+                ],
+                'alamat_kado_fisik' => 'Jl. Setiabudi Regency Kav. 14, Parongpong, Bandung Barat 40559',
+                'acara' => [
+                    [
+                        'nama_acara' => 'Akad Nikah',
+                        'waktu_mulai' => '08:30:00',
+                        'waktu_selesai' => '10:30:00',
+                        'zona_waktu' => 'WIB',
+                        'nama_tempat' => 'Azure Castle Glass Chapel',
+                        'alamat_lengkap' => 'Jl. Kolonel Masturi KM 7, Lembang, Bandung Barat, Jawa Barat',
+                        'link_maps' => 'https://maps.google.com/?q=Lembang+Bandung+Barat',
+                    ],
+                    [
+                        'nama_acara' => 'Resepsi Taman Kastil',
+                        'waktu_mulai' => '11:30:00',
+                        'waktu_selesai' => '14:30:00',
+                        'zona_waktu' => 'WIB',
+                        'nama_tempat' => 'Grand Sapphire Conservatory Hall',
+                        'alamat_lengkap' => 'Jl. Kolonel Masturi KM 7, Lembang, Bandung Barat, Jawa Barat',
+                        'link_maps' => 'https://maps.google.com/?q=Lembang+Bandung+Barat',
+                    ],
+                ],
+                'galeri' => [
+                    ['lokasi_foto' => 'aset-demo/galeri/azure-floral/galeri-01.webp', 'keterangan' => 'Langkah Bersama di Teras Kastil'],
+                    ['lokasi_foto' => 'aset-demo/galeri/azure-floral/galeri-02.webp', 'keterangan' => 'Pelukan Hangat di Tangga Marmer'],
+                    ['lokasi_foto' => 'aset-demo/galeri/azure-floral/galeri-03.webp', 'keterangan' => 'Momen Syahdu di Bawah Sakura'],
+                    ['lokasi_foto' => 'aset-demo/galeri/azure-floral/galeri-04.webp', 'keterangan' => 'Pesona Mempelai Wanita & Hydrangea Biru'],
+                    ['lokasi_foto' => 'aset-demo/galeri/azure-floral/galeri-05.webp', 'keterangan' => 'Kevan di Gerbang Sakura & Hydrangea'],
+                    ['lokasi_foto' => 'aset-demo/galeri/azure-floral/galeri-06.webp', 'keterangan' => 'Tatapan Kasih Kevan & Elara'],
+                    ['lokasi_foto' => 'aset-demo/galeri/azure-floral/galeri-07.webp', 'keterangan' => 'Cincin Janji di Atas Pita Periwinkle'],
+                    ['lokasi_foto' => 'aset-demo/galeri/azure-floral/galeri-08.webp', 'keterangan' => 'Pesona Kastil & Taman Hydrangea'],
+                    ['lokasi_foto' => 'aset-demo/galeri/azure-floral/galeri-09.webp', 'keterangan' => 'Detail Buket Biru & Gaun Renda'],
+                    ['lokasi_foto' => 'aset-demo/galeri/azure-floral/galeri-10.webp', 'keterangan' => 'Simbol Ikatan & Segel Lilin Gading'],
+                ],
+                'amplop' => [
+                    ['nama_bank' => 'BCA', 'nomor_rekening' => '8120493821', 'atas_nama' => 'Kevan Ardiansyah Pratama'],
+                    ['nama_bank' => 'Mandiri', 'nomor_rekening' => '1320091847502', 'atas_nama' => 'Elara Putri Maharani'],
+                ],
+                'ucapan' => [
+                    ['nama_tamu' => 'Aurel & Farhan', 'status_kehadiran' => 'hadir', 'jumlah_tamu' => 2, 'ucapan_doa' => 'MasyaAllah mewah dan adem banget tema kastil birunya! Selamat berbahagia Kevan & Elara!'],
+                    ['nama_tamu' => 'Celine Kusuma', 'status_kehadiran' => 'hadir', 'jumlah_tamu' => 2, 'ucapan_doa' => 'Semoga cinta kalian selalu tenteram, hangat, dan penuh keberkahan sepanjang masa.'],
+                    ['nama_tamu' => 'Raka Wijaya', 'status_kehadiran' => 'hadir', 'jumlah_tamu' => 1, 'ucapan_doa' => 'Selamat menempuh hidup baru bro Kevan & Elara! Sampai jumpa di Lembang!'],
+                    ['nama_tamu' => 'Ibu Ratna & Keluarga', 'status_kehadiran' => 'hadir', 'jumlah_tamu' => 3, 'ucapan_doa' => 'Barakallahu lakuma, semoga menjadi keluarga sakinah, mawaddah, warahmah.'],
+                    ['nama_tamu' => 'Nadia & Galih', 'status_kehadiran' => 'ragu', 'jumlah_tamu' => 2, 'ucapan_doa' => 'Doa terbaik untuk Kevan & Elara, semoga dilancarkan hingga hari H dan langgeng selalu.'],
+                    ['nama_tamu' => 'Bima Santoso', 'status_kehadiran' => 'hadir', 'jumlah_tamu' => 2, 'ucapan_doa' => 'Happy wedding Kevan & Elara! Bahagia terus sampai menua bersama!'],
+                ],
+            ],
+
             'islami-syari' => [
                 'pria' => [
                     'panggilan' => 'Zayd',

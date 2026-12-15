@@ -395,6 +395,7 @@ class Undangan extends Model
         'royal-ivory' => 'royal_playfair',
         'enchanted-floral' => 'pinyon_cormorant',
         'rose-floral' => 'kaligrafi_vibes',
+        'azure-floral' => 'pinyon_cormorant',
         'jawa-kedaton' => 'java_heritage',
         'jawa-emerald' => 'java_heritage',
         'jawa-maroon' => 'java_heritage',
@@ -1063,6 +1064,12 @@ class Undangan extends Model
                 'pengantar_amplop' => 'Doa restu Bapak/Ibu/Saudara/i merupakan karunia terindah bagi kami. Namun apabila bermaksud memberikan tanda kasih, dapat disampaikan melalui:',
                 'ucapan_penutup' => 'Atas kehadiran serta doa restu Bapak/Ibu/Saudara/i, kami mengucapkan terima kasih yang tulus dari lubuk hati terdalam.',
             ],
+            'azure-floral' => [
+                'sampul_judul' => 'The Wedding Of',
+                'pengantar_hitung_mundur' => 'Dengan penuh sukacita, kami mengundang Bapak/Ibu/Saudara/i untuk berbagi kebahagiaan di hari pernikahan kami:',
+                'pengantar_amplop' => 'Doa restu Bapak/Ibu/Saudara/i merupakan anugerah terindah bagi kami. Namun apabila bermaksud menyampaikan tanda kasih, dapat melalui:',
+                'ucapan_penutup' => 'Atas kehadiran serta doa restu Bapak/Ibu/Saudara/i, kami menghaturkan terima kasih yang tulus dan mendalam.',
+            ],
             default => [
                 'pengantar_hitung_mundur' => 'Dengan penuh suka cita, kami mengundang Bapak/Ibu/Saudara/i untuk menghadiri momen bahagia kami:',
             ],
@@ -1113,7 +1120,7 @@ class Undangan extends Model
         };
 
         $cerita = match ($slugTema) {
-            'rose-floral', 'jawa-kedaton', 'jawa-emerald', 'jawa-maroon', 'jawa-pusaka', 'jawa-nila', 'islami-syari' => ['rasio' => round(4 / 3, 4), 'label' => '4:3 Cerita', 'bentuk' => 'rect'],
+            'rose-floral', 'azure-floral', 'jawa-kedaton', 'jawa-emerald', 'jawa-maroon', 'jawa-pusaka', 'jawa-nila', 'islami-syari' => ['rasio' => round(4 / 3, 4), 'label' => '4:3 Cerita', 'bentuk' => 'rect'],
             default => ['rasio' => 1.6, 'label' => '16:10 Cerita', 'bentuk' => 'rect'],
         };
 
@@ -1125,7 +1132,7 @@ class Undangan extends Model
             'melayu-serumpun' => ['rasio' => 0.75, 'label' => '3:4 Lengkung Balai', 'bentuk' => 'arch'],
             'editorial-monokrom' => ['rasio' => 0.8, 'label' => '4:5 Editorial', 'bentuk' => 'rect'],
             'luxury-noir', 'royal-ivory' => ['rasio' => 0.75, 'label' => '3:4 Penutup', 'bentuk' => 'rect'],
-            'classic-floral', 'enchanted-floral', 'rose-floral' => ['rasio' => round(780 / 960, 4), 'label' => '4:5 Lengkung', 'bentuk' => 'arch'],
+            'classic-floral', 'enchanted-floral', 'rose-floral', 'azure-floral' => ['rasio' => round(780 / 960, 4), 'label' => '4:5 Lengkung', 'bentuk' => 'arch'],
             default => ['rasio' => 0.8, 'label' => '4:5 Lengkung', 'bentuk' => 'arch'],
         };
 
