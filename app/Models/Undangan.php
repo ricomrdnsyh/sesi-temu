@@ -397,6 +397,7 @@ class Undangan extends Model
         'rose-floral' => 'kaligrafi_vibes',
         'azure-floral' => 'pinyon_cormorant',
         'sapphire-floral' => 'royal_playfair',
+        'vintage-floral' => 'allura_baskerville',
         'jawa-kedaton' => 'java_heritage',
         'jawa-emerald' => 'java_heritage',
         'jawa-maroon' => 'java_heritage',

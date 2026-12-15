@@ -1720,6 +1720,111 @@ class KatalogKontenDemo
                 ],
             ],
 
+            'vintage-floral' => [
+                'pria' => [
+                    'panggilan' => 'Julian',
+                    'lengkap' => 'Julian Pradipta Mahendra, S.Ars.',
+                    'ayah' => 'Bpk. Hendra Mahendra',
+                    'ibu' => 'Ibu Ratna Puspitasari',
+                ],
+                'wanita' => [
+                    'panggilan' => 'Amara',
+                    'lengkap' => 'Amara Kinanti Larasati, M.Ds.',
+                    'ayah' => 'Bpk. Kusuma Adi Wibowo',
+                    'ibu' => 'Ibu Sekar Melati',
+                ],
+                'foto_pria' => 'aset-demo/galeri/vintage-floral/pria.webp',
+                'foto_wanita' => 'aset-demo/galeri/vintage-floral/wanita.webp',
+                'foto_sampul' => 'aset-demo/sampul-vintage-floral.webp',
+                'foto_pembuka' => 'aset-demo/galeri/vintage-floral/galeri-01.webp',
+                'foto_penutup' => 'aset-demo/galeri/vintage-floral/galeri-04.webp',
+                'musik_latar' => 'musik/until-i-found-you.mp3',
+                'hari_lagi' => 68,
+                'sosial_media' => [
+                    'instagram_pria' => 'julian.mahendra',
+                    'instagram_wanita' => 'amara.larasati',
+                ],
+                'dress_code' => [
+                    'catatan' => 'Vintage Conservatory Garden — Warm Sepia, Dusty Mauve, Terracotta Apricot, Antique Cream, atau Olive Sage.',
+                    'warna' => ['#5B4031', '#B49894', '#D2824E', '#768664', '#FAF6F0'],
+                ],
+                'turut_mengundang' => [
+                    'pihak_wanita' => "Keluarga Besar Bpk. Kusuma Adi Wibowo\nKeluarga Besar Ibu Sekar Melati",
+                    'pihak_pria' => "Keluarga Besar Bpk. Hendra Mahendra\nKeluarga Besar Ibu Ratna Puspitasari",
+                ],
+                'kutipan_ayat' => 'Dan di antara tanda-tanda kebesaran-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang. (QS. Ar-Rum: 21)',
+                'cerita_cinta' => [
+                    [
+                        'judul' => 'Bersemi di Rumah Kaca Tua',
+                        'tanggal' => 'Agustus 2023',
+                        'cerita' => 'Di antara sketsa botani dan cahaya sore yang menembus kaca konservatori, perbincangan singkat kami menjadi awal perjalanan panjang.',
+                        'foto' => 'aset-demo/galeri/vintage-floral/galeri-01.webp',
+                    ],
+                    [
+                        'judul' => 'Janji di Bawah Rimbun Zaitun',
+                        'tanggal' => 'Mei 2026',
+                        'cerita' => 'Disaksikan kehangatan dua keluarga besar dan semerbak peoni serta poppy aprikot, kami mengikat janji untuk saling menjaga.',
+                        'foto' => 'aset-demo/galeri/vintage-floral/galeri-05.webp',
+                    ],
+                    [
+                        'judul' => 'Babak Baru Selamanya',
+                        'tanggal' => 'Februari 2027',
+                        'cerita' => 'Dengan syukur dan doa tulus, kami mengundang sahabat serta kerabat menjadi saksi langkah suci menuju rumah tangga abadi.',
+                        'foto' => 'aset-demo/galeri/vintage-floral/galeri-04.webp',
+                    ],
+                ],
+                'live_streaming' => [
+                    'aktif' => true,
+                    'platform' => 'YouTube Live Vintage Glasshouse',
+                    'link' => 'https://youtube.com',
+                ],
+                'alamat_kado_fisik' => 'Jl. Ciumbuleuit No. 88, Hegarmanah, Cidadap, Bandung 40141',
+                'acara' => [
+                    [
+                        'nama_acara' => 'Akad Nikah',
+                        'waktu_mulai' => '08:00:00',
+                        'waktu_selesai' => '10:00:00',
+                        'zona_waktu' => 'WIB',
+                        'nama_tempat' => 'The Orangery Heritage Conservatory',
+                        'alamat_lengkap' => 'Jl. Ciumbuleuit No. 88, Hegarmanah, Cidadap, Bandung',
+                        'link_maps' => 'https://maps.google.com/?q=Ciumbuleuit+Bandung',
+                    ],
+                    [
+                        'nama_acara' => 'Resepsi Taman Konservatori',
+                        'waktu_mulai' => '11:30:00',
+                        'waktu_selesai' => '14:30:00',
+                        'zona_waktu' => 'WIB',
+                        'nama_tempat' => 'Grand Sepia Glasshouse Pavilion',
+                        'alamat_lengkap' => 'Jl. Ciumbuleuit No. 88, Hegarmanah, Cidadap, Bandung',
+                        'link_maps' => 'https://maps.google.com/?q=Ciumbuleuit+Bandung',
+                    ],
+                ],
+                'galeri' => [
+                    ['lokasi_foto' => 'aset-demo/galeri/vintage-floral/galeri-01.webp', 'keterangan' => 'Langkah Bahagia di Taman Konservatori'],
+                    ['lokasi_foto' => 'aset-demo/galeri/vintage-floral/galeri-02.webp', 'keterangan' => 'Cahaya Senja & Buket Peoni Vintage'],
+                    ['lokasi_foto' => 'aset-demo/galeri/vintage-floral/galeri-03.webp', 'keterangan' => 'Selendang Renda di Bawah Langit Teduh'],
+                    ['lokasi_foto' => 'aset-demo/galeri/vintage-floral/galeri-04.webp', 'keterangan' => 'Senja Hangat di Tepi Taman'],
+                    ['lokasi_foto' => 'aset-demo/galeri/vintage-floral/galeri-05.webp', 'keterangan' => 'Sematkan Cincin Janji Suci'],
+                    ['lokasi_foto' => 'aset-demo/galeri/vintage-floral/galeri-06.webp', 'keterangan' => 'Pelukan Hangat & Buket Bunga Taman'],
+                    ['lokasi_foto' => 'aset-demo/galeri/vintage-floral/galeri-07.webp', 'keterangan' => 'Detail Renda Kancing Mutiara Klasik'],
+                    ['lokasi_foto' => 'aset-demo/galeri/vintage-floral/galeri-08.webp', 'keterangan' => 'Langkah Pertama Menuju Pelaminan'],
+                    ['lokasi_foto' => 'aset-demo/galeri/vintage-floral/galeri-09.webp', 'keterangan' => 'Cincin Emas di Atas Lembaran Klasik'],
+                    ['lokasi_foto' => 'aset-demo/galeri/vintage-floral/galeri-10.webp', 'keterangan' => 'Jamuan Elegan & Menu Resepsi'],
+                ],
+                'amplop' => [
+                    ['nama_bank' => 'BCA', 'nomor_rekening' => '7740193825', 'atas_nama' => 'Julian Pradipta Mahendra'],
+                    ['nama_bank' => 'Mandiri', 'nomor_rekening' => '1310028475912', 'atas_nama' => 'Amara Kinanti Larasati'],
+                ],
+                'ucapan' => [
+                    ['nama_tamu' => 'Nadine & Bagas', 'status_kehadiran' => 'hadir', 'jumlah_tamu' => 2, 'ucapan_doa' => 'Nuansa rumah kaca sepia dan bunga aprikotnya estetik sekali! Selamat menempuh hidup baru Julian & Amara!'],
+                    ['nama_tamu' => 'Alya Prameswari', 'status_kehadiran' => 'hadir', 'jumlah_tamu' => 2, 'ucapan_doa' => 'Semoga rumah tangga kalian selalu hangat, tenteram, dan dipenuhi keberkahan sepanjang masa.'],
+                    ['nama_tamu' => 'Dimas Setiawan', 'status_kehadiran' => 'hadir', 'jumlah_tamu' => 1, 'ucapan_doa' => 'Selamat bro Julian & Amara! Lancar sampai hari H, siap hadir di Bandung!'],
+                    ['nama_tamu' => 'Keluarga Bpk. Wibisono', 'status_kehadiran' => 'hadir', 'jumlah_tamu' => 3, 'ucapan_doa' => 'Barakallahu lakuma wa baraka alaikuma. Semoga menjadi keluarga sakinah, mawaddah, warahmah.'],
+                    ['nama_tamu' => 'Tania & Kevin', 'status_kehadiran' => 'ragu', 'jumlah_tamu' => 2, 'ucapan_doa' => 'Doa terbaik selalu menyertai langkah baru kalian berdua!'],
+                    ['nama_tamu' => 'Raka Pratama', 'status_kehadiran' => 'hadir', 'jumlah_tamu' => 2, 'ucapan_doa' => 'Happy wedding Julian & Amara! Langgeng dan bahagia selalu!'],
+                ],
+            ],
+
             'islami-syari' => [
                 'pria' => [
                     'panggilan' => 'Zayd',

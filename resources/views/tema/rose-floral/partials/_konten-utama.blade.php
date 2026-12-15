@@ -372,7 +372,7 @@
                 </h2>
             </div>
 
-            <div class="space-y-6">
+            <div class="space-y-7">
                 @foreach ($undangan->daftarAcara as $acara)
                     @php
                         $nomorAcara = str_pad((string) $loop->iteration, 2, '0', STR_PAD_LEFT);
@@ -388,95 +388,139 @@
                     @endphp
 
                     <article data-gsap="{{ $loop->odd ? 'kiri' : 'kanan' }}"
-                        class="relative rounded-[2rem] border shadow-[0_26px_54px_-20px_rgba(52,18,32,0.38)] overflow-hidden kartu-3d bg-gradient-to-b from-[#542437] via-[#461D2E] to-[#351422] text-[#FBF3F5] border-[#DFCCA4]/65">
+                        class="relative rounded-[1.85rem] border border-[#D8B982]/85 bg-gradient-to-b from-[#FFFDFD] via-[#FCF3F6] to-[#F5E4EB] text-[#3D1A28] shadow-[0_26px_54px_-20px_rgba(61,26,40,0.36)] overflow-hidden kartu-3d">
+                        {{-- Tekstur Kertas Damask Blush Halus di Badan Kartu --}}
+                        <div aria-hidden="true" class="pointer-events-none absolute inset-0 opacity-55 rose-kertas-blush"></div>
                         <div aria-hidden="true"
-                            class="pointer-events-none absolute inset-2.5 rounded-[1.5rem] border border-[#DFCCA4]/34">
+                            class="pointer-events-none absolute inset-2 z-20 rounded-[1.42rem] border border-[#D8B982]/42">
                         </div>
 
-                        <div aria-hidden="true" class="pointer-events-none absolute inset-0"
-                            style="background: radial-gradient(ellipse 76% 48% at 50% 18%, rgba(244,230,200,0.16) 0%, transparent 66%), radial-gradient(ellipse 68% 42% at 50% 92%, rgba(240,182,200,0.12) 0%, transparent 68%);">
-                        </div>
-                        <div aria-hidden="true" class="pointer-events-none absolute inset-0 opacity-45 rose-pola-gelap"></div>
-                        <img src="{{ $asetRose['sudut'] }}" alt="" aria-hidden="true" loading="lazy"
-                            decoding="async" class="pointer-events-none absolute top-1 left-1 w-16 opacity-34">
-                        <img src="{{ $asetRose['sudut'] }}" alt="" aria-hidden="true" loading="lazy"
-                            decoding="async" class="pointer-events-none absolute top-1 right-1 w-16 -scale-x-100 opacity-34">
-                        <img src="{{ $asetRose['sudut'] }}" alt="" aria-hidden="true" loading="lazy"
-                            decoding="async" class="pointer-events-none absolute -bottom-2 -left-2 w-18 -scale-y-100 opacity-28">
-                        <img src="{{ $asetRose['sudut'] }}" alt="" aria-hidden="true" loading="lazy"
-                            decoding="async" class="pointer-events-none absolute -bottom-2 -right-2 w-18 -scale-x-100 -scale-y-100 opacity-28">
+                        {{-- Panggung Atas Taman Kastil Mawar dengan Vignette Velvet Rosewood --}}
+                        <div class="relative overflow-hidden px-6 sm:px-7 pt-7 pb-13 text-center text-[#FBF3F5]">
+                            <img src="{{ $asetRose['latarHeroPolos'] }}" alt="" aria-hidden="true" loading="lazy"
+                                decoding="async"
+                                class="pointer-events-none absolute inset-0 w-full h-full object-cover object-center scale-105 opacity-42">
+                            <div aria-hidden="true" class="pointer-events-none absolute inset-0"
+                                style="background: linear-gradient(180deg, rgba(66,26,42,0.82) 0%, rgba(77,31,49,0.74) 48%, rgba(46,16,28,0.94) 100%);">
+                            </div>
+                            <div aria-hidden="true" class="pointer-events-none absolute inset-0"
+                                style="background: radial-gradient(ellipse 74% 58% at 50% 34%, rgba(244,230,200,0.2) 0%, transparent 68%);">
+                            </div>
 
-                        <div class="relative z-10 px-6 sm:px-7 py-8 text-center space-y-5">
-                            <div class="space-y-1.5">
+                            {{-- Bunga Sudut Tajam & Mewah --}}
+                            <img src="{{ $asetRose['sudut'] }}" alt="" aria-hidden="true" loading="lazy"
+                                decoding="async" class="pointer-events-none absolute -top-1 -left-1 w-20 opacity-75 drop-shadow-sm">
+                            <img src="{{ $asetRose['sudut'] }}" alt="" aria-hidden="true" loading="lazy"
+                                decoding="async" class="pointer-events-none absolute -top-1 -right-1 w-20 -scale-x-100 opacity-75 drop-shadow-sm">
+
+                            <div class="relative z-10 space-y-2">
                                 <img src="{{ $asetRose['mahkota'] }}" alt="" aria-hidden="true" loading="lazy"
-                                    decoding="async" class="w-32 mx-auto opacity-95 drop-shadow-xs">
+                                    decoding="async" class="w-28 mx-auto opacity-95 drop-shadow-[0_4px_12px_rgba(24,7,14,0.5)]">
 
-                                <div class="flex items-center justify-center gap-2 pt-0.5">
-                                    <span aria-hidden="true" class="h-px w-6 bg-[#DFCCA4]/65"></span>
-                                    <span class="text-[9.5px] font-bold uppercase tracking-[0.3em] text-[#F0B6C8]">
+                                <div class="inline-flex items-center gap-2 rounded-full bg-white/[0.1] backdrop-blur-xs border border-[#DFCCA4]/48 px-3.5 py-0.5">
+                                    <span aria-hidden="true" class="h-1 w-1 rotate-45 bg-[#DFCCA4]"></span>
+                                    <span class="text-[9px] font-bold uppercase tracking-[0.28em] text-[#F6E6CA]">
                                         Acara {{ $nomorAcara }}
                                     </span>
-                                    <span aria-hidden="true" class="h-px w-6 bg-[#DFCCA4]/65"></span>
+                                    <span aria-hidden="true" class="h-1 w-1 rotate-45 bg-[#DFCCA4]"></span>
                                 </div>
 
-                                <h3 class="font-kaligrafi text-[2.75rem] sm:text-[3.05rem] leading-[1.06] text-white drop-shadow-xs">
+                                <h3 class="font-kaligrafi text-[2.55rem] sm:text-[2.85rem] leading-[1.08] text-white drop-shadow-[0_4px_14px_rgba(28,8,16,0.45)] pt-0.5">
                                     {{ $acara->nama_acara }}
                                 </h3>
                             </div>
 
+                            {{-- Aksen Garis Emas Halus di Dasar Panggung --}}
+                            <div aria-hidden="true"
+                                class="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] bg-gradient-to-r from-transparent via-[#DFCCA4]/80 to-transparent">
+                            </div>
+                        </div>
+
+                        {{-- Plakat Jadwal Melayang Dua Ruang Berbingkai Champagne Gold --}}
+                        <div class="relative z-20 -mt-8 px-4 sm:px-5">
                             <div data-gsap="mekar"
-                                class="grid grid-cols-[1fr_auto_1fr] items-center gap-2.5 border-y py-3.5 px-1 border-[#DFCCA4]/42 bg-white/[0.04]">
-                                <div class="text-center leading-tight space-y-0.5">
-                                    <p class="text-[9px] font-bold uppercase tracking-[0.22em] text-[#F0B6C8]">
-                                        {{ $hariAcara }}
-                                    </p>
-                                    <p class="rose-serif text-[1.05rem] font-bold text-white">
-                                        {{ $bulanAcara }}
-                                    </p>
-                                    <p class="text-[10px] font-semibold tracking-[0.2em] text-[#DFCCA4]/88">
-                                        {{ $tahunAcara }}
-                                    </p>
+                                class="relative grid grid-cols-[1.12fr_auto_0.95fr] items-center gap-2.5 rounded-2xl border border-[#D8B982]/85 bg-gradient-to-b from-[#FFFFFF] to-[#FDF5F8] px-3.5 py-3 shadow-[0_16px_32px_-12px_rgba(61,26,40,0.3)]">
+                                <span aria-hidden="true"
+                                    class="pointer-events-none absolute inset-x-6 top-0 h-[1.5px] bg-gradient-to-r from-transparent via-[#E5C896] to-transparent"></span>
+
+                                {{-- Ruang Tanggal --}}
+                                <div class="flex items-center gap-2.5 text-left">
+                                    <div
+                                        class="flex h-12 w-12 shrink-0 flex-col items-center justify-center rounded-xl bg-gradient-to-br from-[#622940] via-[#491E30] to-[#32111E] border border-[#DFCCA4]/70 text-[#F6E8CC] shadow-sm">
+                                        <span class="rose-serif text-[1.7rem] font-bold leading-none"
+                                            style="font-variant-numeric: lining-nums tabular-nums;">
+                                            {{ $angkaTanggal }}
+                                        </span>
+                                    </div>
+                                    <div class="min-w-0 leading-tight space-y-0.5">
+                                        <p class="text-[8.5px] font-bold uppercase tracking-[0.2em] text-[#B84A6D]">
+                                            {{ $hariAcara }}
+                                        </p>
+                                        <p class="rose-serif text-[1.06rem] font-bold text-[#3D1A28] leading-tight">
+                                            {{ $bulanAcara }}
+                                        </p>
+                                        <p class="text-[9.5px] font-semibold tracking-[0.16em] text-[#855D6D]">
+                                            {{ $tahunAcara }}
+                                        </p>
+                                    </div>
                                 </div>
 
-                                <div class="px-3.5 py-0.5 border-x border-[#DFCCA4]/48">
-                                    <span
-                                        class="block rose-serif text-[3rem] sm:text-[3.2rem] font-bold leading-none tabular-nums text-[#F4E6C8]">
-                                        {{ $angkaTanggal }}
-                                    </span>
+                                {{-- Pemisah Vertikal Champagne --}}
+                                <div aria-hidden="true" class="flex flex-col items-center gap-1 py-1">
+                                    <span class="h-4 w-px bg-gradient-to-b from-transparent to-[#D8B982]/85"></span>
+                                    <span class="h-1.5 w-1.5 rotate-45 bg-[#D8B982]"></span>
+                                    <span class="h-4 w-px bg-gradient-to-t from-transparent to-[#D8B982]/85"></span>
                                 </div>
 
+                                {{-- Ruang Waktu --}}
                                 <div class="text-center leading-tight space-y-0.5">
-                                    <p class="text-[9px] font-bold uppercase tracking-[0.22em] text-[#F0B6C8]">
-                                        Pukul
+                                    <p class="inline-flex items-center justify-center gap-1 text-[8.5px] font-bold uppercase tracking-[0.2em] text-[#B84A6D]">
+                                        <svg class="w-3 h-3 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                            stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                            <circle cx="12" cy="12" r="9" />
+                                            <polyline points="12 7 12 12 15 14" />
+                                        </svg>
+                                        <span>Pukul</span>
                                     </p>
-                                    <p class="text-[11.5px] sm:text-xs font-bold tabular-nums whitespace-nowrap text-white">
+                                    <p class="text-[11px] sm:text-[11.5px] font-bold tabular-nums whitespace-nowrap text-[#3D1A28]">
                                         {{ $rentangJam }}
                                     </p>
-                                    <p class="text-[9.5px] font-semibold uppercase tracking-[0.22em] text-[#DFCCA4]/88">
+                                    <p class="text-[9px] font-semibold uppercase tracking-[0.2em] text-[#855D6D]">
                                         {{ $zonaWaktu }}
                                     </p>
                                 </div>
                             </div>
+                        </div>
 
-                            <div class="space-y-1.5 pt-0.5">
-                                <div class="flex justify-center text-[#F0B6C8]">
-                                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                                        <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7Zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5Z" />
-                                    </svg>
+                        {{-- Badan Lokasi Letterpress Blush-Silk + Mekar Mawar Dasar --}}
+                        <div class="relative z-10 px-6 sm:px-7 pt-6 pb-8 text-center space-y-4 overflow-hidden">
+                            <img src="{{ $asetRose['bungaPenutup'] }}" alt="" aria-hidden="true" loading="lazy"
+                                decoding="async"
+                                class="pointer-events-none absolute -bottom-5 left-1/2 -translate-x-1/2 w-[112%] max-w-none opacity-22"
+                                style="-webkit-mask-image: linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.8) 55%, rgba(0,0,0,1) 100%); mask-image: linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.8) 55%, rgba(0,0,0,1) 100%);">
+
+                            <div class="relative z-10 space-y-1.5">
+                                <div class="flex justify-center">
+                                    <span
+                                        class="inline-flex h-8 w-8 items-center justify-center rounded-full bg-white/90 border border-[#D8B982]/70 text-[#B84A6D] shadow-xs">
+                                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                            <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7Zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5Z" />
+                                        </svg>
+                                    </span>
                                 </div>
-                                <p class="rose-serif text-[1.35rem] font-bold leading-snug text-white">
+                                <p class="rose-serif text-[1.35rem] font-bold leading-snug text-[#3D1A28] pt-0.5">
                                     {{ $acara->nama_tempat }}
                                 </p>
-                                <p class="text-xs leading-relaxed max-w-[274px] mx-auto text-[#F5E4EB]/88">
+                                <p class="text-xs leading-relaxed max-w-[270px] mx-auto text-[#5F3C4A]">
                                     {{ $acara->alamat_lengkap }}
                                 </p>
                             </div>
 
                             @if ($acara->link_maps)
-                                <div class="pt-1">
+                                <div class="relative z-10 pt-1">
                                     <a href="{{ $acara->link_maps }}" target="_blank" rel="noopener"
-                                        class="rose-tombol-pearl rose-tombol-kilau relative overflow-hidden inline-flex items-center justify-center gap-2 rounded-full px-7 py-2.5 text-[11px] font-bold uppercase tracking-[0.16em] transition active:scale-95">
-                                        <svg class="w-3.5 h-3.5 shrink-0 text-[#B84A6D]"
+                                        class="rose-tombol-velvet rose-tombol-kilau relative overflow-hidden inline-flex items-center justify-center gap-2 rounded-full px-7 py-2.5 text-[11px] font-bold uppercase tracking-[0.16em] transition active:scale-95">
+                                        <svg class="w-3.5 h-3.5 shrink-0 text-[#DFCCA4]"
                                             viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"
                                             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                             <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />

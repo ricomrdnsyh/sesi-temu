@@ -100,6 +100,16 @@ class DatabaseSeeder extends Seeder
                     'aktif' => true,
                 ],
                 [
+                    'nama_tema' => 'Vintage Floral',
+                    'slug' => 'vintage-floral',
+                    'kategori' => 'floral',
+                    'tier' => 'eksklusif',
+                    'harga' => 129000,
+                    'lokasi_view' => 'tema.vintage-floral.index',
+                    'gambar_pratinjau' => 'aset-demo/tema-vintage-floral.webp',
+                    'aktif' => true,
+                ],
+                [
                     'nama_tema' => 'Jawa Kedaton',
                     'slug' => 'jawa-kedaton',
                     'kategori' => 'adat',

@@ -355,104 +355,134 @@
                     @endphp
 
                     <article data-gsap="{{ $loop->odd ? 'kiri' : 'kanan' }}"
-                        class="relative rounded-[2rem] border shadow-[0_26px_54px_-20px_rgba(35,30,62,0.42)] overflow-hidden kartu-3d bg-gradient-to-b from-[#4C437E] via-[#383262] to-[#282247] text-[#F8F6FB] border-[#D8D1EC]/65">
-                        <div aria-hidden="true"
-                            class="pointer-events-none absolute inset-2.5 rounded-[1.5rem] border border-[#D8D1EC]/34">
-                        </div>
-
-                        <div aria-hidden="true" class="pointer-events-none absolute inset-0"
-                            style="background: radial-gradient(ellipse 76% 48% at 50% 18%, rgba(214,207,232,0.16) 0%, transparent 66%), radial-gradient(ellipse 68% 42% at 50% 92%, rgba(230,184,206,0.12) 0%, transparent 68%);">
-                        </div>
+                        class="relative rounded-[2rem] p-3 sm:p-3.5 border border-[#D8D1EC]/75 bg-gradient-to-b from-[#4E4484] via-[#3A3268] to-[#272148] shadow-[0_26px_54px_-20px_rgba(35,30,62,0.44)] overflow-hidden kartu-3d">
+                        {{-- Latar Kastil Twilight Halus pada Bingkai Luar Velvet --}}
+                        <img src="{{ $asetAzure['latarHeroPolos'] }}" alt="" aria-hidden="true" loading="lazy"
+                            decoding="async"
+                            class="pointer-events-none absolute inset-0 w-full h-full object-cover object-center opacity-24">
                         <div aria-hidden="true" class="pointer-events-none absolute inset-0 opacity-45 azure-pola-gelap"></div>
-                        <img src="{{ $asetAzure['sudut'] }}" alt="" aria-hidden="true" loading="lazy"
-                            decoding="async" class="pointer-events-none absolute top-1 left-1 w-16 opacity-34">
-                        <img src="{{ $asetAzure['sudut'] }}" alt="" aria-hidden="true" loading="lazy"
-                            decoding="async" class="pointer-events-none absolute top-1 right-1 w-16 -scale-x-100 opacity-34">
-                        <img src="{{ $asetAzure['sudut'] }}" alt="" aria-hidden="true" loading="lazy"
-                            decoding="async" class="pointer-events-none absolute -bottom-2 -left-2 w-18 -scale-y-100 opacity-28">
-                        <img src="{{ $asetAzure['sudut'] }}" alt="" aria-hidden="true" loading="lazy"
-                            decoding="async" class="pointer-events-none absolute -bottom-2 -right-2 w-18 -scale-x-100 -scale-y-100 opacity-28">
+                        <div aria-hidden="true" class="pointer-events-none absolute inset-0"
+                            style="background: radial-gradient(ellipse 80% 45% at 50% 8%, rgba(232,184,207,0.2) 0%, transparent 66%);">
+                        </div>
 
-                        <div class="relative z-10 px-6 sm:px-7 py-8 text-center space-y-5">
-                            <div class="space-y-1.5">
-                                <img src="{{ $asetAzure['mahkota'] }}" alt="" aria-hidden="true" loading="lazy"
-                                    decoding="async" class="w-32 mx-auto opacity-95 drop-shadow-xs">
+                        {{-- Bunga Hydrangea & Mawar di Sudut Spandrel Atas Bingkai Gelap --}}
+                        <img src="{{ $asetAzure['sudut'] }}" alt="" aria-hidden="true" loading="lazy"
+                            decoding="async" class="pointer-events-none absolute -top-1 -left-1 z-20 w-24 opacity-92 drop-shadow-[0_4px_10px_rgba(24,18,48,0.45)]">
+                        <img src="{{ $asetAzure['sudut'] }}" alt="" aria-hidden="true" loading="lazy"
+                            decoding="async" class="pointer-events-none absolute -top-1 -right-1 z-20 w-24 -scale-x-100 opacity-92 drop-shadow-[0_4px_10px_rgba(24,18,48,0.45)]">
 
-                                <div class="flex items-center justify-center gap-2 pt-0.5">
-                                    <span aria-hidden="true" class="h-px w-6 bg-[#D8D1EC]/65"></span>
-                                    <span class="text-[9.5px] font-bold uppercase tracking-[0.3em] text-[#E8B8CF]">
-                                        Acara {{ $nomorAcara }}
-                                    </span>
-                                    <span aria-hidden="true" class="h-px w-6 bg-[#D8D1EC]/65"></span>
-                                </div>
-
-                                <h3 class="font-kaligrafi text-[2.75rem] sm:text-[3.05rem] leading-[1.06] text-white drop-shadow-xs">
-                                    {{ $acara->nama_acara }}
-                                </h3>
+                        {{-- Jendela Lengkung Porselen Embun di Dalam Bingkai Velvet --}}
+                        <div
+                            class="relative z-10 rounded-t-[9.25rem] rounded-b-[1.45rem] border border-[#D8D1EC]/90 bg-gradient-to-b from-[#FFFFFF] via-[#FAF8FE] to-[#EFE9F9] px-5 sm:px-6 pt-9 pb-8 text-center text-[#352F5C] shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_14px_30px_-14px_rgba(20,15,44,0.5)] overflow-hidden">
+                            <div aria-hidden="true" class="pointer-events-none absolute inset-0 opacity-50 azure-kertas-embun"></div>
+                            <div aria-hidden="true"
+                                class="pointer-events-none absolute inset-2 rounded-t-[8.75rem] rounded-b-[1.05rem] border border-[#C6BCE3]/50">
                             </div>
 
-                            <div data-gsap="mekar"
-                                class="grid grid-cols-[1fr_auto_1fr] items-center gap-2.5 border-y py-3.5 px-1 border-[#D8D1EC]/42 bg-white/[0.04]">
-                                <div class="text-center leading-tight space-y-0.5">
-                                    <p class="text-[9px] font-bold uppercase tracking-[0.22em] text-[#E8B8CF]">
-                                        {{ $hariAcara }}
+                            {{-- Mekar Hydrangea Lembut di Dasar Jendela --}}
+                            <img src="{{ $asetAzure['bungaPenutup'] }}" alt="" aria-hidden="true" loading="lazy"
+                                decoding="async"
+                                class="pointer-events-none absolute -bottom-5 left-1/2 -translate-x-1/2 w-[114%] max-w-none opacity-24"
+                                style="-webkit-mask-image: linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.8) 55%, rgba(0,0,0,1) 100%); mask-image: linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.8) 55%, rgba(0,0,0,1) 100%);">
+
+                            <div class="relative z-10 space-y-5">
+                                {{-- Mahkota & Judul Acara --}}
+                                <div class="space-y-1.5">
+                                    <img src="{{ $asetAzure['mahkota'] }}" alt="" aria-hidden="true" loading="lazy"
+                                        decoding="async" class="w-26 mx-auto opacity-95 drop-shadow-xs">
+
+                                    <div class="flex items-center justify-center gap-2 pt-0.5">
+                                        <span aria-hidden="true" class="h-px w-6 bg-gradient-to-r from-transparent to-[#B6A9D9]"></span>
+                                        <span class="text-[9px] font-bold uppercase tracking-[0.3em] text-[#9A5D86]">
+                                            Acara {{ $nomorAcara }}
+                                        </span>
+                                        <span aria-hidden="true" class="h-px w-6 bg-gradient-to-l from-transparent to-[#B6A9D9]"></span>
+                                    </div>
+
+                                    <h3 class="font-kaligrafi text-[2.45rem] sm:text-[2.7rem] leading-[1.08] text-[#352F5C] px-2">
+                                        {{ $acara->nama_acara }}
+                                    </h3>
+                                </div>
+
+                                {{-- Plakat Permata Jadwal Twilight-Violet --}}
+                                <div data-gsap="mekar"
+                                    class="relative mx-auto rounded-2xl border border-[#D8D1EC]/65 bg-gradient-to-br from-[#4D4382] via-[#3A3267] to-[#2B244E] px-4 py-3.5 text-[#F8F6FB] shadow-[0_14px_28px_-12px_rgba(38,31,72,0.52)] overflow-hidden">
+                                    <div aria-hidden="true" class="pointer-events-none absolute inset-0 opacity-35 azure-pola-gelap"></div>
+                                    <span aria-hidden="true"
+                                        class="pointer-events-none absolute inset-x-6 top-0 h-px bg-gradient-to-r from-transparent via-[#E8B8CF]/80 to-transparent"></span>
+
+                                    <div class="relative z-10 space-y-2">
+                                        {{-- Baris Hari & Tanggal Penuh --}}
+                                        <div class="flex items-center justify-center gap-2.5 flex-wrap">
+                                            <span class="text-[9.5px] font-bold uppercase tracking-[0.22em] text-[#F0C2D8]">
+                                                {{ $hariAcara }}
+                                            </span>
+                                            <span aria-hidden="true" class="h-1 w-1 rotate-45 bg-[#D8D1EC]"></span>
+                                            <span class="azure-serif text-[1.45rem] font-bold leading-none text-white"
+                                                style="font-variant-numeric: lining-nums tabular-nums;">
+                                                {{ $angkaTanggal }}
+                                            </span>
+                                            <span class="azure-serif text-[1.05rem] font-semibold tracking-[0.04em] text-[#EFEAF8]">
+                                                {{ $bulanAcara }} {{ $tahunAcara }}
+                                            </span>
+                                        </div>
+
+                                        {{-- Garis Pembatas Halus --}}
+                                        <div aria-hidden="true" class="flex items-center justify-center gap-2">
+                                            <span class="h-px flex-1 bg-gradient-to-r from-transparent to-[#D8D1EC]/42"></span>
+                                            <span class="h-1 w-1 rotate-45 bg-[#E8B8CF]/90"></span>
+                                            <span class="h-px flex-1 bg-gradient-to-l from-transparent to-[#D8D1EC]/42"></span>
+                                        </div>
+
+                                        {{-- Baris Pukul --}}
+                                        <div class="inline-flex items-center justify-center gap-1.5 text-[11.5px] font-bold tabular-nums text-white">
+                                            <svg class="w-3.5 h-3.5 shrink-0 text-[#E8B8CF]" viewBox="0 0 24 24" fill="none"
+                                                stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                                stroke-linejoin="round" aria-hidden="true">
+                                                <circle cx="12" cy="12" r="9" />
+                                                <polyline points="12 7 12 12 15.5 14" />
+                                            </svg>
+                                            <span>{{ $rentangJam }}</span>
+                                            <span class="text-[9.5px] font-semibold uppercase tracking-[0.18em] text-[#D8D1EC]">
+                                                {{ $zonaWaktu }}
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                {{-- Lokasi & Alamat --}}
+                                <div class="space-y-1.5 pt-0.5">
+                                    <div class="flex justify-center">
+                                        <span
+                                            class="inline-flex h-8 w-8 items-center justify-center rounded-full bg-white/95 border border-[#C6BCE3]/75 text-[#9A5D86] shadow-xs">
+                                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                                <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7Zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5Z" />
+                                            </svg>
+                                        </span>
+                                    </div>
+                                    <p class="azure-serif text-[1.32rem] font-bold leading-snug text-[#352F5C] pt-0.5">
+                                        {{ $acara->nama_tempat }}
                                     </p>
-                                    <p class="azure-serif text-[1.05rem] font-bold text-white">
-                                        {{ $bulanAcara }}
-                                    </p>
-                                    <p class="text-[10px] font-semibold tracking-[0.2em] text-[#D8D1EC]/88">
-                                        {{ $tahunAcara }}
+                                    <p class="text-xs leading-relaxed max-w-[260px] mx-auto text-[#564D78]">
+                                        {{ $acara->alamat_lengkap }}
                                     </p>
                                 </div>
 
-                                <div class="px-3.5 py-0.5 border-x border-[#D8D1EC]/48">
-                                    <span
-                                        class="block azure-serif text-[3rem] sm:text-[3.2rem] font-bold leading-none tabular-nums text-[#F0EBF8]">
-                                        {{ $angkaTanggal }}
-                                    </span>
-                                </div>
-
-                                <div class="text-center leading-tight space-y-0.5">
-                                    <p class="text-[9px] font-bold uppercase tracking-[0.22em] text-[#E8B8CF]">
-                                        Pukul
-                                    </p>
-                                    <p class="text-[11.5px] sm:text-xs font-bold tabular-nums whitespace-nowrap text-white">
-                                        {{ $rentangJam }}
-                                    </p>
-                                    <p class="text-[9.5px] font-semibold uppercase tracking-[0.22em] text-[#D8D1EC]/88">
-                                        {{ $zonaWaktu }}
-                                    </p>
-                                </div>
+                                @if ($acara->link_maps)
+                                    <div class="pt-1">
+                                        <a href="{{ $acara->link_maps }}" target="_blank" rel="noopener"
+                                            class="azure-tombol-sapphire azure-tombol-kilau relative overflow-hidden inline-flex items-center justify-center gap-2 rounded-full px-7 py-2.5 text-[11px] font-bold uppercase tracking-[0.16em] transition active:scale-95">
+                                            <svg class="w-3.5 h-3.5 shrink-0 text-[#E8B8CF]"
+                                                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"
+                                                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                                <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+                                                <circle cx="12" cy="10" r="3" />
+                                            </svg>
+                                            <span>Buka Google Maps</span>
+                                        </a>
+                                    </div>
+                                @endif
                             </div>
-
-                            <div class="space-y-1.5 pt-0.5">
-                                <div class="flex justify-center text-[#E8B8CF]">
-                                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                                        <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7Zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5Z" />
-                                    </svg>
-                                </div>
-                                <p class="azure-serif text-[1.35rem] font-bold leading-snug text-white">
-                                    {{ $acara->nama_tempat }}
-                                </p>
-                                <p class="text-xs leading-relaxed max-w-[274px] mx-auto text-[#EAE4F6]/88">
-                                    {{ $acara->alamat_lengkap }}
-                                </p>
-                            </div>
-
-                            @if ($acara->link_maps)
-                                <div class="pt-1">
-                                    <a href="{{ $acara->link_maps }}" target="_blank" rel="noopener"
-                                        class="azure-tombol-pearl azure-tombol-kilau relative overflow-hidden inline-flex items-center justify-center gap-2 rounded-full px-7 py-2.5 text-[11px] font-bold uppercase tracking-[0.16em] transition active:scale-95">
-                                        <svg class="w-3.5 h-3.5 shrink-0 text-[#7365A3]"
-                                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"
-                                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                            <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
-                                            <circle cx="12" cy="10" r="3" />
-                                        </svg>
-                                        <span>Buka Google Maps</span>
-                                    </a>
-                                </div>
-                            @endif
                         </div>
                     </article>
                 @endforeach
