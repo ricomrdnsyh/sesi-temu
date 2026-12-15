@@ -70,6 +70,16 @@ class DatabaseSeeder extends Seeder
                     'aktif' => true,
                 ],
                 [
+                    'nama_tema' => 'Rose Floral',
+                    'slug' => 'rose-floral',
+                    'kategori' => 'floral',
+                    'tier' => 'eksklusif',
+                    'harga' => 129000,
+                    'lokasi_view' => 'tema.rose-floral.index',
+                    'gambar_pratinjau' => 'aset-demo/tema-rose-floral.webp',
+                    'aktif' => true,
+                ],
+                [
                     'nama_tema' => 'Jawa Kedaton',
                     'slug' => 'jawa-kedaton',
                     'kategori' => 'adat',

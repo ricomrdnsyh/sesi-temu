@@ -183,10 +183,10 @@
                             <div data-gsap="mekar" data-gsap-delay="0.10"
                                 class="relative z-10 pt-0.5 flex {{ $adalahGelap ? 'justify-start' : 'justify-end' }}">
                                 <a href="https://instagram.com/{{ $m['instagram'] }}" target="_blank" rel="noopener"
-                                    class="inline-flex items-center gap-1.5 rounded-full border px-4 py-1.5 text-[11px] font-semibold transition active:scale-95 {{ $adalahGelap
+                                    class="group/ig inline-flex items-center gap-1.5 rounded-full border px-4 py-1.5 text-[11px] font-semibold transition active:scale-95 {{ $adalahGelap
                                         ? 'bg-white/10 border-[#DFCCA4]/45 text-[#F5FAF7] hover:bg-[#DFCCA4] hover:text-[#142D2A] hover:border-[#DFCCA4]'
-                                        : 'bg-white border-[#C6B389]/60 text-[#1B3733] shadow-2xs hover:bg-[#C95A82] hover:text-white hover:border-[#C95A82]' }}">
-                                    <svg class="w-3.5 h-3.5 shrink-0 {{ $adalahGelap ? 'text-[#F2A6C0]' : 'text-[#C95A82]' }}"
+                                        : 'bg-white border-[#C6B389]/60 text-[#1B3733] shadow-2xs hover:bg-[#1B3733] hover:text-[#F5FAF7] hover:border-[#1B3733]' }}">
+                                    <svg class="w-3.5 h-3.5 shrink-0 transition-colors {{ $adalahGelap ? 'text-[#F2A6C0] group-hover/ig:text-[#142D2A]' : 'text-[#C95A82] group-hover/ig:text-[#F2A6C0]' }}"
                                         viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                                         stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                         <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
@@ -755,26 +755,33 @@
                 </div>
             </div>
 
-            <div class="grid grid-cols-12 gap-2.5">
+            <div class="grid grid-cols-2 items-stretch gap-2.5 sm:gap-3">
                 @foreach ($undangan->daftarGaleri as $foto)
                     @php
                         $urlFotoGaleri = $foto->urlFoto();
                         $indeksGaleri = $loop->index;
-                        $adalahLebarPenuh = $indeksGaleri === 0 || ($indeksGaleri > 0 && $indeksGaleri % 5 === 0);
-                        $kelasKolom = $adalahLebarPenuh
-                            ? 'col-span-12 aspect-[16/10] rounded-xl'
-                            : 'col-span-6 h-48 sm:h-56 rounded-xl';
+                        $slotGaleri = $indeksGaleri % 10;
+                        $terakhirGaleri = $loop->last;
+                        $kelasKolom = match ($slotGaleri) {
+                            0, 5 => 'col-span-2 aspect-[16/10] rounded-xl',
+                            1, 6 => $terakhirGaleri ? 'col-span-2 aspect-[16/10] rounded-xl' : 'col-span-1 aspect-[3/4] rounded-xl',
+                            2, 7 => 'col-span-1 aspect-[3/4] rounded-xl',
+                            3 => $terakhirGaleri ? 'col-span-2 aspect-[16/10] rounded-xl' : 'col-span-1 aspect-[4/5] rounded-xl',
+                            4 => 'col-span-1 aspect-[4/5] rounded-xl',
+                            8 => $terakhirGaleri ? 'col-span-2 aspect-[16/10] rounded-xl' : 'col-span-1 aspect-[3/4] rounded-xl',
+                            default => 'col-span-1 aspect-[3/4] rounded-xl',
+                        };
                     @endphp
                     @if ($urlFotoGaleri)
                         <button type="button"
                             @click="bukaGaleri(@js($urlFotoGaleri), @js($foto->keterangan ?? 'Momen Bahagia'))"
-                            data-gsap="mekar"
-                            data-gsap-delay="{{ number_format(min($indeksGaleri, 5) * 0.05, 2, '.', '') }}"
-                            class="group relative block w-full overflow-hidden bg-[#102422] border border-[#E7DBBC]/30 shadow-[0_16px_32px_-16px_rgba(8,20,18,0.58)] cursor-pointer {{ $kelasKolom }}">
+                            data-gsap="potret"
+                            data-gsap-delay="{{ number_format(($indeksGaleri % 2) * 0.07, 2, '.', '') }}"
+                            class="group relative block w-full overflow-hidden bg-[#102422] border border-[#E7DBBC]/30 shadow-[0_16px_32px_-16px_rgba(8,20,18,0.58)] cursor-pointer kartu-3d {{ $kelasKolom }}">
                             <img src="{{ $urlFotoGaleri }}"
                                 alt="{{ $foto->keterangan ?: 'Galeri ' . $undangan->nama_panggilan_pria . ' & ' . $undangan->nama_panggilan_wanita }}"
                                 loading="lazy" decoding="async"
-                                class="block w-full h-full object-cover object-center group-hover:scale-105 transition duration-700">
+                                class="block w-full h-full object-cover object-[50%_20%] group-hover:scale-105 transition duration-700">
                             @if ($foto->keterangan)
                                 <span
                                     class="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#102422]/85 via-[#102422]/30 to-transparent px-3 pt-7 pb-2.5 text-left text-[10.5px] font-medium text-[#F5FAF7] opacity-0 group-hover:opacity-100 transition duration-300">

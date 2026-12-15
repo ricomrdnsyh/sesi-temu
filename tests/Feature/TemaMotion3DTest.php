@@ -1329,7 +1329,7 @@ class TemaMotion3DTest extends TestCase
             ->assertSee('M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z', false)
             ->assertSee('data-galeri-kolase-classic', false)
             ->assertSee('aspect-[16/10]', false)
-            ->assertSee('h-48 sm:h-56', false)
+            ->assertSee('aspect-[3/4]', false)
             ->assertSee('Buka Amplop Digital', false)
             ->assertSee('RSVP &amp; Wishes', false)
             ->assertSee('data-section-doa-pengantin="klasik"', false)
@@ -1371,10 +1371,8 @@ class TemaMotion3DTest extends TestCase
             ->assertOk()
             ->assertSee('data-mockup-iphone="2"', false)
             ->assertSee('aset-tema/classic-floral/hero-poster.webp', false)
-            ->assertSee('aset-tema/classic-floral/garland-bunga-klasik.webp', false)
-            ->assertSee('aset-tema/classic-floral/bingkai-bunga-mempelai.webp', false)
-            ->assertSee('Mempelai Wanita', false)
-            ->assertSee('Save The Date', false);
+            ->assertSee('aset-tema/classic-floral/mahkota-klasik.webp', false)
+            ->assertSee('aset-tema/classic-floral/sampul-mockup.webp', false);
     }
 
     /**
@@ -1422,7 +1420,7 @@ class TemaMotion3DTest extends TestCase
             ->assertSee('data-galeri-kolase-enchanted', false)
             ->assertSee('M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z', false)
             ->assertSee('aspect-[16/10]', false)
-            ->assertSee('h-48 sm:h-56', false)
+            ->assertSee('aspect-[3/4]', false)
             ->assertSee('Buka Amplop Digital', false)
             ->assertSee('RSVP &amp; Wishes', false)
             ->assertSee('data-section-doa-pengantin="enchanted"', false)
@@ -1464,8 +1462,105 @@ class TemaMotion3DTest extends TestCase
         $this->get('/')
             ->assertOk()
             ->assertSee('aset-tema/enchanted-floral/hero-poster.webp', false)
-            ->assertSee('aset-tema/enchanted-floral/bingkai-enchanted-mempelai.webp', false)
-            ->assertSee('aset-tema/enchanted-floral/garland-enchanted.webp', false);
+            ->assertSee('aset-tema/enchanted-floral/mahkota-enchanted.webp', false)
+            ->assertSee('aset-tema/enchanted-floral/sampul-mockup.webp', false);
+    }
+
+    public function test_rose_floral_merender_video_hero_poster_dan_seksi_lengkap(): void
+    {
+        $this->assertFileExists(public_path('aset-tema/rose-floral/hero-video.mp4'));
+        $this->assertFileExists(public_path('aset-tema/rose-floral/hero-video.webm'));
+        $this->assertFileExists(public_path('aset-tema/rose-floral/hero-poster.webp'));
+        $this->assertFileExists(public_path('aset-tema/rose-floral/sampul-mockup.webp'));
+        $this->assertFileExists(public_path('aset-tema/rose-floral/mahkota-rose.webp'));
+        $this->assertFileExists(public_path('aset-tema/rose-floral/garland-rose.webp'));
+        $this->assertFileExists(public_path('aset-tema/rose-floral/bingkai-rose-sampul.webp'));
+        $this->assertFileExists(public_path('aset-tema/rose-floral/bingkai-rose-mempelai.webp'));
+        $this->assertFileExists(public_path('aset-tema/rose-floral/bunga-sudut-rose.webp'));
+        $this->assertFileExists(public_path('aset-tema/rose-floral/bunga-penutup-rose.webp'));
+        $this->assertFileExists(public_path('aset-tema/rose-floral/kupu-rose.webp'));
+        $this->assertFileExists(public_path('aset-tema/rose-floral/latar-hero-polos.webp'));
+        $this->assertFileExists(public_path('aset-demo/sampul-rose-floral.webp'));
+        $this->assertFileExists(public_path('aset-demo/galeri/rose-floral/pria.webp'));
+        $this->assertFileExists(public_path('aset-demo/galeri/rose-floral/wanita.webp'));
+        $this->assertFileExists(public_path('aset-demo/galeri/rose-floral/galeri-09.webp'));
+        $this->assertFileExists(public_path('aset-demo/galeri/rose-floral/galeri-10.webp'));
+
+        Tema::updateOrCreate(
+            ['slug' => 'rose-floral'],
+            [
+                'nama_tema' => 'Rose Floral',
+                'kategori' => 'floral',
+                'tier' => 'eksklusif',
+                'harga' => 129000,
+                'lokasi_view' => 'tema.rose-floral.index',
+                'gambar_pratinjau' => 'aset-demo/tema-rose-floral.webp',
+                'aktif' => true,
+            ],
+        );
+
+        $respon = $this->get('/demo/rose-floral?kanvas=1')
+            ->assertOk()
+            ->assertSee('aset-tema/rose-floral/hero-video.mp4', false)
+            ->assertSee('aset-tema/rose-floral/hero-video.webm', false)
+            ->assertSee('aset-tema/rose-floral/mahkota-rose.webp', false)
+            ->assertSee('aset-tema/rose-floral/garland-rose.webp', false)
+            ->assertSee('aset-tema/rose-floral/bingkai-rose-sampul.webp', false)
+            ->assertSee('aset-tema/rose-floral/bingkai-rose-mempelai.webp', false)
+            ->assertSee('aset-tema/rose-floral/bunga-penutup-rose.webp', false)
+            ->assertSee('aset-tema/rose-floral/kupu-rose.webp', false)
+            ->assertSee('data-start-at="0"', false)
+            ->assertSee('data-reveal-at="8.2"', false)
+            ->assertSee('data-settled-at="10.8"', false)
+            ->assertSee('putarUlangVideoHero()', false)
+            ->assertSee('data-slideshow-rose', false)
+            ->assertSee('data-acara-chateau-rose', false)
+            ->assertSee('data-cerita-rose-floral', false)
+            ->assertSee('data-galeri-kolase-rose', false)
+            ->assertSee('Buka Amplop Digital', false)
+            ->assertSee('RSVP &amp; Wishes', false)
+            ->assertSee('data-section-doa-pengantin="rose"', false)
+            ->assertSee('data-section-turut-mengundang="rose"', false)
+            ->assertSee('Alvaro', false)
+            ->assertSee('Maura', false);
+
+        $html = $respon->getContent();
+        $posMempelai = strpos($html, 'data-layout-mempelai="rose"');
+        $posSlideshow = strpos($html, 'data-slideshow-rose');
+        $posCountdown = strpos($html, 'data-layout-countdown="rose"');
+        $posAcara = strpos($html, 'data-layout-acara="rose"');
+        $posRsvp = strpos($html, 'id="buku-tamu"');
+        $posDoa = strpos($html, 'data-section-doa-pengantin="rose"');
+        $posTurut = strpos($html, 'data-section-turut-mengundang="rose"');
+        $posPenutup = strpos($html, 'data-layout-penutup="rose"');
+
+        $this->assertNotFalse($posMempelai);
+        $this->assertNotFalse($posSlideshow);
+        $this->assertNotFalse($posCountdown);
+        $this->assertNotFalse($posAcara);
+        $this->assertNotFalse($posRsvp);
+        $this->assertNotFalse($posDoa);
+        $this->assertNotFalse($posTurut);
+        $this->assertNotFalse($posPenutup);
+        $this->assertLessThan($posSlideshow, $posMempelai);
+        $this->assertLessThan($posCountdown, $posSlideshow);
+        $this->assertLessThan($posAcara, $posCountdown);
+        $this->assertLessThan($posDoa, $posRsvp);
+        $this->assertLessThan($posTurut, $posDoa);
+        $this->assertLessThan($posPenutup, $posTurut);
+
+        $this->get('/demo/rose-floral?kanvas=1&tf=1')
+            ->assertOk()
+            ->assertSee('aset-tema/rose-floral/hero-video.mp4', false)
+            ->assertSee('aset-tema/rose-floral/bunga-penutup-rose.webp', false)
+            ->assertDontSee('data-slideshow-rose', false)
+            ->assertDontSee('sampul-rose-floral.webp', false);
+
+        $this->get('/')
+            ->assertOk()
+            ->assertSee('aset-tema/rose-floral/hero-poster.webp', false)
+            ->assertSee('aset-tema/rose-floral/mahkota-rose.webp', false)
+            ->assertSee('aset-tema/rose-floral/sampul-mockup.webp', false);
     }
 
     /**

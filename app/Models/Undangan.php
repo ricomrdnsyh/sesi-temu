@@ -38,7 +38,7 @@ class Undangan extends Model
 
     public static function kunciCachePublik(string $slug): string
     {
-        return self::CACHE_PUBLIK_PREFIX.strtolower(trim($slug));
+        return self::CACHE_PUBLIK_PREFIX . strtolower(trim($slug));
     }
 
     public static function lupakanCachePublik(?string $slug): void
@@ -48,7 +48,7 @@ class Undangan extends Model
             return;
         }
 
-        Cache::forget(self::CACHE_PUBLIK_PREFIX.$bersih);
+        Cache::forget(self::CACHE_PUBLIK_PREFIX . $bersih);
     }
 
     public static function lupakanCachePublikBerdasarkanId(int $undanganId): void
@@ -107,16 +107,16 @@ class Undangan extends Model
             'daftarAcara',
             'daftarGaleri',
             'daftarAmplop',
-            'bukuTamu' => static fn ($q) => $q->limit($batasUcapan),
+            'bukuTamu' => static fn($q) => $q->limit($batasUcapan),
         ])->loadCount('bukuTamu');
 
         Cache::put($kunci, [
             'undangan' => $undangan->getAttributes(),
             'tema' => $undangan->tema?->getAttributes(),
-            'acara' => $undangan->daftarAcara->map(static fn (AcaraUndangan $item): array => $item->getAttributes())->all(),
-            'galeri' => $undangan->daftarGaleri->map(static fn (GaleriUndangan $item): array => $item->getAttributes())->all(),
-            'amplop' => $undangan->daftarAmplop->map(static fn (AmplopDigital $item): array => $item->getAttributes())->all(),
-            'buku_tamu' => $undangan->bukuTamu->map(static fn (BukuTamu $item): array => $item->getAttributes())->all(),
+            'acara' => $undangan->daftarAcara->map(static fn(AcaraUndangan $item): array => $item->getAttributes())->all(),
+            'galeri' => $undangan->daftarGaleri->map(static fn(GaleriUndangan $item): array => $item->getAttributes())->all(),
+            'amplop' => $undangan->daftarAmplop->map(static fn(AmplopDigital $item): array => $item->getAttributes())->all(),
+            'buku_tamu' => $undangan->bukuTamu->map(static fn(BukuTamu $item): array => $item->getAttributes())->all(),
             'buku_tamu_count' => (int) ($undangan->buku_tamu_count ?? 0),
         ], now()->addSeconds(self::CACHE_PUBLIK_TTL_DETIK));
 
@@ -394,6 +394,7 @@ class Undangan extends Model
         'luxury-noir' => 'ningrat_cinzel',
         'royal-ivory' => 'royal_playfair',
         'enchanted-floral' => 'pinyon_cormorant',
+        'rose-floral' => 'kaligrafi_vibes',
         'jawa-kedaton' => 'java_heritage',
         'jawa-emerald' => 'java_heritage',
         'jawa-maroon' => 'java_heritage',
@@ -686,7 +687,7 @@ class Undangan extends Model
 
         if ($this->relationLoaded('transaksi')) {
             return $this->transaksi->contains(
-                static fn (Transaksi $transaksi): bool => in_array($transaksi->status, $statusTerkunci, true)
+                static fn(Transaksi $transaksi): bool => in_array($transaksi->status, $statusTerkunci, true)
             );
         }
 
@@ -760,7 +761,7 @@ class Undangan extends Model
         $hariIni = now()->startOfDay();
 
         return $daftar->first(
-            static fn (AcaraUndangan $acara): bool => $acara->tanggal_acara !== null
+            static fn(AcaraUndangan $acara): bool => $acara->tanggal_acara !== null
                 && $acara->tanggal_acara->copy()->startOfDay()->greaterThanOrEqualTo($hariIni)
         ) ?? $daftar->first();
     }
@@ -813,7 +814,7 @@ class Undangan extends Model
 
         if ($this->fiturAktif('cerita_cinta')) {
             $ceritaAda = collect((array) data_get($this->pengaturan, 'cerita_cinta', []))
-                ->contains(static fn ($item): bool => is_array($item) && (
+                ->contains(static fn($item): bool => is_array($item) && (
                     trim((string) ($item['judul'] ?? '')) !== ''
                     || trim((string) ($item['cerita'] ?? '')) !== ''
                 ));
@@ -1056,6 +1057,12 @@ class Undangan extends Model
                 'pengantar_amplop' => 'Doa restu Bapak/Ibu/Saudara/i merupakan hadiah terindah bagi kami. Namun apabila ingin memberikan tanda kasih, dapat disalurkan melalui:',
                 'ucapan_penutup' => 'Atas kehadiran dan doa restu Bapak/Ibu/Saudara/i, kami menghaturkan terima kasih yang sebesar-besarnya.',
             ],
+            'rose-floral' => [
+                'sampul_judul' => 'The Wedding Of',
+                'pengantar_hitung_mundur' => 'Dengan penuh rasa syukur, kami mengundang Bapak/Ibu/Saudara/i untuk merayakan hari bahagia kami pada:',
+                'pengantar_amplop' => 'Doa restu Bapak/Ibu/Saudara/i merupakan karunia terindah bagi kami. Namun apabila bermaksud memberikan tanda kasih, dapat disampaikan melalui:',
+                'ucapan_penutup' => 'Atas kehadiran serta doa restu Bapak/Ibu/Saudara/i, kami mengucapkan terima kasih yang tulus dari lubuk hati terdalam.',
+            ],
             default => [
                 'pengantar_hitung_mundur' => 'Dengan penuh suka cita, kami mengundang Bapak/Ibu/Saudara/i untuk menghadiri momen bahagia kami:',
             ],
@@ -1106,7 +1113,7 @@ class Undangan extends Model
         };
 
         $cerita = match ($slugTema) {
-            'jawa-kedaton', 'jawa-emerald', 'jawa-maroon', 'jawa-pusaka', 'jawa-nila', 'islami-syari' => ['rasio' => round(4 / 3, 4), 'label' => '4:3 Cerita', 'bentuk' => 'rect'],
+            'rose-floral', 'jawa-kedaton', 'jawa-emerald', 'jawa-maroon', 'jawa-pusaka', 'jawa-nila', 'islami-syari' => ['rasio' => round(4 / 3, 4), 'label' => '4:3 Cerita', 'bentuk' => 'rect'],
             default => ['rasio' => 1.6, 'label' => '16:10 Cerita', 'bentuk' => 'rect'],
         };
 
@@ -1118,7 +1125,7 @@ class Undangan extends Model
             'melayu-serumpun' => ['rasio' => 0.75, 'label' => '3:4 Lengkung Balai', 'bentuk' => 'arch'],
             'editorial-monokrom' => ['rasio' => 0.8, 'label' => '4:5 Editorial', 'bentuk' => 'rect'],
             'luxury-noir', 'royal-ivory' => ['rasio' => 0.75, 'label' => '3:4 Penutup', 'bentuk' => 'rect'],
-            'classic-floral', 'enchanted-floral' => ['rasio' => round(780 / 960, 4), 'label' => '4:5 Lengkung', 'bentuk' => 'arch'],
+            'classic-floral', 'enchanted-floral', 'rose-floral' => ['rasio' => round(780 / 960, 4), 'label' => '4:5 Lengkung', 'bentuk' => 'arch'],
             default => ['rasio' => 0.8, 'label' => '4:5 Lengkung', 'bentuk' => 'arch'],
         };
 
@@ -1209,7 +1216,7 @@ class Undangan extends Model
         $preset = self::GAYA_FONT_TERSEDIA[$kodeEfektif] ?? self::GAYA_FONT_TERSEDIA['kaligrafi_vibes'];
         $queryKeluarga = collect($preset['google_families'])
             ->unique()
-            ->map(static fn (string $family): string => 'family='.$family)
+            ->map(static fn(string $family): string => 'family=' . $family)
             ->implode('&');
 
         return [
@@ -1218,7 +1225,7 @@ class Undangan extends Model
             'judul_css' => $preset['judul_css'],
             'isi_css' => $preset['isi_css'],
             'aksen_css' => $preset['aksen_css'],
-            'google_fonts_url' => 'https://fonts.googleapis.com/css2?'.$queryKeluarga.'&display=swap',
+            'google_fonts_url' => 'https://fonts.googleapis.com/css2?' . $queryKeluarga . '&display=swap',
         ];
     }
 
@@ -1238,7 +1245,7 @@ class Undangan extends Model
 
     public function inisialMempelai(): string
     {
-        return $this->inisialPria().' & '.$this->inisialWanita();
+        return $this->inisialPria() . ' & ' . $this->inisialWanita();
     }
 
     public function urlFotoPria(): ?string
@@ -1459,7 +1466,7 @@ class Undangan extends Model
 
     public function hashtagBawaan(): string
     {
-        return '#'.Str::studly($this->nama_panggilan_pria.' '.$this->nama_panggilan_wanita).'Together';
+        return '#' . Str::studly($this->nama_panggilan_pria . ' ' . $this->nama_panggilan_wanita) . 'Together';
     }
 
     public function hashtagPasangan(): string
@@ -1468,7 +1475,7 @@ class Undangan extends Model
         if ($custom !== '') {
             $tanpaPagar = ltrim($custom, '# ');
             if ($tanpaPagar !== '') {
-                return '#'.$tanpaPagar;
+                return '#' . $tanpaPagar;
             }
         }
 

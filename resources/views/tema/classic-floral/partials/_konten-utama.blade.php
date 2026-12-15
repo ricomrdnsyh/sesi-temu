@@ -177,8 +177,8 @@
                         @if ($m['instagram'] !== '')
                             <div data-gsap="mekar" data-gsap-delay="0.10" class="relative z-10 pt-1">
                                 <a href="https://instagram.com/{{ $m['instagram'] }}" target="_blank" rel="noopener"
-                                    class="inline-flex items-center gap-1.5 rounded-full bg-[#FBF9F5] border border-[#C8B07E]/55 px-4 py-1.5 text-[11px] font-semibold text-[#354B3C] shadow-2xs hover:bg-[#3E5544] hover:text-[#FBF9F5] hover:border-[#3E5544] transition active:scale-95">
-                                    <svg class="w-3.5 h-3.5 text-[#B36D82] shrink-0" viewBox="0 0 24 24" fill="none"
+                                    class="group/ig inline-flex items-center gap-1.5 rounded-full bg-[#FBF9F5] border border-[#C8B07E]/55 px-4 py-1.5 text-[11px] font-semibold text-[#354B3C] shadow-2xs hover:bg-[#3E5544] hover:text-[#FBF9F5] hover:border-[#3E5544] transition active:scale-95">
+                                    <svg class="w-3.5 h-3.5 text-[#B36D82] group-hover/ig:text-[#F2E5C6] transition-colors shrink-0" viewBox="0 0 24 24" fill="none"
                                         stroke="currentColor" stroke-width="2" stroke-linecap="round"
                                         stroke-linejoin="round" aria-hidden="true">
                                         <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
@@ -566,94 +566,146 @@
                 </p>
             </div>
 
-            {{-- Garis Tulang Editorial Vertikal Halus di Belakang Spread --}}
-            <div class="relative space-y-10">
-                <div aria-hidden="true"
-                    class="pointer-events-none absolute left-1/2 -translate-x-1/2 top-6 bottom-6 w-px bg-gradient-to-b from-transparent via-[#C8B07E]/65 to-transparent">
+            {{-- Alur Scroll Berjalan Interaktif Mengelilingi Lookbook Spread --}}
+            <div data-alur-cerita class="relative pt-2 pb-4">
+                <svg data-alur-svg aria-hidden="true" preserveAspectRatio="none"
+                    class="pointer-events-none absolute inset-0 w-full h-full z-0 overflow-visible">
+                    <defs>
+                        <linearGradient id="alurClassicFloral" x1="0%" y1="0%" x2="0%" y2="100%">
+                            <stop offset="0%" stop-color="#DFCCA4" />
+                            <stop offset="35%" stop-color="#3F5645" />
+                            <stop offset="70%" stop-color="#B36D82" />
+                            <stop offset="100%" stop-color="#DFCCA4" />
+                        </linearGradient>
+                    </defs>
+                    <path data-alur-jejak fill="none" stroke="#C8B07E" stroke-opacity="0.42" stroke-width="2"
+                        stroke-dasharray="5 7" stroke-linecap="round" />
+                    <path data-alur-pendar fill="none" stroke="#E6BBC9" stroke-opacity="0.48" stroke-width="7"
+                        stroke-linecap="round" />
+                    <path data-alur-garis fill="none" stroke="url(#alurClassicFloral)" stroke-width="2.75"
+                        stroke-linecap="round" />
+                </svg>
+
+                {{-- Penanda Cahaya Berlian Mengikuti Guliran Layar --}}
+                <div data-alur-penanda aria-hidden="true"
+                    class="pointer-events-none absolute top-0 left-0 z-30 -translate-x-1/2 -translate-y-1/2 flex h-5 w-5 items-center justify-center opacity-0 transition-opacity duration-300">
+                    <span class="alur-penanda-cincin absolute inset-0 rounded-full bg-[#E6BBC9]/78"></span>
+                    <span
+                        class="relative h-3 w-3 rotate-45 rounded-[2px] bg-[#FBF9F5] border-2 border-[#B36D82] shadow-[0_0_16px_rgba(179,109,130,0.85)]"></span>
                 </div>
 
-                @foreach ($ceritaList as $idx => $cerita)
-                    @php
-                        $urlFotoBab = !$tanpaFoto && !empty($cerita['foto'])
-                            ? \App\Support\MediaPublik::url((string) $cerita['foto'])
-                            : null;
-                        $keteranganModal = trim(($cerita['judul'] ?? 'Cerita Cinta') . (!empty($cerita['tanggal']) ? ' — ' . $cerita['tanggal'] : ''));
-                        $nomorDuaDigit = str_pad((string) ($idx + 1), 2, '0', STR_PAD_LEFT);
-                        $angkaRomawi = $romawiBab[$idx] ?? (string) ($idx + 1);
-                        $ganjil = $idx % 2 === 0;
-                    @endphp
+                {{-- Titik Awal Alur --}}
+                <div class="relative z-10 flex justify-center mb-9">
+                    <span data-alur-mulai aria-hidden="true"
+                        class="inline-flex h-4 w-4 items-center justify-center rounded-full bg-[#2E4234] border-2 border-[#DFCCA4] shadow-[0_0_0_5px_rgba(200,176,126,0.24)]">
+                        <span class="h-1.5 w-1.5 rotate-45 bg-[#E6BBC9]"></span>
+                    </span>
+                </div>
 
-                    <article class="relative z-10">
-                        @if ($urlFotoBab)
-                            {{-- Foto Lookbook Bergeser Kiri/Kanan --}}
-                            <div data-gsap="potret" class="relative {{ $ganjil ? 'mr-6' : 'ml-6' }}">
-                                <button type="button"
-                                    @click="bukaGaleri(@js($urlFotoBab), @js($keteranganModal))"
-                                    aria-label="Lihat foto {{ $cerita['judul'] ?? 'Cerita Cinta' }}"
-                                    class="group relative block w-full overflow-hidden rounded-[1.5rem] border-2 border-white bg-[#28392D] shadow-[0_22px_46px_-18px_rgba(36,53,41,0.38)] cursor-pointer text-left">
-                                    <img src="{{ $urlFotoBab }}" alt="{{ $cerita['judul'] ?? 'Cerita Cinta' }}"
-                                        loading="lazy" decoding="async"
-                                        class="w-full aspect-[16/10] object-cover object-center group-hover:scale-[1.04] transition duration-700">
-                                    <div aria-hidden="true" class="pointer-events-none absolute inset-0"
-                                        style="background: linear-gradient(180deg, rgba(28,42,32,0.20) 0%, rgba(28,42,32,0) 42%, rgba(28,42,32,0.42) 100%);">
-                                    </div>
-                                    <span aria-hidden="true"
-                                        class="pointer-events-none absolute inset-2 rounded-[1.08rem] border border-white/40"></span>
+                <div class="relative z-10 space-y-11">
+                    @foreach ($ceritaList as $idx => $cerita)
+                        @php
+                            $urlFotoBab = !$tanpaFoto && !empty($cerita['foto'])
+                                ? \App\Support\MediaPublik::url((string) $cerita['foto'])
+                                : null;
+                            $keteranganModal = trim(($cerita['judul'] ?? 'Cerita Cinta') . (!empty($cerita['tanggal']) ? ' — ' . $cerita['tanggal'] : ''));
+                            $nomorDuaDigit = str_pad((string) ($idx + 1), 2, '0', STR_PAD_LEFT);
+                            $angkaRomawi = $romawiBab[$idx] ?? (string) ($idx + 1);
+                            $ganjil = $idx % 2 === 0;
+                        @endphp
 
-                                    {{-- Lencana Bab Kaca Transparan di Sudut Atas Foto --}}
-                                    <span
-                                        class="absolute top-3 {{ $ganjil ? 'left-3' : 'right-3' }} inline-flex items-center gap-1.5 rounded-full bg-[#243629]/75 backdrop-blur-md border border-[#EDE0C2]/65 px-3 py-1 text-[9px] font-bold uppercase tracking-[0.22em] text-[#FBF9F5]">
-                                        <span class="h-1.5 w-1.5 rotate-45 bg-[#E6C0CC]"></span>
-                                        <span>Chapter {{ $nomorDuaDigit }}</span>
-                                    </span>
-                                </button>
+                        <div data-alur-bab class="relative {{ $ganjil ? 'pl-11 sm:pl-12' : 'pr-11 sm:pr-12' }}">
+                            {{-- Simpul Nomor Bab pada Rel Berkelok --}}
+                            <div data-alur-titik aria-hidden="true"
+                                class="alur-titik absolute top-11 {{ $ganjil ? 'left-0' : 'right-0' }} z-20 flex h-8 w-8 items-center justify-center rounded-full bg-white border-2 border-[#C8B07E]/85 text-[10.5px] font-serif font-bold text-[#2E4234] shadow-md">
+                                {{ $nomorDuaDigit }}
                             </div>
-                        @endif
+                            <span aria-hidden="true"
+                                class="pointer-events-none absolute top-[59px] {{ $ganjil ? 'left-8 bg-gradient-to-r' : 'right-8 bg-gradient-to-l' }} z-10 h-[1.5px] w-3 sm:w-4 from-[#C8B07E]/85 to-[#C8B07E]/25"></span>
 
-                        {{-- Plakat Cerita Editorial Tumpang-Tindih (Eucalyptus-Sage pada Ganjil, Porselen Gading pada Genap) --}}
-                        <div data-gsap="{{ $ganjil ? 'kanan' : 'kiri' }}" data-gsap-delay="0.08"
-                            class="relative z-20 {{ $urlFotoBab ? '-mt-10' : '' }} {{ $ganjil ? 'ml-6' : 'mr-6' }}">
-                            <div
-                                class="relative rounded-[1.5rem] p-5 sm:p-6 overflow-hidden kartu-3d {{ $ganjil
-                                    ? 'bg-gradient-to-br from-[#3F5645] via-[#344839] to-[#26372B] text-[#FBF9F5] border border-[#DFCCA4]/60 shadow-[0_24px_50px_-18px_rgba(32,48,37,0.44)]'
-                                    : 'bg-gradient-to-br from-white via-[#FBF9F5] to-[#FAF1F5] text-[#28392D] border-[1.5px] border-[#C8B07E]/65 shadow-[0_22px_46px_-18px_rgba(40,57,45,0.18)]' }}">
-                                {{-- Aksen Bunga Sudut Halus --}}
-                                <img src="{{ $asetClassic['sudut'] }}" alt="" aria-hidden="true" loading="lazy"
-                                    decoding="async"
-                                    class="pointer-events-none absolute bottom-1 {{ $ganjil ? 'right-1 -scale-x-100 -scale-y-100 opacity-22' : 'left-1 -scale-y-100 opacity-32' }} w-14">
-
-                                {{-- Angka Romawi Watermark di Sudut Kanan Atas --}}
-                                <span aria-hidden="true"
-                                    class="pointer-events-none select-none absolute -top-2 right-4 classic-serif-halus text-6xl font-bold leading-none {{ $ganjil ? 'text-white/[0.08]' : 'text-[#C8B07E]/22' }}">
-                                    {{ $angkaRomawi }}
-                                </span>
-
-                                <div class="relative z-10 text-left space-y-2">
-                                    @if (!empty($cerita['tanggal']))
-                                        <div class="inline-flex items-center gap-2">
+                            <article data-alur-kartu class="alur-kartu relative z-10 transition duration-500">
+                                @if ($urlFotoBab)
+                                    {{-- Foto Lookbook Bergeser Kiri/Kanan --}}
+                                    <div data-gsap="potret" class="relative {{ $ganjil ? 'mr-3.5' : 'ml-3.5' }}">
+                                        <button type="button"
+                                            @click="bukaGaleri(@js($urlFotoBab), @js($keteranganModal))"
+                                            aria-label="Lihat foto {{ $cerita['judul'] ?? 'Cerita Cinta' }}"
+                                            class="group relative block w-full overflow-hidden rounded-[1.45rem] border-2 border-white bg-[#28392D] shadow-[0_22px_46px_-18px_rgba(36,53,41,0.38)] cursor-pointer text-left">
+                                            <img src="{{ $urlFotoBab }}" alt="{{ $cerita['judul'] ?? 'Cerita Cinta' }}"
+                                                loading="lazy" decoding="async"
+                                                class="w-full aspect-[16/10] object-cover object-center group-hover:scale-[1.04] transition duration-700">
+                                            <div aria-hidden="true" class="pointer-events-none absolute inset-0"
+                                                style="background: linear-gradient(180deg, rgba(28,42,32,0.20) 0%, rgba(28,42,32,0) 42%, rgba(28,42,32,0.42) 100%);">
+                                            </div>
                                             <span aria-hidden="true"
-                                                class="h-px w-5 {{ $ganjil ? 'bg-[#EDE0C2]' : 'bg-[#B36D82]' }}"></span>
+                                                class="pointer-events-none absolute inset-2 rounded-[1.02rem] border border-white/40"></span>
+
+                                            <span
+                                                class="absolute top-3 {{ $ganjil ? 'left-3' : 'right-3' }} inline-flex items-center gap-1.5 rounded-full bg-[#243629]/75 backdrop-blur-md border border-[#EDE0C2]/65 px-3 py-1 text-[9px] font-bold uppercase tracking-[0.22em] text-[#FBF9F5]">
+                                                <span class="h-1.5 w-1.5 rotate-45 bg-[#E6C0CC]"></span>
+                                                <span>Chapter {{ $nomorDuaDigit }}</span>
+                                            </span>
+                                        </button>
+                                    </div>
+                                @endif
+
+                                {{-- Plakat Cerita Editorial Tumpang-Tindih (Eucalyptus-Sage pada Ganjil, Porselen Gading pada Genap) --}}
+                                <div data-gsap="{{ $ganjil ? 'kanan' : 'kiri' }}" data-gsap-delay="0.08"
+                                    class="relative z-20 {{ $urlFotoBab ? '-mt-9' : '' }} {{ $ganjil ? 'ml-3.5' : 'mr-3.5' }}">
+                                    <div
+                                        class="relative rounded-[1.45rem] p-5 overflow-hidden kartu-3d {{ $ganjil
+                                            ? 'bg-gradient-to-br from-[#3F5645] via-[#344839] to-[#26372B] text-[#FBF9F5] border border-[#DFCCA4]/60 shadow-[0_24px_50px_-18px_rgba(32,48,37,0.44)]'
+                                            : 'bg-gradient-to-br from-white via-[#FBF9F5] to-[#FAF1F5] text-[#28392D] border-[1.5px] border-[#C8B07E]/65 shadow-[0_22px_46px_-18px_rgba(40,57,45,0.18)]' }}">
+                                        <img src="{{ $asetClassic['sudut'] }}" alt="" aria-hidden="true" loading="lazy"
+                                            decoding="async"
+                                            class="pointer-events-none absolute bottom-1 {{ $ganjil ? 'right-1 -scale-x-100 -scale-y-100 opacity-22' : 'left-1 -scale-y-100 opacity-32' }} w-14">
+
+                                        <span aria-hidden="true"
+                                            class="pointer-events-none select-none absolute -top-2 right-4 classic-serif-halus text-6xl font-bold leading-none {{ $ganjil ? 'text-white/[0.08]' : 'text-[#C8B07E]/22' }}">
+                                            {{ $angkaRomawi }}
+                                        </span>
+
+                                        <div class="relative z-10 text-left space-y-1.5">
+                                            @if (!empty($cerita['tanggal']))
+                                                <div class="inline-flex items-center gap-2">
+                                                    <span aria-hidden="true"
+                                                        class="h-px w-5 {{ $ganjil ? 'bg-[#EDE0C2]' : 'bg-[#B36D82]' }}"></span>
+                                                    <p
+                                                        class="text-[9.5px] font-bold uppercase tracking-[0.24em] {{ $ganjil ? 'text-[#EDE0C2]' : 'text-[#B36D82]' }}">
+                                                        {{ $cerita['tanggal'] }}
+                                                    </p>
+                                                </div>
+                                            @endif
+
+                                            <h3
+                                                class="classic-serif-halus text-[1.38rem] sm:text-[1.46rem] font-bold leading-snug {{ $ganjil ? 'text-white' : 'text-[#28392D]' }}">
+                                                {{ $cerita['judul'] ?? '' }}
+                                            </h3>
+
                                             <p
-                                                class="text-[9.5px] font-bold uppercase tracking-[0.24em] {{ $ganjil ? 'text-[#EDE0C2]' : 'text-[#B36D82]' }}">
-                                                {{ $cerita['tanggal'] }}
+                                                class="text-xs sm:text-[13px] leading-[1.76] {{ $ganjil ? 'text-[#EFF4EE]/92' : 'text-[#4F6354]' }}">
+                                                {{ $cerita['cerita'] ?? '' }}
                                             </p>
                                         </div>
-                                    @endif
-
-                                    <h3
-                                        class="classic-serif-halus text-[1.42rem] sm:text-[1.5rem] font-bold leading-snug {{ $ganjil ? 'text-white' : 'text-[#28392D]' }}">
-                                        {{ $cerita['judul'] ?? '' }}
-                                    </h3>
-
-                                    <p
-                                        class="text-xs sm:text-[13px] leading-[1.78] {{ $ganjil ? 'text-[#EFF4EE]/92' : 'text-[#4F6354]' }}">
-                                        {{ $cerita['cerita'] ?? '' }}
-                                    </p>
+                                    </div>
                                 </div>
-                            </div>
+                            </article>
                         </div>
-                    </article>
-                @endforeach
+                    @endforeach
+                </div>
+
+                {{-- Simpul Akhir Alur Menuju Hari Bahagia --}}
+                <div class="relative z-10 mt-10 flex flex-col items-center gap-2">
+                    <div data-alur-akhir aria-hidden="true"
+                        class="alur-akhir flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-b from-[#435B4A] to-[#26372B] border-2 border-[#DFCCA4] text-[#FBF9F5] shadow-md">
+                        <svg class="w-4 h-4 text-[#E6BBC9]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+                        </svg>
+                    </div>
+                    <p class="text-[9.5px] font-bold uppercase tracking-[0.28em] text-[#3B5241]">
+                        Menuju Hari Bahagia
+                    </p>
+                </div>
             </div>
         </div>
     </section>
@@ -694,30 +746,27 @@
             </div>
         </div>
 
-        @php
-            $totalGaleriClassic = $undangan->daftarGaleri->count();
-        @endphp
-        <div class="relative z-10 max-w-md mx-auto grid grid-cols-12 gap-2.5">
+        <div class="relative z-10 max-w-md mx-auto grid grid-cols-2 items-stretch gap-2.5 sm:gap-3">
             @foreach ($undangan->daftarGaleri as $galeri)
                 @php
-                    $pola = $loop->index % 5;
-                    $sisa = $totalGaleriClassic - $loop->index;
-                    $kelasTile = match (true) {
-                        $loop->first => 'col-span-12 aspect-[16/10] rounded-xl',
-                        $pola === 0 => 'col-span-12 aspect-[16/10] rounded-xl',
-                        $sisa === 1 && ($pola === 1 || $pola === 3) => 'col-span-12 aspect-[16/10] rounded-xl',
-                        $pola === 1 => 'col-span-7 h-48 sm:h-56 rounded-xl',
-                        $pola === 2 => 'col-span-5 h-48 sm:h-56 rounded-xl',
-                        $pola === 3 => 'col-span-5 h-48 sm:h-56 rounded-xl',
-                        default => 'col-span-7 h-48 sm:h-56 rounded-xl',
+                    $slotGaleri = $loop->index % 10;
+                    $terakhirGaleri = $loop->last;
+                    $kelasTile = match ($slotGaleri) {
+                        0, 5 => 'col-span-2 aspect-[16/10] rounded-xl',
+                        1, 6 => $terakhirGaleri ? 'col-span-2 aspect-[16/10] rounded-xl' : 'col-span-1 aspect-[3/4] rounded-xl',
+                        2, 7 => 'col-span-1 aspect-[3/4] rounded-xl',
+                        3 => $terakhirGaleri ? 'col-span-2 aspect-[16/10] rounded-xl' : 'col-span-1 aspect-[4/5] rounded-xl',
+                        4 => 'col-span-1 aspect-[4/5] rounded-xl',
+                        8 => $terakhirGaleri ? 'col-span-2 aspect-[16/10] rounded-xl' : 'col-span-1 aspect-[3/4] rounded-xl',
+                        default => 'col-span-1 aspect-[3/4] rounded-xl',
                     };
                 @endphp
                 <button type="button" @click="bukaGaleri(@js($galeri->urlFoto()), @js($galeri->keterangan))"
-                    data-gsap="potret" data-gsap-delay="{{ number_format(($loop->index % 3) * 0.06, 2, '.', '') }}"
+                    data-gsap="potret" data-gsap-delay="{{ number_format(($loop->index % 2) * 0.07, 2, '.', '') }}"
                     class="group relative block w-full overflow-hidden bg-[#1D2B22] border border-[#EDE0C2]/30 shadow-[0_16px_32px_-16px_rgba(10,18,13,0.58)] cursor-pointer kartu-3d {{ $kelasTile }}">
                     <img src="{{ $galeri->urlFoto() }}" alt="{{ $galeri->keterangan ?? 'Galeri' }}" loading="lazy"
                         decoding="async"
-                        class="block w-full h-full object-cover object-top group-hover:scale-105 transition duration-700">
+                        class="block w-full h-full object-cover object-[50%_20%] group-hover:scale-105 transition duration-700">
                     @if ($galeri->keterangan)
                         <span
                             class="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#1B281F]/85 via-[#1B281F]/30 to-transparent px-3 py-2 text-left text-[10.5px] font-medium text-[#FBF9F5] opacity-0 group-hover:opacity-100 transition duration-300">

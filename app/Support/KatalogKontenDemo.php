@@ -1405,6 +1405,111 @@ class KatalogKontenDemo
                 ],
             ],
 
+            'rose-floral' => [
+                'pria' => [
+                    'panggilan' => 'Alvaro',
+                    'lengkap' => 'Alvaro Mahendra Putra, S.T.',
+                    'ayah' => 'Bpk. Darmawan Mahendra',
+                    'ibu' => 'Ibu Ratih Kusumaningrum',
+                ],
+                'wanita' => [
+                    'panggilan' => 'Maura',
+                    'lengkap' => 'Maura Cantika Putri, S.Psi.',
+                    'ayah' => 'Bpk. Gunawan Santoso',
+                    'ibu' => 'Ibu Melati Anggraini',
+                ],
+                'foto_pria' => 'aset-demo/galeri/rose-floral/pria.webp',
+                'foto_wanita' => 'aset-demo/galeri/rose-floral/wanita.webp',
+                'foto_sampul' => 'aset-demo/sampul-rose-floral.webp',
+                'foto_pembuka' => 'aset-demo/galeri/rose-floral/galeri-02.webp',
+                'foto_penutup' => 'aset-demo/galeri/rose-floral/galeri-04.webp',
+                'musik_latar' => 'musik/beautiful-in-white.mp3',
+                'hari_lagi' => 33,
+                'sosial_media' => [
+                    'instagram_pria' => 'alvaro.mahendra',
+                    'instagram_wanita' => 'maura.cantika',
+                ],
+                'dress_code' => [
+                    'catatan' => 'Rose Château Garden — Dusty Rose, Blush Pink, Rosewood Maroon, Champagne Gold, atau Gading Lembut.',
+                    'warna' => ['#4E2233', '#B84A6D', '#E4B8C6', '#FBF3F5'],
+                ],
+                'turut_mengundang' => [
+                    'pihak_wanita' => "Keluarga Besar Bpk. Gunawan Santoso\nKeluarga Besar Ibu Melati Anggraini",
+                    'pihak_pria' => "Keluarga Besar Bpk. Darmawan Mahendra\nKeluarga Besar Ibu Ratih Kusumaningrum",
+                ],
+                'kutipan_ayat' => 'Dan di antara tanda-tanda kebesaran-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang. (QS. Ar-Rum: 21)',
+                'cerita_cinta' => [
+                    [
+                        'judul' => 'Taman Mawar Musim Semi',
+                        'tanggal' => 'Mei 2023',
+                        'cerita' => 'Pertemuan tak terduga di pameran arsitektur & taman bunga Bandung yang membuka percakapan hangat hingga senja.',
+                        'foto' => 'aset-demo/galeri/rose-floral/galeri-01.webp',
+                    ],
+                    [
+                        'judul' => 'Janji di Teras Château',
+                        'tanggal' => 'Februari 2026',
+                        'cerita' => 'Di tengah semerbak mawar blush dan peony yang bermekaran, kedua keluarga merestui langkah menuju ikatan suci.',
+                        'foto' => 'aset-demo/galeri/rose-floral/galeri-02.webp',
+                    ],
+                    [
+                        'judul' => 'Menuju Hari Bahagia',
+                        'tanggal' => 'Januari 2027',
+                        'cerita' => 'Dengan doa dan cinta yang bertumbuh setiap musim, kami siap melangkah bersama membangun rumah tangga penuh berkah.',
+                        'foto' => 'aset-demo/galeri/rose-floral/galeri-03.webp',
+                    ],
+                ],
+                'live_streaming' => [
+                    'aktif' => true,
+                    'platform' => 'YouTube Live Rose Château',
+                    'link' => 'https://youtube.com',
+                ],
+                'alamat_kado_fisik' => 'Jl. Ciumbuleuit Indah No. 18, Cidadap, Kota Bandung 40142',
+                'acara' => [
+                    [
+                        'nama_acara' => 'Akad Nikah',
+                        'waktu_mulai' => '08:30:00',
+                        'waktu_selesai' => '10:30:00',
+                        'zona_waktu' => 'WIB',
+                        'nama_tempat' => 'Château de Rose Chapel Bandung',
+                        'alamat_lengkap' => 'Jl. Bukit Pakar Timur No. 28, Cimenyan, Bandung, Jawa Barat',
+                        'link_maps' => 'https://maps.google.com/?q=Bukit+Pakar+Timur+Bandung',
+                    ],
+                    [
+                        'nama_acara' => 'Resepsi Taman Mawar',
+                        'waktu_mulai' => '11:30:00',
+                        'waktu_selesai' => '14:30:00',
+                        'zona_waktu' => 'WIB',
+                        'nama_tempat' => 'Grand Rose Garden Ballroom',
+                        'alamat_lengkap' => 'Jl. Bukit Pakar Timur No. 28, Cimenyan, Bandung, Jawa Barat',
+                        'link_maps' => 'https://maps.google.com/?q=Bukit+Pakar+Timur+Bandung',
+                    ],
+                ],
+                'galeri' => [
+                    ['lokasi_foto' => 'aset-demo/galeri/rose-floral/galeri-01.webp', 'keterangan' => 'Pelukan Hangat di Gerbang Mawar'],
+                    ['lokasi_foto' => 'aset-demo/galeri/rose-floral/galeri-02.webp', 'keterangan' => 'Langkah Bersama di Teras Château'],
+                    ['lokasi_foto' => 'aset-demo/galeri/rose-floral/galeri-03.webp', 'keterangan' => 'Cincin Janji & Peony Blush'],
+                    ['lokasi_foto' => 'aset-demo/galeri/rose-floral/galeri-04.webp', 'keterangan' => 'Tatapan Kasih Alvaro & Maura'],
+                    ['lokasi_foto' => 'aset-demo/galeri/rose-floral/galeri-05.webp', 'keterangan' => 'Detail Buket Peony & Gaun Renda'],
+                    ['lokasi_foto' => 'aset-demo/galeri/rose-floral/galeri-06.webp', 'keterangan' => 'Pesona Arsitektur Château Klasik'],
+                    ['lokasi_foto' => 'aset-demo/galeri/rose-floral/galeri-07.webp', 'keterangan' => 'Simbol Ikatan di Atas Pita Sutra'],
+                    ['lokasi_foto' => 'aset-demo/galeri/rose-floral/galeri-08.webp', 'keterangan' => 'Momen Bahagia di Taman Mawar'],
+                    ['lokasi_foto' => 'aset-demo/galeri/rose-floral/galeri-09.webp', 'keterangan' => 'Pesona Mempelai Wanita di Gerbang Mawar'],
+                    ['lokasi_foto' => 'aset-demo/galeri/rose-floral/galeri-10.webp', 'keterangan' => 'Senyum Bahagia di Halaman Château'],
+                ],
+                'amplop' => [
+                    ['nama_bank' => 'BCA', 'nomor_rekening' => '7740192834', 'atas_nama' => 'Alvaro Mahendra Putra'],
+                    ['nama_bank' => 'Mandiri', 'nomor_rekening' => '1310018293401', 'atas_nama' => 'Maura Cantika Putri'],
+                ],
+                'ucapan' => [
+                    ['nama_tamu' => 'Clarissa & Kevin', 'status_kehadiran' => 'hadir', 'jumlah_tamu' => 2, 'ucapan_doa' => 'MasyaAllah romantis banget tema istana mawarnya! Selamat menempuh hidup baru Alvaro & Maura!'],
+                    ['nama_tamu' => 'Nadine Larasati', 'status_kehadiran' => 'hadir', 'jumlah_tamu' => 2, 'ucapan_doa' => 'Semoga cinta kalian selalu mekar indah dan membawa ketenteraman selamanya.'],
+                    ['nama_tamu' => 'Bagas Prakoso', 'status_kehadiran' => 'hadir', 'jumlah_tamu' => 1, 'ucapan_doa' => 'Congrats bro Alvaro & Maura! Siap meluncur ke Bandung akhir pekan ini.'],
+                    ['nama_tamu' => 'Ibu Endang Bandung', 'status_kehadiran' => 'hadir', 'jumlah_tamu' => 3, 'ucapan_doa' => 'Barakallahu lakuma, semoga menjadi keluarga sakinah, mawaddah, warahmah.'],
+                    ['nama_tamu' => 'Tasya & Dimas', 'status_kehadiran' => 'ragu', 'jumlah_tamu' => 2, 'ucapan_doa' => 'Selamat berbahagia! Doa terbaik kami semoga perjalanan rumah tangga kalian selalu penuh berkah.'],
+                    ['nama_tamu' => 'Rizky Ramadhan', 'status_kehadiran' => 'hadir', 'jumlah_tamu' => 2, 'ucapan_doa' => 'Happy wedding Alvaro & Maura! Bahagia terus sampai kakek nenek!'],
+                ],
+            ],
+
             'islami-syari' => [
                 'pria' => [
                     'panggilan' => 'Zayd',
