@@ -27,6 +27,7 @@
             'enchanted-floral' => 'rounded-full border-2 border-[#DFCCA4] bg-[#1E3E3A]/92 text-[#F4F9F6] shadow-lg',
             'rose-floral' => 'rounded-full border-2 border-[#DFCCA4] bg-[#4A2031]/92 text-[#FBF3F5] shadow-lg',
             'azure-floral' => 'rounded-full border-2 border-[#D8D1EC] bg-[#373160]/92 text-[#F8F6FB] shadow-lg',
+            'sapphire-floral' => 'rounded-full border-2 border-[#D6E4EF] bg-[#1E3752]/92 text-[#F6F9FB] shadow-lg',
             'royal-ivory' => 'rounded-full border-2 border-[#E5C99B] bg-[#3B2E25]/92 text-[#FAF6EE] shadow-lg',
             default => 'rounded-full border-2 border-[#D4AF37] bg-[#141418]/92 text-[#F3E5AB] shadow-lg',
         };

@@ -1615,6 +1615,111 @@ class KatalogKontenDemo
                 ],
             ],
 
+            'sapphire-floral' => [
+                'pria' => [
+                    'panggilan' => 'Damian',
+                    'lengkap' => 'Damian Pratama Wijaya, S.T.',
+                    'ayah' => 'Bpk. Santoso Wijaya',
+                    'ibu' => 'Ibu Kartika Dewi',
+                ],
+                'wanita' => [
+                    'panggilan' => 'Clarissa',
+                    'lengkap' => 'Clarissa Maharani Putri, M.Ars.',
+                    'ayah' => 'Bpk. Budi Hartono',
+                    'ibu' => 'Ibu Amalia Kusuma',
+                ],
+                'foto_pria' => 'aset-demo/galeri/sapphire-floral/pria.webp',
+                'foto_wanita' => 'aset-demo/galeri/sapphire-floral/wanita.webp',
+                'foto_sampul' => 'aset-demo/sampul-sapphire-floral.webp',
+                'foto_pembuka' => 'aset-demo/galeri/sapphire-floral/galeri-01.webp',
+                'foto_penutup' => 'aset-demo/galeri/sapphire-floral/galeri-04.webp',
+                'musik_latar' => 'musik/cant-help-falling-in-love.mp3',
+                'hari_lagi' => 54,
+                'sosial_media' => [
+                    'instagram_pria' => 'damian.wijaya',
+                    'instagram_wanita' => 'clarissa.maharani',
+                ],
+                'dress_code' => [
+                    'catatan' => 'Sapphire Courtyard Garden — Sapphire Blue, Porcelain Slate, Dusty Blue, Ivory Cream, atau Silver Mist.',
+                    'warna' => ['#1E3752', '#3A6799', '#9CB7CE', '#F6F9FB'],
+                ],
+                'turut_mengundang' => [
+                    'pihak_wanita' => "Keluarga Besar Bpk. Budi Hartono\nKeluarga Besar Ibu Amalia Kusuma",
+                    'pihak_pria' => "Keluarga Besar Bpk. Santoso Wijaya\nKeluarga Besar Ibu Kartika Dewi",
+                ],
+                'kutipan_ayat' => 'Dan di antara tanda-tanda kebesaran-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang. (QS. Ar-Rum: 21)',
+                'cerita_cinta' => [
+                    [
+                        'judul' => 'Pertemuan di Pelataran Kota Tua',
+                        'tanggal' => 'Juni 2023',
+                        'cerita' => 'Berawal dari diskusi pelestarian bangunan klasik di sore yang teduh, percakapan hangat kami perlahan tumbuh menjadi kisah penuh makna.',
+                        'foto' => 'aset-demo/galeri/sapphire-floral/galeri-01.webp',
+                    ],
+                    [
+                        'judul' => 'Lamaran di Taman Air Mancur',
+                        'tanggal' => 'April 2026',
+                        'cerita' => 'Dikelilingi semerbak mawar biru dan gading, kedua keluarga besar merestui langkah kami menuju ikatan suci pernikahan.',
+                        'foto' => 'aset-demo/galeri/sapphire-floral/galeri-06.webp',
+                    ],
+                    [
+                        'judul' => 'Menuju Pelaminan Suci',
+                        'tanggal' => 'Februari 2027',
+                        'cerita' => 'Dengan doa dan keyakinan yang tenang sebiru langit pagi, kami siap melangkah bersama membangun rumah tangga penuh berkah.',
+                        'foto' => 'aset-demo/galeri/sapphire-floral/galeri-07.webp',
+                    ],
+                ],
+                'live_streaming' => [
+                    'aktif' => true,
+                    'platform' => 'YouTube Live Sapphire Courtyard',
+                    'link' => 'https://youtube.com',
+                ],
+                'alamat_kado_fisik' => 'Jl. Dharmawangsa Raya No. 22, Kebayoran Baru, Jakarta Selatan 12160',
+                'acara' => [
+                    [
+                        'nama_acara' => 'Akad Nikah',
+                        'waktu_mulai' => '08:30:00',
+                        'waktu_selesai' => '10:30:00',
+                        'zona_waktu' => 'WIB',
+                        'nama_tempat' => 'Sapphire Courtyard Heritage Chapel',
+                        'alamat_lengkap' => 'Jl. Brawijaya VIII No. 12, Kebayoran Baru, Jakarta Selatan',
+                        'link_maps' => 'https://maps.google.com/?q=Kebayoran+Baru+Jakarta+Selatan',
+                    ],
+                    [
+                        'nama_acara' => 'Resepsi Taman Air Mancur',
+                        'waktu_mulai' => '11:30:00',
+                        'waktu_selesai' => '14:30:00',
+                        'zona_waktu' => 'WIB',
+                        'nama_tempat' => 'Grand Porcelain Fountain Pavilion',
+                        'alamat_lengkap' => 'Jl. Brawijaya VIII No. 12, Kebayoran Baru, Jakarta Selatan',
+                        'link_maps' => 'https://maps.google.com/?q=Kebayoran+Baru+Jakarta+Selatan',
+                    ],
+                ],
+                'galeri' => [
+                    ['lokasi_foto' => 'aset-demo/galeri/sapphire-floral/galeri-01.webp', 'keterangan' => 'Pelataran Air Mancur Klasik'],
+                    ['lokasi_foto' => 'aset-demo/galeri/sapphire-floral/galeri-02.webp', 'keterangan' => 'Tatapan Hangat Damian & Clarissa'],
+                    ['lokasi_foto' => 'aset-demo/galeri/sapphire-floral/galeri-03.webp', 'keterangan' => 'Pesona Clarissa & Buket Mawar Biru'],
+                    ['lokasi_foto' => 'aset-demo/galeri/sapphire-floral/galeri-04.webp', 'keterangan' => 'Momen Syahdu di Bawah Lengkungan Batu'],
+                    ['lokasi_foto' => 'aset-demo/galeri/sapphire-floral/galeri-05.webp', 'keterangan' => 'Damian di Gerbang Mawar Safir'],
+                    ['lokasi_foto' => 'aset-demo/galeri/sapphire-floral/galeri-06.webp', 'keterangan' => 'Teras Air Mancur & Mawar Biru'],
+                    ['lokasi_foto' => 'aset-demo/galeri/sapphire-floral/galeri-07.webp', 'keterangan' => 'Detail Buket Mawar Biru & Gading'],
+                    ['lokasi_foto' => 'aset-demo/galeri/sapphire-floral/galeri-08.webp', 'keterangan' => 'Air Mancur Bertingkat & Mawar Merambat'],
+                    ['lokasi_foto' => 'aset-demo/galeri/sapphire-floral/galeri-09.webp', 'keterangan' => 'Genggaman Janji Damian & Clarissa'],
+                    ['lokasi_foto' => 'aset-demo/galeri/sapphire-floral/galeri-10.webp', 'keterangan' => 'Balkon Klasik & Pesona Taman Biru'],
+                ],
+                'amplop' => [
+                    ['nama_bank' => 'BCA', 'nomor_rekening' => '5480291746', 'atas_nama' => 'Damian Pratama Wijaya'],
+                    ['nama_bank' => 'Mandiri', 'nomor_rekening' => '1260019482731', 'atas_nama' => 'Clarissa Maharani Putri'],
+                ],
+                'ucapan' => [
+                    ['nama_tamu' => 'Giselle & Alvin', 'status_kehadiran' => 'hadir', 'jumlah_tamu' => 2, 'ucapan_doa' => 'Elegan banget nuansa biru porselen dan mawar safirnya! Selamat berbahagia Damian & Clarissa!'],
+                    ['nama_tamu' => 'Vania Kusumadewi', 'status_kehadiran' => 'hadir', 'jumlah_tamu' => 2, 'ucapan_doa' => 'Semoga cinta kalian selalu tenang, hangat, dan penuh keberkahan hingga akhir hayat.'],
+                    ['nama_tamu' => 'Reza Mahendra', 'status_kehadiran' => 'hadir', 'jumlah_tamu' => 1, 'ucapan_doa' => 'Selamat menempuh hidup baru bro Damian & Clarissa! Sampai ketemu di Kebayoran!'],
+                    ['nama_tamu' => 'Ibu Hendra & Keluarga', 'status_kehadiran' => 'hadir', 'jumlah_tamu' => 3, 'ucapan_doa' => 'Barakallahu lakuma, semoga menjadi keluarga sakinah, mawaddah, warahmah.'],
+                    ['nama_tamu' => 'Shinta & Adrian', 'status_kehadiran' => 'ragu', 'jumlah_tamu' => 2, 'ucapan_doa' => 'Doa terbaik untuk kalian berdua, semoga segala persiapan dilancarkan sampai hari H.'],
+                    ['nama_tamu' => 'Fajar Nugroho', 'status_kehadiran' => 'hadir', 'jumlah_tamu' => 2, 'ucapan_doa' => 'Happy wedding Damian & Clarissa! Langgeng terus sampai kakek nenek!'],
+                ],
+            ],
+
             'islami-syari' => [
                 'pria' => [
                     'panggilan' => 'Zayd',

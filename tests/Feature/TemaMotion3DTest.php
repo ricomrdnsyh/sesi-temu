@@ -2087,4 +2087,108 @@ class TemaMotion3DTest extends TestCase
             ->assertSee('aset-tema/azure-floral/hero-poster.webp', false)
             ->assertSee('aset-tema/azure-floral/sampul-mockup.webp', false);
     }
+
+    public function test_sapphire_floral_merender_video_hero_poster_dan_seksi_lengkap(): void
+    {
+        $daftarFileWajib = [
+            'aset-tema/sapphire-floral/hero-video.mp4',
+            'aset-tema/sapphire-floral/hero-video.webm',
+            'aset-tema/sapphire-floral/hero-poster.webp',
+            'aset-tema/sapphire-floral/sampul-mockup.webp',
+            'aset-tema/sapphire-floral/latar-hero-polos.webp',
+            'aset-tema/sapphire-floral/latar-utama.webp',
+            'aset-tema/sapphire-floral/mahkota-sapphire.webp',
+            'aset-tema/sapphire-floral/garland-sapphire.webp',
+            'aset-tema/sapphire-floral/bingkai-sapphire-sampul.webp',
+            'aset-tema/sapphire-floral/bingkai-sapphire-mempelai.webp',
+            'aset-tema/sapphire-floral/bunga-sudut-sapphire.webp',
+            'aset-tema/sapphire-floral/bunga-penutup-sapphire.webp',
+            'aset-tema/sapphire-floral/mawar-aksen-sapphire.webp',
+            'aset-demo/tema-sapphire-floral.webp',
+            'aset-demo/sampul-sapphire-floral.webp',
+            'aset-demo/galeri/sapphire-floral/pria.webp',
+            'aset-demo/galeri/sapphire-floral/wanita.webp',
+            'aset-demo/galeri/sapphire-floral/galeri-01.webp',
+            'aset-demo/galeri/sapphire-floral/galeri-10.webp',
+        ];
+
+        foreach ($daftarFileWajib as $jalur) {
+            $this->assertFileExists(public_path($jalur), "Aset Sapphire Floral {$jalur} wajib ada.");
+        }
+
+        Tema::updateOrCreate(
+            ['slug' => 'sapphire-floral'],
+            [
+                'nama_tema' => 'Sapphire Floral',
+                'kategori' => 'floral',
+                'tier' => 'eksklusif',
+                'harga' => 129000,
+                'lokasi_view' => 'tema.sapphire-floral.index',
+                'gambar_pratinjau' => 'aset-demo/tema-sapphire-floral.webp',
+                'aktif' => true,
+            ]
+        );
+
+        $respon = $this->get('/demo/sapphire-floral?kanvas=1')
+            ->assertOk()
+            ->assertSee('aset-tema/sapphire-floral/hero-video.mp4', false)
+            ->assertSee('aset-tema/sapphire-floral/hero-video.webm', false)
+            ->assertSee('aset-tema/sapphire-floral/latar-hero-polos.webp', false)
+            ->assertSee('aset-tema/sapphire-floral/mahkota-sapphire.webp', false)
+            ->assertSee('aset-tema/sapphire-floral/bingkai-sapphire-sampul.webp', false)
+            ->assertSee('aset-tema/sapphire-floral/bunga-sudut-sapphire.webp', false)
+            ->assertSee('aset-tema/sapphire-floral/mawar-aksen-sapphire.webp', false)
+            ->assertSee('aset-demo/galeri/sapphire-floral/pria.webp', false)
+            ->assertSee('aset-demo/galeri/sapphire-floral/wanita.webp', false)
+            ->assertSee('aset-demo/galeri/sapphire-floral/galeri-10.webp', false)
+            ->assertSee('Damian', false)
+            ->assertSee('Clarissa', false)
+            ->assertSee('data-section-pembuka="sapphire"', false)
+            ->assertSee('data-layout-mempelai="sapphire"', false)
+            ->assertSee('data-layout-countdown="sapphire"', false)
+            ->assertSee('data-layout-acara="sapphire"', false)
+            ->assertSee('data-cerita-sapphire-floral', false)
+            ->assertSee('data-layout-galeri="sapphire"', false)
+            ->assertSee('data-layout-penutup="sapphire"', false)
+            ->assertSee('data-alur-cerita', false)
+            ->assertDontSee('aset-tema/classic-floral/', false)
+            ->assertDontSee('aset-tema/enchanted-floral/', false)
+            ->assertDontSee('aset-tema/rose-floral/', false)
+            ->assertDontSee('aset-tema/azure-floral/', false);
+
+        $html = $respon->getContent();
+        $urutan = [
+            strpos($html, 'data-section-pembuka="sapphire"'),
+            strpos($html, 'data-layout-mempelai="sapphire"'),
+            strpos($html, 'slideshowGaleri('),
+            strpos($html, 'data-layout-countdown="sapphire"'),
+            strpos($html, 'data-layout-acara="sapphire"'),
+            strpos($html, 'data-section-dress-code="sapphire"'),
+            strpos($html, 'data-cerita-sapphire-floral'),
+            strpos($html, 'data-layout-galeri="sapphire"'),
+            strpos($html, 'data-layout-amplop'),
+            strpos($html, 'id="buku-tamu"'),
+            strpos($html, 'data-section-doa-pengantin="sapphire"'),
+            strpos($html, 'data-section-turut-mengundang="sapphire"'),
+            strpos($html, 'data-layout-penutup="sapphire"'),
+        ];
+
+        for ($i = 0; $i < count($urutan); $i++) {
+            $this->assertNotFalse($urutan[$i], "Seksi ke-{$i} harus terender pada tema Sapphire Floral.");
+            if ($i > 0) {
+                $this->assertGreaterThan($urutan[$i - 1], $urutan[$i], "Urutan seksi ke-{$i} harus setelah seksi sebelumnya.");
+            }
+        }
+
+        $this->get('/demo/sapphire-floral?kanvas=1&tf=1')
+            ->assertOk()
+            ->assertDontSee('aset-demo/galeri/sapphire-floral/pria.webp', false)
+            ->assertDontSee('aset-demo/sampul-sapphire-floral.webp', false);
+
+        $this->get('/')
+            ->assertOk()
+            ->assertSee('Sapphire Floral', false)
+            ->assertSee('aset-tema/sapphire-floral/hero-poster.webp', false)
+            ->assertSee('aset-tema/sapphire-floral/sampul-mockup.webp', false);
+    }
 }
