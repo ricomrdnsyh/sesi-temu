@@ -2270,4 +2270,85 @@ class TemaMotion3DTest extends TestCase
             ->assertSee('aset-tema/vintage-floral/hero-poster.webp', false)
             ->assertSee('aset-tema/vintage-floral/sampul-mockup.webp', false);
     }
+
+    public function test_golden_floral_merender_video_hero_poster_dan_seksi_lengkap(): void
+    {
+        Tema::updateOrCreate(
+            ['slug' => 'golden-floral'],
+            [
+                'nama_tema' => 'Golden Floral',
+                'kategori' => 'floral',
+                'tier' => 'eksklusif',
+                'harga' => 129000,
+                'lokasi_view' => 'tema.golden-floral.index',
+                'gambar_pratinjau' => 'aset-demo/tema-golden-floral.webp',
+                'aktif' => true,
+            ]
+        );
+
+        $respon = $this->get('/demo/golden-floral?kanvas=1')
+            ->assertOk()
+            ->assertSee('aset-tema/golden-floral/hero-video.mp4', false)
+            ->assertSee('aset-tema/golden-floral/hero-video.webm', false)
+            ->assertSee('aset-tema/golden-floral/latar-hero-polos.webp', false)
+            ->assertSee('aset-tema/golden-floral/mahkota-golden.webp', false)
+            ->assertSee('aset-tema/golden-floral/bingkai-golden-sampul.webp', false)
+            ->assertSee('aset-tema/golden-floral/bunga-aksen-golden.webp', false)
+            ->assertSee('aset-tema/golden-floral/bunga-penutup-golden.webp', false)
+            ->assertSee('aset-tema/golden-floral/merak-golden.webp', false)
+            ->assertSee('aset-demo/galeri/golden-floral/pria.webp', false)
+            ->assertSee('aset-demo/galeri/golden-floral/wanita.webp', false)
+            ->assertSee('aset-demo/galeri/golden-floral/galeri-10.webp', false)
+            ->assertSee('Adrian', false)
+            ->assertSee('Aurelia', false)
+            ->assertSee('data-layout-pembuka="golden"', false)
+            ->assertSee('data-layout-mempelai="golden"', false)
+            ->assertSee('data-layout-countdown="golden"', false)
+            ->assertSee('data-layout-acara="golden"', false)
+            ->assertSee('data-cerita-golden-floral', false)
+            ->assertSee('data-layout-galeri="golden"', false)
+            ->assertSee('data-layout-penutup="golden"', false)
+            ->assertSee('data-alur-cerita', false)
+            ->assertDontSee('aset-tema/classic-floral/', false)
+            ->assertDontSee('aset-tema/enchanted-floral/', false)
+            ->assertDontSee('aset-tema/rose-floral/', false)
+            ->assertDontSee('aset-tema/azure-floral/', false)
+            ->assertDontSee('aset-tema/sapphire-floral/', false)
+            ->assertDontSee('aset-tema/vintage-floral/', false);
+
+        $html = $respon->getContent();
+        $urutan = [
+            strpos($html, 'data-layout-pembuka="golden"'),
+            strpos($html, 'data-layout-mempelai="golden"'),
+            strpos($html, 'slideshowGaleri('),
+            strpos($html, 'data-layout-countdown="golden"'),
+            strpos($html, 'data-layout-acara="golden"'),
+            strpos($html, 'data-section-dress-code="golden"'),
+            strpos($html, 'data-cerita-golden-floral'),
+            strpos($html, 'data-layout-galeri="golden"'),
+            strpos($html, 'data-layout-amplop'),
+            strpos($html, 'id="buku-tamu"'),
+            strpos($html, 'data-section-doa-pengantin="golden"'),
+            strpos($html, 'data-section-turut-mengundang="golden"'),
+            strpos($html, 'data-layout-penutup="golden"'),
+        ];
+
+        for ($i = 0; $i < count($urutan); $i++) {
+            $this->assertNotFalse($urutan[$i], "Seksi ke-{$i} harus terender pada tema Golden Floral.");
+            if ($i > 0) {
+                $this->assertGreaterThan($urutan[$i - 1], $urutan[$i], "Urutan seksi ke-{$i} harus setelah seksi sebelumnya.");
+            }
+        }
+
+        $this->get('/demo/golden-floral?kanvas=1&tf=1')
+            ->assertOk()
+            ->assertDontSee('aset-demo/galeri/golden-floral/pria.webp', false)
+            ->assertDontSee('aset-demo/sampul-golden-floral.webp', false);
+
+        $this->get('/')
+            ->assertOk()
+            ->assertSee('Golden Floral', false)
+            ->assertSee('aset-tema/golden-floral/hero-poster.webp', false)
+            ->assertSee('aset-tema/golden-floral/sampul-mockup.webp', false);
+    }
 }

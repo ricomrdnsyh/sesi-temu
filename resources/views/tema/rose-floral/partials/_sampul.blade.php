@@ -62,54 +62,52 @@
         {{-- Bingkai Luar Kubah Ganda Champagne-Blush --}}
         <div
             aria-hidden="true"
-            class="pointer-events-none absolute inset-3 sm:inset-3.5 rounded-t-[10rem] rounded-b-[1.5rem] border border-[#DFCCA4]/52 z-[12]"
+            class="pointer-events-none absolute inset-3.5 sm:inset-4 rounded-t-[13rem] rounded-b-[1.9rem] border border-[#DFCCA4]/55 z-[12]"
         >
-            <div class="absolute inset-[5px] rounded-t-[9.6rem] rounded-b-[1.2rem] border border-[#F0B6C8]/28"></div>
-            <span class="absolute -top-[3.5px] left-1/2 -translate-x-1/2 w-2 h-2 rotate-45 bg-[#4E2233] border border-[#F4E6C8]"></span>
-            <span class="absolute bottom-3 left-3 w-1.5 h-1.5 rotate-45 bg-[#DFCCA4]/80"></span>
-            <span class="absolute bottom-3 right-3 w-1.5 h-1.5 rotate-45 bg-[#DFCCA4]/80"></span>
+            <div class="absolute inset-[5px] rounded-t-[12.6rem] rounded-b-[1.55rem] border border-[#F0B6C8]/28"></div>
+            <span class="absolute -top-[5px] left-1/2 -translate-x-1/2 w-2.5 h-2.5 rotate-45 bg-[#4E2233] border border-[#F4E6C8]"></span>
+            <span class="absolute bottom-3 left-3 w-1.5 h-1.5 rotate-45 bg-[#DFCCA4]/85"></span>
+            <span class="absolute bottom-3 right-3 w-1.5 h-1.5 rotate-45 bg-[#DFCCA4]/85"></span>
         </div>
 
         @include('komponen-undangan.lapisan-motion', ['efekMotion' => 'kelopak', 'konteks' => 'sampul'])
 
         @if ($pakaiFotoSampul)
             {{-- Header Regal Mahkota Istana Mawar di Atas Potret --}}
-            <header class="relative z-20 shrink-0 flex flex-col items-center px-8 {{ $tampilBarDemo ? 'pt-7 sm:pt-8' : 'pt-8 sm:pt-9' }} pb-1 text-center text-[#FBF3F5] rose-masuk-1">
-                <div class="flex items-center justify-center gap-2.5">
-                    <span aria-hidden="true" class="h-px w-8 bg-gradient-to-r from-transparent to-[#DFCCA4]/80"></span>
-                    <span aria-hidden="true" class="w-1 h-1 rotate-45 bg-[#F0B6C8]"></span>
-                    <img
-                        src="{{ $asetRose['mahkota'] }}"
-                        alt=""
-                        aria-hidden="true"
-                        decoding="async"
-                        class="w-26 sm:w-28 opacity-95 drop-shadow-[0_4px_12px_rgba(32,10,19,0.75)] animasi-ayun-3d"
-                    >
-                    <span aria-hidden="true" class="w-1 h-1 rotate-45 bg-[#F0B6C8]"></span>
-                    <span aria-hidden="true" class="h-px w-8 bg-gradient-to-l from-transparent to-[#DFCCA4]/80"></span>
-                </div>
+            <header class="relative z-20 shrink-0 px-7 pt-7 sm:pt-8 pb-1 text-center text-[#FBF3F5]">
+                <div class="rose-masuk-1 flex flex-col items-center space-y-1.5">
+                    <div class="flex items-center justify-center gap-2.5 pb-0.5">
+                        <span aria-hidden="true" class="h-px w-8 bg-gradient-to-r from-transparent to-[#DFCCA4]/85"></span>
+                        <span aria-hidden="true" class="w-1.5 h-1.5 rotate-45 bg-[#F0B6C8]"></span>
+                        <img
+                            src="{{ $asetRose['mahkota'] }}"
+                            alt=""
+                            aria-hidden="true"
+                            decoding="async"
+                            class="w-24 sm:w-26 opacity-95 drop-shadow-[0_4px_12px_rgba(32,10,19,0.75)] animasi-ayun-3d"
+                        >
+                        <span aria-hidden="true" class="w-1.5 h-1.5 rotate-45 bg-[#F0B6C8]"></span>
+                        <span aria-hidden="true" class="h-px w-8 bg-gradient-to-l from-transparent to-[#DFCCA4]/85"></span>
+                    </div>
 
-                <p class="mt-1.5 text-[8.5px] sm:text-[9px] font-semibold uppercase tracking-[0.38em] text-[#F0B6C8]">
-                    {{ $undangan->teksKustom('sampul_judul', 'The Wedding Of') }}
-                </p>
+                    <p class="text-[9px] font-bold uppercase tracking-[0.4em] text-[#F0B6C8]">
+                        {{ $undangan->teksKustom('sampul_judul', 'The Wedding Of') }}
+                    </p>
 
-                <h1 class="mt-0.5 flex flex-wrap items-baseline justify-center gap-x-2 text-white drop-shadow-[0_4px_18px_rgba(32,10,19,0.82)]">
-                    <span class="font-kaligrafi font-normal text-[2.25rem] sm:text-[2.55rem] tracking-[0.01em] leading-[1.08]">
+                    <h1 class="font-kaligrafi text-[2.45rem] sm:text-[2.85rem] font-normal tracking-[0.02em] leading-[1.04] text-white drop-shadow-[0_4px_14px_rgba(32,10,19,0.8)]">
                         {{ $undangan->nama_panggilan_pria }}
-                    </span>
-                    <span class="rose-serif italic font-semibold text-[1.75rem] sm:text-[2rem] text-[#DFCCA4] leading-none">
-                        &amp;
-                    </span>
-                    <span class="font-kaligrafi font-normal text-[2.25rem] sm:text-[2.55rem] tracking-[0.01em] leading-[1.08]">
+                        <span class="rose-serif italic text-[1.75rem] sm:text-[2.05rem] text-[#DFCCA4] mx-0.5">&amp;</span>
                         {{ $undangan->nama_panggilan_wanita }}
-                    </span>
-                </h1>
+                    </h1>
 
-                <p class="mt-1 inline-flex items-center gap-2 text-[8.5px] sm:text-[9px] font-medium uppercase tracking-[0.28em] text-[#F4E6C8]/92">
-                    <span class="w-1 h-1 rotate-45 bg-[#F0B6C8]"></span>
-                    <span>{{ $tanggalLengkap }}</span>
-                    <span class="w-1 h-1 rotate-45 bg-[#F0B6C8]"></span>
-                </p>
+                    <div class="flex items-center justify-center gap-2.5 pt-0.5">
+                        <span aria-hidden="true" class="w-1 h-1 rotate-45 bg-[#F0B6C8]"></span>
+                        <p class="text-[9.5px] sm:text-[10px] font-semibold uppercase tracking-[0.26em] text-[#F4E6C8]">
+                            {{ $tanggalLengkap }}
+                        </p>
+                        <span aria-hidden="true" class="w-1 h-1 rotate-45 bg-[#F0B6C8]"></span>
+                    </div>
+                </div>
             </header>
 
             {{-- Potret Mempelai di Dalam Kartus Emas Bertakik Rose Floral + Segel Monogram --}}
@@ -163,7 +161,7 @@
             {{-- Blok Plakat Tamu Frosted Rosewood & Tombol Pearl Kilau --}}
             <div class="relative z-20 shrink-0 px-7 pt-0 pb-16 sm:pb-[4.5rem] text-center text-[#FBF3F5]">
                 <div class="rose-masuk-3 space-y-2.5">
-                    <div class="relative mx-auto max-w-[278px] rounded-2xl border border-[#DFCCA4]/48 bg-[#2E111D]/78 backdrop-blur-sm px-5 py-2.5 shadow-[0_12px_26px_-10px_rgba(20,7,13,0.85)]">
+                    <div class="relative mx-auto max-w-[278px] min-h-[64px] flex flex-col justify-center rounded-2xl border border-[#DFCCA4]/55 bg-[#2E111D]/80 backdrop-blur-sm px-5 py-2.5 shadow-[0_12px_26px_-10px_rgba(20,7,13,0.85)]">
                         <span aria-hidden="true" class="absolute top-1.5 left-1.5 w-1 h-1 rotate-45 bg-[#F0B6C8]"></span>
                         <span aria-hidden="true" class="absolute top-1.5 right-1.5 w-1 h-1 rotate-45 bg-[#F0B6C8]"></span>
                         <span aria-hidden="true" class="absolute bottom-1.5 left-1.5 w-1 h-1 rotate-45 bg-[#F0B6C8]"></span>
@@ -172,7 +170,7 @@
                         <p class="text-[8px] font-semibold uppercase tracking-[0.26em] text-[#F0B6C8]">
                             {{ $undangan->teksKustom('sampul_sapaan', 'Kepada Yth. Bapak/Ibu/Saudara/i') }}
                         </p>
-                        <p class="mt-0.5 rose-serif text-[1.32rem] sm:text-[1.44rem] font-semibold text-white leading-snug drop-shadow-[0_2px_10px_rgba(20,7,13,0.75)]">
+                        <p class="rose-serif text-[1.4rem] sm:text-[1.55rem] font-bold tracking-tight text-white leading-tight mt-0.5 truncate">
                             {{ $namaTamu }}
                         </p>
                     </div>
@@ -183,9 +181,9 @@
                             @pointerenter.once="panaskanVideoHero && panaskanVideoHero()"
                             @touchstart.once.passive="panaskanVideoHero && panaskanVideoHero()"
                             @click="bukaUndangan()"
-                            class="rose-tombol-pearl rose-tombol-kilau relative overflow-hidden inline-flex items-center justify-center gap-2 rounded-full ring-1 ring-[#DFCCA4]/58 ring-offset-2 ring-offset-[#32121F] px-8 py-2.5 text-[10.5px] sm:text-[11px] font-bold uppercase tracking-[0.22em] active:scale-[0.98] transition cursor-pointer"
+                            class="rose-tombol-pearl rose-tombol-kilau relative overflow-hidden inline-flex items-center justify-center gap-2.5 min-w-[222px] rounded-full px-8 py-3 text-[11px] font-bold uppercase tracking-[0.22em] transition active:scale-95 cursor-pointer"
                         >
-                            <svg class="w-3.5 h-3.5 shrink-0 text-[#B84A6D]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <svg class="w-4 h-4 shrink-0 text-[#B84A6D]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                 <rect width="20" height="16" x="2" y="4" rx="2"/>
                                 <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
                             </svg>
@@ -193,7 +191,7 @@
                         </button>
                     </div>
 
-                    <p class="text-[8.5px] italic text-[#F4E6C8]/82 tracking-wide max-w-[235px] mx-auto leading-snug drop-shadow-[0_1px_6px_rgba(20,7,13,0.85)]">
+                    <p class="text-[9.5px] italic text-[#F4E6C8]/82 leading-snug">
                         {{ $undangan->teksKustom('sampul_catatan', 'Mohon maaf apabila ada kesalahan penulisan nama/gelar') }}
                     </p>
                 </div>
@@ -230,7 +228,7 @@
                     </div>
 
                     <div class="rose-masuk-2 pt-1">
-                        <div class="relative mx-auto max-w-[274px] rounded-2xl border border-[#DFCCA4]/48 bg-[#2E111D]/78 backdrop-blur-sm px-5 py-2.5">
+                        <div class="relative mx-auto max-w-[278px] min-h-[64px] flex flex-col justify-center rounded-2xl border border-[#DFCCA4]/55 bg-[#2E111D]/80 backdrop-blur-sm px-5 py-2.5">
                             <span aria-hidden="true" class="absolute top-1.5 left-1.5 w-1 h-1 rotate-45 bg-[#F0B6C8]"></span>
                             <span aria-hidden="true" class="absolute top-1.5 right-1.5 w-1 h-1 rotate-45 bg-[#F0B6C8]"></span>
                             <span aria-hidden="true" class="absolute bottom-1.5 left-1.5 w-1 h-1 rotate-45 bg-[#F0B6C8]"></span>
@@ -239,7 +237,7 @@
                             <p class="text-[8px] font-semibold uppercase tracking-[0.26em] text-[#F0B6C8]">
                                 {{ $undangan->teksKustom('sampul_sapaan', 'Kepada Yth. Bapak/Ibu/Saudara/i') }}
                             </p>
-                            <p class="mt-0.5 rose-serif text-[1.32rem] sm:text-[1.44rem] font-semibold text-white leading-snug">
+                            <p class="rose-serif text-[1.4rem] sm:text-[1.55rem] font-bold tracking-tight text-white leading-tight mt-0.5 truncate">
                                 {{ $namaTamu }}
                             </p>
                         </div>
@@ -252,9 +250,9 @@
                                 @pointerenter.once="panaskanVideoHero && panaskanVideoHero()"
                                 @touchstart.once.passive="panaskanVideoHero && panaskanVideoHero()"
                                 @click="bukaUndangan()"
-                                class="rose-tombol-pearl rose-tombol-kilau relative overflow-hidden inline-flex items-center justify-center gap-2 rounded-full ring-1 ring-[#DFCCA4]/58 ring-offset-2 ring-offset-[#32121F] px-8 py-2.5 text-[11px] sm:text-xs font-bold uppercase tracking-[0.2em] active:scale-[0.98] transition cursor-pointer"
+                                class="rose-tombol-pearl rose-tombol-kilau relative overflow-hidden inline-flex items-center justify-center gap-2.5 min-w-[222px] rounded-full px-8 py-3 text-[11px] font-bold uppercase tracking-[0.22em] transition active:scale-95 cursor-pointer"
                             >
-                                <svg class="w-3.5 h-3.5 shrink-0 text-[#B84A6D]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <svg class="w-4 h-4 shrink-0 text-[#B84A6D]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                     <rect width="20" height="16" x="2" y="4" rx="2"/>
                                     <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
                                 </svg>
@@ -262,7 +260,7 @@
                             </button>
                         </div>
 
-                        <p class="text-[9px] italic text-[#F4E6C8]/80 max-w-[235px] mx-auto leading-relaxed">
+                        <p class="text-[9.5px] italic text-[#F4E6C8]/82 leading-snug">
                             {{ $undangan->teksKustom('sampul_catatan', 'Mohon maaf apabila ada kesalahan penulisan nama/gelar') }}
                         </p>
                     </div>

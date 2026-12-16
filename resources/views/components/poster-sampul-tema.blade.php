@@ -29,6 +29,7 @@
     $adalahAzureFloral = $tema->slug === 'azure-floral';
     $adalahSapphireFloral = $tema->slug === 'sapphire-floral';
     $adalahVintageFloral = $tema->slug === 'vintage-floral';
+    $adalahGoldenFloral = $tema->slug === 'golden-floral';
     $adalahEditorialMonokrom = $tema->slug === 'editorial-monokrom';
     $adalahLuxuryNoir = $tema->slug === 'luxury-noir';
     $adalahRoyalIvory = $tema->slug === 'royal-ivory';
@@ -203,6 +204,13 @@
         ]
         : [];
 
+    $asetPosterGolden = $adalahGoldenFloral
+        ? [
+            'mahkota' => asset('aset-tema/golden-floral/mahkota-golden.webp?v=1'),
+            'heroPoster' => asset('aset-tema/golden-floral/hero-poster.webp?v=1'),
+        ]
+        : [];
+
     $asetPosterEditorial = $adalahEditorialMonokrom
         ? [
             'latar' => asset('aset-tema/editorial-monokrom/latar-utama.webp'),
@@ -238,6 +246,7 @@
         $adalahAzureFloral,
         $adalahSapphireFloral,
         $adalahVintageFloral,
+        $adalahGoldenFloral,
         $adalahAdatJawa,
         $adalahJawaEmerald,
         $adalahJawaMaroon,
@@ -258,6 +267,7 @@
         $adalahAzureFloral ||
         $adalahSapphireFloral ||
         $adalahVintageFloral ||
+        $adalahGoldenFloral ||
         $adalahRoyalIvory ||
         $adalahJawaMaroon ||
         $adalahJawaNila ||
@@ -275,7 +285,7 @@
             !$adalahEditorialMonokrom &&
             !$adalahLuxuryNoir &&
             empty($poster['gelap']));
-    $homeHeroGelap = $adalahClassicFloral || $adalahEnchantedFloral || $adalahRoseFloral || $adalahAzureFloral || $adalahSapphireFloral || $adalahVintageFloral;
+    $homeHeroGelap = $adalahClassicFloral || $adalahEnchantedFloral || $adalahRoseFloral || $adalahAzureFloral || $adalahSapphireFloral || $adalahVintageFloral || $adalahGoldenFloral;
 
     $statusInteriorGelap =
         $adalahRoyalIvory ||
@@ -289,6 +299,7 @@
             !$adalahAzureFloral &&
             !$adalahSapphireFloral &&
             !$adalahVintageFloral &&
+            !$adalahGoldenFloral &&
             !$adalahAdatJawa &&
             !$adalahJawaEmerald &&
             !$adalahJawaMaroon &&
@@ -312,6 +323,7 @@
             !$adalahAzureFloral &&
             !$adalahSapphireFloral &&
             !$adalahVintageFloral &&
+            !$adalahGoldenFloral &&
             !$adalahAdatJawa &&
             !$adalahJawaEmerald &&
             !$adalahJawaMaroon &&
@@ -735,6 +747,38 @@
                         </p>
                         <p class="uppercase font-bold leading-none"
                             style="margin-top: 1.1cqw; font-size: 1.02cqw; letter-spacing: 0.22em; color: #6E4E3B;">
+                            {{ $poster['tanggal_pendek'] }}
+                        </p>
+                    </div>
+                </div>
+            @elseif ($adalahGoldenFloral)
+                <div class="relative w-full h-full overflow-hidden text-center" style="background: #FFF9E4;">
+                    <img src="{{ $asetPosterGolden['heroPoster'] }}" alt="{{ $tema->nama_tema }}" loading="lazy"
+                        class="absolute inset-0 w-full h-full object-cover object-center">
+                    <div class="absolute z-20 flex flex-col items-center justify-center text-center"
+                        style="inset: 22% 14% 28% 14%;">
+                        <img src="{{ $asetPosterGolden['mahkota'] }}" alt="" aria-hidden="true"
+                            loading="lazy" class="mx-auto" style="width: 9.2cqw; margin-bottom: 0.45cqw;">
+                        <p class="uppercase font-bold leading-none"
+                            style="font-size: 0.92cqw; letter-spacing: 0.24em; color: #C7870E;">
+                            The Wedding Of
+                        </p>
+                        <p class="font-serif-poster font-bold leading-[1.06]"
+                            style="margin-top: 0.8cqw; font-size: 3.45cqw; color: #5C3B07;">
+                            {{ $priaPanggilan }}
+                        </p>
+                        <div class="flex items-center justify-center gap-[0.85cqw]" style="margin: 0.25cqw 0;">
+                            <span style="height: 0.15cqw; width: 2.5cqw; background: rgba(217,155,28,0.92);"></span>
+                            <span class="font-script leading-none"
+                                style="font-size: 2.85cqw; color: #C7870E;">&amp;</span>
+                            <span style="height: 0.15cqw; width: 2.5cqw; background: rgba(217,155,28,0.92);"></span>
+                        </div>
+                        <p class="font-serif-poster font-bold leading-[1.06]"
+                            style="font-size: 3.45cqw; color: #5C3B07;">
+                            {{ $wanitaPanggilan }}
+                        </p>
+                        <p class="uppercase font-bold leading-none"
+                            style="margin-top: 1.1cqw; font-size: 1.02cqw; letter-spacing: 0.22em; color: #875705;">
                             {{ $poster['tanggal_pendek'] }}
                         </p>
                     </div>
@@ -1291,6 +1335,7 @@
                     $adalahAzureFloral ||
                     $adalahSapphireFloral ||
                     $adalahVintageFloral ||
+        $adalahGoldenFloral ||
                     $adalahAdatJawa ||
                     $adalahJawaEmerald ||
                     $adalahJawaMaroon ||
@@ -1309,6 +1354,7 @@
                         $adalahAzureFloral => 'azure-floral',
                         $adalahSapphireFloral => 'sapphire-floral',
                         $adalahVintageFloral => 'vintage-floral',
+                        $adalahGoldenFloral => 'golden-floral',
                         $adalahAdatJawa => 'adat-jawa',
                         $adalahJawaEmerald => 'jawa-emerald',
                         $adalahJawaMaroon => 'jawa-maroon',

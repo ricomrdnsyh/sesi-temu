@@ -205,6 +205,17 @@
             'tajam' => false,
             'nama_class' => 'font-serif text-[1.95rem] sm:text-[2.2rem] font-semibold tracking-[0.04em]',
         ],
+        'golden-floral' => [
+            'bg' => 'radial-gradient(circle at 50% 42%, #B87B0E 0%, #875705 58%, #573603 100%)',
+            'teks' => '#FFFDF5',
+            'aksen' => '#FFE27A',
+            'aksen_lembut' => 'rgba(255, 226, 122, 0.42)',
+            'pendar' => 'rgba(246, 201, 69, 0.24)',
+            'eyebrow' => 'The Wedding Of',
+            'bismillah' => false,
+            'tajam' => false,
+            'nama_class' => 'font-serif text-[1.95rem] sm:text-[2.2rem] font-semibold tracking-[0.04em]',
+        ],
         'luxury-noir' => [
             'bg' => 'radial-gradient(circle at 50% 42%, #191820 0%, #0D0D12 58%, #050507 100%)',
             'teks' => '#FAF3E0',

@@ -1825,6 +1825,111 @@ class KatalogKontenDemo
                 ],
             ],
 
+            'golden-floral' => [
+                'pria' => [
+                    'panggilan' => 'Adrian',
+                    'lengkap' => 'Adrian Maheswara Kusuma, S.E., M.B.A.',
+                    'ayah' => 'Bpk. Suryo Kusuma',
+                    'ibu' => 'Ibu Kartini Maharani',
+                ],
+                'wanita' => [
+                    'panggilan' => 'Aurelia',
+                    'lengkap' => 'Aurelia Nirmala Putri, S.Psi.',
+                    'ayah' => 'Bpk. Darmawan Putra',
+                    'ibu' => 'Ibu Ratih Saraswati',
+                ],
+                'foto_pria' => 'aset-demo/galeri/golden-floral/pria.webp',
+                'foto_wanita' => 'aset-demo/galeri/golden-floral/wanita.webp',
+                'foto_sampul' => 'aset-demo/sampul-golden-floral.webp',
+                'foto_pembuka' => 'aset-demo/galeri/golden-floral/galeri-02.webp',
+                'foto_penutup' => 'aset-demo/galeri/golden-floral/galeri-01.webp',
+                'musik_latar' => 'musik/beautiful-in-white.mp3',
+                'hari_lagi' => 82,
+                'sosial_media' => [
+                    'instagram_pria' => 'adrian.kusuma',
+                    'instagram_wanita' => 'aurelia.nirmala',
+                ],
+                'dress_code' => [
+                    'catatan' => 'Sunlit Golden Palace — Royal Honey Gold, Marigold Yellow, Champagne Cream, Buttercream Ivory, atau Warm Amber.',
+                    'warna' => ['#875705', '#D49616', '#F6C945', '#FCEBB5', '#FFFDF2'],
+                ],
+                'turut_mengundang' => [
+                    'pihak_wanita' => "Keluarga Besar Bpk. Darmawan Putra\nKeluarga Besar Ibu Ratih Saraswati",
+                    'pihak_pria' => "Keluarga Besar Bpk. Suryo Kusuma\nKeluarga Besar Ibu Kartini Maharani",
+                ],
+                'kutipan_ayat' => 'Dan di antara tanda-tanda kebesaran-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang. (QS. Ar-Rum: 21)',
+                'cerita_cinta' => [
+                    [
+                        'judul' => 'Pertemuan di Pagi Keemasan',
+                        'tanggal' => 'Oktober 2023',
+                        'cerita' => 'Di bawah cahaya matahari pagi dan deretan mawar kuning taman kota, senyum hangat kami membuka kisah yang tak terlupakan.',
+                        'foto' => 'aset-demo/galeri/golden-floral/galeri-02.webp',
+                    ],
+                    [
+                        'judul' => 'Ikatan Janji di Taman Istana',
+                        'tanggal' => 'Juni 2026',
+                        'cerita' => 'Disaksikan doa restu kedua keluarga besar, kami menyematkan cincin emas sebagai simbol kesetiaan yang tulus.',
+                        'foto' => 'aset-demo/galeri/golden-floral/galeri-03.webp',
+                    ],
+                    [
+                        'judul' => 'Menuju Mahligai Abadi',
+                        'tanggal' => 'Maret 2027',
+                        'cerita' => 'Dengan rasa syukur mendalam, kami melangkah bersama menuju hari suci yang telah lama kami nantikan.',
+                        'foto' => 'aset-demo/galeri/golden-floral/galeri-07.webp',
+                    ],
+                ],
+                'live_streaming' => [
+                    'aktif' => true,
+                    'platform' => 'YouTube Live Golden Palace',
+                    'link' => 'https://youtube.com',
+                ],
+                'alamat_kado_fisik' => 'Jl. Dago Pakar Raya No. 18, Mekarsaluyu, Cimenyan, Bandung 40198',
+                'acara' => [
+                    [
+                        'nama_acara' => 'Akad Nikah',
+                        'waktu_mulai' => '08:00:00',
+                        'waktu_selesai' => '10:00:00',
+                        'zona_waktu' => 'WIB',
+                        'nama_tempat' => 'Pavilion Château d’Or Chapel',
+                        'alamat_lengkap' => 'Jl. Dago Pakar Raya No. 18, Mekarsaluyu, Cimenyan, Bandung',
+                        'link_maps' => 'https://maps.google.com/?q=Dago+Pakar+Bandung',
+                    ],
+                    [
+                        'nama_acara' => 'Resepsi Taman Keemasan',
+                        'waktu_mulai' => '11:30:00',
+                        'waktu_selesai' => '14:30:00',
+                        'zona_waktu' => 'WIB',
+                        'nama_tempat' => 'Grand Sunlit Palace Ballroom',
+                        'alamat_lengkap' => 'Jl. Dago Pakar Raya No. 18, Mekarsaluyu, Cimenyan, Bandung',
+                        'link_maps' => 'https://maps.google.com/?q=Dago+Pakar+Bandung',
+                    ],
+                ],
+                'galeri' => [
+                    ['lokasi_foto' => 'aset-demo/galeri/golden-floral/galeri-01.webp', 'keterangan' => 'Pelukan Hangat di Bawah Cahaya Senja'],
+                    ['lokasi_foto' => 'aset-demo/galeri/golden-floral/galeri-02.webp', 'keterangan' => 'Kilau Mentari Pagi & Buket Mawar'],
+                    ['lokasi_foto' => 'aset-demo/galeri/golden-floral/galeri-03.webp', 'keterangan' => 'Sepasang Cincin Emas Janji Suci'],
+                    ['lokasi_foto' => 'aset-demo/galeri/golden-floral/galeri-04.webp', 'keterangan' => 'Buket Mawar Mentega & Gading'],
+                    ['lokasi_foto' => 'aset-demo/galeri/golden-floral/galeri-05.webp', 'keterangan' => 'Lengkung Bunga & Kain Sutra Champagne'],
+                    ['lokasi_foto' => 'aset-demo/galeri/golden-floral/galeri-06.webp', 'keterangan' => 'Kilau Kembang Api Malam Resepsi'],
+                    ['lokasi_foto' => 'aset-demo/galeri/golden-floral/galeri-07.webp', 'keterangan' => 'Siluet Cinta di Langit Keemasan'],
+                    ['lokasi_foto' => 'aset-demo/galeri/golden-floral/galeri-08.webp', 'keterangan' => 'Meja Jamuan Elegan Taman Istana'],
+                    ['lokasi_foto' => 'aset-demo/galeri/golden-floral/galeri-09.webp', 'keterangan' => 'Genggaman Tangan di Taman Teduh'],
+                    ['lokasi_foto' => 'aset-demo/galeri/golden-floral/galeri-10.webp', 'keterangan' => 'Langkah Anggun Menuju Pelaminan'],
+                ],
+                'amplop' => [
+                    ['nama_bank' => 'BCA', 'nomor_rekening' => '8820419563', 'atas_nama' => 'Adrian Maheswara Kusuma'],
+                    ['nama_bank' => 'Mandiri', 'nomor_rekening' => '1320091847261', 'atas_nama' => 'Aurelia Nirmala Putri'],
+                ],
+                'ucapan' => [
+                    ['nama_tamu' => 'Celine & Hendra', 'status_kehadiran' => 'hadir', 'jumlah_tamu' => 2, 'ucapan_doa' => 'Tema emas dan taman istananya megah sekali! Selamat menempuh hidup baru Adrian & Aurelia!'],
+                    ['nama_tamu' => 'Salsa Wijaya', 'status_kehadiran' => 'hadir', 'jumlah_tamu' => 2, 'ucapan_doa' => 'Semoga rumah tangga kalian selalu dipenuhi cahaya kebahagiaan, rezeki berlimpah, dan kasih sayang abadi.'],
+                    ['nama_tamu' => 'Fajar Nugroho', 'status_kehadiran' => 'hadir', 'jumlah_tamu' => 1, 'ucapan_doa' => 'Selamat bro Adrian & Aurelia! Lancar sampai hari H di Bandung!'],
+                    ['nama_tamu' => 'Keluarga Bpk. Santoso', 'status_kehadiran' => 'hadir', 'jumlah_tamu' => 3, 'ucapan_doa' => 'Barakallahu lakuma wa baraka alaikuma. Semoga menjadi keluarga sakinah, mawaddah, warahmah.'],
+                    ['nama_tamu' => 'Mila & Reza', 'status_kehadiran' => 'ragu', 'jumlah_tamu' => 2, 'ucapan_doa' => 'Doa tulus kami selalu menyertai langkah indah kalian berdua!'],
+                    ['nama_tamu' => 'Bima Sakti', 'status_kehadiran' => 'hadir', 'jumlah_tamu' => 2, 'ucapan_doa' => 'Happy wedding Adrian & Aurelia! Langgeng hingga menua bersama!'],
+                ],
+            ],
+
             'islami-syari' => [
                 'pria' => [
                     'panggilan' => 'Zayd',

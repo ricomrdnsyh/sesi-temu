@@ -110,6 +110,16 @@ class DatabaseSeeder extends Seeder
                     'aktif' => true,
                 ],
                 [
+                    'nama_tema' => 'Golden Floral',
+                    'slug' => 'golden-floral',
+                    'kategori' => 'floral',
+                    'tier' => 'eksklusif',
+                    'harga' => 129000,
+                    'lokasi_view' => 'tema.golden-floral.index',
+                    'gambar_pratinjau' => 'aset-demo/tema-golden-floral.webp',
+                    'aktif' => true,
+                ],
+                [
                     'nama_tema' => 'Jawa Kedaton',
                     'slug' => 'jawa-kedaton',
                     'kategori' => 'adat',
