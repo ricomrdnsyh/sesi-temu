@@ -201,7 +201,7 @@
         @endforeach
 
         <div aria-hidden="true" class="pointer-events-none absolute inset-0 z-[3]"
-            style="background: linear-gradient(180deg, rgba(252,233,177,0.52) 0%, rgba(135,87,5,0) 24%, rgba(135,87,5,0.48) 64%, #875705 100%);">
+            style="background: linear-gradient(180deg, rgba(135,87,5,0) 0%, rgba(135,87,5,0) 46%, rgba(135,87,5,0.48) 72%, #875705 100%);">
         </div>
     </div>
 @endif

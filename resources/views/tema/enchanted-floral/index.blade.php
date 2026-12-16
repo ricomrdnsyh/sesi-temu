@@ -5,7 +5,7 @@
         'latar' => asset('aset-tema/enchanted-floral/latar-utama.webp?v=1'),
         'sudut' => asset('aset-tema/enchanted-floral/ornamen-sudut.webp?v=1'),
         'bingkaiMempelai' => asset('aset-tema/enchanted-floral/bingkai-enchanted-mempelai.webp?v=1'),
-        'bungaPenutup' => asset('aset-tema/enchanted-floral/bunga-depan-penutup.webp?v=1'),
+        'bungaPenutup' => asset('aset-tema/enchanted-floral/bunga-depan-penutup.webp?v=2'),
         'garland' => asset('aset-tema/enchanted-floral/garland-enchanted.webp?v=1'),
         'kanopi' => asset('aset-tema/enchanted-floral/daun-kanopi.webp?v=1'),
         'mahkota' => asset('aset-tema/enchanted-floral/mahkota-enchanted.webp?v=2'),
@@ -53,10 +53,10 @@
         }
 
         .enchanted-tombol-jade {
-            background: linear-gradient(135deg, #2B5751 0%, #1F413D 58%, #16302D 100%);
+            background: linear-gradient(135deg, #6B8D7C 0%, #577968 58%, #416252 100%);
             color: #F5FAF7;
             border: 1px solid rgba(223, 204, 164, 0.45);
-            box-shadow: 0 12px 26px -12px rgba(22, 48, 45, 0.52);
+            box-shadow: 0 12px 26px -12px rgba(68,101,85, 0.52);
         }
 
         .enchanted-tombol-jade:hover {
@@ -76,9 +76,9 @@
 
         .enchanted-tombol-ivory {
             background: linear-gradient(135deg, #FFFFFF 0%, #F5FAF7 55%, #E7F1EC 100%);
-            color: #1B3733;
+            color: #3F6050;
             border: 1px solid rgba(198, 179, 137, 0.65);
-            box-shadow: 0 12px 24px -10px rgba(20, 44, 40, 0.28);
+            box-shadow: 0 12px 24px -10px rgba(63,96,80, 0.28);
         }
 
         .enchanted-tombol-ivory:hover {
@@ -140,7 +140,7 @@
         }
 
         .tirai-fade-halus.tirai-gulir-atas>div {
-            box-shadow: 0 26px 52px -12px rgba(20, 44, 40, 0.36);
+            box-shadow: 0 26px 52px -12px rgba(63,96,80, 0.36);
         }
 
         .tirai-fade-halus.tirai-gulir-atas.tirai-terbuka {
@@ -213,22 +213,22 @@
         }
 
         [data-layout-cerita="enchanted"] .alur-titik.is-terlewati {
-            background: linear-gradient(180deg, #2B5751 0%, #173430 100%);
+            background: linear-gradient(180deg, #6B8D7C 0%, #456656 100%);
             color: #F5FAF7;
             border-color: #DFCCA4;
             transform: scale(1.12);
-            box-shadow: 0 0 0 6px rgba(201, 90, 130, 0.22), 0 10px 22px -6px rgba(20, 45, 42, 0.45);
+            box-shadow: 0 0 0 6px rgba(201, 90, 130, 0.22), 0 10px 22px -6px rgba(65,98,82, 0.45);
         }
 
         [data-layout-cerita="enchanted"] .alur-kartu.is-aktif-alur {
             border-color: rgba(201, 90, 130, 0.72);
-            box-shadow: 0 24px 48px -16px rgba(20, 45, 42, 0.28), 0 0 0 1px rgba(223, 204, 164, 0.55);
+            box-shadow: 0 24px 48px -16px rgba(65,98,82, 0.28), 0 0 0 1px rgba(223, 204, 164, 0.55);
             transform: translate3d(0, -3px, 0);
         }
 
         [data-layout-cerita="enchanted"] .alur-akhir.is-terlewati {
             transform: scale(1.1);
-            box-shadow: 0 0 0 8px rgba(201, 90, 130, 0.24), 0 12px 24px -6px rgba(20, 45, 42, 0.48);
+            box-shadow: 0 0 0 8px rgba(201, 90, 130, 0.24), 0 12px 24px -6px rgba(65,98,82, 0.48);
         }
 
         @media (prefers-reduced-motion: reduce) {
@@ -256,17 +256,17 @@
 </head>
 
 <body x-data="temaUndangan()" :class="undanganTerbuka ? 'overflow-x-hidden' : 'overflow-hidden h-screen'"
-    class="bg-[#E1ECE7] text-[#1B3733] antialiased relative">
+    class="bg-[#E1ECE7] text-[#3F6050] antialiased relative">
     @include('komponen-undangan.bar-pratinjau-demo')
 
     <div data-tata-letak-tema class="min-h-screen w-full lg:flex">
         @include('tema.enchanted-floral.partials._panggung-desktop')
 
         <div data-kolom-undangan
-            class="w-full lg:w-[460px] xl:w-[490px] shrink-0 min-h-screen relative overflow-x-clip shadow-[0_0_64px_rgba(24,52,48,0.24)] lg:border-x border-[#C6B389]/45 bg-[#F5FAF7]">
+            class="w-full lg:w-[460px] xl:w-[490px] shrink-0 min-h-screen relative overflow-x-clip shadow-[0_0_64px_rgba(72,106,89,0.24)] lg:border-x border-[#C6B389]/45 bg-[#F5FAF7]">
             <div data-progres-undangan aria-hidden="true" x-show="undanganTerbuka" x-cloak
                 class="fixed top-0 inset-x-0 mx-auto w-full lg:w-[460px] xl:w-[490px] z-[60] h-[3px] bg-black/10">
-                <div class="h-full transition-all duration-150 bg-gradient-to-r from-[#2A5751] via-[#C95A82] to-[#7398C4]"
+                <div class="h-full transition-all duration-150 bg-gradient-to-r from-[#6A8C7B] via-[#C95A82] to-[#7398C4]"
                     :style="'width: ' + scrollPersen + '%'"></div>
             </div>
 

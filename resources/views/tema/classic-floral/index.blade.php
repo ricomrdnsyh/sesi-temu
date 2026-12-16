@@ -54,10 +54,10 @@
         }
 
         .classic-tombol-botani {
-            background: linear-gradient(135deg, #4E6854 0%, #3E5544 58%, #314536 100%);
+            background: linear-gradient(135deg, #6D824E 0%, #5D723E 58%, #4D6030 100%);
             color: #FBF9F5;
             border: 1px solid rgba(200, 176, 126, 0.45);
-            box-shadow: 0 12px 26px -12px rgba(49, 69, 54, 0.52);
+            box-shadow: 0 12px 26px -12px rgba(91,111,62, 0.52);
         }
 
         .classic-tombol-botani:hover {
@@ -77,9 +77,9 @@
 
         .classic-tombol-ivory {
             background: linear-gradient(135deg, #FFFFFF 0%, #FBF8F2 55%, #F2ECE0 100%);
-            color: #2B3D30;
+            color: #46582B;
             border: 1px solid rgba(200, 176, 126, 0.65);
-            box-shadow: 0 12px 24px -10px rgba(38, 55, 43, 0.25);
+            box-shadow: 0 12px 24px -10px rgba(76,96,48, 0.25);
         }
 
         .classic-tombol-ivory:hover {
@@ -141,7 +141,7 @@
         }
 
         .tirai-fade-halus.tirai-gulir-atas>div {
-            box-shadow: 0 26px 52px -12px rgba(40, 57, 45, 0.32);
+            box-shadow: 0 26px 52px -12px rgba(79,99,50, 0.32);
         }
 
         .tirai-fade-halus.tirai-gulir-atas.tirai-terbuka {
@@ -214,11 +214,11 @@
         }
 
         [data-layout-cerita="klasik"] .alur-titik.is-terlewati {
-            background: linear-gradient(180deg, #435B4A 0%, #2B3E31 100%);
+            background: linear-gradient(180deg, #647945 0%, #46582B 100%);
             color: #FBF9F5;
             border-color: #DFCCA4;
             transform: scale(1.12);
-            box-shadow: 0 0 0 6px rgba(179, 109, 130, 0.22), 0 10px 22px -6px rgba(40, 57, 45, 0.44);
+            box-shadow: 0 0 0 6px rgba(179, 109, 130, 0.22), 0 10px 22px -6px rgba(79,99,50, 0.44);
         }
 
         [data-layout-cerita="klasik"] .alur-kartu.is-aktif-alur {
@@ -228,12 +228,12 @@
         }
 
         [data-layout-cerita="klasik"] .alur-kartu.is-aktif-alur .kartu-3d {
-            box-shadow: 0 26px 52px -16px rgba(32, 48, 37, 0.36), 0 0 0 1px rgba(223, 204, 164, 0.65);
+            box-shadow: 0 26px 52px -16px rgba(70,89,44, 0.36), 0 0 0 1px rgba(223, 204, 164, 0.65);
         }
 
         [data-layout-cerita="klasik"] .alur-akhir.is-terlewati {
             transform: scale(1.1);
-            box-shadow: 0 0 0 8px rgba(179, 109, 130, 0.24), 0 12px 24px -6px rgba(40, 57, 45, 0.46);
+            box-shadow: 0 0 0 8px rgba(179, 109, 130, 0.24), 0 12px 24px -6px rgba(79,99,50, 0.46);
         }
 
         @media (prefers-reduced-motion: reduce) {
@@ -261,17 +261,17 @@
 </head>
 
 <body x-data="temaUndangan()" :class="undanganTerbuka ? 'overflow-x-hidden' : 'overflow-hidden h-screen'"
-    class="bg-[#EAE7DF] text-[#28392D] antialiased relative">
+    class="bg-[#EAE7DF] text-[#435529] antialiased relative">
     @include('komponen-undangan.bar-pratinjau-demo')
 
     <div data-tata-letak-tema class="min-h-screen w-full lg:flex">
         @include('tema.classic-floral.partials._panggung-desktop')
 
         <div data-kolom-undangan
-            class="w-full lg:w-[460px] xl:w-[490px] shrink-0 min-h-screen relative overflow-x-clip shadow-[0_0_64px_rgba(40,57,45,0.26)] lg:border-x border-[#C8B07E]/45 bg-[#FBF9F5]">
+            class="w-full lg:w-[460px] xl:w-[490px] shrink-0 min-h-screen relative overflow-x-clip shadow-[0_0_64px_rgba(79,99,50,0.26)] lg:border-x border-[#C8B07E]/45 bg-[#FBF9F5]">
             <div data-progres-undangan aria-hidden="true" x-show="undanganTerbuka" x-cloak
                 class="fixed top-0 inset-x-0 mx-auto w-full lg:w-[460px] xl:w-[490px] z-[60] h-[3px] bg-black/10">
-                <div class="h-full transition-all duration-150 bg-gradient-to-r from-[#4E6854] via-[#B36D82] to-[#8A6F99]"
+                <div class="h-full transition-all duration-150 bg-gradient-to-r from-[#6D824E] via-[#B36D82] to-[#8A6F99]"
                     :style="'width: ' + scrollPersen + '%'"></div>
             </div>
 

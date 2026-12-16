@@ -11,7 +11,7 @@
     </div>
     <div aria-hidden="true" class="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#FBF9F5]/78 via-[#F7F2F5]/62 to-[#EFF4EE]/84"></div>
     <div aria-hidden="true" class="pointer-events-none absolute inset-0 opacity-45 classic-kertas-halus"></div>
-    <div aria-hidden="true" class="pointer-events-none absolute inset-y-0 right-0 w-10 bg-gradient-to-l from-[#28392D]/12 to-transparent z-30"></div>
+    <div aria-hidden="true" class="pointer-events-none absolute inset-y-0 right-0 w-10 bg-gradient-to-l from-[#435529]/12 to-transparent z-30"></div>
     <div aria-hidden="true" class="pointer-events-none absolute inset-6 xl:inset-8 {{ $tampilBarDemo ? 'top-18 xl:top-20' : '' }} rounded-t-[10rem] rounded-b-[2rem] border border-[#C8B07E]/50 z-10"></div>
 
     <img src="{{ $asetClassic['wisteria'] }}" alt="" aria-hidden="true"
@@ -19,7 +19,7 @@
 
     @include('komponen-undangan.lapisan-motion', ['efekMotion' => 'kelopak', 'konteks' => 'panggung'])
 
-    <div class="lapis-3d relative z-20 w-full max-w-[270px] xl:max-w-[330px] mx-auto px-6 flex flex-col items-center justify-center text-center text-[#28392D]" style="--depth: 8px; --pz: 20px;">
+    <div class="lapis-3d relative z-20 w-full max-w-[270px] xl:max-w-[330px] mx-auto px-6 flex flex-col items-center justify-center text-center text-[#435529]" style="--depth: 8px; --pz: 20px;">
         <div class="h-14 xl:h-16 flex items-center justify-center">
             <img src="{{ $asetClassic['mahkota'] }}" alt="" aria-hidden="true"
                 class="w-32 xl:w-38 drop-shadow-xs animasi-ayun-3d">
@@ -29,7 +29,7 @@
             The Wedding Of
         </p>
 
-        <h2 class="mt-3 classic-serif-halus text-4xl xl:text-5xl 2xl:text-[3.4rem] font-semibold leading-tight text-[#28392D]">
+        <h2 class="mt-3 classic-serif-halus text-4xl xl:text-5xl 2xl:text-[3.4rem] font-semibold leading-tight text-[#435529]">
             <span class="block">{{ $undangan->nama_panggilan_pria }}</span>
             <span class="block font-kaligrafi font-normal text-3xl xl:text-4xl text-[#B36D82] my-0.5">&amp;</span>
             <span class="block">{{ $undangan->nama_panggilan_wanita }}</span>
@@ -41,7 +41,7 @@
             <span class="h-px flex-1 bg-[#C8B07E]/65"></span>
         </div>
 
-        <p class="inline-flex items-center rounded-full bg-white/85 backdrop-blur-xs border border-[#C8B07E]/45 px-4 py-1.5 text-[10px] xl:text-[11px] font-semibold uppercase tracking-[0.22em] text-[#3E5544] shadow-2xs">
+        <p class="inline-flex items-center rounded-full bg-white/85 backdrop-blur-xs border border-[#C8B07E]/45 px-4 py-1.5 text-[10px] xl:text-[11px] font-semibold uppercase tracking-[0.22em] text-[#5D723E] shadow-2xs">
             {{ $tanggalLengkap }}
         </p>
     </div>

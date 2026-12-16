@@ -10,7 +10,7 @@
         {{-- Fallback Statis Apabila Video Hero Tidak Tersedia --}}
         <div class="absolute inset-0 w-full h-full flex flex-col px-3.5 py-3.5 sm:px-4 sm:py-4 bg-gradient-to-b from-[#FBF3F5] via-[#F6E8ED] to-[#EED9E1] {{ $pakaiVideoHeroRose ? 'z-0' : 'z-10' }}"
             @if ($pakaiVideoHeroRose) x-show="videoHeroGagal" x-cloak @endif>
-            <div class="rose-hero-kartu relative flex-1 flex flex-col justify-between w-full rounded-t-[10.5rem] rounded-b-[2rem] border border-[#D8B982]/60 overflow-hidden shadow-[0_24px_60px_-18px_rgba(67,29,44,0.24)] bg-[#FBF3F5]"
+            <div class="rose-hero-kartu relative flex-1 flex flex-col justify-between w-full rounded-t-[10.5rem] rounded-b-[2rem] border border-[#D8B982]/60 overflow-hidden shadow-[0_24px_60px_-18px_rgba(131,53,83,0.24)] bg-[#FBF3F5]"
                 :class="undanganTerbuka ? 'rose-hero-terbuka' : ''">
                 <div class="absolute inset-0 pointer-events-none">
                     <img src="{{ $urlFotoLatar }}" alt="Rose Floral"
@@ -47,20 +47,20 @@
                         <img src="{{ $asetRose['mahkota'] }}" alt="" aria-hidden="true"
                             @if ($pakaiVideoHeroRose) loading="lazy" decoding="async" @endif
                             class="w-30 sm:w-34 mx-auto drop-shadow-xs">
-                        <p class="text-[10.5px] font-bold uppercase tracking-[0.36em] text-[#8E3C59]">
+                        <p class="text-[10.5px] font-bold uppercase tracking-[0.36em] text-[#AE476D]">
                             The Wedding Of
                         </p>
                     </div>
 
                     <div class="rose-hero-stagger-2 my-auto py-5 space-y-4">
                         <h2
-                            class="font-serif text-[3.1rem] sm:text-[3.5rem] font-bold leading-[1.02] tracking-tight text-[#431D2C] drop-shadow-[0_2px_16px_rgba(251,243,245,0.96)]">
+                            class="font-serif text-[3.1rem] sm:text-[3.5rem] font-bold leading-[1.02] tracking-tight text-[#923E5D] drop-shadow-[0_2px_16px_rgba(251,243,245,0.96)]">
                             <span class="block">{{ $undangan->nama_panggilan_pria }}</span>
                             <span class="my-1.5 flex items-center justify-center gap-3">
                                 <span aria-hidden="true"
                                     class="h-px w-10 bg-gradient-to-r from-transparent to-[#D8B982]/85"></span>
                                 <span
-                                    class="font-kaligrafi text-4xl sm:text-[2.75rem] font-normal text-[#B84A6D] leading-none">&amp;</span>
+                                    class="font-kaligrafi text-4xl sm:text-[2.75rem] font-normal text-[#C95880] leading-none">&amp;</span>
                                 <span aria-hidden="true"
                                     class="h-px w-10 bg-gradient-to-l from-transparent to-[#D8B982]/85"></span>
                             </span>
@@ -69,15 +69,15 @@
 
                         <div
                             class="inline-flex items-center gap-2.5 rounded-full bg-white/92 backdrop-blur-xs border border-[#D8B982]/55 px-4 py-1.5 shadow-xs">
-                            <span aria-hidden="true" class="w-1.5 h-1.5 rotate-45 bg-[#B84A6D]"></span>
-                            <p class="text-[10.5px] font-semibold uppercase tracking-[0.22em] text-[#562437]">
+                            <span aria-hidden="true" class="w-1.5 h-1.5 rotate-45 bg-[#C95880]"></span>
+                            <p class="text-[10.5px] font-semibold uppercase tracking-[0.22em] text-[#AD5776]">
                                 {{ $tanggalLengkap }}</p>
-                            <span aria-hidden="true" class="w-1.5 h-1.5 rotate-45 bg-[#B84A6D]"></span>
+                            <span aria-hidden="true" class="w-1.5 h-1.5 rotate-45 bg-[#C95880]"></span>
                         </div>
                     </div>
 
                     <div class="rose-hero-stagger-3">
-                        <p class="text-[11px] font-semibold tracking-[0.18em] text-[#B84A6D]">
+                        <p class="text-[11px] font-semibold tracking-[0.18em] text-[#C95880]">
                             {{ $hashtagPasangan }}
                         </p>
                     </div>
@@ -115,12 +115,12 @@
                     <div class="space-y-1.5 adat-hero-eyebrow">
                         <img src="{{ $asetRose['mahkota'] }}" alt="" aria-hidden="true" loading="lazy"
                             decoding="async" class="w-30 sm:w-34 mx-auto opacity-95">
-                        <p class="text-[10.5px] sm:text-[11px] font-bold uppercase tracking-[0.36em] text-[#8E3C59]">
+                        <p class="text-[10.5px] sm:text-[11px] font-bold uppercase tracking-[0.36em] text-[#AE476D]">
                             The Wedding Of
                         </p>
                     </div>
 
-                    <h2 class="relative font-serif font-bold leading-[1.03] tracking-tight text-[#431D2C]"
+                    <h2 class="relative font-serif font-bold leading-[1.03] tracking-tight text-[#923E5D]"
                         style="font-size: clamp(2.6rem, 10.6vw, 3.35rem);">
                         <span aria-hidden="true"
                             class="pointer-events-none absolute -inset-x-6 -inset-y-3 z-10 overflow-hidden adat-hero-kilau-wadah">
@@ -131,7 +131,7 @@
                             <span aria-hidden="true"
                                 class="h-px w-9 bg-gradient-to-r from-transparent to-[#D8B982] adat-hero-garis-kiri"></span>
                             <span
-                                class="font-kaligrafi font-normal text-[2.4rem] sm:text-[2.85rem] text-[#B84A6D] leading-none adat-hero-amp">&amp;</span>
+                                class="font-kaligrafi font-normal text-[2.4rem] sm:text-[2.85rem] text-[#C95880] leading-none adat-hero-amp">&amp;</span>
                             <span aria-hidden="true"
                                 class="h-px w-9 bg-gradient-to-l from-transparent to-[#D8B982] adat-hero-garis-kanan"></span>
                         </span>
@@ -141,23 +141,23 @@
                     <div class="pt-0.5 space-y-2 adat-hero-info">
                         <div
                             class="inline-flex items-center gap-2 rounded-full bg-[#FBF3F5]/94 backdrop-blur-xs border border-[#D8B982]/60 px-4 py-1.5 shadow-xs max-w-full">
-                            <span aria-hidden="true" class="w-1.5 h-1.5 rotate-45 bg-[#B84A6D] shrink-0"></span>
+                            <span aria-hidden="true" class="w-1.5 h-1.5 rotate-45 bg-[#C95880] shrink-0"></span>
                             <p
-                                class="text-[10.5px] sm:text-[11px] font-semibold uppercase tracking-[0.18em] text-[#522436] truncate">
+                                class="text-[10.5px] sm:text-[11px] font-semibold uppercase tracking-[0.18em] text-[#A85271] truncate">
                                 {{ $tanggalLengkap }}
                             </p>
-                            <span aria-hidden="true" class="w-1.5 h-1.5 rotate-45 bg-[#B84A6D] shrink-0"></span>
+                            <span aria-hidden="true" class="w-1.5 h-1.5 rotate-45 bg-[#C95880] shrink-0"></span>
                         </div>
 
-                        <p class="text-[11px] sm:text-xs font-semibold tracking-[0.16em] text-[#B84A6D] truncate">
+                        <p class="text-[11px] sm:text-xs font-semibold tracking-[0.16em] text-[#C95880] truncate">
                             {{ $hashtagPasangan }}
                         </p>
                     </div>
 
                     <div aria-hidden="true" class="pt-1 flex justify-center adat-hero-gulir">
                         <div
-                            class="w-4 h-7 rounded-full border-[1.5px] border-[#8E3C59]/60 flex justify-center pt-1.5">
-                            <span class="w-1 h-1.5 rounded-full bg-[#B84A6D] animasi-gulir-roda"></span>
+                            class="w-4 h-7 rounded-full border-[1.5px] border-[#AE476D]/60 flex justify-center pt-1.5">
+                            <span class="w-1 h-1.5 rounded-full bg-[#C95880] animasi-gulir-roda"></span>
                         </div>
                     </div>
                 </div>
@@ -168,7 +168,7 @@
             <button type="button" x-show="undanganTerbuka && videoHeroSelesai" x-cloak
                 x-transition.opacity.duration.400ms @click="putarUlangVideoHero()" title="Putar ulang animasi pembuka"
                 aria-label="Putar ulang animasi pembuka"
-                class="absolute bottom-7 left-4 z-50 inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#4A2031]/88 backdrop-blur-md border border-[#DFCCA4]/65 text-[#FBF3F5] shadow-md hover:bg-[#5E2A3F] active:scale-95 transition cursor-pointer">
+                class="absolute bottom-7 left-4 z-50 inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#9E4968]/88 backdrop-blur-md border border-[#DFCCA4]/65 text-[#FBF3F5] shadow-md hover:bg-[#B86382] active:scale-95 transition cursor-pointer">
                 <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                     stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
@@ -178,7 +178,7 @@
         @endif
 
         <div aria-hidden="true" class="pointer-events-none absolute inset-x-0 bottom-0 h-28 z-40"
-            style="background: linear-gradient(180deg, transparent 0%, rgba(63,27,41,0.34) 42%, rgba(63,27,41,0.84) 78%, #3F1B29 100%);"></div>
+            style="background: linear-gradient(180deg, transparent 0%, rgba(140,57,87,0.34) 42%, rgba(140,57,87,0.84) 78%, #8C3957 100%);"></div>
     </div>
 </section>
 
@@ -199,7 +199,7 @@
 
     {{-- Ayat Pembuka: Ruang Istana Velvet Rosewood dengan Medali Kubah & Kupu-Kupu Mawar --}}
     <section data-section-pembuka="rose"
-        class="relative -mt-px bg-gradient-to-b from-[#3F1B29] via-[#4D2234] to-[#3F1B29] text-[#FBF3F5] px-5 pt-9 pb-14 overflow-hidden">
+        class="relative -mt-px bg-gradient-to-b from-[#8C3957] via-[#A14C6B] to-[#8C3957] text-[#FBF3F5] px-5 pt-9 pb-14 overflow-hidden">
         <div aria-hidden="true" class="pointer-events-none absolute inset-0 z-0 overflow-hidden"
             style="-webkit-mask-image: linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.85) 20%, rgba(0,0,0,0.85) 80%, transparent 100%); mask-image: linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.85) 20%, rgba(0,0,0,0.85) 80%, transparent 100%);">
             <img src="{{ $asetRose['latar'] }}" alt="" loading="lazy" decoding="async"
@@ -221,7 +221,7 @@
                 <div class="flex items-center justify-center gap-3">
                     <span aria-hidden="true" class="h-px w-10 bg-gradient-to-r from-transparent to-[#DFCCA4]/75"></span>
                     <img src="{{ $asetRose['mahkota'] }}" alt="" aria-hidden="true" loading="lazy"
-                        decoding="async" class="w-32 sm:w-36 opacity-95 drop-shadow-[0_6px_14px_rgba(24,8,15,0.55)]">
+                        decoding="async" class="w-32 sm:w-36 opacity-95 drop-shadow-[0_6px_14px_rgba(105,33,60,0.55)]">
                     <span aria-hidden="true" class="h-px w-10 bg-gradient-to-l from-transparent to-[#DFCCA4]/75"></span>
                 </div>
                 <p class="text-[9.5px] font-bold uppercase tracking-[0.36em] text-[#F4E6C8]/92">
@@ -233,18 +233,18 @@
                 <div data-gsap="potret" class="relative mx-auto max-w-[332px] px-2">
                     {{-- Kupu-Kupu Mawar Melayang di Sudut Kanan Atas Kubah --}}
                     <img src="{{ $asetRose['kupu'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
-                        class="pointer-events-none absolute -top-4 -right-2 z-30 w-12 sm:w-14 opacity-95 drop-shadow-[0_8px_16px_rgba(24,8,15,0.55)] animasi-melayang">
+                        class="pointer-events-none absolute -top-4 -right-2 z-30 w-12 sm:w-14 opacity-95 drop-shadow-[0_8px_16px_rgba(105,33,60,0.55)] animasi-melayang">
 
                     {{-- Bingkai Kubah Istana Mawar Ganda --}}
                     <div
-                        class="relative overflow-hidden rounded-t-[9rem] rounded-b-[1.6rem] border-[1.5px] border-[#DFCCA4]/65 bg-[#2E111D] p-1.5 shadow-[0_26px_54px_-16px_rgba(20,7,13,0.82)] kartu-3d">
-                        <div class="relative overflow-hidden rounded-t-[8.4rem] rounded-b-[1.25rem] aspect-[4/3.35] bg-[#260D17]">
+                        class="relative overflow-hidden rounded-t-[9rem] rounded-b-[1.6rem] border-[1.5px] border-[#DFCCA4]/65 bg-[#752946] p-1.5 shadow-[0_26px_54px_-16px_rgba(102,32,58,0.82)] kartu-3d">
+                        <div class="relative overflow-hidden rounded-t-[8.4rem] rounded-b-[1.25rem] aspect-[4/3.35] bg-[#6B223C]">
                             <img src="{{ $urlFotoPembuka }}"
                                 alt="Foto Pembuka {{ $undangan->nama_panggilan_pria }} &amp; {{ $undangan->nama_panggilan_wanita }}"
                                 data-gsap-scrub="foto" loading="lazy" decoding="async"
                                 class="w-full h-full object-cover object-[50%_22%]">
                             <div aria-hidden="true" class="pointer-events-none absolute inset-0"
-                                style="background: linear-gradient(180deg, rgba(46,17,29,0.10) 0%, transparent 48%, rgba(46,17,29,0.52) 100%);">
+                                style="background: linear-gradient(180deg, rgba(125,47,77,0.08) 0%, transparent 48%, rgba(125,47,77,0.44) 100%);">
                             </div>
                             <span aria-hidden="true"
                                 class="pointer-events-none absolute inset-2 rounded-t-[7.8rem] rounded-b-[0.95rem] border border-[#F4E6C8]/35"></span>
@@ -253,12 +253,12 @@
 
                     <img src="{{ $asetRose['sudut'] }}" alt="" aria-hidden="true" loading="lazy"
                         decoding="async"
-                        class="pointer-events-none absolute -bottom-5 -left-4 z-30 w-20 -scale-y-100 opacity-85 drop-shadow-[0_8px_14px_rgba(20,7,13,0.45)]">
+                        class="pointer-events-none absolute -bottom-5 -left-4 z-30 w-20 -scale-y-100 opacity-85 drop-shadow-[0_8px_14px_rgba(102,32,58,0.45)]">
                 </div>
             @else
                 <div data-gsap="mekar" class="pb-4 flex justify-center">
                     <div
-                        class="relative flex h-22 w-22 items-center justify-center rounded-full bg-[#2E111D]/90 border border-[#DFCCA4]/70 shadow-[0_14px_30px_-10px_rgba(20,7,13,0.68)]">
+                        class="relative flex h-22 w-22 items-center justify-center rounded-full bg-[#752946]/90 border border-[#DFCCA4]/70 shadow-[0_14px_30px_-10px_rgba(102,32,58,0.68)]">
                         <span aria-hidden="true" class="absolute inset-1.5 rounded-full border border-dashed border-[#F0B6C8]/48"></span>
                         <div class="inline-flex items-baseline gap-1 font-serif text-xl font-bold text-[#FBF3F5]">
                             <span>{{ $undangan->inisialPria() }}</span>
@@ -273,11 +273,11 @@
                 <div data-gsap="naik" data-gsap-delay="0.06"
                     class="relative z-20 {{ $adaFotoPembuka ? '-mt-7 mx-2' : 'mt-2' }}">
                     <div
-                        class="relative rounded-[1.75rem] bg-[#2D101C]/92 backdrop-blur-md border border-[#DFCCA4]/52 px-6 pt-7 pb-8 text-center shadow-[0_24px_48px_-16px_rgba(18,5,10,0.78)] overflow-hidden space-y-4">
+                        class="relative rounded-[1.75rem] bg-[#8E3B59]/92 backdrop-blur-md border border-[#DFCCA4]/58 px-6 pt-7 pb-8 text-center shadow-[0_24px_48px_-16px_rgba(110,36,64,0.55)] overflow-hidden space-y-4">
                         <div aria-hidden="true" class="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#F0B6C8]/75 to-transparent"></div>
 
                         <img src="{{ $asetRose['garland'] }}" alt="" aria-hidden="true" loading="lazy"
-                            decoding="async" class="relative z-10 w-34 mx-auto opacity-95 drop-shadow-[0_4px_10px_rgba(18,5,10,0.45)]">
+                            decoding="async" class="relative z-10 w-34 mx-auto opacity-95 drop-shadow-[0_4px_10px_rgba(110,36,64,0.4)]">
 
                         <blockquote data-gsap="teks" data-gsap-delay="0.08"
                             class="relative z-10 rose-serif italic text-[16px] sm:text-[17.5px] font-medium leading-[1.86] text-[#FBF3F5]/95">
@@ -299,7 +299,7 @@
                     {{-- Segel Monogram A & M Mengapung Rapi di Tepi Bawah Plakat --}}
                     <div data-gsap="mekar" data-gsap-delay="0.10" class="relative z-30 -mt-3.5 flex justify-center">
                         <span
-                            class="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#4E2233] via-[#5E2A3F] to-[#4E2233] border border-[#DFCCA4]/75 ring-2 ring-[#3F1B29] px-4 py-1 text-[10.5px] font-serif font-bold tracking-[0.2em] text-[#FBF3F5] shadow-[0_8px_18px_-4px_rgba(18,5,10,0.72)]">
+                            class="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#A34E6D] via-[#B86382] to-[#A34E6D] border border-[#DFCCA4]/75 ring-2 ring-[#8C3957] px-4 py-1 text-[10.5px] font-serif font-bold tracking-[0.2em] text-[#FBF3F5] shadow-[0_8px_18px_-4px_rgba(110,36,64,0.52)]">
                             <span>{{ $undangan->inisialPria() }}</span>
                             <span class="font-kaligrafi text-sm font-normal text-[#F0B6C8] leading-none">&amp;</span>
                             <span>{{ $undangan->inisialWanita() }}</span>

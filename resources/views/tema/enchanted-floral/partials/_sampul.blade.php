@@ -5,7 +5,7 @@
     :class="undanganTerbuka ? 'tirai-terbuka pointer-events-none' : ''"
 >
     {{-- Sampul Paviliun Kaca Taman Dongeng: Deep Peacock-Jade, Kanopi Celadon, Bingkai Kartus Rococo & Bunga Hibiscus --}}
-    <div class="relative w-full h-full flex flex-col justify-between overflow-hidden bg-gradient-to-b from-[#1E3D39] via-[#264D48] to-[#152D2A]">
+    <div class="relative w-full h-full flex flex-col justify-between overflow-hidden bg-gradient-to-b from-[#547665] via-[#628473] to-[#3E5E4E]">
         {{-- Siluet Lembut Taman Danau & Paviliun Kaca --}}
         <img
             src="{{ $urlFotoLatar }}"
@@ -19,7 +19,7 @@
         <div
             aria-hidden="true"
             class="pointer-events-none absolute inset-0 z-[3]"
-            style="background: radial-gradient(ellipse 74% 48% at 50% 47%, rgba(236,198,213,0.24) 0%, rgba(162,206,191,0.14) 44%, rgba(14,32,30,0.72) 100%);"
+            style="background: radial-gradient(ellipse 74% 48% at 50% 47%, rgba(236,198,213,0.24) 0%, rgba(162,206,191,0.14) 44%, rgba(53,84,69,0.72) 100%);"
         ></div>
 
         {{-- Pola Paviliun Kaca Halus pada Kanvas Deep Peacock-Jade --}}
@@ -56,7 +56,7 @@
         <div
             aria-hidden="true"
             class="pointer-events-none absolute inset-x-0 bottom-0 h-32 z-[7]"
-            style="background: radial-gradient(ellipse 74% 88% at 50% 100%, rgba(16,36,33,0.84) 0%, rgba(20,44,40,0.42) 54%, transparent 100%);"
+            style="background: radial-gradient(ellipse 74% 88% at 50% 100%, rgba(56,88,72,0.84) 0%, rgba(63,96,80,0.42) 54%, transparent 100%);"
         ></div>
 
         {{-- Bingkai Kubah Konservatori Ganda Champagne & Blush --}}
@@ -65,7 +65,7 @@
             class="pointer-events-none absolute inset-3.5 sm:inset-4 rounded-t-[13rem] rounded-b-[1.9rem] border border-[#DFCCA4]/55 z-[12]"
         >
             <div class="absolute inset-[5px] rounded-t-[12.6rem] rounded-b-[1.55rem] border border-[#E89EB7]/26"></div>
-            <span class="absolute -top-[5px] left-1/2 -translate-x-1/2 w-2.5 h-2.5 rotate-45 bg-[#1E3D39] border border-[#F2E5C6]"></span>
+            <span class="absolute -top-[5px] left-1/2 -translate-x-1/2 w-2.5 h-2.5 rotate-45 bg-[#547665] border border-[#F2E5C6]"></span>
             <span class="absolute bottom-3 left-3 w-1.5 h-1.5 rotate-45 bg-[#DFCCA4]/85"></span>
             <span class="absolute bottom-3 right-3 w-1.5 h-1.5 rotate-45 bg-[#DFCCA4]/85"></span>
         </div>
@@ -83,7 +83,7 @@
                             alt=""
                             aria-hidden="true"
                             decoding="async"
-                            class="w-24 sm:w-26 opacity-95 drop-shadow-[0_4px_12px_rgba(10,24,22,0.8)] animasi-ayun-3d"
+                            class="w-24 sm:w-26 opacity-95 drop-shadow-[0_4px_12px_rgba(50,80,65,0.8)] animasi-ayun-3d"
                         >
                         <span aria-hidden="true" class="w-1.5 h-1.5 rotate-45 bg-[#E89EB7]"></span>
                         <span aria-hidden="true" class="h-px w-8 bg-gradient-to-l from-transparent to-[#DFCCA4]/85"></span>
@@ -93,7 +93,7 @@
                         {{ $undangan->teksKustom('sampul_judul', 'The Wedding Of') }}
                     </p>
 
-                    <h1 class="font-kaligrafi text-[2.45rem] sm:text-[2.85rem] font-normal tracking-[0.02em] leading-[1.04] text-white drop-shadow-[0_4px_14px_rgba(10,24,22,0.8)]">
+                    <h1 class="font-kaligrafi text-[2.45rem] sm:text-[2.85rem] font-normal tracking-[0.02em] leading-[1.04] text-white drop-shadow-[0_4px_14px_rgba(50,80,65,0.8)]">
                         {{ $undangan->nama_panggilan_pria }}
                         <span class="enchanted-serif italic text-[1.75rem] sm:text-[2.05rem] text-[#DFCCA4] mx-0.5">&amp;</span>
                         {{ $undangan->nama_panggilan_wanita }}
@@ -122,7 +122,7 @@
                     ></div>
 
                     {{-- Foto Oval Presisi di Dalam Slot Bingkai Kartus Rococo (14.5% top, 15.8% bottom, 24% inset-x) --}}
-                    <div class="absolute inset-x-[23.8%] top-[14.5%] bottom-[15.8%] rounded-[999px] overflow-hidden bg-[#16302D] shadow-[0_22px_44px_-10px_rgba(8,22,20,0.85)]">
+                    <div class="absolute inset-x-[23.8%] top-[14.5%] bottom-[15.8%] rounded-[999px] overflow-hidden bg-[#416252] shadow-[0_22px_44px_-10px_rgba(48,78,63,0.85)]">
                         <img
                             src="{{ $urlFotoSampul }}"
                             alt="Sampul {{ $undangan->nama_panggilan_pria }} &amp; {{ $undangan->nama_panggilan_wanita }}"
@@ -132,7 +132,7 @@
                         >
                         <div
                             aria-hidden="true"
-                            class="pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-[#152D2A]/70 via-[#152D2A]/15 to-transparent"
+                            class="pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-[#3E5E4E]/70 via-[#3E5E4E]/15 to-transparent"
                         ></div>
                     </div>
 
@@ -141,15 +141,15 @@
                         alt=""
                         aria-hidden="true"
                         decoding="async"
-                        class="pointer-events-none relative z-10 w-full h-full object-contain drop-shadow-[0_14px_26px_rgba(8,22,20,0.68)]"
+                        class="pointer-events-none relative z-10 w-full h-full object-contain drop-shadow-[0_14px_26px_rgba(48,78,63,0.68)]"
                     >
 
                     {{-- Medali Segel Monogram di Dasar Bingkai --}}
                     <div
                         aria-hidden="true"
-                        class="pointer-events-none absolute -bottom-1 left-1/2 -translate-x-1/2 z-30 flex items-center justify-center px-3.5 py-1 rounded-full bg-[#F5FAF7] border border-[#C6B389] ring-2 ring-[#1B3733] shadow-[0_8px_18px_rgba(8,22,20,0.75)]"
+                        class="pointer-events-none absolute -bottom-1 left-1/2 -translate-x-1/2 z-30 flex items-center justify-center px-3.5 py-1 rounded-full bg-[#F5FAF7] border border-[#C6B389] ring-2 ring-[#3F6050] shadow-[0_8px_18px_rgba(48,78,63,0.75)]"
                     >
-                        <span class="font-serif text-[10px] font-bold tracking-[0.14em] text-[#1B3733] leading-none whitespace-nowrap">
+                        <span class="font-serif text-[10px] font-bold tracking-[0.14em] text-[#3F6050] leading-none whitespace-nowrap">
                             {{ $undangan->inisialPria() }}<span class="font-kaligrafi text-[#C95A82] mx-[2px]">&amp;</span>{{ $undangan->inisialWanita() }}
                         </span>
                     </div>
@@ -159,7 +159,7 @@
             {{-- Blok Plakat Tamu Frosted Jade & Tombol Ivory Kilau --}}
             <div class="relative z-20 shrink-0 px-7 pt-0 pb-16 sm:pb-[4.5rem] text-center text-[#F5FAF7]">
                 <div class="enchanted-masuk-3 space-y-2.5">
-                    <div class="relative mx-auto max-w-[278px] min-h-[64px] flex flex-col justify-center rounded-2xl border border-[#DFCCA4]/55 bg-[#142C29]/80 backdrop-blur-sm px-5 py-2.5 shadow-[0_12px_26px_-10px_rgba(8,22,20,0.82)]">
+                    <div class="relative mx-auto max-w-[278px] min-h-[64px] flex flex-col justify-center rounded-2xl border border-[#DFCCA4]/55 bg-[#3B5B4B]/80 backdrop-blur-sm px-5 py-2.5 shadow-[0_12px_26px_-10px_rgba(48,78,63,0.82)]">
                         <span aria-hidden="true" class="absolute top-1.5 left-1.5 w-1 h-1 rotate-45 bg-[#E89EB7]"></span>
                         <span aria-hidden="true" class="absolute top-1.5 right-1.5 w-1 h-1 rotate-45 bg-[#E89EB7]"></span>
                         <span aria-hidden="true" class="absolute bottom-1.5 left-1.5 w-1 h-1 rotate-45 bg-[#E89EB7]"></span>
@@ -203,12 +203,12 @@
                             alt=""
                             aria-hidden="true"
                             decoding="async"
-                            class="w-36 sm:w-40 mx-auto opacity-95 drop-shadow-[0_4px_14px_rgba(8,22,20,0.8)] animasi-ayun-3d"
+                            class="w-36 sm:w-40 mx-auto opacity-95 drop-shadow-[0_4px_14px_rgba(48,78,63,0.8)] animasi-ayun-3d"
                         >
                         <p class="pt-1 text-[9.5px] font-semibold uppercase tracking-[0.38em] text-[#F1B4CA]">
                             {{ $undangan->teksKustom('sampul_judul', 'The Wedding Of') }}
                         </p>
-                        <h1 class="enchanted-serif text-[2.65rem] sm:text-5xl font-semibold tracking-[0.02em] leading-[1.04] text-white drop-shadow-[0_4px_16px_rgba(8,22,20,0.82)] pt-0.5">
+                        <h1 class="enchanted-serif text-[2.65rem] sm:text-5xl font-semibold tracking-[0.02em] leading-[1.04] text-white drop-shadow-[0_4px_16px_rgba(48,78,63,0.82)] pt-0.5">
                             <span class="block">{{ $undangan->nama_panggilan_pria }}</span>
                             <span class="block font-kaligrafi font-normal text-3xl text-[#F1B4CA] my-0.5">&amp;</span>
                             <span class="block">{{ $undangan->nama_panggilan_wanita }}</span>
@@ -226,7 +226,7 @@
                     </div>
 
                     <div class="enchanted-masuk-2 pt-1">
-                        <div class="relative mx-auto max-w-[278px] min-h-[64px] flex flex-col justify-center rounded-2xl border border-[#DFCCA4]/55 bg-[#142C29]/80 backdrop-blur-sm px-5 py-2.5">
+                        <div class="relative mx-auto max-w-[278px] min-h-[64px] flex flex-col justify-center rounded-2xl border border-[#DFCCA4]/55 bg-[#3B5B4B]/80 backdrop-blur-sm px-5 py-2.5">
                             <span aria-hidden="true" class="absolute top-1.5 left-1.5 w-1 h-1 rotate-45 bg-[#E89EB7]"></span>
                             <span aria-hidden="true" class="absolute top-1.5 right-1.5 w-1 h-1 rotate-45 bg-[#E89EB7]"></span>
                             <span aria-hidden="true" class="absolute bottom-1.5 left-1.5 w-1 h-1 rotate-45 bg-[#E89EB7]"></span>

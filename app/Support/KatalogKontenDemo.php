@@ -58,7 +58,7 @@ class KatalogKontenDemo
                 ],
                 'dress_code' => [
                     'catatan' => 'Classic Garden Pastel — Hijau Zaitun Lembut, Dusty Rose, Wisteria Lilac, atau Ivory Gading.',
-                    'warna' => ['#3D5242', '#A95F73', '#B59BC4', '#FAF8F4'],
+                    'warna' => ['#5B6F3E', '#B36D82', '#B59BC4', '#FAF8F4'],
                 ],
                 'turut_mengundang' => [
                     'pihak_wanita' => "Keluarga Besar Bpk. Bambang Sutrisno\nKeluarga Besar Ibu Sri Wahyuni",
@@ -1323,8 +1323,8 @@ class KatalogKontenDemo
                     'instagram_wanita' => 'seruni.ayuningtyas',
                 ],
                 'dress_code' => [
-                    'catatan' => 'Enchanted Glasshouse Garden — Celadon Mist, Hijau Zamrud Lembut, Mawar Hibiscus, atau Gading Mutiara.',
-                    'warna' => ['#1F413D', '#789F90', '#C95A82', '#F5FAF7'],
+                    'catatan' => 'Enchanted Glasshouse Garden — Celadon Mist, Hijau Eucalyptus Lembut, Mawar Hibiscus, atau Gading Mutiara.',
+                    'warna' => ['#537564', '#86A896', '#C95A82', '#F5FAF7'],
                 ],
                 'turut_mengundang' => [
                     'pihak_wanita' => "Keluarga Besar Bpk. Agus Purnomo\nKeluarga Besar Ibu Lilis Sulistiani",
@@ -1430,8 +1430,8 @@ class KatalogKontenDemo
                     'instagram_wanita' => 'maura.cantika',
                 ],
                 'dress_code' => [
-                    'catatan' => 'Rose Château Garden — Dusty Rose, Blush Pink, Rosewood Maroon, Champagne Gold, atau Gading Lembut.',
-                    'warna' => ['#4E2233', '#B84A6D', '#E4B8C6', '#FBF3F5'],
+                    'catatan' => 'Rose Château Garden — Dusty Rose, Peony Pink, Blush Pink, Champagne Gold, atau Gading Lembut.',
+                    'warna' => ['#9E4B6A', '#C95880', '#E8A5BC', '#FBF3F5'],
                 ],
                 'turut_mengundang' => [
                     'pihak_wanita' => "Keluarga Besar Bpk. Gunawan Santoso\nKeluarga Besar Ibu Melati Anggraini",

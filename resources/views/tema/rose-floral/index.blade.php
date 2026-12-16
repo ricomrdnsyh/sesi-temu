@@ -43,7 +43,7 @@
 
         /* Pola Damask Medali Mawar Prancis Halus pada Latar Blush Terang */
         .rose-kertas-blush {
-            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23B97C8D' stroke-opacity='0.14' stroke-width='0.9'%3E%3Cpath d='M60 6C74 26 94 46 114 60C94 74 74 94 60 114C46 94 26 74 6 60C26 46 46 26 60 6Z'/%3E%3Ccircle cx='60' cy='60' r='16' stroke='%23C7A36B' stroke-opacity='0.13'/%3E%3Cpath d='M60 49L65 60L60 71L55 60Z' stroke='%23B84A6D' stroke-opacity='0.13'/%3E%3Cpath d='M49 60L60 55L71 60L60 65Z' stroke='%23B84A6D' stroke-opacity='0.13'/%3E%3Ccircle cx='60' cy='60' r='2' fill='%23C7A36B' fill-opacity='0.2' stroke='none'/%3E%3Ccircle cx='0' cy='0' r='12' stroke-opacity='0.1'/%3E%3Ccircle cx='120' cy='0' r='12' stroke-opacity='0.1'/%3E%3Ccircle cx='0' cy='120' r='12' stroke-opacity='0.1'/%3E%3Ccircle cx='120' cy='120' r='12' stroke-opacity='0.1'/%3E%3C/g%3E%3C/svg%3E");
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23B97C8D' stroke-opacity='0.14' stroke-width='0.9'%3E%3Cpath d='M60 6C74 26 94 46 114 60C94 74 74 94 60 114C46 94 26 74 6 60C26 46 46 26 60 6Z'/%3E%3Ccircle cx='60' cy='60' r='16' stroke='%23C7A36B' stroke-opacity='0.13'/%3E%3Cpath d='M60 49L65 60L60 71L55 60Z' stroke='%23C95880' stroke-opacity='0.13'/%3E%3Cpath d='M49 60L60 55L71 60L60 65Z' stroke='%23C95880' stroke-opacity='0.13'/%3E%3Ccircle cx='60' cy='60' r='2' fill='%23C7A36B' fill-opacity='0.2' stroke='none'/%3E%3Ccircle cx='0' cy='0' r='12' stroke-opacity='0.1'/%3E%3Ccircle cx='120' cy='0' r='12' stroke-opacity='0.1'/%3E%3Ccircle cx='0' cy='120' r='12' stroke-opacity='0.1'/%3E%3Ccircle cx='120' cy='120' r='12' stroke-opacity='0.1'/%3E%3C/g%3E%3C/svg%3E");
             background-size: 120px 120px;
             background-repeat: repeat;
         }
@@ -56,10 +56,10 @@
         }
 
         .rose-tombol-velvet {
-            background: linear-gradient(135deg, #642B40 0%, #4A1F30 58%, #351421 100%);
+            background: linear-gradient(135deg, #C06D8B 0%, #9C4766 58%, #7E304E 100%);
             color: #FBF3F5;
             border: 1px solid rgba(223, 204, 164, 0.48);
-            box-shadow: 0 12px 26px -12px rgba(48, 17, 29, 0.52);
+            box-shadow: 0 12px 26px -12px rgba(125, 47, 77, 0.48);
         }
 
         .rose-tombol-velvet:hover {
@@ -68,9 +68,9 @@
 
         .rose-tombol-pearl {
             background: linear-gradient(135deg, #FFFFFF 0%, #FBF3F5 55%, #F2DFE6 100%);
-            color: #431D2C;
+            color: #923E5D;
             border: 1px solid rgba(216, 185, 130, 0.68);
-            box-shadow: 0 12px 24px -10px rgba(42, 15, 26, 0.34);
+            box-shadow: 0 12px 24px -10px rgba(117,41,70, 0.34);
         }
 
         .rose-tombol-pearl:hover {
@@ -132,7 +132,7 @@
         }
 
         .tirai-fade-halus.tirai-gulir-atas>div {
-            box-shadow: 0 26px 52px -12px rgba(48, 17, 29, 0.42);
+            box-shadow: 0 26px 52px -12px rgba(125, 47, 77, 0.38);
         }
 
         .tirai-fade-halus.tirai-gulir-atas.tirai-terbuka {
@@ -205,22 +205,22 @@
         }
 
         [data-layout-cerita="rose"] .alur-titik.is-terlewati {
-            background: linear-gradient(180deg, #642B40 0%, #3E1927 100%);
+            background: linear-gradient(180deg, #C06D8B 0%, #8A3755 100%);
             color: #FBF3F5;
             border-color: #DFCCA4;
             transform: scale(1.12);
-            box-shadow: 0 0 0 6px rgba(184, 74, 109, 0.22), 0 10px 22px -6px rgba(62, 25, 39, 0.45);
+            box-shadow: 0 0 0 6px rgba(201, 88, 128, 0.24), 0 10px 22px -6px rgba(125, 47, 77, 0.42);
         }
 
         [data-layout-cerita="rose"] .alur-kartu.is-aktif-alur {
             border-color: rgba(184, 74, 109, 0.72);
-            box-shadow: 0 24px 48px -16px rgba(62, 25, 39, 0.28), 0 0 0 1px rgba(223, 204, 164, 0.58);
+            box-shadow: 0 24px 48px -16px rgba(125, 47, 77, 0.28), 0 0 0 1px rgba(223, 204, 164, 0.58);
             transform: translate3d(0, -3px, 0);
         }
 
         [data-layout-cerita="rose"] .alur-akhir.is-terlewati {
             transform: scale(1.1);
-            box-shadow: 0 0 0 8px rgba(184, 74, 109, 0.24), 0 12px 24px -6px rgba(62, 25, 39, 0.48);
+            box-shadow: 0 0 0 8px rgba(201, 88, 128, 0.26), 0 12px 24px -6px rgba(125, 47, 77, 0.44);
         }
 
         @media (prefers-reduced-motion: reduce) {
@@ -248,17 +248,17 @@
 </head>
 
 <body x-data="temaUndangan()" :class="undanganTerbuka ? 'overflow-x-hidden' : 'overflow-hidden h-screen'"
-    class="bg-[#F2DFE6] text-[#3D1A28] antialiased relative">
+    class="bg-[#F2DFE6] text-[#833553] antialiased relative">
     @include('komponen-undangan.bar-pratinjau-demo')
 
     <div data-tata-letak-tema class="min-h-screen w-full lg:flex">
         @include('tema.rose-floral.partials._panggung-desktop')
 
         <div data-kolom-undangan
-            class="w-full lg:w-[460px] xl:w-[490px] shrink-0 min-h-screen relative overflow-x-clip shadow-[0_0_64px_rgba(67,29,44,0.24)] lg:border-x border-[#D8B982]/45 bg-[#FBF3F5]">
+            class="w-full lg:w-[460px] xl:w-[490px] shrink-0 min-h-screen relative overflow-x-clip shadow-[0_0_64px_rgba(131,53,83,0.24)] lg:border-x border-[#D8B982]/45 bg-[#FBF3F5]">
             <div data-progres-undangan aria-hidden="true" x-show="undanganTerbuka" x-cloak
                 class="fixed top-0 inset-x-0 mx-auto w-full lg:w-[460px] xl:w-[490px] z-[60] h-[3px] bg-black/10">
-                <div class="h-full transition-all duration-150 bg-gradient-to-r from-[#5D293E] via-[#B84A6D] to-[#DFCCA4]"
+                <div class="h-full transition-all duration-150 bg-gradient-to-r from-[#B66180] via-[#C95880] to-[#DFCCA4]"
                     :style="'width: ' + scrollPersen + '%'"></div>
             </div>
 
