@@ -1,4 +1,4 @@
-<div data-kartu-tumpuk class="bg-[#EFE7DA]">
+<div data-kartu-tumpuk class="bg-[#EFE7DA] pb-20">
 <section
     data-diorama-3d="{{ $tierAktif }}"
     data-hero-royal-letterpress
@@ -127,7 +127,7 @@
 <section
     data-kartu-tumpuk
     data-section-pembuka="katedral"
-    class="royal-kartu-tumpuk relative bg-[#EFE7DA] px-4 py-12 overflow-hidden"
+    class="royal-kartu-tumpuk relative bg-[#EFE7DA] px-4 pt-12 pb-28 overflow-hidden"
 >
     <div class="max-w-md mx-auto rounded-3xl bg-[#FBF8F3] border border-[#9E7B4F]/50 p-2 shadow-xl">
         <div class="rounded-[1.2rem] border border-dashed border-[#9E7B4F]/45 px-5 py-8 text-center space-y-6">

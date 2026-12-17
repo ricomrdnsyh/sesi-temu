@@ -288,9 +288,9 @@
     $homeHeroGelap = $adalahClassicFloral || $adalahEnchantedFloral || $adalahRoseFloral || $adalahAzureFloral || $adalahSapphireFloral || $adalahVintageFloral || $adalahGoldenFloral;
 
     $statusInteriorGelap =
-        $adalahRoyalIvory ||
         $adalahEditorialMonokrom ||
         (!$adalahLuxuryNoir &&
+            !$adalahRoyalIvory &&
             !$adalahIslamiSyari &&
             !$adalahIslamicHeavenly &&
             !$adalahClassicFloral &&
@@ -312,29 +312,29 @@
             !$adalahMelayuSerumpun &&
             empty($poster['gelap']));
     $homeInteriorGelap =
-        $adalahRoyalIvory ||
-        (!$adalahLuxuryNoir &&
-            !$adalahEditorialMonokrom &&
-            !$adalahIslamiSyari &&
-            !$adalahIslamicHeavenly &&
-            !$adalahClassicFloral &&
-            !$adalahEnchantedFloral &&
-            !$adalahRoseFloral &&
-            !$adalahAzureFloral &&
-            !$adalahSapphireFloral &&
-            !$adalahVintageFloral &&
-            !$adalahGoldenFloral &&
-            !$adalahAdatJawa &&
-            !$adalahJawaEmerald &&
-            !$adalahJawaMaroon &&
-            !$adalahJawaPusaka &&
-            !$adalahJawaNila &&
-            !$adalahJawaTentrem &&
-            !$adalahAdatBetawi &&
-            !$adalahSundaHeritage &&
-            !$adalahBaliDewata &&
-            !$adalahMelayuSerumpun &&
-            empty($poster['gelap']));
+        !$adalahLuxuryNoir &&
+        !$adalahRoyalIvory &&
+        !$adalahEditorialMonokrom &&
+        !$adalahIslamiSyari &&
+        !$adalahIslamicHeavenly &&
+        !$adalahClassicFloral &&
+        !$adalahEnchantedFloral &&
+        !$adalahRoseFloral &&
+        !$adalahAzureFloral &&
+        !$adalahSapphireFloral &&
+        !$adalahVintageFloral &&
+        !$adalahGoldenFloral &&
+        !$adalahAdatJawa &&
+        !$adalahJawaEmerald &&
+        !$adalahJawaMaroon &&
+        !$adalahJawaPusaka &&
+        !$adalahJawaNila &&
+        !$adalahJawaTentrem &&
+        !$adalahAdatBetawi &&
+        !$adalahSundaHeritage &&
+        !$adalahBaliDewata &&
+        !$adalahMelayuSerumpun &&
+        empty($poster['gelap']);
 
     $posisiIphoneKiri = 'left: 10.6cqw; bottom: 5.1cqw; width: 37.8cqw; height: 75.8cqw;';
     $posisiIphoneKanan = 'right: 10.6cqw; bottom: 10.4cqw; width: 36.2cqw; height: 72.6cqw;';
@@ -1191,95 +1191,7 @@
 
         <x-mockup-iphone peran="interior" :titanium="$warnaTitanium" :status-gelap="$statusInteriorGelap" :home-gelap="$homeInteriorGelap" :posisi-style="$posisiIphoneKanan"
             z-class="z-10" bayangan="0 2cqw 4cqw rgba(0,0,0,0.36)">
-            @if ($adalahLuxuryNoir)
-                <div class="relative w-full h-full overflow-hidden flex flex-col justify-between text-center"
-                    style="background-color: #0B0B0F; color: #F5EFE6; padding: 5cqw 2cqw 2.8cqw;">
-                    <div class="relative z-10 w-full">
-                        <img src="{{ $asetPosterNoir['emas'] }}" alt="" aria-hidden="true" loading="lazy"
-                            class="mx-auto" style="width: 3cqw;">
-                        <p class="uppercase font-bold leading-none"
-                            style="margin-top: 0.45cqw; font-size: 0.76cqw; letter-spacing: 0.22em; color: #D4AF37;">
-                            The Couple
-                        </p>
-                        <p class="font-serif-poster uppercase font-bold leading-tight text-white"
-                            style="margin-top: 0.3cqw; font-size: 1.95cqw; letter-spacing: 0.06em;">
-                            Mempelai Wanita
-                        </p>
-                    </div>
-
-                    <div class="relative z-10 w-full flex flex-col justify-between overflow-hidden"
-                        style="margin-top: 1.05cqw; flex: 1; border-radius: 1.45cqw; background-color: #15141B; border: 0.16cqw solid rgba(212,175,55,0.58); padding: 1.25cqw 1.15cqw 1.35cqw;">
-                        <div class="mx-auto overflow-hidden bg-black w-full"
-                            style="flex: 1; max-height: 29.5cqw; border-radius: 1cqw; border: 0.16cqw solid rgba(212,175,55,0.68);">
-                            <img src="{{ $fotoWanitaUrl }}" alt="{{ $wanitaLengkap }}" loading="lazy"
-                                class="w-full h-full object-cover object-top">
-                        </div>
-
-                        <div class="w-full" style="margin-top: 1.1cqw;">
-                            <p class="font-serif-poster uppercase font-bold leading-none"
-                                style="font-size: 2.35cqw; letter-spacing: 0.06em; color: #F3E5AB;">
-                                {{ $wanitaPanggilan }}
-                            </p>
-                            <p class="font-semibold truncate w-full leading-tight text-white"
-                                style="margin-top: 0.42cqw; font-size: 1.05cqw;">
-                                {{ $wanitaLengkap }}
-                            </p>
-                            <p class="truncate w-full leading-tight"
-                                style="margin-top: 0.24cqw; font-size: 0.82cqw; color: rgba(245,239,230,0.68);">
-                                Putri Kedua dari {{ $wanitaAyah }}
-                            </p>
-                            <div class="inline-flex items-center justify-center uppercase font-bold"
-                                style="margin-top: 0.85cqw; padding: 0.36cqw 1.25cqw; font-size: 0.72cqw; letter-spacing: 0.16em; border-radius: 9999px; background: rgba(212,175,55,0.14); border: 0.13cqw solid rgba(212,175,55,0.52); color: #F3E5AB;">
-                                Save The Date &middot; {{ $poster['tanggal_pendek'] }}
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            @elseif ($adalahRoyalIvory)
-                <div class="relative w-full h-full overflow-hidden flex flex-col justify-between text-center"
-                    style="background-color: #FBF8F3; color: #3B2E25; padding: 5cqw 2cqw 2.8cqw;">
-                    <div class="relative z-10 w-full">
-                        <img src="{{ $asetPosterRoyal['katedral'] }}" alt="" aria-hidden="true"
-                            loading="lazy" class="mx-auto" style="width: 3.1cqw;">
-                        <p class="uppercase font-bold leading-none"
-                            style="margin-top: 0.45cqw; font-size: 0.76cqw; letter-spacing: 0.22em; color: #9E7B4F;">
-                            Royal Couple
-                        </p>
-                        <p class="font-serif-poster font-bold leading-tight"
-                            style="margin-top: 0.28cqw; font-size: 2.15cqw; color: #3B2E25;">
-                            Mempelai Berbahagia
-                        </p>
-                    </div>
-
-                    <div class="relative z-10 w-full flex flex-col justify-between overflow-hidden shadow-xs"
-                        style="margin-top: 1cqw; flex: 1; border-radius: 1.55cqw; background-color: #FFFFFF; border: 0.16cqw solid rgba(158,123,79,0.52); padding: 1.35cqw 1.2cqw 1.35cqw;">
-                        <div class="mx-auto overflow-hidden"
-                            style="width: 19.5cqw; height: 27cqw; border-radius: 999px 999px 1.05cqw 1.05cqw; border: 0.22cqw solid rgba(158,123,79,0.68); background-color: #FBF8F3; padding: 0.3cqw;">
-                            <img src="{{ $fotoWanitaUrl }}" alt="{{ $wanitaLengkap }}" loading="lazy"
-                                class="w-full h-full object-cover object-top"
-                                style="border-radius: 999px 999px 0.75cqw 0.75cqw;">
-                        </div>
-
-                        <div class="w-full" style="margin-top: 0.85cqw;">
-                            <p class="font-script leading-none" style="font-size: 3.35cqw; color: #3B2E25;">
-                                {{ $wanitaPanggilan }}
-                            </p>
-                            <p class="font-serif-poster font-bold truncate w-full leading-tight"
-                                style="margin-top: 0.35cqw; font-size: 1.18cqw; color: #3B2E25;">
-                                {{ $wanitaLengkap }}
-                            </p>
-                            <p class="truncate w-full leading-tight"
-                                style="margin-top: 0.22cqw; font-size: 0.84cqw; color: rgba(59,46,37,0.7);">
-                                Putri Kedua dari {{ $wanitaAyah }}
-                            </p>
-                            <div class="inline-flex items-center justify-center uppercase font-bold"
-                                style="margin-top: 0.8cqw; padding: 0.36cqw 1.25cqw; font-size: 0.72cqw; letter-spacing: 0.15em; border-radius: 9999px; background-color: #FBF8F3; border: 0.13cqw solid rgba(158,123,79,0.55); color: #58432B;">
-                                Save The Date &middot; {{ $poster['tanggal_pendek'] }}
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            @elseif ($adalahEditorialMonokrom)
+            @if ($adalahEditorialMonokrom)
                 <div class="relative w-full h-full overflow-hidden flex flex-col justify-between text-left"
                     style="background-color: #FAF9F6; color: #18181B; padding: 5cqw 2cqw 2.8cqw;">
                     <div class="relative z-10 w-full">
@@ -1347,7 +1259,9 @@
                     $adalahAdatBetawi ||
                     $adalahSundaHeritage ||
                     $adalahIslamiSyari ||
-                    $adalahIslamicHeavenly)
+                    $adalahIslamicHeavenly ||
+                    $adalahLuxuryNoir ||
+                    $adalahRoyalIvory)
                 @php
                     $folderSampulMockup = match (true) {
                         $adalahClassicFloral => 'classic-floral',
@@ -1368,6 +1282,8 @@
                         $adalahAdatBetawi => 'adat-betawi',
                         $adalahIslamiSyari => 'islami-syari',
                         $adalahIslamicHeavenly => 'islamic-heavenly',
+                        $adalahLuxuryNoir => 'luxury-noir',
+                        $adalahRoyalIvory => 'royal-ivory',
                         default => 'sunda-heritage',
                     };
                     $versiSampulMockup = $adalahSapphireFloral ? '2' : '1';

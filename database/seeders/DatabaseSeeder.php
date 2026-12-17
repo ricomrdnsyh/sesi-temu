@@ -40,7 +40,7 @@ class DatabaseSeeder extends Seeder
                     'aktif' => true,
                 ],
                 [
-                    'nama_tema' => 'Luxury Noir Monogram',
+                    'nama_tema' => 'Noir Elegance',
                     'slug' => 'luxury-noir',
                     'kategori' => 'elegan',
                     'tier' => 'eksklusif',
@@ -50,7 +50,7 @@ class DatabaseSeeder extends Seeder
                     'aktif' => true,
                 ],
                 [
-                    'nama_tema' => 'Luxury Royal Ivory',
+                    'nama_tema' => 'Ivory Elegance',
                     'slug' => 'royal-ivory',
                     'kategori' => 'elegan',
                     'tier' => 'premium',

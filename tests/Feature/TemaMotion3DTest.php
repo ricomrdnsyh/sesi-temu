@@ -91,7 +91,7 @@ class TemaMotion3DTest extends TestCase
             ],
             [
                 'slug' => 'luxury-noir',
-                'nama' => 'Luxury Noir Gold',
+                'nama' => 'Noir Elegance',
                 'kategori' => 'elegan',
                 'tier' => 'eksklusif',
                 'gaya' => 'artdeco',
@@ -100,7 +100,7 @@ class TemaMotion3DTest extends TestCase
             ],
             [
                 'slug' => 'royal-ivory',
-                'nama' => 'Royal Ivory Cathedral',
+                'nama' => 'Ivory Elegance',
                 'kategori' => 'elegan',
                 'tier' => 'premium',
                 'gaya' => 'katedral',

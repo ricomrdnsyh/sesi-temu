@@ -1,13 +1,13 @@
 <section id="elegan-mempelai" data-kartu-tumpuk data-layout-mempelai="artdeco"
-    class="noir-kartu-tumpuk relative bg-gradient-to-b from-[#0E0D15] via-[#0B0B0F] to-[#0E0D14] px-4 py-14 overflow-hidden">
+    class="noir-kartu-tumpuk relative bg-gradient-to-b from-[#0E0D15] via-[#0B0B0F] to-[#0E0D14] px-4 pt-14 pb-28 overflow-hidden">
     <div class="max-w-md mx-auto space-y-7">
         <div class="text-center space-y-2 px-2">
             <div data-gsap="turun">
                 <img src="{{ $asetNoir['emas'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
                     class="w-11 mx-auto opacity-95 animasi-ayun-3d">
             </div>
-            <p data-gsap="mekar" class="text-[10px] font-semibold uppercase tracking-[0.38em] text-[#D4AF37]">The Couple
-            </p>
+            <p data-gsap="mekar" class="text-[10px] font-semibold uppercase tracking-[0.38em] text-[#D4AF37]">Calon
+                Mempelai</p>
             <h2 data-gsap="naik" class="noir-font-judul text-2xl sm:text-3xl font-bold tracking-wider text-white">
                 {{ $undangan->teksKustom('judul_mempelai', 'Mempelai Berbahagia') }}</h2>
             <p data-gsap="teks" data-gsap-delay="0.06"
@@ -97,7 +97,7 @@
                                 <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
                                 <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
                             </svg>
-                            <span>{{ $instagramPria }}</span>
+                            <span>{{ '@' . ltrim($instagramPria, '@') }}</span>
                         </a>
                     </div>
                 @endif
@@ -194,7 +194,7 @@
                                 <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
                                 <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
                             </svg>
-                            <span>{{ $instagramWanita }}</span>
+                            <span>{{ '@' . ltrim($instagramWanita, '@') }}</span>
                         </a>
                     </div>
                 @endif
@@ -240,7 +240,7 @@
                     setInterval(() => this.perbarui(), 1000);
                 }
             }"
-                class="relative bg-gradient-to-b from-[#0E0D14] via-[#121119] to-[#0B0B0F] shadow-[0_-2px_0_0_#0E0D14] px-5 py-13 text-center border-b border-[#D4AF37]/30 overflow-hidden">
+                class="relative bg-gradient-to-b from-[#0E0D14] via-[#121119] to-[#0B0B0F] shadow-[0_-2px_0_0_#0E0D14] px-5 pt-13 pb-28 text-center border-b border-[#D4AF37]/30 overflow-hidden">
                 <div aria-hidden="true" class="pointer-events-none absolute inset-0"
                     style="background: radial-gradient(ellipse 70% 50% at 50% 42%, rgba(212,175,55,0.12) 0%, transparent 72%);">
                 </div>
@@ -251,7 +251,7 @@
                             decoding="async" data-gsap="turun" class="w-10 mx-auto opacity-90">
                         <p data-gsap="turun"
                             class="text-[10px] font-semibold uppercase tracking-[0.38em] text-[#D4AF37]">
-                            Menuju Malam Bahagia</p>
+                            Menuju Hari Bahagia</p>
                         <h2 data-gsap="naik" data-gsap-delay="0.06"
                             class="noir-font-judul text-2xl sm:text-3xl font-bold tracking-wider text-[#F3E5AB]">
                             {{ $undangan->teksKustom('judul_hitung_mundur', 'Save The Date') }}</h2>
@@ -304,7 +304,7 @@
 
 @if ($undangan->fiturAktif('acara') && $undangan->daftarAcara->isNotEmpty())
     <section id="elegan-acara" data-kartu-tumpuk data-layout-acara="artdeco"
-        class="noir-kartu-tumpuk relative bg-[#0B0B0F] px-4 py-14 overflow-hidden">
+        class="noir-kartu-tumpuk relative bg-[#0B0B0F] px-4 pt-14 pb-28 overflow-hidden">
         <div class="max-w-md mx-auto space-y-6">
             <div class="text-center space-y-1.5">
                 <div data-gsap="turun" class="flex items-center justify-center gap-2.5">
@@ -344,7 +344,7 @@
                             class="bg-gradient-to-b from-[#1E1C26] to-[#121118] border-b border-[#D4AF37]/45 px-6 py-5 text-center space-y-1.5">
                             <p data-gsap="turun"
                                 class="text-[9.5px] font-bold uppercase tracking-[0.32em] text-[#D4AF37]">
-                                Prosesi {{ $nomorProsesi }} &bull;
+                                Acara {{ $nomorProsesi }} &bull;
                                 {{ $acara->tanggal_acara->locale('id')->translatedFormat('l') }}
                             </p>
                             <h3 data-gsap="mekar" data-gsap-delay="0.05"
@@ -394,7 +394,13 @@
                                 <span class="h-px flex-1 bg-gradient-to-l from-transparent to-[#D4AF37]/45"></span>
                             </div>
 
-                            <div class="space-y-1">
+                            <div class="space-y-1.5">
+                                <div data-gsap="turun" class="flex justify-center text-[#D4AF37]">
+                                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                        <path
+                                            d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7Zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5Z" />
+                                    </svg>
+                                </div>
                                 <p data-gsap="naik" data-gsap-delay="0.06"
                                     class="font-serif text-base font-bold text-white leading-snug">
                                     {{ $acara->nama_tempat }}
@@ -427,29 +433,24 @@
 @endif
 
 @if ($adaDressCode || (!empty($live['aktif']) && !empty($live['link'])))
-    <section data-kartu-tumpuk class="noir-kartu-tumpuk relative bg-[#0E0D14] px-4 py-12 space-y-5 overflow-hidden">
+    <section data-kartu-tumpuk class="noir-kartu-tumpuk relative bg-[#0E0D14] px-4 pt-12 pb-28 space-y-5 overflow-hidden">
         @if ($adaDressCode)
             <div data-section-dress-code="artdeco"
                 class="max-w-md mx-auto rounded-2xl bg-[#15141B] border border-[#D4AF37]/50 p-6 text-center space-y-3.5 shadow-xl kartu-3d">
-                <div class="space-y-1">
-                    <p data-gsap="turun" class="text-[10px] font-semibold uppercase tracking-[0.36em] text-[#D4AF37]">
-                        Panduan Kehadiran</p>
-                    <h3 data-gsap="naik" class="noir-font-judul text-xl font-bold text-[#F3E5AB]">Dress Code</h3>
-                </div>
+                <h3 data-gsap="naik" class="noir-font-judul text-2xl font-bold text-[#F3E5AB]">Dress Code</h3>
                 @if ($dressCodeCatatan !== '')
                     <p data-gsap="teks" data-gsap-delay="0.06"
-                        class="text-xs sm:text-sm text-[#F5EFE6]/82 leading-relaxed">{{ $dressCodeCatatan }}</p>
+                        class="text-xs sm:text-sm text-[#F5EFE6]/82 leading-relaxed max-w-xs mx-auto">
+                        {{ $dressCodeCatatan }}</p>
                 @endif
                 @if (!empty($dressCodeWarna))
                     <div class="flex flex-wrap items-center justify-center gap-3.5 pt-1">
                         @foreach ($dressCodeWarna as $hex)
-                            <div data-gsap="mekar"
+                            <span data-gsap="mekar"
                                 data-gsap-delay="{{ number_format($loop->index * 0.05, 2, '.', '') }}"
-                                class="flex flex-col items-center gap-1">
-                                <span class="h-9 w-9 rounded-lg border border-[#F3E5AB]/80 shadow-md"
-                                    style="background-color: {{ $hex }};"></span>
-                                <span class="text-[9px] font-mono text-[#F3E5AB]/75">{{ $hex }}</span>
-                            </div>
+                                title="{{ $hex }}"
+                                class="h-11 w-11 rounded-full ring-2 ring-[#F3E5AB]/75 border border-[#D4AF37]/60 shadow-md"
+                                style="background-color: {{ $hex }};"></span>
                         @endforeach
                     </div>
                 @endif
@@ -459,9 +460,7 @@
         @if (!empty($live['aktif']) && !empty($live['link']))
             <div
                 class="max-w-md mx-auto rounded-2xl bg-[#15141B] border border-[#D4AF37]/55 p-6 text-center space-y-3 shadow-xl kartu-3d efek-shimmer-kartu">
-                <p data-gsap="turun" class="text-[10px] font-semibold uppercase tracking-[0.36em] text-[#D4AF37]">
-                    Siaran Langsung</p>
-                <h3 data-gsap="naik" data-gsap-delay="0.05" class="noir-font-judul text-xl font-bold text-[#F3E5AB]">
+                <h3 data-gsap="naik" data-gsap-delay="0.05" class="noir-font-judul text-2xl font-bold text-[#F3E5AB]">
                     Live Streaming</h3>
                 <p data-gsap="teks" data-gsap-delay="0.09"
                     class="text-xs sm:text-sm text-[#F5EFE6]/82 leading-relaxed max-w-xs mx-auto">
@@ -486,7 +485,7 @@
 
 @if ($undangan->fiturAktif('cerita_cinta') && !empty($ceritaList))
     <section data-kartu-tumpuk data-layout-cerita="artdeco"
-        class="noir-kartu-tumpuk relative bg-[#0B0B0F] px-4 py-13 overflow-hidden">
+        class="noir-kartu-tumpuk relative bg-[#0B0B0F] px-4 pt-13 pb-28 overflow-hidden">
         <div aria-hidden="true" class="pointer-events-none absolute inset-0"
             style="background: radial-gradient(ellipse 75% 48% at 50% 42%, rgba(212,175,55,0.09) 0%, transparent 72%);">
         </div>
@@ -499,8 +498,12 @@
                     <span class="h-px w-8 bg-gradient-to-l from-transparent to-[#D4AF37]/75"></span>
                 </div>
                 <div data-gsap="kiri">
-                    <p class="scroll-scrub-kiri text-[10px] font-semibold uppercase tracking-[0.38em] text-[#D4AF37]">
-                        Kisah Perjalanan Kami</p>
+                    <div class="scroll-scrub-kiri flex items-center justify-center gap-2.5">
+                        <span aria-hidden="true" class="h-px w-8 bg-gradient-to-r from-transparent to-[#D4AF37]/75"></span>
+                        <p class="text-[10px] font-semibold uppercase tracking-[0.38em] text-[#D4AF37]">
+                            Kisah Kami</p>
+                        <span aria-hidden="true" class="h-px w-8 bg-gradient-to-l from-transparent to-[#D4AF37]/75"></span>
+                    </div>
                 </div>
                 <div data-gsap="kanan" data-gsap-delay="0.06">
                     <h2
@@ -508,18 +511,18 @@
                         {{ $undangan->teksKustom('judul_cerita', 'Cerita Cinta') }}</h2>
                 </div>
                 <p data-gsap="teks" data-gsap-delay="0.09"
-                    class="text-xs text-[#F5EFE6]/68 max-w-[285px] mx-auto leading-relaxed">
-                    Babak demi babak pertemuan yang merangkai janji menuju keabadian.
+                    class="text-xs text-[#F5EFE6]/72 max-w-xs mx-auto leading-relaxed">
+                    Lembaran perjalanan singkat yang merangkai pertemuan kami hingga melangkah ke pelaminan.
                 </p>
             </div>
 
             <div data-pilar-mihrab class="relative pt-1 pb-2">
                 <div data-pilar-rel aria-hidden="true"
-                    class="pointer-events-none absolute top-3 bottom-4 right-4 translate-x-1/2 w-5 z-10 flex justify-center">
+                    class="pointer-events-none absolute top-9 bottom-16 left-1/2 -translate-x-1/2 w-6 z-0 flex justify-center">
                     <span
-                        class="absolute inset-y-0 left-1/2 -translate-x-1/2 w-[5px] border-x border-[#D4AF37]/25"></span>
+                        class="absolute inset-y-0 left-1/2 -translate-x-1/2 w-[7px] border-x border-[#D4AF37]/24"></span>
                     <span
-                        class="absolute inset-y-0 left-1/2 -translate-x-1/2 w-[1.5px] bg-[#D4AF37]/22"></span>
+                        class="absolute inset-y-0 left-1/2 -translate-x-1/2 w-[1.5px] bg-[#D4AF37]/24"></span>
                     <span data-pilar-isi
                         class="absolute inset-y-0 left-1/2 -translate-x-1/2 w-[2.5px] origin-top bg-gradient-to-b from-[#FFF3C4] via-[#D4AF37] to-[#9B741B] shadow-[0_0_14px_rgba(212,175,55,0.85)]"
                         style="transform: scaleY(0);"></span>
@@ -532,17 +535,20 @@
                     </div>
                 </div>
 
-                <div class="relative z-20 mb-7 pr-11 sm:pr-12 flex items-center justify-end min-h-6">
-                    <p class="text-[9.5px] font-bold uppercase tracking-[0.32em] text-[#D4AF37]/85">
-                        The Prologue
+                <div class="relative z-10 mb-12 flex flex-col items-center gap-3">
+                    <p
+                        class="inline-flex items-center gap-2 rounded-full border border-[#D4AF37]/40 bg-[#121118] px-3.5 py-1 text-[9px] font-bold uppercase tracking-[0.32em] text-[#F3E5AB]">
+                        <span aria-hidden="true" class="h-1 w-1 rotate-45 bg-[#D4AF37]"></span>
+                        <span>Awal Kisah Kami</span>
+                        <span aria-hidden="true" class="h-1 w-1 rotate-45 bg-[#D4AF37]"></span>
                     </p>
                     <span aria-hidden="true"
-                        class="absolute right-4 translate-x-1/2 top-1/2 -translate-y-1/2 inline-flex h-3.5 w-3.5 rotate-45 items-center justify-center bg-[#0B0B0F] border border-[#F3E5AB] shadow-[0_0_12px_rgba(212,175,55,0.65)]">
-                        <span class="h-1 w-1 bg-[#F3E5AB]"></span>
+                        class="inline-flex h-4 w-4 rotate-45 items-center justify-center bg-[#0B0B0F] border border-[#F3E5AB] shadow-[0_0_14px_rgba(212,175,55,0.65)]">
+                        <span class="h-1.5 w-1.5 bg-[#F3E5AB]"></span>
                     </span>
                 </div>
 
-                <div class="relative z-20 space-y-8">
+                <div class="relative z-10 space-y-13">
                     @php
                         $romawiNoir = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'];
                     @endphp
@@ -555,58 +561,60 @@
                             $romawiBab = $romawiNoir[$idx] ?? (string) ($idx + 1);
                         @endphp
 
-                        <div data-pilar-bab class="relative pr-11 sm:pr-12">
+                        <div data-pilar-bab class="relative">
                             <div data-pilar-mahkota aria-hidden="true"
-                                class="pilar-noir-berlian absolute top-6 right-[2px] z-20 flex h-7 w-7 rotate-45 items-center justify-center bg-[#121118] border border-[#D4AF37]/75 text-[#F3E5AB] shadow-[0_0_14px_rgba(212,175,55,0.28)]">
-                                <span class="-rotate-45 noir-font-judul text-[10px] font-bold tracking-tight">
+                                class="pilar-noir-berlian absolute -top-[18px] left-1/2 -translate-x-1/2 z-20 flex h-9 w-9 rotate-45 items-center justify-center bg-[#121118] border-[1.5px] border-[#D4AF37]/80 text-[#F3E5AB] ring-4 ring-[#0B0B0F] shadow-[0_0_16px_rgba(212,175,55,0.34)]">
+                                <span
+                                    class="pointer-events-none absolute inset-[3px] border border-current/40"></span>
+                                <span class="-rotate-45 noir-font-judul text-[11px] font-bold tracking-tight">
                                     {{ $romawiBab }}
                                 </span>
                             </div>
-                            <span aria-hidden="true"
-                                class="pilar-noir-sinar pointer-events-none absolute top-[37px] right-[31px] z-10 h-[1.5px] w-3.5 sm:w-4 bg-gradient-to-l from-[#F3E5AB] to-[#D4AF37]/20"></span>
 
-                            <article data-pilar-kartu data-gsap="kiri"
-                                class="pilar-noir-kartu group relative rounded-xl bg-gradient-to-br from-[#17161E] via-[#121118] to-[#0D0C12] border border-[#D4AF37]/38 overflow-hidden shadow-[0_22px_46px_-18px_rgba(0,0,0,0.9)] kartu-3d efek-shimmer-kartu">
+                            <article data-pilar-kartu data-gsap="naik"
+                                class="pilar-noir-kartu group relative rounded-xl bg-gradient-to-br from-[#17161E] via-[#121118] to-[#0D0C12] border border-[#D4AF37]/42 overflow-hidden shadow-[0_22px_46px_-18px_rgba(0,0,0,0.9)] kartu-3d efek-shimmer-kartu">
                                 <span aria-hidden="true"
-                                    class="pointer-events-none absolute top-2 left-2 h-3 w-3 border-t border-l border-[#D4AF37]/65 z-10"></span>
+                                    class="pointer-events-none absolute top-2 left-2 h-3.5 w-3.5 border-t border-l border-[#D4AF37]/70 z-10"></span>
                                 <span aria-hidden="true"
-                                    class="pointer-events-none absolute top-2 right-2 h-3 w-3 border-t border-r border-[#D4AF37]/65 z-10"></span>
+                                    class="pointer-events-none absolute top-2 right-2 h-3.5 w-3.5 border-t border-r border-[#D4AF37]/70 z-10"></span>
                                 <span aria-hidden="true"
-                                    class="pointer-events-none absolute bottom-2 left-2 h-3 w-3 border-b border-l border-[#D4AF37]/65 z-10"></span>
+                                    class="pointer-events-none absolute bottom-2 left-2 h-3.5 w-3.5 border-b border-l border-[#D4AF37]/70 z-10"></span>
                                 <span aria-hidden="true"
-                                    class="pointer-events-none absolute bottom-2 right-2 h-3 w-3 border-b border-r border-[#D4AF37]/65 z-10"></span>
+                                    class="pointer-events-none absolute bottom-2 right-2 h-3.5 w-3.5 border-b border-r border-[#D4AF37]/70 z-10"></span>
 
                                 @if ($urlFotoBab)
-                                    <div
-                                        class="relative aspect-[16/10] w-full overflow-hidden bg-[#09090D] border-b border-[#D4AF37]/35">
-                                        <img src="{{ $urlFotoBab }}"
-                                            alt="{{ $cerita['judul'] ?? 'Cerita Cinta' }}" loading="lazy"
-                                            decoding="async"
-                                            class="pilar-potret-img w-full h-full object-cover object-center">
-                                        <div aria-hidden="true" class="pointer-events-none absolute inset-0"
-                                            style="background: linear-gradient(180deg, rgba(11,11,15,0.16) 0%, rgba(11,11,15,0.04) 44%, rgba(18,17,24,0.92) 100%);">
-                                        </div>
+                                    <div class="pt-7 px-3.5">
+                                        <div
+                                            class="relative aspect-[16/10] w-full overflow-hidden rounded-lg bg-[#09090D] border border-[#D4AF37]/38">
+                                            <img src="{{ $urlFotoBab }}"
+                                                alt="{{ $cerita['judul'] ?? 'Cerita Cinta' }}" loading="lazy"
+                                                decoding="async"
+                                                class="pilar-potret-img w-full h-full object-cover object-center">
+                                            <div aria-hidden="true" class="pointer-events-none absolute inset-0"
+                                                style="background: linear-gradient(180deg, rgba(11,11,15,0.14) 0%, rgba(11,11,15,0.04) 48%, rgba(18,17,24,0.88) 100%);">
+                                            </div>
 
-                                        <span
-                                            class="absolute top-3 left-3.5 inline-flex items-center gap-1.5 bg-[#0B0B0F]/82 backdrop-blur-sm border border-[#D4AF37]/55 px-2.5 py-0.5 text-[9px] font-bold uppercase tracking-[0.26em] text-[#F3E5AB]">
-                                            <span aria-hidden="true" class="h-1 w-1 rotate-45 bg-[#D4AF37]"></span>
-                                            <span>Act {{ $romawiBab }}</span>
-                                        </span>
-
-                                        @if (!empty($cerita['tanggal']))
                                             <span
-                                                class="absolute bottom-2.5 right-3.5 rounded-full border border-[#D4AF37]/55 bg-[#0B0B0F]/85 backdrop-blur-sm px-2.5 py-0.5 text-[9.5px] font-semibold tracking-wider text-[#F3E5AB]">
-                                                {{ $cerita['tanggal'] }}
+                                                class="absolute bottom-2.5 left-3 inline-flex items-center gap-1.5 rounded-full bg-[#0B0B0F]/84 backdrop-blur-sm border border-[#D4AF37]/50 px-2.5 py-0.5 text-[9px] font-bold uppercase tracking-[0.24em] text-[#F3E5AB]">
+                                                <span aria-hidden="true" class="h-1 w-1 rotate-45 bg-[#D4AF37]"></span>
+                                                <span>Bab {{ $romawiBab }}</span>
                                             </span>
-                                        @endif
+
+                                            @if (!empty($cerita['tanggal']))
+                                                <span
+                                                    class="absolute bottom-2.5 right-3 rounded-full border border-[#D4AF37]/55 bg-[#0B0B0F]/84 backdrop-blur-sm px-2.5 py-0.5 text-[9.5px] font-semibold tracking-wider text-[#F3E5AB]">
+                                                    {{ $cerita['tanggal'] }}
+                                                </span>
+                                            @endif
+                                        </div>
                                     </div>
                                 @else
                                     <div
-                                        class="flex items-center justify-between gap-2 bg-[#0B0B0F]/90 border-b border-[#D4AF37]/30 px-5 py-3">
+                                        class="flex items-center justify-between gap-2 bg-[#0B0B0F]/90 border-b border-[#D4AF37]/30 px-5 pt-7 pb-3">
                                         <span
                                             class="inline-flex items-center gap-1.5 text-[9.5px] font-bold uppercase tracking-[0.28em] text-[#D4AF37]">
                                             <span aria-hidden="true" class="h-1 w-1 rotate-45 bg-[#D4AF37]"></span>
-                                            <span>Act {{ $romawiBab }}</span>
+                                            <span>Bab {{ $romawiBab }}</span>
                                         </span>
                                         @if (!empty($cerita['tanggal']))
                                             <span
@@ -617,19 +625,21 @@
                                     </div>
                                 @endif
 
-                                <div class="relative px-5 {{ $urlFotoBab ? 'pt-4 pb-5' : 'py-5' }} text-left space-y-2.5">
+                                <div class="relative px-5 {{ $urlFotoBab ? 'pt-4 pb-6' : 'py-5' }} text-center space-y-2.5">
                                     <h3
-                                        class="noir-font-judul text-base sm:text-[1.08rem] font-bold tracking-wide text-[#F3E5AB] leading-snug">
+                                        class="noir-font-judul text-base sm:text-[1.1rem] font-bold tracking-wide text-[#F3E5AB] leading-snug">
                                         {{ $cerita['judul'] ?? '' }}
                                     </h3>
 
-                                    <div class="flex items-center gap-2" aria-hidden="true">
+                                    <div class="flex items-center justify-center gap-2.5 px-10" aria-hidden="true">
+                                        <span
+                                            class="h-px flex-1 bg-gradient-to-r from-transparent to-[#D4AF37]/75"></span>
                                         <span class="h-1.5 w-1.5 rotate-45 bg-[#D4AF37]"></span>
                                         <span
-                                            class="h-px w-16 bg-gradient-to-r from-[#D4AF37]/80 to-transparent"></span>
+                                            class="h-px flex-1 bg-gradient-to-l from-transparent to-[#D4AF37]/75"></span>
                                     </div>
 
-                                    <p class="text-xs sm:text-[13px] text-[#F5EFE6]/80 leading-[1.75]">
+                                    <p class="text-xs sm:text-[13px] text-[#F5EFE6]/82 leading-[1.75] max-w-xs mx-auto">
                                         {{ $cerita['cerita'] ?? '' }}
                                     </p>
                                 </div>
@@ -638,18 +648,18 @@
                     @endforeach
                 </div>
 
-                <div class="relative z-20 mt-8 pr-11 sm:pr-12 flex items-center justify-end min-h-9">
-                    <div class="text-right">
-                        <p class="noir-font-judul text-[10.5px] font-bold uppercase tracking-[0.28em] text-[#F3E5AB]">
-                            Forever Begins
-                        </p>
-                        <p class="text-[11px] text-[#F5EFE6]/62">
-                            Menuju hari bahagia kami
-                        </p>
-                    </div>
+                <div class="relative z-10 mt-12 flex flex-col items-center gap-3 text-center">
                     <div data-pilar-akhir aria-hidden="true"
-                        class="pilar-noir-akhir absolute right-[2px] top-1/2 -translate-y-1/2 flex h-7 w-7 rotate-45 items-center justify-center bg-[#121118] border border-[#F3E5AB]/80 text-[#F3E5AB] shadow-[0_0_16px_rgba(212,175,55,0.3)]">
-                        <span class="-rotate-45 text-[10px]">&#9830;</span>
+                        class="pilar-noir-akhir flex h-9 w-9 rotate-45 items-center justify-center bg-[#121118] border-[1.5px] border-[#F3E5AB]/80 text-[#F3E5AB] ring-4 ring-[#0B0B0F] shadow-[0_0_18px_rgba(212,175,55,0.34)]">
+                        <span class="-rotate-45 text-xs">&#9830;</span>
+                    </div>
+                    <div class="space-y-0.5">
+                        <p class="noir-font-judul text-[10.5px] font-bold uppercase tracking-[0.3em] text-[#F3E5AB]">
+                            Menuju Hari Bahagia
+                        </p>
+                        <p class="text-[11px] text-[#F5EFE6]/64">
+                            Awal perjalanan hidup bersama
+                        </p>
                     </div>
                 </div>
             </div>
@@ -675,14 +685,15 @@
                 const lebar = el.firstElementChild.offsetWidth + 14;
                 this.indeksReel = Math.min(this.totalFoto - 1, Math.max(0, Math.round(el.scrollLeft / Math.max(1, lebar))));
             }
-        }" class="noir-kartu-tumpuk relative bg-[#111016] px-4 py-13 overflow-hidden">
+        }" class="noir-kartu-tumpuk relative bg-[#111016] px-4 pt-13 pb-28 overflow-hidden">
         <div class="max-w-md mx-auto mb-6 flex items-end justify-between gap-3">
             <div class="text-left min-w-0">
-                <p data-gsap="turun" class="text-[10px] font-semibold uppercase tracking-[0.38em] text-[#D4AF37]">
-                    Momen Berharga</p>
-                <h2 data-gsap="naik" data-gsap-delay="0.06"
-                    class="mt-1 noir-font-judul text-2xl sm:text-3xl font-bold tracking-wider text-white">
-                    {{ $undangan->teksKustom('judul_galeri', 'Galeri Kebahagiaan') }}</h2>
+                <h2 data-gsap="naik"
+                    class="noir-font-judul text-2xl sm:text-3xl font-bold tracking-wider text-white">
+                    {{ $undangan->teksKustom('judul_galeri', 'Our Gallery') }}</h2>
+                <p data-gsap="teks" data-gsap-delay="0.05"
+                    class="mt-1 text-[10px] font-semibold uppercase tracking-[0.34em] text-[#D4AF37]">
+                    {{ $undangan->nama_panggilan_pria }} &amp; {{ $undangan->nama_panggilan_wanita }}</p>
             </div>
 
             <button type="button" @click="modeGrid = !modeGrid; window.SesiTemuSinema?.refresh(100)"

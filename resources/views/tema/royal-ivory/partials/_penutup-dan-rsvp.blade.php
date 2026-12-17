@@ -1,6 +1,6 @@
 @if ($undangan->fiturAktif('amplop_digital') && ($undangan->daftarAmplop->isNotEmpty() || $alamatKado !== ''))
     <section id="elegan-amplop" data-layout-amplop data-kartu-tumpuk x-data="{ amplopTerbuka: false }"
-        class="royal-kartu-tumpuk relative bg-[#FBF8F3] px-4 pt-12 pb-16 overflow-hidden">
+        class="royal-kartu-tumpuk relative bg-[#FBF8F3] px-4 pt-12 pb-28 overflow-hidden">
         <div class="max-w-md mx-auto rounded-3xl bg-white border border-[#9E7B4F]/55 p-2 shadow-xl kartu-3d">
             <div class="rounded-[1.25rem] border border-dashed border-[#9E7B4F]/45 px-5 py-7 text-center space-y-5">
                 <div class="space-y-1.5">
@@ -59,19 +59,18 @@
 @endif
 
 <section id="buku-tamu" data-kartu-tumpuk
-    class="royal-kartu-tumpuk relative bg-[#EFE7DA] px-4 py-13 border-b border-[#9E7B4F]/25 overflow-hidden">
+    class="royal-kartu-tumpuk relative bg-[#EFE7DA] px-4 pt-13 pb-28 border-b border-[#9E7B4F]/25 overflow-hidden">
     <div class="max-w-md mx-auto">
         <div class="text-center space-y-2 mb-6">
             <img src="{{ $asetRoyal['katedral'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
                 data-gsap="turun" class="w-11 mx-auto opacity-90">
-            <p data-gsap="turun" class="text-[10px] font-bold uppercase tracking-[0.34em] text-[#9E7B4F]">Buku Tamu
-                Kehormatan</p>
-            <h2 data-gsap="mekar" data-gsap-delay="0.05" class="font-serif text-3xl font-bold text-[#3B2E25]">
+            <h2 data-gsap="mekar" data-gsap-delay="0.05"
+                class="font-serif text-3xl sm:text-4xl font-bold uppercase tracking-[0.12em] text-[#3B2E25]">
                 {{ $undangan->teksKustom('judul_buku_tamu', 'RSVP & Wishes') }}</h2>
             <p data-gsap="teks" data-gsap-delay="0.08"
-                class="text-xs text-[#3B2E25]/76 max-w-xs mx-auto leading-relaxed">
-                Kami mempersilakan Bapak/Ibu/Saudara/i menyampaikan ucapan selamat, doa terbaik, serta konfirmasi
-                kehadiran.
+                class="text-xs text-[#3B2E25]/78 max-w-xs mx-auto leading-relaxed">
+                Kami mempersilakan Bapak/Ibu/Saudara/i untuk menyampaikan ucapan selamat, doa restu, serta
+                konfirmasi kehadiran.
             </p>
         </div>
 
@@ -270,7 +269,7 @@
 
 {{-- SEKSI 11: DOA UNTUK PENGANTIN & TURUT MENGUNDANG (URUTAN SERAGAM SEMUA KATEGORI) --}}
 @if ($undangan->fiturAktif('doa_pengantin') || $adaTurutMengundang)
-    <section data-kartu-tumpuk class="royal-kartu-tumpuk relative bg-[#FBF8F3] px-4 py-12 space-y-6 overflow-hidden">
+    <section data-kartu-tumpuk class="royal-kartu-tumpuk relative bg-[#FBF8F3] px-4 pt-12 pb-28 space-y-6 overflow-hidden">
         {{-- Kartu Doa Untuk Pengantin --}}
         @if ($undangan->fiturAktif('doa_pengantin'))
             @php
@@ -289,7 +288,7 @@
                     <img data-gsap="turun" src="{{ $asetRoyal['katedral'] }}" alt="" aria-hidden="true"
                         loading="lazy" decoding="async" class="w-10 mx-auto opacity-90">
                     <p data-gsap="mekar" class="text-[10px] font-bold uppercase tracking-[0.34em] text-[#9E7B4F]">
-                        Untaian Doa Restu</p>
+                        Doa Restu</p>
                     <h2 data-gsap="naik" class="font-serif text-2xl font-bold text-[#3B2E25]">
                         {{ $doaPengantin['judul'] }}</h2>
                     @if ($doaPengantin['arab'] !== '')
@@ -462,7 +461,7 @@
         'gelap' => true,
         'warnaOrnamen' => '#E5C99B',
         'kelasLatar' =>
-            'bg-gradient-to-b from-[#3B2E25] via-[#2F241D] to-[#231B15] border-t border-[#C5A46D]/40 pb-24',
+            'bg-gradient-to-b from-[#3B2E25] via-[#2F241D] to-[#231B15] border-t border-[#C5A46D]/40 pb-28',
         'kelasTeks' => 'text-[#FAF6EE]/85',
         'kelasAksen' => 'text-[#E5C99B]',
         'kelasTombol' =>

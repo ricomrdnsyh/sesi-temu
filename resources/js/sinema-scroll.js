@@ -102,7 +102,7 @@ export function buatPengendaliSinemaScroll() {
 
             const stTumpuk = ScrollTrigger.create({
                 trigger: kartuBerikutnya,
-                start: 'top 96%',
+                start: 'top 90%',
                 end: 'top 14%',
                 scrub: 0.35,
                 invalidateOnRefresh: true,

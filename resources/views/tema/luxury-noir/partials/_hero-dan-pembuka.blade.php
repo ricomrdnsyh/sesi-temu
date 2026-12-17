@@ -1,4 +1,4 @@
-<div data-kartu-tumpuk class="bg-[#09090D]">
+<div data-kartu-tumpuk class="bg-[#09090D] pb-20">
 <section
     data-diorama-3d="{{ $tierAktif }}"
     class="relative min-h-[96dvh] px-3.5 py-4 flex items-stretch overflow-hidden bg-[#09090D]"
@@ -110,7 +110,7 @@
 <section
     data-kartu-tumpuk
     data-section-pembuka="artdeco"
-    class="noir-kartu-tumpuk relative bg-[#0B0B0F] px-4 py-12 overflow-hidden"
+    class="noir-kartu-tumpuk relative bg-[#0B0B0F] px-4 pt-12 pb-28 overflow-hidden"
 >
     <div class="relative max-w-md mx-auto rounded-xl bg-[#16151B] border border-[#D4AF37]/55 p-6 text-center shadow-2xl space-y-6 efek-shimmer-kartu">
         <span aria-hidden="true" class="pointer-events-none absolute top-2 left-2 h-4 w-4 border-t border-l border-[#D4AF37]"></span>

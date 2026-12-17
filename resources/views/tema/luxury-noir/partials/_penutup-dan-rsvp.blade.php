@@ -1,6 +1,6 @@
 @if ($undangan->fiturAktif('amplop_digital') && ($undangan->daftarAmplop->isNotEmpty() || $alamatKado !== ''))
     <section id="elegan-amplop" data-layout-amplop data-kartu-tumpuk x-data="{ amplopTerbuka: false }"
-        class="noir-kartu-tumpuk relative bg-[#0B0B0F] px-4 pt-12 pb-16 overflow-hidden">
+        class="noir-kartu-tumpuk relative bg-[#0B0B0F] px-4 pt-12 pb-28 overflow-hidden">
         <div
             class="relative max-w-md mx-auto rounded-2xl bg-[#15141B] border border-[#D4AF37]/55 px-5 sm:px-6 pt-7 pb-8 text-center shadow-2xl kartu-3d efek-shimmer-kartu">
             <span aria-hidden="true"
@@ -72,20 +72,18 @@
 @endif
 
     <section id="buku-tamu" data-kartu-tumpuk
-        class="noir-kartu-tumpuk relative bg-[#0E0D14] px-4 py-13 border-b border-[#D4AF37]/25 overflow-hidden">
+        class="noir-kartu-tumpuk relative bg-[#0E0D14] px-4 pt-13 pb-28 border-b border-[#D4AF37]/25 overflow-hidden">
         <div class="max-w-md mx-auto">
             <div class="text-center space-y-2 mb-6">
                 <img src="{{ $asetNoir['emas'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
                     data-gsap="turun" class="w-10 mx-auto opacity-90">
-                <p data-gsap="turun" class="text-[10px] font-semibold uppercase tracking-[0.38em] text-[#D4AF37]">Buku
-                    Tamu Kehormatan</p>
                 <h2 data-gsap="mekar" data-gsap-delay="0.05"
-                    class="noir-font-judul text-2xl sm:text-3xl font-bold tracking-wider text-[#F3E5AB]">
+                    class="noir-font-judul text-3xl sm:text-4xl font-bold uppercase tracking-[0.12em] text-[#F3E5AB]">
                     {{ $undangan->teksKustom('judul_buku_tamu', 'RSVP & Wishes') }}</h2>
                 <p data-gsap="teks" data-gsap-delay="0.08"
-                    class="text-xs text-[#F5EFE6]/76 max-w-xs mx-auto leading-relaxed">
-                    Kami mempersilakan Bapak/Ibu/Saudara/i menyampaikan ucapan selamat, doa terbaik, serta konfirmasi
-                    kehadiran.
+                    class="text-xs text-[#F5EFE6]/78 max-w-xs mx-auto leading-relaxed">
+                    Kami mempersilakan Bapak/Ibu/Saudara/i untuk menyampaikan ucapan selamat, doa restu, serta
+                    konfirmasi kehadiran.
                 </p>
             </div>
 
@@ -286,7 +284,7 @@
     </section>
 
 @if ($undangan->fiturAktif('doa_pengantin') || $adaTurutMengundang)
-    <section data-kartu-tumpuk class="noir-kartu-tumpuk relative bg-[#0B0B0F] px-4 py-12 space-y-6 overflow-hidden">
+    <section data-kartu-tumpuk class="noir-kartu-tumpuk relative bg-[#0B0B0F] px-4 pt-12 pb-28 space-y-6 overflow-hidden">
         @if ($undangan->fiturAktif('doa_pengantin'))
             @php
                 $doaPengantin = $undangan->doaPengantin([
@@ -311,7 +309,7 @@
                 <img data-gsap="turun" src="{{ $asetNoir['emas'] }}" alt="" aria-hidden="true"
                     loading="lazy" decoding="async" class="w-10 mx-auto opacity-90">
                 <p data-gsap="mekar" class="text-[10px] font-semibold uppercase tracking-[0.36em] text-[#D4AF37]">
-                    Untaian Doa Restu</p>
+                    Doa Restu</p>
                 <h2 data-gsap="naik" class="noir-font-judul text-xl sm:text-2xl font-bold text-[#F3E5AB]">
                     {{ $doaPengantin['judul'] }}</h2>
                 @if ($doaPengantin['arab'] !== '')
@@ -480,7 +478,7 @@
         'gelap' => true,
         'warnaOrnamen' => '#D4AF37',
         'kelasLatar' =>
-            'bg-gradient-to-b from-[#111116] via-[#09090D] to-[#050507] border-t border-[#D4AF37]/40 pb-24',
+            'bg-gradient-to-b from-[#111116] via-[#09090D] to-[#050507] border-t border-[#D4AF37]/40 pb-28',
         'kelasTeks' => 'text-[#F5EFE6]/82',
         'kelasAksen' => 'text-[#F3E5AB]',
         'kelasTombol' =>

@@ -36,7 +36,7 @@
         @if ($pakaiFotoSampul)
             <div class="noir-isi-sampul noir-tirai-masuk-1 relative z-20 px-8 pt-8 sm:pt-10 text-center text-[#F5EFE6] space-y-1.5">
                 <p class="text-[10px] font-semibold uppercase tracking-[0.4em] text-[#D4AF37] drop-shadow">
-                    {{ $undangan->teksKustom('sampul_judul', 'The Grand Celebration') }}
+                    {{ $undangan->teksKustom('sampul_judul', 'The Wedding Of') }}
                 </p>
                 <h1
                     class="noir-font-judul text-3xl sm:text-[2.6rem] font-bold tracking-wider leading-tight text-white drop-shadow-[0_4px_16px_rgba(0,0,0,0.55)]">
@@ -51,21 +51,32 @@
 
             <div class="flex-1"></div>
 
-            <div class="noir-isi-sampul noir-tirai-masuk-2 relative z-20 px-7 pb-9 sm:pb-11 text-center text-[#F5EFE6] space-y-2.5">
+            <div class="noir-isi-sampul noir-tirai-masuk-2 relative z-20 px-7 pb-9 sm:pb-11 text-center text-[#F5EFE6] space-y-3">
                 <div class="flex items-center justify-center gap-3 px-10 pb-0.5" aria-hidden="true">
                     <span class="h-px flex-1 bg-[#D4AF37]/45"></span>
                     <span class="w-1.5 h-1.5 rotate-45 bg-[#D4AF37]"></span>
                     <span class="h-px flex-1 bg-[#D4AF37]/45"></span>
                 </div>
                 <span class="sr-only">Kepada Yth. {{ $namaTamu }}</span>
-                <p class="text-[10px] font-semibold uppercase tracking-[0.26em] text-[#D4AF37]">
-                    {{ $undangan->teksKustom('sampul_sapaan', 'Kepada Yth. Bapak/Ibu/Saudara/i') }}
-                </p>
-                <p
-                    class="noir-font-judul text-lg sm:text-xl font-bold tracking-wide text-[#F3E5AB] drop-shadow-[0_2px_12px_rgba(0,0,0,0.65)]">
-                    {{ $namaTamu }}
-                </p>
-                <div class="pt-2">
+                <div
+                    class="relative mx-auto w-full max-w-[278px] min-h-[64px] rounded-xl bg-[#0D0C12]/72 backdrop-blur-md border border-[#D4AF37]/70 px-4 py-2.5 shadow-[0_14px_30px_-10px_rgba(0,0,0,0.75)] flex flex-col justify-center space-y-1">
+                    <span aria-hidden="true"
+                        class="pointer-events-none absolute top-1.5 left-1.5 h-1.5 w-1.5 rotate-45 bg-[#D4AF37]"></span>
+                    <span aria-hidden="true"
+                        class="pointer-events-none absolute top-1.5 right-1.5 h-1.5 w-1.5 rotate-45 bg-[#D4AF37]"></span>
+                    <span aria-hidden="true"
+                        class="pointer-events-none absolute bottom-1.5 left-1.5 h-1.5 w-1.5 rotate-45 bg-[#D4AF37]"></span>
+                    <span aria-hidden="true"
+                        class="pointer-events-none absolute bottom-1.5 right-1.5 h-1.5 w-1.5 rotate-45 bg-[#D4AF37]"></span>
+                    <p class="text-[8.5px] font-semibold uppercase tracking-[0.15em] text-[#D4AF37]">
+                        {{ $undangan->teksKustom('sampul_sapaan', 'Kepada Yth. Bapak/Ibu/Saudara/i') }}
+                    </p>
+                    <p
+                        class="noir-font-judul text-lg sm:text-xl font-bold tracking-wide text-[#F3E5AB] leading-snug drop-shadow-[0_2px_10px_rgba(0,0,0,0.65)]">
+                        {{ $namaTamu }}
+                    </p>
+                </div>
+                <div class="pt-1.5">
                     <button type="button" @click="bukaUndangan()"
                         class="noir-tombol-emas animasi-segel inline-flex items-center justify-center gap-2 rounded-full px-8 py-3 text-xs sm:text-sm font-bold uppercase tracking-[0.2em] active:scale-95 transition cursor-pointer">
                         <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
@@ -101,7 +112,7 @@
                                 class="noir-font-judul text-sm font-bold tracking-widest text-[#F3E5AB]">{{ $undangan->inisialPria() }}&amp;{{ $undangan->inisialWanita() }}</span>
                         </div>
                         <p class="text-[10px] font-semibold uppercase tracking-[0.4em] text-[#D4AF37]">
-                            {{ $undangan->teksKustom('sampul_judul', 'The Grand Celebration') }}
+                            {{ $undangan->teksKustom('sampul_judul', 'The Wedding Of') }}
                         </p>
                         <h1
                             class="noir-font-judul text-3xl sm:text-[2.45rem] font-bold tracking-wider leading-[1.1] text-white pt-1">
@@ -120,16 +131,27 @@
                         <span class="h-px flex-1 bg-[#D4AF37]/45"></span>
                     </div>
 
-                    <div class="space-y-2.5 pt-0.5">
+                    <div class="space-y-3 pt-0.5">
                         <span class="sr-only">Kepada Yth. {{ $namaTamu }}</span>
-                        <p class="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#D4AF37]">
-                            {{ $undangan->teksKustom('sampul_sapaan', 'Kepada Yth. Bapak/Ibu/Saudara/i') }}
-                        </p>
-                        <p
-                            class="noir-font-judul text-lg sm:text-xl font-bold tracking-wide text-[#F3E5AB] leading-snug">
-                            {{ $namaTamu }}
-                        </p>
-                        <div class="pt-2">
+                        <div
+                            class="relative mx-auto w-full max-w-[278px] min-h-[64px] rounded-xl bg-[#0B0A10]/78 border border-[#D4AF37]/65 px-4 py-2.5 flex flex-col justify-center space-y-1">
+                            <span aria-hidden="true"
+                                class="pointer-events-none absolute top-1.5 left-1.5 h-1.5 w-1.5 rotate-45 bg-[#D4AF37]"></span>
+                            <span aria-hidden="true"
+                                class="pointer-events-none absolute top-1.5 right-1.5 h-1.5 w-1.5 rotate-45 bg-[#D4AF37]"></span>
+                            <span aria-hidden="true"
+                                class="pointer-events-none absolute bottom-1.5 left-1.5 h-1.5 w-1.5 rotate-45 bg-[#D4AF37]"></span>
+                            <span aria-hidden="true"
+                                class="pointer-events-none absolute bottom-1.5 right-1.5 h-1.5 w-1.5 rotate-45 bg-[#D4AF37]"></span>
+                            <p class="text-[8.5px] font-semibold uppercase tracking-[0.15em] text-[#D4AF37]">
+                                {{ $undangan->teksKustom('sampul_sapaan', 'Kepada Yth. Bapak/Ibu/Saudara/i') }}
+                            </p>
+                            <p
+                                class="noir-font-judul text-lg sm:text-xl font-bold tracking-wide text-[#F3E5AB] leading-snug">
+                                {{ $namaTamu }}
+                            </p>
+                        </div>
+                        <div class="pt-1.5">
                             <button type="button" @click="bukaUndangan()"
                                 class="noir-tombol-emas animasi-segel inline-flex items-center justify-center gap-2 rounded-full px-8 py-3 text-xs sm:text-sm font-bold uppercase tracking-[0.2em] transition cursor-pointer">
                                 <span>{{ $undangan->teksKustom('sampul_tombol', 'Buka Undangan') }}</span>

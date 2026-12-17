@@ -140,7 +140,7 @@ class TierDanHargaTemaTest extends TestCase
 
         $this->get('/daftar?tema=' . $tema->id)
             ->assertOk()
-            ->assertSee('Luxury Noir Monogram')
+            ->assertSee('Noir Elegance')
             ->assertSee('Elegan')
             ->assertSee('Rp 119.000');
 
