@@ -34,7 +34,7 @@ class Tahap3LandingDemoTest extends TestCase
         ]);
 
         Tema::create([
-            'nama_tema' => 'Islami Syari',
+            'nama_tema' => 'Emerald Islamic',
             'slug' => 'islami-syari',
             'kategori' => 'islami',
             'lokasi_view' => 'tema.islami-syari.index',
@@ -78,11 +78,11 @@ class Tahap3LandingDemoTest extends TestCase
             ->assertSee('text-[#C29940]', false)
             ->assertSee('Classic Floral')
             ->assertSee('Jawa Kedaton')
-            ->assertSee('Islami Syari')
+            ->assertSee('Emerald Islamic')
             ->assertSee('Lihat Sampul')
             ->assertSee('Pratinjau sampul tema')
             ->assertSee('aset-tema/classic-floral/sampul-mockup.webp', false)
-            ->assertSee('Save The Date')
+            ->assertSee('aset-tema/islami-syari/sampul-mockup.webp', false)
             ->assertSee('The Wedding Of')
             ->assertDontSee('Tema Nonaktif')
             ->assertSee('font-logo text-3xl sm:text-4xl font-bold text-charcoal tracking-tight">Pilih Paket Sesuai Kebutuhan', false)

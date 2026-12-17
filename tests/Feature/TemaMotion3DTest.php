@@ -73,7 +73,7 @@ class TemaMotion3DTest extends TestCase
             ],
             [
                 'slug' => 'islamic-heavenly',
-                'nama' => 'Islamic Heavenly',
+                'nama' => 'Sapphire Islamic',
                 'kategori' => 'islami',
                 'tier' => 'eksklusif',
                 'gaya' => 'celestial',
@@ -82,7 +82,7 @@ class TemaMotion3DTest extends TestCase
             ],
             [
                 'slug' => 'islami-syari',
-                'nama' => 'Islami Syari Emerald',
+                'nama' => 'Emerald Islamic',
                 'kategori' => 'islami',
                 'tier' => 'basic',
                 'gaya' => 'mihrab',
@@ -1046,7 +1046,7 @@ class TemaMotion3DTest extends TestCase
         $this->assertFileExists(public_path('aset-tema/islami-syari/hero-poster.webp'));
 
         Tema::create([
-            'nama_tema' => 'Islami Syari Emerald',
+            'nama_tema' => 'Emerald Islamic',
             'slug' => 'islami-syari',
             'kategori' => 'islami',
             'tier' => 'basic',
@@ -1095,7 +1095,7 @@ class TemaMotion3DTest extends TestCase
         $this->assertFileExists(public_path('aset-tema/islamic-heavenly/hero-poster.webp'));
 
         Tema::create([
-            'nama_tema' => 'Islamic Heavenly Motion',
+            'nama_tema' => 'Sapphire Islamic',
             'slug' => 'islamic-heavenly',
             'kategori' => 'islami',
             'tier' => 'eksklusif',

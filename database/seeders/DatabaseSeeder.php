@@ -220,7 +220,7 @@ class DatabaseSeeder extends Seeder
                     'aktif' => true,
                 ],
                 [
-                    'nama_tema' => 'Islami Syari',
+                    'nama_tema' => 'Emerald Islamic',
                     'slug' => 'islami-syari',
                     'kategori' => 'islami',
                     'tier' => 'basic',
@@ -230,7 +230,7 @@ class DatabaseSeeder extends Seeder
                     'aktif' => true,
                 ],
                 [
-                    'nama_tema' => 'Islamic Heavenly Motion',
+                    'nama_tema' => 'Sapphire Islamic',
                     'slug' => 'islamic-heavenly',
                     'kategori' => 'islami',
                     'tier' => 'eksklusif',

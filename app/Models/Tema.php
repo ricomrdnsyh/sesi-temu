@@ -643,7 +643,7 @@ class Tema extends Model
                 'urutan' => 18,
             ],
             [
-                'judul' => 'Islamic Heavenly (Oud & Ney Instrumental)',
+                'judul' => 'Sapphire Islamic (Oud & Ney Instrumental)',
                 'artis' => 'Instrumental Timur Tengah',
                 'path_file' => 'musik/islamic-heavenly-instrumental.mp3',
                 'kategori' => 'Islami & Syahdu',
