@@ -3,8 +3,8 @@
         <div class="max-w-md mx-auto space-y-5">
             <div data-masthead-lengket
                 class="sticky {{ $tampilBarDemo ? 'top-14' : 'top-0' }} z-30 -mx-5 px-5 py-3 bg-[#FAF9F6]/95 backdrop-blur-md ed-mono flex items-center justify-between border-b border-[#18181B] text-[9.5px] font-bold uppercase tracking-[0.3em] text-[#18181B]">
-                <span>05 / TANDA KASIH</span>
-                <span>DIGITAL VAULT</span>
+                <span>06 / TANDA KASIH</span>
+                <span>AMPLOP DIGITAL</span>
             </div>
 
             <div class="bg-white border border-[#18181B] p-6 text-left space-y-5 ed-bayangan-tajam kartu-3d">
@@ -15,7 +15,7 @@
                 </div>
 
                 <p data-gsap="teks" data-gsap-delay="0.08" class="text-xs text-[#52525B] leading-relaxed">
-                    {{ $undangan->teksKustom('pengantar_amplop', 'Doa restu Bapak/Ibu/Saudara/i merupakan karunia terindah bagi kami. Namun apabila bermaksud memberikan tanda kasih secara digital, dapat melalui akses di bawah ini:') }}
+                    {{ $undangan->teksKustom('pengantar_amplop', 'Doa restu dan kehadiran Bapak/Ibu/Saudara/i adalah kado terindah. Apabila berkenan memberikan tanda kasih, dapat melalui:') }}
                 </p>
 
                 <div>
@@ -60,15 +60,19 @@
         <div class="max-w-md mx-auto space-y-5">
             <div data-masthead-lengket
                 class="sticky {{ $tampilBarDemo ? 'top-14' : 'top-0' }} z-30 -mx-5 px-5 py-3 bg-[#FAF9F6]/95 backdrop-blur-md ed-mono flex items-center justify-between border-b border-[#18181B] text-[9.5px] font-bold uppercase tracking-[0.3em] text-[#18181B]">
-                <span>06 / ATTENDANCE</span>
-                <span>GUESTBOOK</span>
+                <span>07 / KEHADIRAN</span>
+                <span>BUKU TAMU</span>
             </div>
 
             <div class="bg-white border border-[#18181B] p-6 text-left space-y-5 ed-bayangan-tajam">
-                <div class="border-b border-[#18181B]/20 pb-3.5 space-y-1">
+                <div class="border-b border-[#18181B]/20 pb-3.5 space-y-1.5">
                     <h2 data-gsap="mekar" data-gsap-delay="0.06"
                         class="ed-serif text-3xl uppercase tracking-wide text-[#18181B]">
-                        {{ $undangan->teksKustom('judul_buku_tamu', 'RSVP & Notes') }}</h2>
+                        {{ $undangan->teksKustom('judul_buku_tamu', 'RSVP & Wishes') }}</h2>
+                    <p data-gsap="teks" data-gsap-delay="0.09" class="text-xs text-[#52525B] leading-relaxed">
+                        Kami mempersilakan Bapak/Ibu/Saudara/i untuk menyampaikan ucapan selamat, doa restu, serta
+                        konfirmasi kehadiran.
+                    </p>
                 </div>
 
                 @if (session('sukses_ucapan'))
@@ -116,7 +120,7 @@
                                 <label
                                     class="ed-mono block text-[9.5px] font-bold uppercase tracking-[0.24em] text-[#52525B]">Ucapan
                                     &amp; Doa</label>
-                                <textarea x-model="ucapanDoa" rows="3" required placeholder="Tuliskan doa & harapan terbaik..."
+                                <textarea x-model="ucapanDoa" rows="3" required placeholder="Tuliskan ucapan &amp; doa terbaik untuk kedua mempelai..."
                                     class="mt-1 w-full rounded-none border border-[#18181B]/45 bg-[#FAF9F6] px-3.5 py-2.5 text-sm focus:border-[#18181B] focus:bg-white focus:outline-none"></textarea>
                             </div>
                             <button type="submit"
@@ -133,11 +137,11 @@
                         <div class="pt-4 border-t border-[#18181B]/20 space-y-3">
                             <div class="flex items-center justify-between gap-2">
                                 <h3 class="ed-mono text-[10px] font-bold uppercase tracking-[0.24em] text-[#18181B]">
-                                    GUEST ARCHIVE (<span
+                                    Doa &amp; Ucapan (<span
                                         x-text="daftarUcapan.length">{{ count($daftarUcapanAwal) }}</span>)
                                 </h3>
-                                <span class="ed-mono text-[8.5px] uppercase tracking-[0.22em] text-[#52525B]">SCROLL
-                                    &darr;</span>
+                                <span class="ed-mono text-[8.5px] uppercase tracking-[0.2em] text-[#52525B]">Gulir untuk
+                                    lainnya</span>
                             </div>
                             <div x-ref="daftarUcapanScroll" data-lenis-prevent
                                 class="buku-tamu-scroll max-h-80 overflow-y-auto pr-1.5 space-y-2.5">
@@ -206,7 +210,7 @@
                                 <label
                                     class="ed-mono block text-[9.5px] font-bold uppercase tracking-[0.24em] text-[#52525B]">Ucapan
                                     &amp; Doa</label>
-                                <textarea name="ucapan_doa" rows="3" required placeholder="Tuliskan doa & harapan terbaik..."
+                                <textarea name="ucapan_doa" rows="3" required placeholder="Tuliskan ucapan &amp; doa terbaik untuk kedua mempelai..."
                                     class="mt-1 w-full rounded-none border border-[#18181B]/45 bg-[#FAF9F6] px-3.5 py-2.5 text-sm focus:border-[#18181B] focus:bg-white focus:outline-none">{{ old('ucapan_doa') }}</textarea>
                             </div>
                             <button type="submit"
@@ -222,8 +226,8 @@
                     @endphp
                     <div x-data="bukuTamuPublik(@js($urlEndpointUcapan), @js(!empty($adaLebihBanyakUcapan)), {{ $totalUcapanTampil }})"
                         class="pt-4 border-t border-[#18181B]/20 space-y-3">
-                        <h3 class="ed-mono text-[10px] font-bold uppercase tracking-[0.24em] text-[#18181B]">GUEST
-                            ARCHIVE (<span x-text="totalUcapan">{{ $totalUcapanTampil }}</span>)</h3>
+                        <h3 class="ed-mono text-[10px] font-bold uppercase tracking-[0.24em] text-[#18181B]">Doa &amp;
+                            Ucapan (<span x-text="totalUcapan">{{ $totalUcapanTampil }}</span>)</h3>
                         <div data-lenis-prevent class="buku-tamu-scroll max-h-80 overflow-y-auto pr-1.5 space-y-2.5">
                             @forelse ($undangan->bukuTamu as $ucapan)
                                 <div class="border border-[#18181B]/20 bg-[#FAF9F6] p-3.5 space-y-1">
@@ -237,7 +241,7 @@
                                     <p class="text-xs text-[#52525B] leading-relaxed">{{ $ucapan->ucapan_doa }}</p>
                                 </div>
                             @empty
-                                <p class="text-xs text-[#52525B]">Jadilah yang pertama memberikan ucapan.</p>
+                                <p class="text-xs text-[#52525B]">Jadilah yang pertama memberikan doa restu.</p>
                             @endforelse
                             <template x-for="ucapan in daftarTambahan" :key="ucapan.id">
                                 <div class="border border-[#18181B]/20 bg-[#FAF9F6] p-3.5 space-y-1">
@@ -270,12 +274,11 @@
         @if ($undangan->fiturAktif('doa_pengantin'))
             @php
                 $doaPengantin = $undangan->doaPengantin([
-                    'judul' => 'Doa & Harapan',
                     'arab' => '',
                     'latin' =>
-                        'May your home always be a quiet sanctuary of grace, patience, and enduring love — growing deeper with every passing season.',
+                        'Semoga Tuhan Yang Maha Esa senantiasa melimpahkan kasih, ketenteraman, dan keberkahan dalam setiap langkah rumah tangga yang dibangun bersama.',
                     'isi' =>
-                        'Semoga cinta yang dipersatukan hari ini senantiasa dilimpahi keteduhan, keberkahan, kesetiaan, dan kebahagiaan dalam setiap langkah kehidupan bersama — hari ini, esok, dan selamanya.',
+                        'Kiranya ikatan suci ini menjadi awal perjalanan hidup yang rukun, saling menguatkan dalam suka maupun duka, serta membawa kebahagiaan abadi.',
                 ]);
             @endphp
             <div data-section-doa-pengantin="editorial"
@@ -283,8 +286,8 @@
                 <div class="border border-[#18181B]/25 px-6 py-7 text-center space-y-4">
                     <div data-gsap="turun"
                         class="ed-mono flex items-center justify-between text-[9px] font-bold uppercase tracking-[0.28em] text-[#52525B] border-b border-[#18181B]/15 pb-2.5">
-                        <span>07 / BLESSING</span>
-                        <span>DOA RESTU</span>
+                        <span>08 / DOA RESTU</span>
+                        <span>DOA PENGANTIN</span>
                     </div>
 
                     <img src="{{ $asetEditorial['bingkai'] }}" alt="" loading="lazy" decoding="async"
@@ -322,8 +325,7 @@
 
                     <p data-gsap="naik" data-gsap-delay="0.12"
                         class="pt-1 ed-mono text-[9px] font-bold uppercase tracking-[0.3em] text-[#18181B]/80">
-                        {{ $undangan->inisialPria() }} / {{ $undangan->inisialWanita() }} &middot; FOREVER &amp;
-                        ALWAYS
+                        {{ $undangan->inisialPria() }} &amp; {{ $undangan->inisialWanita() }} &middot; {{ $tanggalTitik }}
                     </p>
                 </div>
             </div>
@@ -334,8 +336,8 @@
                 class="max-w-md mx-auto bg-[#141417] text-[#FAF9F6] border border-[#18181B] p-6 text-left space-y-4 shadow-[-6px_6px_0_0_#71717A] kartu-3d">
                 <div data-gsap="turun"
                     class="ed-mono flex items-center justify-between text-[9px] font-bold uppercase tracking-[0.28em] text-white/60 border-b border-white/20 pb-2.5">
-                    <span>08 / FAMILIES</span>
-                    <span>KELUARGA BESAR</span>
+                    <span>09 / KELUARGA BESAR</span>
+                    <span>TURUT MENGUNDANG</span>
                 </div>
 
                 <h2 data-gsap="naik" data-gsap-delay="0.05"
@@ -381,8 +383,8 @@
         class="relative z-10 max-w-md mx-auto border border-white/30 bg-[#141418] p-6 text-center space-y-5 shadow-[6px_6px_0_0_rgba(255,255,255,0.14)]">
         <div
             class="ed-mono flex items-center justify-between text-[8.5px] uppercase tracking-[0.26em] text-white/55 border-b border-white/15 pb-3">
-            <span>FIN &middot; COLOPHON</span>
-            <span>FIRST EDITION</span>
+            <span>PENUTUP</span>
+            <span>{{ $tanggalTitik }}</span>
         </div>
 
         @if ($urlFotoPenutup)
@@ -396,11 +398,9 @@
             </div>
         @endif
 
-        @if ($undangan->teksKustom('judul_penutup') !== '')
-            <p data-gsap="mekar" class="ed-mono text-[10px] font-bold uppercase tracking-[0.34em] text-white/80">
-                {{ $undangan->teksKustom('judul_penutup') }}
-            </p>
-        @endif
+        <p data-gsap="mekar" class="ed-mono text-[10px] font-bold uppercase tracking-[0.34em] text-white/80">
+            {{ $undangan->teksKustom('judul_penutup', 'Terima Kasih') }}
+        </p>
 
         <p data-gsap="teks" data-gsap-delay="0.08" class="text-xs text-white/80 leading-relaxed max-w-xs mx-auto">
             {{ $undangan->teksKustom('ucapan_penutup', 'Merupakan kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir serta memberikan doa restu pada hari bahagia kami.') }}

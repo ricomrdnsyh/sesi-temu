@@ -52,7 +52,7 @@
 
             @if ($pakaiFotoSampul)
                 <div class="text-left space-y-1 pt-0.5">
-                    <p class="ed-mono text-[9px] uppercase tracking-[0.34em] text-white/70">{{ $undangan->teksKustom('sampul_judul', 'The Editorial Invitation') }}</p>
+                    <p class="ed-mono text-[9px] uppercase tracking-[0.34em] text-white/70">{{ $undangan->teksKustom('sampul_judul', 'The Wedding of') }}</p>
                     <h1 class="ed-serif text-[2.35rem] sm:text-[2.85rem] uppercase tracking-[0.05em] leading-[0.98] text-white drop-shadow">
                         {{ $undangan->nama_panggilan_pria }}
                         <span class="ed-mono text-base sm:text-lg align-middle text-white/60 mx-1">/</span>
@@ -70,10 +70,10 @@
                 <div class="kartu-3d bg-[#FAF9F6] text-[#18181B] border border-[#18181B] p-2 shadow-[8px_8px_0_0_rgba(255,255,255,0.22)]">
                     <div class="border border-[#18181B]/25 px-6 py-7 text-center space-y-4">
                         <div class="ed-mono flex items-center justify-between text-[8.5px] uppercase tracking-[0.24em] text-[#52525B] border-b border-[#18181B]/20 pb-2">
-                            <span>COLLECTOR ISSUE</span>
-                            <span>MONOGRAM</span>
+                            <span>THE WEDDING</span>
+                            <span>{{ $tahunAcara }}</span>
                         </div>
-                        <p class="ed-mono text-[9.5px] uppercase tracking-[0.32em] text-[#52525B]">{{ $undangan->teksKustom('sampul_judul', 'The Editorial Invitation') }}</p>
+                        <p class="ed-mono text-[9.5px] uppercase tracking-[0.32em] text-[#52525B]">{{ $undangan->teksKustom('sampul_judul', 'The Wedding of') }}</p>
                         <h1 class="ed-serif text-4xl sm:text-[2.7rem] uppercase tracking-[0.06em] leading-[1.03] text-[#18181B]">
                             <span class="block">{{ $undangan->nama_panggilan_pria }}</span>
                             <span class="my-1 flex items-center justify-center gap-3">
@@ -101,8 +101,8 @@
         <div class="relative z-20 px-7 pb-8 sm:pb-9 space-y-3">
             <div class="bg-[#FAF9F6]/96 backdrop-blur-md text-[#18181B] border border-white p-4 shadow-2xl">
                 <div class="ed-mono flex items-center justify-between text-[8.5px] uppercase tracking-[0.24em] text-[#52525B] border-b border-[#18181B]/15 pb-2">
-                    <span>FRONT ROW PASS</span>
-                    <span>VIP GUEST</span>
+                    <span>UNDANGAN PERNIKAHAN</span>
+                    <span>{{ $tanggalTitik }}</span>
                 </div>
 
                 <div class="pt-2.5 pb-3 text-left flex items-end justify-between gap-3">

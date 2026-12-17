@@ -4,12 +4,12 @@
 
 @php
     $babEditorial = array_values(array_filter([
-        ['id' => 'ed-bab-01', 'no' => '01', 'judul' => 'HERO'],
-        ['id' => 'ed-bab-02', 'no' => '02', 'judul' => 'COUPLE'],
-        ['id' => 'ed-bab-03', 'no' => '03', 'judul' => 'DATE'],
-        ['id' => 'ed-bab-04', 'no' => '04', 'judul' => 'PASS'],
-        ['id' => 'ed-bab-05', 'no' => '05', 'judul' => 'STORY'],
-        ! $tanpaFoto ? ['id' => 'ed-bab-06', 'no' => '06', 'judul' => 'PLATES'] : null,
+        ['id' => 'ed-bab-01', 'no' => '01', 'judul' => 'PEMBUKA'],
+        ['id' => 'ed-bab-02', 'no' => '02', 'judul' => 'MEMPELAI'],
+        ['id' => 'ed-bab-03', 'no' => '03', 'judul' => 'TANGGAL'],
+        ['id' => 'ed-bab-04', 'no' => '04', 'judul' => 'ACARA'],
+        ['id' => 'ed-bab-05', 'no' => '05', 'judul' => 'CERITA'],
+        ! $tanpaFoto ? ['id' => 'ed-bab-06', 'no' => '06', 'judul' => 'GALERI'] : null,
         ['id' => 'buku-tamu', 'no' => $tanpaFoto ? '06' : '07', 'judul' => 'RSVP'],
     ]));
 @endphp

@@ -87,7 +87,8 @@
                                 class="flex items-center gap-3"
                             >
                                 <span class="h-px w-10 bg-white/55"></span>
-                                <span class="ed-mono text-xs sm:text-sm tracking-[0.28em] text-white/80">&amp; / COLLECTOR EDITION</span>
+                                <span class="ed-mono text-xs sm:text-sm tracking-[0.28em] text-white/80">&amp;</span>
+                                <span class="h-px w-10 bg-white/55"></span>
                             </span>
                         </span>
 
@@ -107,7 +108,7 @@
                     class="flex items-end justify-between gap-3 border-t border-white/25 pt-3.5"
                 >
                     <div class="space-y-0.5 text-left">
-                        <p class="ed-mono text-[8.5px] uppercase tracking-[0.26em] text-white/60">EXHIBITION DATE</p>
+                        <p class="ed-mono text-[8.5px] uppercase tracking-[0.26em] text-white/60">SAVE THE DATE</p>
                         <p class="ed-mono text-[10px] font-bold uppercase tracking-[0.18em] text-white">{{ $tanggalLengkap }}</p>
                         <p class="ed-mono text-[8.5px] uppercase tracking-[0.2em] text-white/65">{{ $hashtagPasangan }}</p>
                     </div>
@@ -173,8 +174,8 @@
             data-masthead-lengket
             class="sticky {{ $tampilBarDemo ? 'top-14' : 'top-0' }} z-30 -mx-5 px-5 py-3 bg-[#111113]/95 backdrop-blur-md ed-mono flex items-center justify-between text-[9.5px] uppercase tracking-[0.3em] text-white/70 border-b border-white/20"
         >
-            <span>00 / PRELUDE</span>
-            <span>ARCHIVE &middot; {{ $tanggalTitik }}</span>
+            <span>00 / PEMBUKA</span>
+            <span>{{ $tanggalTitik }}</span>
         </div>
 
         <div class="grid grid-cols-3 items-center max-w-[230px] mx-auto text-center">
@@ -210,7 +211,7 @@
 
         @if ($undangan->kutipan_ayat)
             <blockquote data-gsap="naik" data-gsap-delay="0.08" class="relative border-l-2 border-white/75 pl-5 py-2 text-left space-y-2 bg-white/[0.02]">
-                <span aria-hidden="true" class="ed-mono block text-[9px] uppercase tracking-[0.28em] text-white/50">EDITORIAL NOTE</span>
+                <span aria-hidden="true" class="ed-mono block text-[9px] uppercase tracking-[0.28em] text-white/50">AYAT PEMBUKA</span>
                 <p class="ed-serif italic text-sm sm:text-[15px] text-white/90 leading-relaxed">
                     &ldquo;{{ $undangan->kutipan_ayat }}&rdquo;
                 </p>

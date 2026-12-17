@@ -1179,7 +1179,7 @@ class TemaMotion3DTest extends TestCase
             ->assertSee('data-lookbook-cerita="editorial"', false)
             ->assertSee('data-lookbook-galeri="editorial"', false)
             ->assertSee('data-section-doa-pengantin="editorial"', false)
-            ->assertSee('Doa &amp; Harapan', false)
+            ->assertSee('Doa Untuk Pengantin', false)
             ->assertSee('data-section-turut-mengundang="editorial"', false);
 
         $html = $respon->getContent();

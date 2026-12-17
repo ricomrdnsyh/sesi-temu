@@ -517,8 +517,7 @@
                             style="font-size: 0.72cqw; letter-spacing: 0.16em; color: rgba(255,255,255,0.84); padding-bottom: 0.7cqw; border-bottom: 0.12cqw solid rgba(255,255,255,0.28);">
                             <span>NO. 01 &middot; {{ $poster['tanggal_pendek'] }}</span>
                             <span
-                                style="border: 0.12cqw solid rgba(255,255,255,0.52); padding: 0.24cqw 0.55cqw; background: rgba(0,0,0,0.48);">35MM
-                                B&amp;W</span>
+                                style="border: 0.12cqw solid rgba(255,255,255,0.52); padding: 0.24cqw 0.55cqw; background: rgba(0,0,0,0.48);">35MM B&amp;W</span>
                         </div>
                         <p class="uppercase font-semibold leading-none"
                             style="padding-top: 0.3cqw; font-size: 0.76cqw; letter-spacing: 0.24em; color: rgba(255,255,255,0.78);">
@@ -534,8 +533,8 @@
                         <div class="flex items-center" style="margin: 0.65cqw 0; gap: 0.75cqw;">
                             <span style="height: 0.13cqw; width: 3.1cqw; background: rgba(255,255,255,0.65);"></span>
                             <span class="uppercase font-bold leading-none"
-                                style="font-size: 0.74cqw; letter-spacing: 0.2em; color: rgba(255,255,255,0.84);">&amp;
-                                / EDITION</span>
+                                style="font-size: 0.74cqw; letter-spacing: 0.2em; color: rgba(255,255,255,0.84);">&amp;</span>
+                            <span style="height: 0.13cqw; width: 3.1cqw; background: rgba(255,255,255,0.65);"></span>
                         </div>
                         <p class="font-serif-poster uppercase font-bold leading-[0.95] text-white drop-shadow"
                             style="padding-left: 2cqw; font-size: 4.35cqw; letter-spacing: 0.05em;">
@@ -548,7 +547,7 @@
                         <div>
                             <p class="uppercase font-bold leading-none"
                                 style="font-size: 0.62cqw; letter-spacing: 0.22em; color: rgba(255,255,255,0.62);">
-                                EXHIBITION DATE</p>
+                                SAVE THE DATE</p>
                             <p class="uppercase font-bold leading-none text-white"
                                 style="margin-top: 0.35cqw; font-size: 0.84cqw; letter-spacing: 0.18em;">
                                 {{ $poster['tanggal_pendek'] }}</p>

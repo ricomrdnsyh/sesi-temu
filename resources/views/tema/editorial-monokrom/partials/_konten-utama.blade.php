@@ -2,22 +2,20 @@
     <div class="max-w-md mx-auto space-y-9">
         <div data-masthead-lengket
             class="sticky {{ $tampilBarDemo ? 'top-14' : 'top-0' }} z-30 -mx-5 px-5 py-3 bg-[#FAF9F6]/95 backdrop-blur-md ed-mono flex items-center justify-between border-b border-[#18181B] text-[9.5px] font-bold uppercase tracking-[0.3em] text-[#18181B]">
-            <span>01 / DOSSIER</span>
-            <span>{{ $undangan->teksKustom('judul_mempelai', 'THE COUPLE') }}</span>
+            <span>01 / CALON MEMPELAI</span>
+            <span>{{ $undangan->teksKustom('judul_mempelai', 'Mempelai Berbahagia') }}</span>
         </div>
 
-        @if ($undangan->teksKustom('pengantar_mempelai') !== '')
-            <p data-gsap="teks" class="text-xs text-[#52525B] leading-relaxed border-l-2 border-[#18181B]/35 pl-3">
-                {{ $undangan->teksKustom('pengantar_mempelai') }}
-            </p>
-        @endif
+        <p data-gsap="teks" class="text-xs text-[#52525B] leading-relaxed border-l-2 border-[#18181B]/35 pl-3">
+            {{ $undangan->teksKustom('pengantar_mempelai', 'Dengan memohon rahmat dan ridho Tuhan Yang Maha Esa, kami bermaksud menyelenggarakan pernikahan putra-putri kami:') }}
+        </p>
 
         <article class="relative bg-white border border-[#18181B] p-5 ed-bayangan-tajam kartu-3d space-y-4">
             <div data-gsap="turun" class="flex items-center justify-between border-b border-[#18181B]/15 pb-2.5">
                 <div class="flex items-baseline gap-2.5">
                     <span class="ed-serif ed-angka-outline text-3xl leading-none">01</span>
                     <span class="ed-mono text-[9.5px] font-bold uppercase tracking-[0.28em] text-[#52525B]">
-                        01 / The Groom
+                        Mempelai Pria
                     </span>
                 </div>
                 <img src="{{ $asetEditorial['bingkai'] }}" alt="" class="w-5 opacity-70">
@@ -54,14 +52,14 @@
                     @if ($instagramPria !== '')
                         <a data-gsap="mekar" data-gsap-delay="0.13" href="https://instagram.com/{{ $instagramPria }}"
                             target="_blank" rel="noopener"
-                            class="ed-btn-invert mt-2 inline-flex items-center gap-1.5 border border-[#18181B] px-3 py-1 text-[9.5px] ed-mono font-bold uppercase tracking-wider text-[#18181B] hover:bg-[#18181B] hover:text-white transition">
+                            class="ed-btn-invert mt-2 inline-flex items-center gap-1.5 border border-[#18181B] px-3 py-1 text-[10px] ed-mono font-bold tracking-wide text-[#18181B] hover:bg-[#18181B] hover:text-white transition">
                             <svg class="w-3 h-3 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                                 stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                 <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
                                 <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
                                 <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
                             </svg>
-                            <span>{{ $instagramPria }}</span>
+                            <span>{{ '@' . ltrim($instagramPria, '@') }}</span>
                         </a>
                     @endif
                 </div>
@@ -74,7 +72,7 @@
                 <img src="{{ $asetEditorial['bingkai'] }}" alt="" class="w-5 opacity-75 invert">
                 <div class="flex items-baseline gap-2.5">
                     <span class="ed-mono text-[9.5px] font-bold uppercase tracking-[0.28em] text-white/65">
-                        02 / The Bride
+                        Mempelai Wanita
                     </span>
                     <span class="ed-serif ed-teks-garis text-3xl leading-none">02</span>
                 </div>
@@ -101,14 +99,14 @@
                     @if ($instagramWanita !== '')
                         <a data-gsap="mekar" data-gsap-delay="0.13" href="https://instagram.com/{{ $instagramWanita }}"
                             target="_blank" rel="noopener"
-                            class="ed-btn-invert mt-2 inline-flex items-center gap-1.5 border border-white/60 px-3 py-1 text-[9.5px] ed-mono font-bold uppercase tracking-wider text-white hover:bg-white hover:text-[#111113] transition">
+                            class="ed-btn-invert mt-2 inline-flex items-center gap-1.5 border border-white/60 px-3 py-1 text-[10px] ed-mono font-bold tracking-wide text-white hover:bg-white hover:text-[#111113] transition">
                             <svg class="w-3 h-3 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                                 stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                 <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
                                 <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
                                 <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
                             </svg>
-                            <span>{{ $instagramWanita }}</span>
+                            <span>{{ '@' . ltrim($instagramWanita, '@') }}</span>
                         </a>
                     @endif
                 </div>
@@ -205,8 +203,8 @@
         <div class="relative z-10 max-w-md mx-auto space-y-6">
             <div data-masthead-lengket
                 class="sticky {{ $tampilBarDemo ? 'top-14' : 'top-0' }} z-30 -mx-5 px-5 py-3 bg-[#18181B]/95 backdrop-blur-md ed-mono flex items-center justify-between text-[9.5px] uppercase tracking-[0.3em] text-white/70 border-b border-white/20">
-                <span>02 / CHRONOMETER</span>
-                <span>COUNTDOWN</span>
+                <span>02 / MENUJU HARI BAHAGIA</span>
+                <span>HITUNG MUNDUR</span>
             </div>
 
             <div class="text-left space-y-1">
@@ -215,15 +213,13 @@
                     {{ $undangan->teksKustom('judul_hitung_mundur', 'Save The Date') }}
                 </h2>
                 <p class="ed-mono text-[9.5px] uppercase tracking-[0.22em] text-white/60">{{ $tanggalLengkap }}</p>
-                @if ($undangan->teksKustom('pengantar_hitung_mundur') !== '')
-                    <p data-gsap="teks" class="text-xs text-white/75 leading-relaxed pt-1">
-                        {{ $undangan->teksKustom('pengantar_hitung_mundur') }}
-                    </p>
-                @endif
+                <p data-gsap="teks" class="text-xs text-white/75 leading-relaxed pt-1">
+                    {{ $undangan->teksKustom('pengantar_hitung_mundur', 'Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir untuk memberikan doa restu.') }}
+                </p>
             </div>
 
             <div class="grid grid-cols-4 gap-2.5 text-center">
-                @foreach (['hari' => 'DAYS', 'jam' => 'HRS', 'menit' => 'MIN', 'detik' => 'SEC'] as $var => $label)
+                @foreach (['hari' => 'Hari', 'jam' => 'Jam', 'menit' => 'Menit', 'detik' => 'Detik'] as $var => $label)
                     <div data-gsap="mekar" data-gsap-delay="{{ number_format($loop->index * 0.06, 2, '.', '') }}"
                         class="relative bg-[#0D0D10] border border-white/30 pt-3.5 pb-3 px-1 shadow-[4px_4px_0_0_rgba(255,255,255,0.14)]">
                         <span aria-hidden="true"
@@ -256,9 +252,13 @@
         <div class="max-w-md mx-auto space-y-7">
             <div data-masthead-lengket
                 class="sticky {{ $tampilBarDemo ? 'top-14' : 'top-0' }} z-30 -mx-5 px-5 py-3 bg-[#FAF9F6]/95 backdrop-blur-md ed-mono flex items-center justify-between border-b border-[#18181B] text-[9.5px] font-bold uppercase tracking-[0.3em] text-[#18181B]">
-                <span>02 / ITINERARY</span>
-                <span>{{ $undangan->teksKustom('judul_acara', 'EXHIBITION PASS') }}</span>
+                <span>03 / WAKTU &amp; TEMPAT</span>
+                <span>{{ $undangan->teksKustom('judul_acara', 'Rangkaian Acara') }}</span>
             </div>
+
+            <p data-gsap="teks" class="text-xs text-[#52525B] leading-relaxed border-l-2 border-[#18181B]/35 pl-3">
+                Dengan penuh suka cita, kami mengundang Bapak/Ibu/Saudara/i pada rangkaian acara pernikahan kami:
+            </p>
 
             @foreach ($undangan->daftarAcara as $idx => $acara)
                 <article class="relative bg-white border border-[#18181B] text-left ed-bayangan-tajam kartu-3d">
@@ -266,7 +266,7 @@
                         class="bg-[#18181B] text-white px-5 py-3 flex items-center justify-between ed-mono text-[9.5px] font-bold uppercase tracking-[0.24em]">
                         <span class="inline-flex items-center gap-2">
                             <span class="inline-block h-1.5 w-1.5 bg-white"></span>
-                            <span>PASS {{ sprintf('%02d', $idx + 1) }} &middot; ADMIT ONE</span>
+                            <span>ACARA {{ sprintf('%02d', $idx + 1) }} &middot; {{ $acara->tanggal_acara->locale('id')->translatedFormat('l') }}</span>
                         </span>
                         <span>{{ $acara->tanggal_acara->format('d.m.Y') }}</span>
                     </div>
@@ -286,17 +286,19 @@
                         <div class="grid grid-cols-2 gap-3 pt-1 text-xs">
                             <div data-gsap="kiri" data-gsap-delay="0.08" class="border-l-2 border-[#18181B] pl-2.5">
                                 <span
-                                    class="ed-mono block text-[8.5px] uppercase tracking-[0.24em] text-[#52525B]">DATE</span>
+                                    class="ed-mono block text-[8.5px] uppercase tracking-[0.24em] text-[#52525B]">TANGGAL</span>
                                 <span
                                     class="font-bold text-[#18181B]">{{ $acara->tanggal_acara->locale('id')->translatedFormat('l, d F Y') }}</span>
                             </div>
                             <div data-gsap="kanan" data-gsap-delay="0.1" class="border-l-2 border-[#18181B] pl-2.5">
                                 <span
-                                    class="ed-mono block text-[8.5px] uppercase tracking-[0.24em] text-[#52525B]">TIME</span>
+                                    class="ed-mono block text-[8.5px] uppercase tracking-[0.24em] text-[#52525B]">PUKUL</span>
                                 <span class="ed-mono font-bold text-[#18181B]">
                                     {{ \Illuminate\Support\Str::substr($acara->waktu_mulai, 0, 5) }}
                                     @if ($acara->waktu_selesai)
                                         &ndash; {{ \Illuminate\Support\Str::substr($acara->waktu_selesai, 0, 5) }}
+                                    @else
+                                        &ndash; Selesai
                                     @endif
                                 </span>
                             </div>
@@ -314,9 +316,12 @@
                     <div class="px-5 pt-3.5 pb-5 space-y-4">
                         <div class="flex items-start justify-between gap-3">
                             <div class="space-y-1 min-w-0">
-                                <span data-gsap="turun" data-gsap-delay="0.11"
-                                    class="ed-mono block text-[8.5px] uppercase tracking-[0.24em] text-[#52525B]">VENUE
-                                    LOCATION</span>
+                                <div data-gsap="turun" data-gsap-delay="0.11" class="inline-flex text-[#18181B]">
+                                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                        <path
+                                            d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7Zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5Z" />
+                                    </svg>
+                                </div>
                                 <p data-gsap="naik" data-gsap-delay="0.12" class="font-bold text-sm text-[#18181B]">
                                     {{ $acara->nama_tempat }}</p>
                                 <p data-gsap="teks" data-gsap-delay="0.14"
@@ -355,24 +360,22 @@
                 class="max-w-md mx-auto bg-white border border-[#18181B] p-5 text-left space-y-3.5 ed-bayangan-tajam">
                 <div
                     class="ed-mono flex items-center justify-between text-[9px] font-bold uppercase tracking-[0.28em] text-[#52525B] border-b border-[#18181B]/15 pb-2">
-                    <span>ATTIRE PALETTE</span>
-                    <span>SWATCH CARD</span>
+                    <span>DRESS CODE</span>
+                    <span>PALET WARNA</span>
                 </div>
+                <h3 data-gsap="naik" class="ed-serif text-2xl uppercase tracking-wide text-[#18181B]">Dress Code</h3>
                 @if ($dressCodeCatatan !== '')
                     <p data-gsap="teks" data-gsap-delay="0.06" class="text-xs text-[#18181B]/85 leading-relaxed">
                         {{ $dressCodeCatatan }}</p>
                 @endif
                 @if (!empty($dressCodeWarna))
-                    <div class="grid grid-cols-4 gap-2.5 pt-1">
+                    <div class="flex flex-wrap items-center gap-3.5 pt-1">
                         @foreach ($dressCodeWarna as $hex)
-                            <div data-gsap="mekar"
+                            <span data-gsap="mekar"
                                 data-gsap-delay="{{ number_format($loop->index * 0.05, 2, '.', '') }}"
-                                class="border border-[#18181B] p-1 bg-white">
-                                <span class="block h-9 w-full border border-[#18181B]/20"
-                                    style="background-color: {{ $hex }};"></span>
-                                <span
-                                    class="ed-mono block pt-1 text-[8.5px] font-bold uppercase text-[#18181B] truncate">{{ $hex }}</span>
-                            </div>
+                                title="{{ $hex }}"
+                                class="h-11 w-11 rounded-full ring-2 ring-[#FAF9F6] border border-[#18181B]/55 shadow-sm"
+                                style="background-color: {{ $hex }};"></span>
                         @endforeach
                     </div>
                 @endif
@@ -385,9 +388,9 @@
                     class="ed-mono flex items-center justify-between text-[9px] uppercase tracking-[0.28em] text-white/65">
                     <span class="inline-flex items-center gap-1.5">
                         <span class="inline-block h-2 w-2 rounded-full bg-rose-500 animate-pulse"></span>
-                        <span>LIVE BROADCAST</span>
+                        <span>SIARAN LANGSUNG</span>
                     </span>
-                    <span>STREAM</span>
+                    <span>ONLINE</span>
                 </div>
                 <h3 data-gsap="naik" data-gsap-delay="0.05" class="ed-serif text-2xl uppercase">Live Streaming</h3>
                 <p data-gsap="teks" data-gsap-delay="0.09" class="text-xs text-white/80 leading-relaxed">
@@ -437,7 +440,7 @@
         <div class="max-w-md mx-auto space-y-5">
             <div data-masthead-lengket
                 class="sticky {{ $tampilBarDemo ? 'top-14' : 'top-0' }} z-30 -mx-5 px-5 py-3 bg-[#FAF9F6]/95 backdrop-blur-md ed-mono flex items-center justify-between border-b border-[#18181B] text-[9.5px] font-bold uppercase tracking-[0.3em] text-[#18181B]">
-                <span>03 / CHRONICLE</span>
+                <span>04 / KISAH KAMI</span>
                 @if (count($ceritaList) > 1)
                     <button type="button"
                         @click="semuaBabCerita = !semuaBabCerita; window.SesiTemuSinema?.refresh(80)"
@@ -446,22 +449,25 @@
                             'bg-white text-[#18181B] hover:bg-[#18181B] hover:text-white'"
                         x-text="semuaBabCerita ? 'MODE GESER' : 'LIHAT SEMUA'">LIHAT SEMUA</button>
                 @else
-                    <span>STORY ISSUE</span>
+                    <span>CERITA CINTA</span>
                 @endif
             </div>
 
-            <div data-scroll-scrub class="overflow-hidden">
+            <div data-scroll-scrub class="space-y-1.5">
                 <div data-gsap="kanan" class="flex items-end justify-between gap-3">
                     <h2
                         class="scroll-scrub-kanan ed-serif text-3xl sm:text-4xl uppercase tracking-wide text-[#18181B]">
-                        {{ $undangan->teksKustom('judul_cerita', 'Kisah Kami') }}</h2>
+                        {{ $undangan->teksKustom('judul_cerita', 'Cerita Cinta') }}</h2>
                     @if (count($ceritaList) > 1)
                         <span x-show="!semuaBabCerita"
                             class="ed-mono text-[8.5px] uppercase tracking-[0.22em] text-[#52525B] pb-1">
-                            SWIPE &harr;
+                            GESER &harr;
                         </span>
                     @endif
                 </div>
+                <p data-gsap="teks" data-gsap-delay="0.06" class="text-xs text-[#52525B] leading-relaxed">
+                    Lembaran perjalanan singkat yang merangkai pertemuan kami hingga melangkah ke pelaminan.
+                </p>
             </div>
 
             <div x-show="!semuaBabCerita" class="space-y-3.5">
@@ -472,7 +478,7 @@
                                 :class="babAktifLokal === {{ $idx }} ? 'bg-white text-[#18181B]' :
                                     'bg-[#18181B] text-white/70 hover:text-white'"
                                 class="ed-mono flex-1 min-w-[76px] py-2 px-3 text-[9px] font-bold uppercase tracking-[0.2em] border-r border-white/15 last:border-r-0 transition cursor-pointer">
-                                CH. {{ sprintf('%02d', $idx + 1) }}
+                                BAB {{ sprintf('%02d', $idx + 1) }}
                             </button>
                         @endforeach
                     </div>
@@ -526,9 +532,9 @@
                 @if (count($ceritaList) > 1)
                     <div
                         class="flex items-center gap-3 pt-0.5 ed-mono text-[9px] font-bold uppercase tracking-[0.2em]">
-                        <button type="button" @click="keBab(babAktifLokal - 1)"
+                        <button type="button" @click="keBab(babAktifLokal - 1)" aria-label="Bab sebelumnya"
                             class="border border-[#18181B] bg-white px-2.5 py-1 text-[#18181B] hover:bg-[#18181B] hover:text-white transition cursor-pointer">
-                            &larr; PREV
+                            &larr; SEB
                         </button>
                         <div class="h-[3px] flex-1 bg-[#18181B]/15 overflow-hidden">
                             <div class="h-full bg-[#18181B] transition-all duration-300"
@@ -538,9 +544,9 @@
                             <span
                                 x-text="String(babAktifLokal + 1).padStart(2, '0')">01</span>/{{ sprintf('%02d', count($ceritaList)) }}
                         </span>
-                        <button type="button" @click="keBab(babAktifLokal + 1)"
+                        <button type="button" @click="keBab(babAktifLokal + 1)" aria-label="Bab berikutnya"
                             class="border border-[#18181B] bg-white px-2.5 py-1 text-[#18181B] hover:bg-[#18181B] hover:text-white transition cursor-pointer">
-                            NEXT &rarr;
+                            LANJUT &rarr;
                         </button>
                     </div>
                 @endif
@@ -617,25 +623,25 @@
         <div class="relative z-10 max-w-md mx-auto space-y-5">
             <div data-masthead-lengket
                 class="sticky {{ $tampilBarDemo ? 'top-14' : 'top-0' }} z-30 -mx-5 px-5 py-3 bg-[#111113]/95 backdrop-blur-md ed-mono flex items-center justify-between border-b border-white/20 text-[9.5px] font-bold uppercase tracking-[0.3em] text-white/75">
-                <span>04 / EXHIBITION</span>
+                <span>05 / GALERI</span>
                 @if ($undangan->daftarGaleri->count() > 1)
                     <button type="button"
                         @click="modeContactSheet = !modeContactSheet; window.SesiTemuSinema?.refresh(80)"
                         class="ed-mono border border-white/40 px-2.5 py-0.5 text-[8.5px] font-bold uppercase tracking-[0.18em] transition cursor-pointer"
                         :class="modeContactSheet ? 'bg-white text-[#111113]' :
                             'bg-black/60 text-white hover:bg-white hover:text-[#111113]'"
-                        x-text="modeContactSheet ? 'MODE LOOKBOOK' : 'CONTACT SHEET'">CONTACT SHEET</button>
+                        x-text="modeContactSheet ? 'MODE GESER' : 'LIHAT SEMUA'">LIHAT SEMUA</button>
                 @else
-                    <span class="text-white/45">TAP TO ENLARGE</span>
+                    <span class="text-white/45">KETUK FOTO</span>
                 @endif
             </div>
 
-            <div data-scroll-scrub class="overflow-hidden">
+            <div data-scroll-scrub>
                 <div data-gsap="kiri" class="flex items-end justify-between gap-3">
                     <h2 class="scroll-scrub-kiri ed-serif text-3xl sm:text-4xl uppercase tracking-wide text-white">
-                        {{ $undangan->teksKustom('judul_galeri', 'Editorial Galeri') }}</h2>
+                        {{ $undangan->teksKustom('judul_galeri', 'Our Gallery') }}</h2>
                     <span class="ed-mono text-[8.5px] uppercase tracking-[0.22em] text-white/50 pb-1"
-                        x-text="modeContactSheet ? 'TAP TO ENLARGE' : 'DRAG / SWIPE'">DRAG / SWIPE</span>
+                        x-text="modeContactSheet ? 'KETUK FOTO' : 'GESER ↔'">GESER &harr;</span>
                 </div>
             </div>
 
@@ -655,7 +661,7 @@
 
                                 <span
                                     class="pointer-events-none absolute top-2.5 left-2.5 z-10 ed-mono bg-black/80 backdrop-blur-xs border border-white/30 px-2 py-0.5 text-[8.5px] font-bold uppercase tracking-[0.2em] text-white">
-                                    PL. {{ sprintf('%02d', $loop->iteration) }}
+                                    {{ sprintf('%02d', $loop->iteration) }} / {{ sprintf('%02d', $loop->count) }}
                                 </span>
 
                                 <span aria-hidden="true"
@@ -686,7 +692,7 @@
                                 :style="'width: ' + progresPlate + '%'"></div>
                         </div>
                         <span class="tabular-nums text-white/65">
-                            PL <span
+                            <span
                                 x-text="String(plateAktif + 1).padStart(2, '0')">01</span>/{{ sprintf('%02d', $undangan->daftarGaleri->count()) }}
                         </span>
                         <button type="button" @click="geserPlate(1)" aria-label="Plate berikutnya"
@@ -716,7 +722,7 @@
 
                         <span
                             class="pointer-events-none absolute top-2 left-2 z-10 ed-mono bg-black/75 backdrop-blur-xs border border-white/25 px-1.5 py-0.5 text-[8px] font-bold uppercase tracking-[0.2em] text-white/90">
-                            PL. {{ sprintf('%02d', $loop->iteration) }}
+                            {{ sprintf('%02d', $loop->iteration) }} / {{ sprintf('%02d', $loop->count) }}
                         </span>
 
                         <span aria-hidden="true"
