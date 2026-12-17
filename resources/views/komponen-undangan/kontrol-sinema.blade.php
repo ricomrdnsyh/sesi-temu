@@ -1,6 +1,6 @@
 @php
     $adaMusik = ! empty($undangan->musik_latar);
-    $adalahEleganSinema = in_array($undangan->tema?->slug ?? '', ['luxury-noir', 'royal-ivory'], true);
+    $adalahEleganSinema = in_array($undangan->tema?->slug ?? '', ['luxury-noir', 'royal-ivory', 'burgundy-elegance'], true);
     $posisiToastSinema = $adalahEleganSinema ? 'bottom-[4.75rem]' : 'bottom-5';
     $posisiDockSinema = $adalahEleganSinema
         ? ($adaMusik ? 'bottom-[7.65rem] right-3.5 sm:right-5' : 'bottom-[4.65rem] right-3.5 sm:right-5')

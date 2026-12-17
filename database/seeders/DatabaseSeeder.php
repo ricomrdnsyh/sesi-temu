@@ -60,6 +60,16 @@ class DatabaseSeeder extends Seeder
                     'aktif' => true,
                 ],
                 [
+                    'nama_tema' => 'Burgundy Elegance',
+                    'slug' => 'burgundy-elegance',
+                    'kategori' => 'elegan',
+                    'tier' => 'eksklusif',
+                    'harga' => 109000,
+                    'lokasi_view' => 'tema.burgundy-elegance.index',
+                    'gambar_pratinjau' => 'aset-demo/tema-burgundy-elegance.webp',
+                    'aktif' => true,
+                ],
+                [
                     'nama_tema' => 'Enchanted Floral',
                     'slug' => 'enchanted-floral',
                     'kategori' => 'floral',

@@ -1585,6 +1585,12 @@ class TemaMotion3DTest extends TestCase
                 'slideshow' => 'data-slideshow-royal',
                 'sampul' => 'sampul-royal.webp',
             ],
+            'burgundy-elegance' => [
+                'gaya' => 'velvet',
+                'nav' => 'burgundy',
+                'slideshow' => 'data-slideshow-burgundy',
+                'sampul' => 'sampul-burgundy.webp',
+            ],
         ];
 
         $semuaHashFotoElegan = [];
@@ -1687,7 +1693,8 @@ class TemaMotion3DTest extends TestCase
             ->assertSee('data-iphone-frame="hero"', false)
             ->assertSee('data-iphone-frame="interior"', false)
             ->assertSee('aset-tema/luxury-noir/bingkai-artdeco.webp', false)
-            ->assertSee('aset-tema/royal-ivory/ornamen-katedral.webp', false);
+            ->assertSee('aset-tema/royal-ivory/ornamen-katedral.webp', false)
+            ->assertSee('aset-tema/burgundy-elegance/ornamen-crest.webp', false);
     }
 
     public function test_jawa_tentrem_merender_video_aset_musik_dan_mode_tanpa_foto(): void

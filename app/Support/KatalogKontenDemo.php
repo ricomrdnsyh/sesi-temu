@@ -1298,6 +1298,113 @@ class KatalogKontenDemo
                 ],
             ],
 
+            'burgundy-elegance' => [
+                'pria' => [
+                    'panggilan' => 'Darian',
+                    'lengkap' => 'Darian Mahendra Kusuma, M.B.A.',
+                    'ayah' => 'Bpk. Hendrawan Kusuma',
+                    'ibu' => 'Ibu Melati Pranata',
+                ],
+                'wanita' => [
+                    'panggilan' => 'Valerie',
+                    'lengkap' => 'Valerie Anastasia Wijaya, S.Ked.',
+                    'ayah' => 'Bpk. Jonathan Wijaya',
+                    'ibu' => 'Ibu Kartika Santoso',
+                ],
+                'foto_pria' => 'aset-demo/galeri/burgundy-elegance/pria.webp',
+                'foto_wanita' => 'aset-demo/galeri/burgundy-elegance/wanita.webp',
+                'foto_sampul' => 'aset-demo/sampul-burgundy.webp',
+                'foto_pembuka' => 'aset-demo/galeri/burgundy-elegance/galeri-02.webp',
+                'foto_penutup' => 'aset-demo/galeri/burgundy-elegance/galeri-10.webp',
+                'musik_latar' => 'musik/a-thousand-years.mp3',
+                'hari_lagi' => 54,
+                'sosial_media' => [
+                    'instagram_pria' => 'darian.kusuma',
+                    'instagram_wanita' => 'valerie.wijaya',
+                ],
+                'dress_code' => [
+                    'catatan' => 'Busana Formal Malam — Nuansa Merah Anggur Burgundy, Emas Sampanye, Putih Gading, atau Hitam Klasik.',
+                    'warna' => ['#4A1220', '#7A2136', '#E6C88C', '#FBF6F0'],
+                ],
+                'turut_mengundang' => [
+                    'pihak_wanita' => "Keluarga Besar Bpk. Jonathan Wijaya\nKeluarga Besar Ibu Kartika Santoso",
+                    'pihak_pria' => "Keluarga Besar Bpk. Hendrawan Kusuma\nKeluarga Besar Ibu Melati Pranata",
+                ],
+                'kutipan_ayat' => 'Cinta sejati bukan hanya tentang indahnya hari pertama, melainkan tentang kesetiaan memilih satu sama lain dalam hangatnya setiap musim kehidupan.',
+                'cerita_cinta' => [
+                    [
+                        'judul' => 'Pertemuan di Malam Konser Klasik',
+                        'tanggal' => 'Oktober 2022',
+                        'cerita' => 'Dipertemukan dalam jamuan konser simfoni malam di Jakarta, percakapan singkat berubah menjadi rasa nyaman yang tak tergantikan.',
+                        'foto' => 'aset-demo/galeri/burgundy-elegance/galeri-01.webp',
+                    ],
+                    [
+                        'judul' => 'Janji di Bawah Cahaya Lilin',
+                        'tanggal' => 'Agustus 2025',
+                        'cerita' => 'Dalam suasana makan malam penuh kehangatan bersama keluarga terdekat, sebuah cincin disematkan sebagai tanda kesungguhan hati.',
+                        'foto' => 'aset-demo/galeri/burgundy-elegance/galeri-04.webp',
+                    ],
+                    [
+                        'judul' => 'Malam Perjamuan Agung',
+                        'tanggal' => '2026',
+                        'cerita' => 'Dengan penuh syukur, kami mengundang seluruh kerabat terkasih merayakan langkah awal kehidupan kami berdua.',
+                        'foto' => 'aset-demo/galeri/burgundy-elegance/galeri-07.webp',
+                    ],
+                ],
+                'live_streaming' => [
+                    'aktif' => true,
+                    'platform' => 'YouTube Live',
+                    'link' => 'https://youtube.com',
+                ],
+                'alamat_kado_fisik' => 'The Dharmawangsa Residence Tower 2 Unit 16B, Kebayoran Baru, Jakarta Selatan 12160',
+                'acara' => [
+                    [
+                        'nama_acara' => 'Pemberkatan & Ikrar Suci',
+                        'waktu_mulai' => '15:00:00',
+                        'waktu_selesai' => '16:30:00',
+                        'zona_waktu' => 'WIB',
+                        'nama_tempat' => 'The Ritz-Carlton Grand Chapel',
+                        'alamat_lengkap' => 'Jl. DR. Ide Anak Agung Gde Agung Kav. E.1.1, Mega Kuningan, Jakarta Selatan',
+                        'link_maps' => 'https://maps.google.com/?q=The+Ritz+Carlton+Jakarta+Mega+Kuningan',
+                    ],
+                    [
+                        'nama_acara' => 'Resepsi & Gala Dinner',
+                        'waktu_mulai' => '18:30:00',
+                        'waktu_selesai' => '22:00:00',
+                        'zona_waktu' => 'WIB',
+                        'nama_tempat' => 'The Grand Ballroom, The Ritz-Carlton',
+                        'alamat_lengkap' => 'Jl. DR. Ide Anak Agung Gde Agung Kav. E.1.1, Mega Kuningan, Jakarta Selatan',
+                        'link_maps' => 'https://maps.google.com/?q=The+Ritz+Carlton+Jakarta+Mega+Kuningan',
+                    ],
+                ],
+                'galeri' => [
+                    ['lokasi_foto' => 'aset-demo/galeri/burgundy-elegance/galeri-01.webp', 'keterangan' => 'Dansa Pertama di Bawah Lampu Kristal Ballroom'],
+                    ['lokasi_foto' => 'aset-demo/galeri/burgundy-elegance/galeri-02.webp', 'keterangan' => 'Langkah Anggun di Tangga Marmer Klasik'],
+                    ['lokasi_foto' => 'aset-demo/galeri/burgundy-elegance/galeri-03.webp', 'keterangan' => 'Lorong Cahaya Lilin & Mawar Burgundy'],
+                    ['lokasi_foto' => 'aset-demo/galeri/burgundy-elegance/galeri-04.webp', 'keterangan' => 'Cincin Berlian dalam Kotak Beludru Burgundy'],
+                    ['lokasi_foto' => 'aset-demo/galeri/burgundy-elegance/galeri-05.webp', 'keterangan' => 'Meja Perjamuan Kandil Emas & Mawar Merah Tua'],
+                    ['lokasi_foto' => 'aset-demo/galeri/burgundy-elegance/galeri-06.webp', 'keterangan' => 'Tawa Hangat di Jendela Lengkung Senja'],
+                    ['lokasi_foto' => 'aset-demo/galeri/burgundy-elegance/galeri-07.webp', 'keterangan' => 'Singgasana Pelaminan Beludru & Lengkung Emas'],
+                    ['lokasi_foto' => 'aset-demo/galeri/burgundy-elegance/galeri-08.webp', 'keterangan' => 'Detail Buket Mawar Burgundy & Renda Prancis'],
+                    ['lokasi_foto' => 'aset-demo/galeri/burgundy-elegance/galeri-09.webp', 'keterangan' => 'Rangkaian Mawar Burgundy & Cahaya Lilin Perjamuan'],
+                    ['lokasi_foto' => 'aset-demo/galeri/burgundy-elegance/galeri-10.webp', 'keterangan' => 'Tos Sampanye Malam Kebahagiaan'],
+                ],
+                'amplop' => [
+                    ['nama_bank' => 'BCA Prioritas', 'nomor_rekening' => '7640182934', 'atas_nama' => 'Darian Mahendra Kusuma'],
+                    ['nama_bank' => 'Mandiri', 'nomor_rekening' => '1240088192736', 'atas_nama' => 'Valerie Anastasia Wijaya'],
+                ],
+                'ucapan' => [
+                    ['nama_tamu' => 'dr. Kevin & Michelle', 'status_kehadiran' => 'hadir', 'jumlah_tamu' => 2, 'ucapan_doa' => 'Selamat menempuh hidup baru Darian & Valerie! Mewah dan romantis sekali nuansa burgundy-nya, sampai jumpa di Ritz-Carlton!'],
+                    ['nama_tamu' => 'Bpk. Gunawan & Ibu Sinta', 'status_kehadiran' => 'hadir', 'jumlah_tamu' => 2, 'ucapan_doa' => 'Doa terbaik untuk putra-putri terkasih. Semoga rumah tangga kalian senantiasa dipenuhi kasih, damai, dan berkat melimpah.'],
+                    ['nama_tamu' => 'Clarissa Tan', 'status_kehadiran' => 'hadir', 'jumlah_tamu' => 1, 'ucapan_doa' => 'Happy wedding Val & Darian! Tidak sabar menyaksikan momen pemberkatan dan gala dinner kalian berdua.'],
+                    ['nama_tamu' => 'Adrian Halim', 'status_kehadiran' => 'hadir', 'jumlah_tamu' => 2, 'ucapan_doa' => 'Selamat ya bro Darian! Semoga selalu rukun, harmonis, dan saling melengkapi sampai tua nanti.'],
+                    ['nama_tamu' => 'dr. Nadya Lestari', 'status_kehadiran' => 'ragu', 'jumlah_tamu' => 1, 'ucapan_doa' => 'Congrats Dok Valerie! Sedang atur jadwal jaga rumah sakit, mudah-mudahan bisa hadir langsung saat resepsi malam.'],
+                    ['nama_tamu' => 'Keluarga Besar Pranata', 'status_kehadiran' => 'hadir', 'jumlah_tamu' => 4, 'ucapan_doa' => 'Turut berbahagia menyambut hari istimewa Darian & Valerie. Tuhan memberkati langkah baru keluarga kecil kalian.'],
+                    ['nama_tamu' => 'Felicia & Raymond', 'status_kehadiran' => 'tidak_hadir', 'jumlah_tamu' => 2, 'ucapan_doa' => 'Mohon maaf belum bisa terbang ke Jakarta dari Singapura. Kiriman doa tulus selalu menyertai kebahagiaan kalian berdua!'],
+                    ['nama_tamu' => 'Bima Santoso, M.B.A.', 'status_kehadiran' => 'hadir', 'jumlah_tamu' => 2, 'ucapan_doa' => 'Pasangan serasi dan penuh kehangatan. Selamat memasuki babak baru kehidupan bersama!'],
+                ],
+            ],
+
             'enchanted-floral' => [
                 'pria' => [
                     'panggilan' => 'Narendra',

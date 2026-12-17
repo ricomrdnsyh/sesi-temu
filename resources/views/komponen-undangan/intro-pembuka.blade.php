@@ -238,6 +238,17 @@
             'tajam' => false,
             'nama_class' => 'font-serif text-[1.95rem] sm:text-[2.2rem] font-semibold tracking-[0.05em]',
         ],
+        'burgundy-elegance' => [
+            'bg' => 'radial-gradient(circle at 50% 42%, #571727 0%, #320C16 56%, #1A050A 100%)',
+            'teks' => '#FBF6F0',
+            'aksen' => '#E6C88C',
+            'aksen_lembut' => 'rgba(230, 200, 140, 0.32)',
+            'pendar' => 'rgba(230, 200, 140, 0.16)',
+            'eyebrow' => 'The Velvet Gala',
+            'bismillah' => false,
+            'tajam' => false,
+            'nama_class' => 'burgundy-font-judul font-serif text-[2rem] sm:text-[2.25rem] font-semibold tracking-[0.06em]',
+        ],
         'editorial-monokrom' => [
             'bg' => 'linear-gradient(180deg, #121215 0%, #09090B 100%)',
             'teks' => '#FAF9F6',
