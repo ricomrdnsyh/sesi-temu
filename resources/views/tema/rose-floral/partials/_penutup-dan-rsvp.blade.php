@@ -420,7 +420,7 @@
     <div
         class="relative z-10 max-w-md mx-auto rounded-t-[10.5rem] rounded-b-[2.2rem] bg-white border border-[#D8B982]/62 text-center shadow-[0_26px_54px_-20px_rgba(131,53,83,0.28)] kartu-3d overflow-hidden">
         <div
-            class="relative bg-gradient-to-b from-[#8A3755] via-[#A34E6D] to-[#BA6584] pt-10 pb-8 px-6 overflow-hidden">
+            class="relative bg-gradient-to-b from-[#8A3755] via-[#A34E6D] to-[#BA6584] pt-7 pb-6 px-3 overflow-hidden">
             <div aria-hidden="true" class="pointer-events-none absolute inset-0 opacity-70 rose-pola-gelap"></div>
             <div aria-hidden="true"
                 class="pointer-events-none absolute inset-x-3 top-3 bottom-0 rounded-t-[9.6rem] border-t border-x border-[#DFCCA4]/45">
@@ -431,7 +431,7 @@
 
             @if ($urlFotoPenutup)
                 <div data-gsap="potret"
-                    class="relative z-10 mx-auto w-[256px] sm:w-[274px] aspect-[720/960] flex items-center justify-center">
+                    class="relative z-10 mx-auto w-[288px] sm:w-[306px] -my-2 aspect-[720/960] flex items-center justify-center">
                     <div
                         class="absolute inset-x-[18.8%] top-[16.8%] bottom-[16.8%] rounded-[999px] overflow-hidden bg-[#752946] shadow-[0_18px_36px_-10px_rgba(102,32,58,0.62)]">
                         <img src="{{ $urlFotoPenutup }}"
@@ -444,7 +444,7 @@
                 </div>
             @else
                 <div data-gsap="potret"
-                    class="relative z-10 mx-auto w-[230px] sm:w-[248px] aspect-[720/960] flex items-center justify-center">
+                    class="relative z-10 mx-auto w-[272px] sm:w-[290px] -my-2 aspect-[720/960] flex items-center justify-center">
                     <div
                         class="absolute inset-x-[18.8%] top-[16.8%] bottom-[16.8%] rounded-[999px] overflow-hidden bg-gradient-to-b from-[#A34E6D] via-[#8A3755] to-[#712642] text-[#FBF3F5] flex flex-col items-center justify-center gap-1 shadow-md">
                         <span

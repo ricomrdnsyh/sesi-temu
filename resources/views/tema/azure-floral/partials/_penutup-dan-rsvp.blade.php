@@ -420,7 +420,7 @@
     <div
         class="relative z-10 max-w-md mx-auto rounded-t-[10.5rem] rounded-b-[2.2rem] bg-white border border-[#BCB2DC]/68 text-center shadow-[0_26px_54px_-20px_rgba(52,46,87,0.28)] kartu-3d overflow-hidden">
         <div
-            class="relative bg-gradient-to-b from-[#2E2852] via-[#3F386C] to-[#564C8C] pt-10 pb-8 px-6 overflow-hidden">
+            class="relative bg-gradient-to-b from-[#2E2852] via-[#3F386C] to-[#564C8C] pt-7 pb-6 px-2 overflow-hidden">
             <div aria-hidden="true" class="pointer-events-none absolute inset-0 opacity-70 azure-pola-gelap"></div>
             <div aria-hidden="true"
                 class="pointer-events-none absolute inset-x-3 top-3 bottom-0 rounded-t-[9.6rem] border-t border-x border-[#D8D1EC]/45">
@@ -431,7 +431,7 @@
 
             @if ($urlFotoPenutup)
                 <div data-gsap="potret"
-                    class="relative z-10 mx-auto w-[256px] sm:w-[274px] aspect-[720/960] flex items-center justify-center">
+                    class="relative z-10 mx-auto w-[322px] sm:w-[342px] -my-7 aspect-[720/960] flex items-center justify-center">
                     <div
                         class="absolute inset-x-[22.8%] top-[19.2%] bottom-[19.2%] rounded-[44%_44%_26%_26%/36%_36%_18%_18%] overflow-hidden bg-[#282247] shadow-[0_18px_36px_-10px_rgba(22,18,43,0.62)]">
                         <img src="{{ $urlFotoPenutup }}"
@@ -444,7 +444,7 @@
                 </div>
             @else
                 <div data-gsap="potret"
-                    class="relative z-10 mx-auto w-[230px] sm:w-[248px] aspect-[720/960] flex items-center justify-center">
+                    class="relative z-10 mx-auto w-[304px] sm:w-[324px] -my-7 aspect-[720/960] flex items-center justify-center">
                     <div
                         class="absolute inset-x-[22.8%] top-[19.2%] bottom-[19.2%] rounded-[44%_44%_26%_26%/36%_36%_18%_18%] overflow-hidden bg-gradient-to-b from-[#4A427C] via-[#36305E] to-[#231E3E] text-[#F8F6FB] flex flex-col items-center justify-center gap-1 shadow-md">
                         <span

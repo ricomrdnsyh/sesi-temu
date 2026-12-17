@@ -398,7 +398,7 @@
 
 {{-- Penutup: Panggung Senja Konservatori Espresso-Sepia dengan Medali Oval Pasangan, Kupu-Kupu & Taman Mawar Bawah --}}
 <section data-layout-penutup="vintage"
-    class="relative z-10 bg-gradient-to-b from-[#493326] via-[#3A271D] to-[#261912] text-[#FAF6F0] px-5 pt-12 pb-36 sm:pb-40 overflow-hidden border-t border-[#E5B48A]/45">
+    class="relative z-10 bg-gradient-to-b from-[#493326] via-[#3A271D] to-[#261912] text-[#FAF6F0] px-5 pt-10 pb-32 sm:pb-36 overflow-hidden border-t border-[#E5B48A]/45">
     @if ($urlFotoPenutup)
         <img src="{{ $urlFotoPenutup }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
             class="pointer-events-none absolute inset-0 w-full h-full object-cover object-center opacity-[0.11] mix-blend-luminosity scale-105 blur-[2px]">
@@ -413,10 +413,10 @@
     <img src="{{ $asetVintage['sudut'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
         class="pointer-events-none absolute -top-1 -right-2 w-24 -scale-x-100 opacity-42 z-10">
 
-    <div class="relative z-20 max-w-md mx-auto text-center space-y-7">
-        <div class="space-y-2">
+    <div class="relative z-20 max-w-md mx-auto text-center space-y-5">
+        <div class="space-y-1.5">
             <img src="{{ $asetVintage['mahkota'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
-                data-gsap="turun" class="w-34 mx-auto opacity-95 drop-shadow-[0_6px_14px_rgba(20,12,8,0.58)]">
+                data-gsap="turun" class="w-32 mx-auto opacity-95 drop-shadow-[0_6px_14px_rgba(20,12,8,0.58)]">
             <div data-gsap="mekar" class="flex items-center justify-center gap-3">
                 <span aria-hidden="true" class="h-px w-10 bg-gradient-to-r from-transparent to-[#E5B48A]/80"></span>
                 <p class="text-[10px] font-bold uppercase tracking-[0.38em] text-[#E5B48A]">
@@ -426,49 +426,100 @@
             </div>
         </div>
 
-        {{-- Cameo Oval Ganda Konservatori + Aksen Poppy Aprikot & Kupu-Kupu Sepia --}}
-        <div data-gsap="potret" class="relative mx-auto max-w-[306px] py-2">
-            <img src="{{ $asetVintage['kupu'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
-                class="pointer-events-none absolute -top-3 -right-1 w-14 z-30 drop-shadow-[0_8px_14px_rgba(20,12,8,0.58)] animasi-melayang">
-            <img src="{{ $asetVintage['aksenBunga'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
-                class="pointer-events-none absolute -bottom-3 -left-3 w-20 z-30 drop-shadow-[0_10px_18px_rgba(20,12,8,0.55)]">
+        {{-- Bingkai Pusaka Victoria Berpinggir Perkamen & Ukiran Sudut Kuningan + Segel Monogram Tembaga --}}
+        <div data-gsap="potret" class="relative mx-auto max-w-[308px] py-2">
+            {{-- Pendar Cahaya Hangat di Balik Bingkai --}}
+            <div aria-hidden="true" class="pointer-events-none absolute -inset-4"
+                style="background: radial-gradient(ellipse at center, rgba(229,180,138,0.28) 0%, rgba(198,115,66,0.10) 52%, transparent 74%);">
+            </div>
 
+            {{-- Ornamen Eksklusif Vintage: Mawar Sudut Kiri-Atas, Kupu-Kupu Kanan-Atas & Poppy Aprikot Kiri-Bawah --}}
+            <img src="{{ $asetVintage['sudut'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
+                class="pointer-events-none absolute -top-3 -left-3 w-18 z-30 opacity-88 drop-shadow-[0_8px_14px_rgba(20,12,8,0.55)]">
+            <img src="{{ $asetVintage['kupu'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
+                class="pointer-events-none absolute -top-4 -right-2.5 w-14 z-30 drop-shadow-[0_8px_14px_rgba(20,12,8,0.58)] animasi-melayang">
+            <img src="{{ $asetVintage['aksenBunga'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
+                class="pointer-events-none absolute -bottom-3 -left-3.5 w-20 z-30 drop-shadow-[0_10px_18px_rgba(20,12,8,0.58)]">
+
+            {{-- Lembar Perkamen Ganda Berbingkai Filigree Kuningan --}}
             <div
-                class="relative rounded-[999px] p-2 bg-gradient-to-b from-[#F5E6D3] via-[#FFFDF9] to-[#D9BD9F] ring-1 ring-[#E5B48A]/75 shadow-[0_30px_60px_-16px_rgba(16,9,5,0.88)] kartu-3d">
-                <div class="relative overflow-hidden rounded-[999px] aspect-[16/13] bg-[#2B1C14]">
-                    @if ($urlFotoPenutup)
-                        <img src="{{ $urlFotoPenutup }}"
-                            alt="Foto Penutup {{ $undangan->nama_panggilan_pria }} &amp; {{ $undangan->nama_panggilan_wanita }}"
-                            loading="lazy" decoding="async"
-                            class="w-full h-full object-cover object-[50%_28%]">
-                        <div aria-hidden="true" class="pointer-events-none absolute inset-0"
-                            style="background: radial-gradient(ellipse 84% 84% at 50% 45%, transparent 56%, rgba(38,25,18,0.34) 100%);">
-                        </div>
-                    @else
-                        <div
-                            class="w-full h-full bg-gradient-to-b from-[#6E4E3B] via-[#4E372A] to-[#2B1C14] text-[#FAF6F0] flex flex-col items-center justify-center gap-1.5">
-                            <span class="text-[9px] uppercase tracking-[0.3em] text-[#E5B48A]">
-                                {{ $undangan->teksKustom('judul_penutup', 'Terima Kasih') }}
-                            </span>
-                            <span class="vintage-serif text-4xl font-bold tracking-wider text-white">
-                                {{ $undangan->inisialPria() }} &amp; {{ $undangan->inisialWanita() }}
-                            </span>
-                        </div>
-                    @endif
-                    <span aria-hidden="true"
-                        class="pointer-events-none absolute inset-2 rounded-[999px] border border-[#FAF6F0]/55"></span>
+                class="relative rounded-[1.55rem] bg-gradient-to-b from-[#FAF1E4] via-[#FFFDF8] to-[#E9D4BC] p-3 pb-3.5 border border-[#E5B48A]/85 shadow-[0_30px_58px_-18px_rgba(14,8,4,0.88)] kartu-3d">
+                {{-- Garis Bingkai Perkamen Tipis di Dalam --}}
+                <div aria-hidden="true"
+                    class="pointer-events-none absolute inset-1.5 rounded-[1.2rem] border border-[#C69367]/45"></div>
+
+                {{-- 4 Siku Ukiran Filigree Victoria di Keempat Sudut Bingkai --}}
+                <svg aria-hidden="true" viewBox="0 0 28 28"
+                    class="pointer-events-none absolute top-2 left-2 w-6 h-6 text-[#B67A4B] z-20">
+                    <path d="M2 16 V4 Q2 2 4 2 H16 M2 9 Q7 9 9 2 M6 6 h2 v2 h-2 z" fill="none" stroke="currentColor"
+                        stroke-width="1.35" stroke-linecap="round" />
+                </svg>
+                <svg aria-hidden="true" viewBox="0 0 28 28"
+                    class="pointer-events-none absolute top-2 right-2 w-6 h-6 text-[#B67A4B] -scale-x-100 z-20">
+                    <path d="M2 16 V4 Q2 2 4 2 H16 M2 9 Q7 9 9 2 M6 6 h2 v2 h-2 z" fill="none" stroke="currentColor"
+                        stroke-width="1.35" stroke-linecap="round" />
+                </svg>
+                <svg aria-hidden="true" viewBox="0 0 28 28"
+                    class="pointer-events-none absolute bottom-2 left-2 w-6 h-6 text-[#B67A4B] -scale-y-100 z-20">
+                    <path d="M2 16 V4 Q2 2 4 2 H16 M2 9 Q7 9 9 2 M6 6 h2 v2 h-2 z" fill="none" stroke="currentColor"
+                        stroke-width="1.35" stroke-linecap="round" />
+                </svg>
+                <svg aria-hidden="true" viewBox="0 0 28 28"
+                    class="pointer-events-none absolute bottom-2 right-2 w-6 h-6 text-[#B67A4B] -scale-x-100 -scale-y-100 z-20">
+                    <path d="M2 16 V4 Q2 2 4 2 H16 M2 9 Q7 9 9 2 M6 6 h2 v2 h-2 z" fill="none" stroke="currentColor"
+                        stroke-width="1.35" stroke-linecap="round" />
+                </svg>
+
+                {{-- Jendela Potret Berbingkai Kuningan Bevel (Rasio 4:3.25) --}}
+                <div
+                    class="relative rounded-[1.05rem] p-[3px] bg-gradient-to-br from-[#D6A577] via-[#F2DEC6] to-[#B07346] shadow-[inset_0_1px_2px_rgba(255,255,255,0.7)]">
+                    <div class="relative overflow-hidden rounded-[0.88rem] aspect-[4/3.25] bg-[#2B1C14]">
+                        @if ($urlFotoPenutup)
+                            <img src="{{ $urlFotoPenutup }}"
+                                alt="Foto Penutup {{ $undangan->nama_panggilan_pria }} &amp; {{ $undangan->nama_panggilan_wanita }}"
+                                loading="lazy" decoding="async"
+                                class="w-full h-full object-cover object-[56%_28%]">
+                            <div aria-hidden="true" class="pointer-events-none absolute inset-0"
+                                style="background: radial-gradient(ellipse 88% 88% at 50% 45%, transparent 58%, rgba(38,25,18,0.28) 100%);">
+                            </div>
+                        @else
+                            <div
+                                class="w-full h-full bg-gradient-to-b from-[#6E4E3B] via-[#4E372A] to-[#2B1C14] text-[#FAF6F0] flex flex-col items-center justify-center gap-1.5">
+                                <span class="text-[9px] uppercase tracking-[0.3em] text-[#E5B48A]">
+                                    {{ $undangan->teksKustom('judul_penutup', 'Terima Kasih') }}
+                                </span>
+                                <span class="vintage-serif text-4xl font-bold tracking-wider text-white">
+                                    {{ $undangan->inisialPria() }} &amp; {{ $undangan->inisialWanita() }}
+                                </span>
+                            </div>
+                        @endif
+                        <span aria-hidden="true"
+                            class="pointer-events-none absolute inset-2 rounded-[0.65rem] border border-[#FAF6F0]/45"></span>
+                    </div>
+                </div>
+
+                {{-- Pelat Ukiran Bawah Perkamen + Segel Monogram Tembaga --}}
+                <div class="relative z-20 mt-2.5 flex items-center justify-center gap-2.5 px-5">
+                    <span aria-hidden="true" class="h-px flex-1 bg-gradient-to-r from-transparent to-[#C69367]/75"></span>
+                    <span
+                        class="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#8E5332] via-[#B46E44] to-[#8E5332] border border-[#F5DFC5] px-3.5 py-0.5 text-[9.5px] font-serif font-bold tracking-[0.22em] text-[#FFFDF9] shadow-[0_6px_14px_-4px_rgba(78,44,24,0.55)] whitespace-nowrap">
+                        <span>{{ $undangan->inisialPria() }}</span>
+                        <span class="font-kaligrafi text-sm font-normal text-[#F7DCC0] leading-none">&amp;</span>
+                        <span>{{ $undangan->inisialWanita() }}</span>
+                    </span>
+                    <span aria-hidden="true" class="h-px flex-1 bg-gradient-to-l from-transparent to-[#C69367]/75"></span>
                 </div>
             </div>
         </div>
 
-        <div class="relative z-20 space-y-4 px-2">
+        <div class="relative z-20 space-y-3.5 px-2">
             <div data-gsap="turun">
                 <img src="{{ $asetVintage['garland'] }}" alt="" aria-hidden="true" loading="lazy"
-                    decoding="async" class="w-34 mx-auto opacity-95 drop-shadow-[0_6px_14px_rgba(20,12,8,0.52)] animasi-melayang">
+                    decoding="async" class="w-30 mx-auto opacity-95 drop-shadow-[0_6px_14px_rgba(20,12,8,0.52)] animasi-melayang">
             </div>
 
             <p data-gsap="teks"
-                class="vintage-serif italic text-[13.5px] sm:text-[14.5px] text-[#F2E5D6]/92 leading-[1.9] max-w-[310px] mx-auto">
+                class="vintage-serif italic text-[13.5px] sm:text-[14.5px] text-[#F2E5D6]/92 leading-[1.85] max-w-[310px] mx-auto">
                 {{ $undangan->teksKustom('ucapan_penutup', 'Atas kehadiran serta doa restu Bapak/Ibu/Saudara/i, kami mengucapkan terima kasih yang setulus-tulusnya.') }}
             </p>
 
@@ -478,17 +529,17 @@
                 <span class="h-px flex-1 bg-gradient-to-l from-transparent to-[#E5B48A]/65"></span>
             </div>
 
-            <div class="space-y-2 pt-1">
+            <div class="space-y-1.5 pt-0.5">
                 <p data-gsap="naik" class="text-[9.5px] font-bold uppercase tracking-[0.32em] text-[#E5B48A]/85">
                     {{ $undangan->teksKustom('label_penutup', 'Kami Yang Berbahagia') }}
                 </p>
                 <p data-gsap="mekar" data-gsap-delay="0.06"
-                    class="font-kaligrafi text-[3.2rem] sm:text-[3.55rem] text-white leading-[1.06] drop-shadow-[0_6px_18px_rgba(20,12,8,0.75)]">
+                    class="font-kaligrafi text-[3rem] sm:text-[3.35rem] text-white leading-[1.06] drop-shadow-[0_6px_18px_rgba(20,12,8,0.75)]">
                     {{ $undangan->nama_panggilan_pria }} &amp; {{ $undangan->nama_panggilan_wanita }}
                 </p>
-                <div data-gsap="naik" data-gsap-delay="0.10" class="pt-1">
+                <div data-gsap="naik" data-gsap-delay="0.10" class="pt-0.5">
                     <span
-                        class="inline-flex items-center gap-2 rounded-full border border-[#E5B48A]/48 bg-white/[0.08] backdrop-blur-xs px-4 py-1 text-[10.5px] font-semibold uppercase tracking-[0.2em] text-[#FAF6F0]">
+                        class="inline-flex items-center gap-2 rounded-full border border-[#E5B48A]/48 bg-white/[0.08] backdrop-blur-xs px-4 py-1 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#FAF6F0]">
                         <span aria-hidden="true" class="h-1 w-1 rotate-45 bg-[#E5B48A]"></span>
                         <span>{{ $hashtagPasangan }}</span>
                         <span aria-hidden="true" class="h-1 w-1 rotate-45 bg-[#E5B48A]"></span>
