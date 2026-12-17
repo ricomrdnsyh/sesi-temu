@@ -50,11 +50,11 @@ class Tema extends Model
         $baris = Cache::remember(
             self::CACHE_AKTIF_KEY,
             now()->addHours(2),
-            static fn (): array => DB::table('tema')
+            static fn(): array => DB::table('tema')
                 ->where('aktif', true)
                 ->orderBy('id')
                 ->get()
-                ->map(static fn (object $row): array => (array) $row)
+                ->map(static fn(object $row): array => (array) $row)
                 ->all()
         );
 
@@ -172,8 +172,8 @@ class Tema extends Model
     public static function ringkasanKategori(EloquentCollection|Collection $daftarTema): Collection
     {
         return collect(self::KATEGORI_TERSEDIA)->map(function (string $label, string $kode) use ($daftarTema): array {
-            $temaKategori = $daftarTema->filter(fn (Tema $tema): bool => $tema->kategoriKode() === $kode);
-            $hargaMinimal = $temaKategori->min(fn (Tema $tema): int => $tema->hargaNominal());
+            $temaKategori = $daftarTema->filter(fn(Tema $tema): bool => $tema->kategoriKode() === $kode);
+            $hargaMinimal = $temaKategori->min(fn(Tema $tema): int => $tema->hargaNominal());
 
             return [
                 'kode' => $kode,
@@ -317,10 +317,10 @@ class Tema extends Model
         }
 
         if ($this->diskonTipe() === 'persen') {
-            return 'Diskon '.min(100, $this->diskonNilai()).'%';
+            return 'Diskon ' . min(100, $this->diskonNilai()) . '%';
         }
 
-        return 'Hemat '.self::formatRupiah($this->potonganDiskonNominal());
+        return 'Hemat ' . self::formatRupiah($this->potonganDiskonNominal());
     }
 
     public function hargaNominal(): int
@@ -340,7 +340,7 @@ class Tema extends Model
 
     public static function formatRupiah(int $nominal): string
     {
-        return 'Rp '.number_format($nominal, 0, ',', '.');
+        return 'Rp ' . number_format($nominal, 0, ',', '.');
     }
 
     public static function hargaBawaanTier(?string $tier): int
@@ -642,6 +642,20 @@ class Tema extends Model
                 'kategori' => 'Islami & Syahdu',
                 'urutan' => 18,
             ],
+            [
+                'judul' => 'Islamic Heavenly (Oud & Ney Instrumental)',
+                'artis' => 'Instrumental Timur Tengah',
+                'path_file' => 'musik/islamic-heavenly-instrumental.mp3',
+                'kategori' => 'Islami & Syahdu',
+                'urutan' => 19,
+            ],
+            [
+                'judul' => 'Wedding Nasheed',
+                'artis' => 'Muhammad Al Muqit',
+                'path_file' => 'musik/wedding-nasheed-muhammad-al-muqit.mp3',
+                'kategori' => 'Islami & Walimah',
+                'urutan' => 20,
+            ],
         ];
     }
 
@@ -671,8 +685,8 @@ class Tema extends Model
             'sunda-kancana' => 'musik/degung-sabilulungan.mp3',
             'bali-dewata' => 'musik/sacred-of-instrument-bali.mp3',
             'melayu-serumpun' => 'musik/zapin-melayu-instrumental.mp3',
-            'islami-syari' => 'musik/barakallahu-lakuma.mp3',
-            'islamic-heavenly' => 'musik/rahmatun-lil-alameen.mp3',
+            'islami-syari' => 'musik/wedding-nasheed-muhammad-al-muqit.mp3',
+            'islamic-heavenly' => 'musik/islamic-heavenly-instrumental.mp3',
             default => 'musik/penjaga-hati.mp3',
         };
     }
@@ -1261,12 +1275,12 @@ class Tema extends Model
             }
 
             $namaBerkas = basename($relatif);
-            if (str_starts_with($namaBerkas, '_') || str_contains('/'.$relatif, '/partials/')) {
+            if (str_starts_with($namaBerkas, '_') || str_contains('/' . $relatif, '/partials/')) {
                 continue;
             }
 
             $tanpaEkstensi = Str::beforeLast($relatif, '.blade.php');
-            $viewDot = 'tema.'.str_replace('/', '.', $tanpaEkstensi);
+            $viewDot = 'tema.' . str_replace('/', '.', $tanpaEkstensi);
 
             $segmenLabel = Str::endsWith($tanpaEkstensi, '/index')
                 ? Str::beforeLast($tanpaEkstensi, '/index')

@@ -1948,7 +1948,7 @@ class KatalogKontenDemo
                 'foto_sampul' => 'aset-demo/sampul-islami.webp',
                 'foto_pembuka' => 'aset-demo/galeri/islami-syari/galeri-02.webp',
                 'foto_penutup' => 'aset-demo/galeri/islami-syari/galeri-03.webp',
-                'musik_latar' => 'musik/barakallahu-lakuma.mp3',
+                'musik_latar' => 'musik/wedding-nasheed-muhammad-al-muqit.mp3',
                 'hari_lagi' => 24,
                 'sosial_media' => [
                     'instagram_pria' => 'zayd.alfaruq',
@@ -2055,7 +2055,7 @@ class KatalogKontenDemo
                 'foto_sampul' => 'aset-demo/sampul-islamic-heavenly.webp',
                 'foto_pembuka' => 'aset-demo/galeri/islamic-heavenly/galeri-02.webp',
                 'foto_penutup' => 'aset-demo/galeri/islamic-heavenly/galeri-09.webp',
-                'musik_latar' => 'musik/rahmatun-lil-alameen.mp3',
+                'musik_latar' => 'musik/islamic-heavenly-instrumental.mp3',
                 'hari_lagi' => 45,
                 'sosial_media' => [
                     'instagram_pria' => 'dr.farhanhakim',

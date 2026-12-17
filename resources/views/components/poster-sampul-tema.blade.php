@@ -290,8 +290,8 @@
     $statusInteriorGelap =
         $adalahRoyalIvory ||
         $adalahEditorialMonokrom ||
-        $adalahIslamiSyari ||
         (!$adalahLuxuryNoir &&
+            !$adalahIslamiSyari &&
             !$adalahIslamicHeavenly &&
             !$adalahClassicFloral &&
             !$adalahEnchantedFloral &&
@@ -313,9 +313,9 @@
             empty($poster['gelap']));
     $homeInteriorGelap =
         $adalahRoyalIvory ||
-        $adalahIslamiSyari ||
         (!$adalahLuxuryNoir &&
             !$adalahEditorialMonokrom &&
+            !$adalahIslamiSyari &&
             !$adalahIslamicHeavenly &&
             !$adalahClassicFloral &&
             !$adalahEnchantedFloral &&
@@ -1335,7 +1335,7 @@
                     $adalahAzureFloral ||
                     $adalahSapphireFloral ||
                     $adalahVintageFloral ||
-        $adalahGoldenFloral ||
+                    $adalahGoldenFloral ||
                     $adalahAdatJawa ||
                     $adalahJawaEmerald ||
                     $adalahJawaMaroon ||
@@ -1345,7 +1345,9 @@
                     $adalahBaliDewata ||
                     $adalahMelayuSerumpun ||
                     $adalahAdatBetawi ||
-                    $adalahSundaHeritage)
+                    $adalahSundaHeritage ||
+                    $adalahIslamiSyari ||
+                    $adalahIslamicHeavenly)
                 @php
                     $folderSampulMockup = match (true) {
                         $adalahClassicFloral => 'classic-floral',
@@ -1364,6 +1366,8 @@
                         $adalahBaliDewata => 'bali-dewata',
                         $adalahMelayuSerumpun => 'melayu-serumpun',
                         $adalahAdatBetawi => 'adat-betawi',
+                        $adalahIslamiSyari => 'islami-syari',
+                        $adalahIslamicHeavenly => 'islamic-heavenly',
                         default => 'sunda-heritage',
                     };
                     $versiSampulMockup = $adalahSapphireFloral ? '2' : '1';
@@ -1374,115 +1378,6 @@
                 <div class="relative w-full h-full overflow-hidden bg-[#141416]">
                     <img src="{{ $urlSampulMockup }}" alt="Sampul {{ $tema->nama_tema }}" loading="lazy"
                         decoding="async" class="w-full h-full object-cover object-top">
-                </div>
-            @elseif ($adalahIslamiSyari)
-                <div class="relative w-full h-full overflow-hidden flex flex-col justify-between text-center"
-                    style="background-color: #F7FBF8; color: #0E3A36; padding: 4.9cqw 1.85cqw 2.7cqw;">
-                    @if ($gambarLatarTemaUrl)
-                        <img src="{{ $gambarLatarTemaUrl }}" alt="" aria-hidden="true" loading="lazy"
-                            class="pointer-events-none absolute inset-0 w-full h-full object-cover opacity-14">
-                    @endif
-
-                    <div class="relative z-10 w-full">
-                        <img src="{{ $asetPosterSyari['arabesque'] }}" alt="" aria-hidden="true"
-                            loading="lazy" class="mx-auto drop-shadow-xs" style="width: 3.8cqw;">
-                        <p class="uppercase font-bold leading-none"
-                            style="margin-top: 0.45cqw; font-size: 0.8cqw; letter-spacing: 0.18em; color: #9E7D40;">
-                            Al-Arus
-                        </p>
-                        <p class="font-serif-poster font-bold leading-tight"
-                            style="margin-top: 0.3cqw; font-size: 2.1cqw; color: #0E3A36;">
-                            Mempelai Pengantin
-                        </p>
-                    </div>
-
-                    <div class="relative z-10 w-full overflow-hidden shadow-md flex flex-col"
-                        style="margin-top: 0.95cqw; flex: 1; border-radius: 1.9cqw; background-color: #FCFEFD; border: 0.22cqw solid rgba(197,160,89,0.78);">
-                        <div class="relative flex items-center justify-center overflow-hidden"
-                            style="flex: 1.25; background: linear-gradient(180deg, #154E48 0%, #0E3A36 58%, #0A2B28 100%); padding: 1.5cqw 1.2cqw 2.2cqw;">
-                            <div class="relative z-10 overflow-hidden shadow-md"
-                                style="width: 16.8cqw; height: 21.8cqw; border-radius: 999px 999px 1.4cqw 1.4cqw; border: 0.3cqw solid #D4B56E; background-color: #08221F;">
-                                <img src="{{ $fotoWanitaUrl }}" alt="{{ $wanitaLengkap }}" loading="lazy"
-                                    class="w-full h-full object-cover" style="object-position: 50% 18%;">
-                            </div>
-                        </div>
-
-                        <div class="relative z-30 flex justify-center" style="margin-top: -1.25cqw;">
-                            <span class="uppercase font-bold leading-none shadow-xs"
-                                style="border-radius: 9999px; background: linear-gradient(90deg, #EFE0B4 0%, #D4B56E 50%, #EFE0B4 100%); color: #092623; padding: 0.38cqw 1.35cqw; font-size: 0.78cqw; letter-spacing: 0.14em; border: 0.14cqw solid #FFFBF0;">
-                                Mempelai Wanita
-                            </span>
-                        </div>
-
-                        <div class="text-center" style="padding: 0.85cqw 1.1cqw 1.25cqw;">
-                            <p class="font-script leading-none" style="font-size: 3.15cqw; color: #0E3A36;">
-                                {{ $wanitaPanggilan }}
-                            </p>
-                            <p class="font-serif-poster font-bold truncate leading-tight"
-                                style="margin-top: 0.35cqw; font-size: 1.18cqw; color: #16524C;">
-                                {{ $wanitaLengkap }}
-                            </p>
-                            <div class="inline-flex items-center justify-center uppercase font-bold"
-                                style="margin-top: 0.7cqw; padding: 0.34cqw 1.2cqw; font-size: 0.72cqw; letter-spacing: 0.14em; border-radius: 9999px; background: linear-gradient(135deg, #16524C 0%, #0E3A36 100%); color: #F7FBF8; border: 0.12cqw solid rgba(197,160,89,0.65);">
-                                Save The Date &middot; {{ $poster['tanggal_pendek'] }}
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            @elseif ($adalahIslamicHeavenly)
-                <div class="relative w-full h-full overflow-hidden flex flex-col justify-between text-center"
-                    style="background: linear-gradient(180deg, #102036 0%, #091322 100%); color: #E6EEF8; padding: 4.9cqw 1.85cqw 2.7cqw;">
-                    @if ($gambarLatarTemaUrl)
-                        <img src="{{ $gambarLatarTemaUrl }}" alt="" aria-hidden="true" loading="lazy"
-                            class="pointer-events-none absolute inset-0 w-full h-full object-cover opacity-22">
-                    @endif
-
-                    <div class="relative z-10 w-full">
-                        <img src="{{ $asetPosterHeavenly['sabit'] }}" alt="" aria-hidden="true"
-                            loading="lazy" class="mx-auto drop-shadow-xs" style="width: 3.5cqw;">
-                        <p class="uppercase font-bold leading-none"
-                            style="margin-top: 0.45cqw; font-size: 0.8cqw; letter-spacing: 0.18em; color: #D9B664;">
-                            &#10022; Calon Mempelai &#10022;
-                        </p>
-                        <p class="font-serif-poster font-bold leading-tight text-white"
-                            style="margin-top: 0.3cqw; font-size: 2.1cqw;">
-                            Mempelai Berbahagia
-                        </p>
-                    </div>
-
-                    <div class="relative z-10 w-full overflow-hidden shadow-md flex flex-col"
-                        style="margin-top: 0.95cqw; flex: 1; border-radius: 1.9cqw; background: linear-gradient(180deg, #152842 0%, #0B1626 100%); border: 0.22cqw solid rgba(217,182,100,0.72);">
-                        <div class="relative flex items-center justify-center overflow-hidden"
-                            style="flex: 1.25; padding: 1.5cqw 1.2cqw 2.2cqw;">
-                            <div class="relative z-10 overflow-hidden shadow-md"
-                                style="width: 16.8cqw; height: 21.8cqw; border-radius: 999px 999px 1.4cqw 1.4cqw; border: 0.3cqw solid #D9B664; background-color: #091322; box-shadow: 0 0 1.6cqw rgba(217,182,100,0.28);">
-                                <img src="{{ $fotoWanitaUrl }}" alt="{{ $wanitaLengkap }}" loading="lazy"
-                                    class="w-full h-full object-cover" style="object-position: 50% 18%;">
-                            </div>
-                        </div>
-
-                        <div class="relative z-30 flex justify-center" style="margin-top: -1.25cqw;">
-                            <span class="uppercase font-bold leading-none shadow-xs"
-                                style="border-radius: 9999px; background: linear-gradient(90deg, #F3E5AB 0%, #D9B664 50%, #F3E5AB 100%); color: #091322; padding: 0.38cqw 1.35cqw; font-size: 0.78cqw; letter-spacing: 0.14em; border: 0.14cqw solid #FFF8E4;">
-                                Mempelai Wanita
-                            </span>
-                        </div>
-
-                        <div class="text-center"
-                            style="padding: 0.85cqw 1.1cqw 1.25cqw; background-color: rgba(9,19,34,0.45);">
-                            <p class="font-script leading-none" style="font-size: 3.15cqw; color: #F3E5AB;">
-                                {{ $wanitaPanggilan }}
-                            </p>
-                            <p class="font-serif-poster font-bold truncate leading-tight text-white"
-                                style="margin-top: 0.35cqw; font-size: 1.18cqw;">
-                                {{ $wanitaLengkap }}
-                            </p>
-                            <div class="inline-flex items-center justify-center uppercase font-bold"
-                                style="margin-top: 0.7cqw; padding: 0.34cqw 1.2cqw; font-size: 0.72cqw; letter-spacing: 0.14em; border-radius: 9999px; background: linear-gradient(135deg, #18304F 0%, #091322 100%); color: #F3E5AB; border: 0.13cqw solid rgba(217,182,100,0.68);">
-                                Save The Date &middot; {{ $poster['tanggal_pendek'] }}
-                            </div>
-                        </div>
-                    </div>
                 </div>
             @else
                 <div class="relative w-full h-full overflow-hidden flex flex-col items-center justify-between text-center"

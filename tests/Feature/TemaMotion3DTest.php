@@ -1253,8 +1253,8 @@ class TemaMotion3DTest extends TestCase
             'sunda-kancana' => 'musik/degung-sabilulungan.mp3',
             'bali-dewata' => 'musik/sacred-of-instrument-bali.mp3',
             'melayu-serumpun' => 'musik/zapin-melayu-instrumental.mp3',
-            'islami-syari' => 'musik/barakallahu-lakuma.mp3',
-            'islamic-heavenly' => 'musik/rahmatun-lil-alameen.mp3',
+            'islami-syari' => 'musik/wedding-nasheed-muhammad-al-muqit.mp3',
+            'islamic-heavenly' => 'musik/islamic-heavenly-instrumental.mp3',
         ];
 
         foreach ($petaEkspektasi as $slug => $jalurMusik) {

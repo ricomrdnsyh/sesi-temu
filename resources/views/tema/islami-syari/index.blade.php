@@ -3,6 +3,7 @@
     $jalurVideoSyari = public_path('aset-tema/islami-syari/islami-syari-motion-hero.mp4');
     $asetSyari = [
         'latar' => asset('aset-tema/islami-syari/latar-utama.webp'),
+        'latarHeroPolos' => asset('aset-tema/islami-syari/latar-hero-polos.webp?v=1'),
         'arabesque' => asset('aset-tema/islami-syari/ornamen-arabesque.webp'),
         'bungaPenutup' => asset('aset-tema/islami-syari/bunga-depan-penutup.webp?v=1'),
         'heroPoster' => asset('aset-tema/islami-syari/hero-poster.webp'),
@@ -166,9 +167,10 @@
 
             <div data-latar-undangan aria-hidden="true"
                 class="pointer-events-none fixed inset-y-0 inset-x-0 mx-auto w-full lg:w-[460px] xl:w-[490px] z-0 overflow-hidden bg-[#F7FBF8]">
-                <img src="{{ $urlFotoLatar }}" alt=""
-                    class="w-full h-full object-cover object-center opacity-[0.14]">
-                <div class="absolute inset-0 bg-gradient-to-b from-[#F7FBF8]/82 via-[#F7FBF8]/62 to-[#EAF3ED]/88"></div>
+                <div data-latar-zoom class="relative w-full h-full overflow-hidden">
+                    <img src="{{ empty($urlFotoLatarCustom) ? $asetSyari['latarHeroPolos'] : $urlFotoLatar }}" alt=""
+                        decoding="async" class="w-full h-full object-cover object-center">
+                </div>
             </div>
 
             @include('komponen-undangan.intro-pembuka')

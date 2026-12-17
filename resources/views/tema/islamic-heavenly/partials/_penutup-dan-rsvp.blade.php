@@ -1,8 +1,8 @@
 @if ($undangan->fiturAktif('amplop_digital') && ($undangan->daftarAmplop->isNotEmpty() || $alamatKado !== ''))
     <section data-layout-amplop x-data="{ amplopTerbuka: false }"
-        class="relative bg-[#08101E] celestial-pola-bintang px-5 py-12 overflow-hidden">
+        class="relative z-10 px-5 py-12 overflow-hidden">
         <div
-            class="relative max-w-md mx-auto rounded-2xl bg-gradient-to-br from-[#12233B] via-[#0D1B2E] to-[#081220] border border-[#D9B664]/42 px-5 sm:px-6 py-7 shadow-[0_24px_52px_-18px_rgba(0,0,0,0.85)] overflow-hidden kartu-3d">
+            class="relative max-w-md mx-auto rounded-2xl bg-[#0B172A]/90 backdrop-blur-md border border-[#D9B664]/50 px-5 sm:px-6 py-7 shadow-[0_24px_52px_-18px_rgba(0,0,0,0.88)] overflow-hidden kartu-3d">
             <span aria-hidden="true"
                 class="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-[#E5C474]/75 to-transparent"></span>
 
@@ -13,7 +13,7 @@
                             Kasih</p>
                         <h2 data-gsap="kiri" data-gsap-delay="0.05"
                             class="font-serif text-[1.65rem] sm:text-[1.85rem] font-semibold leading-tight text-white">
-                            {{ $undangan->teksKustom('judul_amplop', 'Hadiah Pernikahan') }}
+                            {{ $undangan->teksKustom('judul_amplop', 'Amplop Digital') }}
                         </h2>
                     </div>
                     <div data-gsap="mekar"
@@ -43,7 +43,7 @@
                             <path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7" />
                             <path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5" />
                         </svg>
-                        <span x-text="amplopTerbuka ? 'Tutup Rekening' : 'Buka Amplop Digital'"></span>
+                        <span x-text="amplopTerbuka ? 'Tutup Amplop Digital' : 'Buka Amplop Digital'"></span>
                         <svg class="h-3.5 w-3.5 transition-transform duration-300"
                             :class="amplopTerbuka ? 'rotate-180' : ''" viewBox="0 0 24 24" fill="none"
                             stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"
@@ -76,27 +76,62 @@
     </section>
 @endif
 
+{{-- Perbatasan Kubah Masjid Ottoman: Amplop Digital -> RSVP & Wishes --}}
+<div aria-hidden="true" class="relative z-10 -mb-px w-full overflow-hidden leading-none pointer-events-none">
+    <svg viewBox="0 0 420 58" preserveAspectRatio="none" class="block h-12 sm:h-14 w-full">
+        <path
+            d="M0 58 L0 44 Q42 44 64 29 Q86 44 128 42 Q168 38 210 9 Q252 38 292 42 Q334 44 356 29 Q378 44 420 44 L420 58 Z"
+            fill="#08101E" />
+        <path
+            d="M0 44 Q42 44 64 29 Q86 44 128 42 Q168 38 210 9 Q252 38 292 42 Q334 44 356 29 Q378 44 420 44"
+            fill="none" stroke="#E5C474" stroke-opacity="0.88" stroke-width="1.6" />
+        <path d="M164 41 Q188 34 210 16 Q232 34 256 41" fill="none" stroke="#E5C474" stroke-opacity="0.4"
+            stroke-width="1" />
+        <line x1="210" y1="2.5" x2="210" y2="9" stroke="#F3E5AB" stroke-width="1.3" />
+        <circle cx="210" cy="4.5" r="2.2" fill="#F3E5AB" stroke="#08101E" stroke-width="0.7" />
+        <circle cx="64" cy="25" r="1.6" fill="#E5C474" />
+        <circle cx="356" cy="25" r="1.6" fill="#E5C474" />
+    </svg>
+</div>
+
 <section id="buku-tamu"
-    class="relative bg-gradient-to-b from-[#08101E] via-[#0A1628] to-[#08101E] py-14 px-5 overflow-hidden">
-    <div class="max-w-md mx-auto">
-        <div class="text-center space-y-2">
-            <div data-gsap="turun" class="inline-flex items-center justify-center gap-2.5">
-                <span aria-hidden="true" class="h-px w-8 bg-gradient-to-r from-transparent to-[#D9B664]/70"></span>
-                <svg aria-hidden="true" viewBox="0 0 24 24" class="w-4 h-4 text-[#F3E5AB]" fill="currentColor">
-                    <path d="M14.7 3.2a8.4 8.4 0 1 0 6.1 14.1 7.1 7.1 0 0 1-9.3-9.3 8.3 8.3 0 0 1 3.2-4.8Z" />
-                </svg>
-                <span aria-hidden="true" class="h-px w-8 bg-gradient-to-l from-transparent to-[#D9B664]/70"></span>
+    class="relative bg-[#08101E] celestial-pola-bintang pt-5 pb-14 px-5 overflow-hidden">
+    <div aria-hidden="true" class="pointer-events-none absolute inset-0"
+        style="background: radial-gradient(ellipse 68% 18% at 50% 13%, rgba(217,182,100,0.16) 0%, transparent 68%);">
+    </div>
+    <img src="{{ $asetCelestial['lentera'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
+        class="pointer-events-none absolute top-0 left-3 w-11 opacity-85 drop-shadow-[0_6px_14px_rgba(243,229,171,0.34)] celestial-lentera-ayun">
+    <img src="{{ $asetCelestial['lentera'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
+        class="pointer-events-none absolute -top-1 right-3 w-10 opacity-80 drop-shadow-[0_6px_14px_rgba(243,229,171,0.3)] celestial-lentera-ayun"
+        style="animation-delay: 1.5s;">
+
+    <div class="relative z-10 max-w-md mx-auto">
+        <div class="text-center space-y-2.5">
+            <div data-gsap="turun" class="flex items-center justify-center gap-3" aria-hidden="true">
+                <span class="h-px w-10 bg-gradient-to-r from-transparent to-[#D9B664]/75"></span>
+                <span
+                    class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#0E1E36] border border-[#E5C474]/75 text-[#F3E5AB] shadow-[0_0_20px_rgba(217,182,100,0.3)]">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+                        <path
+                            d="M14.8 3.2A8.6 8.6 0 1 0 20.8 17a7.1 7.1 0 0 1-6-13.8Zm2.9 3.6.7 1.7 1.8.2-1.4 1.2.4 1.8-1.5-.9-1.5.9.4-1.8-1.4-1.2 1.8-.2.7-1.7Z" />
+                    </svg>
+                </span>
+                <span class="h-px w-10 bg-gradient-to-l from-transparent to-[#D9B664]/75"></span>
             </div>
-            <p data-gsap="turun" class="text-[9.5px] font-bold uppercase tracking-[0.36em] text-[#D9B664]">Untaian
-                Doa</p>
             <h2 data-gsap="mekar"
-                class="font-serif text-[2.15rem] sm:text-[2.45rem] font-semibold tracking-[0.06em] text-white leading-tight">
+                class="font-serif text-[2.15rem] sm:text-[2.55rem] font-bold uppercase tracking-[0.12em] text-white leading-tight drop-shadow-[0_2px_12px_rgba(243,229,171,0.16)]">
                 {{ $undangan->teksKustom('judul_buku_tamu', 'RSVP & Wishes') }}
             </h2>
             <p data-gsap="teks" data-gsap-delay="0.06"
-                class="text-xs text-[#E6EEF8]/74 max-w-xs mx-auto leading-relaxed">
-                Kami mempersilakan Bapak/Ibu/Saudara/i menyampaikan ucapan, doa terbaik, serta konfirmasi kehadiran.
+                class="text-xs text-[#E6EEF8]/80 max-w-xs mx-auto leading-relaxed">
+                Kami mempersilakan Bapak/Ibu/Saudara/i untuk menyampaikan ucapan selamat, doa restu, serta
+                konfirmasi kehadiran.
             </p>
+            <div data-gsap="garis" aria-hidden="true" class="flex items-center justify-center gap-2 pt-1">
+                <span class="h-px w-10 bg-gradient-to-r from-transparent to-[#D9B664]/70"></span>
+                <span class="h-1.5 w-1.5 rotate-45 bg-[#E5C474]"></span>
+                <span class="h-px w-10 bg-gradient-to-l from-transparent to-[#D9B664]/70"></span>
+            </div>
         </div>
 
         <div data-gsap="naik"
@@ -308,11 +343,13 @@
 </section>
 
 @if ($undangan->fiturAktif('doa_pengantin') || $adaTurutMengundang)
-    <section class="relative bg-[#08101E] celestial-pola-bintang px-5 py-12 space-y-8 overflow-hidden">
+    <section class="relative z-10 px-5 py-12 space-y-6">
         @if ($undangan->fiturAktif('doa_pengantin'))
             @php $doaPengantin = $undangan->doaPengantin(); @endphp
             <div data-section-doa-pengantin="celestial"
-                class="relative max-w-md mx-auto border-y border-[#D9B664]/35 py-9 px-3 text-center space-y-4">
+                class="relative max-w-md mx-auto rounded-[1.75rem] bg-[#0B172A]/88 backdrop-blur-md border border-[#D9B664]/50 px-6 py-9 text-center shadow-[0_24px_50px_-16px_rgba(2,6,14,0.85)] space-y-4 overflow-hidden kartu-3d">
+                <span aria-hidden="true"
+                    class="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-[#E5C474]/80 to-transparent"></span>
                 <div aria-hidden="true" class="pointer-events-none absolute inset-0 opacity-60"
                     style="background: radial-gradient(ellipse 75% 65% at 50% 50%, rgba(217,182,100,0.11) 0%, transparent 72%);">
                 </div>
@@ -346,7 +383,9 @@
 
         @if ($adaTurutMengundang)
             <div data-section-turut-mengundang="celestial"
-                class="max-w-md mx-auto rounded-2xl bg-[#0D1B2E]/85 border border-[#D9B664]/35 p-6 text-center shadow-xl space-y-4">
+                class="relative max-w-md mx-auto rounded-[1.75rem] bg-[#0B172A]/88 backdrop-blur-md border border-[#D9B664]/50 p-6 text-center shadow-[0_24px_50px_-16px_rgba(2,6,14,0.85)] space-y-4 overflow-hidden kartu-3d">
+                <span aria-hidden="true"
+                    class="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-[#E5C474]/80 to-transparent"></span>
                 <div class="space-y-1">
                     <p data-gsap="turun" class="text-[9.5px] font-bold uppercase tracking-[0.34em] text-[#D9B664]">
                         Keluarga Besar</p>

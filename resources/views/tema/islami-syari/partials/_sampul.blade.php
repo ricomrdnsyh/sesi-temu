@@ -78,12 +78,21 @@
                 </div>
 
                 <div class="space-y-2.5">
-                    <div class="space-y-0.5">
+                    <div
+                        class="relative mx-auto max-w-[278px] min-h-[64px] flex flex-col justify-center rounded-xl border border-[#E6D19C]/45 bg-[#061C19]/64 backdrop-blur-xs px-5 py-2.5 shadow-[0_10px_24px_-10px_rgba(2,14,12,0.75)]">
+                        <span aria-hidden="true"
+                            class="absolute top-1.5 left-1.5 w-1 h-1 rotate-45 bg-[#E6D19C]/80"></span>
+                        <span aria-hidden="true"
+                            class="absolute top-1.5 right-1.5 w-1 h-1 rotate-45 bg-[#E6D19C]/80"></span>
+                        <span aria-hidden="true"
+                            class="absolute bottom-1.5 left-1.5 w-1 h-1 rotate-45 bg-[#E6D19C]/80"></span>
+                        <span aria-hidden="true"
+                            class="absolute bottom-1.5 right-1.5 w-1 h-1 rotate-45 bg-[#E6D19C]/80"></span>
                         <span class="sr-only">Kepada Yth. {{ $namaTamu }}</span>
-                        <p class="text-[9px] font-medium uppercase tracking-[0.26em] text-[#E6D19C]/85">
+                        <p class="text-[8px] font-medium uppercase tracking-[0.26em] text-[#E6D19C]/90">
                             {{ $undangan->teksKustom('sampul_sapaan', 'Kepada Yth. Bapak/Ibu/Saudara/i') }}
                         </p>
-                        <p class="font-serif text-[1.32rem] sm:text-[1.45rem] font-semibold text-white leading-snug tracking-[0.01em] drop-shadow-[0_2px_12px_rgba(0,0,0,0.65)]">
+                        <p class="mt-0.5 font-serif text-[1.24rem] sm:text-[1.35rem] font-semibold text-white leading-snug tracking-[0.01em] drop-shadow-[0_2px_12px_rgba(0,0,0,0.65)]">
                             {{ $namaTamu }}
                         </p>
                     </div>
@@ -184,12 +193,21 @@
                 </div>
 
                 <div class="space-y-2.5">
-                    <div class="space-y-0.5">
+                    <div
+                        class="relative mx-auto max-w-[278px] min-h-[64px] flex flex-col justify-center rounded-xl border border-[#C5A059]/55 bg-white/78 backdrop-blur-xs px-5 py-2.5 shadow-[0_10px_22px_-12px_rgba(14,58,54,0.22)]">
+                        <span aria-hidden="true"
+                            class="absolute top-1.5 left-1.5 w-1 h-1 rotate-45 bg-[#C5A059]/85"></span>
+                        <span aria-hidden="true"
+                            class="absolute top-1.5 right-1.5 w-1 h-1 rotate-45 bg-[#C5A059]/85"></span>
+                        <span aria-hidden="true"
+                            class="absolute bottom-1.5 left-1.5 w-1 h-1 rotate-45 bg-[#C5A059]/85"></span>
+                        <span aria-hidden="true"
+                            class="absolute bottom-1.5 right-1.5 w-1 h-1 rotate-45 bg-[#C5A059]/85"></span>
                         <span class="sr-only">Kepada Yth. {{ $namaTamu }}</span>
-                        <p class="text-[9px] font-bold uppercase tracking-[0.24em] text-[#9E7D40]">
+                        <p class="text-[8px] font-bold uppercase tracking-[0.24em] text-[#9E7D40]">
                             {{ $undangan->teksKustom('sampul_sapaan', 'Kepada Yth. Bapak/Ibu/Saudara/i') }}
                         </p>
-                        <p class="font-serif text-[1.32rem] sm:text-[1.45rem] font-bold text-[#0E3A36] leading-snug">
+                        <p class="mt-0.5 font-serif text-[1.24rem] sm:text-[1.35rem] font-bold text-[#0E3A36] leading-snug">
                             {{ $namaTamu }}
                         </p>
                     </div>

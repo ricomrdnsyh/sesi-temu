@@ -3,6 +3,7 @@
     $jalurVideoCelestial = public_path('aset-tema/islamic-heavenly/islamic-heavenly-motion-hero.mp4');
     $asetCelestial = [
         'latar' => asset('aset-tema/islamic-heavenly/latar-utama.webp'),
+        'latarHeroPolos' => asset('aset-tema/islamic-heavenly/latar-hero-polos.webp?v=1'),
         'mihrab' => asset('aset-tema/islamic-heavenly/gerbang-mihrab.webp'),
         'lentera' => asset('aset-tema/islamic-heavenly/lentera-fanous.webp'),
         'sabit' => asset('aset-tema/islamic-heavenly/ornamen-sabit.webp'),
@@ -199,9 +200,10 @@
 
             <div data-latar-undangan aria-hidden="true"
                 class="pointer-events-none fixed inset-y-0 inset-x-0 mx-auto w-full lg:w-[460px] xl:w-[490px] z-0 overflow-hidden bg-[#091322]">
-                <img src="{{ $urlFotoLatar }}" alt=""
-                    class="w-full h-full object-cover object-center opacity-25">
-                <div class="absolute inset-0 bg-gradient-to-b from-[#091322]/80 via-[#0E1B2A]/68 to-[#060D18]/92"></div>
+                <div data-latar-zoom class="relative w-full h-full overflow-hidden">
+                    <img src="{{ empty($urlFotoLatarCustom) ? $asetCelestial['latarHeroPolos'] : $urlFotoLatar }}" alt=""
+                        decoding="async" class="w-full h-full object-cover object-center">
+                </div>
             </div>
 
             @include('komponen-undangan.intro-pembuka')
