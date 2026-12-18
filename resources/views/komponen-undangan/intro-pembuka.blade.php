@@ -260,6 +260,17 @@
             'tajam' => false,
             'nama_class' => 'midnight-font-judul font-serif text-[1.95rem] sm:text-[2.2rem] font-semibold tracking-[0.06em]',
         ],
+        'emerald-elegance' => [
+            'bg' => 'radial-gradient(circle at 50% 42%, #184A3C 0%, #0B2A22 56%, #051510 100%)',
+            'teks' => '#F6F8F5',
+            'aksen' => '#E5C98B',
+            'aksen_lembut' => 'rgba(229, 201, 139, 0.34)',
+            'pendar' => 'rgba(229, 201, 139, 0.16)',
+            'eyebrow' => 'The Emerald Conservatory',
+            'bismillah' => false,
+            'tajam' => false,
+            'nama_class' => 'emerald-font-judul font-serif text-[1.95rem] sm:text-[2.2rem] font-semibold tracking-[0.06em]',
+        ],
         'editorial-monokrom' => [
             'bg' => 'linear-gradient(180deg, #121215 0%, #09090B 100%)',
             'teks' => '#FAF9F6',

@@ -80,6 +80,16 @@ class DatabaseSeeder extends Seeder
                     'aktif' => true,
                 ],
                 [
+                    'nama_tema' => 'Emerald Elegance',
+                    'slug' => 'emerald-elegance',
+                    'kategori' => 'elegan',
+                    'tier' => 'eksklusif',
+                    'harga' => 109000,
+                    'lokasi_view' => 'tema.emerald-elegance.index',
+                    'gambar_pratinjau' => 'aset-demo/tema-emerald-elegance.webp',
+                    'aktif' => true,
+                ],
+                [
                     'nama_tema' => 'Enchanted Floral',
                     'slug' => 'enchanted-floral',
                     'kategori' => 'floral',

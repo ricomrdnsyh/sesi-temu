@@ -1512,6 +1512,113 @@ class KatalogKontenDemo
                 ],
             ],
 
+            'emerald-elegance' => [
+                'pria' => [
+                    'panggilan' => 'Aldric',
+                    'lengkap' => 'Aldric Mahendra Putra, M.B.A.',
+                    'ayah' => 'Bpk. Drs. Mahendra Wibisono',
+                    'ibu' => 'Ibu Ratna Puspitasari',
+                ],
+                'wanita' => [
+                    'panggilan' => 'Serena',
+                    'lengkap' => 'Serena Kirana Kusuma, S.Ked.',
+                    'ayah' => 'Bpk. Ir. Aditya Kusuma',
+                    'ibu' => 'Ibu Larasati Permata',
+                ],
+                'foto_pria' => 'aset-demo/galeri/emerald-elegance/pria.webp',
+                'foto_wanita' => 'aset-demo/galeri/emerald-elegance/wanita.webp',
+                'foto_sampul' => 'aset-demo/sampul-emerald.webp',
+                'foto_pembuka' => 'aset-demo/galeri/emerald-elegance/galeri-02.webp',
+                'foto_penutup' => 'aset-demo/galeri/emerald-elegance/galeri-10.webp',
+                'musik_latar' => 'musik/beautiful-in-white.mp3',
+                'hari_lagi' => 69,
+                'sosial_media' => [
+                    'instagram_pria' => 'aldric.mahendra',
+                    'instagram_wanita' => 'serena.kusuma',
+                ],
+                'dress_code' => [
+                    'catatan' => 'Busana Formal Malam — Nuansa Hijau Zamrud Emerald, Emas Sampanye, Putih Gading, atau Hijau Sage Lembut.',
+                    'warna' => ['#0B2A22', '#1B5242', '#E5C98B', '#F4F7F4'],
+                ],
+                'turut_mengundang' => [
+                    'pihak_wanita' => "Keluarga Besar Bpk. Ir. Aditya Kusuma\nKeluarga Besar Ibu Larasati Permata",
+                    'pihak_pria' => "Keluarga Besar Bpk. Drs. Mahendra Wibisono\nKeluarga Besar Ibu Ratna Puspitasari",
+                ],
+                'kutipan_ayat' => 'Cinta yang tulus tumbuh layaknya zamrud yang abadi — semakin indah ditempa waktu, meneduhkan hati, dan menjadi cahaya dalam setiap langkah bersama.',
+                'cerita_cinta' => [
+                    [
+                        'judul' => 'Pertemuan di Paviliun Kaca Menteng',
+                        'tanggal' => 'Desember 2022',
+                        'cerita' => 'Berawal dari acara jamuan amal di sebuah taman konservatori kaca di Menteng, obrolan hangat di antara anggrek putih menjadi awal segalanya.',
+                        'foto' => 'aset-demo/galeri/emerald-elegance/galeri-01.webp',
+                    ],
+                    [
+                        'judul' => 'Janji di Bawah Kubah Zamrud',
+                        'tanggal' => 'Oktober 2025',
+                        'cerita' => 'Diiringi cahaya lilin dan doa restu kedua keluarga besar, cincin zamrud disematkan sebagai ikrar kesungguhan hati kami.',
+                        'foto' => 'aset-demo/galeri/emerald-elegance/galeri-04.webp',
+                    ],
+                    [
+                        'judul' => 'Perjamuan Malam Emerald Gala',
+                        'tanggal' => '2027',
+                        'cerita' => 'Dengan penuh syukur dan sukacita, kami mengundang Bapak/Ibu/Saudara/i merayakan hari bahagia bersatunya dua keluarga kami.',
+                        'foto' => 'aset-demo/galeri/emerald-elegance/galeri-03.webp',
+                    ],
+                ],
+                'live_streaming' => [
+                    'aktif' => true,
+                    'platform' => 'YouTube Live',
+                    'link' => 'https://youtube.com',
+                ],
+                'alamat_kado_fisik' => 'Capital Place Residence Tower A Unit 22C, Gatot Subroto, Jakarta Selatan 12710',
+                'acara' => [
+                    [
+                        'nama_acara' => 'Pemberkatan & Ikrar Suci',
+                        'waktu_mulai' => '15:00:00',
+                        'waktu_selesai' => '16:30:00',
+                        'zona_waktu' => 'WIB',
+                        'nama_tempat' => 'Glass Conservatory Pavilion, Four Seasons',
+                        'alamat_lengkap' => 'Jl. Jend. Gatot Subroto Kav. 18, Kuningan Barat, Jakarta Selatan',
+                        'link_maps' => 'https://maps.google.com/?q=Four+Seasons+Hotel+Jakarta',
+                    ],
+                    [
+                        'nama_acara' => 'Resepsi & Emerald Gala Dinner',
+                        'waktu_mulai' => '18:30:00',
+                        'waktu_selesai' => '22:00:00',
+                        'zona_waktu' => 'WIB',
+                        'nama_tempat' => 'Emerald Grand Ballroom, Four Seasons',
+                        'alamat_lengkap' => 'Jl. Jend. Gatot Subroto Kav. 18, Kuningan Barat, Jakarta Selatan',
+                        'link_maps' => 'https://maps.google.com/?q=Four+Seasons+Hotel+Jakarta',
+                    ],
+                ],
+                'galeri' => [
+                    ['lokasi_foto' => 'aset-demo/galeri/emerald-elegance/galeri-01.webp', 'keterangan' => 'Dansa Pertama di Bawah Lampu Kristal Zamrud'],
+                    ['lokasi_foto' => 'aset-demo/galeri/emerald-elegance/galeri-02.webp', 'keterangan' => 'Langkah Anggun di Tangga Marmer Anggrek Putih'],
+                    ['lokasi_foto' => 'aset-demo/galeri/emerald-elegance/galeri-03.webp', 'keterangan' => 'Pelukan Hangat di Konservatori Kaca Senja'],
+                    ['lokasi_foto' => 'aset-demo/galeri/emerald-elegance/galeri-04.webp', 'keterangan' => 'Cincin Berlian Zamrud & Emas Sampanye'],
+                    ['lokasi_foto' => 'aset-demo/galeri/emerald-elegance/galeri-05.webp', 'keterangan' => 'Meja Perjamuan Beludru Hijau & Kandil Emas'],
+                    ['lokasi_foto' => 'aset-demo/galeri/emerald-elegance/galeri-06.webp', 'keterangan' => 'Potret Kebahagiaan Aldric & Serena'],
+                    ['lokasi_foto' => 'aset-demo/galeri/emerald-elegance/galeri-07.webp', 'keterangan' => 'Kemegahan Chandelier & Tirai Beludru Emerald'],
+                    ['lokasi_foto' => 'aset-demo/galeri/emerald-elegance/galeri-08.webp', 'keterangan' => 'Detail Gaun Renda Gading & Buket Anggrek Putih'],
+                    ['lokasi_foto' => 'aset-demo/galeri/emerald-elegance/galeri-09.webp', 'keterangan' => 'Harmoni Kristal, Lilin, dan Sutra Zamrud'],
+                    ['lokasi_foto' => 'aset-demo/galeri/emerald-elegance/galeri-10.webp', 'keterangan' => 'Tos Sampanye Malam Penuh Syukur'],
+                ],
+                'amplop' => [
+                    ['nama_bank' => 'BCA Prioritas', 'nomor_rekening' => '6820914450', 'atas_nama' => 'Aldric Mahendra Putra'],
+                    ['nama_bank' => 'Mandiri', 'nomor_rekening' => '1220077418932', 'atas_nama' => 'Serena Kirana Kusuma'],
+                ],
+                'ucapan' => [
+                    ['nama_tamu' => 'dr. Bagas & Laras', 'status_kehadiran' => 'hadir', 'jumlah_tamu' => 2, 'ucapan_doa' => 'Selamat menempuh hidup baru Aldric & Serena! Nuansa hijau zamrud dan emasnya berkelas sekali, sampai bertemu di Four Seasons!'],
+                    ['nama_tamu' => 'Bpk. Santoso & Ibu Dewi', 'status_kehadiran' => 'hadir', 'jumlah_tamu' => 2, 'ucapan_doa' => 'Doa terbaik untuk kebahagiaan putra-putri terkasih. Semoga rumah tangga kalian senantiasa teduh, harmonis, dan penuh berkat.'],
+                    ['nama_tamu' => 'dr. Bianca Hartanto', 'status_kehadiran' => 'hadir', 'jumlah_tamu' => 1, 'ucapan_doa' => 'Happy wedding Serena cantik & Aldric! Tidak sabar menyaksikan hari spesial kalian di Glass Conservatory Pavilion.'],
+                    ['nama_tamu' => 'Reza Gunawan, M.B.A.', 'status_kehadiran' => 'hadir', 'jumlah_tamu' => 2, 'ucapan_doa' => 'Congrats bro Aldric! Semoga selalu kompak, saling mendukung, dan langgeng sampai menua bersama Serena.'],
+                    ['nama_tamu' => 'dr. Clara Wijaya', 'status_kehadiran' => 'ragu', 'jumlah_tamu' => 1, 'ucapan_doa' => 'Selamat ya Serena & Aldric! Sedang atur jadwal shift RS, semoga bisa datang langsung saat resepsi malam.'],
+                    ['nama_tamu' => 'Keluarga Besar Permata', 'status_kehadiran' => 'hadir', 'jumlah_tamu' => 4, 'ucapan_doa' => 'Turut berbahagia menyambut lembaran baru keluarga kecil Aldric & Serena. Tuhan memberkati pernikahan kalian berdua.'],
+                    ['nama_tamu' => 'Kevin & Amanda', 'status_kehadiran' => 'tidak_hadir', 'jumlah_tamu' => 2, 'ucapan_doa' => 'Mohon maaf belum bisa hadir langsung karena masih tugas di Tokyo. Doa tulus dari jauh untuk kebahagiaan kalian!'],
+                    ['nama_tamu' => 'Prasetyo Nugroho', 'status_kehadiran' => 'hadir', 'jumlah_tamu' => 2, 'ucapan_doa' => 'Pasangan serasi dan penuh kehangatan. Selamat memasuki babak baru kehidupan bersama!'],
+                ],
+            ],
+
             'enchanted-floral' => [
                 'pria' => [
                     'panggilan' => 'Narendra',
