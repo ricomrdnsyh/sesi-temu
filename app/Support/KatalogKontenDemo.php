@@ -1405,6 +1405,113 @@ class KatalogKontenDemo
                 ],
             ],
 
+            'midnight-elegance' => [
+                'pria' => [
+                    'panggilan' => 'Raffael',
+                    'lengkap' => 'Raffael Hendrawan Sutanto, M.Sc.',
+                    'ayah' => 'Bpk. Ir. Hendrawan Sutanto',
+                    'ibu' => 'Ibu Veronica Tanuwijaya',
+                ],
+                'wanita' => [
+                    'panggilan' => 'Celine',
+                    'lengkap' => 'Celine Aurelia Hartono, S.Ars.',
+                    'ayah' => 'Bpk. Gunawan Hartono',
+                    'ibu' => 'Ibu Clarissa Wibowo',
+                ],
+                'foto_pria' => 'aset-demo/galeri/midnight-elegance/pria.webp',
+                'foto_wanita' => 'aset-demo/galeri/midnight-elegance/wanita.webp',
+                'foto_sampul' => 'aset-demo/sampul-midnight.webp',
+                'foto_pembuka' => 'aset-demo/galeri/midnight-elegance/galeri-02.webp',
+                'foto_penutup' => 'aset-demo/galeri/midnight-elegance/galeri-10.webp',
+                'musik_latar' => 'musik/cant-help-falling-in-love.mp3',
+                'hari_lagi' => 62,
+                'sosial_media' => [
+                    'instagram_pria' => 'raffael.sutanto',
+                    'instagram_wanita' => 'celine.hartono',
+                ],
+                'dress_code' => [
+                    'catatan' => 'Busana Formal Malam — Nuansa Biru Malam Midnight Navy, Perak Platinum, Sampanye Lembut, atau Putih Mutiara.',
+                    'warna' => ['#0B162C', '#1D3563', '#DCE6F5', '#E2D3B3'],
+                ],
+                'turut_mengundang' => [
+                    'pihak_wanita' => "Keluarga Besar Bpk. Gunawan Hartono\nKeluarga Besar Ibu Clarissa Wibowo",
+                    'pihak_pria' => "Keluarga Besar Bpk. Ir. Hendrawan Sutanto\nKeluarga Besar Ibu Veronica Tanuwijaya",
+                ],
+                'kutipan_ayat' => 'Di bawah langit malam yang tenang, dua hati disatukan dalam janji suci untuk saling menjaga, menguatkan, dan bertumbuh dalam kasih sepanjang masa.',
+                'cerita_cinta' => [
+                    [
+                        'judul' => 'Pertemuan di Galeri Arsitektur Malam',
+                        'tanggal' => 'November 2022',
+                        'cerita' => 'Dipertemukan dalam pameran seni dan arsitektur malam di SCBD Jakarta, obrolan panjang tentang cahaya kota berubah menjadi kisah yang hangat.',
+                        'foto' => 'aset-demo/galeri/midnight-elegance/galeri-01.webp',
+                    ],
+                    [
+                        'judul' => 'Lamaran di Teras Bintang',
+                        'tanggal' => 'September 2025',
+                        'cerita' => 'Di bawah taburan cahaya lampu kota dan langit berbintang, sebuah cincin platinum disematkan sebagai simbol janji setia selamanya.',
+                        'foto' => 'aset-demo/galeri/midnight-elegance/galeri-04.webp',
+                    ],
+                    [
+                        'judul' => 'Malam Perjamuan Starlight Gala',
+                        'tanggal' => '2027',
+                        'cerita' => 'Dengan penuh rasa syukur, kami mengundang keluarga dan sahabat terkasih menjadi saksi awal perjalanan baru kami berdua.',
+                        'foto' => 'aset-demo/galeri/midnight-elegance/galeri-07.webp',
+                    ],
+                ],
+                'live_streaming' => [
+                    'aktif' => true,
+                    'platform' => 'YouTube Live',
+                    'link' => 'https://youtube.com',
+                ],
+                'alamat_kado_fisik' => 'District 8 Residence Eternity Tower Unit 28A, Senopati, Jakarta Selatan 12190',
+                'acara' => [
+                    [
+                        'nama_acara' => 'Pemberkatan & Ikrar Suci',
+                        'waktu_mulai' => '15:30:00',
+                        'waktu_selesai' => '17:00:00',
+                        'zona_waktu' => 'WIB',
+                        'nama_tempat' => 'The Langham Sky Chapel',
+                        'alamat_lengkap' => 'District 8, SCBD Lot 28, Jl. Jend. Sudirman Kav. 52-53, Jakarta Selatan',
+                        'link_maps' => 'https://maps.google.com/?q=The+Langham+Jakarta',
+                    ],
+                    [
+                        'nama_acara' => 'Resepsi & Starlight Gala',
+                        'waktu_mulai' => '19:00:00',
+                        'waktu_selesai' => '22:00:00',
+                        'zona_waktu' => 'WIB',
+                        'nama_tempat' => 'The Langham Grand Ballroom',
+                        'alamat_lengkap' => 'District 8, SCBD Lot 28, Jl. Jend. Sudirman Kav. 52-53, Jakarta Selatan',
+                        'link_maps' => 'https://maps.google.com/?q=The+Langham+Jakarta',
+                    ],
+                ],
+                'galeri' => [
+                    ['lokasi_foto' => 'aset-demo/galeri/midnight-elegance/galeri-01.webp', 'keterangan' => 'Dansa Pertama di Bawah Kristal Midnight Ballroom'],
+                    ['lokasi_foto' => 'aset-demo/galeri/midnight-elegance/galeri-02.webp', 'keterangan' => 'Langkah Anggun di Tangga Marmer Malam'],
+                    ['lokasi_foto' => 'aset-demo/galeri/midnight-elegance/galeri-03.webp', 'keterangan' => 'Potret Romantis di Bawah Cahaya Chandelier'],
+                    ['lokasi_foto' => 'aset-demo/galeri/midnight-elegance/galeri-04.webp', 'keterangan' => 'Cincin Berlian Platinum dalam Kotak Beludru Navy'],
+                    ['lokasi_foto' => 'aset-demo/galeri/midnight-elegance/galeri-05.webp', 'keterangan' => 'Meja Perjamuan Kristal Perak & Bunga Putih'],
+                    ['lokasi_foto' => 'aset-demo/galeri/midnight-elegance/galeri-06.webp', 'keterangan' => 'Pelukan Hangat di Teras Langit Kota Malam'],
+                    ['lokasi_foto' => 'aset-demo/galeri/midnight-elegance/galeri-07.webp', 'keterangan' => 'Panggung Pelaminan Starlight & Tirai Biru Malam'],
+                    ['lokasi_foto' => 'aset-demo/galeri/midnight-elegance/galeri-08.webp', 'keterangan' => 'Detail Kilau Gaun Perak & Tuksedo Midnight'],
+                    ['lokasi_foto' => 'aset-demo/galeri/midnight-elegance/galeri-09.webp', 'keterangan' => 'Harmoni Cahaya Lilin & Kemewahan Ballroom'],
+                    ['lokasi_foto' => 'aset-demo/galeri/midnight-elegance/galeri-10.webp', 'keterangan' => 'Tos Sampanye di Malam Penuh Bintang'],
+                ],
+                'amplop' => [
+                    ['nama_bank' => 'BCA Prioritas', 'nomor_rekening' => '8290417725', 'atas_nama' => 'Raffael Hendrawan Sutanto'],
+                    ['nama_bank' => 'Mandiri', 'nomor_rekening' => '1020099481204', 'atas_nama' => 'Celine Aurelia Hartono'],
+                ],
+                'ucapan' => [
+                    ['nama_tamu' => 'Andrew & Stephanie', 'status_kehadiran' => 'hadir', 'jumlah_tamu' => 2, 'ucapan_doa' => 'Selamat menempuh hidup baru Raffael & Celine! Nuansa biru malam dan peraknya berkelas sekali, sampai bertemu di The Langham!'],
+                    ['nama_tamu' => 'Bpk. Surya & Ibu Ratna', 'status_kehadiran' => 'hadir', 'jumlah_tamu' => 2, 'ucapan_doa' => 'Doa tulus untuk kebahagiaan putra-putri terkasih. Semoga rumah tangga kalian selalu dilimpahi damai, kasih, dan keberkahan.'],
+                    ['nama_tamu' => 'Jessica Wijaya, S.Ars.', 'status_kehadiran' => 'hadir', 'jumlah_tamu' => 1, 'ucapan_doa' => 'Happy wedding Celine & Raffael! Estetika starlight gala-nya sempurna banget, tidak sabar ikut merayakan malam bahagia kalian.'],
+                    ['nama_tamu' => 'Jonathan Lim', 'status_kehadiran' => 'hadir', 'jumlah_tamu' => 2, 'ucapan_doa' => 'Congrats bro Raffael! Semoga langgeng, kompak selalu, dan diberkati setiap langkah bersama Celine.'],
+                    ['nama_tamu' => 'dr. Melissa Chandra', 'status_kehadiran' => 'ragu', 'jumlah_tamu' => 1, 'ucapan_doa' => 'Selamat ya Celine & Raffael! Masih menyesuaikan jadwal praktik malam, mudah-mudahan bisa hadir langsung di ballroom.'],
+                    ['nama_tamu' => 'Keluarga Besar Wibowo', 'status_kehadiran' => 'hadir', 'jumlah_tamu' => 4, 'ucapan_doa' => 'Turut bersukacita menyambut hari istimewa Raffael & Celine. Semoga cinta kalian senantiasa bersinar terang seperti bintang malam.'],
+                    ['nama_tamu' => 'Daniel & Grace', 'status_kehadiran' => 'tidak_hadir', 'jumlah_tamu' => 2, 'ucapan_doa' => 'Mohon maaf belum bisa pulang ke Jakarta dari Melbourne. Doa dan peluk hangat dari jauh untuk pengantin baru!'],
+                    ['nama_tamu' => 'Hendrik Pratama, M.Sc.', 'status_kehadiran' => 'hadir', 'jumlah_tamu' => 2, 'ucapan_doa' => 'Pasangan serasi dengan selera yang luar biasa. Selamat memulai babak baru yang penuh kebahagiaan!'],
+                ],
+            ],
+
             'enchanted-floral' => [
                 'pria' => [
                     'panggilan' => 'Narendra',

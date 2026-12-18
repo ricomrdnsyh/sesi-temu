@@ -249,6 +249,17 @@
             'tajam' => false,
             'nama_class' => 'burgundy-font-judul font-serif text-[2rem] sm:text-[2.25rem] font-semibold tracking-[0.06em]',
         ],
+        'midnight-elegance' => [
+            'bg' => 'radial-gradient(circle at 50% 42%, #1B3158 0%, #0D1B36 56%, #050B18 100%)',
+            'teks' => '#F2F6FC',
+            'aksen' => '#DCE6F5',
+            'aksen_lembut' => 'rgba(197, 212, 234, 0.34)',
+            'pendar' => 'rgba(220, 230, 245, 0.16)',
+            'eyebrow' => 'The Starlight Gala',
+            'bismillah' => false,
+            'tajam' => false,
+            'nama_class' => 'midnight-font-judul font-serif text-[1.95rem] sm:text-[2.2rem] font-semibold tracking-[0.06em]',
+        ],
         'editorial-monokrom' => [
             'bg' => 'linear-gradient(180deg, #121215 0%, #09090B 100%)',
             'teks' => '#FAF9F6',

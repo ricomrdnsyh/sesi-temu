@@ -34,6 +34,7 @@
     $adalahLuxuryNoir = $tema->slug === 'luxury-noir';
     $adalahRoyalIvory = $tema->slug === 'royal-ivory';
     $adalahBurgundyElegance = $tema->slug === 'burgundy-elegance';
+    $adalahMidnightElegance = $tema->slug === 'midnight-elegance';
 
     $relatifLatarTema = "aset-tema/{$tema->slug}/latar-utama.webp";
     $gambarLatarTemaUrl = is_file(public_path($relatifLatarTema))
@@ -241,6 +242,13 @@
         ]
         : [];
 
+    $asetPosterMidnight = $adalahMidnightElegance
+        ? [
+            'latar' => asset('aset-tema/midnight-elegance/latar-utama.webp'),
+            'crest' => asset('aset-tema/midnight-elegance/ornamen-crest.webp'),
+        ]
+        : [];
+
     $adalahEditorial = !empty($poster['editorial']);
     $adalahIslami = !empty($poster['islami']);
     $judulAtas = mb_strtoupper($tema->nama_tema);
@@ -293,6 +301,7 @@
             !$adalahEditorialMonokrom &&
             !$adalahLuxuryNoir &&
             !$adalahBurgundyElegance &&
+            !$adalahMidnightElegance &&
             empty($poster['gelap']));
     $homeHeroGelap = $adalahClassicFloral || $adalahEnchantedFloral || $adalahRoseFloral || $adalahAzureFloral || $adalahSapphireFloral || $adalahVintageFloral || $adalahGoldenFloral;
 
@@ -301,6 +310,7 @@
         (!$adalahLuxuryNoir &&
             !$adalahRoyalIvory &&
             !$adalahBurgundyElegance &&
+            !$adalahMidnightElegance &&
             !$adalahIslamiSyari &&
             !$adalahIslamicHeavenly &&
             !$adalahClassicFloral &&
@@ -325,6 +335,7 @@
         !$adalahLuxuryNoir &&
         !$adalahRoyalIvory &&
         !$adalahBurgundyElegance &&
+        !$adalahMidnightElegance &&
         !$adalahEditorialMonokrom &&
         !$adalahIslamiSyari &&
         !$adalahIslamicHeavenly &&
@@ -545,6 +556,53 @@
                     <div class="relative z-20 flex justify-center">
                         <span class="font-serif-poster font-bold uppercase flex items-center justify-center shadow-md"
                             style="width: 4.5cqw; height: 4.5cqw; border-radius: 9999px; background: radial-gradient(circle at 32% 30%, #6A1D30 0%, #4A1220 68%, #260910 100%); border: 0.16cqw solid #E6C88C; font-size: 1.04cqw; letter-spacing: 0.08em; color: #F5E6C4;">
+                            {{ mb_substr($priaPanggilan, 0, 1) }}&amp;{{ mb_substr($wanitaPanggilan, 0, 1) }}
+                        </span>
+                    </div>
+                </div>
+            @elseif ($adalahMidnightElegance)
+                <div class="relative w-full h-full overflow-hidden flex flex-col justify-between text-center"
+                    style="background: #060D1C; color: #F2F6FC; padding: 5.2cqw 2.4cqw 3.4cqw;">
+                    <img src="{{ $asetPosterMidnight['latar'] }}" alt="{{ $tema->nama_tema }}" loading="lazy"
+                        class="absolute inset-0 w-full h-full object-cover object-center">
+                    <div aria-hidden="true" class="pointer-events-none absolute inset-0"
+                        style="background: linear-gradient(180deg, rgba(6,13,28,0.88) 0%, rgba(16,32,64,0.52) 45%, rgba(6,13,28,0.94) 100%);">
+                    </div>
+
+                    <div aria-hidden="true" class="pointer-events-none absolute z-10"
+                        style="inset: 3.4cqw 1.4cqw 2.1cqw 1.4cqw; border-radius: 2.1cqw; border: 0.15cqw solid rgba(220,230,245,0.58);">
+                    </div>
+
+                    <div class="relative z-20 my-auto" style="padding: 1.4cqw 1cqw 0;">
+                        <img src="{{ $asetPosterMidnight['crest'] }}" alt="" aria-hidden="true" loading="lazy"
+                            class="mx-auto object-contain" style="width: 6.4cqw;">
+                        <p class="uppercase font-bold leading-none"
+                            style="margin-top: 0.7cqw; font-size: 0.84cqw; letter-spacing: 0.28em; color: #DCE6F5;">
+                            The Starlight Gala
+                        </p>
+                        <p class="font-serif-poster font-bold leading-[1.06] text-white drop-shadow"
+                            style="margin-top: 1cqw; font-size: 3.8cqw;">
+                            {{ $priaPanggilan }}
+                        </p>
+                        <div class="flex items-center justify-center gap-[0.8cqw]" style="margin: 0.25cqw 0;">
+                            <span style="height: 0.14cqw; width: 2.6cqw; background: rgba(220,230,245,0.82);"></span>
+                            <span class="font-script leading-none"
+                                style="font-size: 2.9cqw; color: #E2D3B3;">&amp;</span>
+                            <span style="height: 0.14cqw; width: 2.6cqw; background: rgba(220,230,245,0.82);"></span>
+                        </div>
+                        <p class="font-serif-poster font-bold leading-[1.06] text-white drop-shadow"
+                            style="font-size: 3.8cqw;">
+                            {{ $wanitaPanggilan }}
+                        </p>
+                        <p class="uppercase font-semibold leading-none"
+                            style="margin-top: 1.25cqw; font-size: 1.02cqw; letter-spacing: 0.22em; color: #E2D3B3;">
+                            {{ $poster['tanggal_pendek'] }}
+                        </p>
+                    </div>
+
+                    <div class="relative z-20 flex justify-center">
+                        <span class="font-serif-poster font-bold uppercase flex items-center justify-center shadow-md"
+                            style="width: 4.5cqw; height: 4.5cqw; border-radius: 9999px; background: radial-gradient(circle at 32% 30%, #243E70 0%, #132445 68%, #060D1C 100%); border: 0.16cqw solid #DCE6F5; font-size: 1.04cqw; letter-spacing: 0.08em; color: #F2F6FC;">
                             {{ mb_substr($priaPanggilan, 0, 1) }}&amp;{{ mb_substr($wanitaPanggilan, 0, 1) }}
                         </span>
                     </div>
@@ -1319,7 +1377,8 @@
                     $adalahIslamicHeavenly ||
                     $adalahLuxuryNoir ||
                     $adalahRoyalIvory ||
-                    $adalahBurgundyElegance)
+                    $adalahBurgundyElegance ||
+                    $adalahMidnightElegance)
                 @php
                     $folderSampulMockup = match (true) {
                         $adalahClassicFloral => 'classic-floral',
@@ -1343,6 +1402,7 @@
                         $adalahLuxuryNoir => 'luxury-noir',
                         $adalahRoyalIvory => 'royal-ivory',
                         $adalahBurgundyElegance => 'burgundy-elegance',
+                        $adalahMidnightElegance => 'midnight-elegance',
                         default => 'sunda-heritage',
                     };
                     $versiSampulMockup = $adalahSapphireFloral ? '2' : '1';
