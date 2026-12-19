@@ -1619,6 +1619,113 @@ class KatalogKontenDemo
                 ],
             ],
 
+            'pearl-elegance' => [
+                'pria' => [
+                    'panggilan' => 'Julian',
+                    'lengkap' => 'Julian Prakasa Wijaya, M.Arch.',
+                    'ayah' => 'Bpk. Ir. Prakasa Wijaya',
+                    'ibu' => 'Ibu Helena Susanto',
+                ],
+                'wanita' => [
+                    'panggilan' => 'Clarabelle',
+                    'lengkap' => 'Clarabelle Nadira Santoso, S.E.',
+                    'ayah' => 'Bpk. Haryanto Santoso',
+                    'ibu' => 'Ibu Evelyn Halim',
+                ],
+                'foto_pria' => 'aset-demo/galeri/pearl-elegance/pria.webp',
+                'foto_wanita' => 'aset-demo/galeri/pearl-elegance/wanita.webp',
+                'foto_sampul' => 'aset-demo/sampul-pearl.webp',
+                'foto_pembuka' => 'aset-demo/galeri/pearl-elegance/galeri-02.webp',
+                'foto_penutup' => 'aset-demo/galeri/pearl-elegance/galeri-10.webp',
+                'musik_latar' => 'musik/until-i-found-you.mp3',
+                'hari_lagi' => 76,
+                'sosial_media' => [
+                    'instagram_pria' => 'julian.wijaya',
+                    'instagram_wanita' => 'clarabelle.santoso',
+                ],
+                'dress_code' => [
+                    'catatan' => 'Busana Formal Modern — Nuansa Putih Mutiara, Perak Platinum, Abu Slate, atau Hitam Klasik.',
+                    'warna' => ['#FFFFFF', '#DCE3ED', '#8D99AB', '#1E2530'],
+                ],
+                'turut_mengundang' => [
+                    'pihak_wanita' => "Keluarga Besar Bpk. Haryanto Santoso\nKeluarga Besar Ibu Evelyn Halim",
+                    'pihak_pria' => "Keluarga Besar Bpk. Ir. Prakasa Wijaya\nKeluarga Besar Ibu Helena Susanto",
+                ],
+                'kutipan_ayat' => 'Seperti butiran mutiara yang lahir dari ketenangan dan kesabaran, semoga cinta kami senantiasa murni, bercahaya, dan abadi sepanjang perjalanan hidup.',
+                'cerita_cinta' => [
+                    [
+                        'judul' => 'Pertemuan di Galeri Marmer Putih',
+                        'tanggal' => 'Januari 2023',
+                        'cerita' => 'Berawal dari diskusi arsitektur dan seni kontemporer di Jakarta Pusat, obrolan hangat di bawah cahaya pagi menjadi awal kisah indah kami.',
+                        'foto' => 'aset-demo/galeri/pearl-elegance/galeri-01.webp',
+                    ],
+                    [
+                        'judul' => 'Ikrar di Ruang Kaca Atrium',
+                        'tanggal' => 'November 2025',
+                        'cerita' => 'Dikelilingi keluarga terdekat dan rangkaian anggrek putih, sebentuk cincin berlian platinum menjadi tanda kesungguhan hati kami.',
+                        'foto' => 'aset-demo/galeri/pearl-elegance/galeri-04.webp',
+                    ],
+                    [
+                        'judul' => 'Hari Bahagia The Pearl Atelier',
+                        'tanggal' => '2027',
+                        'cerita' => 'Dengan penuh rasa syukur, kami mengundang seluruh kerabat terkasih merayakan langkah awal keluarga kecil kami.',
+                        'foto' => 'aset-demo/galeri/pearl-elegance/galeri-03.webp',
+                    ],
+                ],
+                'live_streaming' => [
+                    'aktif' => true,
+                    'platform' => 'YouTube Live',
+                    'link' => 'https://youtube.com',
+                ],
+                'alamat_kado_fisik' => 'The Residences at Park Hyatt Unit 31B, Kebon Sirih, Menteng, Jakarta Pusat 10340',
+                'acara' => [
+                    [
+                        'nama_acara' => 'Pemberkatan & Ikrar Suci',
+                        'waktu_mulai' => '10:00:00',
+                        'waktu_selesai' => '11:30:00',
+                        'zona_waktu' => 'WIB',
+                        'nama_tempat' => 'The Glass Atrium, Park Hyatt Jakarta',
+                        'alamat_lengkap' => 'Jl. Kebon Sirih No. 17-19, Menteng, Jakarta Pusat',
+                        'link_maps' => 'https://maps.google.com/?q=Park+Hyatt+Jakarta',
+                    ],
+                    [
+                        'nama_acara' => 'Resepsi & Pearl Luncheon Gala',
+                        'waktu_mulai' => '12:30:00',
+                        'waktu_selesai' => '16:00:00',
+                        'zona_waktu' => 'WIB',
+                        'nama_tempat' => 'The Pearl Ballroom, Park Hyatt Jakarta',
+                        'alamat_lengkap' => 'Jl. Kebon Sirih No. 17-19, Menteng, Jakarta Pusat',
+                        'link_maps' => 'https://maps.google.com/?q=Park+Hyatt+Jakarta',
+                    ],
+                ],
+                'galeri' => [
+                    ['lokasi_foto' => 'aset-demo/galeri/pearl-elegance/galeri-01.webp', 'keterangan' => 'Dansa Pertama di Ballroom Marmer Putih'],
+                    ['lokasi_foto' => 'aset-demo/galeri/pearl-elegance/galeri-02.webp', 'keterangan' => 'Langkah Anggun di Tangga Marmer Carrara'],
+                    ['lokasi_foto' => 'aset-demo/galeri/pearl-elegance/galeri-03.webp', 'keterangan' => 'Potret Kebahagiaan Julian & Clarabelle'],
+                    ['lokasi_foto' => 'aset-demo/galeri/pearl-elegance/galeri-04.webp', 'keterangan' => 'Cincin Berlian Platinum & Mutiara Alami'],
+                    ['lokasi_foto' => 'aset-demo/galeri/pearl-elegance/galeri-05.webp', 'keterangan' => 'Meja Perjamuan Sutra Mutiara & Kristal'],
+                    ['lokasi_foto' => 'aset-demo/galeri/pearl-elegance/galeri-06.webp', 'keterangan' => 'Pelukan Hangat di Bawah Cahaya Chandelier'],
+                    ['lokasi_foto' => 'aset-demo/galeri/pearl-elegance/galeri-07.webp', 'keterangan' => 'Kemegahan Atrium Marmer & Anggrek Putih'],
+                    ['lokasi_foto' => 'aset-demo/galeri/pearl-elegance/galeri-08.webp', 'keterangan' => 'Detail Gaun Mutiara & Buket Anggrek Putih'],
+                    ['lokasi_foto' => 'aset-demo/galeri/pearl-elegance/galeri-09.webp', 'keterangan' => 'Harmoni Porselen Perak & Rangkaian Mawar'],
+                    ['lokasi_foto' => 'aset-demo/galeri/pearl-elegance/galeri-10.webp', 'keterangan' => 'Tos Sampanye Hari Bahagia Kami'],
+                ],
+                'amplop' => [
+                    ['nama_bank' => 'BCA Prioritas', 'nomor_rekening' => '5410829173', 'atas_nama' => 'Julian Prakasa Wijaya'],
+                    ['nama_bank' => 'Mandiri', 'nomor_rekening' => '1030088274615', 'atas_nama' => 'Clarabelle Nadira Santoso'],
+                ],
+                'ucapan' => [
+                    ['nama_tamu' => 'Nathan & Olivia', 'status_kehadiran' => 'hadir', 'jumlah_tamu' => 2, 'ucapan_doa' => 'Selamat menempuh hidup baru Julian & Clarabelle! Bersih dan elegan sekali nuansa pearl marble-nya, sampai bertemu di Park Hyatt!'],
+                    ['nama_tamu' => 'Bpk. Hendra & Ibu Lydia', 'status_kehadiran' => 'hadir', 'jumlah_tamu' => 2, 'ucapan_doa' => 'Doa terbaik untuk putra-putri tercinta. Semoga rumah tangga kalian senantiasa dipenuhi kasih, damai, dan berkat berlimpah.'],
+                    ['nama_tamu' => 'Stephanie Tan, M.Arch.', 'status_kehadiran' => 'hadir', 'jumlah_tamu' => 1, 'ucapan_doa' => 'Happy wedding Julian & Clara! Selera desainnya memang tidak pernah gagal, tak sabar hadir di The Glass Atrium.'],
+                    ['nama_tamu' => 'Christian Gunawan', 'status_kehadiran' => 'hadir', 'jumlah_tamu' => 2, 'ucapan_doa' => 'Congrats bro Julian! Semoga langgeng, selalu saling menguatkan, dan berbahagia selamanya bersama Clarabelle.'],
+                    ['nama_tamu' => 'Audrey Kusuma', 'status_kehadiran' => 'ragu', 'jumlah_tamu' => 1, 'ucapan_doa' => 'Selamat ya Clara sayang! Sedang atur jadwal perjalanan dinas dari Surabaya, mudah-mudahan sempat hadir langsung.'],
+                    ['nama_tamu' => 'Keluarga Besar Susanto', 'status_kehadiran' => 'hadir', 'jumlah_tamu' => 4, 'ucapan_doa' => 'Turut bersukacita menyambut hari istimewa Julian & Clarabelle. Tuhan selalu memberkati pernikahan kalian.'],
+                    ['nama_tamu' => 'Vincent & Rachel', 'status_kehadiran' => 'tidak_hadir', 'jumlah_tamu' => 2, 'ucapan_doa' => 'Mohon maaf belum bisa terbang ke Jakarta dari Sydney. Doa tulus dan peluk hangat selalu menyertai kalian berdua!'],
+                    ['nama_tamu' => 'Rendy Setiawan, S.E.', 'status_kehadiran' => 'hadir', 'jumlah_tamu' => 2, 'ucapan_doa' => 'Pasangan serasi dan penuh kehangatan. Selamat membuka lembaran baru yang penuh kebahagiaan!'],
+                ],
+            ],
+
             'enchanted-floral' => [
                 'pria' => [
                     'panggilan' => 'Narendra',

@@ -90,6 +90,16 @@ class DatabaseSeeder extends Seeder
                     'aktif' => true,
                 ],
                 [
+                    'nama_tema' => 'Pearl Elegance',
+                    'slug' => 'pearl-elegance',
+                    'kategori' => 'elegan',
+                    'tier' => 'eksklusif',
+                    'harga' => 109000,
+                    'lokasi_view' => 'tema.pearl-elegance.index',
+                    'gambar_pratinjau' => 'aset-demo/tema-pearl-elegance.webp',
+                    'aktif' => true,
+                ],
+                [
                     'nama_tema' => 'Enchanted Floral',
                     'slug' => 'enchanted-floral',
                     'kategori' => 'floral',

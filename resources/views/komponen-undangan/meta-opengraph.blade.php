@@ -377,6 +377,28 @@
             'option_selected_bg' => '#E5C98B',
             'option_selected_text' => '#071D17',
         ],
+        'pearl-elegance' => [
+            'bg' => '#F7F8FA',
+            'bg_open' => '#FFFFFF',
+            'text' => '#1E2530',
+            'border' => 'rgba(141, 153, 171, 0.52)',
+            'border_hover' => 'rgba(85, 97, 115, 0.84)',
+            'focus_border' => '#2D3646',
+            'focus_ring' => 'rgba(45, 54, 70, 0.16)',
+            'arrow' => 'rgba(30, 37, 48, 0.65)',
+            'arrow_open' => '#1E2530',
+            'radius' => '0.75rem',
+            'option_radius' => '0.5rem',
+            'dropdown_bg' => 'linear-gradient(180deg, #2B3444 0%, #161B24 100%)',
+            'dropdown_border' => 'rgba(199, 208, 220, 0.48)',
+            'dropdown_shadow' => '0 16px 36px -10px rgba(22, 27, 36, 0.56)',
+            'search_bg' => '#1E2530',
+            'option_text' => '#F7F9FC',
+            'option_hover_bg' => 'rgba(220, 227, 237, 0.16)',
+            'option_hover_text' => '#FFFFFF',
+            'option_selected_bg' => '#DCE3ED',
+            'option_selected_text' => '#161B24',
+        ],
         'classic-floral' => [
             'bg' => '#FAF8F4',
             'bg_open' => '#FFFFFF',
@@ -2448,6 +2470,60 @@
         color: #071D17;
         transform: scale(1.12);
         box-shadow: 0 0 0 7px rgba(229, 201, 139, 0.24), 0 0 26px rgba(244, 228, 188, 0.58);
+    }
+
+    .pilar-pearl-segel {
+        transition:
+            transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+            background 0.45s ease,
+            border-color 0.45s ease,
+            color 0.45s ease,
+            box-shadow 0.55s ease;
+    }
+
+    .pilar-pearl-segel.is-menyala {
+        background: linear-gradient(145deg, #333E50 0%, #1E2530 58%, #12171F 100%);
+        color: #FFFFFF;
+        border-color: #FFFFFF;
+        transform: scale(1.14);
+        box-shadow: 0 0 0 6px rgba(141, 153, 171, 0.28), 0 12px 24px -6px rgba(30, 37, 48, 0.45);
+    }
+
+    .pilar-pearl-kartu {
+        transition:
+            transform 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+            border-color 0.5s ease,
+            box-shadow 0.55s ease;
+    }
+
+    .pilar-pearl-kartu.is-aktif-pilar {
+        border-color: rgba(85, 97, 115, 0.55);
+        box-shadow: 0 24px 48px -18px rgba(30, 37, 48, 0.24), 0 0 22px -6px rgba(141, 153, 171, 0.32);
+        transform: translate3d(0, -3px, 0);
+    }
+
+    .pilar-pearl-kartu .pilar-potret-img {
+        transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+        transform: scale(1.07);
+    }
+
+    .pilar-pearl-kartu.is-menyala .pilar-potret-img {
+        transform: scale(1);
+    }
+
+    .pilar-pearl-akhir {
+        transition:
+            transform 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+            background 0.45s ease,
+            color 0.45s ease,
+            box-shadow 0.55s ease;
+    }
+
+    .pilar-pearl-akhir.is-menyala {
+        background: linear-gradient(145deg, #333E50 0%, #1E2530 58%, #12171F 100%);
+        color: #FFFFFF;
+        transform: scale(1.12);
+        box-shadow: 0 0 0 7px rgba(141, 153, 171, 0.28), 0 12px 24px -6px rgba(30, 37, 48, 0.45);
     }
 
     @keyframes alurNadiEmas {

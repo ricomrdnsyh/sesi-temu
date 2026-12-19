@@ -403,6 +403,12 @@ class Tema extends Model
                 'dukungan_tf' => true,
                 'warna_aksen' => '#0F352A',
             ],
+            'pearl-elegance' => [
+                'font_label' => 'Marcellus + Parisienne',
+                'deskripsi' => 'Kemewahan modern bernuansa marmer putih mutiara, perak platinum, butiran mutiara berkilau, dan aksen slate editorial.',
+                'dukungan_tf' => true,
+                'warna_aksen' => '#2D3646',
+            ],
             'enchanted-floral' => [
                 'font_label' => 'Cormorant Garamond + Great Vibes Motion',
                 'deskripsi' => 'Taman konservatori berkabut celadon dengan paviliun kaca, angsa di danau, merak biru, dan bunga hibiscus merah muda.',
@@ -696,6 +702,7 @@ class Tema extends Model
             'burgundy-elegance' => 'musik/a-thousand-years.mp3',
             'midnight-elegance' => 'musik/cant-help-falling-in-love.mp3',
             'emerald-elegance' => 'musik/beautiful-in-white.mp3',
+            'pearl-elegance' => 'musik/until-i-found-you.mp3',
             'jawa-kedaton' => 'musik/gamelan-lembut.mp3',
             'jawa-emerald' => 'musik/widodari-wedding-instrumental.mp3',
             'jawa-maroon' => 'musik/cundamani-keroncong.mp3',
@@ -736,6 +743,7 @@ class Tema extends Model
             'burgundy-elegance' => '#260910',
             'midnight-elegance' => '#0A1428',
             'emerald-elegance' => '#0B2A22',
+            'pearl-elegance' => '#F7F9FC',
             'classic-floral' => '#2C3D31',
             'enchanted-floral' => '#1D3B37',
             'rose-floral' => '#431D2C',
@@ -753,7 +761,7 @@ class Tema extends Model
      */
     public static function statusBarBrowserGelap(?string $slug): bool
     {
-        return ! in_array($slug, ['royal-ivory'], true);
+        return ! in_array($slug, ['royal-ivory', 'pearl-elegance'], true);
     }
 
     /**
@@ -936,6 +944,28 @@ class Tema extends Model
                 'tanggal_pendek' => '27 · 02 · 27',
                 'tagline' => 'The Emerald Conservatory',
                 'gelap' => true,
+                'editorial' => false,
+                'islami' => false,
+            ],
+            'pearl-elegance' => [
+                'latar_css' => 'radial-gradient(circle at 50% 42%, #525E70 0%, #2D3646 54%, #161B24 100%)',
+                'lantai_hex' => '#EEF2F7',
+                'layar_kiri_bg' => 'linear-gradient(180deg, #FFFFFF 0%, #EEF2F7 100%)',
+                'layar_kiri_teks' => '#1E2530',
+                'kotak_countdown_bg' => '#FFFFFF',
+                'kotak_countdown_teks' => '#1E2530',
+                'tombol_kiri_bg' => '#1E2530',
+                'tombol_kiri_teks' => '#FFFFFF',
+                'kartu_arch_bg' => '#FFFFFF',
+                'kartu_arch_teks' => '#1E2530',
+                'tengah_scrim' => 'radial-gradient(ellipse at center, rgba(255,255,255,0.92) 30%, rgba(244,247,251,0.48) 75%, rgba(244,247,251,0.04) 100%)',
+                'tengah_teks' => '#1E2530',
+                'tengah_aksen' => '#556173',
+                'kanan_bg' => '#F7F9FC',
+                'kanan_teks' => '#1E2530',
+                'tanggal_pendek' => '06 · 03 · 27',
+                'tagline' => 'The Pearl Atelier',
+                'gelap' => false,
                 'editorial' => false,
                 'islami' => false,
             ],

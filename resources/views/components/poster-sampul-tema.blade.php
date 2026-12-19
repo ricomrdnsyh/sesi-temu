@@ -36,6 +36,7 @@
     $adalahBurgundyElegance = $tema->slug === 'burgundy-elegance';
     $adalahMidnightElegance = $tema->slug === 'midnight-elegance';
     $adalahEmeraldElegance = $tema->slug === 'emerald-elegance';
+    $adalahPearlElegance = $tema->slug === 'pearl-elegance';
 
     $relatifLatarTema = "aset-tema/{$tema->slug}/latar-utama.webp";
     $gambarLatarTemaUrl = is_file(public_path($relatifLatarTema))
@@ -257,6 +258,13 @@
         ]
         : [];
 
+    $asetPosterPearlElegance = $adalahPearlElegance
+        ? [
+            'latar' => asset('aset-tema/pearl-elegance/latar-utama.webp'),
+            'crest' => asset('aset-tema/pearl-elegance/ornamen-crest.webp'),
+        ]
+        : [];
+
     $adalahEditorial = !empty($poster['editorial']);
     $adalahIslami = !empty($poster['islami']);
     $judulAtas = mb_strtoupper($tema->nama_tema);
@@ -280,7 +288,7 @@
         $adalahBaliDewata,
         $adalahMelayuSerumpun
             => 'desert',
-        $adalahEditorialMonokrom, $adalahIslamiSyari => 'natural',
+        $adalahEditorialMonokrom, $adalahIslamiSyari, $adalahPearlElegance => 'natural',
         default => 'black',
     };
 
@@ -293,6 +301,7 @@
         $adalahVintageFloral ||
         $adalahGoldenFloral ||
         $adalahRoyalIvory ||
+        $adalahPearlElegance ||
         $adalahJawaMaroon ||
         $adalahJawaNila ||
         $adalahJawaTentrem ||
@@ -312,10 +321,11 @@
             !$adalahMidnightElegance &&
             !$adalahEmeraldElegance &&
             empty($poster['gelap']));
-    $homeHeroGelap = $adalahClassicFloral || $adalahEnchantedFloral || $adalahRoseFloral || $adalahAzureFloral || $adalahSapphireFloral || $adalahVintageFloral || $adalahGoldenFloral;
+    $homeHeroGelap = $adalahClassicFloral || $adalahEnchantedFloral || $adalahRoseFloral || $adalahAzureFloral || $adalahSapphireFloral || $adalahVintageFloral || $adalahGoldenFloral || $adalahPearlElegance;
 
     $statusInteriorGelap =
         $adalahEditorialMonokrom ||
+        $adalahPearlElegance ||
         (!$adalahLuxuryNoir &&
             !$adalahRoyalIvory &&
             !$adalahBurgundyElegance &&
@@ -661,6 +671,56 @@
                     <div class="relative z-20 flex justify-center">
                         <span class="font-serif-poster font-bold uppercase flex items-center justify-center shadow-md"
                             style="width: 4.5cqw; height: 4.5cqw; border-radius: 9999px; background: radial-gradient(circle at 32% 30%, #1F5B4A 0%, #103429 68%, #071D17 100%); border: 0.16cqw solid #E5C98B; font-size: 1.04cqw; letter-spacing: 0.08em; color: #F4E4BC;">
+                            {{ mb_substr($priaPanggilan, 0, 1) }}&amp;{{ mb_substr($wanitaPanggilan, 0, 1) }}
+                        </span>
+                    </div>
+                </div>
+            @elseif ($adalahPearlElegance)
+                <div class="relative w-full h-full overflow-hidden flex flex-col justify-between text-center"
+                    style="background: #F4F7FB; color: #1E2530; padding: 5.2cqw 2.4cqw 3.4cqw;">
+                    <img src="{{ $asetPosterPearlElegance['latar'] }}" alt="{{ $tema->nama_tema }}" loading="lazy"
+                        class="absolute inset-0 w-full h-full object-cover object-center">
+                    <div aria-hidden="true" class="pointer-events-none absolute inset-0"
+                        style="background: linear-gradient(180deg, rgba(255,255,255,0.88) 0%, rgba(244,247,251,0.58) 46%, rgba(238,242,247,0.92) 100%);">
+                    </div>
+
+                    <div aria-hidden="true" class="pointer-events-none absolute z-10"
+                        style="inset: 3.4cqw 1.4cqw 2.1cqw 1.4cqw; border-radius: 2.1cqw; border: 0.15cqw solid rgba(141,153,171,0.58);">
+                    </div>
+
+                    <div class="relative z-20 my-auto" style="padding: 1.4cqw 1cqw 0;">
+                        <div class="mx-auto flex items-center justify-center rounded-full shadow-md"
+                            style="width: 6.8cqw; height: 6.8cqw; background: linear-gradient(180deg, #2B3444 0%, #161B24 100%); border: 0.16cqw solid #C7D0DC;">
+                            <img src="{{ $asetPosterPearlElegance['crest'] }}" alt="" aria-hidden="true" loading="lazy"
+                                class="object-contain" style="width: 5.8cqw;">
+                        </div>
+                        <p class="uppercase font-bold leading-none"
+                            style="margin-top: 0.7cqw; font-size: 0.84cqw; letter-spacing: 0.28em; color: #556173;">
+                            The Pearl Atelier
+                        </p>
+                        <p class="font-serif-poster font-bold leading-[1.06]"
+                            style="margin-top: 1cqw; font-size: 3.6cqw; color: #161B24;">
+                            {{ $priaPanggilan }}
+                        </p>
+                        <div class="flex items-center justify-center gap-[0.8cqw]" style="margin: 0.25cqw 0;">
+                            <span style="height: 0.14cqw; width: 2.6cqw; background: rgba(141,153,171,0.85);"></span>
+                            <span class="font-script leading-none"
+                                style="font-size: 2.9cqw; color: #556173;">&amp;</span>
+                            <span style="height: 0.14cqw; width: 2.6cqw; background: rgba(141,153,171,0.85);"></span>
+                        </div>
+                        <p class="font-serif-poster font-bold leading-[1.06]"
+                            style="font-size: 3.35cqw; color: #161B24;">
+                            {{ $wanitaPanggilan }}
+                        </p>
+                        <p class="uppercase font-semibold leading-none"
+                            style="margin-top: 1.25cqw; font-size: 1.02cqw; letter-spacing: 0.22em; color: #3F4A5C;">
+                            {{ $poster['tanggal_pendek'] }}
+                        </p>
+                    </div>
+
+                    <div class="relative z-20 flex justify-center">
+                        <span class="font-serif-poster font-bold uppercase flex items-center justify-center shadow-md"
+                            style="width: 4.5cqw; height: 4.5cqw; border-radius: 9999px; background: radial-gradient(circle at 32% 30%, #FFFFFF 0%, #EEF2F7 62%, #B8C4D4 100%); border: 0.16cqw solid #8D99AB; font-size: 1.04cqw; letter-spacing: 0.08em; color: #1E2530;">
                             {{ mb_substr($priaPanggilan, 0, 1) }}&amp;{{ mb_substr($wanitaPanggilan, 0, 1) }}
                         </span>
                     </div>
@@ -1437,7 +1497,8 @@
                     $adalahRoyalIvory ||
                     $adalahBurgundyElegance ||
                     $adalahMidnightElegance ||
-                    $adalahEmeraldElegance)
+                    $adalahEmeraldElegance ||
+                    $adalahPearlElegance)
                 @php
                     $folderSampulMockup = match (true) {
                         $adalahClassicFloral => 'classic-floral',
@@ -1463,6 +1524,7 @@
                         $adalahBurgundyElegance => 'burgundy-elegance',
                         $adalahMidnightElegance => 'midnight-elegance',
                         $adalahEmeraldElegance => 'emerald-elegance',
+                        $adalahPearlElegance => 'pearl-elegance',
                         default => 'sunda-heritage',
                     };
                     $versiSampulMockup = $adalahSapphireFloral ? '2' : '1';

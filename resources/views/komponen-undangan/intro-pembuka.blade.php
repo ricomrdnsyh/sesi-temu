@@ -271,6 +271,17 @@
             'tajam' => false,
             'nama_class' => 'emerald-font-judul font-serif text-[1.95rem] sm:text-[2.2rem] font-semibold tracking-[0.06em]',
         ],
+        'pearl-elegance' => [
+            'bg' => 'radial-gradient(circle at 50% 42%, #FFFFFF 0%, #F2F5FA 58%, #E4EAF3 100%)',
+            'teks' => '#1E2530',
+            'aksen' => '#66758B',
+            'aksen_lembut' => 'rgba(130, 145, 168, 0.34)',
+            'pendar' => 'rgba(184, 196, 214, 0.24)',
+            'eyebrow' => 'The Pearl Atelier',
+            'bismillah' => false,
+            'tajam' => false,
+            'nama_class' => 'pearl-font-judul font-serif text-[1.95rem] sm:text-[2.2rem] font-semibold tracking-[0.08em]',
+        ],
         'editorial-monokrom' => [
             'bg' => 'linear-gradient(180deg, #121215 0%, #09090B 100%)',
             'teks' => '#FAF9F6',
