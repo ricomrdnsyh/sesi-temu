@@ -391,8 +391,8 @@ class Undangan extends Model
     public const FONT_BAWAAN_TEMA = [
         'classic-floral' => 'kaligrafi_vibes',
         'editorial-monokrom' => 'editorial_gilda',
-        'luxury-noir' => 'ningrat_cinzel',
-        'royal-ivory' => 'royal_playfair',
+        'noir-elegance' => 'ningrat_cinzel',
+        'ivory-elegance' => 'royal_playfair',
         'burgundy-elegance' => 'pinyon_cormorant',
         'midnight-elegance' => 'royal_playfair',
         'emerald-elegance' => 'kaligrafi_vibes',
@@ -1047,13 +1047,13 @@ class Undangan extends Model
                 'judul_penutup' => '',
                 'ucapan_penutup' => 'Merupakan kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir serta memberikan doa restu pada hari bahagia kami.',
             ],
-            'luxury-noir' => [
+            'noir-elegance' => [
                 'sampul_judul' => 'The Grand Celebration',
                 'judul_galeri' => 'Galeri Kebahagiaan',
                 'pengantar_amplop' => 'Doa restu dan kehadiran Bapak/Ibu/Saudara/i adalah kado terindah. Apabila berkenan memberikan tanda kasih, dapat melalui:',
                 'ucapan_penutup' => 'Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir serta memberikan doa restu pada malam bahagia kami.',
             ],
-            'royal-ivory' => [
+            'ivory-elegance' => [
                 'sampul_judul' => 'The Royal Wedding',
                 'judul_galeri' => 'Galeri Kebahagiaan',
                 'pengantar_amplop' => 'Doa restu dan kehadiran Bapak/Ibu/Saudara/i adalah kado terindah. Apabila berkenan memberikan tanda kasih, dapat melalui:',
@@ -1133,8 +1133,8 @@ class Undangan extends Model
             'editorial-monokrom' => ['rasio' => 0.75, 'label' => '3:4 Editorial', 'bentuk' => 'rect'],
             'islami-syari' => ['rasio' => 0.8, 'label' => '4:5 Mihrab', 'bentuk' => 'arch'],
             'islamic-heavenly' => ['rasio' => round(4 / 4.35, 4), 'label' => 'Potret (~11:12)', 'bentuk' => 'rect'],
-            'luxury-noir' => ['rasio' => round(4 / 4.3, 4), 'label' => 'Potret (~11:12)', 'bentuk' => 'rect'],
-            'royal-ivory' => ['rasio' => round(4 / 4.8, 4), 'label' => '5:6 Lengkung', 'bentuk' => 'arch'],
+            'noir-elegance' => ['rasio' => round(4 / 4.3, 4), 'label' => 'Potret (~11:12)', 'bentuk' => 'rect'],
+            'ivory-elegance' => ['rasio' => round(4 / 4.8, 4), 'label' => '5:6 Lengkung', 'bentuk' => 'arch'],
             'burgundy-elegance' => ['rasio' => round(3 / 3.6, 4), 'label' => '5:6 Velvet', 'bentuk' => 'rect'],
             'midnight-elegance' => ['rasio' => round(3 / 3.85, 4), 'label' => 'Oval Starlight', 'bentuk' => 'pill'],
             'emerald-elegance' => ['rasio' => round(3 / 3.75, 4), 'label' => 'Oktagon Zamrud', 'bentuk' => 'rect'],
@@ -1153,7 +1153,8 @@ class Undangan extends Model
             'melayu-serumpun' => ['rasio' => 1.6, 'label' => '16:10 Balai Melayu', 'bentuk' => 'rect'],
             'adat-betawi' => ['rasio' => 1.0, 'label' => '1:1 Medali Bulat', 'bentuk' => 'rect'],
             'editorial-monokrom' => ['rasio' => round(4 / 3, 4), 'label' => '4:3 Editorial', 'bentuk' => 'rect'],
-            'luxury-noir', 'burgundy-elegance', 'midnight-elegance', 'emerald-elegance', 'pearl-elegance' => ['rasio' => 1.6, 'label' => '16:10 Sinema', 'bentuk' => 'rect'],
+            'noir-elegance', 'burgundy-elegance', 'emerald-elegance', 'pearl-elegance' => ['rasio' => 0.8, 'label' => '4:5 Potret', 'bentuk' => 'rect'],
+            'midnight-elegance' => ['rasio' => 0.8, 'label' => '4:5 Kapsul', 'bentuk' => 'pill'],
             'islamic-heavenly' => ['rasio' => round(4 / 4.6, 4), 'label' => 'Potret (~7:8)', 'bentuk' => 'rect'],
             'sunda-kancana' => ['rasio' => 0.8, 'label' => '4:5 Kapsul', 'bentuk' => 'pill'],
             'classic-floral' => ['rasio' => 0.8, 'label' => '4:5 Polaroid', 'bentuk' => 'rect'],
@@ -1172,7 +1173,7 @@ class Undangan extends Model
             'bali-dewata' => ['rasio' => 0.75, 'label' => '3:4 Lengkung Padma', 'bentuk' => 'arch'],
             'melayu-serumpun' => ['rasio' => 0.75, 'label' => '3:4 Lengkung Balai', 'bentuk' => 'arch'],
             'editorial-monokrom' => ['rasio' => 0.8, 'label' => '4:5 Editorial', 'bentuk' => 'rect'],
-            'luxury-noir', 'royal-ivory', 'burgundy-elegance', 'midnight-elegance', 'emerald-elegance', 'pearl-elegance' => ['rasio' => 0.75, 'label' => '3:4 Penutup', 'bentuk' => 'rect'],
+            'noir-elegance', 'ivory-elegance', 'burgundy-elegance', 'midnight-elegance', 'emerald-elegance', 'pearl-elegance' => ['rasio' => 0.75, 'label' => '3:4 Penutup', 'bentuk' => 'rect'],
             'classic-floral', 'enchanted-floral', 'rose-floral', 'azure-floral', 'sapphire-floral' => ['rasio' => round(780 / 960, 4), 'label' => '4:5 Lengkung', 'bentuk' => 'arch'],
             default => ['rasio' => 0.8, 'label' => '4:5 Lengkung', 'bentuk' => 'arch'],
         };

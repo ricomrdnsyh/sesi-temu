@@ -182,7 +182,7 @@ class Tahap3LandingDemoTest extends TestCase
             ->assertSee('Gilda+Display', false)
             ->assertSee('Editorial Monokrom');
 
-        $this->get('/demo/luxury-noir?kanvas=1&tf=1')
+        $this->get('/demo/noir-elegance?kanvas=1&tf=1')
             ->assertOk()
             ->assertDontSee('<div data-bar-pratinjau', false)
             ->assertDontSee('mempelai-pria.webp')

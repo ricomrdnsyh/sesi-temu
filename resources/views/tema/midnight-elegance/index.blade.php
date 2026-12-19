@@ -2,6 +2,9 @@
     $asetMidnight = [
         'latar' => asset('aset-tema/midnight-elegance/latar-utama.webp'),
         'crest' => asset('aset-tema/midnight-elegance/ornamen-crest.webp'),
+        'tirai' => asset('aset-tema/midnight-elegance/hero-tirai-midnight.webp'),
+        'floralBawah' => asset('aset-tema/midnight-elegance/hero-floral-bawah.webp?v=2'),
+        'sudut' => asset('aset-tema/midnight-elegance/hero-sudut-midnight.webp'),
     ];
 
     $dataTema = \App\Support\DataTemaUndangan::siapkan(
@@ -73,22 +76,89 @@
         @keyframes midnightPitaNaik {
             0% {
                 opacity: 0;
-                transform: translate3d(0, 125%, 0);
+                transform: translate3d(0, 45%, 0);
             }
 
-            28% {
-                opacity: 0.92;
+            16% {
+                opacity: 0.9;
             }
 
-            76% {
-                opacity: 0.52;
+            74% {
+                opacity: 0.55;
             }
 
             100% {
                 opacity: 0;
-                transform: translate3d(0, -135%, 0);
+                transform: translate3d(0, -105dvh, 0);
             }
         }
+
+        @keyframes midnightAuroraNafas {
+            0%, 100% { opacity: 0.5; transform: translate3d(-4%, -2%, 0) scale(1); }
+            50% { opacity: 0.88; transform: translate3d(5%, 4%, 0) scale(1.1); }
+        }
+
+        @keyframes midnightFoilSweep {
+            0% { transform: translate3d(-145%, -10%, 0) rotate(22deg); opacity: 0; }
+            16% { opacity: 0.68; }
+            48% { opacity: 0.32; }
+            62%, 100% { transform: translate3d(240%, 10%, 0) rotate(22deg); opacity: 0; }
+        }
+
+        @keyframes midnightTiraiTurun {
+            0% { opacity: 0; transform: translate3d(0, -24px, 0) scale(0.95); }
+            100% { opacity: 0.94; transform: translate3d(0, 0, 0) scale(1); }
+        }
+
+        @keyframes midnightBungaNaik {
+            0% { opacity: 0; transform: translate3d(0, 36px, 0) scale(0.95); }
+            100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+        }
+
+        @keyframes midnightBungaNafas {
+            0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+            50% { transform: translate3d(0, -3px, 0) scale(1.016); }
+        }
+
+        @keyframes midnightSudutKiri {
+            0% { opacity: 0; transform: translate3d(-14px, -14px, 0) scale(0.92); }
+            100% { opacity: 0.95; transform: translate3d(0, 0, 0) scale(1); }
+        }
+
+        @keyframes midnightSudutKanan {
+            0% { opacity: 0; transform: scaleX(-1) translate3d(-14px, -14px, 0) scale(0.92); }
+            100% { opacity: 0.95; transform: scaleX(-1) translate3d(0, 0, 0) scale(1); }
+        }
+
+        .midnight-aurora-1 { animation: midnightAuroraNafas 11s ease-in-out infinite; will-change: transform, opacity; }
+        .midnight-aurora-2 { animation: midnightAuroraNafas 14s ease-in-out -4s infinite reverse; will-change: transform, opacity; }
+        .midnight-foil-sweep { animation: midnightFoilSweep 8.8s cubic-bezier(0.37, 0, 0.63, 1) 2.8s infinite; will-change: transform, opacity; }
+        @keyframes midnightBintangKelip {
+            0%, 100% { opacity: 0.45; transform: scale(0.88); }
+            50% { opacity: 1; transform: scale(1.16); }
+        }
+
+        @keyframes midnightJuntaiAyun {
+            0%, 100% { transform: rotate(-1.2deg); }
+            50% { transform: rotate(1.2deg); }
+        }
+
+        .midnight-bintang-kelip {
+            transform-box: fill-box;
+            transform-origin: center;
+            animation: midnightBintangKelip 3.8s ease-in-out infinite;
+        }
+
+        .midnight-juntai-ayun {
+            transform-origin: top center;
+            animation: midnightJuntaiAyun 5.8s ease-in-out infinite;
+        }
+
+        .midnight-tirai-masuk { animation: midnightTiraiTurun 1.25s cubic-bezier(0.16, 1, 0.3, 1) 1.32s both; will-change: transform, opacity; }
+        .midnight-bunga-masuk { animation: midnightBungaNaik 1.35s cubic-bezier(0.16, 1, 0.3, 1) 1.05s both; will-change: transform, opacity; }
+        .midnight-bunga-nafas { animation: midnightBungaNafas 7.5s ease-in-out infinite; transform-origin: bottom center; }
+        .midnight-sudut-kiri { animation: midnightSudutKiri 1.2s cubic-bezier(0.16, 1, 0.3, 1) 1.28s both; will-change: transform, opacity; }
+        .midnight-sudut-kanan { animation: midnightSudutKanan 1.2s cubic-bezier(0.16, 1, 0.3, 1) 1.28s both; will-change: transform, opacity; }
 
         .midnight-tirai-masuk-1 {
             animation: midnightTiraiMasuk 0.92s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both;
@@ -99,29 +169,29 @@
         }
 
         .midnight-hero-lensa-masuk {
-            animation: midnightHeroLensa 1.85s cubic-bezier(0.16, 1, 0.3, 1) 0.4s both;
+            animation: midnightHeroLensa 2.2s cubic-bezier(0.16, 1, 0.3, 1) 0.55s both;
             will-change: transform, filter;
         }
 
         .midnight-crest-masuk {
-            animation: midnightCrestMekar 1.15s cubic-bezier(0.16, 1, 0.3, 1) 0.72s both;
+            animation: midnightCrestMekar 1.2s cubic-bezier(0.16, 1, 0.3, 1) 1.48s both;
             will-change: transform, opacity;
         }
 
         .midnight-hero-baris-2 {
-            animation: midnightFadeNaik 0.95s cubic-bezier(0.16, 1, 0.3, 1) 1.08s both;
+            animation: midnightFadeNaik 1.05s cubic-bezier(0.16, 1, 0.3, 1) 1.62s both;
         }
 
         .midnight-hero-baris-3 {
-            animation: midnightFadeNaik 0.95s cubic-bezier(0.16, 1, 0.3, 1) 1.26s both;
+            animation: midnightFadeNaik 1s cubic-bezier(0.16, 1, 0.3, 1) 1.88s both;
         }
 
         .midnight-hero-bawah {
-            animation: midnightFadeNaik 1s cubic-bezier(0.22, 1.16, 0.36, 1) 1.44s both;
+            animation: midnightFadeNaik 1s cubic-bezier(0.22, 1.16, 0.36, 1) 1.28s both;
         }
 
         .midnight-pita-cahaya-aktif {
-            animation: midnightPitaNaik 1.15s cubic-bezier(0.76, 0, 0.24, 1) 0.04s both;
+            animation: midnightPitaNaik 2.35s cubic-bezier(0.42, 0, 0.22, 1) 0.05s both;
             will-change: transform, opacity;
         }
 
@@ -167,43 +237,31 @@
 
         .tirai-fade-halus.tirai-gulir-atas {
             opacity: 1;
-            clip-path: inset(0% 0% 0% 0% round 0 0 0% 0%);
-            transform: translate3d(0, 0, 0) scale(1);
-            filter: brightness(1);
+            transform: translate3d(0, 0, 0);
             visibility: visible;
             transition:
-                clip-path 1.35s cubic-bezier(0.62, 0, 0.25, 1),
-                transform 1.45s cubic-bezier(0.22, 1, 0.36, 1),
-                filter 0.9s ease,
-                opacity 0.38s ease 1.02s,
+                transform 2.35s cubic-bezier(0.42, 0, 0.22, 1),
                 visibility 0s linear 0s;
-            will-change: clip-path, transform, opacity;
+            will-change: transform;
             backface-visibility: hidden;
         }
 
+        .tirai-fade-halus.tirai-gulir-atas > div {
+            box-shadow: 0 28px 56px -10px rgba(3, 8, 18, 0.84);
+        }
+
         .tirai-fade-halus.tirai-gulir-atas.tirai-terbuka {
-            opacity: 0;
-            clip-path: inset(0% 0% 100% 0% round 0 0 46% 46%);
-            transform: translate3d(0, -3.5%, 0) scale(1.04);
-            filter: brightness(1.14);
+            opacity: 1;
+            transform: translate3d(0, -105%, 0);
             visibility: hidden;
             transition:
-                clip-path 1.35s cubic-bezier(0.62, 0, 0.25, 1),
-                transform 1.45s cubic-bezier(0.22, 1, 0.36, 1),
-                filter 0.9s ease,
-                opacity 0.38s ease 1.02s,
-                visibility 0s linear 1.45s;
+                transform 2.35s cubic-bezier(0.42, 0, 0.22, 1),
+                visibility 0s linear 2.38s;
         }
 
         .midnight-isi-sampul {
-            transition:
-                opacity 0.38s cubic-bezier(0.22, 1, 0.36, 1),
-                transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
-        }
-
-        .tirai-terbuka .midnight-isi-sampul {
-            opacity: 0;
-            transform: translate3d(0, -18px, 0) scale(0.97);
+            opacity: 1;
+            transform: translate3d(0, 0, 0);
         }
 
         @media (prefers-reduced-motion: reduce) {
@@ -221,20 +279,41 @@
                 filter: none !important;
             }
 
-            .midnight-pita-cahaya-aktif {
+            .midnight-pita-cahaya-aktif,
+            .midnight-foil-sweep {
                 display: none !important;
+            }
+
+            .midnight-aurora-1,
+            .midnight-aurora-2,
+            .midnight-bunga-nafas,
+            .midnight-bintang-kelip,
+            .midnight-juntai-ayun {
+                animation: none !important;
+            }
+
+            .midnight-tirai-masuk,
+            .midnight-bunga-masuk,
+            .midnight-sudut-kiri,
+            .midnight-sudut-kanan {
+                animation: none !important;
+                opacity: 1 !important;
+                transform: none !important;
+            }
+
+            .midnight-sudut-kanan {
+                transform: scaleX(-1) !important;
             }
 
             .tirai-fade-halus.tirai-gulir-atas,
             .tirai-fade-halus.tirai-gulir-atas.tirai-terbuka {
                 transition: none !important;
-                clip-path: none !important;
                 transform: none !important;
-                filter: none !important;
             }
 
             .tirai-fade-halus.tirai-gulir-atas.tirai-terbuka {
                 opacity: 0;
+                visibility: hidden;
             }
         }
     </style>

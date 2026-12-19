@@ -31,8 +31,8 @@ class Tahap5UndanganPublikTemaTest extends TestCase
             'adat-betawi' => 'tema.adat-betawi.index',
             'islami-syari' => 'tema.islami-syari.index',
             'editorial-monokrom' => 'tema.editorial-monokrom.index',
-            'luxury-noir' => 'tema.luxury-noir.index',
-            'royal-ivory' => 'tema.royal-ivory.index',
+            'noir-elegance' => 'tema.luxury-noir.index',
+            'ivory-elegance' => 'tema.royal-ivory.index',
             'enchanted-floral' => 'tema.enchanted-floral.index',
             'sunda-kancana', 'sunda-heritage' => 'tema.sunda-heritage.index',
             'islamic-heavenly' => 'tema.islamic-heavenly.index',
@@ -43,7 +43,7 @@ class Tahap5UndanganPublikTemaTest extends TestCase
             'jawa-kedaton', 'adat-jawa', 'jawa-emerald', 'jawa-maroon', 'adat-betawi', 'sunda-kancana', 'sunda-heritage' => 'adat',
             'islami-syari', 'islamic-heavenly' => 'islami',
             'classic-floral', 'enchanted-floral' => 'floral',
-            'luxury-noir', 'royal-ivory' => 'elegan',
+            'noir-elegance', 'ivory-elegance' => 'elegan',
             default => 'modern',
         };
 
@@ -163,8 +163,8 @@ class Tahap5UndanganPublikTemaTest extends TestCase
     public function test_semua_tema_baru_tipografi_custom_dan_mode_tanpa_foto_merender_sempurna(): void
     {
         $this->buatUndanganLengkap('editorial-monokrom', 'pasangan-editorial', true);
-        $this->buatUndanganLengkap('luxury-noir', 'pasangan-luxury', true);
-        $this->buatUndanganLengkap('royal-ivory', 'pasangan-royal', true);
+        $this->buatUndanganLengkap('noir-elegance', 'pasangan-luxury', true);
+        $this->buatUndanganLengkap('ivory-elegance', 'pasangan-royal', true);
         $this->buatUndanganLengkap('enchanted-floral', 'pasangan-enchanted', true);
         $this->buatUndanganLengkap('sunda-kancana', 'pasangan-sunda', true);
         $this->buatUndanganLengkap('islamic-heavenly', 'pasangan-heavenly', true);

@@ -2,6 +2,9 @@
     $asetBurgundy = [
         'latar' => asset('aset-tema/burgundy-elegance/latar-utama.webp'),
         'crest' => asset('aset-tema/burgundy-elegance/ornamen-crest.webp'),
+        'chandelier' => asset('aset-tema/burgundy-elegance/hero-chandelier.webp'),
+        'floralBawah' => asset('aset-tema/burgundy-elegance/hero-floral-bawah.webp'),
+        'sudutEmas' => asset('aset-tema/burgundy-elegance/hero-sudut-emas.webp'),
     ];
 
     $dataTema = \App\Support\DataTemaUndangan::siapkan(
@@ -73,22 +76,74 @@
         @keyframes burgundyPitaNaik {
             0% {
                 opacity: 0;
-                transform: translate3d(0, 125%, 0);
+                transform: translate3d(0, 45%, 0);
             }
 
-            28% {
-                opacity: 0.92;
+            16% {
+                opacity: 0.9;
             }
 
-            76% {
-                opacity: 0.52;
+            74% {
+                opacity: 0.55;
             }
 
             100% {
                 opacity: 0;
-                transform: translate3d(0, -135%, 0);
+                transform: translate3d(0, -105dvh, 0);
             }
         }
+
+        @keyframes burgundyAuroraNafas {
+            0%, 100% { opacity: 0.5; transform: translate3d(-4%, -2%, 0) scale(1); }
+            50% { opacity: 0.86; transform: translate3d(5%, 4%, 0) scale(1.1); }
+        }
+
+        @keyframes burgundyFoilSweep {
+            0% { transform: translate3d(-145%, -10%, 0) rotate(22deg); opacity: 0; }
+            16% { opacity: 0.68; }
+            48% { opacity: 0.32; }
+            62%, 100% { transform: translate3d(240%, 10%, 0) rotate(22deg); opacity: 0; }
+        }
+
+        @keyframes burgundyChandelierTurun {
+            0% { opacity: 0; transform: translate3d(0, -48px, 0) scale(0.9); }
+            100% { opacity: 0.96; transform: translate3d(0, 0, 0) scale(1); }
+        }
+
+        @keyframes burgundyAyunHalus {
+            0%, 100% { transform: translateX(-50%) rotate(-1.4deg); }
+            50% { transform: translateX(-50%) rotate(1.4deg); }
+        }
+
+        @keyframes burgundyBungaNaik {
+            0% { opacity: 0; transform: translate3d(0, 36px, 0) scale(0.95); }
+            100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+        }
+
+        @keyframes burgundyBungaNafas {
+            0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+            50% { transform: translate3d(0, -3px, 0) scale(1.016); }
+        }
+
+        @keyframes burgundySudutKiri {
+            0% { opacity: 0; transform: translate3d(-14px, -14px, 0) scale(0.92); }
+            100% { opacity: 0.95; transform: translate3d(0, 0, 0) scale(1); }
+        }
+
+        @keyframes burgundySudutKanan {
+            0% { opacity: 0; transform: scaleX(-1) translate3d(-14px, -14px, 0) scale(0.92); }
+            100% { opacity: 0.95; transform: scaleX(-1) translate3d(0, 0, 0) scale(1); }
+        }
+
+        .burgundy-aurora-1 { animation: burgundyAuroraNafas 11s ease-in-out infinite; will-change: transform, opacity; }
+        .burgundy-aurora-2 { animation: burgundyAuroraNafas 14s ease-in-out -4s infinite reverse; will-change: transform, opacity; }
+        .burgundy-foil-sweep { animation: burgundyFoilSweep 8.8s cubic-bezier(0.37, 0, 0.63, 1) 2.8s infinite; will-change: transform, opacity; }
+        .burgundy-chandelier-ayun { transform-origin: top center; animation: burgundyAyunHalus 6.8s ease-in-out infinite; }
+        .burgundy-chandelier-turun { animation: burgundyChandelierTurun 1.2s cubic-bezier(0.16, 1, 0.3, 1) 1.5s both; will-change: transform, opacity; }
+        .burgundy-bunga-masuk { animation: burgundyBungaNaik 1.35s cubic-bezier(0.16, 1, 0.3, 1) 1.05s both; will-change: transform, opacity; }
+        .burgundy-bunga-nafas { animation: burgundyBungaNafas 7.5s ease-in-out infinite; transform-origin: bottom center; }
+        .burgundy-sudut-kiri { animation: burgundySudutKiri 1.2s cubic-bezier(0.16, 1, 0.3, 1) 1.3s both; will-change: transform, opacity; }
+        .burgundy-sudut-kanan { animation: burgundySudutKanan 1.2s cubic-bezier(0.16, 1, 0.3, 1) 1.3s both; will-change: transform, opacity; }
 
         .burgundy-tirai-masuk-1 {
             animation: burgundyTiraiMasuk 0.92s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both;
@@ -99,33 +154,33 @@
         }
 
         .burgundy-hero-lensa-masuk {
-            animation: burgundyHeroLensa 1.85s cubic-bezier(0.16, 1, 0.3, 1) 0.4s both;
+            animation: burgundyHeroLensa 2.2s cubic-bezier(0.16, 1, 0.3, 1) 0.55s both;
             will-change: transform, filter;
         }
 
         .burgundy-crest-masuk {
-            animation: burgundyCrestMekar 1.15s cubic-bezier(0.16, 1, 0.3, 1) 0.72s both;
+            animation: burgundyCrestMekar 1.2s cubic-bezier(0.16, 1, 0.3, 1) 1.48s both;
             will-change: transform, opacity;
         }
 
         .burgundy-hero-baris-1 {
-            animation: burgundyFadeNaik 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.95s both;
+            animation: burgundyFadeNaik 1s cubic-bezier(0.16, 1, 0.3, 1) 1.48s both;
         }
 
         .burgundy-hero-baris-2 {
-            animation: burgundyFadeNaik 0.95s cubic-bezier(0.16, 1, 0.3, 1) 1.12s both;
+            animation: burgundyFadeNaik 1.05s cubic-bezier(0.16, 1, 0.3, 1) 1.62s both;
         }
 
         .burgundy-hero-baris-3 {
-            animation: burgundyFadeNaik 0.95s cubic-bezier(0.16, 1, 0.3, 1) 1.3s both;
+            animation: burgundyFadeNaik 1s cubic-bezier(0.16, 1, 0.3, 1) 1.88s both;
         }
 
         .burgundy-hero-bawah {
-            animation: burgundyFadeNaik 1s cubic-bezier(0.22, 1.16, 0.36, 1) 1.46s both;
+            animation: burgundyFadeNaik 1s cubic-bezier(0.22, 1.16, 0.36, 1) 1.28s both;
         }
 
         .burgundy-pita-cahaya-aktif {
-            animation: burgundyPitaNaik 1.15s cubic-bezier(0.76, 0, 0.24, 1) 0.04s both;
+            animation: burgundyPitaNaik 2.35s cubic-bezier(0.42, 0, 0.22, 1) 0.05s both;
             will-change: transform, opacity;
         }
 
@@ -171,43 +226,31 @@
 
         .tirai-fade-halus.tirai-gulir-atas {
             opacity: 1;
-            clip-path: inset(0% 0% 0% 0% round 0 0 0% 0%);
-            transform: translate3d(0, 0, 0) scale(1);
-            filter: brightness(1);
+            transform: translate3d(0, 0, 0);
             visibility: visible;
             transition:
-                clip-path 1.35s cubic-bezier(0.62, 0, 0.25, 1),
-                transform 1.45s cubic-bezier(0.22, 1, 0.36, 1),
-                filter 0.9s ease,
-                opacity 0.38s ease 1.02s,
+                transform 2.35s cubic-bezier(0.42, 0, 0.22, 1),
                 visibility 0s linear 0s;
-            will-change: clip-path, transform, opacity;
+            will-change: transform;
             backface-visibility: hidden;
         }
 
+        .tirai-fade-halus.tirai-gulir-atas > div {
+            box-shadow: 0 28px 56px -10px rgba(18, 3, 7, 0.8);
+        }
+
         .tirai-fade-halus.tirai-gulir-atas.tirai-terbuka {
-            opacity: 0;
-            clip-path: inset(0% 0% 100% 0% round 0 0 46% 46%);
-            transform: translate3d(0, -3.5%, 0) scale(1.04);
-            filter: brightness(1.14);
+            opacity: 1;
+            transform: translate3d(0, -105%, 0);
             visibility: hidden;
             transition:
-                clip-path 1.35s cubic-bezier(0.62, 0, 0.25, 1),
-                transform 1.45s cubic-bezier(0.22, 1, 0.36, 1),
-                filter 0.9s ease,
-                opacity 0.38s ease 1.02s,
-                visibility 0s linear 1.45s;
+                transform 2.35s cubic-bezier(0.42, 0, 0.22, 1),
+                visibility 0s linear 2.38s;
         }
 
         .burgundy-isi-sampul {
-            transition:
-                opacity 0.38s cubic-bezier(0.22, 1, 0.36, 1),
-                transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
-        }
-
-        .tirai-terbuka .burgundy-isi-sampul {
-            opacity: 0;
-            transform: translate3d(0, -18px, 0) scale(0.97);
+            opacity: 1;
+            transform: translate3d(0, 0, 0);
         }
 
         @media (prefers-reduced-motion: reduce) {
@@ -226,20 +269,40 @@
                 filter: none !important;
             }
 
-            .burgundy-pita-cahaya-aktif {
+            .burgundy-pita-cahaya-aktif,
+            .burgundy-foil-sweep {
                 display: none !important;
+            }
+
+            .burgundy-aurora-1,
+            .burgundy-aurora-2,
+            .burgundy-chandelier-ayun,
+            .burgundy-bunga-nafas {
+                animation: none !important;
+            }
+
+            .burgundy-chandelier-turun,
+            .burgundy-bunga-masuk,
+            .burgundy-sudut-kiri,
+            .burgundy-sudut-kanan {
+                animation: none !important;
+                opacity: 1 !important;
+                transform: none !important;
+            }
+
+            .burgundy-sudut-kanan {
+                transform: scaleX(-1) !important;
             }
 
             .tirai-fade-halus.tirai-gulir-atas,
             .tirai-fade-halus.tirai-gulir-atas.tirai-terbuka {
                 transition: none !important;
-                clip-path: none !important;
                 transform: none !important;
-                filter: none !important;
             }
 
             .tirai-fade-halus.tirai-gulir-atas.tirai-terbuka {
                 opacity: 0;
+                visibility: hidden;
             }
         }
     </style>

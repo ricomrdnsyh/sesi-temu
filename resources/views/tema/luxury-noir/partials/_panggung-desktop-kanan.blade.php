@@ -2,12 +2,16 @@
     data-panggung-3d
     class="hidden lg:flex lg:flex-1 min-w-0 lg:sticky lg:top-0 lg:h-screen relative overflow-hidden select-none panggung-3d items-center justify-center bg-[#09090D] {{ $tampilBarDemo ? 'pt-14' : '' }}"
 >
-    <div class="lapis-3d absolute -inset-4 pointer-events-none" style="--depth: -12px; --pz: -36px;">
-        <img
-            src="{{ $urlFotoLatar }}"
-            alt=""
-            class="w-full h-full object-cover object-center scale-105 opacity-38 animasi-nafas {{ empty($urlFotoLatarCustom) ? '-scale-x-100' : '' }}"
-        >
+    <div class="lapis-3d absolute -inset-4 pointer-events-none" style="--depth: -12px; --pz: -36px; background: radial-gradient(ellipse 85% 75% at 55% 45%, #1A1722 0%, #0D0C12 58%, #060609 100%);">
+        @if (!empty($urlFotoLatarCustom))
+            <img
+                src="{{ $urlFotoLatarCustom }}"
+                alt=""
+                class="w-full h-full object-cover object-center scale-105 opacity-26 animasi-nafas"
+            >
+        @endif
+        <div aria-hidden="true" class="noir-aurora-2 absolute bottom-[18%] right-[12%] w-72 h-72 rounded-full blur-3xl"
+            style="background: radial-gradient(circle, rgba(243,229,171,0.16) 0%, transparent 72%);"></div>
     </div>
     <div aria-hidden="true" class="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/78 via-[#0B0B0F]/64 to-black/90"></div>
     <div aria-hidden="true" class="pointer-events-none absolute inset-y-0 left-0 w-10 bg-gradient-to-r from-black/55 to-transparent z-30"></div>

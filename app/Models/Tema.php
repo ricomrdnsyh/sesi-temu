@@ -373,13 +373,13 @@ class Tema extends Model
                 'dukungan_tf' => true,
                 'warna_aksen' => '#18181B',
             ],
-            'luxury-noir' => [
+            'noir-elegance' => [
                 'font_label' => 'Cinzel Royal + Cormorant Garamond',
                 'deskripsi' => 'Nuansa ballroom malam gelap eksklusif berpadu kilau emas sampanye dan monogram mewah.',
                 'dukungan_tf' => true,
                 'warna_aksen' => '#D4AF37',
             ],
-            'royal-ivory' => [
+            'ivory-elegance' => [
                 'font_label' => 'Playfair Display + Great Vibes',
                 'deskripsi' => 'Kemewahan klasik bernuansa ivory mutiara dengan bingkai lengkung katedral dan aksen perunggu.',
                 'dukungan_tf' => true,
@@ -697,8 +697,8 @@ class Tema extends Model
             'vintage-floral' => 'musik/until-i-found-you.mp3',
             'golden-floral' => 'musik/beautiful-in-white.mp3',
             'editorial-monokrom' => 'musik/until-i-found-you.mp3',
-            'luxury-noir' => 'musik/cant-help-falling-in-love.mp3',
-            'royal-ivory' => 'musik/beautiful-in-white.mp3',
+            'noir-elegance' => 'musik/cant-help-falling-in-love.mp3',
+            'ivory-elegance' => 'musik/beautiful-in-white.mp3',
             'burgundy-elegance' => 'musik/a-thousand-years.mp3',
             'midnight-elegance' => 'musik/cant-help-falling-in-love.mp3',
             'emerald-elegance' => 'musik/beautiful-in-white.mp3',
@@ -738,8 +738,8 @@ class Tema extends Model
             'melayu-serumpun' => '#54160D',
             'islami-syari' => '#0E3A36',
             'islamic-heavenly' => '#091322',
-            'luxury-noir' => '#0B0B0F',
-            'royal-ivory' => '#FBF8F3',
+            'noir-elegance' => '#0B0B0F',
+            'ivory-elegance' => '#FBF8F3',
             'burgundy-elegance' => '#260910',
             'midnight-elegance' => '#0A1428',
             'emerald-elegance' => '#0B2A22',
@@ -761,7 +761,7 @@ class Tema extends Model
      */
     public static function statusBarBrowserGelap(?string $slug): bool
     {
-        return ! in_array($slug, ['royal-ivory', 'pearl-elegance'], true);
+        return ! in_array($slug, ['ivory-elegance', 'pearl-elegance'], true);
     }
 
     /**
@@ -837,7 +837,7 @@ class Tema extends Model
                 'editorial' => true,
                 'islami' => false,
             ],
-            'luxury-noir' => [
+            'noir-elegance' => [
                 'latar_css' => 'radial-gradient(circle at 50% 42%, #322E3D 0%, #16151E 54%, #09090D 100%)',
                 'lantai_hex' => '#F3EEE6',
                 'layar_kiri_bg' => 'linear-gradient(180deg, #16151B 0%, #0B0B0F 100%)',
@@ -859,7 +859,7 @@ class Tema extends Model
                 'editorial' => false,
                 'islami' => false,
             ],
-            'royal-ivory' => [
+            'ivory-elegance' => [
                 'latar_css' => 'radial-gradient(circle at 50% 42%, #8C7151 0%, #634D34 54%, #3B2E25 100%)',
                 'lantai_hex' => '#F3EEE6',
                 'layar_kiri_bg' => 'linear-gradient(180deg, #7B603F 0%, #58432B 100%)',

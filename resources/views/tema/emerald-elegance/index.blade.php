@@ -2,6 +2,9 @@
     $asetEmerald = [
         'latar' => asset('aset-tema/emerald-elegance/latar-utama.webp'),
         'crest' => asset('aset-tema/emerald-elegance/ornamen-crest.webp'),
+        'chandelier' => asset('aset-tema/emerald-elegance/hero-chandelier.webp'),
+        'floralBawah' => asset('aset-tema/emerald-elegance/hero-floral-bawah.webp?v=2'),
+        'sudut' => asset('aset-tema/emerald-elegance/hero-sudut-emerald.webp'),
     ];
 
     $dataTema = \App\Support\DataTemaUndangan::siapkan(
@@ -73,22 +76,75 @@
         @keyframes emeraldPitaNaik {
             0% {
                 opacity: 0;
-                transform: translate3d(0, 125%, 0);
+                transform: translate3d(0, 45%, 0);
             }
 
-            28% {
-                opacity: 0.92;
+            16% {
+                opacity: 0.9;
             }
 
-            76% {
-                opacity: 0.52;
+            74% {
+                opacity: 0.55;
             }
 
             100% {
                 opacity: 0;
-                transform: translate3d(0, -135%, 0);
+                transform: translate3d(0, -105dvh, 0);
             }
         }
+
+        @keyframes emeraldAuroraNafas {
+            0%, 100% { opacity: 0.5; transform: translate3d(-4%, -2%, 0) scale(1); }
+            50% { opacity: 0.88; transform: translate3d(5%, 4%, 0) scale(1.1); }
+        }
+
+        @keyframes emeraldFoilSweep {
+            0% { transform: translate3d(-145%, -10%, 0) rotate(22deg); opacity: 0; }
+            16% { opacity: 0.68; }
+            48% { opacity: 0.32; }
+            62%, 100% { transform: translate3d(240%, 10%, 0) rotate(22deg); opacity: 0; }
+        }
+
+        @keyframes emeraldChandelierTurun {
+            0% { opacity: 0; transform: translate3d(0, -48px, 0) scale(0.9); }
+            100% { opacity: 0.96; transform: translate3d(0, 0, 0) scale(1); }
+        }
+
+        @keyframes emeraldAyunHalus {
+            0%, 100% { transform: translateX(-50%) rotate(-1.4deg); }
+            50% { transform: translateX(-50%) rotate(1.4deg); }
+        }
+
+        .emerald-chandelier-ayun { transform-origin: top center; animation: emeraldAyunHalus 6.8s ease-in-out infinite; }
+        .emerald-chandelier-turun { animation: emeraldChandelierTurun 1.2s cubic-bezier(0.16, 1, 0.3, 1) 1.48s both; will-change: transform, opacity; }
+
+        @keyframes emeraldBungaNaik {
+            0% { opacity: 0; transform: translate3d(0, 36px, 0) scale(0.95); }
+            100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+        }
+
+        @keyframes emeraldBungaNafas {
+            0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+            50% { transform: translate3d(0, -3px, 0) scale(1.016); }
+        }
+
+        @keyframes emeraldSudutKiri {
+            0% { opacity: 0; transform: translate3d(-14px, -14px, 0) scale(0.92); }
+            100% { opacity: 0.95; transform: translate3d(0, 0, 0) scale(1); }
+        }
+
+        @keyframes emeraldSudutKanan {
+            0% { opacity: 0; transform: scaleX(-1) translate3d(-14px, -14px, 0) scale(0.92); }
+            100% { opacity: 0.95; transform: scaleX(-1) translate3d(0, 0, 0) scale(1); }
+        }
+
+        .emerald-aurora-1 { animation: emeraldAuroraNafas 11s ease-in-out infinite; will-change: transform, opacity; }
+        .emerald-aurora-2 { animation: emeraldAuroraNafas 14s ease-in-out -4s infinite reverse; will-change: transform, opacity; }
+        .emerald-foil-sweep { animation: emeraldFoilSweep 8.8s cubic-bezier(0.37, 0, 0.63, 1) 2.8s infinite; will-change: transform, opacity; }
+        .emerald-bunga-masuk { animation: emeraldBungaNaik 1.35s cubic-bezier(0.16, 1, 0.3, 1) 1.05s both; will-change: transform, opacity; }
+        .emerald-bunga-nafas { animation: emeraldBungaNafas 7.5s ease-in-out infinite; transform-origin: bottom center; }
+        .emerald-sudut-kiri { animation: emeraldSudutKiri 1.2s cubic-bezier(0.16, 1, 0.3, 1) 1.28s both; will-change: transform, opacity; }
+        .emerald-sudut-kanan { animation: emeraldSudutKanan 1.2s cubic-bezier(0.16, 1, 0.3, 1) 1.28s both; will-change: transform, opacity; }
 
         .emerald-tirai-masuk-1 {
             animation: emeraldTiraiMasuk 0.92s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both;
@@ -99,29 +155,29 @@
         }
 
         .emerald-hero-lensa-masuk {
-            animation: emeraldHeroLensa 1.85s cubic-bezier(0.16, 1, 0.3, 1) 0.4s both;
+            animation: emeraldHeroLensa 2.2s cubic-bezier(0.16, 1, 0.3, 1) 0.55s both;
             will-change: transform, filter;
         }
 
         .emerald-crest-masuk {
-            animation: emeraldCrestMekar 1.15s cubic-bezier(0.16, 1, 0.3, 1) 0.72s both;
+            animation: emeraldCrestMekar 1.2s cubic-bezier(0.16, 1, 0.3, 1) 1.48s both;
             will-change: transform, opacity;
         }
 
         .emerald-hero-baris-2 {
-            animation: emeraldFadeNaik 0.95s cubic-bezier(0.16, 1, 0.3, 1) 1.08s both;
+            animation: emeraldFadeNaik 1.05s cubic-bezier(0.16, 1, 0.3, 1) 1.62s both;
         }
 
         .emerald-hero-baris-3 {
-            animation: emeraldFadeNaik 0.95s cubic-bezier(0.16, 1, 0.3, 1) 1.26s both;
+            animation: emeraldFadeNaik 1s cubic-bezier(0.16, 1, 0.3, 1) 1.88s both;
         }
 
         .emerald-hero-bawah {
-            animation: emeraldFadeNaik 1s cubic-bezier(0.22, 1.16, 0.36, 1) 1.44s both;
+            animation: emeraldFadeNaik 1s cubic-bezier(0.22, 1.16, 0.36, 1) 1.28s both;
         }
 
         .emerald-pita-cahaya-aktif {
-            animation: emeraldPitaNaik 1.15s cubic-bezier(0.76, 0, 0.24, 1) 0.04s both;
+            animation: emeraldPitaNaik 2.35s cubic-bezier(0.42, 0, 0.22, 1) 0.05s both;
             will-change: transform, opacity;
         }
 
@@ -175,43 +231,31 @@
 
         .tirai-fade-halus.tirai-gulir-atas {
             opacity: 1;
-            clip-path: inset(0% 0% 0% 0% round 0 0 0% 0%);
-            transform: translate3d(0, 0, 0) scale(1);
-            filter: brightness(1);
+            transform: translate3d(0, 0, 0);
             visibility: visible;
             transition:
-                clip-path 1.35s cubic-bezier(0.62, 0, 0.25, 1),
-                transform 1.45s cubic-bezier(0.22, 1, 0.36, 1),
-                filter 0.9s ease,
-                opacity 0.38s ease 1.02s,
+                transform 2.35s cubic-bezier(0.42, 0, 0.22, 1),
                 visibility 0s linear 0s;
-            will-change: clip-path, transform, opacity;
+            will-change: transform;
             backface-visibility: hidden;
         }
 
+        .tirai-fade-halus.tirai-gulir-atas > div {
+            box-shadow: 0 28px 56px -10px rgba(3, 14, 11, 0.84);
+        }
+
         .tirai-fade-halus.tirai-gulir-atas.tirai-terbuka {
-            opacity: 0;
-            clip-path: inset(0% 0% 100% 0% round 0 0 46% 46%);
-            transform: translate3d(0, -3.5%, 0) scale(1.04);
-            filter: brightness(1.14);
+            opacity: 1;
+            transform: translate3d(0, -105%, 0);
             visibility: hidden;
             transition:
-                clip-path 1.35s cubic-bezier(0.62, 0, 0.25, 1),
-                transform 1.45s cubic-bezier(0.22, 1, 0.36, 1),
-                filter 0.9s ease,
-                opacity 0.38s ease 1.02s,
-                visibility 0s linear 1.45s;
+                transform 2.35s cubic-bezier(0.42, 0, 0.22, 1),
+                visibility 0s linear 2.38s;
         }
 
         .emerald-isi-sampul {
-            transition:
-                opacity 0.38s cubic-bezier(0.22, 1, 0.36, 1),
-                transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
-        }
-
-        .tirai-terbuka .emerald-isi-sampul {
-            opacity: 0;
-            transform: translate3d(0, -18px, 0) scale(0.97);
+            opacity: 1;
+            transform: translate3d(0, 0, 0);
         }
 
         @media (prefers-reduced-motion: reduce) {
@@ -229,20 +273,40 @@
                 filter: none !important;
             }
 
-            .emerald-pita-cahaya-aktif {
+            .emerald-pita-cahaya-aktif,
+            .emerald-foil-sweep {
                 display: none !important;
+            }
+
+            .emerald-aurora-1,
+            .emerald-aurora-2,
+            .emerald-chandelier-ayun,
+            .emerald-bunga-nafas {
+                animation: none !important;
+            }
+
+            .emerald-chandelier-turun,
+            .emerald-bunga-masuk,
+            .emerald-sudut-kiri,
+            .emerald-sudut-kanan {
+                animation: none !important;
+                opacity: 1 !important;
+                transform: none !important;
+            }
+
+            .emerald-sudut-kanan {
+                transform: scaleX(-1) !important;
             }
 
             .tirai-fade-halus.tirai-gulir-atas,
             .tirai-fade-halus.tirai-gulir-atas.tirai-terbuka {
                 transition: none !important;
-                clip-path: none !important;
                 transform: none !important;
-                filter: none !important;
             }
 
             .tirai-fade-halus.tirai-gulir-atas.tirai-terbuka {
                 opacity: 0;
+                visibility: hidden;
             }
         }
     </style>

@@ -31,8 +31,8 @@
     $adalahVintageFloral = $tema->slug === 'vintage-floral';
     $adalahGoldenFloral = $tema->slug === 'golden-floral';
     $adalahEditorialMonokrom = $tema->slug === 'editorial-monokrom';
-    $adalahLuxuryNoir = $tema->slug === 'luxury-noir';
-    $adalahRoyalIvory = $tema->slug === 'royal-ivory';
+    $adalahLuxuryNoir = $tema->slug === 'noir-elegance';
+    $adalahRoyalIvory = $tema->slug === 'ivory-elegance';
     $adalahBurgundyElegance = $tema->slug === 'burgundy-elegance';
     $adalahMidnightElegance = $tema->slug === 'midnight-elegance';
     $adalahEmeraldElegance = $tema->slug === 'emerald-elegance';
@@ -431,299 +431,39 @@
     <div class="absolute inset-x-0 bottom-0 z-10" style="height: 84cqw;">
         <x-mockup-iphone peran="hero" :titanium="$warnaTitanium" :status-gelap="$statusHeroGelap" :home-gelap="$homeHeroGelap" :posisi-style="$posisiIphoneKiri"
             z-class="z-20" bayangan="0 2.4cqw 4.8cqw rgba(0,0,0,0.46)">
-            @if ($adalahLuxuryNoir)
-                <div class="relative w-full h-full overflow-hidden flex flex-col justify-between text-center"
-                    style="background: #09090D; color: #F5EFE6; padding: 5.4cqw 2.6cqw 3.4cqw;">
-                    <img src="{{ $asetPosterNoir['latar'] }}" alt="{{ $tema->nama_tema }}" loading="lazy"
-                        class="absolute inset-0 w-full h-full object-cover object-center">
-                    <div aria-hidden="true" class="pointer-events-none absolute inset-0"
-                        style="background: linear-gradient(180deg, rgba(9,9,13,0.82) 0%, rgba(9,9,13,0.42) 48%, rgba(6,6,9,0.92) 100%);">
-                    </div>
-                    <img src="{{ $asetPosterNoir['bingkai'] }}" alt="" aria-hidden="true" loading="lazy"
-                        class="pointer-events-none absolute inset-0 w-full h-full object-contain opacity-92 z-10"
-                        style="padding: 1.6cqw 0.75cqw 1.2cqw;">
-
-                    <div class="relative z-20 my-auto" style="padding: 2.2cqw 1.2cqw 0;">
-                        <img src="{{ $asetPosterNoir['emas'] }}" alt="" aria-hidden="true" loading="lazy"
-                            class="mx-auto" style="width: 3.6cqw;">
-                        <p class="uppercase font-bold leading-none"
-                            style="margin-top: 0.85cqw; font-size: 0.86cqw; letter-spacing: 0.24em; color: #D4AF37;">
-                            The Grand Celebration
-                        </p>
-                        <p class="font-serif-poster uppercase font-bold leading-[1.06] text-white drop-shadow"
-                            style="margin-top: 1.1cqw; font-size: 3.55cqw; letter-spacing: 0.08em;">
-                            {{ $priaPanggilan }}
-                        </p>
-                        <div class="flex items-center justify-center gap-[0.8cqw]" style="margin: 0.35cqw 0;">
-                            <span style="height: 0.13cqw; width: 2.6cqw; background: rgba(212,175,55,0.78);"></span>
-                            <span class="font-script leading-none"
-                                style="font-size: 2.85cqw; color: #F3E5AB;">&amp;</span>
-                            <span style="height: 0.13cqw; width: 2.6cqw; background: rgba(212,175,55,0.78);"></span>
-                        </div>
-                        <p class="font-serif-poster uppercase font-bold leading-[1.06] text-white drop-shadow"
-                            style="font-size: 3.55cqw; letter-spacing: 0.08em;">
-                            {{ $wanitaPanggilan }}
-                        </p>
-                        <p class="uppercase font-semibold leading-none"
-                            style="margin-top: 1.35cqw; font-size: 1.05cqw; letter-spacing: 0.22em; color: #F3E5AB;">
-                            {{ $poster['tanggal_pendek'] }}
-                        </p>
-                    </div>
-
-                    <div class="relative z-20 flex justify-center">
-                        <span class="font-serif-poster font-bold uppercase flex items-center justify-center"
-                            style="width: 4.4cqw; height: 4.4cqw; border-radius: 9999px; border: 0.15cqw dashed rgba(212,175,55,0.82); background: rgba(9,9,13,0.78); font-size: 1.05cqw; letter-spacing: 0.08em; color: #F3E5AB;">
-                            {{ mb_substr($priaPanggilan, 0, 1) }}&amp;{{ mb_substr($wanitaPanggilan, 0, 1) }}
-                        </span>
-                    </div>
-                </div>
-            @elseif ($adalahRoyalIvory)
-                <div class="relative w-full h-full overflow-hidden flex flex-col justify-between text-center"
-                    style="background: #F6EFE4; color: #3B2E25; padding: 5.2cqw 2.4cqw 3.4cqw;">
-                    <img src="{{ $asetPosterRoyal['latar'] }}" alt="{{ $tema->nama_tema }}" loading="lazy"
-                        class="absolute inset-0 w-full h-full object-cover object-center">
-                    <div aria-hidden="true" class="pointer-events-none absolute inset-0"
-                        style="background: linear-gradient(180deg, rgba(251,247,240,0.92) 0%, rgba(250,245,237,0.68) 54%, rgba(62,47,36,0.72) 100%);">
-                    </div>
-
-                    <div aria-hidden="true" class="pointer-events-none absolute z-10"
-                        style="inset: 3.4cqw 1.4cqw 2.1cqw 1.4cqw; border-radius: 999px 999px 2.1cqw 2.1cqw; border: 0.16cqw solid rgba(158,123,79,0.72);">
-                    </div>
-
-                    <div aria-hidden="true"
-                        class="pointer-events-none absolute inset-0 z-10 flex items-center justify-center font-serif-poster font-bold select-none"
-                        style="font-size: 13.5cqw; letter-spacing: 0.08em; color: rgba(158,123,79,0.1); padding-bottom: 4cqw;">
-                        {{ mb_substr($priaPanggilan, 0, 1) }}{{ mb_substr($wanitaPanggilan, 0, 1) }}
-                    </div>
-
-                    <div class="relative z-20 my-auto" style="padding: 1.6cqw 1.2cqw 0;">
-                        <img src="{{ $asetPosterRoyal['katedral'] }}" alt="" aria-hidden="true" loading="lazy"
-                            class="mx-auto" style="width: 3.7cqw;">
-                        <p class="uppercase font-bold leading-none"
-                            style="margin-top: 0.85cqw; font-size: 0.86cqw; letter-spacing: 0.24em; color: #7B603F;">
-                            The Royal Wedding
-                        </p>
-                        <p class="font-serif-poster font-bold leading-[1.06]"
-                            style="margin-top: 1.05cqw; font-size: 3.85cqw; color: #3B2E25;">
-                            {{ $priaPanggilan }}
-                        </p>
-                        <div class="flex items-center justify-center gap-[0.8cqw]" style="margin: 0.25cqw 0;">
-                            <span style="height: 0.14cqw; width: 2.6cqw; background: rgba(158,123,79,0.78);"></span>
-                            <span class="font-script leading-none"
-                                style="font-size: 2.9cqw; color: #9E7B4F;">&amp;</span>
-                            <span style="height: 0.14cqw; width: 2.6cqw; background: rgba(158,123,79,0.78);"></span>
-                        </div>
-                        <p class="font-serif-poster font-bold leading-[1.06]"
-                            style="font-size: 3.85cqw; color: #3B2E25;">
-                            {{ $wanitaPanggilan }}
-                        </p>
-
-                        <div class="mx-auto"
-                            style="margin-top: 1.4cqw; width: 14cqw; height: 0.12cqw; background: linear-gradient(90deg, transparent, rgba(158,123,79,0.72), transparent);">
-                        </div>
-                        <p class="uppercase font-bold leading-none"
-                            style="margin-top: 1cqw; font-size: 1.04cqw; letter-spacing: 0.22em; color: #58432B;">
-                            {{ $poster['tanggal_pendek'] }}
-                        </p>
-                    </div>
-
-                    <div class="relative z-20 flex justify-center">
-                        <span class="font-serif-poster font-bold uppercase flex items-center justify-center shadow-md"
-                            style="width: 4.5cqw; height: 4.5cqw; border-radius: 9999px; background: radial-gradient(circle at 32% 30%, #B99462 0%, #8E6D43 68%, #6D5231 100%); border: 0.18cqw solid #E5C99B; font-size: 1.05cqw; letter-spacing: 0.08em; color: #FAF6EE;">
-                            {{ mb_substr($priaPanggilan, 0, 1) }}&amp;{{ mb_substr($wanitaPanggilan, 0, 1) }}
-                        </span>
-                    </div>
-                </div>
-            @elseif ($adalahBurgundyElegance)
-                <div class="relative w-full h-full overflow-hidden flex flex-col justify-between text-center"
-                    style="background: #1D070C; color: #FBF6F0; padding: 5.2cqw 2.4cqw 3.4cqw;">
-                    <img src="{{ $asetPosterBurgundy['latar'] }}" alt="{{ $tema->nama_tema }}" loading="lazy"
-                        class="absolute inset-0 w-full h-full object-cover object-center">
-                    <div aria-hidden="true" class="pointer-events-none absolute inset-0"
-                        style="background: linear-gradient(180deg, rgba(29,7,12,0.88) 0%, rgba(56,15,26,0.52) 45%, rgba(29,7,12,0.94) 100%);">
-                    </div>
-
-                    <div aria-hidden="true" class="pointer-events-none absolute z-10"
-                        style="inset: 3.4cqw 1.4cqw 2.1cqw 1.4cqw; border-radius: 2.1cqw; border: 0.15cqw solid rgba(230,200,140,0.58);">
-                    </div>
-
-                    <div class="relative z-20 my-auto" style="padding: 1.4cqw 1cqw 0;">
-                        <img src="{{ $asetPosterBurgundy['crest'] }}" alt="" aria-hidden="true" loading="lazy"
-                            class="mx-auto object-contain" style="width: 6.4cqw;">
-                        <p class="uppercase font-bold leading-none"
-                            style="margin-top: 0.7cqw; font-size: 0.84cqw; letter-spacing: 0.28em; color: #E6C88C;">
-                            The Velvet Gala
-                        </p>
-                        <p class="font-serif-poster font-bold leading-[1.06] text-white drop-shadow"
-                            style="margin-top: 1cqw; font-size: 3.8cqw;">
-                            {{ $priaPanggilan }}
-                        </p>
-                        <div class="flex items-center justify-center gap-[0.8cqw]" style="margin: 0.25cqw 0;">
-                            <span style="height: 0.14cqw; width: 2.6cqw; background: rgba(230,200,140,0.82);"></span>
-                            <span class="font-script leading-none"
-                                style="font-size: 2.9cqw; color: #E6C88C;">&amp;</span>
-                            <span style="height: 0.14cqw; width: 2.6cqw; background: rgba(230,200,140,0.82);"></span>
-                        </div>
-                        <p class="font-serif-poster font-bold leading-[1.06] text-white drop-shadow"
-                            style="font-size: 3.8cqw;">
-                            {{ $wanitaPanggilan }}
-                        </p>
-                        <p class="uppercase font-semibold leading-none"
-                            style="margin-top: 1.25cqw; font-size: 1.02cqw; letter-spacing: 0.22em; color: #F5E6C4;">
-                            {{ $poster['tanggal_pendek'] }}
-                        </p>
-                    </div>
-
-                    <div class="relative z-20 flex justify-center">
-                        <span class="font-serif-poster font-bold uppercase flex items-center justify-center shadow-md"
-                            style="width: 4.5cqw; height: 4.5cqw; border-radius: 9999px; background: radial-gradient(circle at 32% 30%, #6A1D30 0%, #4A1220 68%, #260910 100%); border: 0.16cqw solid #E6C88C; font-size: 1.04cqw; letter-spacing: 0.08em; color: #F5E6C4;">
-                            {{ mb_substr($priaPanggilan, 0, 1) }}&amp;{{ mb_substr($wanitaPanggilan, 0, 1) }}
-                        </span>
-                    </div>
-                </div>
-            @elseif ($adalahMidnightElegance)
-                <div class="relative w-full h-full overflow-hidden flex flex-col justify-between text-center"
-                    style="background: #060D1C; color: #F2F6FC; padding: 5.2cqw 2.4cqw 3.4cqw;">
-                    <img src="{{ $asetPosterMidnight['latar'] }}" alt="{{ $tema->nama_tema }}" loading="lazy"
-                        class="absolute inset-0 w-full h-full object-cover object-center">
-                    <div aria-hidden="true" class="pointer-events-none absolute inset-0"
-                        style="background: linear-gradient(180deg, rgba(6,13,28,0.88) 0%, rgba(16,32,64,0.52) 45%, rgba(6,13,28,0.94) 100%);">
-                    </div>
-
-                    <div aria-hidden="true" class="pointer-events-none absolute z-10"
-                        style="inset: 3.4cqw 1.4cqw 2.1cqw 1.4cqw; border-radius: 2.1cqw; border: 0.15cqw solid rgba(220,230,245,0.58);">
-                    </div>
-
-                    <div class="relative z-20 my-auto" style="padding: 1.4cqw 1cqw 0;">
-                        <img src="{{ $asetPosterMidnight['crest'] }}" alt="" aria-hidden="true" loading="lazy"
-                            class="mx-auto object-contain" style="width: 6.4cqw;">
-                        <p class="uppercase font-bold leading-none"
-                            style="margin-top: 0.7cqw; font-size: 0.84cqw; letter-spacing: 0.28em; color: #DCE6F5;">
-                            The Starlight Gala
-                        </p>
-                        <p class="font-serif-poster font-bold leading-[1.06] text-white drop-shadow"
-                            style="margin-top: 1cqw; font-size: 3.8cqw;">
-                            {{ $priaPanggilan }}
-                        </p>
-                        <div class="flex items-center justify-center gap-[0.8cqw]" style="margin: 0.25cqw 0;">
-                            <span style="height: 0.14cqw; width: 2.6cqw; background: rgba(220,230,245,0.82);"></span>
-                            <span class="font-script leading-none"
-                                style="font-size: 2.9cqw; color: #E2D3B3;">&amp;</span>
-                            <span style="height: 0.14cqw; width: 2.6cqw; background: rgba(220,230,245,0.82);"></span>
-                        </div>
-                        <p class="font-serif-poster font-bold leading-[1.06] text-white drop-shadow"
-                            style="font-size: 3.8cqw;">
-                            {{ $wanitaPanggilan }}
-                        </p>
-                        <p class="uppercase font-semibold leading-none"
-                            style="margin-top: 1.25cqw; font-size: 1.02cqw; letter-spacing: 0.22em; color: #E2D3B3;">
-                            {{ $poster['tanggal_pendek'] }}
-                        </p>
-                    </div>
-
-                    <div class="relative z-20 flex justify-center">
-                        <span class="font-serif-poster font-bold uppercase flex items-center justify-center shadow-md"
-                            style="width: 4.5cqw; height: 4.5cqw; border-radius: 9999px; background: radial-gradient(circle at 32% 30%, #243E70 0%, #132445 68%, #060D1C 100%); border: 0.16cqw solid #DCE6F5; font-size: 1.04cqw; letter-spacing: 0.08em; color: #F2F6FC;">
-                            {{ mb_substr($priaPanggilan, 0, 1) }}&amp;{{ mb_substr($wanitaPanggilan, 0, 1) }}
-                        </span>
-                    </div>
-                </div>
-            @elseif ($adalahEmeraldElegance)
-                <div class="relative w-full h-full overflow-hidden flex flex-col justify-between text-center"
-                    style="background: #071D17; color: #F6F8F5; padding: 5.2cqw 2.4cqw 3.4cqw;">
-                    <img src="{{ $asetPosterEmeraldElegance['latar'] }}" alt="{{ $tema->nama_tema }}" loading="lazy"
-                        class="absolute inset-0 w-full h-full object-cover object-center">
-                    <div aria-hidden="true" class="pointer-events-none absolute inset-0"
-                        style="background: linear-gradient(180deg, rgba(7,29,23,0.88) 0%, rgba(16,52,41,0.52) 45%, rgba(7,29,23,0.94) 100%);">
-                    </div>
-
-                    <div aria-hidden="true" class="pointer-events-none absolute z-10"
-                        style="inset: 3.4cqw 1.4cqw 2.1cqw 1.4cqw; border-radius: 2.1cqw; border: 0.15cqw solid rgba(229,201,139,0.58);">
-                    </div>
-
-                    <div class="relative z-20 my-auto" style="padding: 1.4cqw 1cqw 0;">
-                        <img src="{{ $asetPosterEmeraldElegance['crest'] }}" alt="" aria-hidden="true" loading="lazy"
-                            class="mx-auto object-contain" style="width: 6.4cqw;">
-                        <p class="uppercase font-bold leading-none"
-                            style="margin-top: 0.7cqw; font-size: 0.82cqw; letter-spacing: 0.25em; color: #E5C98B;">
-                            The Emerald Conservatory
-                        </p>
-                        <p class="font-serif-poster font-bold leading-[1.06] text-white drop-shadow"
-                            style="margin-top: 1cqw; font-size: 3.8cqw;">
-                            {{ $priaPanggilan }}
-                        </p>
-                        <div class="flex items-center justify-center gap-[0.8cqw]" style="margin: 0.25cqw 0;">
-                            <span style="height: 0.14cqw; width: 2.6cqw; background: rgba(229,201,139,0.82);"></span>
-                            <span class="font-script leading-none"
-                                style="font-size: 2.9cqw; color: #E5C98B;">&amp;</span>
-                            <span style="height: 0.14cqw; width: 2.6cqw; background: rgba(229,201,139,0.82);"></span>
-                        </div>
-                        <p class="font-serif-poster font-bold leading-[1.06] text-white drop-shadow"
-                            style="font-size: 3.8cqw;">
-                            {{ $wanitaPanggilan }}
-                        </p>
-                        <p class="uppercase font-semibold leading-none"
-                            style="margin-top: 1.25cqw; font-size: 1.02cqw; letter-spacing: 0.22em; color: #F4E4BC;">
-                            {{ $poster['tanggal_pendek'] }}
-                        </p>
-                    </div>
-
-                    <div class="relative z-20 flex justify-center">
-                        <span class="font-serif-poster font-bold uppercase flex items-center justify-center shadow-md"
-                            style="width: 4.5cqw; height: 4.5cqw; border-radius: 9999px; background: radial-gradient(circle at 32% 30%, #1F5B4A 0%, #103429 68%, #071D17 100%); border: 0.16cqw solid #E5C98B; font-size: 1.04cqw; letter-spacing: 0.08em; color: #F4E4BC;">
-                            {{ mb_substr($priaPanggilan, 0, 1) }}&amp;{{ mb_substr($wanitaPanggilan, 0, 1) }}
-                        </span>
-                    </div>
-                </div>
-            @elseif ($adalahPearlElegance)
-                <div class="relative w-full h-full overflow-hidden flex flex-col justify-between text-center"
-                    style="background: #F4F7FB; color: #1E2530; padding: 5.2cqw 2.4cqw 3.4cqw;">
-                    <img src="{{ $asetPosterPearlElegance['latar'] }}" alt="{{ $tema->nama_tema }}" loading="lazy"
-                        class="absolute inset-0 w-full h-full object-cover object-center">
-                    <div aria-hidden="true" class="pointer-events-none absolute inset-0"
-                        style="background: linear-gradient(180deg, rgba(255,255,255,0.88) 0%, rgba(244,247,251,0.58) 46%, rgba(238,242,247,0.92) 100%);">
-                    </div>
-
-                    <div aria-hidden="true" class="pointer-events-none absolute z-10"
-                        style="inset: 3.4cqw 1.4cqw 2.1cqw 1.4cqw; border-radius: 2.1cqw; border: 0.15cqw solid rgba(141,153,171,0.58);">
-                    </div>
-
-                    <div class="relative z-20 my-auto" style="padding: 1.4cqw 1cqw 0;">
-                        <div class="mx-auto flex items-center justify-center rounded-full shadow-md"
-                            style="width: 6.8cqw; height: 6.8cqw; background: linear-gradient(180deg, #2B3444 0%, #161B24 100%); border: 0.16cqw solid #C7D0DC;">
-                            <img src="{{ $asetPosterPearlElegance['crest'] }}" alt="" aria-hidden="true" loading="lazy"
-                                class="object-contain" style="width: 5.8cqw;">
-                        </div>
-                        <p class="uppercase font-bold leading-none"
-                            style="margin-top: 0.7cqw; font-size: 0.84cqw; letter-spacing: 0.28em; color: #556173;">
-                            The Pearl Atelier
-                        </p>
-                        <p class="font-serif-poster font-bold leading-[1.06]"
-                            style="margin-top: 1cqw; font-size: 3.6cqw; color: #161B24;">
-                            {{ $priaPanggilan }}
-                        </p>
-                        <div class="flex items-center justify-center gap-[0.8cqw]" style="margin: 0.25cqw 0;">
-                            <span style="height: 0.14cqw; width: 2.6cqw; background: rgba(141,153,171,0.85);"></span>
-                            <span class="font-script leading-none"
-                                style="font-size: 2.9cqw; color: #556173;">&amp;</span>
-                            <span style="height: 0.14cqw; width: 2.6cqw; background: rgba(141,153,171,0.85);"></span>
-                        </div>
-                        <p class="font-serif-poster font-bold leading-[1.06]"
-                            style="font-size: 3.35cqw; color: #161B24;">
-                            {{ $wanitaPanggilan }}
-                        </p>
-                        <p class="uppercase font-semibold leading-none"
-                            style="margin-top: 1.25cqw; font-size: 1.02cqw; letter-spacing: 0.22em; color: #3F4A5C;">
-                            {{ $poster['tanggal_pendek'] }}
-                        </p>
-                    </div>
-
-                    <div class="relative z-20 flex justify-center">
-                        <span class="font-serif-poster font-bold uppercase flex items-center justify-center shadow-md"
-                            style="width: 4.5cqw; height: 4.5cqw; border-radius: 9999px; background: radial-gradient(circle at 32% 30%, #FFFFFF 0%, #EEF2F7 62%, #B8C4D4 100%); border: 0.16cqw solid #8D99AB; font-size: 1.04cqw; letter-spacing: 0.08em; color: #1E2530;">
-                            {{ mb_substr($priaPanggilan, 0, 1) }}&amp;{{ mb_substr($wanitaPanggilan, 0, 1) }}
-                        </span>
-                    </div>
+            @if ($adalahLuxuryNoir || $adalahRoyalIvory || $adalahBurgundyElegance || $adalahMidnightElegance || $adalahEmeraldElegance || $adalahPearlElegance)
+                @php
+                    $folderHeroElegan = match (true) {
+                        $adalahLuxuryNoir => 'luxury-noir',
+                        $adalahRoyalIvory => 'royal-ivory',
+                        $adalahBurgundyElegance => 'burgundy-elegance',
+                        $adalahMidnightElegance => 'midnight-elegance',
+                        $adalahEmeraldElegance => 'emerald-elegance',
+                        default => 'pearl-elegance',
+                    };
+                    $latarHeroElegan = match (true) {
+                        $adalahLuxuryNoir => '#09090D',
+                        $adalahRoyalIvory => '#FBF8F3',
+                        $adalahBurgundyElegance => '#1D070C',
+                        $adalahMidnightElegance => '#060D1C',
+                        $adalahEmeraldElegance => '#071D17',
+                        default => '#F4F7FB',
+                    };
+                    $asetOrnamenElegan = match (true) {
+                        $adalahLuxuryNoir => $asetPosterNoir['bingkai'],
+                        $adalahRoyalIvory => $asetPosterRoyal['katedral'],
+                        $adalahBurgundyElegance => $asetPosterBurgundy['crest'],
+                        $adalahMidnightElegance => $asetPosterMidnight['crest'],
+                        $adalahEmeraldElegance => $asetPosterEmeraldElegance['crest'],
+                        default => $asetPosterPearlElegance['crest'],
+                    };
+                    $urlHeroMockupElegan = asset("aset-tema/{$folderHeroElegan}/hero-mockup.webp?v=3");
+                @endphp
+                <div class="relative w-full h-full overflow-hidden"
+                    style="background: {{ $latarHeroElegan }};"
+                    data-aset-ornamen="{{ $asetOrnamenElegan }}">
+                    <img src="{{ $urlHeroMockupElegan }}" alt="Hero {{ $tema->nama_tema }}" loading="lazy"
+                        decoding="async" class="w-full h-full object-cover object-top">
                 </div>
             @elseif ($adalahEditorialMonokrom)
                 <div class="relative w-full h-full overflow-hidden flex flex-col justify-between text-left"

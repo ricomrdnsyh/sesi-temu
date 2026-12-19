@@ -244,7 +244,7 @@
             'tersalinTeks' => 'Alamat Tersalin!',
             'mono' => false,
         ],
-        'luxury-noir' => [
+        'noir-elegance' => [
             'kartu' => 'rounded-2xl border border-[#D4AF37]/45 bg-gradient-to-br from-[#1A1822] via-[#121118] to-[#09090D] shadow-[0_18px_38px_-12px_rgba(0,0,0,0.75)]',
             'header' => 'bg-gradient-to-r from-[#23202D] via-[#17151F] to-[#23202D] border-b border-[#D4AF37]/45',
             'ikonHeader' => 'rounded-full bg-[#D4AF37]/16 border border-[#F3E5AB]/45 text-[#F3E5AB]',
@@ -266,7 +266,7 @@
             'tersalinTeks' => 'Alamat Tersalin!',
             'mono' => false,
         ],
-        'royal-ivory' => [
+        'ivory-elegance' => [
             'kartu' => 'rounded-2xl border border-[#9E7B4F]/60 bg-gradient-to-br from-[#FFFDF9] via-[#FAF4EA] to-[#F1E6D6] shadow-[0_14px_30px_-12px_rgba(88,67,43,0.24)]',
             'header' => 'bg-gradient-to-r from-[#6E5538] via-[#58432B] to-[#6E5538] border-b border-[#C8A878]/70',
             'ikonHeader' => 'rounded-full bg-[#E5CFA8]/18 border border-[#E5CFA8]/50 text-[#F5E8D3]',

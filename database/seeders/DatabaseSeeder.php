@@ -41,7 +41,7 @@ class DatabaseSeeder extends Seeder
                 ],
                 [
                     'nama_tema' => 'Noir Elegance',
-                    'slug' => 'luxury-noir',
+                    'slug' => 'noir-elegance',
                     'kategori' => 'elegan',
                     'tier' => 'eksklusif',
                     'harga' => 119000,
@@ -51,7 +51,7 @@ class DatabaseSeeder extends Seeder
                 ],
                 [
                     'nama_tema' => 'Ivory Elegance',
-                    'slug' => 'royal-ivory',
+                    'slug' => 'ivory-elegance',
                     'kategori' => 'elegan',
                     'tier' => 'premium',
                     'harga' => 99000,

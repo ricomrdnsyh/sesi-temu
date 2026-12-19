@@ -22,8 +22,8 @@ class TierDanHargaTemaTest extends TestCase
         $this->assertDatabaseHas('tema', ['slug' => 'classic-floral', 'tier' => 'basic', 'harga' => 59000]);
         $this->assertDatabaseHas('tema', ['slug' => 'editorial-monokrom', 'tier' => 'premium', 'harga' => 79000]);
         $this->assertDatabaseHas('tema', ['slug' => 'jawa-kedaton', 'tier' => 'premium', 'harga' => 89000]);
-        $this->assertDatabaseHas('tema', ['slug' => 'royal-ivory', 'tier' => 'premium', 'harga' => 99000]);
-        $this->assertDatabaseHas('tema', ['slug' => 'luxury-noir', 'tier' => 'eksklusif', 'harga' => 119000]);
+        $this->assertDatabaseHas('tema', ['slug' => 'ivory-elegance', 'tier' => 'premium', 'harga' => 99000]);
+        $this->assertDatabaseHas('tema', ['slug' => 'noir-elegance', 'tier' => 'eksklusif', 'harga' => 119000]);
         $this->assertDatabaseHas('tema', ['slug' => 'enchanted-floral', 'tier' => 'eksklusif', 'harga' => 129000]);
 
         $temaEnchanted = Tema::where('slug', 'enchanted-floral')->firstOrFail();
@@ -136,7 +136,7 @@ class TierDanHargaTemaTest extends TestCase
     {
         $this->seed(DatabaseSeeder::class);
 
-        $tema = Tema::where('slug', 'luxury-noir')->firstOrFail();
+        $tema = Tema::where('slug', 'noir-elegance')->firstOrFail();
 
         $this->get('/daftar?tema=' . $tema->id)
             ->assertOk()
@@ -144,7 +144,7 @@ class TierDanHargaTemaTest extends TestCase
             ->assertSee('Elegan')
             ->assertSee('Rp 119.000');
 
-        $this->get('/demo/luxury-noir?kanvas=1')
+        $this->get('/demo/noir-elegance?kanvas=1')
             ->assertOk()
             ->assertSee('data-diorama-3d="eksklusif"', false)
             ->assertDontSee('<div data-bar-pratinjau', false);
@@ -187,13 +187,13 @@ class TierDanHargaTemaTest extends TestCase
             ->assertSee('animasi-awan')
             ->assertSee('tirai-fade-halus');
 
-        $this->get('/demo/royal-ivory?kanvas=1')
+        $this->get('/demo/ivory-elegance?kanvas=1')
             ->assertOk()
             ->assertSee('animasi-segel')
             ->assertSee('tirai-fade-halus');
 
         // Eksklusif: tirai sinematik + partikel kaya + orbit crest + shimmer kartu + galeri unggulan
-        $this->get('/demo/luxury-noir?kanvas=1')
+        $this->get('/demo/noir-elegance?kanvas=1')
             ->assertOk()
             ->assertSee('animasi-debu-emas')
             ->assertSee('animasi-orbit')
@@ -252,7 +252,7 @@ class TierDanHargaTemaTest extends TestCase
             ->assertSee('Masjid Istiqlal')
             ->assertSee('sampul-islami.webp');
 
-        $this->get('/demo/luxury-noir?kanvas=1')
+        $this->get('/demo/noir-elegance?kanvas=1')
             ->assertOk()
             ->assertSee('Alvaro')
             ->assertSee('Clarissa')
@@ -264,7 +264,7 @@ class TierDanHargaTemaTest extends TestCase
     {
         $this->seed(DatabaseSeeder::class);
 
-        foreach (['jawa-kedaton', 'luxury-noir', 'islami-syari'] as $slugTema) {
+        foreach (['jawa-kedaton', 'noir-elegance', 'islami-syari'] as $slugTema) {
             $latarDiharapkan = $slugTema === 'jawa-kedaton'
                 ? 'aset-tema/adat-jawa/latar-joglo-sogan.webp'
                 : "aset-tema/{$slugTema}/latar-utama.webp";

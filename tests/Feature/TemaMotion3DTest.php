@@ -90,7 +90,7 @@ class TemaMotion3DTest extends TestCase
                 'penandaGerak' => 'animasi-sinar',
             ],
             [
-                'slug' => 'luxury-noir',
+                'slug' => 'noir-elegance',
                 'nama' => 'Noir Elegance',
                 'kategori' => 'elegan',
                 'tier' => 'eksklusif',
@@ -99,7 +99,7 @@ class TemaMotion3DTest extends TestCase
                 'penandaGerak' => 'animasi-debu-emas',
             ],
             [
-                'slug' => 'royal-ivory',
+                'slug' => 'ivory-elegance',
                 'nama' => 'Ivory Elegance',
                 'kategori' => 'elegan',
                 'tier' => 'premium',
@@ -257,7 +257,7 @@ class TemaMotion3DTest extends TestCase
                     ->assertSee('data-lenis-prevent', false);
             } elseif ($item['tier'] === 'eksklusif' || $item['tier'] === 'premium') {
                 $respon->assertSee('diorama-kamera-3d', false);
-                if (! in_array($item['slug'], ['editorial-monokrom', 'luxury-noir'], true)) {
+                if (! in_array($item['slug'], ['editorial-monokrom', 'noir-elegance'], true)) {
                     $respon->assertSee('rounded-t-[10.5rem]', false);
                 }
             } else {
@@ -1243,8 +1243,8 @@ class TemaMotion3DTest extends TestCase
             'classic-floral' => 'musik/penjaga-hati.mp3',
             'enchanted-floral' => 'musik/a-thousand-years.mp3',
             'editorial-monokrom' => 'musik/until-i-found-you.mp3',
-            'luxury-noir' => 'musik/cant-help-falling-in-love.mp3',
-            'royal-ivory' => 'musik/beautiful-in-white.mp3',
+            'noir-elegance' => 'musik/cant-help-falling-in-love.mp3',
+            'ivory-elegance' => 'musik/beautiful-in-white.mp3',
             'jawa-kedaton' => 'musik/gamelan-lembut.mp3',
             'jawa-emerald' => 'musik/widodari-wedding-instrumental.mp3',
             'jawa-maroon' => 'musik/cundamani-keroncong.mp3',
@@ -1261,6 +1261,8 @@ class TemaMotion3DTest extends TestCase
             $lokasiView = match ($slug) {
                 'jawa-kedaton' => 'tema.adat-jawa.index',
                 'sunda-kancana' => 'tema.sunda-heritage.index',
+                'noir-elegance' => 'tema.luxury-noir.index',
+                'ivory-elegance' => 'tema.royal-ivory.index',
                 default => "tema.{$slug}.index",
             };
             Tema::create([
@@ -1573,13 +1575,13 @@ class TemaMotion3DTest extends TestCase
         $this->seed(\Database\Seeders\DatabaseSeeder::class);
 
         $kasusElegan = [
-            'luxury-noir' => [
+            'noir-elegance' => [
                 'gaya' => 'artdeco',
                 'nav' => 'noir',
                 'slideshow' => 'data-slideshow-noir',
                 'sampul' => 'sampul-luxury.webp',
             ],
-            'royal-ivory' => [
+            'ivory-elegance' => [
                 'gaya' => 'katedral',
                 'nav' => 'ivory',
                 'slideshow' => 'data-slideshow-royal',
@@ -1641,14 +1643,19 @@ class TemaMotion3DTest extends TestCase
                 ->assertSee("data-section-turut-mengundang=\"{$gaya}\"", false);
 
             // Pastikan seluruh aset foto mempelai & 10 foto galeri tema Elegan ada, berukuran memadai, dan bebas duplikat
+            $folderAset = match ($slug) {
+                'noir-elegance' => 'luxury-noir',
+                'ivory-elegance' => 'royal-ivory',
+                default => $slug,
+            };
             $daftarFileFoto = [
                 "aset-demo/{$meta['sampul']}",
-                "aset-demo/tema-{$slug}.webp",
-                "aset-demo/galeri/{$slug}/pria.webp",
-                "aset-demo/galeri/{$slug}/wanita.webp",
+                "aset-demo/tema-{$folderAset}.webp",
+                "aset-demo/galeri/{$folderAset}/pria.webp",
+                "aset-demo/galeri/{$folderAset}/wanita.webp",
             ];
             for ($no = 1; $no <= 10; $no++) {
-                $daftarFileFoto[] = sprintf('aset-demo/galeri/%s/galeri-%02d.webp', $slug, $no);
+                $daftarFileFoto[] = sprintf('aset-demo/galeri/%s/galeri-%02d.webp', $folderAset, $no);
             }
             foreach ($daftarFileFoto as $relPath) {
                 $fullPath = public_path($relPath);

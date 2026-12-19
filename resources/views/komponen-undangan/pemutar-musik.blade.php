@@ -1,7 +1,7 @@
 @if ($undangan->musik_latar)
     @php
         $slugTemaAudio = $undangan->tema?->slug ?? '';
-        $adalahEleganAudio = in_array($slugTemaAudio, ['luxury-noir', 'royal-ivory', 'burgundy-elegance', 'midnight-elegance', 'emerald-elegance', 'pearl-elegance'], true);
+        $adalahEleganAudio = in_array($slugTemaAudio, ['noir-elegance', 'ivory-elegance', 'burgundy-elegance', 'midnight-elegance', 'emerald-elegance', 'pearl-elegance'], true);
         $posisiTombolMusik = $adalahEleganAudio
             ? 'bottom-[4.65rem] right-3.5 sm:right-5 w-10 h-10 sm:w-11 sm:h-11'
             : 'bottom-5 right-5 w-11 h-11 sm:w-12 sm:h-12';
@@ -30,7 +30,7 @@
             'sapphire-floral' => 'rounded-full border-2 border-[#D6E4EF] bg-[#1E3752]/92 text-[#F6F9FB] shadow-lg',
             'vintage-floral' => 'rounded-full border-2 border-[#E5B48A] bg-[#4E372A]/92 text-[#FAF6F0] shadow-lg',
             'golden-floral' => 'rounded-full border-2 border-[#FFE27A] bg-[#8C5B08]/94 text-[#FFFDF5] shadow-lg',
-            'royal-ivory' => 'rounded-full border-2 border-[#E5C99B] bg-[#3B2E25]/92 text-[#FAF6EE] shadow-lg',
+            'ivory-elegance' => 'rounded-full border-2 border-[#E5C99B] bg-[#3B2E25]/92 text-[#FAF6EE] shadow-lg',
             'burgundy-elegance' => 'rounded-full border-2 border-[#E6C88C] bg-[#3B0F1A]/94 text-[#F5E6C4] shadow-lg',
             'midnight-elegance' => 'rounded-full border-2 border-[#C5D4EA] bg-[#0F1E3A]/94 text-[#F2F6FC] shadow-lg',
             'emerald-elegance' => 'rounded-full border-2 border-[#E5C98B] bg-[#0B2A22]/94 text-[#F4E4BC] shadow-lg',

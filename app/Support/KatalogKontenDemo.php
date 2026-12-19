@@ -1084,7 +1084,7 @@ class KatalogKontenDemo
                 ],
             ],
 
-            'luxury-noir' => [
+            'noir-elegance' => [
                 'pria' => [
                     'panggilan' => 'Alvaro',
                     'lengkap' => 'Alvaro Dirgantara Putra, M.Sc.',
@@ -1191,7 +1191,7 @@ class KatalogKontenDemo
                 ],
             ],
 
-            'royal-ivory' => [
+            'ivory-elegance' => [
                 'pria' => [
                     'panggilan' => 'Raka',
                     'lengkap' => 'Raka Bramantyo Pranoto, S.H., LL.M.',

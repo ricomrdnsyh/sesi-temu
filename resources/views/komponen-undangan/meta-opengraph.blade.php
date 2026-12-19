@@ -267,7 +267,7 @@
             'option_selected_bg' => '#D9B664',
             'option_selected_text' => '#091322',
         ],
-        'luxury-noir' => [
+        'noir-elegance' => [
             'bg' => '#0B0B0F',
             'bg_open' => '#121218',
             'text' => '#F5EFE6',
@@ -289,7 +289,7 @@
             'option_selected_bg' => '#D4AF37',
             'option_selected_text' => '#07070A',
         ],
-        'royal-ivory' => [
+        'ivory-elegance' => [
             'bg' => '#FBF8F3',
             'bg_open' => '#FFFFFF',
             'text' => '#3B2E25',

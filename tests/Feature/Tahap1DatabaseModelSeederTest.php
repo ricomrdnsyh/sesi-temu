@@ -165,8 +165,8 @@ class Tahap1DatabaseModelSeederTest extends TestCase
         $this->assertSame(12, Tema::count());
         $this->assertDatabaseHas('tema', ['slug' => 'classic-floral', 'kategori' => 'floral']);
         $this->assertDatabaseHas('tema', ['slug' => 'editorial-monokrom', 'kategori' => 'modern']);
-        $this->assertDatabaseHas('tema', ['slug' => 'luxury-noir', 'kategori' => 'elegan']);
-        $this->assertDatabaseHas('tema', ['slug' => 'royal-ivory', 'kategori' => 'elegan']);
+        $this->assertDatabaseHas('tema', ['slug' => 'noir-elegance', 'kategori' => 'elegan']);
+        $this->assertDatabaseHas('tema', ['slug' => 'ivory-elegance', 'kategori' => 'elegan']);
         $this->assertDatabaseHas('tema', ['slug' => 'enchanted-floral', 'kategori' => 'floral']);
         $this->assertDatabaseHas('tema', ['slug' => 'jawa-kedaton', 'kategori' => 'adat']);
         $this->assertDatabaseHas('tema', ['slug' => 'jawa-emerald', 'kategori' => 'adat', 'tier' => 'eksklusif', 'harga' => 129000]);

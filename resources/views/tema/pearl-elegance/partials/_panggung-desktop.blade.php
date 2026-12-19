@@ -1,9 +1,13 @@
 <aside data-panggung-desktop class="hidden lg:flex lg:flex-1 relative min-h-screen overflow-hidden bg-[#EEF2F7] border-r border-[#C7D0DC]/80">
-    <div class="sticky top-0 h-screen w-full flex flex-col justify-between p-12 xl:p-16 text-[#1E2530] {{ $tampilBarDemo ? 'pt-24' : '' }}">
-        <img src="{{ $urlFotoLatar }}" alt="Pearl Marble Ballroom" class="w-full h-full object-cover object-center scale-105 opacity-36 animasi-nafas absolute inset-0">
-        <div class="absolute inset-0 bg-gradient-to-br from-[#FFFFFF]/90 via-[#F4F7FB]/74 to-[#E5ECF5]/92"></div>
+    <div class="sticky top-0 h-screen w-full flex flex-col justify-between p-12 xl:p-16 text-[#1E2530] overflow-hidden {{ $tampilBarDemo ? 'pt-24' : '' }}"
+        style="background: radial-gradient(ellipse 90% 80% at 45% 40%, #FFFFFF 0%, #F3F6FA 58%, #E3EAF3 100%);">
+        @if (!empty($urlFotoLatarCustom))
+            <img src="{{ $urlFotoLatarCustom }}" alt="Pearl Marble" class="w-full h-full object-cover object-center scale-105 opacity-22 animasi-nafas absolute inset-0">
+        @endif
+        <div aria-hidden="true" class="pearl-aurora-1 absolute top-[18%] left-[12%] w-72 h-72 rounded-full blur-3xl"
+            style="background: radial-gradient(circle, rgba(255,255,255,0.9) 0%, rgba(199,211,227,0.34) 55%, transparent 74%);"></div>
 
-        @include('komponen-undangan.lapisan-motion', ['efekMotion' => 'emas-lembut', 'konteks' => 'desktop'])
+        @include('komponen-undangan.lapisan-motion', ['efekMotion' => 'mutiara-cahaya', 'konteks' => 'desktop'])
 
         <div class="relative z-10 flex items-center gap-3">
             <span class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#1E2530] border border-[#C7D0DC] shadow-sm">

@@ -216,7 +216,7 @@
             'tajam' => false,
             'nama_class' => 'font-serif text-[1.95rem] sm:text-[2.2rem] font-semibold tracking-[0.04em]',
         ],
-        'luxury-noir' => [
+        'noir-elegance' => [
             'bg' => 'radial-gradient(circle at 50% 42%, #191820 0%, #0D0D12 58%, #050507 100%)',
             'teks' => '#FAF3E0',
             'aksen' => '#D9B65A',
@@ -227,7 +227,7 @@
             'tajam' => false,
             'nama_class' => 'noir-font-judul font-serif text-[1.85rem] sm:text-[2.1rem] font-semibold uppercase tracking-[0.12em]',
         ],
-        'royal-ivory' => [
+        'ivory-elegance' => [
             'bg' => 'radial-gradient(circle at 50% 42%, #FDFBF7 0%, #F4ECDE 58%, #E8DCC7 100%)',
             'teks' => '#3B2E25',
             'aksen' => '#9E7B4F',
