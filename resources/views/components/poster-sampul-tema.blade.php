@@ -31,6 +31,7 @@
     $adalahVintageFloral = $tema->slug === 'vintage-floral';
     $adalahGoldenFloral = $tema->slug === 'golden-floral';
     $adalahEditorialMonokrom = $tema->slug === 'editorial-monokrom';
+    $adalahKoreanMinimalist = $tema->slug === 'korean-minimalist';
     $adalahLuxuryNoir = $tema->slug === 'noir-elegance';
     $adalahRoyalIvory = $tema->slug === 'ivory-elegance';
     $adalahBurgundyElegance = $tema->slug === 'burgundy-elegance';
@@ -286,7 +287,8 @@
         $adalahAdatBetawi,
         $adalahSundaHeritage,
         $adalahBaliDewata,
-        $adalahMelayuSerumpun
+        $adalahMelayuSerumpun,
+        $adalahKoreanMinimalist
             => 'desert',
         $adalahEditorialMonokrom, $adalahIslamiSyari, $adalahPearlElegance => 'natural',
         default => 'black',
@@ -302,6 +304,7 @@
         $adalahGoldenFloral ||
         $adalahRoyalIvory ||
         $adalahPearlElegance ||
+        $adalahKoreanMinimalist ||
         $adalahJawaMaroon ||
         $adalahJawaNila ||
         $adalahJawaTentrem ||
@@ -321,12 +324,13 @@
             !$adalahMidnightElegance &&
             !$adalahEmeraldElegance &&
             empty($poster['gelap']));
-    $homeHeroGelap = $adalahClassicFloral || $adalahEnchantedFloral || $adalahRoseFloral || $adalahAzureFloral || $adalahSapphireFloral || $adalahVintageFloral || $adalahGoldenFloral || $adalahPearlElegance;
+    $homeHeroGelap = $adalahClassicFloral || $adalahEnchantedFloral || $adalahRoseFloral || $adalahAzureFloral || $adalahSapphireFloral || $adalahVintageFloral || $adalahGoldenFloral || $adalahPearlElegance || $adalahKoreanMinimalist;
 
     $statusInteriorGelap =
-        $adalahEditorialMonokrom ||
         $adalahPearlElegance ||
-        (!$adalahLuxuryNoir &&
+        $adalahKoreanMinimalist ||
+        (!$adalahEditorialMonokrom &&
+            !$adalahLuxuryNoir &&
             !$adalahRoyalIvory &&
             !$adalahBurgundyElegance &&
             !$adalahMidnightElegance &&
@@ -431,7 +435,7 @@
     <div class="absolute inset-x-0 bottom-0 z-10" style="height: 84cqw;">
         <x-mockup-iphone peran="hero" :titanium="$warnaTitanium" :status-gelap="$statusHeroGelap" :home-gelap="$homeHeroGelap" :posisi-style="$posisiIphoneKiri"
             z-class="z-20" bayangan="0 2.4cqw 4.8cqw rgba(0,0,0,0.46)">
-            @if ($adalahLuxuryNoir || $adalahRoyalIvory || $adalahBurgundyElegance || $adalahMidnightElegance || $adalahEmeraldElegance || $adalahPearlElegance)
+            @if ($adalahLuxuryNoir || $adalahRoyalIvory || $adalahBurgundyElegance || $adalahMidnightElegance || $adalahEmeraldElegance || $adalahPearlElegance || $adalahKoreanMinimalist)
                 @php
                     $folderHeroElegan = match (true) {
                         $adalahLuxuryNoir => 'luxury-noir',
@@ -439,6 +443,7 @@
                         $adalahBurgundyElegance => 'burgundy-elegance',
                         $adalahMidnightElegance => 'midnight-elegance',
                         $adalahEmeraldElegance => 'emerald-elegance',
+                        $adalahKoreanMinimalist => 'korean-minimalist',
                         default => 'pearl-elegance',
                     };
                     $latarHeroElegan = match (true) {
@@ -447,6 +452,7 @@
                         $adalahBurgundyElegance => '#1D070C',
                         $adalahMidnightElegance => '#060D1C',
                         $adalahEmeraldElegance => '#071D17',
+                        $adalahKoreanMinimalist => '#FDFBF7',
                         default => '#F4F7FB',
                     };
                     $asetOrnamenElegan = match (true) {
@@ -455,9 +461,10 @@
                         $adalahBurgundyElegance => $asetPosterBurgundy['crest'],
                         $adalahMidnightElegance => $asetPosterMidnight['crest'],
                         $adalahEmeraldElegance => $asetPosterEmeraldElegance['crest'],
+                        $adalahKoreanMinimalist => asset('aset-tema/korean-minimalist/latar-utama.webp'),
                         default => $asetPosterPearlElegance['crest'],
                     };
-                    $urlHeroMockupElegan = asset("aset-tema/{$folderHeroElegan}/hero-mockup.webp?v=3");
+                    $urlHeroMockupElegan = asset("aset-tema/{$folderHeroElegan}/hero-mockup.webp?v=7");
                 @endphp
                 <div class="relative w-full h-full overflow-hidden"
                     style="background: {{ $latarHeroElegan }};"
@@ -1164,56 +1171,7 @@
 
         <x-mockup-iphone peran="interior" :titanium="$warnaTitanium" :status-gelap="$statusInteriorGelap" :home-gelap="$homeInteriorGelap" :posisi-style="$posisiIphoneKanan"
             z-class="z-10" bayangan="0 2cqw 4cqw rgba(0,0,0,0.36)">
-            @if ($adalahEditorialMonokrom)
-                <div class="relative w-full h-full overflow-hidden flex flex-col justify-between text-left"
-                    style="background-color: #FAF9F6; color: #18181B; padding: 5cqw 2cqw 2.8cqw;">
-                    <div class="relative z-10 w-full">
-                        <div class="flex items-center justify-between uppercase font-bold leading-none"
-                            style="font-size: 0.68cqw; letter-spacing: 0.2em; color: #18181B; padding-bottom: 0.65cqw; border-bottom: 0.15cqw solid #18181B;">
-                            <span>01 / DOSSIER</span>
-                            <span>THE COUPLE</span>
-                        </div>
-                        <p class="font-serif-poster uppercase font-bold leading-tight"
-                            style="margin-top: 0.75cqw; font-size: 2.05cqw; letter-spacing: 0.05em; color: #18181B;">
-                            The Bride
-                        </p>
-                    </div>
-
-                    <div class="relative z-10 w-full flex flex-col justify-between text-center"
-                        style="margin-top: 1cqw; flex: 1; background-color: #141417; color: #FAF9F6; border: 0.16cqw solid #18181B; box-shadow: -0.45cqw 0.45cqw 0 0 #71717A; padding: 1.3cqw 1.25cqw 1.4cqw;">
-                        <div class="flex items-center justify-between"
-                            style="padding-bottom: 0.65cqw; border-bottom: 0.11cqw solid rgba(255,255,255,0.18);">
-                            <img src="{{ $asetPosterEditorial['bingkai'] }}" alt="" aria-hidden="true"
-                                loading="lazy" class="invert opacity-85" style="width: 2.15cqw;">
-                            <span class="uppercase font-bold leading-none"
-                                style="font-size: 0.66cqw; letter-spacing: 0.2em; color: rgba(250,249,246,0.75);">
-                                02 / THE BRIDE
-                            </span>
-                        </div>
-
-                        <div class="mx-auto overflow-hidden bg-black"
-                            style="margin-top: 0.95cqw; width: 18.8cqw; height: 25.5cqw; border: 0.16cqw solid rgba(255,255,255,0.58); padding: 0.34cqw;">
-                            <img src="{{ $fotoWanitaUrl }}" alt="{{ $wanitaLengkap }}" loading="lazy"
-                                class="w-full h-full object-cover object-top grayscale contrast-[1.08]">
-                        </div>
-
-                        <div class="w-full" style="margin-top: 0.9cqw;">
-                            <p class="font-serif-poster uppercase font-bold leading-none text-white"
-                                style="font-size: 2.65cqw; letter-spacing: 0.08em;">
-                                {{ $wanitaPanggilan }}
-                            </p>
-                            <p class="font-semibold truncate w-full leading-tight"
-                                style="margin-top: 0.4cqw; font-size: 1cqw; color: rgba(250,249,246,0.92);">
-                                {{ $wanitaLengkap }}
-                            </p>
-                            <div class="inline-flex items-center justify-center uppercase font-bold"
-                                style="margin-top: 0.8cqw; padding: 0.34cqw 1.05cqw; font-size: 0.68cqw; letter-spacing: 0.16em; border: 0.12cqw solid rgba(255,255,255,0.52); color: #FAF9F6;">
-                                Save The Date &middot; {{ $poster['tanggal_pendek'] }}
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            @elseif (
+            @if (
                 $adalahClassicFloral ||
                     $adalahEnchantedFloral ||
                     $adalahRoseFloral ||
@@ -1238,7 +1196,9 @@
                     $adalahBurgundyElegance ||
                     $adalahMidnightElegance ||
                     $adalahEmeraldElegance ||
-                    $adalahPearlElegance)
+                    $adalahPearlElegance ||
+                    $adalahEditorialMonokrom ||
+                    $adalahKoreanMinimalist)
                 @php
                     $folderSampulMockup = match (true) {
                         $adalahClassicFloral => 'classic-floral',
@@ -1265,9 +1225,11 @@
                         $adalahMidnightElegance => 'midnight-elegance',
                         $adalahEmeraldElegance => 'emerald-elegance',
                         $adalahPearlElegance => 'pearl-elegance',
+                        $adalahEditorialMonokrom => 'editorial-monokrom',
+                        $adalahKoreanMinimalist => 'korean-minimalist',
                         default => 'sunda-heritage',
                     };
-                    $versiSampulMockup = $adalahSapphireFloral ? '2' : '1';
+                    $versiSampulMockup = $adalahKoreanMinimalist ? '5' : ($adalahSapphireFloral ? '2' : '1');
                     $urlSampulMockup = asset("aset-tema/{$folderSampulMockup}/sampul-mockup.webp?v={$versiSampulMockup}");
                 @endphp
 

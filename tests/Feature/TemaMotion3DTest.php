@@ -1224,7 +1224,9 @@ class TemaMotion3DTest extends TestCase
             ->assertOk()
             ->assertSee('data-mockup-iphone="2"', false)
             ->assertSee('data-dynamic-island="true"', false)
-            ->assertSee('01 / DOSSIER', false)
+            ->assertSee('aset-tema/editorial-monokrom/sampul-mockup.webp', false)
+            ->assertSee('aset-tema/korean-minimalist/sampul-mockup.webp', false)
+            ->assertSee('aset-tema/korean-minimalist/hero-mockup.webp', false)
             ->assertSee('35MM B&amp;W', false);
     }
 

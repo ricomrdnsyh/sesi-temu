@@ -575,6 +575,28 @@
             'option_selected_bg' => '#FFFFFF',
             'option_selected_text' => '#0A0A0C',
         ],
+        'korean-minimalist' => [
+            'bg' => '#FDFBF7',
+            'bg_open' => '#FFFFFF',
+            'text' => '#262220',
+            'border' => 'rgba(216, 203, 191, 0.92)',
+            'border_hover' => 'rgba(38, 34, 32, 0.58)',
+            'focus_border' => '#262220',
+            'focus_ring' => 'rgba(196, 143, 143, 0.22)',
+            'arrow' => 'rgba(114, 101, 95, 0.8)',
+            'arrow_open' => '#262220',
+            'radius' => '0px',
+            'option_radius' => '0px',
+            'dropdown_bg' => 'linear-gradient(180deg, #FFFFFF 0%, #FDFBF7 100%)',
+            'dropdown_border' => 'rgba(216, 203, 191, 0.95)',
+            'dropdown_shadow' => '0 16px 34px -12px rgba(38, 34, 32, 0.18)',
+            'search_bg' => '#FAF6F0',
+            'option_text' => '#3A3431',
+            'option_hover_bg' => '#F5EFE8',
+            'option_hover_text' => '#262220',
+            'option_selected_bg' => '#262220',
+            'option_selected_text' => '#FDFBF7',
+        ],
     ];
     $paletSelect = $daftarPaletSelectTema[$slugTemaSelect] ?? $daftarPaletSelectTema['classic-floral'];
     $warnaBrowserTema = \App\Models\Tema::warnaBrowserUntukSlug($slugTemaSelect);

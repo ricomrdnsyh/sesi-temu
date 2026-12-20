@@ -1084,6 +1084,108 @@ class KatalogKontenDemo
                 ],
             ],
 
+            'korean-minimalist' => [
+                'pria' => [
+                    'panggilan' => 'Kenzo',
+                    'lengkap' => 'Kenzo Pratama Wijaya, S.Ars.',
+                    'ayah' => 'Bpk. Hendra Pratama',
+                    'ibu' => 'Ibu Linawati Kusuma',
+                ],
+                'wanita' => [
+                    'panggilan' => 'Hana',
+                    'lengkap' => 'Hana Aulia Santoso, S.Ds.',
+                    'ayah' => 'Bpk. Budi Santoso',
+                    'ibu' => 'Ibu Dewi Anggraini',
+                ],
+                'foto_pria' => 'aset-demo/galeri/korean-minimalist/pria.webp',
+                'foto_wanita' => 'aset-demo/galeri/korean-minimalist/wanita.webp',
+                'foto_sampul' => 'aset-demo/sampul-korean-minimalist.webp',
+                'foto_pembuka' => 'aset-demo/galeri/korean-minimalist/galeri-02.webp',
+                'foto_penutup' => 'aset-demo/galeri/korean-minimalist/galeri-01.webp',
+                'musik_latar' => 'musik/penjaga-hati.mp3',
+                'hari_lagi' => 64,
+                'sosial_media' => [
+                    'instagram_pria' => 'kenzo.pratama',
+                    'instagram_wanita' => 'hana.aulia',
+                ],
+                'dress_code' => [
+                    'catatan' => 'Soft Korean Neutral — Milk Cream, Warm Linen, Dusty Blush, atau Charcoal Soft.',
+                    'warna' => ['#FDFBF7', '#E8DDD2', '#D4A5A5', '#5C4F4A'],
+                ],
+                'turut_mengundang' => [
+                    'pihak_wanita' => "Keluarga Besar Bpk. Budi Santoso\nKeluarga Besar Ibu Dewi Anggraini",
+                    'pihak_pria' => "Keluarga Besar Bpk. Hendra Pratama\nKeluarga Besar Ibu Linawati Kusuma",
+                ],
+                'kutipan_ayat' => 'Cinta yang paling indah hadir dalam ketenangan — dua hati yang saling memilih setiap pagi, berjalan searah, dan tumbuh hangat bersama.',
+                'cerita_cinta' => [
+                    [
+                        'judul' => 'Kopi Pagi di Kemang',
+                        'tanggal' => 'Maret 2023',
+                        'cerita' => 'Berawal dari obrolan singkat di kedai kopi minimalis yang berubah menjadi percakapan hangat berjam-jam.',
+                        'foto' => 'aset-demo/galeri/korean-minimalist/galeri-04.webp',
+                    ],
+                    [
+                        'judul' => 'Janji di Cahaya Senja',
+                        'tanggal' => 'Oktober 2025',
+                        'cerita' => 'Di tengah suasana tenang bersama keluarga terdekat, kami sepakat melangkah menuju babak hidup yang baru.',
+                        'foto' => 'aset-demo/galeri/korean-minimalist/galeri-05.webp',
+                    ],
+                    [
+                        'judul' => 'Hari Bahagia Kami',
+                        'tanggal' => 'Maret 2027',
+                        'cerita' => 'Merayakan awal perjalanan selamanya dalam kesederhanaan, kehangatan, dan doa dari orang-orang tercinta.',
+                        'foto' => 'aset-demo/galeri/korean-minimalist/galeri-02.webp',
+                    ],
+                ],
+                'live_streaming' => [
+                    'aktif' => true,
+                    'platform' => 'YouTube Live',
+                    'link' => 'https://youtube.com',
+                ],
+                'alamat_kado_fisik' => 'Jl. Kemang Timur Raya No. 28, Kemang, Jakarta Selatan 12730',
+                'acara' => [
+                    [
+                        'nama_acara' => 'Akad Nikah & Ikrar Suci',
+                        'waktu_mulai' => '09:00:00',
+                        'waktu_selesai' => '10:30:00',
+                        'zona_waktu' => 'WIB',
+                        'nama_tempat' => 'The Glasshouse Studio Kemang',
+                        'alamat_lengkap' => 'Jl. Kemang Selatan VIII No. 12, Jakarta Selatan',
+                        'link_maps' => 'https://maps.google.com/?q=Kemang+Jakarta+Selatan',
+                    ],
+                    [
+                        'nama_acara' => 'Intimate Reception',
+                        'waktu_mulai' => '11:30:00',
+                        'waktu_selesai' => '15:00:00',
+                        'zona_waktu' => 'WIB',
+                        'nama_tempat' => 'Atelier Courtyard Senopati',
+                        'alamat_lengkap' => 'Jl. Gunawarman No. 45, Kebayoran Baru, Jakarta Selatan',
+                        'link_maps' => 'https://maps.google.com/?q=Gunawarman+Jakarta+Selatan',
+                    ],
+                ],
+                'galeri' => [
+                    ['lokasi_foto' => 'aset-demo/galeri/korean-minimalist/galeri-01.webp', 'keterangan' => 'Potret Studio Pagi Kenzo & Hana'],
+                    ['lokasi_foto' => 'aset-demo/galeri/korean-minimalist/galeri-02.webp', 'keterangan' => 'Senyum Tenang di Cahaya Jendela'],
+                    ['lokasi_foto' => 'aset-demo/galeri/korean-minimalist/galeri-03.webp', 'keterangan' => 'Buket Calla Lily Putih Minimalis'],
+                    ['lokasi_foto' => 'aset-demo/galeri/korean-minimalist/galeri-04.webp', 'keterangan' => 'Ruang Studio & Bayang Cahaya Pagi'],
+                    ['lokasi_foto' => 'aset-demo/galeri/korean-minimalist/galeri-05.webp', 'keterangan' => 'Cincin Janji di Atas Sutra Gading'],
+                    ['lokasi_foto' => 'aset-demo/galeri/korean-minimalist/galeri-06.webp', 'keterangan' => 'Kotak Cincin Beludru & Pita Linen'],
+                    ['lokasi_foto' => 'aset-demo/galeri/korean-minimalist/galeri-07.webp', 'keterangan' => 'Rangkaian Peony Putih & Pita Sutra'],
+                    ['lokasi_foto' => 'aset-demo/galeri/korean-minimalist/galeri-08.webp', 'keterangan' => 'Vas Keramik & Calla Lily di Plinth Batu'],
+                    ['lokasi_foto' => 'aset-demo/galeri/korean-minimalist/galeri-09.webp', 'keterangan' => 'Meja Resepsi Intimate Bernuansa Putih'],
+                    ['lokasi_foto' => 'aset-demo/galeri/korean-minimalist/galeri-10.webp', 'keterangan' => 'Momen Hangat Menuju Hari Bahagia'],
+                ],
+                'amplop' => [
+                    ['nama_bank' => 'BCA', 'nomor_rekening' => '7310482910', 'atas_nama' => 'Kenzo Pratama Wijaya'],
+                    ['nama_bank' => 'Mandiri', 'nomor_rekening' => '1240009182736', 'atas_nama' => 'Hana Aulia Santoso'],
+                ],
+                'ucapan' => [
+                    ['nama_tamu' => 'Nadia & Kevin', 'status_kehadiran' => 'hadir', 'jumlah_tamu' => 2, 'ucapan_doa' => 'Selamat menempuh hidup baru Kenzo & Hana! Undangannya bersih banget dan manis sekali vibes-nya.'],
+                    ['nama_tamu' => 'Michelle Tan', 'status_kehadiran' => 'hadir', 'jumlah_tamu' => 1, 'ucapan_doa' => 'Happy wedding dear Hana & Kenzo! Semoga selalu penuh kehangatan dan kebahagiaan setiap hari.'],
+                    ['nama_tamu' => 'Rizky Pratama', 'status_kehadiran' => 'hadir', 'jumlah_tamu' => 2, 'ucapan_doa' => 'Sampai jumpa di Kemang! Semoga lancar sampai hari H dan langgeng selamanya.'],
+                ],
+            ],
+
             'noir-elegance' => [
                 'pria' => [
                     'panggilan' => 'Alvaro',

@@ -9,6 +9,7 @@
     $adalahMidnight = $varian === 'midnight';
     $adalahEmerald = $varian === 'emerald';
     $adalahPearl = $varian === 'pearl';
+    $adalahKorean = $varian === 'korean';
 
     $kelasKapsul = match (true) {
         $adalahNoir => 'bg-[#0E0D14]/94 border-[#D4AF37]/55 text-[#F5EFE6] shadow-[0_18px_42px_-10px_rgba(0,0,0,0.88)]',
@@ -16,6 +17,7 @@
         $adalahMidnight => 'bg-[#0A1428]/94 border-[#C5D4EA]/50 text-[#F2F6FC] shadow-[0_18px_42px_-10px_rgba(4,9,20,0.9)]',
         $adalahEmerald => 'bg-[#081F18]/94 border-[#E5C98B]/55 text-[#F6F8F5] shadow-[0_18px_42px_-10px_rgba(4,16,12,0.9)]',
         $adalahPearl => 'bg-[#FFFFFF]/96 border-[#B8C4D4]/75 text-[#1E2530] shadow-[0_18px_38px_-10px_rgba(30,37,48,0.22)]',
+        $adalahKorean => 'bg-[#FDFBF7]/96 border-[#DFD3C6]/85 text-[#2C2624] shadow-[0_18px_36px_-10px_rgba(44,38,36,0.18)]',
         default => 'bg-[#FBF8F3]/96 border-[#9E7B4F]/55 text-[#3B2E25] shadow-[0_18px_38px_-10px_rgba(59,46,37,0.34)]',
     };
 
@@ -25,6 +27,7 @@
         $adalahMidnight => 'bg-gradient-to-b from-[#F4F8FF] via-[#DCE6F5] to-[#B5C8E4] text-[#071022] shadow-sm',
         $adalahEmerald => 'bg-gradient-to-b from-[#F7E8C3] via-[#E5C98B] to-[#C29E52] text-[#071D17] shadow-sm',
         $adalahPearl => 'bg-gradient-to-b from-[#333E50] via-[#1E2530] to-[#131820] text-[#F7F9FC] shadow-sm',
+        $adalahKorean => 'bg-[#2C2624] text-[#FDFBF7] shadow-xs',
         default => 'bg-gradient-to-b from-[#8B6B43] via-[#6E5436] to-[#58432B] text-[#FAF6EE] shadow-sm',
     };
 
@@ -34,6 +37,7 @@
         $adalahMidnight => 'text-[#DCE6F5]/78 hover:text-white hover:bg-white/8',
         $adalahEmerald => 'text-[#E7F0EB]/78 hover:text-[#F4E4BC] hover:bg-white/8',
         $adalahPearl => 'text-[#3F4A5C]/78 hover:text-[#1E2530] hover:bg-[#1E2530]/6',
+        $adalahKorean => 'text-[#7D6E68]/82 hover:text-[#2C2624] hover:bg-[#2C2624]/5',
         default => 'text-[#3B2E25]/74 hover:text-[#3B2E25] hover:bg-[#9E7B4F]/10',
     };
 

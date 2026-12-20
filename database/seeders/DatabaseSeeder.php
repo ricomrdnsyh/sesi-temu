@@ -40,6 +40,16 @@ class DatabaseSeeder extends Seeder
                     'aktif' => true,
                 ],
                 [
+                    'nama_tema' => 'Korean Minimalist',
+                    'slug' => 'korean-minimalist',
+                    'kategori' => 'modern',
+                    'tier' => 'premium',
+                    'harga' => 99000,
+                    'lokasi_view' => 'tema.korean-minimalist.index',
+                    'gambar_pratinjau' => 'aset-demo/tema-korean-minimalist.webp',
+                    'aktif' => true,
+                ],
+                [
                     'nama_tema' => 'Noir Elegance',
                     'slug' => 'noir-elegance',
                     'kategori' => 'elegan',

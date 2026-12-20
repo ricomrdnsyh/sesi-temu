@@ -237,6 +237,27 @@
         <span class="absolute top-[18%] left-[16%] w-3 h-3 rounded-full bg-[#EEDAD4]/60 blur-[1px] animasi-melayang"></span>
         <span class="absolute top-[35%] right-[24%] w-3.5 h-3.5 rounded-full bg-[#C8A464]/55 blur-[1px] animasi-melayang" style="animation-delay: 1.3s;"></span>
     </div>
+@elseif ($efekMotion === 'cahaya-pagi')
+    <div aria-hidden="true" class="pointer-events-none absolute inset-0 overflow-hidden lapis-3d z-[16]" style="--depth: 16px; --pz: 22px;">
+        <div class="absolute -top-24 left-[14%] w-52 h-[135%] bg-gradient-to-b from-[#EBD5C8]/26 via-[#FDFBF7]/14 to-transparent blur-2xl animasi-sinar"></div>
+        <div class="absolute -top-20 right-[12%] w-40 h-[120%] bg-gradient-to-b from-[#D4A5A5]/18 via-transparent to-transparent blur-2xl animasi-sinar" style="animation-delay: 2.6s;"></div>
+        @foreach ([
+            ['left: 14%;', 'w-2.5 h-1.5 bg-[#D4A5A5]/68 rounded-tl-full rounded-br-full', '0.2s', '12s'],
+            ['left: 38%;', 'w-2 h-1.5 bg-[#C8B2A3]/72 rounded-tr-full rounded-bl-full', '3.1s', '14s'],
+            ['left: 64%;', 'w-2.5 h-1.5 bg-[#DDB4B4]/65 rounded-tl-full rounded-br-full', '1.6s', '13s'],
+            ['left: 84%;', 'w-2 h-1.5 bg-[#B8A396]/62 rounded-tr-full rounded-bl-full', '4.4s', '12.5s'],
+        ] as [$posisi, $bentuk, $jeda, $durasi])
+            <span class="absolute -top-6 {{ $bentuk }} animasi-kelopak-3d" style="{{ $posisi }} animation-delay: {{ $jeda }}; animation-duration: {{ $durasi }};"></span>
+        @endforeach
+        @foreach ([
+            ['bottom: 24%; left: 16%;', 'w-1.5 h-1.5', '0.4s'],
+            ['bottom: 38%; right: 18%;', 'w-2 h-2', '1.8s'],
+            ['bottom: 28%; left: 74%;', 'w-1.5 h-1.5', '2.9s'],
+            ['bottom: 48%; left: 22%;', 'w-1.5 h-1.5', '1.1s'],
+        ] as [$posisi, $ukuran, $jeda])
+            <span class="absolute rounded-full {{ $ukuran }} bg-[#C99B9B]/65 shadow-[0_0_8px_rgba(212,165,165,0.45)] animasi-debu-emas" style="{{ $posisi }} animation-delay: {{ $jeda }};"></span>
+        @endforeach
+    </div>
 @elseif ($efekMotion === 'halus')
     <div aria-hidden="true" class="pointer-events-none absolute inset-0 overflow-hidden lapis-3d" style="--depth: 14px; --pz: 18px;">
         <div class="absolute -top-16 left-[28%] w-32 h-[125%] bg-gradient-to-b from-white/12 via-transparent to-transparent blur-xl animasi-sinar"></div>

@@ -373,6 +373,12 @@ class Tema extends Model
                 'dukungan_tf' => true,
                 'warna_aksen' => '#18181B',
             ],
+            'korean-minimalist' => [
+                'font_label' => 'Cormorant Garamond + Plus Jakarta Sans',
+                'deskripsi' => 'Undangan modern bergaya studio wedding Seoul dengan latar milk cream, cahaya pagi lembut, kalender mini, dan tipografi tipis yang bersih.',
+                'dukungan_tf' => true,
+                'warna_aksen' => '#7D6E68',
+            ],
             'noir-elegance' => [
                 'font_label' => 'Cinzel Royal + Cormorant Garamond',
                 'deskripsi' => 'Nuansa ballroom malam gelap eksklusif berpadu kilau emas sampanye dan monogram mewah.',
@@ -697,6 +703,7 @@ class Tema extends Model
             'vintage-floral' => 'musik/until-i-found-you.mp3',
             'golden-floral' => 'musik/beautiful-in-white.mp3',
             'editorial-monokrom' => 'musik/until-i-found-you.mp3',
+            'korean-minimalist' => 'musik/penjaga-hati.mp3',
             'noir-elegance' => 'musik/cant-help-falling-in-love.mp3',
             'ivory-elegance' => 'musik/beautiful-in-white.mp3',
             'burgundy-elegance' => 'musik/a-thousand-years.mp3',
@@ -752,6 +759,7 @@ class Tema extends Model
             'vintage-floral' => '#4E372A',
             'golden-floral' => '#875705',
             'editorial-monokrom' => '#141418',
+            'korean-minimalist' => '#FDFBF7',
             default => '#1D2F47',
         };
     }
@@ -761,7 +769,7 @@ class Tema extends Model
      */
     public static function statusBarBrowserGelap(?string $slug): bool
     {
-        return ! in_array($slug, ['ivory-elegance', 'pearl-elegance'], true);
+        return ! in_array($slug, ['ivory-elegance', 'pearl-elegance', 'korean-minimalist'], true);
     }
 
     /**
@@ -835,6 +843,28 @@ class Tema extends Model
                 'tagline' => 'The Wedding Edition',
                 'gelap' => true,
                 'editorial' => true,
+                'islami' => false,
+            ],
+            'korean-minimalist' => [
+                'latar_css' => 'radial-gradient(circle at 50% 40%, #8C7C73 0%, #63554E 54%, #3D332E 100%)',
+                'lantai_hex' => '#F6F1EA',
+                'layar_kiri_bg' => 'linear-gradient(180deg, #FFFFFF 0%, #FDFBF7 55%, #F5EFE7 100%)',
+                'layar_kiri_teks' => '#2C2624',
+                'kotak_countdown_bg' => '#FFFFFF',
+                'kotak_countdown_teks' => '#2C2624',
+                'tombol_kiri_bg' => '#2C2624',
+                'tombol_kiri_teks' => '#FDFBF7',
+                'kartu_arch_bg' => '#FFFFFF',
+                'kartu_arch_teks' => '#2C2624',
+                'tengah_scrim' => 'radial-gradient(ellipse at center, rgba(253,251,247,0.90) 30%, rgba(246,241,234,0.46) 74%, rgba(246,241,234,0.04) 100%)',
+                'tengah_teks' => '#2C2624',
+                'tengah_aksen' => '#8A7870',
+                'kanan_bg' => '#FDFBF7',
+                'kanan_teks' => '#2C2624',
+                'tanggal_pendek' => '20 · 03 · 27',
+                'tagline' => 'Seoul Studio Lookbook',
+                'gelap' => false,
+                'editorial' => false,
                 'islami' => false,
             ],
             'noir-elegance' => [

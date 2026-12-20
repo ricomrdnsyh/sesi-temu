@@ -35,6 +35,7 @@
             'midnight-elegance' => 'rounded-full border-2 border-[#C5D4EA] bg-[#0F1E3A]/94 text-[#F2F6FC] shadow-lg',
             'emerald-elegance' => 'rounded-full border-2 border-[#E5C98B] bg-[#0B2A22]/94 text-[#F4E4BC] shadow-lg',
             'pearl-elegance' => 'rounded-full border-2 border-[#C7D0DC] bg-[#1E2530]/94 text-[#F7F9FC] shadow-lg',
+            'korean-minimalist' => 'rounded-full border border-[#D8CBBF] bg-[#FDFBF7]/94 text-[#262220] shadow-md',
             default => 'rounded-full border-2 border-[#D4AF37] bg-[#141418]/92 text-[#F3E5AB] shadow-lg',
         };
     @endphp

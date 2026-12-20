@@ -293,6 +293,17 @@
             'tajam' => true,
             'nama_class' => 'ed-serif font-serif text-[1.9rem] sm:text-[2.15rem] font-normal uppercase tracking-[0.14em]',
         ],
+        'korean-minimalist' => [
+            'bg' => 'radial-gradient(circle at 50% 42%, #FFFFFF 0%, #FDFBF7 56%, #F3EBE2 100%)',
+            'teks' => '#262220',
+            'aksen' => '#C48F8F',
+            'aksen_lembut' => 'rgba(216, 203, 191, 0.72)',
+            'pendar' => 'rgba(212, 165, 165, 0.16)',
+            'eyebrow' => 'The Wedding Of',
+            'bismillah' => false,
+            'tajam' => true,
+            'nama_class' => 'kr-serif font-serif text-[2.05rem] sm:text-[2.3rem] font-light tracking-[0.04em]',
+        ],
     ];
 
     $gayaIntro = $daftarGayaIntro[$slugIntro] ?? $daftarGayaIntro['classic-floral'];
