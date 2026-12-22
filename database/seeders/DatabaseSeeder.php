@@ -173,6 +173,15 @@ class DatabaseSeeder extends Seeder
                     'aktif' => true,
                 ],
                 [
+                    'nama_tema' => 'Lavender Floral',
+                    'slug' => 'lavender-floral',
+                    'kategori' => 'floral',
+                    'harga' => 129000,
+                    'lokasi_view' => 'tema.lavender-floral.index',
+                    'gambar_pratinjau' => 'aset-demo/tema-lavender-floral.webp',
+                    'aktif' => true,
+                ],
+                [
                     'nama_tema' => 'Jawa Kedaton',
                     'slug' => 'jawa-kedaton',
                     'kategori' => 'adat',

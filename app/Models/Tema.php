@@ -429,6 +429,12 @@ class Tema extends Model
                 'dukungan_tf' => true,
                 'warna_aksen' => '#C97A8F',
             ],
+            'lavender-floral' => [
+                'font_label' => 'Playfair Display + Wisteria Dreams Motion',
+                'deskripsi' => 'Taman air mancur lengkung marmer putih bermandikan cahaya krem pagi dengan juntaian wisteria ungu pastel, anggrek plum, mawar lavender, dan kupu-kupu lilac.',
+                'dukungan_tf' => true,
+                'warna_aksen' => '#8A4E99',
+            ],
             'jawa-kedaton' => [
                 'font_label' => 'Berkshire Swash + Marcellus',
                 'deskripsi' => 'Keagungan keraton Jawa dalam balutan krem keemasan, dengan joglo, wayang kulit, dan batik Kawung yang elegan.',
@@ -682,6 +688,7 @@ class Tema extends Model
             'golden-floral' => 'musik/beautiful-in-white.mp3',
             'ruby-floral' => 'musik/a-thousand-years.mp3',
             'blossom-floral' => 'musik/beautiful-in-white.mp3',
+            'lavender-floral' => 'musik/a-thousand-years.mp3',
             'editorial-monokrom' => 'musik/until-i-found-you.mp3',
             'korean-minimalist' => 'musik/penjaga-hati.mp3',
             'noir-elegance' => 'musik/cant-help-falling-in-love.mp3',
@@ -740,6 +747,7 @@ class Tema extends Model
             'golden-floral' => '#875705',
             'ruby-floral' => '#5C1124',
             'blossom-floral' => '#FAF6F0',
+            'lavender-floral' => '#FAF5FC',
             'editorial-monokrom' => '#141418',
             'korean-minimalist' => '#FDFBF7',
             default => '#1D2F47',
@@ -751,7 +759,7 @@ class Tema extends Model
      */
     public static function statusBarBrowserGelap(?string $slug): bool
     {
-        return ! in_array($slug, ['ivory-elegance', 'pearl-elegance', 'korean-minimalist', 'blossom-floral'], true);
+        return ! in_array($slug, ['ivory-elegance', 'pearl-elegance', 'korean-minimalist', 'blossom-floral', 'lavender-floral'], true);
     }
 
     /**
@@ -1152,6 +1160,28 @@ class Tema extends Model
                 'kanan_bg' => '#F4ECE3',
                 'kanan_teks' => '#4A3F38',
                 'tanggal_pendek' => '25 · 04 · 27',
+                'tagline' => 'The Wedding Of',
+                'gelap' => false,
+                'editorial' => false,
+                'islami' => false,
+            ],
+            'lavender-floral' => [
+                'latar_css' => 'radial-gradient(circle at 50% 38%, #9B74A8 0%, #744985 54%, #4D2A5C 100%)',
+                'lantai_hex' => '#FAF5FC',
+                'layar_kiri_bg' => 'linear-gradient(180deg, #FDFBFE 0%, #F1E7F6 100%)',
+                'layar_kiri_teks' => '#3B2046',
+                'kotak_countdown_bg' => '#FFFFFF',
+                'kotak_countdown_teks' => '#3B2046',
+                'tombol_kiri_bg' => '#8A4E99',
+                'tombol_kiri_teks' => '#FFFFFF',
+                'kartu_arch_bg' => '#FFFFFF',
+                'kartu_arch_teks' => '#3B2046',
+                'tengah_scrim' => 'radial-gradient(ellipse at center, rgba(255,253,255,0.92) 28%, rgba(250,245,252,0.46) 68%, rgba(250,245,252,0.05) 100%)',
+                'tengah_teks' => '#3B2046',
+                'tengah_aksen' => '#8A4E99',
+                'kanan_bg' => '#F1E7F6',
+                'kanan_teks' => '#3B2046',
+                'tanggal_pendek' => '02 · 05 · 27',
                 'tagline' => 'The Wedding Of',
                 'gelap' => false,
                 'editorial' => false,

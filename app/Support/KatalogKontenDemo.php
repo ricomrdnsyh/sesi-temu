@@ -2670,6 +2670,111 @@ class KatalogKontenDemo
                 ],
             ],
 
+            'lavender-floral' => [
+                'pria' => [
+                    'panggilan' => 'Naufal',
+                    'lengkap' => 'Naufal Reyhan Pratama, S.Kom.',
+                    'ayah' => 'Bpk. Agus Pratama',
+                    'ibu' => 'Ibu Rahma Wati',
+                ],
+                'wanita' => [
+                    'panggilan' => 'Alya',
+                    'lengkap' => 'Alya Shafira Putri, S.Psi.',
+                    'ayah' => 'Bpk. Ridwan Hakim',
+                    'ibu' => 'Ibu Nining Sari',
+                ],
+                'foto_pria' => 'aset-demo/galeri/lavender-floral/pria.webp',
+                'foto_wanita' => 'aset-demo/galeri/lavender-floral/wanita.webp',
+                'foto_sampul' => 'aset-demo/sampul-lavender-floral.webp',
+                'foto_pembuka' => 'aset-demo/galeri/lavender-floral/galeri-02.webp',
+                'foto_penutup' => 'aset-demo/galeri/lavender-floral/galeri-03.webp',
+                'musik_latar' => 'musik/a-thousand-years.mp3',
+                'hari_lagi' => 119,
+                'sosial_media' => [
+                    'instagram_pria' => 'naufal.reyhan',
+                    'instagram_wanita' => 'alya.shafira',
+                ],
+                'dress_code' => [
+                    'catatan' => 'Wisteria Marble Garden — Pearl White, Soft Lilac Mist, Pastel Lavender, Amethyst Orchid, atau Deep Plum.',
+                    'warna' => ['#FFFFFF', '#F6EFF9', '#D6B4E2', '#8B569A', '#5E3369'],
+                ],
+                'turut_mengundang' => [
+                    'pihak_wanita' => "Keluarga Besar Bpk. Ridwan Hakim\nKeluarga Besar Ibu Nining Sari",
+                    'pihak_pria' => "Keluarga Besar Bpk. Agus Pratama\nKeluarga Besar Ibu Rahma Wati",
+                ],
+                'kutipan_ayat' => 'Dan di antara tanda-tanda kebesaran-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang. (QS. Ar-Rum: 21)',
+                'cerita_cinta' => [
+                    [
+                        'judul' => 'Pertemuan di Bawah Lengkung Wisteria',
+                        'tanggal' => 'Januari 2024',
+                        'cerita' => 'Berawal dari pertemuan singkat di sebuah galeri seni yang tenang, percakapan hangat kami tumbuh menjadi rasa percaya yang menenangkan hati.',
+                        'foto' => 'aset-demo/galeri/lavender-floral/galeri-02.webp',
+                    ],
+                    [
+                        'judul' => 'Ikatan Janji di Taman Marmer',
+                        'tanggal' => 'Oktober 2026',
+                        'cerita' => 'Disaksikan keluarga tercinta dan harumnya anggrek ungu serta lavender segar, kami memantapkan hati untuk melangkah menuju ikatan suci.',
+                        'foto' => 'aset-demo/galeri/lavender-floral/galeri-04.webp',
+                    ],
+                    [
+                        'judul' => 'Babak Baru Seumur Hidup',
+                        'tanggal' => 'Mei 2027',
+                        'cerita' => 'Dengan doa restu kedua orang tua, kami bersiap menapaki kehidupan rumah tangga yang dipenuhi kasih sayang dan ketenteraman.',
+                        'foto' => 'aset-demo/galeri/lavender-floral/galeri-03.webp',
+                    ],
+                ],
+                'live_streaming' => [
+                    'aktif' => true,
+                    'platform' => 'YouTube Live Wisteria Pavilion',
+                    'link' => 'https://youtube.com',
+                ],
+                'alamat_kado_fisik' => 'Jl. Bukit Pakar Timur No. 42, Ciburial, Cimenyan, Bandung 40198',
+                'acara' => [
+                    [
+                        'nama_acara' => 'Akad Nikah',
+                        'waktu_mulai' => '08:00:00',
+                        'waktu_selesai' => '10:00:00',
+                        'zona_waktu' => 'WIB',
+                        'nama_tempat' => 'Wisteria Marble Pavilion',
+                        'alamat_lengkap' => 'Jl. Bukit Pakar Timur No. 42, Ciburial, Bandung',
+                        'link_maps' => 'https://maps.google.com/?q=Bukit+Pakar+Timur+Bandung',
+                    ],
+                    [
+                        'nama_acara' => 'Resepsi Taman Wisteria',
+                        'waktu_mulai' => '11:30:00',
+                        'waktu_selesai' => '14:30:00',
+                        'zona_waktu' => 'WIB',
+                        'nama_tempat' => 'The Lavender Fountain Courtyard',
+                        'alamat_lengkap' => 'Jl. Bukit Pakar Timur No. 42, Ciburial, Bandung',
+                        'link_maps' => 'https://maps.google.com/?q=Bukit+Pakar+Timur+Bandung',
+                    ],
+                ],
+                'galeri' => [
+                    ['lokasi_foto' => 'aset-demo/galeri/lavender-floral/galeri-01.webp', 'keterangan' => 'Potret Bahagia di Lengkung Marmer Wisteria'],
+                    ['lokasi_foto' => 'aset-demo/galeri/lavender-floral/galeri-02.webp', 'keterangan' => 'Langkah Berdua di Tepi Air Mancur Taman'],
+                    ['lokasi_foto' => 'aset-demo/galeri/lavender-floral/galeri-03.webp', 'keterangan' => 'Pelukan Hangat di Bawah Juntaian Wisteria'],
+                    ['lokasi_foto' => 'aset-demo/galeri/lavender-floral/galeri-04.webp', 'keterangan' => 'Cincin Janji Suci & Buket Anggrek Ungu'],
+                    ['lokasi_foto' => 'aset-demo/galeri/lavender-floral/galeri-05.webp', 'keterangan' => 'Senyum Lembut Menyambut Hari Bahagia'],
+                    ['lokasi_foto' => 'aset-demo/galeri/lavender-floral/galeri-06.webp', 'keterangan' => 'Momen Intim di Cahaya Pagi Taman Marmer'],
+                    ['lokasi_foto' => 'aset-demo/galeri/lavender-floral/galeri-07.webp', 'keterangan' => 'Tawa Bahagia di Halaman Air Mancur'],
+                    ['lokasi_foto' => 'aset-demo/galeri/lavender-floral/galeri-08.webp', 'keterangan' => 'Potret Mempelai Pria dalam Balutan Champagne'],
+                    ['lokasi_foto' => 'aset-demo/galeri/lavender-floral/galeri-09.webp', 'keterangan' => 'Keanggunan Mempelai Wanita & Buket Wisteria'],
+                    ['lokasi_foto' => 'aset-demo/galeri/lavender-floral/galeri-10.webp', 'keterangan' => 'Detail Cincin Berlian di Kotak Beludru Lilac'],
+                ],
+                'amplop' => [
+                    ['nama_bank' => 'BCA', 'nomor_rekening' => '7420815934', 'atas_nama' => 'Naufal Reyhan Pratama'],
+                    ['nama_bank' => 'Mandiri', 'nomor_rekening' => '1320084719253', 'atas_nama' => 'Alya Shafira Putri'],
+                ],
+                'ucapan' => [
+                    ['nama_tamu' => 'Farhan & Nadya', 'status_kehadiran' => 'hadir', 'jumlah_tamu' => 2, 'ucapan_doa' => 'Nuansa wisteria dan taman marmernya manis banget! Selamat menempuh hidup baru Naufal & Alya!'],
+                    ['nama_tamu' => 'Putri Rahmawati', 'status_kehadiran' => 'hadir', 'jumlah_tamu' => 2, 'ucapan_doa' => 'Semoga rumah tangga kalian selalu dipenuhi keberkahan, kedamaian, dan kasih sayang selamanya.'],
+                    ['nama_tamu' => 'Bagas Prakoso', 'status_kehadiran' => 'hadir', 'jumlah_tamu' => 1, 'ucapan_doa' => 'Selamat bro Naufal & Alya! Lancar terus sampai hari bahagia!'],
+                    ['nama_tamu' => 'Keluarga Bpk. Santoso', 'status_kehadiran' => 'hadir', 'jumlah_tamu' => 3, 'ucapan_doa' => 'Barakallahu lakuma wa baraka alaikuma. Semoga menjadi keluarga sakinah, mawaddah, warahmah.'],
+                    ['nama_tamu' => 'Keisha & Arman', 'status_kehadiran' => 'ragu', 'jumlah_tamu' => 2, 'ucapan_doa' => 'Doa terbaik kami selalu menyertai perjalanan cinta kalian berdua!'],
+                    ['nama_tamu' => 'Rafi Gunawan', 'status_kehadiran' => 'hadir', 'jumlah_tamu' => 2, 'ucapan_doa' => 'Happy wedding Naufal & Alya! Langgeng hingga menua bersama!'],
+                ],
+            ],
+
             'islami-syari' => [
                 'pria' => [
                     'panggilan' => 'Zayd',
