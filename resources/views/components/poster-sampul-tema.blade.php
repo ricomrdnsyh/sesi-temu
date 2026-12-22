@@ -31,6 +31,7 @@
     $adalahVintageFloral = $tema->slug === 'vintage-floral';
     $adalahGoldenFloral = $tema->slug === 'golden-floral';
     $adalahRubyFloral = $tema->slug === 'ruby-floral';
+    $adalahBlossomFloral = $tema->slug === 'blossom-floral';
     $adalahEditorialMonokrom = $tema->slug === 'editorial-monokrom';
     $adalahKoreanMinimalist = $tema->slug === 'korean-minimalist';
     $adalahLuxuryNoir = $tema->slug === 'noir-elegance';
@@ -224,6 +225,13 @@
         ]
         : [];
 
+    $asetPosterBlossom = $adalahBlossomFloral
+        ? [
+            'mahkota' => asset('aset-tema/blossom-floral/mahkota-blossom.webp?v=1'),
+            'heroPoster' => asset('aset-tema/blossom-floral/hero-poster.webp?v=1'),
+        ]
+        : [];
+
     $asetPosterEditorial = $adalahEditorialMonokrom
         ? [
             'latar' => asset('aset-tema/editorial-monokrom/latar-utama.webp'),
@@ -289,6 +297,7 @@
         $adalahVintageFloral,
         $adalahGoldenFloral,
         $adalahRubyFloral,
+        $adalahBlossomFloral,
         $adalahAdatJawa,
         $adalahJawaEmerald,
         $adalahJawaMaroon,
@@ -312,6 +321,7 @@
         $adalahVintageFloral ||
         $adalahGoldenFloral ||
         $adalahRubyFloral ||
+        $adalahBlossomFloral ||
         $adalahRoyalIvory ||
         $adalahPearlElegance ||
         $adalahKoreanMinimalist ||
@@ -334,9 +344,10 @@
             !$adalahMidnightElegance &&
             !$adalahEmeraldElegance &&
             empty($poster['gelap']));
-    $homeHeroGelap = $adalahClassicFloral || $adalahEnchantedFloral || $adalahRoseFloral || $adalahAzureFloral || $adalahSapphireFloral || $adalahVintageFloral || $adalahGoldenFloral || $adalahRubyFloral || $adalahPearlElegance || $adalahKoreanMinimalist;
+    $homeHeroGelap = $adalahClassicFloral || $adalahEnchantedFloral || $adalahRoseFloral || $adalahAzureFloral || $adalahSapphireFloral || $adalahVintageFloral || $adalahGoldenFloral || $adalahRubyFloral || $adalahBlossomFloral || $adalahPearlElegance || $adalahKoreanMinimalist;
 
     $statusInteriorGelap =
+        $adalahBlossomFloral ||
         $adalahPearlElegance ||
         $adalahKoreanMinimalist ||
         (!$adalahEditorialMonokrom &&
@@ -807,6 +818,38 @@
                         </p>
                     </div>
                 </div>
+            @elseif ($adalahBlossomFloral)
+                <div class="relative w-full h-full overflow-hidden text-center" style="background: #FAF6F0;">
+                    <img src="{{ $asetPosterBlossom['heroPoster'] }}" alt="{{ $tema->nama_tema }}" loading="lazy"
+                        class="absolute inset-0 w-full h-full object-cover object-center">
+                    <div class="absolute z-20 flex flex-col items-center justify-center text-center"
+                        style="inset: 23% 14% 32% 14%;">
+                        <img src="{{ $asetPosterBlossom['mahkota'] }}" alt="" aria-hidden="true"
+                            loading="lazy" class="mx-auto" style="width: 9.8cqw; margin-bottom: 0.45cqw;">
+                        <p class="uppercase font-bold leading-none"
+                            style="font-size: 0.92cqw; letter-spacing: 0.24em; color: #648266;">
+                            The Wedding Of
+                        </p>
+                        <p class="font-serif-poster font-bold leading-[1.06]"
+                            style="margin-top: 0.8cqw; font-size: 3.45cqw; color: #4A3F38;">
+                            {{ $priaPanggilan }}
+                        </p>
+                        <div class="flex items-center justify-center gap-[0.85cqw]" style="margin: 0.25cqw 0;">
+                            <span style="height: 0.15cqw; width: 2.5cqw; background: rgba(196,165,109,0.92);"></span>
+                            <span class="font-script leading-none"
+                                style="font-size: 2.85cqw; color: #C97A8F;">&amp;</span>
+                            <span style="height: 0.15cqw; width: 2.5cqw; background: rgba(196,165,109,0.92);"></span>
+                        </div>
+                        <p class="font-serif-poster font-bold leading-[1.06]"
+                            style="font-size: 3.45cqw; color: #4A3F38;">
+                            {{ $wanitaPanggilan }}
+                        </p>
+                        <p class="uppercase font-bold leading-none"
+                            style="margin-top: 1.1cqw; font-size: 1.02cqw; letter-spacing: 0.22em; color: #73645B;">
+                            {{ $poster['tanggal_pendek'] }}
+                        </p>
+                    </div>
+                </div>
             @elseif ($adalahAdatJawa)
                 <div class="relative w-full h-full overflow-hidden text-center" style="background: #3B2316;">
                     <img src="{{ $asetPosterJawa['heroPoster'] }}" alt="{{ $tema->nama_tema }}" loading="lazy"
@@ -1224,6 +1267,7 @@
                     $adalahVintageFloral ||
                     $adalahGoldenFloral ||
                     $adalahRubyFloral ||
+                    $adalahBlossomFloral ||
                     $adalahAdatJawa ||
                     $adalahJawaEmerald ||
                     $adalahJawaMaroon ||
@@ -1254,6 +1298,7 @@
                         $adalahVintageFloral => 'vintage-floral',
                         $adalahGoldenFloral => 'golden-floral',
                         $adalahRubyFloral => 'ruby-floral',
+                        $adalahBlossomFloral => 'blossom-floral',
                         $adalahAdatJawa => 'adat-jawa',
                         $adalahJawaEmerald => 'jawa-emerald',
                         $adalahJawaMaroon => 'jawa-maroon',
@@ -1275,7 +1320,7 @@
                         $adalahKoreanMinimalist => 'korean-minimalist',
                         default => 'sunda-heritage',
                     };
-                    $versiSampulMockup = $adalahKoreanMinimalist ? '5' : ($adalahSapphireFloral ? '2' : '1');
+                    $versiSampulMockup = $adalahKoreanMinimalist ? '5' : (($adalahSapphireFloral || $adalahBlossomFloral) ? '2' : '1');
                     $urlSampulMockup = asset("aset-tema/{$folderSampulMockup}/sampul-mockup.webp?v={$versiSampulMockup}");
                 @endphp
 

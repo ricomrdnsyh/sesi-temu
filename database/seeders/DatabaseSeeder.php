@@ -164,6 +164,15 @@ class DatabaseSeeder extends Seeder
                     'aktif' => true,
                 ],
                 [
+                    'nama_tema' => 'Blossom Floral',
+                    'slug' => 'blossom-floral',
+                    'kategori' => 'floral',
+                    'harga' => 129000,
+                    'lokasi_view' => 'tema.blossom-floral.index',
+                    'gambar_pratinjau' => 'aset-demo/tema-blossom-floral.webp',
+                    'aktif' => true,
+                ],
+                [
                     'nama_tema' => 'Jawa Kedaton',
                     'slug' => 'jawa-kedaton',
                     'kategori' => 'adat',

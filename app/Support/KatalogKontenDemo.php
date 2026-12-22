@@ -2565,6 +2565,111 @@ class KatalogKontenDemo
                 ],
             ],
 
+            'blossom-floral' => [
+                'pria' => [
+                    'panggilan' => 'Gavin',
+                    'lengkap' => 'Gavin Pratama Wijaya, S.Ars.',
+                    'ayah' => 'Bpk. Hendrawan Wijaya',
+                    'ibu' => 'Ibu Melati Kusuma',
+                ],
+                'wanita' => [
+                    'panggilan' => 'Freya',
+                    'lengkap' => 'Freya Aulia Anindita, S.Ds.',
+                    'ayah' => 'Bpk. Bambang Anindito',
+                    'ibu' => 'Ibu Dewi Kartika',
+                ],
+                'foto_pria' => 'aset-demo/galeri/blossom-floral/pria.webp',
+                'foto_wanita' => 'aset-demo/galeri/blossom-floral/wanita.webp',
+                'foto_sampul' => 'aset-demo/sampul-blossom-floral.webp',
+                'foto_pembuka' => 'aset-demo/galeri/blossom-floral/galeri-02.webp',
+                'foto_penutup' => 'aset-demo/galeri/blossom-floral/galeri-03.webp',
+                'musik_latar' => 'musik/beautiful-in-white.mp3',
+                'hari_lagi' => 112,
+                'sosial_media' => [
+                    'instagram_pria' => 'gavin.pratama',
+                    'instagram_wanita' => 'freya.anindita',
+                ],
+                'dress_code' => [
+                    'catatan' => 'Airy White Secret Garden — Pearl White, Warm Ivory, Pastel Blush Pink, Soft Sage Leaf, atau Champagne.',
+                    'warna' => ['#FFFFFF', '#F4ECE3', '#F2C6D4', '#C97A8F', '#648266'],
+                ],
+                'turut_mengundang' => [
+                    'pihak_wanita' => "Keluarga Besar Bpk. Bambang Anindito\nKeluarga Besar Ibu Dewi Kartika",
+                    'pihak_pria' => "Keluarga Besar Bpk. Hendrawan Wijaya\nKeluarga Besar Ibu Melati Kusuma",
+                ],
+                'kutipan_ayat' => 'Dan di antara tanda-tanda kebesaran-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang. (QS. Ar-Rum: 21)',
+                'cerita_cinta' => [
+                    [
+                        'judul' => 'Langkah Awal di Taman Pagi',
+                        'tanggal' => 'Desember 2023',
+                        'cerita' => 'Berawal dari obrolan hangat tentang desain di sebuah taman kaca yang tenang, kami menyadari ada rasa nyaman yang tak pernah kami temukan sebelumnya.',
+                        'foto' => 'aset-demo/galeri/blossom-floral/galeri-02.webp',
+                    ],
+                    [
+                        'judul' => 'Janji Suci di Bawah Cahaya Pagi',
+                        'tanggal' => 'September 2026',
+                        'cerita' => 'Dikelilingi keluarga tercinta dan harumnya mawar putih serta peony pastel, kami mengikat komitmen untuk melangkah seumur hidup bersama.',
+                        'foto' => 'aset-demo/galeri/blossom-floral/galeri-04.webp',
+                    ],
+                    [
+                        'judul' => 'Menuju Pelaminan Impian',
+                        'tanggal' => 'April 2027',
+                        'cerita' => 'Dengan doa restu kedua orang tua, kami siap menyambut babak baru kehidupan sebagai pasangan suami istri yang saling menjaga.',
+                        'foto' => 'aset-demo/galeri/blossom-floral/galeri-03.webp',
+                    ],
+                ],
+                'live_streaming' => [
+                    'aktif' => true,
+                    'platform' => 'YouTube Live Blossom Conservatory',
+                    'link' => 'https://youtube.com',
+                ],
+                'alamat_kado_fisik' => 'Jl. Ciumbuleuit Atas No. 28, Hegarmanah, Cidadap, Bandung 40141',
+                'acara' => [
+                    [
+                        'nama_acara' => 'Akad Nikah',
+                        'waktu_mulai' => '08:00:00',
+                        'waktu_selesai' => '10:00:00',
+                        'zona_waktu' => 'WIB',
+                        'nama_tempat' => 'The White Glasshouse Chapel',
+                        'alamat_lengkap' => 'Jl. Ciumbuleuit Atas No. 28, Cidadap, Bandung',
+                        'link_maps' => 'https://maps.google.com/?q=Ciumbuleuit+Bandung',
+                    ],
+                    [
+                        'nama_acara' => 'Resepsi Secret Garden',
+                        'waktu_mulai' => '11:30:00',
+                        'waktu_selesai' => '14:30:00',
+                        'zona_waktu' => 'WIB',
+                        'nama_tempat' => 'Blossom Conservatory Courtyard',
+                        'alamat_lengkap' => 'Jl. Ciumbuleuit Atas No. 28, Cidadap, Bandung',
+                        'link_maps' => 'https://maps.google.com/?q=Ciumbuleuit+Bandung',
+                    ],
+                ],
+                'galeri' => [
+                    ['lokasi_foto' => 'aset-demo/galeri/blossom-floral/galeri-01.webp', 'keterangan' => 'Potret Bahagia di Gerbang Konservatori Putih'],
+                    ['lokasi_foto' => 'aset-demo/galeri/blossom-floral/galeri-02.webp', 'keterangan' => 'Langkah Berdua di Tepi Air Mancur Taman'],
+                    ['lokasi_foto' => 'aset-demo/galeri/blossom-floral/galeri-03.webp', 'keterangan' => 'Pelukan Hangat di Bawah Cahaya Pagi'],
+                    ['lokasi_foto' => 'aset-demo/galeri/blossom-floral/galeri-04.webp', 'keterangan' => 'Cincin Janji Suci & Buket Lili Putih'],
+                    ['lokasi_foto' => 'aset-demo/galeri/blossom-floral/galeri-05.webp', 'keterangan' => 'Senyum Cerah Menyambut Hari Istimewa'],
+                    ['lokasi_foto' => 'aset-demo/galeri/blossom-floral/galeri-06.webp', 'keterangan' => 'Momen Intim di Lengkung Marmer'],
+                    ['lokasi_foto' => 'aset-demo/galeri/blossom-floral/galeri-07.webp', 'keterangan' => 'Tawa Bahagia di Halaman Taman Rahasia'],
+                    ['lokasi_foto' => 'aset-demo/galeri/blossom-floral/galeri-08.webp', 'keterangan' => 'Potret Mempelai Pria dalam Balutan Champagne'],
+                    ['lokasi_foto' => 'aset-demo/galeri/blossom-floral/galeri-09.webp', 'keterangan' => 'Keanggunan Mempelai Wanita & Buket Peony'],
+                    ['lokasi_foto' => 'aset-demo/galeri/blossom-floral/galeri-10.webp', 'keterangan' => 'Detail Cincin Berlian di Meja Marmer'],
+                ],
+                'amplop' => [
+                    ['nama_bank' => 'BCA', 'nomor_rekening' => '6810492715', 'atas_nama' => 'Gavin Pratama Wijaya'],
+                    ['nama_bank' => 'Mandiri', 'nomor_rekening' => '1310094827162', 'atas_nama' => 'Freya Aulia Anindita'],
+                ],
+                'ucapan' => [
+                    ['nama_tamu' => 'Alya & Fadhil', 'status_kehadiran' => 'hadir', 'jumlah_tamu' => 2, 'ucapan_doa' => 'Nuansa taman putih dan pastel bunganya lembut banget! Selamat menempuh hidup baru Gavin & Freya!'],
+                    ['nama_tamu' => 'Rina Kusuma', 'status_kehadiran' => 'hadir', 'jumlah_tamu' => 2, 'ucapan_doa' => 'Semoga rumah tangga kalian selalu hangat, penuh cinta, dan diberkahi kebahagiaan selamanya.'],
+                    ['nama_tamu' => 'Dito Mahendra', 'status_kehadiran' => 'hadir', 'jumlah_tamu' => 1, 'ucapan_doa' => 'Selamat bro Gavin & Freya! Lancar sampai hari H di Bandung!'],
+                    ['nama_tamu' => 'Keluarga Bpk. Darmawan', 'status_kehadiran' => 'hadir', 'jumlah_tamu' => 3, 'ucapan_doa' => 'Barakallahu lakuma wa baraka alaikuma. Semoga menjadi keluarga sakinah, mawaddah, warahmah.'],
+                    ['nama_tamu' => 'Tasya & Bima', 'status_kehadiran' => 'ragu', 'jumlah_tamu' => 2, 'ucapan_doa' => 'Doa tulus kami selalu menyertai langkah baru kalian berdua!'],
+                    ['nama_tamu' => 'Naufal Hakim', 'status_kehadiran' => 'hadir', 'jumlah_tamu' => 2, 'ucapan_doa' => 'Happy wedding Gavin & Freya! Langgeng hingga menua bersama!'],
+                ],
+            ],
+
             'islami-syari' => [
                 'pria' => [
                     'panggilan' => 'Zayd',

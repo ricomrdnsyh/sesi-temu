@@ -405,6 +405,7 @@ class Undangan extends Model
         'vintage-floral' => 'allura_baskerville',
         'golden-floral' => 'royal_playfair',
         'ruby-floral' => 'royal_playfair',
+        'blossom-floral' => 'royal_playfair',
         'jawa-kedaton' => 'java_heritage',
         'jawa-emerald' => 'java_heritage',
         'jawa-maroon' => 'java_heritage',
