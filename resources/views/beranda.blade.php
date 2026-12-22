@@ -1425,7 +1425,7 @@
                 'sub_active' => 'text-[#F3DFB0]/80',
                 'dot_active' => 'bg-champagne ring-4 ring-champagne/25',
             ],
-            'modern' => [
+            'minimalist' => [
                 'ikon' => 'sparkles',
                 'active' => 'bg-gradient-to-r from-zinc-800 to-zinc-700 text-white ring-1 ring-zinc-700 shadow-md',
                 'icon_active' => 'bg-white/15 text-white',

@@ -84,7 +84,7 @@ class Tahap1DatabaseModelSeederTest extends TestCase
         $tema = Tema::create([
             'nama_tema' => 'Classic Floral',
             'slug' => 'classic-floral',
-            'kategori' => 'modern',
+            'kategori' => 'minimalist',
             'lokasi_view' => 'tema.classic-floral.index',
             'aktif' => true,
         ]);
@@ -164,14 +164,14 @@ class Tahap1DatabaseModelSeederTest extends TestCase
 
         $this->assertSame(12, Tema::count());
         $this->assertDatabaseHas('tema', ['slug' => 'classic-floral', 'kategori' => 'floral']);
-        $this->assertDatabaseHas('tema', ['slug' => 'editorial-monokrom', 'kategori' => 'modern']);
+        $this->assertDatabaseHas('tema', ['slug' => 'editorial-monokrom', 'kategori' => 'minimalist']);
         $this->assertDatabaseHas('tema', ['slug' => 'noir-elegance', 'kategori' => 'elegan']);
         $this->assertDatabaseHas('tema', ['slug' => 'ivory-elegance', 'kategori' => 'elegan']);
         $this->assertDatabaseHas('tema', ['slug' => 'enchanted-floral', 'kategori' => 'floral']);
         $this->assertDatabaseHas('tema', ['slug' => 'jawa-kedaton', 'kategori' => 'adat']);
-        $this->assertDatabaseHas('tema', ['slug' => 'jawa-emerald', 'kategori' => 'adat', 'tier' => 'eksklusif', 'harga' => 129000]);
-        $this->assertDatabaseHas('tema', ['slug' => 'jawa-maroon', 'kategori' => 'adat', 'tier' => 'eksklusif', 'harga' => 129000]);
-        $this->assertDatabaseHas('tema', ['slug' => 'adat-betawi', 'kategori' => 'adat', 'tier' => 'eksklusif', 'harga' => 129000]);
+        $this->assertDatabaseHas('tema', ['slug' => 'jawa-emerald', 'kategori' => 'adat', 'harga' => 129000]);
+        $this->assertDatabaseHas('tema', ['slug' => 'jawa-maroon', 'kategori' => 'adat', 'harga' => 129000]);
+        $this->assertDatabaseHas('tema', ['slug' => 'adat-betawi', 'kategori' => 'adat', 'harga' => 129000]);
         $this->assertDatabaseHas('tema', ['slug' => 'sunda-kancana', 'kategori' => 'adat']);
         $this->assertDatabaseHas('tema', ['slug' => 'islami-syari', 'kategori' => 'islami']);
         $this->assertDatabaseHas('tema', ['slug' => 'islamic-heavenly', 'kategori' => 'islami']);

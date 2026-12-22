@@ -18,7 +18,7 @@ class Tahap3LandingDemoTest extends TestCase
         Tema::create([
             'nama_tema' => 'Classic Floral',
             'slug' => 'classic-floral',
-            'kategori' => 'modern',
+            'kategori' => 'minimalist',
             'lokasi_view' => 'tema.classic-floral.index',
             'gambar_pratinjau' => 'aset-demo/tema-classic-floral.webp',
             'aktif' => true,
@@ -45,7 +45,7 @@ class Tahap3LandingDemoTest extends TestCase
         Tema::create([
             'nama_tema' => 'Tema Nonaktif',
             'slug' => 'tema-nonaktif',
-            'kategori' => 'modern',
+            'kategori' => 'minimalist',
             'lokasi_view' => 'tema.classic-floral.index',
             'aktif' => false,
         ]);

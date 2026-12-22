@@ -37,7 +37,7 @@ class LogoBrandingTest extends TestCase
         $tema = Tema::create([
             'nama_tema' => 'Classic Floral',
             'slug' => 'classic-floral',
-            'kategori' => 'modern',
+            'kategori' => 'minimalist',
             'lokasi_view' => 'tema.classic-floral.index',
             'aktif' => true,
         ]);
@@ -255,7 +255,7 @@ class LogoBrandingTest extends TestCase
         $tema = Tema::create([
             'nama_tema' => 'Classic Floral',
             'slug' => 'classic-floral-uji',
-            'kategori' => 'modern',
+            'kategori' => 'minimalist',
             'lokasi_view' => 'tema.classic-floral.index',
             'aktif' => true,
         ]);

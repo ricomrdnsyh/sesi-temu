@@ -85,7 +85,7 @@ class AdminController extends Controller
         $pencarian = trim((string) $request->query('q', ''));
         $status = (string) $request->query('status', 'semua');
 
-        $query = Undangan::with(['pengguna:id,nama,email,nomor_wa', 'tema:id,nama_tema,kategori,tier,harga,diskon_tipe,diskon_nilai'])
+        $query = Undangan::with(['pengguna:id,nama,email,nomor_wa', 'tema:id,nama_tema,kategori,harga,diskon_tipe,diskon_nilai'])
             ->latest();
 
         if ($pencarian !== '') {

@@ -21,7 +21,7 @@ class ValidasiKeamananUnggahanTest extends TestCase
         $tema = Tema::create([
             'nama_tema' => 'Classic Floral',
             'slug' => 'rustic-security-'.uniqid(),
-            'kategori' => 'modern',
+            'kategori' => 'minimalist',
             'lokasi_view' => 'tema.classic-floral.index',
             'harga' => 75000,
             'aktif' => true,

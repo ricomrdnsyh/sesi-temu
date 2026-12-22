@@ -19,7 +19,7 @@ class TamuUndanganPelacakanTest extends TestCase
         $tema = Tema::create([
             'nama_tema' => 'Classic Floral',
             'slug' => 'classic-floral-'.uniqid(),
-            'kategori' => 'modern',
+            'kategori' => 'minimalist',
             'lokasi_view' => 'tema.classic-floral.index',
             'aktif' => true,
         ]);

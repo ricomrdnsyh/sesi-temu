@@ -25,9 +25,9 @@ class HalamanUtamaController extends Controller
         $ringkasanKategori = Tema::ringkasanKategori($daftarTema);
 
         $hargaTermurah = $daftarTema->min(fn (Tema $tema): int => $tema->hargaNominal())
-            ?? Tema::HARGA_BAWAAN_TIER['basic'];
+            ?? Tema::HARGA_BAWAAN;
         $hargaTermahal = $daftarTema->max(fn (Tema $tema): int => $tema->hargaNominal())
-            ?? Tema::HARGA_BAWAAN_TIER['eksklusif'];
+            ?? 129000;
 
         $dataTestimoni = Testimoni::daftarLandingTercache();
 
@@ -249,7 +249,7 @@ class HalamanUtamaController extends Controller
                 [
                     'judul' => '2. Pilihan Paket, Pembayaran & Aktivasi',
                     'isi' => [
-                        "SesiTemu menyediakan Paket Mandiri (harga mengikuti tema Basic, Premium, atau Eksklusif yang dipilih) serta Paket Terima Beres (harga tema ditambah jasa input penuh Admin sebesar {$biayaTerimaBeres}).",
+                        "SesiTemu menyediakan Paket Mandiri (harga mengikuti tema yang dipilih) serta Paket Terima Beres (harga tema ditambah jasa input penuh Admin sebesar {$biayaTerimaBeres}).",
                         'Aktivasi undangan diproses setelah bukti transfer pembayaran diverifikasi oleh Admin. Kode promo atau diskon tema yang berlaku akan dihitung otomatis pada halaman aktivasi sebelum pembayaran dilakukan.',
                         'Pembayaran untuk undangan yang sudah diverifikasi dan aktif bersifat final (tidak dapat dikembalikan), kecuali terjadi kendala teknis permanen dari sisi platform yang tidak dapat diselesaikan.',
                     ],
@@ -258,7 +258,7 @@ class HalamanUtamaController extends Controller
                     'judul' => '3. Masa Aktif & Perubahan Tema',
                     'isi' => [
                         "Setiap undangan yang telah diverifikasi memiliki masa aktif selama {$durasiBulan} bulan penuh sejak aktivasi, lengkap dengan akses editor untuk revisi teks, jadwal acara, galeri foto, dan pengelolaan daftar tamu tanpa batas.",
-                        'Anda bebas berganti ke tema lain yang setara maupun melakukan peningkatan tier kapan saja melalui Dashboard Client tanpa kehilangan data undangan yang sudah diisi.',
+                        'Anda bebas berganti ke tema lain yang Anda inginkan sebelum undangan diaktifkan melalui Dashboard Client tanpa kehilangan data undangan yang sudah diisi.',
                     ],
                 ],
                 [

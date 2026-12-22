@@ -36,7 +36,6 @@ class KuitansiQrVerifikasiTest extends TestCase
             'nama_tema' => 'Jawa Kedaton',
             'slug' => 'adat-jawa-keraton',
             'kategori' => 'adat',
-            'tier' => 'premium',
             'harga' => 71200,
             'lokasi_view' => 'tema.adat-jawa.index',
             'aktif' => true,

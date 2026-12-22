@@ -26,7 +26,7 @@ class Tahap4DashboardAdminWebpTest extends TestCase
         return Tema::create([
             'nama_tema' => 'Classic Floral',
             'slug' => 'classic-floral',
-            'kategori' => 'modern',
+            'kategori' => 'minimalist',
             'lokasi_view' => 'tema.classic-floral.index',
             'aktif' => true,
         ]);
@@ -320,7 +320,7 @@ class Tahap4DashboardAdminWebpTest extends TestCase
             ->post('/admin/tema', [
                 'nama_tema' => 'Minimalist Sage',
                 'slug' => 'minimalist-sage',
-                'kategori' => 'modern',
+                'kategori' => 'minimalist',
                 'lokasi_view' => 'tema.classic-floral.index',
                 'aktif' => '1',
             ])

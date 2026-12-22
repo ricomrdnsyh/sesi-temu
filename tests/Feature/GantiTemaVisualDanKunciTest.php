@@ -66,7 +66,7 @@ class GantiTemaVisualDanKunciTest extends TestCase
             ->assertSee('data-filter-kategori="islami"', false)
             ->assertSee('data-filter-kategori="floral"', false)
             ->assertSee('data-filter-kategori="elegan"', false)
-            ->assertSee('data-filter-kategori="modern"', false)
+            ->assertSee('data-filter-kategori="minimalist"', false)
             ->assertDontSee('data-filter-tier-studio', false)
             ->assertSee('Studio Pilih Tema')
             ->assertSee('Data Anda')

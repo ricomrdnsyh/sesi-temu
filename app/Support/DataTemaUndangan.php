@@ -38,9 +38,7 @@ class DataTemaUndangan
         $urlFotoLatarCustom = $tanpaFoto ? null : $undangan->urlFotoLatarCustom();
         $urlFotoLatar = $urlFotoLatarCustom ?? $latarDefaultUrl;
 
-        $urutanTier = ['basic' => 1, 'premium' => 2, 'eksklusif' => 3];
-        $tierDb = $undangan->tema?->tier ? $undangan->tema->tierKode() : $tierBawaan;
-        $tierAktif = ($urutanTier[$tierDb] ?? 1) >= ($urutanTier[$tierBawaan] ?? 1) ? $tierDb : $tierBawaan;
+        $tierAktif = in_array($tierBawaan, ['basic', 'premium', 'eksklusif'], true) ? $tierBawaan : 'premium';
 
         $pengaturan = $undangan->pengaturan ?? [];
         $ceritaList = $pengaturan['cerita_cinta'] ?? [];

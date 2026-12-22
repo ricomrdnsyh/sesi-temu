@@ -128,7 +128,7 @@ class TemaMotion3DTest extends TestCase
             [
                 'slug' => 'editorial-monokrom',
                 'nama' => 'Editorial Monokrom',
-                'kategori' => 'modern',
+                'kategori' => 'minimalist',
                 'tier' => 'premium',
                 'gaya' => 'editorial',
                 'ornamen' => 'aset-tema/editorial-monokrom/ornamen-bingkai.webp',
@@ -145,7 +145,6 @@ class TemaMotion3DTest extends TestCase
                 'nama_tema' => $item['nama'],
                 'slug' => $item['slug'],
                 'kategori' => $item['kategori'],
-                'tier' => $item['tier'],
                 'lokasi_view' => $item['lokasi_view'] ?? 'tema.' . $item['slug'] . '.index',
                 'aktif' => true,
             ]);
@@ -299,7 +298,6 @@ class TemaMotion3DTest extends TestCase
             'nama_tema' => 'Jawa Kedaton',
             'slug' => 'jawa-kedaton',
             'kategori' => 'adat',
-            'tier' => 'premium',
             'lokasi_view' => 'tema.adat-jawa.index',
             'aktif' => true,
         ]);
@@ -379,7 +377,6 @@ class TemaMotion3DTest extends TestCase
             'nama_tema' => 'Jawa Pandawa',
             'slug' => 'jawa-emerald',
             'kategori' => 'adat',
-            'tier' => 'eksklusif',
             'harga' => 129000,
             'lokasi_view' => 'tema.jawa-emerald.index',
             'gambar_pratinjau' => 'aset-demo/tema-jawa-emerald.webp',
@@ -457,7 +454,6 @@ class TemaMotion3DTest extends TestCase
             'nama_tema' => 'Jawa Kusuma',
             'slug' => 'jawa-maroon',
             'kategori' => 'adat',
-            'tier' => 'eksklusif',
             'harga' => 129000,
             'lokasi_view' => 'tema.jawa-maroon.index',
             'gambar_pratinjau' => 'aset-demo/tema-jawa-maroon.webp',
@@ -547,7 +543,6 @@ class TemaMotion3DTest extends TestCase
             'nama_tema' => 'Betawi Kembang',
             'slug' => 'adat-betawi',
             'kategori' => 'adat',
-            'tier' => 'eksklusif',
             'harga' => 129000,
             'lokasi_view' => 'tema.adat-betawi.index',
             'gambar_pratinjau' => 'aset-demo/tema-adat-betawi.webp',
@@ -627,7 +622,6 @@ class TemaMotion3DTest extends TestCase
             'nama_tema' => 'Jawa Kedaton',
             'slug' => 'jawa-kedaton',
             'kategori' => 'adat',
-            'tier' => 'premium',
             'lokasi_view' => 'tema.adat-jawa.index',
             'aktif' => true,
         ]);
@@ -718,7 +712,6 @@ class TemaMotion3DTest extends TestCase
             'nama_tema' => 'Jawa Kedaton',
             'slug' => 'jawa-kedaton',
             'kategori' => 'adat',
-            'tier' => 'premium',
             'lokasi_view' => 'tema.adat-jawa.index',
             'aktif' => true,
         ]);
@@ -727,7 +720,6 @@ class TemaMotion3DTest extends TestCase
             'nama_tema' => 'Sunda Kancana',
             'slug' => 'sunda-kancana',
             'kategori' => 'adat',
-            'tier' => 'premium',
             'lokasi_view' => 'tema.sunda-heritage.index',
             'aktif' => true,
         ]);
@@ -1018,7 +1010,6 @@ class TemaMotion3DTest extends TestCase
                 [
                     'nama_tema' => ucwords(str_replace('-', ' ', $slug)),
                     'kategori' => 'elegan',
-                    'tier' => $slug === 'sunda-kancana' ? 'premium' : 'eksklusif',
                     'lokasi_view' => $slug === 'sunda-kancana' ? 'tema.sunda-heritage.index' : "tema.{$slug}.index",
                     'aktif' => true,
                 ]
@@ -1049,7 +1040,6 @@ class TemaMotion3DTest extends TestCase
             'nama_tema' => 'Emerald Islamic',
             'slug' => 'islami-syari',
             'kategori' => 'islami',
-            'tier' => 'basic',
             'harga' => 59000,
             'lokasi_view' => 'tema.islami-syari.index',
             'aktif' => true,
@@ -1098,7 +1088,6 @@ class TemaMotion3DTest extends TestCase
             'nama_tema' => 'Sapphire Islamic',
             'slug' => 'islamic-heavenly',
             'kategori' => 'islami',
-            'tier' => 'eksklusif',
             'harga' => 119000,
             'lokasi_view' => 'tema.islamic-heavenly.index',
             'aktif' => true,
@@ -1158,8 +1147,7 @@ class TemaMotion3DTest extends TestCase
         Tema::create([
             'nama_tema' => 'Editorial Monokrom',
             'slug' => 'editorial-monokrom',
-            'kategori' => 'modern',
-            'tier' => 'premium',
+            'kategori' => 'minimalist',
             'harga' => 79000,
             'lokasi_view' => 'tema.editorial-monokrom.index',
             'aktif' => true,
@@ -1270,8 +1258,7 @@ class TemaMotion3DTest extends TestCase
             Tema::create([
                 'nama_tema' => ucwords(str_replace('-', ' ', $slug)),
                 'slug' => $slug,
-                'kategori' => 'modern',
-                'tier' => 'premium',
+                'kategori' => 'minimalist',
                 'harga' => 79000,
                 'lokasi_view' => $lokasiView,
                 'aktif' => true,
@@ -1307,7 +1294,6 @@ class TemaMotion3DTest extends TestCase
             'nama_tema' => 'Classic Floral',
             'slug' => 'classic-floral',
             'kategori' => 'floral',
-            'tier' => 'basic',
             'harga' => 59000,
             'lokasi_view' => 'tema.classic-floral.index',
             'aktif' => true,
@@ -1399,7 +1385,6 @@ class TemaMotion3DTest extends TestCase
             'nama_tema' => 'Enchanted Floral',
             'slug' => 'enchanted-floral',
             'kategori' => 'floral',
-            'tier' => 'eksklusif',
             'harga' => 129000,
             'lokasi_view' => 'tema.enchanted-floral.index',
             'aktif' => true,
@@ -1495,7 +1480,6 @@ class TemaMotion3DTest extends TestCase
             [
                 'nama_tema' => 'Rose Floral',
                 'kategori' => 'floral',
-                'tier' => 'eksklusif',
                 'harga' => 129000,
                 'lokasi_view' => 'tema.rose-floral.index',
                 'gambar_pratinjau' => 'aset-demo/tema-rose-floral.webp',
@@ -1759,7 +1743,6 @@ class TemaMotion3DTest extends TestCase
             'nama_tema' => 'Jawa Tentrem',
             'slug' => 'jawa-tentrem',
             'kategori' => 'adat',
-            'tier' => 'eksklusif',
             'harga' => 129000,
             'lokasi_view' => 'tema.jawa-tentrem.index',
             'gambar_pratinjau' => 'aset-demo/tema-jawa-tentrem.webp',
@@ -1854,7 +1837,6 @@ class TemaMotion3DTest extends TestCase
             'nama_tema' => 'Bali Dewata',
             'slug' => 'bali-dewata',
             'kategori' => 'adat',
-            'tier' => 'eksklusif',
             'harga' => 129000,
             'lokasi_view' => 'tema.bali-dewata.index',
             'gambar_pratinjau' => 'aset-demo/tema-bali-dewata.webp',
@@ -1955,7 +1937,6 @@ class TemaMotion3DTest extends TestCase
             'nama_tema' => 'Melayu Serumpun',
             'slug' => 'melayu-serumpun',
             'kategori' => 'adat',
-            'tier' => 'eksklusif',
             'harga' => 129000,
             'lokasi_view' => 'tema.melayu-serumpun.index',
             'gambar_pratinjau' => 'aset-demo/tema-melayu-serumpun.webp',
@@ -2055,7 +2036,6 @@ class TemaMotion3DTest extends TestCase
             [
                 'nama_tema' => 'Azure Floral',
                 'kategori' => 'floral',
-                'tier' => 'eksklusif',
                 'harga' => 129000,
                 'lokasi_view' => 'tema.azure-floral.index',
                 'gambar_pratinjau' => 'aset-demo/tema-azure-floral.webp',
@@ -2158,7 +2138,6 @@ class TemaMotion3DTest extends TestCase
             [
                 'nama_tema' => 'Sapphire Floral',
                 'kategori' => 'floral',
-                'tier' => 'eksklusif',
                 'harga' => 129000,
                 'lokasi_view' => 'tema.sapphire-floral.index',
                 'gambar_pratinjau' => 'aset-demo/tema-sapphire-floral.webp',
@@ -2236,7 +2215,6 @@ class TemaMotion3DTest extends TestCase
             [
                 'nama_tema' => 'Vintage Floral',
                 'kategori' => 'floral',
-                'tier' => 'eksklusif',
                 'harga' => 129000,
                 'lokasi_view' => 'tema.vintage-floral.index',
                 'gambar_pratinjau' => 'aset-demo/tema-vintage-floral.webp',
@@ -2315,7 +2293,6 @@ class TemaMotion3DTest extends TestCase
             [
                 'nama_tema' => 'Golden Floral',
                 'kategori' => 'floral',
-                'tier' => 'eksklusif',
                 'harga' => 129000,
                 'lokasi_view' => 'tema.golden-floral.index',
                 'gambar_pratinjau' => 'aset-demo/tema-golden-floral.webp',

@@ -171,7 +171,7 @@
                         'icon_idle' => 'bg-white text-charcoal ring-1 ring-champagne/25',
                         'badge_active' => 'bg-champagne/20 text-[#F3DFB0]',
                     ],
-                    'modern' => [
+                    'minimalist' => [
                         'ikon' => 'sparkles',
                         'active' => 'bg-gradient-to-r from-zinc-800 to-zinc-700 text-white ring-1 ring-zinc-700 shadow-sm',
                         'icon_active' => 'bg-white/15 text-white',

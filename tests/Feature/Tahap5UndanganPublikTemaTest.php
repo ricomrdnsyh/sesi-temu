@@ -44,7 +44,7 @@ class Tahap5UndanganPublikTemaTest extends TestCase
             'islami-syari', 'islamic-heavenly' => 'islami',
             'classic-floral', 'enchanted-floral' => 'floral',
             'noir-elegance', 'ivory-elegance' => 'elegan',
-            default => 'modern',
+            default => 'minimalist',
         };
 
         $tema = Tema::firstOrCreate(

@@ -39,8 +39,7 @@ class AdminTemaController extends Controller
         return view('admin.tema.form', [
             'tema' => new Tema([
                 'kategori' => 'adat',
-                'tier' => 'basic',
-                'harga' => Tema::HARGA_BAWAAN_TIER['basic'],
+                'harga' => Tema::HARGA_BAWAAN,
                 'lokasi_view' => $lokasiBawaan,
                 'aktif' => true,
             ]),
@@ -130,13 +129,12 @@ class AdminTemaController extends Controller
     }
 
     /**
-     * Memvalidasi input tema sekaligus menormalkan slug, tier, harga, dan diskon katalog.
+     * Memvalidasi input tema sekaligus menormalkan slug, harga, dan diskon katalog.
      *
      * @return array{
      *     nama_tema: string,
      *     slug: string,
      *     kategori: string,
-     *     tier: string,
      *     harga: int,
      *     diskon_tipe: ?string,
      *     diskon_nilai: int,
@@ -152,7 +150,6 @@ class AdminTemaController extends Controller
             'nama_tema' => ['required', 'string', 'max:120'],
             'slug' => ['nullable', 'string', 'max:120'],
             'kategori' => ['required', Rule::in(array_keys(Tema::KATEGORI_TERSEDIA))],
-            'tier' => ['nullable', Rule::in(array_keys(Tema::TIER_TERSEDIA))],
             'harga' => ['nullable', 'integer', 'min:0', 'max:100000000'],
             'diskon_tipe' => ['nullable', Rule::in(['nominal', 'persen'])],
             'diskon_nilai' => ['nullable', 'integer', 'min:0', 'max:100000000'],
@@ -184,10 +181,9 @@ class AdminTemaController extends Controller
             ]);
         }
 
-        $tier = $tervalidasi['tier'] ?? ($tema?->tierKode() ?? 'basic');
         $harga = array_key_exists('harga', $tervalidasi) && $tervalidasi['harga'] !== null
             ? (int) $tervalidasi['harga']
-            : ($tema ? $tema->hargaAsliNominal() : Tema::hargaBawaanTier($tier));
+            : ($tema ? $tema->hargaAsliNominal() : Tema::HARGA_BAWAAN);
 
         $diskonTipe = $tervalidasi['diskon_tipe'] ?? null;
         $diskonNilai = (int) ($tervalidasi['diskon_nilai'] ?? 0);
@@ -207,7 +203,6 @@ class AdminTemaController extends Controller
             'nama_tema' => $tervalidasi['nama_tema'],
             'slug' => $slug,
             'kategori' => $tervalidasi['kategori'],
-            'tier' => $tier,
             'harga' => $harga,
             'diskon_tipe' => $diskonTipe,
             'diskon_nilai' => $diskonNilai,

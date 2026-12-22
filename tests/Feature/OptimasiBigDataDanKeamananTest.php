@@ -35,8 +35,7 @@ class OptimasiBigDataDanKeamananTest extends TestCase
             ['slug' => $slug],
             [
                 'nama_tema' => ucwords(str_replace('-', ' ', $slug)),
-                'kategori' => 'modern',
-                'tier' => 'basic',
+                'kategori' => 'minimalist',
                 'harga' => 60000,
                 'lokasi_view' => $lokasiView,
                 'aktif' => true,

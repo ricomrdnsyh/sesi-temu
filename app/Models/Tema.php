@@ -77,30 +77,13 @@ class Tema extends Model
         'islami' => 'Islami',
         'floral' => 'Floral',
         'elegan' => 'Elegan',
-        'modern' => 'Modern',
+        'minimalist' => 'Minimalist',
     ];
 
     /**
-     * Daftar tingkatan kualitas (tier) tema yang tersedia pada katalog.
-     *
-     * @var array<string, string>
+     * Harga saran bawaan (Rupiah) saat tema baru dibuat tanpa nominal khusus.
      */
-    public const TIER_TERSEDIA = [
-        'basic' => 'Basic',
-        'premium' => 'Premium',
-        'eksklusif' => 'Eksklusif',
-    ];
-
-    /**
-     * Harga saran bawaan (Rupiah) untuk masing-masing tier tema.
-     *
-     * @var array<string, int>
-     */
-    public const HARGA_BAWAAN_TIER = [
-        'basic' => 59000,
-        'premium' => 89000,
-        'eksklusif' => 119000,
-    ];
+    public const HARGA_BAWAAN = 59000;
 
     /**
      * Biaya tambahan jasa bantu input & tata letak Admin untuk Paket Terima Beres.
@@ -114,7 +97,6 @@ class Tema extends Model
         'nama_tema',
         'slug',
         'kategori',
-        'tier',
         'harga',
         'diskon_tipe',
         'diskon_nilai',
@@ -147,15 +129,16 @@ class Tema extends Model
 
     public function kategoriKode(): string
     {
-        $nilai = strtolower(trim((string) ($this->kategori ?: 'modern')));
+        $nilai = strtolower(trim((string) ($this->kategori ?: 'minimalist')));
 
         $normalisasi = match ($nilai) {
             'luxury' => 'elegan',
             'motion' => 'floral',
+            'modern', 'minimalis' => 'minimalist',
             default => $nilai,
         };
 
-        return array_key_exists($normalisasi, self::KATEGORI_TERSEDIA) ? $normalisasi : 'modern';
+        return array_key_exists($normalisasi, self::KATEGORI_TERSEDIA) ? $normalisasi : 'minimalist';
     }
 
     public function kategoriLabel(): string
@@ -179,7 +162,7 @@ class Tema extends Model
                 'kode' => $kode,
                 'label' => $label,
                 'jumlah' => $temaKategori->count(),
-                'harga_mulai' => $hargaMinimal ?? self::HARGA_BAWAAN_TIER['basic'],
+                'harga_mulai' => $hargaMinimal ?? self::HARGA_BAWAAN,
             ];
         });
     }
@@ -233,10 +216,10 @@ class Tema extends Model
                 'chip_class' => 'bg-charcoal text-champagne ring-1 ring-champagne/45',
                 'card_ring' => 'ring-1 ring-champagne/55',
             ],
-            'modern' => [
-                'kode' => 'modern',
-                'label' => 'Modern',
-                'ringkasan' => 'Minimalis & Estetik',
+            'minimalist' => [
+                'kode' => 'minimalist',
+                'label' => 'Minimalist',
+                'ringkasan' => 'Bersih & Estetik',
                 'badge_class' => 'bg-zinc-800 text-white ring-1 ring-white/25 shadow-xs',
                 'chip_class' => 'bg-zinc-100 text-zinc-700 ring-1 ring-zinc-300/70',
                 'card_ring' => 'ring-1 ring-champagne/30',
@@ -246,21 +229,9 @@ class Tema extends Model
         return $daftar[$kode];
     }
 
-    public function tierKode(): string
-    {
-        $tier = (string) ($this->tier ?: 'basic');
-
-        return array_key_exists($tier, self::TIER_TERSEDIA) ? $tier : 'basic';
-    }
-
-    public function tierLabel(): string
-    {
-        return self::TIER_TERSEDIA[$this->tierKode()];
-    }
-
     public function hargaAsliNominal(): int
     {
-        return (int) ($this->harga ?? self::hargaBawaanTier($this->tierKode()));
+        return (int) ($this->harga ?? self::HARGA_BAWAAN);
     }
 
     public function hargaAsliFormatted(): string
@@ -341,11 +312,6 @@ class Tema extends Model
     public static function formatRupiah(int $nominal): string
     {
         return 'Rp ' . number_format($nominal, 0, ',', '.');
-    }
-
-    public static function hargaBawaanTier(?string $tier): int
-    {
-        return self::HARGA_BAWAAN_TIER[$tier ?? 'basic'] ?? self::HARGA_BAWAAN_TIER['basic'];
     }
 
     /**

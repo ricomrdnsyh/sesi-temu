@@ -19,15 +19,15 @@ class TierDanHargaTemaTest extends TestCase
     {
         $this->seed(DatabaseSeeder::class);
 
-        $this->assertDatabaseHas('tema', ['slug' => 'classic-floral', 'tier' => 'basic', 'harga' => 59000]);
-        $this->assertDatabaseHas('tema', ['slug' => 'editorial-monokrom', 'tier' => 'premium', 'harga' => 79000]);
-        $this->assertDatabaseHas('tema', ['slug' => 'jawa-kedaton', 'tier' => 'premium', 'harga' => 89000]);
-        $this->assertDatabaseHas('tema', ['slug' => 'ivory-elegance', 'tier' => 'premium', 'harga' => 99000]);
-        $this->assertDatabaseHas('tema', ['slug' => 'noir-elegance', 'tier' => 'eksklusif', 'harga' => 119000]);
-        $this->assertDatabaseHas('tema', ['slug' => 'enchanted-floral', 'tier' => 'eksklusif', 'harga' => 129000]);
+        $this->assertDatabaseHas('tema', ['slug' => 'classic-floral', 'harga' => 59000]);
+        $this->assertDatabaseHas('tema', ['slug' => 'editorial-monokrom', 'harga' => 79000]);
+        $this->assertDatabaseHas('tema', ['slug' => 'jawa-kedaton', 'harga' => 89000]);
+        $this->assertDatabaseHas('tema', ['slug' => 'ivory-elegance', 'harga' => 99000]);
+        $this->assertDatabaseHas('tema', ['slug' => 'noir-elegance', 'harga' => 119000]);
+        $this->assertDatabaseHas('tema', ['slug' => 'enchanted-floral', 'harga' => 129000]);
 
         $temaEnchanted = Tema::where('slug', 'enchanted-floral')->firstOrFail();
-        $this->assertSame('Eksklusif', $temaEnchanted->tierLabel());
+        $this->assertSame('Floral', $temaEnchanted->kategoriLabel());
         $this->assertSame('Rp 129.000', $temaEnchanted->hargaFormatted());
         $this->assertSame('Rp 179.000', $temaEnchanted->hargaTerimaBeresFormatted());
     }
@@ -43,7 +43,7 @@ class TierDanHargaTemaTest extends TestCase
             ->assertSee('Islami')
             ->assertSee('Floral')
             ->assertSee('Elegan')
-            ->assertSee('Modern')
+            ->assertSee('Minimalist')
             ->assertDontSee('Semua Tier')
             ->assertSee('Rp 59.000')
             ->assertSee('Rp 79.000')
@@ -61,7 +61,6 @@ class TierDanHargaTemaTest extends TestCase
             'nama_tema' => 'Tema Custom Sultan',
             'slug' => 'custom-sultan',
             'kategori' => 'elegan',
-            'tier' => 'eksklusif',
             'harga' => 175000,
             'lokasi_view' => 'tema.luxury-noir.index',
             'aktif' => true,
@@ -74,7 +73,7 @@ class TierDanHargaTemaTest extends TestCase
             ->assertSee('Rp 175.000')
             ->assertSee('Total mulai Rp 225.000');
 
-        $tema->update(['kategori' => 'adat', 'tier' => 'premium', 'harga' => 95000]);
+        $tema->update(['kategori' => 'adat', 'harga' => 95000]);
 
         $this->get('/')
             ->assertOk()
@@ -92,8 +91,7 @@ class TierDanHargaTemaTest extends TestCase
             ->post('/admin/tema', [
                 'nama_tema' => 'Floral Elegan Custom',
                 'slug' => 'floral-elegan-custom',
-                'kategori' => 'modern',
-                'tier' => 'premium',
+                'kategori' => 'minimalist',
                 'harga' => 85000,
                 'lokasi_view' => 'tema.classic-floral.index',
                 'aktif' => '1',
@@ -101,15 +99,14 @@ class TierDanHargaTemaTest extends TestCase
             ->assertRedirect('/admin/tema');
 
         $tema = Tema::where('slug', 'floral-elegan-custom')->firstOrFail();
-        $this->assertSame('premium', $tema->tier);
+        $this->assertSame('minimalist', $tema->kategori);
         $this->assertSame(85000, $tema->harga);
 
         $this->actingAs($admin)
             ->put("/admin/tema/{$tema->id}", [
                 'nama_tema' => 'Floral Elegan Custom',
                 'slug' => 'floral-elegan-custom',
-                'kategori' => 'modern',
-                'tier' => 'eksklusif',
+                'kategori' => 'elegan',
                 'harga' => 135000,
                 'lokasi_view' => 'tema.classic-floral.index',
                 'aktif' => '1',
@@ -117,19 +114,18 @@ class TierDanHargaTemaTest extends TestCase
             ->assertRedirect('/admin/tema');
 
         $tema->refresh();
-        $this->assertSame('eksklusif', $tema->tier);
+        $this->assertSame('elegan', $tema->kategori);
         $this->assertSame(135000, $tema->harga);
 
         $this->actingAs($admin)
             ->post('/admin/tema', [
                 'nama_tema' => 'Tema Invalid',
                 'slug' => 'tema-invalid',
-                'kategori' => 'modern',
-                'tier' => 'vip_tidak_sah',
+                'kategori' => 'kategori_tidak_sah',
                 'harga' => -5000,
                 'lokasi_view' => 'tema.classic-floral.index',
             ])
-            ->assertSessionHasErrors(['tier', 'harga']);
+            ->assertSessionHasErrors(['kategori', 'harga']);
     }
 
     public function test_halaman_daftar_dan_live_demo_menampilkan_tier_dan_harga_tema(): void

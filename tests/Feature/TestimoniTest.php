@@ -33,7 +33,6 @@ class TestimoniTest extends TestCase
             'nama_tema' => $nama,
             'slug' => $slug,
             'kategori' => 'adat',
-            'tier' => 'premium',
             'harga' => 89000,
             'lokasi_view' => 'tema.adat-jawa.index',
             'aktif' => true,
