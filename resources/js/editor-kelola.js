@@ -1,3 +1,399 @@
+const ATRIBUT_KUNCI_MORPH_LIVE = [
+    "data-transisi-sampul",
+    "data-kolom-undangan",
+    "data-latar-undangan",
+    "data-progres-undangan",
+    "data-section-pembuka",
+    "data-layout-ayat",
+    "data-layout-mempelai",
+    "data-layout-countdown",
+    "data-layout-acara",
+    "data-section-dress-code",
+    "data-layout-dress-code",
+    "data-layout-cerita",
+    "data-layout-galeri",
+    "data-layout-amplop",
+    "data-section-doa-pengantin",
+    "data-section-turut-mengundang",
+    "data-layout-penutup",
+];
+
+const KELAS_TAMPIL_LIVE = [
+    "terlihat",
+    "active",
+    "fx-selesai",
+    "ed-terbuka",
+    "is-terlewati",
+    "is-aktif-alur",
+    "is-menyala",
+    "select2-hidden-accessible",
+];
+
+const ATRIBUT_RUNTIME_DIABAIKAN = new Set([
+    "data-alur-bound",
+    "data-drag-bound",
+    "data-tumpuk-bound",
+    "data-scrub-bound",
+    "data-pratinjau-rsvp",
+    "data-select2-id",
+    "data-s2-hooked",
+]);
+
+function kunciNodeMorphLive(node) {
+    if (!node || node.nodeType !== 1) return "";
+    if (node.id) return `id:${node.id}`;
+    if (node.tagName === "MAIN" || node.tagName === "FOOTER") {
+        return `tag:${node.tagName}`;
+    }
+    for (let i = 0; i < ATRIBUT_KUNCI_MORPH_LIVE.length; i++) {
+        const attr = ATRIBUT_KUNCI_MORPH_LIVE[i];
+        if (node.hasAttribute(attr)) {
+            return `attr:${attr}`;
+        }
+    }
+    return "";
+}
+
+function adalahNodeRuntimeDiabaikan(node) {
+    if (!node || node.nodeType !== 1) return false;
+    return Boolean(
+        node._x_key !== undefined ||
+            node.classList?.contains("select2-container") ||
+            node.hasAttribute("data-info-pratinjau-rsvp"),
+    );
+}
+
+function tandaSumberVideo(videoEl) {
+    const sumber = Array.from(videoEl.querySelectorAll("source"))
+        .map((el) => el.getAttribute("src") || "")
+        .join("|");
+    return `${videoEl.getAttribute("src") || ""}|${videoEl.getAttribute("poster") || ""}|${sumber}`;
+}
+
+function sinkronkanAtributMorphLive(oldEl, newEl) {
+    const styleDikelolaAlpine =
+        oldEl.hasAttribute("x-show") ||
+        newEl.hasAttribute("x-show") ||
+        oldEl.hasAttribute(":style") ||
+        newEl.hasAttribute(":style") ||
+        oldEl.hasAttribute("x-bind:style") ||
+        newEl.hasAttribute("x-bind:style");
+
+    const classDikelolaAlpine =
+        oldEl.hasAttribute(":class") ||
+        newEl.hasAttribute(":class") ||
+        oldEl.hasAttribute("x-bind:class") ||
+        newEl.hasAttribute("x-bind:class");
+
+    for (let i = oldEl.attributes.length - 1; i >= 0; i--) {
+        const nama = oldEl.attributes[i].name;
+        if (nama === "class") continue;
+        if (nama === "style" && styleDikelolaAlpine) continue;
+        if (ATRIBUT_RUNTIME_DIABAIKAN.has(nama)) continue;
+        if (
+            nama === "novalidate" &&
+            oldEl.dataset?.pratinjauRsvp === "1"
+        ) {
+            continue;
+        }
+        if (
+            nama === "action" &&
+            oldEl.dataset?.pratinjauRsvp === "1"
+        ) {
+            continue;
+        }
+        if (!newEl.hasAttribute(nama)) {
+            oldEl.removeAttribute(nama);
+        }
+    }
+
+    for (let i = 0; i < newEl.attributes.length; i++) {
+        const { name: nama, value: nilai } = newEl.attributes[i];
+        if (nama === "x-cloak") continue;
+        if (nama === "class") continue;
+        if (nama === "style" && styleDikelolaAlpine) continue;
+        if (
+            nama === "action" &&
+            oldEl.dataset?.pratinjauRsvp === "1"
+        ) {
+            continue;
+        }
+        if (oldEl.getAttribute(nama) !== nilai) {
+            oldEl.setAttribute(nama, nilai);
+        }
+    }
+
+    const kelasBaru = (newEl.getAttribute("class") || "").trim();
+    if (classDikelolaAlpine) {
+        const tokenBaru = kelasBaru ? kelasBaru.split(/\s+/) : [];
+        if (oldEl.__stStaticClass !== undefined && oldEl.__stStaticClass !== kelasBaru) {
+            const tokenLama = oldEl.__stStaticClass
+                ? oldEl.__stStaticClass.split(/\s+/)
+                : [];
+            const setBaru = new Set(tokenBaru);
+            tokenLama.forEach((tok) => {
+                if (tok && !setBaru.has(tok)) {
+                    oldEl.classList.remove(tok);
+                }
+            });
+        }
+        tokenBaru.forEach((tok) => {
+            if (tok && !oldEl.classList.contains(tok)) {
+                oldEl.classList.add(tok);
+            }
+        });
+        oldEl.__stStaticClass = kelasBaru;
+    } else {
+        const kelasPertahankan = KELAS_TAMPIL_LIVE.filter((k) =>
+            oldEl.classList.contains(k),
+        );
+        const targetKelas = kelasPertahankan.length
+            ? Array.from(
+                  new Set([
+                      ...(kelasBaru ? kelasBaru.split(/\s+/) : []),
+                      ...kelasPertahankan,
+                  ]),
+              ).join(" ")
+            : kelasBaru;
+        if ((oldEl.getAttribute("class") || "") !== targetKelas) {
+            if (targetKelas) {
+                oldEl.setAttribute("class", targetKelas);
+            } else {
+                oldEl.removeAttribute("class");
+            }
+        }
+    }
+}
+
+function morphNodeLive(oldNode, newNode, iframeDoc) {
+    if (oldNode.nodeType !== newNode.nodeType) {
+        oldNode.parentNode?.replaceChild(
+            iframeDoc.importNode(newNode, true),
+            oldNode,
+        );
+        return;
+    }
+
+    if (oldNode.nodeType === 3 || oldNode.nodeType === 8) {
+        if (oldNode.nodeValue !== newNode.nodeValue) {
+            oldNode.nodeValue = newNode.nodeValue;
+        }
+        return;
+    }
+
+    if (oldNode.nodeType !== 1) return;
+
+    if (
+        oldNode.tagName !== newNode.tagName ||
+        oldNode.namespaceURI !== newNode.namespaceURI
+    ) {
+        oldNode.parentNode?.replaceChild(
+            iframeDoc.importNode(newNode, true),
+            oldNode,
+        );
+        return;
+    }
+
+    if (oldNode.tagName === "TEMPLATE") return;
+
+    if (
+        oldNode.tagName === "SELECT" &&
+        oldNode.classList.contains("select2-hidden-accessible") &&
+        oldNode.getAttribute("name") === newNode.getAttribute("name")
+    ) {
+        return;
+    }
+
+    if (
+        oldNode.hasAttribute("x-data") ||
+        newNode.hasAttribute("x-data")
+    ) {
+        if (oldNode.getAttribute("x-data") !== newNode.getAttribute("x-data")) {
+            oldNode.parentNode?.replaceChild(
+                iframeDoc.importNode(newNode, true),
+                oldNode,
+            );
+            return;
+        }
+        if (oldNode.querySelector("template[x-for]")) {
+            return;
+        }
+    }
+
+    if (oldNode.tagName === "VIDEO") {
+        if (tandaSumberVideo(oldNode) === tandaSumberVideo(newNode)) {
+            return;
+        }
+        oldNode.parentNode?.replaceChild(
+            iframeDoc.importNode(newNode, true),
+            oldNode,
+        );
+        return;
+    }
+
+    if (oldNode.tagName.toLowerCase() === "svg") {
+        if (oldNode.hasAttribute("data-alur-svg")) {
+            return;
+        }
+        if (oldNode.outerHTML !== newNode.outerHTML) {
+            oldNode.parentNode?.replaceChild(
+                iframeDoc.importNode(newNode, true),
+                oldNode,
+            );
+        }
+        return;
+    }
+
+    sinkronkanAtributMorphLive(oldNode, newNode);
+
+    if (
+        (oldNode.hasAttribute("x-text") &&
+            oldNode.getAttribute("x-text") === newNode.getAttribute("x-text")) ||
+        (oldNode.hasAttribute("x-html") &&
+            oldNode.getAttribute("x-html") === newNode.getAttribute("x-html"))
+    ) {
+        return;
+    }
+
+    morphAnakLive(oldNode, newNode, iframeDoc);
+}
+
+function morphAnakLive(oldParent, newParent, iframeDoc) {
+    const newChildren = Array.from(newParent.childNodes);
+    const oldMapKunci = new Map();
+    const newSetKunci = new Set();
+
+    for (let i = 0; i < newChildren.length; i++) {
+        const k = kunciNodeMorphLive(newChildren[i]);
+        if (k) newSetKunci.add(k);
+    }
+
+    Array.from(oldParent.childNodes).forEach((child) => {
+        if (adalahNodeRuntimeDiabaikan(child)) return;
+        const k = kunciNodeMorphLive(child);
+        if (k && !oldMapKunci.has(k)) {
+            oldMapKunci.set(k, child);
+        }
+    });
+
+    let cursor = oldParent.firstChild;
+
+    for (let i = 0; i < newChildren.length; i++) {
+        const newChild = newChildren[i];
+        while (cursor && adalahNodeRuntimeDiabaikan(cursor)) {
+            cursor = cursor.nextSibling;
+        }
+
+        const kBaru = kunciNodeMorphLive(newChild);
+        if (kBaru) {
+            const cocokLama = oldMapKunci.get(kBaru);
+            if (cocokLama) {
+                oldMapKunci.delete(kBaru);
+                if (cocokLama !== cursor) {
+                    oldParent.insertBefore(cocokLama, cursor);
+                } else {
+                    cursor = cursor.nextSibling;
+                }
+                morphNodeLive(cocokLama, newChild, iframeDoc);
+                continue;
+            }
+            const klon = iframeDoc.importNode(newChild, true);
+            oldParent.insertBefore(klon, cursor);
+            continue;
+        }
+
+        while (cursor) {
+            if (adalahNodeRuntimeDiabaikan(cursor)) {
+                cursor = cursor.nextSibling;
+                continue;
+            }
+            const kCursor = kunciNodeMorphLive(cursor);
+            if (kCursor && newSetKunci.has(kCursor)) {
+                cursor = cursor.nextSibling;
+                continue;
+            }
+            break;
+        }
+
+        if (cursor) {
+            const targetLama = cursor;
+            cursor = cursor.nextSibling;
+            morphNodeLive(targetLama, newChild, iframeDoc);
+        } else {
+            oldParent.appendChild(iframeDoc.importNode(newChild, true));
+        }
+    }
+
+    while (cursor) {
+        const berikut = cursor.nextSibling;
+        if (!adalahNodeRuntimeDiabaikan(cursor)) {
+            oldParent.removeChild(cursor);
+        }
+        cursor = berikut;
+    }
+}
+
+function cariElemenFokusLive(doc, fokusBagian) {
+    if (!doc || !fokusBagian) return null;
+    if (fokusBagian === "ayat") {
+        return (
+            doc.querySelector("[data-section-pembuka], [data-layout-ayat]") ||
+            doc.querySelector("[data-layout-mempelai]")?.previousElementSibling ||
+            null
+        );
+    }
+    if (fokusBagian === "mempelai") {
+        return doc.querySelector("[data-layout-mempelai]");
+    }
+    if (fokusBagian === "hitung_mundur") {
+        return doc.querySelector("[data-layout-countdown], [data-layout-acara]");
+    }
+    if (fokusBagian === "acara") {
+        return doc.querySelector("[data-layout-acara], [data-layout-countdown]");
+    }
+    if (fokusBagian === "dress_code" || fokusBagian === "live_streaming") {
+        const acaraEl = doc.querySelector("[data-layout-acara]");
+        return (
+            doc.querySelector("[data-section-dress-code], [data-layout-dress-code]") ||
+            acaraEl?.nextElementSibling ||
+            acaraEl ||
+            null
+        );
+    }
+    if (fokusBagian === "cerita") {
+        return doc.querySelector("[data-layout-cerita]");
+    }
+    if (fokusBagian === "galeri") {
+        return doc.querySelector("[data-layout-galeri]");
+    }
+    if (fokusBagian === "amplop") {
+        const rsvpEl = doc.querySelector("#buku-tamu");
+        return (
+            doc.querySelector("[data-layout-amplop]") ||
+            rsvpEl?.previousElementSibling ||
+            rsvpEl ||
+            null
+        );
+    }
+    if (fokusBagian === "buku_tamu") {
+        return doc.querySelector("#buku-tamu, [data-layout-penutup]");
+    }
+    if (fokusBagian === "doa_pengantin") {
+        return doc.querySelector(
+            "[data-section-doa-pengantin], #buku-tamu, [data-layout-penutup]",
+        );
+    }
+    if (fokusBagian === "turut_mengundang") {
+        return doc.querySelector(
+            "[data-section-turut-mengundang], [data-section-doa-pengantin], [data-layout-penutup]",
+        );
+    }
+    if (fokusBagian === "penutup") {
+        return doc.querySelector("[data-layout-penutup], #buku-tamu");
+    }
+    return null;
+}
+
 export function editorKelolaUndangan(cfgMasuk = null) {
     let cfg = cfgMasuk;
     if (!cfg && typeof document !== "undefined") {
@@ -428,7 +824,216 @@ export function editorKelolaUndangan(cfgMasuk = null) {
             this.livePreviewTimer = window.setTimeout(() => {
                 this.livePreviewTimer = null;
                 this.kirimLivePreview(fokusBagian);
-            }, 420);
+            }, 300);
+        },
+        apakahSampulPreviewTerbuka() {
+            try {
+                const iframeWin = this.$refs.iframePreview?.contentWindow;
+                const iframeDoc = iframeWin?.document;
+                const tirai = iframeDoc?.querySelector(
+                    "[data-transisi-sampul]",
+                );
+                return Boolean(
+                    !tirai ||
+                        tirai.classList.contains("tirai-terbuka") ||
+                        iframeWin.getComputedStyle(tirai).display === "none",
+                );
+            } catch (_) {
+                return false;
+            }
+        },
+        terapkanHtmlLiveKeIframe(
+            iframe,
+            html,
+            { bukaSampul = false, fokusBagian = "", sampulSebelumnyaTerbuka = false } = {},
+        ) {
+            try {
+                const iframeWin = iframe?.contentWindow;
+                const iframeDoc = iframeWin?.document;
+                if (
+                    !iframeWin ||
+                    !iframeDoc ||
+                    iframeDoc.readyState !== "complete"
+                ) {
+                    return false;
+                }
+
+                const rootLama = iframeDoc.querySelector(
+                    "[data-tata-letak-tema]",
+                );
+                if (!rootLama) {
+                    return false;
+                }
+
+                const docBaru = new DOMParser().parseFromString(
+                    html,
+                    "text/html",
+                );
+                const rootBaru = docBaru.querySelector(
+                    "[data-tata-letak-tema]",
+                );
+                if (!rootBaru) {
+                    return false;
+                }
+
+                const scrollSebelum = Math.max(
+                    0,
+                    Math.round(iframeWin.scrollY || 0),
+                );
+
+                // Matikan Lenis/GSAP ScrollTrigger bila pratinjau awal belum masuk mode live statis
+                if (iframeWin.SesiTemuSinema?.sedangAktif?.()) {
+                    iframeWin.SesiTemuSinema.nonaktifkan?.();
+                }
+
+                iframeWin.__SESITEMU_LIVE_PREVIEW__ = {
+                    bukaSampul: Boolean(bukaSampul),
+                    scrollY: scrollSebelum,
+                    fokusBagian: fokusBagian || "",
+                };
+
+                if (docBaru.title) {
+                    iframeDoc.title = docBaru.title;
+                }
+
+                const fontBaru = docBaru.querySelector(
+                    "link[data-sesitemu-gaya-font]",
+                );
+                if (fontBaru) {
+                    const hrefBaru = fontBaru.getAttribute("href") || "";
+                    const fontLama = iframeDoc.querySelector(
+                        "link[data-sesitemu-gaya-font]",
+                    );
+                    if (hrefBaru) {
+                        if (fontLama) {
+                            if (fontLama.getAttribute("href") !== hrefBaru) {
+                                fontLama.setAttribute("href", hrefBaru);
+                            }
+                        } else {
+                            iframeDoc.head.appendChild(
+                                iframeDoc.importNode(fontBaru, true),
+                            );
+                        }
+                    }
+                    if (fontBaru.dataset.fontJudul) {
+                        iframeDoc.documentElement.style.setProperty(
+                            "--font-tema-judul",
+                            fontBaru.dataset.fontJudul,
+                        );
+                    }
+                    if (fontBaru.dataset.fontIsi) {
+                        iframeDoc.documentElement.style.setProperty(
+                            "--font-tema-isi",
+                            fontBaru.dataset.fontIsi,
+                        );
+                    }
+                    if (fontBaru.dataset.fontAksen) {
+                        iframeDoc.documentElement.style.setProperty(
+                            "--font-tema-aksen",
+                            fontBaru.dataset.fontAksen,
+                        );
+                    }
+                }
+
+                const temaData = iframeWin.Alpine?.$data?.(iframeDoc.body);
+                if (temaData) {
+                    if (temaData.autoScrollAktif) {
+                        temaData.hentikanAutoScroll?.(true);
+                    }
+                    if (temaData.timerAutoScrollHero) {
+                        iframeWin.clearTimeout(temaData.timerAutoScrollHero);
+                        temaData.timerAutoScrollHero = null;
+                    }
+                    temaData.undanganTerbuka = Boolean(bukaSampul);
+                }
+
+                const styleSampulList = iframeDoc.head.querySelectorAll(
+                    "style[data-sesitemu-sampul-hidden]",
+                );
+                if (bukaSampul) {
+                    if (styleSampulList.length === 0) {
+                        const styleEl = iframeDoc.createElement("style");
+                        styleEl.setAttribute("data-sesitemu-sampul-hidden", "");
+                        styleEl.textContent =
+                            "[data-transisi-sampul], [data-selendang-transisi] { display: none !important; }";
+                        iframeDoc.head.appendChild(styleEl);
+                    }
+                    iframeDoc.body.classList.remove("overflow-hidden", "h-screen");
+                    iframeDoc.body.classList.add("overflow-x-hidden");
+                } else {
+                    styleSampulList.forEach((el) => el.remove());
+                    iframeDoc.body.classList.add("overflow-hidden", "h-screen");
+                }
+
+                morphNodeLive(rootLama, rootBaru, iframeDoc);
+
+                iframeDoc.querySelectorAll(".masuk-3d").forEach((el) => {
+                    el.classList.add("terlihat");
+                });
+                iframeDoc
+                    .querySelectorAll(
+                        ".fx-rise, .fx-rise-down, .fx-scale-in, .fx-scale-out, .fx-slide-left, .fx-slide-right, .fx-flip-in",
+                    )
+                    .forEach((el) => {
+                        el.classList.add("active", "fx-selesai");
+                    });
+                iframeDoc.querySelectorAll(".ed-tirai-foto").forEach((el) => {
+                    el.classList.add("ed-terbuka");
+                });
+
+                const butuhSegarkanAlur = Boolean(
+                    iframeDoc.querySelector(
+                        "[data-alur-cerita], [data-pilar-mihrab], [data-cerita-tumpuk]",
+                    ),
+                );
+                if (butuhSegarkanAlur && iframeWin.SesiTemuSinema?.segarkanStatis) {
+                    iframeWin.requestAnimationFrame(() => {
+                        iframeWin.SesiTemuSinema?.segarkanStatis?.();
+                    });
+                }
+
+                const targetFokus =
+                    fokusBagian ||
+                    (bukaSampul && !sampulSebelumnyaTerbuka ? this.tab : "");
+
+                if (targetFokus === "tema") {
+                    iframeWin.scrollTo({ top: 0, behavior: "auto" });
+                } else if (targetFokus) {
+                    iframeWin.requestAnimationFrame(() => {
+                        const targetEl = cariElemenFokusLive(
+                            iframeDoc,
+                            targetFokus,
+                        );
+                        if (!targetEl) return;
+                        const top = Math.max(
+                            0,
+                            Math.round(
+                                targetEl.getBoundingClientRect().top +
+                                    iframeWin.scrollY -
+                                    12,
+                            ),
+                        );
+                        iframeWin.scrollTo({
+                            top,
+                            behavior: sampulSebelumnyaTerbuka
+                                ? "smooth"
+                                : "auto",
+                        });
+                    });
+                } else if (
+                    scrollSebelum > 0 &&
+                    Math.round(iframeWin.scrollY || 0) === 0
+                ) {
+                    iframeWin.scrollTo({
+                        top: scrollSebelum,
+                        behavior: "auto",
+                    });
+                }
+
+                return true;
+            } catch (_) {
+                return false;
+            }
         },
         kumpulkanPayloadLive(fokusBagian = "") {
             const root = this.$refs.panelKiri;
@@ -453,19 +1058,10 @@ export function editorKelolaUndangan(cfgMasuk = null) {
             );
 
             let scrollY = 0;
-            let sampulSudahTerbuka = false;
+            const sampulSudahTerbuka = this.apakahSampulPreviewTerbuka();
             try {
                 const iframeWin = this.$refs.iframePreview?.contentWindow;
-                const iframeDoc = iframeWin?.document;
                 scrollY = Math.max(0, Math.round(iframeWin?.scrollY || 0));
-                const tirai = iframeDoc?.querySelector(
-                    "[data-transisi-sampul]",
-                );
-                sampulSudahTerbuka = Boolean(
-                    !tirai ||
-                    tirai.classList.contains("tirai-terbuka") ||
-                    window.getComputedStyle(tirai).display === "none",
-                );
             } catch (_) {}
 
             const tabAktif = fokusBagian || this.tab;
@@ -556,6 +1152,9 @@ export function editorKelolaUndangan(cfgMasuk = null) {
             this.livePreviewMenyinkron = true;
 
             try {
+                const sampulSebelumnyaTerbuka =
+                    this.apakahSampulPreviewTerbuka();
+                const payload = this.kumpulkanPayloadLive(fokusBagian);
                 const token =
                     document.querySelector("meta[name=csrf-token]")?.content ||
                     this.csrfToken;
@@ -569,9 +1168,7 @@ export function editorKelolaUndangan(cfgMasuk = null) {
                         "X-Requested-With": "XMLHttpRequest",
                         "X-CSRF-TOKEN": token,
                     },
-                    body: JSON.stringify(
-                        this.kumpulkanPayloadLive(fokusBagian),
-                    ),
+                    body: JSON.stringify(payload),
                 });
                 if (!respon.ok) {
                     if (respon.status === 419) {
@@ -593,7 +1190,18 @@ export function editorKelolaUndangan(cfgMasuk = null) {
                 if (controller.signal.aborted) return;
                 this.livePreviewAktif = true;
                 this.previewMemuat = false;
-                iframe.srcdoc = html;
+                const berhasilPatch = this.terapkanHtmlLiveKeIframe(
+                    iframe,
+                    html,
+                    {
+                        bukaSampul: payload.buka_sampul,
+                        fokusBagian,
+                        sampulSebelumnyaTerbuka,
+                    },
+                );
+                if (!berhasilPatch) {
+                    iframe.srcdoc = html;
+                }
             } catch (err) {
                 if (err?.name !== "AbortError") {
                     // Biarkan pratinjau terakhir tetap tampil bila jaringan tersendat

@@ -636,14 +636,21 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="{{ $gayaFont['google_fonts_url'] }}" rel="stylesheet" />
+<link
+    data-sesitemu-gaya-font
+    data-font-judul="{{ $gayaFont['judul_css'] }}"
+    data-font-isi="{{ $gayaFont['isi_css'] }}"
+    data-font-aksen="{{ $gayaFont['aksen_css'] }}"
+    href="{{ $gayaFont['google_fonts_url'] }}"
+    rel="stylesheet"
+/>
 @vite(['resources/css/app.css', 'resources/js/app.js'])
 @if (
     !empty($livePreviewState['bukaSampul']) ||
         (empty($modeDemo) &&
             (session()->has('sukses_ucapan') ||
                 $errors->hasAny(['nama_tamu', 'status_kehadiran', 'jumlah_tamu', 'ucapan_doa']))))
-    <style>
+    <style data-sesitemu-sampul-hidden>
         [data-transisi-sampul],
         [data-selendang-transisi] {
             display: none !important;
@@ -764,6 +771,20 @@
     .select2-container--sesitemu .select2-dropdown .select2-results__message {
         color: var(--s2-option-text);
         opacity: 0.75;
+    }
+
+    form[data-pratinjau-rsvp="1"] {
+        cursor: not-allowed;
+        user-select: none;
+    }
+
+    form[data-pratinjau-rsvp="1"] input,
+    form[data-pratinjau-rsvp="1"] select,
+    form[data-pratinjau-rsvp="1"] textarea,
+    form[data-pratinjau-rsvp="1"] button,
+    form[data-pratinjau-rsvp="1"] .select2-container {
+        pointer-events: none !important;
+        cursor: not-allowed !important;
     }
 
     body {

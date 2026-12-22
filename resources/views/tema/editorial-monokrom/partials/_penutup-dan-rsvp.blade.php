@@ -166,59 +166,51 @@
                         </div>
                     </div>
                 @else
-                    @if (!empty($modePratinjau) || !$undangan->sudahAktifPublik())
-                        <div
-                            class="border border-[#18181B] bg-[#FAF9F6] px-4 py-3 text-xs font-semibold text-[#18181B]">
-                            Mode Pratinjau — Buku Tamu &amp; RSVP Dikunci
+                    <form x-data="{ statusKehadiran: @js(old('status_kehadiran', 'hadir')) }" @if (!empty($rsvpHanyaPratinjau)) data-pratinjau-rsvp="1" inert aria-disabled="true" title="Mode pratinjau — formulir RSVP hanya untuk tampilan" @else action="{{ route('undangan.ucapan', $undangan->slug) }}" method="POST" @endif class="space-y-3.5">
+                        @csrf
+                        <div>
+                            <label
+                                class="ed-mono block text-[9.5px] font-bold uppercase tracking-[0.24em] text-[#52525B]">Nama
+                                Tamu</label>
+                            <input type="text" name="nama_tamu"
+                                value="{{ old('nama_tamu', $namaTamu !== 'Tamu Undangan' ? $namaTamu : '') }}"
+                                required
+                                class="mt-1 w-full rounded-none border border-[#18181B]/45 bg-[#FAF9F6] px-3.5 py-2.5 text-sm focus:border-[#18181B] focus:bg-white focus:outline-none">
                         </div>
-                    @else
-                        <form x-data="{ statusKehadiran: @js(old('status_kehadiran', 'hadir')) }" method="POST"
-                            action="{{ route('undangan.ucapan', $undangan->slug) }}" class="space-y-3.5">
-                            @csrf
+                        <div class="grid gap-3"
+                            :class="statusKehadiran === 'hadir' ? 'grid-cols-2' : 'grid-cols-1'">
                             <div>
                                 <label
-                                    class="ed-mono block text-[9.5px] font-bold uppercase tracking-[0.24em] text-[#52525B]">Nama
-                                    Tamu</label>
-                                <input type="text" name="nama_tamu"
-                                    value="{{ old('nama_tamu', $namaTamu !== 'Tamu Undangan' ? $namaTamu : '') }}"
-                                    required
-                                    class="mt-1 w-full rounded-none border border-[#18181B]/45 bg-[#FAF9F6] px-3.5 py-2.5 text-sm focus:border-[#18181B] focus:bg-white focus:outline-none">
+                                    class="ed-mono block text-[9.5px] font-bold uppercase tracking-[0.24em] text-[#52525B]">Kehadiran</label>
+                                <select name="status_kehadiran" x-model="statusKehadiran"
+                                    @change="statusKehadiran = $event.target.value"
+                                    class="mt-1 w-full rounded-none border border-[#18181B]/45 bg-[#FAF9F6] px-3 py-2.5 text-sm">
+                                    <option value="hadir" @selected(old('status_kehadiran', 'hadir') === 'hadir')>Hadir</option>
+                                    <option value="ragu" @selected(old('status_kehadiran') === 'ragu')>Masih Ragu</option>
+                                    <option value="tidak_hadir" @selected(old('status_kehadiran') === 'tidak_hadir')>Berhalangan</option>
+                                </select>
                             </div>
-                            <div class="grid gap-3"
-                                :class="statusKehadiran === 'hadir' ? 'grid-cols-2' : 'grid-cols-1'">
-                                <div>
-                                    <label
-                                        class="ed-mono block text-[9.5px] font-bold uppercase tracking-[0.24em] text-[#52525B]">Kehadiran</label>
-                                    <select name="status_kehadiran" x-model="statusKehadiran"
-                                        @change="statusKehadiran = $event.target.value"
-                                        class="mt-1 w-full rounded-none border border-[#18181B]/45 bg-[#FAF9F6] px-3 py-2.5 text-sm">
-                                        <option value="hadir" @selected(old('status_kehadiran', 'hadir') === 'hadir')>Hadir</option>
-                                        <option value="ragu" @selected(old('status_kehadiran') === 'ragu')>Masih Ragu</option>
-                                        <option value="tidak_hadir" @selected(old('status_kehadiran') === 'tidak_hadir')>Berhalangan</option>
-                                    </select>
-                                </div>
-                                <div x-show="statusKehadiran === 'hadir'" x-cloak>
-                                    <label
-                                        class="ed-mono block text-[9.5px] font-bold uppercase tracking-[0.24em] text-[#52525B]">Jumlah</label>
-                                    <input type="number" name="jumlah_tamu" value="{{ old('jumlah_tamu', 1) }}"
-                                        min="1" max="20" :required="statusKehadiran === 'hadir'"
-                                        :disabled="statusKehadiran !== 'hadir'"
-                                        class="mt-1 w-full rounded-none border border-[#18181B]/45 bg-[#FAF9F6] px-3.5 py-2.5 text-sm">
-                                </div>
-                            </div>
-                            <div>
+                            <div x-show="statusKehadiran === 'hadir'" x-cloak>
                                 <label
-                                    class="ed-mono block text-[9.5px] font-bold uppercase tracking-[0.24em] text-[#52525B]">Ucapan
-                                    &amp; Doa</label>
-                                <textarea name="ucapan_doa" rows="3" required placeholder="Tuliskan ucapan &amp; doa terbaik untuk kedua mempelai..."
-                                    class="mt-1 w-full rounded-none border border-[#18181B]/45 bg-[#FAF9F6] px-3.5 py-2.5 text-sm focus:border-[#18181B] focus:bg-white focus:outline-none">{{ old('ucapan_doa') }}</textarea>
+                                    class="ed-mono block text-[9.5px] font-bold uppercase tracking-[0.24em] text-[#52525B]">Jumlah</label>
+                                <input type="number" name="jumlah_tamu" value="{{ old('jumlah_tamu', 1) }}"
+                                    min="1" max="20" :required="statusKehadiran === 'hadir'"
+                                    :disabled="statusKehadiran !== 'hadir'"
+                                    class="mt-1 w-full rounded-none border border-[#18181B]/45 bg-[#FAF9F6] px-3.5 py-2.5 text-sm">
                             </div>
-                            <button type="submit"
-                                class="ed-btn-invert w-full rounded-none bg-[#18181B] text-white py-3 text-[11px] font-bold uppercase tracking-[0.26em] hover:bg-black transition cursor-pointer">
-                                Kirim Konfirmasi &amp; Doa &rarr;
-                            </button>
-                        </form>
-                    @endif
+                        </div>
+                        <div>
+                            <label
+                                class="ed-mono block text-[9.5px] font-bold uppercase tracking-[0.24em] text-[#52525B]">Ucapan
+                                &amp; Doa</label>
+                            <textarea name="ucapan_doa" rows="3" required placeholder="Tuliskan ucapan &amp; doa terbaik untuk kedua mempelai..."
+                                class="mt-1 w-full rounded-none border border-[#18181B]/45 bg-[#FAF9F6] px-3.5 py-2.5 text-sm focus:border-[#18181B] focus:bg-white focus:outline-none">{{ old('ucapan_doa') }}</textarea>
+                        </div>
+                        <button type="submit"
+                            class="ed-btn-invert w-full rounded-none bg-[#18181B] text-white py-3 text-[11px] font-bold uppercase tracking-[0.26em] hover:bg-black transition cursor-pointer">
+                            Kirim Konfirmasi &amp; Doa &rarr;
+                        </button>
+                    </form>
 
                     @php
                         $totalUcapanTampil = (int) ($totalBukuTamu ?? $undangan->buku_tamu_count ?? $undangan->bukuTamu->count());

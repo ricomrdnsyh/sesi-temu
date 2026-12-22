@@ -158,48 +158,41 @@
                 </div>
             </div>
         @else
-            @if (!empty($modePratinjau) || !$undangan->sudahAktifPublik())
-                <div class="border border-[#E5DCD2] bg-white px-4 py-3 text-center text-xs font-medium text-[#262220]">
-                    Mode Pratinjau — Buku Tamu &amp; RSVP Dikunci
+            <form x-data="{ statusKehadiran: @js(old('status_kehadiran', 'hadir')) }" @if (!empty($rsvpHanyaPratinjau)) data-pratinjau-rsvp="1" inert aria-disabled="true" title="Mode pratinjau — formulir RSVP hanya untuk tampilan" @else action="{{ route('undangan.ucapan', $undangan->slug) }}" method="POST" @endif class="space-y-4 text-left bg-white border border-[#E5DCD2] p-5">
+                @csrf
+                <div>
+                    <label class="block text-[9.5px] font-semibold uppercase tracking-[0.22em] text-[#8B7D76]">Nama Tamu</label>
+                    <input type="text" name="nama_tamu"
+                        value="{{ old('nama_tamu', $namaTamu !== 'Tamu Undangan' ? $namaTamu : '') }}" required
+                        class="mt-1.5 w-full border-b border-[#D8CBBF] bg-transparent py-2 text-sm text-[#262220] focus:border-[#262220] focus:outline-none">
                 </div>
-            @else
-                <form x-data="{ statusKehadiran: @js(old('status_kehadiran', 'hadir')) }" method="POST"
-                    action="{{ route('undangan.ucapan', $undangan->slug) }}" class="space-y-4 text-left bg-white border border-[#E5DCD2] p-5">
-                    @csrf
+                <div class="grid gap-4" :class="statusKehadiran === 'hadir' ? 'grid-cols-2' : 'grid-cols-1'">
                     <div>
-                        <label class="block text-[9.5px] font-semibold uppercase tracking-[0.22em] text-[#8B7D76]">Nama Tamu</label>
-                        <input type="text" name="nama_tamu"
-                            value="{{ old('nama_tamu', $namaTamu !== 'Tamu Undangan' ? $namaTamu : '') }}" required
+                        <label class="block text-[9.5px] font-semibold uppercase tracking-[0.22em] text-[#8B7D76]">Kehadiran</label>
+                        <select name="status_kehadiran" x-model="statusKehadiran" @change="statusKehadiran = $event.target.value"
+                            class="mt-1.5 w-full border-b border-[#D8CBBF] bg-transparent py-2 text-sm text-[#262220] focus:border-[#262220] focus:outline-none">
+                            <option value="hadir" @selected(old('status_kehadiran', 'hadir') === 'hadir')>Hadir</option>
+                            <option value="ragu" @selected(old('status_kehadiran', 'hadir') === 'ragu')>Masih Ragu</option>
+                            <option value="tidak_hadir" @selected(old('status_kehadiran', 'hadir') === 'tidak_hadir')>Berhalangan</option>
+                        </select>
+                    </div>
+                    <div x-show="statusKehadiran === 'hadir'" x-cloak>
+                        <label class="block text-[9.5px] font-semibold uppercase tracking-[0.22em] text-[#8B7D76]">Jumlah</label>
+                        <input type="number" name="jumlah_tamu" value="{{ old('jumlah_tamu', 1) }}" min="1" max="20"
+                            :required="statusKehadiran === 'hadir'" :disabled="statusKehadiran !== 'hadir'"
                             class="mt-1.5 w-full border-b border-[#D8CBBF] bg-transparent py-2 text-sm text-[#262220] focus:border-[#262220] focus:outline-none">
                     </div>
-                    <div class="grid gap-4" :class="statusKehadiran === 'hadir' ? 'grid-cols-2' : 'grid-cols-1'">
-                        <div>
-                            <label class="block text-[9.5px] font-semibold uppercase tracking-[0.22em] text-[#8B7D76]">Kehadiran</label>
-                            <select name="status_kehadiran" x-model="statusKehadiran" @change="statusKehadiran = $event.target.value"
-                                class="mt-1.5 w-full border-b border-[#D8CBBF] bg-transparent py-2 text-sm text-[#262220] focus:border-[#262220] focus:outline-none">
-                                <option value="hadir" @selected(old('status_kehadiran', 'hadir') === 'hadir')>Hadir</option>
-                                <option value="ragu" @selected(old('status_kehadiran', 'hadir') === 'ragu')>Masih Ragu</option>
-                                <option value="tidak_hadir" @selected(old('status_kehadiran', 'hadir') === 'tidak_hadir')>Berhalangan</option>
-                            </select>
-                        </div>
-                        <div x-show="statusKehadiran === 'hadir'" x-cloak>
-                            <label class="block text-[9.5px] font-semibold uppercase tracking-[0.22em] text-[#8B7D76]">Jumlah</label>
-                            <input type="number" name="jumlah_tamu" value="{{ old('jumlah_tamu', 1) }}" min="1" max="20"
-                                :required="statusKehadiran === 'hadir'" :disabled="statusKehadiran !== 'hadir'"
-                                class="mt-1.5 w-full border-b border-[#D8CBBF] bg-transparent py-2 text-sm text-[#262220] focus:border-[#262220] focus:outline-none">
-                        </div>
-                    </div>
-                    <div>
-                        <label class="block text-[9.5px] font-semibold uppercase tracking-[0.22em] text-[#8B7D76]">Ucapan &amp; Doa</label>
-                        <textarea name="ucapan_doa" rows="3" required placeholder="Tuliskan pesan hangat Anda..."
-                            class="mt-1.5 w-full border-b border-[#D8CBBF] bg-transparent py-2 text-sm text-[#262220] focus:border-[#262220] focus:outline-none">{{ old('ucapan_doa') }}</textarea>
-                    </div>
-                    <button type="submit"
-                        class="w-full bg-[#262220] text-[#FDFBF7] py-3 text-[10px] font-semibold uppercase tracking-[0.26em] hover:bg-[#3A3431] transition cursor-pointer">
-                        Kirim Konfirmasi &amp; Doa &rarr;
-                    </button>
-                </form>
-            @endif
+                </div>
+                <div>
+                    <label class="block text-[9.5px] font-semibold uppercase tracking-[0.22em] text-[#8B7D76]">Ucapan &amp; Doa</label>
+                    <textarea name="ucapan_doa" rows="3" required placeholder="Tuliskan pesan hangat Anda..."
+                        class="mt-1.5 w-full border-b border-[#D8CBBF] bg-transparent py-2 text-sm text-[#262220] focus:border-[#262220] focus:outline-none">{{ old('ucapan_doa') }}</textarea>
+                </div>
+                <button type="submit"
+                    class="w-full bg-[#262220] text-[#FDFBF7] py-3 text-[10px] font-semibold uppercase tracking-[0.26em] hover:bg-[#3A3431] transition cursor-pointer">
+                    Kirim Konfirmasi &amp; Doa &rarr;
+                </button>
+            </form>
 
             <div class="space-y-3">
                 <p class="text-[9.5px] font-semibold uppercase tracking-[0.24em] text-[#8B7D76]">

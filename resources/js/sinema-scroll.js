@@ -1167,6 +1167,75 @@ export function buatPengendaliSinemaScroll() {
         }, jedaMs);
     }
 
+    function nonaktifkan() {
+        aktif = false;
+        sedangDijeda = true;
+        if (timerRefresh) {
+            window.clearTimeout(timerRefresh);
+            timerRefresh = null;
+        }
+        if (timerResize) {
+            window.clearTimeout(timerResize);
+            timerResize = null;
+        }
+        if (lenis) {
+            lenis.stop();
+            lenis.destroy?.();
+            lenis = null;
+        }
+        if (tickerFn) {
+            gsap.ticker.remove(tickerFn);
+            tickerFn = null;
+        }
+        daftarTrigger.forEach((st) => st.kill?.());
+        daftarTrigger = [];
+        daftarItemGsap.forEach(({ el }) => {
+            gsap.killTweensOf(el);
+            if (el.dataset.gsap === 'jendela-kiri' || el.dataset.gsap === 'jendela-kanan') {
+                gsap.set(el, { opacity: 1 });
+            } else {
+                gsap.set(el, { clearProps: 'transform,transformOrigin', opacity: 1 });
+            }
+        });
+        daftarItemGsap = [];
+        daftarKartuTumpuk.forEach((k) => {
+            k.style.position = 'relative';
+            k.style.top = 'auto';
+            gsap.set(k, { clearProps: 'scale' });
+        });
+        daftarKartuTumpuk = [];
+        if (pengamatUkuran) {
+            pengamatUkuran.disconnect();
+            pengamatUkuran = null;
+        }
+        document.body.classList.remove('sinema-gsap-aktif');
+    }
+
+    function segarkanStatis() {
+        const panggung = document.querySelector('main[data-sinema-gsap]');
+        if (!panggung) {
+            return;
+        }
+        daftarAlurCerita = [];
+        panggung.querySelectorAll('[data-alur-cerita]').forEach((el) => {
+            delete el.dataset.alurBound;
+        });
+        panggung.querySelectorAll('[data-cerita-tumpuk]').forEach((el) => {
+            delete el.dataset.tumpukBound;
+        });
+        panggung.querySelectorAll('[data-gsap]').forEach((el) => {
+            if (el.dataset.gsap === 'jendela-kiri' || el.dataset.gsap === 'jendela-kanan') {
+                gsap.set(el, { opacity: 1 });
+            } else {
+                gsap.set(el, { clearProps: 'transform,transformOrigin', opacity: 1 });
+            }
+        });
+        inisialisasiAlurCerita(panggung, true);
+        inisialisasiPilarMihrab(panggung, true);
+        inisialisasiCeritaTumpuk(panggung, true);
+        inisialisasiScrubAdat(panggung, true);
+    }
+
     return {
         inisialisasi,
         aktifkanLenis,
@@ -1175,6 +1244,8 @@ export function buatPengendaliSinemaScroll() {
         gulirKeAtas,
         gulirKeSeksi,
         refresh,
+        nonaktifkan,
+        segarkanStatis,
         sedangAktif: () => aktif,
     };
 }

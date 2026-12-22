@@ -164,6 +164,13 @@ class DataTemaUndangan
             'tampilBarDemo' => false,
             'modeDemo' => $modeDemo,
             'modePratinjau' => $modePratinjau,
+            'rsvpHanyaPratinjau' => ! $modeDemo && (
+                $modePratinjau
+                || ! $undangan->sudahAktifPublik()
+                || request()->boolean('embed')
+                || request()->has('_preview')
+                || request()->routeIs('dashboard.undangan.pratinjau-langsung', 'dashboard.undangan.pratinjau-tema')
+            ),
         ];
     }
 

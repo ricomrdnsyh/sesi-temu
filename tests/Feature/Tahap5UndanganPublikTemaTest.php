@@ -209,18 +209,21 @@ class Tahap5UndanganPublikTemaTest extends TestCase
             ->assertSee('Undangan Belum Diaktifkan')
             ->assertDontSee('MODE PRATINJAU SESITEMU.ID');
 
-        // Pemilik undangan & Admin yang login boleh membuka Pratinjau (dengan RSVP terkunci)
+        // Pemilik undangan & Admin yang login boleh membuka Pratinjau penuh (form RSVP tampil non-interaktif tanpa submit)
         $this->actingAs($draft->pengguna)
             ->get('/undangan-draft')
             ->assertOk()
-            ->assertSee('MODE PRATINJAU SESITEMU.ID — UNDANGAN BELUM AKTIF')
-            ->assertSee('Mode Pratinjau — Buku Tamu &amp; RSVP Dikunci', false)
-            ->assertDontSee('Kirim Konfirmasi &amp; Doa', false);
+            ->assertDontSee('MODE PRATINJAU SESITEMU.ID')
+            ->assertSee('Buka Undangan')
+            ->assertSee('data-pratinjau-rsvp="1"', false)
+            ->assertDontSee('Mode Pratinjau — Buku Tamu &amp; RSVP Dikunci', false)
+            ->assertDontSee('action="' . route('undangan.ucapan', $draft->slug) . '"', false);
 
         $this->actingAs($admin)
             ->get('/undangan-draft')
             ->assertOk()
-            ->assertSee('MODE PRATINJAU SESITEMU.ID — UNDANGAN BELUM AKTIF');
+            ->assertDontSee('MODE PRATINJAU SESITEMU.ID')
+            ->assertSee('data-pratinjau-rsvp="1"', false);
 
         // Pengiriman RSVP/ucapan ke undangan draft ditolak 403 di backend
         $this->post('/undangan-draft/buku-tamu', [

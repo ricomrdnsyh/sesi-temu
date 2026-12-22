@@ -2,7 +2,7 @@
     window.__SESITEMU_LIVE_PREVIEW__ = @js($livePreviewState ?? null);
     window.__SESITEMU_BUKA_LANGSUNG_RSVP__ = @js(empty($modeDemo) && (session()->has('sukses_ucapan') || $errors->hasAny(['nama_tamu', 'status_kehadiran', 'jumlah_tamu', 'ucapan_doa'])));
     window.__SESITEMU_UCAPAN_AWAL_IDS__ = @js(empty($modeDemo) && isset($undangan) && $undangan->relationLoaded('bukuTamu') ? $undangan->bukuTamu->pluck('id')->map(static fn($id): int => (int) $id)->values()->all() : []);
-    window.__SESITEMU_PRATINJAU_NON_SIMPAN__ = @js(empty($modeDemo) && (!empty($modePratinjauIframe) || !empty($livePreviewState) || request()->boolean('embed') || request()->has('_preview')));
+    window.__SESITEMU_PRATINJAU_NON_SIMPAN__ = @js(!empty($rsvpHanyaPratinjau) || (empty($modeDemo) && (!empty($modePratinjauIframe) || !empty($livePreviewState) || request()->boolean('embed') || request()->has('_preview'))));
 
     (function lindungiFormRsvpPratinjau() {
         const cekModePratinjau = () => {
@@ -27,38 +27,26 @@
                 '/buku-tamu'))
         );
 
-        const tampilkanInfoPratinjau = (form) => {
-            let info = form.querySelector('[data-info-pratinjau-rsvp]');
-            if (!info) {
-                info = document.createElement('p');
-                info.setAttribute('data-info-pratinjau-rsvp', '1');
-                info.setAttribute('role', 'status');
-                info.className =
-                    'mt-2.5 rounded-lg border border-current/20 bg-current/[0.06] px-3 py-2 text-center text-[11px] font-medium opacity-85';
-                form.appendChild(info);
-            }
-            info.textContent = 'Mode pratinjau — konfirmasi & ucapan tidak disimpan.';
-        };
-
         const tandaiSemuaFormRsvp = () => {
-            document.querySelectorAll('form[action*="/buku-tamu"]').forEach((form) => {
+            document.querySelectorAll('form[data-pratinjau-rsvp="1"], form[action*="/buku-tamu"]').forEach((form) => {
                 form.dataset.pratinjauRsvp = '1';
                 form.noValidate = true;
+                form.inert = true;
+                form.setAttribute('aria-disabled', 'true');
                 form.removeAttribute('action');
+                form.querySelectorAll('input, select, textarea, button').forEach((el) => {
+                    el.tabIndex = -1;
+                });
             });
         };
 
         document.addEventListener('click', (event) => {
-            const tombol = event.target instanceof Element ?
-                event.target.closest('button[type="submit"], button:not([type]), input[type="submit"]') :
-                null;
-            const form = tombol?.closest('form');
+            const form = event.target instanceof Element ? event.target.closest('form') : null;
             if (!adalahFormRsvp(form)) {
                 return;
             }
             event.preventDefault();
             event.stopImmediatePropagation();
-            tampilkanInfoPratinjau(form);
         }, true);
 
         document.addEventListener('submit', (event) => {
@@ -68,7 +56,6 @@
             }
             event.preventDefault();
             event.stopImmediatePropagation();
-            tampilkanInfoPratinjau(form);
         }, true);
 
         if (document.readyState === 'loading') {
