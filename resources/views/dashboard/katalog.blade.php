@@ -130,37 +130,30 @@
                                 ?
                                 'bg-white text-charcoal ring-2 ring-sage shadow-sm' :
                                 'bg-[#FAF7F0] text-charcoal/75 ring-1 ring-champagne/30 hover:bg-white hover:ring-champagne/65 hover:text-charcoal'"
-                            <div data-filter-kategori-katalog
-                            class="pt-3.5 border-t border-champagne/15 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
-                            <button type="button" data-filter-kategori="semua" @click="kategoriAktif = 'semua'"
-                                :class="kategoriAktif === 'semua'
-                                    ?
-                                    'bg-white text-charcoal ring-2 ring-sage shadow-sm' :
-                                    'bg-[#FAF7F0] text-charcoal/75 ring-1 ring-champagne/30 hover:bg-white hover:ring-champagne/65 hover:text-charcoal'"
-                                class="group flex items-center justify-between gap-2 rounded-2xl px-3.5 py-3 text-left transition-all duration-150 cursor-pointer">
-                                <span class="flex items-center gap-2.5 min-w-0">
-                                    <span
-                                        :class="kategoriAktif === 'semua' ? 'bg-sage/12 text-sage' :
-                                            'bg-white text-charcoal/50 ring-1 ring-champagne/25 group-hover:text-sage'"
-                                        class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xl transition-colors">
-                                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                                            aria-hidden="true">
-                                            <rect width="7" height="7" x="3" y="3" rx="1.5" />
-                                            <rect width="7" height="7" x="14" y="3" rx="1.5" />
-                                            <rect width="7" height="7" x="14" y="14" rx="1.5" />
-                                            <rect width="7" height="7" x="3" y="14" rx="1.5" />
-                                        </svg>
-                                    </span>
-                                    <span class="text-xs sm:text-sm font-bold tracking-tight truncate">Semua</span>
-                                </span>
+                            class="group flex items-center justify-between gap-2 rounded-2xl px-3.5 py-3 text-left transition-all duration-150 cursor-pointer">
+                            <span class="flex items-center gap-2.5 min-w-0">
                                 <span
-                                    :class="kategoriAktif === 'semua' ? 'bg-sage ring-4 ring-sage/20' :
-                                        'bg-charcoal/15 group-hover:bg-sage/40'"
-                                    class="h-2 w-2 rounded-full shrink-0 transition-all" aria-hidden="true"></span>
-                            </button>
+                                    :class="kategoriAktif === 'semua' ? 'bg-sage/12 text-sage' :
+                                        'bg-white text-charcoal/50 ring-1 ring-champagne/25 group-hover:text-sage'"
+                                    class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xl transition-colors">
+                                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                        aria-hidden="true">
+                                        <rect width="7" height="7" x="3" y="3" rx="1.5" />
+                                        <rect width="7" height="7" x="14" y="3" rx="1.5" />
+                                        <rect width="7" height="7" x="14" y="14" rx="1.5" />
+                                        <rect width="7" height="7" x="3" y="14" rx="1.5" />
+                                    </svg>
+                                </span>
+                                <span class="text-xs sm:text-sm font-bold tracking-tight truncate">Semua</span>
+                            </span>
+                            <span
+                                :class="kategoriAktif === 'semua' ? 'bg-sage ring-4 ring-sage/20' :
+                                    'bg-charcoal/15 group-hover:bg-sage/40'"
+                                class="h-2 w-2 rounded-full shrink-0 transition-all" aria-hidden="true"></span>
+                        </button>
 
-                            @foreach ([
+                        @foreach ([
             'adat' => [
                 'ikon' => 'landmark',
                 'active' => 'bg-gradient-to-r from-[#BFA15F] to-[#A68743] text-white ring-1 ring-champagne shadow-md shadow-champagne/25',
@@ -197,140 +190,73 @@
                 'dot_active' => 'bg-white ring-4 ring-white/25',
             ],
         ] as $kodeKategori => $metaKategori)
-                                @php $dataKategori = $ringkasanKategori[$kodeKategori]; @endphp
-                                <button type="button" data-filter-kategori="{{ $kodeKategori }}"
-                                    @click="kategoriAktif = '{{ $kodeKategori }}'"
-                                    :class="kategoriAktif === '{{ $kodeKategori }}'
-                                        ?
-                                        '{{ $metaKategori['active'] }}' :
-                                        'bg-[#FAF7F0] text-charcoal/75 ring-1 ring-champagne/30 hover:bg-white hover:ring-champagne/65 hover:text-charcoal'"
-                                    class="group flex items-center justify-between gap-2 rounded-2xl px-3.5 py-3 text-left transition-all duration-150 cursor-pointer">
-                                    <span class="flex items-center gap-2.5 min-w-0">
-                                        <span
-                                            :class="kategoriAktif === 'semua' ? 'bg-sage/12 text-sage' :
-                                                'bg-white text-charcoal/50 ring-1 ring-champagne/25 group-hover:text-sage'"
-                                            class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xl transition-colors">
+                            @php $dataKategori = $ringkasanKategori[$kodeKategori]; @endphp
+                            <button type="button" data-filter-kategori="{{ $kodeKategori }}"
+                                @click="kategoriAktif = '{{ $kodeKategori }}'"
+                                :class="kategoriAktif === '{{ $kodeKategori }}'
+                                    ?
+                                    '{{ $metaKategori['active'] }}' :
+                                    'bg-[#FAF7F0] text-charcoal/75 ring-1 ring-champagne/30 hover:bg-white hover:ring-champagne/65 hover:text-charcoal'"
+                                class="group flex items-center justify-between gap-2 rounded-2xl px-3.5 py-3 text-left transition-all duration-150 cursor-pointer">
+                                <span class="flex items-center gap-2.5 min-w-0">
+                                    <span
+                                        :class="kategoriAktif === '{{ $kodeKategori }}' ?
+                                            '{{ $metaKategori['icon_active'] }}' :
+                                            '{{ $metaKategori['icon_idle'] }}'"
+                                        class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xl transition-colors">
+                                        @if ($metaKategori['ikon'] === 'landmark')
                                             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none"
                                                 stroke="currentColor" stroke-width="2" stroke-linecap="round"
                                                 stroke-linejoin="round" aria-hidden="true">
-                                                <rect width="7" height="7" x="3" y="3" rx="1.5" />
-                                                <rect width="7" height="7" x="14" y="3" rx="1.5" />
-                                                <rect width="7" height="7" x="14" y="14" rx="1.5" />
-                                                <rect width="7" height="7" x="3" y="14" rx="1.5" />
+                                                <path d="M12 2 3 7h18l-9-5Z" />
+                                                <path d="M5 10v8" />
+                                                <path d="M9 10v8" />
+                                                <path d="M15 10v8" />
+                                                <path d="M19 10v8" />
+                                                <path d="M3 21h18" />
                                             </svg>
-                                        </span>
-                                        <span class="text-xs sm:text-sm font-bold tracking-tight truncate">Semua</span>
+                                        @elseif ($metaKategori['ikon'] === 'moon')
+                                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none"
+                                                stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                                stroke-linejoin="round" aria-hidden="true">
+                                                <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+                                            </svg>
+                                        @elseif ($metaKategori['ikon'] === 'leaf')
+                                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none"
+                                                stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                                stroke-linejoin="round" aria-hidden="true">
+                                                <path
+                                                    d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
+                                                <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" />
+                                            </svg>
+                                        @elseif ($metaKategori['ikon'] === 'gem')
+                                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none"
+                                                stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                                stroke-linejoin="round" aria-hidden="true">
+                                                <path d="M6 3h12l4 6-10 13L2 9Z" />
+                                                <path d="M11 3 8 9l4 13 4-13-3-6" />
+                                                <path d="M2 9h20" />
+                                            </svg>
+                                        @else
+                                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none"
+                                                stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                                stroke-linejoin="round" aria-hidden="true">
+                                                <path
+                                                    d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z" />
+                                            </svg>
+                                        @endif
                                     </span>
                                     <span
-                                        :class="kategoriAktif === 'semua' ? 'bg-sage ring-4 ring-sage/20' :
-                                            'bg-charcoal/15 group-hover:bg-sage/40'"
-                                        class="h-2 w-2 rounded-full shrink-0 transition-all" aria-hidden="true"></span>
-                                </button>
-
-                                @foreach ([
-            'adat' => [
-                'ikon' => 'landmark',
-                'active' => 'bg-gradient-to-r from-[#BFA15F] to-[#A68743] text-white ring-1 ring-champagne shadow-md shadow-champagne/25',
-                'icon_active' => 'bg-white/20 text-white',
-                'icon_idle' => 'bg-white text-[#8A6D33] ring-1 ring-champagne/25',
-                'dot_active' => 'bg-white ring-4 ring-white/25',
-            ],
-            'islami' => [
-                'ikon' => 'moon',
-                'active' => 'bg-gradient-to-r from-[#184D47] to-[#236B62] text-white ring-1 ring-[#184D47] shadow-md shadow-[#184D47]/20',
-                'icon_active' => 'bg-white/15 text-[#F3DFB0]',
-                'icon_idle' => 'bg-white text-[#184D47] ring-1 ring-champagne/25',
-                'dot_active' => 'bg-[#F3DFB0] ring-4 ring-white/20',
-            ],
-            'floral' => [
-                'ikon' => 'leaf',
-                'active' => 'bg-gradient-to-r from-[#2D4439] to-sage text-white ring-1 ring-sage shadow-md shadow-sage/20',
-                'icon_active' => 'bg-white/15 text-ivory',
-                'icon_idle' => 'bg-white text-sage ring-1 ring-champagne/25',
-                'dot_active' => 'bg-[#F3DFB0] ring-4 ring-white/20',
-            ],
-            'elegan' => [
-                'ikon' => 'gem',
-                'active' => 'bg-gradient-to-r from-[#141C24] via-charcoal to-[#262E38] text-[#F3DFB0] ring-2 ring-champagne/65 shadow-lg',
-                'icon_active' => 'bg-champagne/20 text-[#F3DFB0]',
-                'icon_idle' => 'bg-white text-charcoal ring-1 ring-champagne/25',
-                'dot_active' => 'bg-champagne ring-4 ring-champagne/25',
-            ],
-            'modern' => [
-                'ikon' => 'sparkles',
-                'active' => 'bg-gradient-to-r from-zinc-800 to-zinc-700 text-white ring-1 ring-zinc-700 shadow-md',
-                'icon_active' => 'bg-white/15 text-white',
-                'icon_idle' => 'bg-white text-zinc-700 ring-1 ring-champagne/25',
-                'dot_active' => 'bg-white ring-4 ring-white/25',
-            ],
-        ] as $kodeKategori => $metaKategori)
-                                    @php $dataKategori = $ringkasanKategori[$kodeKategori]; @endphp
-                                    <button type="button" data-filter-kategori="{{ $kodeKategori }}"
-                                        @click="kategoriAktif = '{{ $kodeKategori }}'"
-                                        :class="kategoriAktif === '{{ $kodeKategori }}'
-                                            ?
-                                            '{{ $metaKategori['active'] }}' :
-                                            'bg-[#FAF7F0] text-charcoal/75 ring-1 ring-champagne/30 hover:bg-white hover:ring-champagne/65 hover:text-charcoal'"
-                                        class="group flex items-center justify-between gap-2 rounded-2xl px-3.5 py-3 text-left transition-all duration-150 cursor-pointer">
-                                        <span class="flex items-center gap-2.5 min-w-0">
-                                            <span
-                                                :class="kategoriAktif === '{{ $kodeKategori }}' ?
-                                                    '{{ $metaKategori['icon_active'] }}' :
-                                                    '{{ $metaKategori['icon_idle'] }}'"
-                                                class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xl transition-colors">
-                                                @if ($metaKategori['ikon'] === 'landmark')
-                                                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none"
-                                                        stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                                                        stroke-linejoin="round" aria-hidden="true">
-                                                        <path d="M12 2 3 7h18l-9-5Z" />
-                                                        <path d="M5 10v8" />
-                                                        <path d="M9 10v8" />
-                                                        <path d="M15 10v8" />
-                                                        <path d="M19 10v8" />
-                                                        <path d="M3 21h18" />
-                                                    </svg>
-                                                @elseif ($metaKategori['ikon'] === 'moon')
-                                                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none"
-                                                        stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                                                        stroke-linejoin="round" aria-hidden="true">
-                                                        <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
-                                                    </svg>
-                                                @elseif ($metaKategori['ikon'] === 'leaf')
-                                                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none"
-                                                        stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                                                        stroke-linejoin="round" aria-hidden="true">
-                                                        <path
-                                                            d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
-                                                        <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" />
-                                                    </svg>
-                                                @elseif ($metaKategori['ikon'] === 'gem')
-                                                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none"
-                                                        stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                                                        stroke-linejoin="round" aria-hidden="true">
-                                                        <path d="M6 3h12l4 6-10 13L2 9Z" />
-                                                        <path d="M11 3 8 9l4 13 4-13-3-6" />
-                                                        <path d="M2 9h20" />
-                                                    </svg>
-                                                @else
-                                                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none"
-                                                        stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                                                        stroke-linejoin="round" aria-hidden="true">
-                                                        <path
-                                                            d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z" />
-                                                    </svg>
-                                                @endif
-                                            </span>
-                                            <span
-                                                class="text-xs sm:text-sm font-bold tracking-tight truncate">{{ $dataKategori['label'] }}</span>
-                                        </span>
-                                        <span
-                                            :class="kategoriAktif === '{{ $kodeKategori }}' ?
-                                                '{{ $metaKategori['dot_active'] }}' :
-                                                'bg-charcoal/15 group-hover:bg-champagne/60'"
-                                            class="h-2 w-2 rounded-full shrink-0 transition-all"
-                                            aria-hidden="true"></span>
-                                    </button>
-                                @endforeach
+                                        class="text-xs sm:text-sm font-bold tracking-tight truncate">{{ $dataKategori['label'] }}</span>
+                                </span>
+                                <span
+                                    :class="kategoriAktif === '{{ $kodeKategori }}' ?
+                                        '{{ $metaKategori['dot_active'] }}' :
+                                        'bg-charcoal/15 group-hover:bg-champagne/60'"
+                                    class="h-2 w-2 rounded-full shrink-0 transition-all"
+                                    aria-hidden="true"></span>
+                            </button>
+                        @endforeach
                     </div>
                 </section>
 

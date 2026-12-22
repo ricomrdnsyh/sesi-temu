@@ -2460,6 +2460,111 @@ class KatalogKontenDemo
                 ],
             ],
 
+            'ruby-floral' => [
+                'pria' => [
+                    'panggilan' => 'Arka',
+                    'lengkap' => 'Arka Mahendra Putra, S.T.',
+                    'ayah' => 'Bpk. Hendra Mahendra',
+                    'ibu' => 'Ibu Sinta Dewi',
+                ],
+                'wanita' => [
+                    'panggilan' => 'Clarissa',
+                    'lengkap' => 'Clarissa Nadine Putri, S.M.',
+                    'ayah' => 'Bpk. Wijaya Kusuma',
+                    'ibu' => 'Ibu Ratna Sari',
+                ],
+                'foto_pria' => 'aset-demo/galeri/ruby-floral/pria.webp',
+                'foto_wanita' => 'aset-demo/galeri/ruby-floral/wanita.webp',
+                'foto_sampul' => 'aset-demo/sampul-ruby-floral.webp',
+                'foto_pembuka' => 'aset-demo/galeri/ruby-floral/galeri-02.webp',
+                'foto_penutup' => 'aset-demo/galeri/ruby-floral/galeri-01.webp',
+                'musik_latar' => 'musik/a-thousand-years.mp3',
+                'hari_lagi' => 96,
+                'sosial_media' => [
+                    'instagram_pria' => 'arka.mahendra',
+                    'instagram_wanita' => 'clarissa.nadine',
+                ],
+                'dress_code' => [
+                    'catatan' => 'Glamour Ruby Garden — Deep Burgundy, Ruby Wine, Blush Rose, Champagne Gold, atau Ivory Pearl.',
+                    'warna' => ['#5C1124', '#8B1E3B', '#E8A8BA', '#DFC28D', '#FFF8FA'],
+                ],
+                'turut_mengundang' => [
+                    'pihak_wanita' => "Keluarga Besar Bpk. Wijaya Kusuma\nKeluarga Besar Ibu Ratna Sari",
+                    'pihak_pria' => "Keluarga Besar Bpk. Hendra Mahendra\nKeluarga Besar Ibu Sinta Dewi",
+                ],
+                'kutipan_ayat' => 'Dan di antara tanda-tanda kebesaran-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang. (QS. Ar-Rum: 21)',
+                'cerita_cinta' => [
+                    [
+                        'judul' => 'Pertemuan di Taman Marmer',
+                        'tanggal' => 'November 2023',
+                        'cerita' => 'Di antara hamparan anggrek merah muda dan gemericik air mancur, obrolan sederhana kami tumbuh menjadi rasa hangat yang selalu dirindukan.',
+                        'foto' => 'aset-demo/galeri/ruby-floral/galeri-02.webp',
+                    ],
+                    [
+                        'judul' => 'Janji di Bawah Lengkung Bunga',
+                        'tanggal' => 'Agustus 2026',
+                        'cerita' => 'Dengan restu kedua orang tua dan keluarga tercinta, kami mengikat janji setia dalam prosesi lamaran yang penuh haru.',
+                        'foto' => 'aset-demo/galeri/ruby-floral/galeri-05.webp',
+                    ],
+                    [
+                        'judul' => 'Melangkah Menuju Pelaminan',
+                        'tanggal' => 'April 2027',
+                        'cerita' => 'Kini tiba saatnya kami menyatukan dua hati dalam ikatan suci pernikahan dan merayakan awal perjalanan baru bersama.',
+                        'foto' => 'aset-demo/galeri/ruby-floral/galeri-08.webp',
+                    ],
+                ],
+                'live_streaming' => [
+                    'aktif' => true,
+                    'platform' => 'YouTube Live Ruby Courtyard',
+                    'link' => 'https://youtube.com',
+                ],
+                'alamat_kado_fisik' => 'Jl. Kemang Selatan Raya No. 45, Cilandak Timur, Pasar Minggu, Jakarta Selatan 12560',
+                'acara' => [
+                    [
+                        'nama_acara' => 'Akad Nikah',
+                        'waktu_mulai' => '08:00:00',
+                        'waktu_selesai' => '10:00:00',
+                        'zona_waktu' => 'WIB',
+                        'nama_tempat' => 'The Ruby Marble Pavilion',
+                        'alamat_lengkap' => 'Jl. Kemang Selatan Raya No. 45, Pasar Minggu, Jakarta Selatan',
+                        'link_maps' => 'https://maps.google.com/?q=Kemang+Selatan+Jakarta+Selatan',
+                    ],
+                    [
+                        'nama_acara' => 'Resepsi Taman Burgundy',
+                        'waktu_mulai' => '11:30:00',
+                        'waktu_selesai' => '14:30:00',
+                        'zona_waktu' => 'WIB',
+                        'nama_tempat' => 'Grand Fountain Conservatory Hall',
+                        'alamat_lengkap' => 'Jl. Kemang Selatan Raya No. 45, Pasar Minggu, Jakarta Selatan',
+                        'link_maps' => 'https://maps.google.com/?q=Kemang+Selatan+Jakarta+Selatan',
+                    ],
+                ],
+                'galeri' => [
+                    ['lokasi_foto' => 'aset-demo/galeri/ruby-floral/galeri-01.webp', 'keterangan' => 'Potret Romantis di Kolonade Taman Istana'],
+                    ['lokasi_foto' => 'aset-demo/galeri/ruby-floral/galeri-02.webp', 'keterangan' => 'Langkah Bahagia di Tepi Air Mancur'],
+                    ['lokasi_foto' => 'aset-demo/galeri/ruby-floral/galeri-03.webp', 'keterangan' => 'Lengkung Marmer & Rangkaian Bunga Ruby'],
+                    ['lokasi_foto' => 'aset-demo/galeri/ruby-floral/galeri-04.webp', 'keterangan' => 'Meja Jamuan Lilin & Mawar Burgundy'],
+                    ['lokasi_foto' => 'aset-demo/galeri/ruby-floral/galeri-05.webp', 'keterangan' => 'Tatapan Hangat di Pagi Cerah'],
+                    ['lokasi_foto' => 'aset-demo/galeri/ruby-floral/galeri-06.webp', 'keterangan' => 'Detail Buket Anggrek Blush & Peoni'],
+                    ['lokasi_foto' => 'aset-demo/galeri/ruby-floral/galeri-07.webp', 'keterangan' => 'Senyum Bahagia di Halaman Marmer'],
+                    ['lokasi_foto' => 'aset-demo/galeri/ruby-floral/galeri-08.webp', 'keterangan' => 'Sentuhan Elegan Dekorasi Resepsi'],
+                    ['lokasi_foto' => 'aset-demo/galeri/ruby-floral/galeri-09.webp', 'keterangan' => 'Berjalan Bersama Menuju Masa Depan'],
+                    ['lokasi_foto' => 'aset-demo/galeri/ruby-floral/galeri-10.webp', 'keterangan' => 'Keanggunan Taman Bunga Ruby'],
+                ],
+                'amplop' => [
+                    ['nama_bank' => 'BCA', 'nomor_rekening' => '7410829365', 'atas_nama' => 'Arka Mahendra Putra'],
+                    ['nama_bank' => 'Mandiri', 'nomor_rekening' => '1240087192534', 'atas_nama' => 'Clarissa Nadine Putri'],
+                ],
+                'ucapan' => [
+                    ['nama_tamu' => 'Nadia & Kevin', 'status_kehadiran' => 'hadir', 'jumlah_tamu' => 2, 'ucapan_doa' => 'Nuansa ruby burgundy dan taman bunganya anggun banget! Selamat berbahagia Arka & Clarissa!'],
+                    ['nama_tamu' => 'Dinda Permata', 'status_kehadiran' => 'hadir', 'jumlah_tamu' => 2, 'ucapan_doa' => 'Semoga menjadi pasangan yang saling menguatkan, penuh cinta, dan selalu diberkahi kebahagiaan.'],
+                    ['nama_tamu' => 'Bagas Pratama', 'status_kehadiran' => 'hadir', 'jumlah_tamu' => 1, 'ucapan_doa' => 'Selamat menempuh hidup baru bro Arka & Clarissa! Lancar terus sampai hari H!'],
+                    ['nama_tamu' => 'Keluarga Bpk. Hartono', 'status_kehadiran' => 'hadir', 'jumlah_tamu' => 3, 'ucapan_doa' => 'Barakallahu lakuma wa baraka alaikuma. Semoga menjadi keluarga sakinah, mawaddah, warahmah.'],
+                    ['nama_tamu' => 'Putri & Dimas', 'status_kehadiran' => 'ragu', 'jumlah_tamu' => 2, 'ucapan_doa' => 'Doa terbaik selalu menyertai langkah baru kalian berdua!'],
+                    ['nama_tamu' => 'Raka Santoso', 'status_kehadiran' => 'hadir', 'jumlah_tamu' => 2, 'ucapan_doa' => 'Happy wedding Arka & Clarissa! Bahagia selalu dan langgeng sampai akhir hayat!'],
+                ],
+            ],
+
             'islami-syari' => [
                 'pria' => [
                     'panggilan' => 'Zayd',

@@ -155,6 +155,15 @@ class DatabaseSeeder extends Seeder
                     'aktif' => true,
                 ],
                 [
+                    'nama_tema' => 'Ruby Floral',
+                    'slug' => 'ruby-floral',
+                    'kategori' => 'floral',
+                    'harga' => 129000,
+                    'lokasi_view' => 'tema.ruby-floral.index',
+                    'gambar_pratinjau' => 'aset-demo/tema-ruby-floral.webp',
+                    'aktif' => true,
+                ],
+                [
                     'nama_tema' => 'Jawa Kedaton',
                     'slug' => 'jawa-kedaton',
                     'kategori' => 'adat',
