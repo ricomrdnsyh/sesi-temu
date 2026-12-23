@@ -10,7 +10,7 @@
 @endphp
 
 <!DOCTYPE html>
-<html lang="id" class="h-full overflow-hidden">
+<html lang="id" class="h-full overflow-hidden pratinjau-anti-zoom">
 
 <head>
     <meta charset="utf-8">
@@ -60,7 +60,66 @@
         }
 
         [data-bar-pratinjau-perangkat] {
-            display: none;
+            display: flex;
+        }
+
+        html.pratinjau-kompak [data-bar-pratinjau-perangkat] {
+            height: auto;
+            flex-wrap: wrap;
+            row-gap: 0.5rem;
+            column-gap: 0.625rem;
+            padding: 0.55rem 0.875rem 0.65rem;
+        }
+
+        html.pratinjau-kompak [data-bar-pratinjau-merek] {
+            order: 1;
+            flex: 1 1 0%;
+            gap: 0.625rem;
+        }
+
+        html.pratinjau-kompak [data-bar-pratinjau-logo] {
+            width: 2rem;
+            height: 2rem;
+            border-radius: 0.65rem;
+        }
+
+        html.pratinjau-kompak [data-bar-pratinjau-logo] img {
+            width: 1.125rem;
+            height: 1.125rem;
+        }
+
+        html.pratinjau-kompak [data-bar-pratinjau-judul] {
+            font-size: 0.9rem;
+            margin-top: 0.15rem;
+        }
+
+        html.pratinjau-kompak [data-bar-pratinjau-aksi] {
+            order: 2;
+            gap: 0.375rem;
+        }
+
+        html.pratinjau-kompak [data-bar-pratinjau-dimensi] {
+            padding: 0.2rem 0.6rem;
+            font-size: 0.65rem;
+        }
+
+        html.pratinjau-kompak [data-bar-pratinjau-muat-ulang] {
+            width: 1.85rem;
+            height: 1.85rem;
+        }
+
+        html.pratinjau-kompak [data-bar-pratinjau-nav] {
+            order: 3;
+            width: 100%;
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+
+        html.pratinjau-kompak [data-bar-pratinjau-nav] button {
+            justify-content: center;
+            padding: 0.35rem 0.5rem;
+            font-size: 0.7rem;
+            gap: 0.3rem;
         }
 
         [data-stage-pratinjau] {
@@ -106,8 +165,15 @@
             width: 100%;
             overflow: hidden;
             background: #1F2937;
-            contain: layout paint;
             transition: border-radius 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        [data-layar-bingkai] iframe[data-kanvas-demo] {
+            position: absolute;
+            top: 0;
+            left: 0;
+            transform-origin: top left;
+            border-radius: inherit;
         }
 
         [data-aksen-bezel-hp],
@@ -144,7 +210,8 @@
             position: absolute;
             top: 0;
             left: 0;
-            transform-origin: top left;
+            width: 100%;
+            height: 100%;
         }
 
         html.pratinjau-anti-zoom [data-slot-bingkai][data-mode="handphone"] {
@@ -153,10 +220,7 @@
         }
 
         html.pratinjau-anti-zoom [data-bingkai-pratinjau][data-mode="handphone"] {
-            width: var(--pz-phone-w, 408px);
-            height: var(--pz-phone-h, 820px);
-            transform: var(--pz-phone-transform, none);
-            padding: 9px;
+            padding: var(--pz-phone-pad, 9px);
             border-radius: 2.85rem;
             background: linear-gradient(165deg, #2D3542 0%, #1C232D 52%, #131820 100%);
             box-shadow:
@@ -170,6 +234,20 @@
             border-radius: 2.25rem;
         }
 
+        html.pratinjau-kompak [data-bingkai-pratinjau][data-mode="handphone"] {
+            border-radius: 2.45rem;
+        }
+
+        html.pratinjau-kompak [data-bingkai-pratinjau][data-mode="handphone"] [data-layar-bingkai] {
+            border-radius: 2rem;
+        }
+
+        html.pratinjau-anti-zoom [data-bingkai-pratinjau][data-mode="handphone"] iframe[data-kanvas-demo] {
+            width: var(--pz-phone-ifr-w, 100%);
+            height: var(--pz-phone-ifr-h, 100%);
+            transform: var(--pz-phone-ifr-transform, none);
+        }
+
         html.pratinjau-anti-zoom [data-bingkai-pratinjau][data-mode="handphone"] [data-aksen-bezel-hp] {
             display: flex;
         }
@@ -180,10 +258,7 @@
         }
 
         html.pratinjau-anti-zoom [data-bingkai-pratinjau][data-mode="tablet"] {
-            width: var(--pz-tablet-w, 790px);
-            height: var(--pz-tablet-h, 860px);
-            transform: var(--pz-tablet-transform, none);
-            padding: 11px;
+            padding: var(--pz-tablet-pad, 11px);
             border-radius: 2.05rem;
             background: linear-gradient(165deg, #2A323F 0%, #1B222C 55%, #141922 100%);
             box-shadow:
@@ -197,6 +272,20 @@
             border-radius: 1.4rem;
         }
 
+        html.pratinjau-kompak [data-bingkai-pratinjau][data-mode="tablet"] {
+            border-radius: 1.35rem;
+        }
+
+        html.pratinjau-kompak [data-bingkai-pratinjau][data-mode="tablet"] [data-layar-bingkai] {
+            border-radius: 0.9rem;
+        }
+
+        html.pratinjau-anti-zoom [data-bingkai-pratinjau][data-mode="tablet"] iframe[data-kanvas-demo] {
+            width: var(--pz-tablet-ifr-w, 100%);
+            height: var(--pz-tablet-ifr-h, 100%);
+            transform: var(--pz-tablet-ifr-transform, none);
+        }
+
         html.pratinjau-anti-zoom [data-bingkai-pratinjau][data-mode="tablet"] [data-aksen-bezel-tablet] {
             display: flex;
         }
@@ -207,9 +296,6 @@
         }
 
         html.pratinjau-anti-zoom [data-bingkai-pratinjau][data-mode="desktop"] {
-            width: var(--pz-desktop-w, 1280px);
-            height: var(--pz-desktop-h, 780px);
-            transform: var(--pz-desktop-transform, none);
             padding: 0;
             border-radius: 1.25rem;
             background: #FDFBF7;
@@ -221,6 +307,31 @@
 
         html.pratinjau-anti-zoom [data-bingkai-pratinjau][data-mode="desktop"] [data-layar-bingkai] {
             border-radius: 0 0 1.25rem 1.25rem;
+        }
+
+        html.pratinjau-kompak [data-bingkai-pratinjau][data-mode="desktop"] {
+            border-radius: 0.9rem;
+        }
+
+        html.pratinjau-kompak [data-bingkai-pratinjau][data-mode="desktop"] [data-layar-bingkai] {
+            border-radius: 0 0 0.9rem 0.9rem;
+        }
+
+        html.pratinjau-kompak [data-chrome-desktop] {
+            height: 1.75rem;
+            padding-left: 0.65rem;
+            padding-right: 0.65rem;
+            gap: 0.5rem;
+        }
+
+        html.pratinjau-kompak [data-chrome-desktop-live] {
+            display: none;
+        }
+
+        html.pratinjau-anti-zoom [data-bingkai-pratinjau][data-mode="desktop"] iframe[data-kanvas-demo] {
+            width: var(--pz-desktop-ifr-w, 100%);
+            height: var(--pz-desktop-ifr-h, 100%);
+            transform: var(--pz-desktop-ifr-transform, none);
         }
 
         html.pratinjau-anti-zoom [data-bingkai-pratinjau][data-mode="desktop"] [data-chrome-desktop] {
@@ -236,7 +347,7 @@
             function hitungSkalaOs(dpr, lebarLuar, lebarDalam) {
                 if (lebarLuar > 0 && lebarDalam > 0) {
                     const rasioLuar = lebarLuar / lebarDalam;
-                    if (Math.abs(rasioLuar - 1) <= 0.03) {
+                    if (Math.abs(rasioLuar - 1) <= 0.03 || Math.abs(lebarLuar - lebarDalam) <= 24) {
                         return dpr;
                     }
                     const estimasi = dpr / rasioLuar;
@@ -269,98 +380,104 @@
                 const lebarDalam = window.innerWidth || root.clientWidth || 0;
                 const tinggiDalam = window.innerHeight || root.clientHeight || 0;
                 const dpr = window.devicePixelRatio || 1;
+                const adalahPerangkatSentuh = Boolean(
+                    window.matchMedia && window.matchMedia('(pointer: coarse)').matches
+                );
 
-                let lebarLuar = window.outerWidth || 0;
-                const availW = window.screen && window.screen.availWidth ? window.screen.availWidth : 0;
-                if (availW > 0 && lebarLuar > availW && lebarLuar - availW <= 32) {
-                    lebarLuar = availW;
-                }
+                let browserZoom = 1;
+                if (!adalahPerangkatSentuh) {
+                    let lebarLuar = window.outerWidth || 0;
+                    const availW = window.screen && window.screen.availWidth ? window.screen.availWidth : 0;
+                    if (availW > 0 && lebarLuar > availW && lebarLuar - availW <= 32) {
+                        lebarLuar = availW;
+                    }
 
-                const osDpr = ambilSkalaOs(dpr, lebarLuar, lebarDalam);
-                let browserZoom = osDpr > 0 ? dpr / osDpr : 1;
-                if (Math.abs(browserZoom - 1) < 0.015) {
-                    browserZoom = 1;
+                    const osDpr = ambilSkalaOs(dpr, lebarLuar, lebarDalam);
+                    browserZoom = osDpr > 0 ? dpr / osDpr : 1;
+                    if (Math.abs(browserZoom - 1) < 0.015) {
+                        browserZoom = 1;
+                    }
+                    browserZoom = Math.max(0.25, Math.min(4, browserZoom));
                 }
-                browserZoom = Math.max(0.25, Math.min(4, browserZoom));
 
                 const lebarTanpaZoom = lebarDalam * browserZoom;
                 const tinggiTanpaZoom = tinggiDalam * browserZoom;
+                const modeKompak = lebarTanpaZoom < 768;
 
-                if (lebarTanpaZoom >= 768) {
-                    const invZoom = Number((1 / browserZoom).toFixed(5));
-                    const tinggiHeader = 64;
-                    const padY = tinggiTanpaZoom < 760 ? 12 : 18;
-                    const padX = lebarTanpaZoom < 960 ? 16 : 24;
-                    const ruangLebar = Math.max(200, lebarTanpaZoom - padX * 2);
-                    const ruangTinggi = Math.max(160, tinggiTanpaZoom - tinggiHeader - padY * 2);
+                root.classList.add('pratinjau-anti-zoom');
+                root.classList.toggle('pratinjau-kompak', modeKompak);
 
-                    function hitungDimensiPerangkat(lebarLogis, tinggiMinLogis, tinggiMaksLogis) {
-                        const tinggiLogis = Math.round(Math.min(tinggiMaksLogis, Math.max(tinggiMinLogis, ruangTinggi)));
-                        const skalaMentah = Math.min(1, ruangLebar / lebarLogis, ruangTinggi / tinggiLogis);
-                        const skala = skalaMentah >= 0.995 ? 1 : Number(skalaMentah.toFixed(5));
-                        return {
-                            w: lebarLogis,
-                            h: tinggiLogis,
-                            visW: Number((lebarLogis * skala).toFixed(2)),
-                            visH: Number((tinggiLogis * skala).toFixed(2)),
-                            transform: skala === 1 ? 'none' : `scale(${skala})`,
-                        };
-                    }
+                const headerEl = document.querySelector('[data-bar-pratinjau-perangkat]');
+                const tinggiHeaderTerukur = headerEl ? headerEl.offsetHeight : 0;
+                const tinggiHeader = tinggiHeaderTerukur > 0 ? tinggiHeaderTerukur : (modeKompak ? 96 : 64);
 
-                    const phone = hitungDimensiPerangkat(408, 800, 844);
-                    const tablet = hitungDimensiPerangkat(790, 840, 920);
-                    const lebarDesktopLogis = Math.min(1320, Math.max(1280, Math.round(lebarTanpaZoom - 88)));
-                    const desktop = hitungDimensiPerangkat(lebarDesktopLogis, 760, 820);
+                const invZoom = Number((1 / browserZoom).toFixed(5));
+                const padY = modeKompak ? (tinggiTanpaZoom < 700 ? 12 : 18) : (tinggiTanpaZoom < 760 ? 12 : 18);
+                const padX = modeKompak ? (lebarTanpaZoom < 400 ? 18 : 24) : (lebarTanpaZoom < 960 ? 16 : 24);
+                const ruangLebar = Math.max(200, lebarTanpaZoom - padX * 2);
+                const ruangTinggi = Math.max(160, tinggiTanpaZoom - tinggiHeader - padY * 2);
 
-                    root.classList.add('pratinjau-anti-zoom');
-                    root.style.setProperty('--pz-w', `${lebarTanpaZoom.toFixed(2)}px`);
-                    root.style.setProperty('--pz-h', `${tinggiTanpaZoom.toFixed(2)}px`);
-                    root.style.setProperty('--pz-transform', browserZoom === 1 ? 'none' : `scale(${invZoom})`);
-                    root.style.setProperty('--pz-stage-py', `${padY}px`);
-                    root.style.setProperty('--pz-stage-px', `${padX}px`);
-                    root.style.setProperty('--pz-phone-w', `${phone.w}px`);
-                    root.style.setProperty('--pz-phone-h', `${phone.h}px`);
-                    root.style.setProperty('--pz-phone-vis-w', `${phone.visW}px`);
-                    root.style.setProperty('--pz-phone-vis-h', `${phone.visH}px`);
-                    root.style.setProperty('--pz-phone-transform', phone.transform);
-                    root.style.setProperty('--pz-tablet-w', `${tablet.w}px`);
-                    root.style.setProperty('--pz-tablet-h', `${tablet.h}px`);
-                    root.style.setProperty('--pz-tablet-vis-w', `${tablet.visW}px`);
-                    root.style.setProperty('--pz-tablet-vis-h', `${tablet.visH}px`);
-                    root.style.setProperty('--pz-tablet-transform', tablet.transform);
-                    root.style.setProperty('--pz-desktop-w', `${desktop.w}px`);
-                    root.style.setProperty('--pz-desktop-h', `${desktop.h}px`);
-                    root.style.setProperty('--pz-desktop-vis-w', `${desktop.visW}px`);
-                    root.style.setProperty('--pz-desktop-vis-h', `${desktop.visH}px`);
-                    root.style.setProperty('--pz-desktop-transform', desktop.transform);
-                } else {
-                    root.classList.remove('pratinjau-anti-zoom');
-                    [
-                        '--pz-w',
-                        '--pz-h',
-                        '--pz-transform',
-                        '--pz-stage-py',
-                        '--pz-stage-px',
-                        '--pz-phone-w',
-                        '--pz-phone-h',
-                        '--pz-phone-vis-w',
-                        '--pz-phone-vis-h',
-                        '--pz-phone-transform',
-                        '--pz-tablet-w',
-                        '--pz-tablet-h',
-                        '--pz-tablet-vis-w',
-                        '--pz-tablet-vis-h',
-                        '--pz-tablet-transform',
-                        '--pz-desktop-w',
-                        '--pz-desktop-h',
-                        '--pz-desktop-vis-w',
-                        '--pz-desktop-vis-h',
-                        '--pz-desktop-transform',
-                    ].forEach((prop) => root.style.removeProperty(prop));
+                function hitungDimensiPerangkat(lebarIframeLogis, padBezel, tinggiChrome, tinggiMinLogis, tinggiMaksLogis) {
+                    const lebarTotalLogis = lebarIframeLogis + padBezel * 2;
+                    const tinggiTotalLogis = Math.round(Math.min(tinggiMaksLogis, Math.max(tinggiMinLogis, ruangTinggi)));
+                    const skalaMentah = Math.min(1, ruangLebar / lebarTotalLogis, ruangTinggi / tinggiTotalLogis);
+                    const skala = skalaMentah >= 0.995 ? 1 : skalaMentah;
+
+                    const visW = Number((lebarTotalLogis * skala).toFixed(2));
+                    const visHMentah = tinggiTotalLogis * skala + tinggiChrome * (1 - skala);
+                    const visH = Number(Math.min(ruangTinggi, visHMentah).toFixed(2));
+                    const layarW = Math.max(120, visW - padBezel * 2);
+                    const layarH = Math.max(120, visH - padBezel * 2 - tinggiChrome);
+                    const skalaIfrMentah = layarW / lebarIframeLogis;
+                    const skalaIfr = skalaIfrMentah >= 0.995 ? 1 : Number(skalaIfrMentah.toFixed(5));
+                    const ifrW = skalaIfr === 1 ? layarW : lebarIframeLogis;
+                    const ifrH = skalaIfr === 1 ? layarH : Number((layarH / skalaIfr).toFixed(2));
+
+                    return {
+                        padBezel,
+                        visW,
+                        visH,
+                        ifrW,
+                        ifrH,
+                        ifrTransform: skalaIfr === 1 ? 'none' : `scale(${skalaIfr})`,
+                    };
                 }
+
+                const phonePad = modeKompak ? 8 : 9;
+                const tabletPad = modeKompak ? 8 : 11;
+                const desktopChrome = modeKompak ? 28 : 36;
+
+                const phone = hitungDimensiPerangkat(390, phonePad, 0, 800, 844);
+                const tablet = hitungDimensiPerangkat(768, tabletPad, 0, 840, 920);
+                const lebarDesktopLogis = Math.min(1320, Math.max(1280, Math.round(lebarTanpaZoom - 88)));
+                const desktop = hitungDimensiPerangkat(lebarDesktopLogis, 0, desktopChrome, 760, 820);
+
+                root.style.setProperty('--pz-w', `${lebarTanpaZoom.toFixed(2)}px`);
+                root.style.setProperty('--pz-h', `${tinggiTanpaZoom.toFixed(2)}px`);
+                root.style.setProperty('--pz-transform', browserZoom === 1 ? 'none' : `scale(${invZoom})`);
+                root.style.setProperty('--pz-stage-py', `${padY}px`);
+                root.style.setProperty('--pz-stage-px', `${padX}px`);
+                root.style.setProperty('--pz-phone-pad', `${phone.padBezel}px`);
+                root.style.setProperty('--pz-phone-vis-w', `${phone.visW}px`);
+                root.style.setProperty('--pz-phone-vis-h', `${phone.visH}px`);
+                root.style.setProperty('--pz-phone-ifr-w', `${phone.ifrW}px`);
+                root.style.setProperty('--pz-phone-ifr-h', `${phone.ifrH}px`);
+                root.style.setProperty('--pz-phone-ifr-transform', phone.ifrTransform);
+                root.style.setProperty('--pz-tablet-pad', `${tablet.padBezel}px`);
+                root.style.setProperty('--pz-tablet-vis-w', `${tablet.visW}px`);
+                root.style.setProperty('--pz-tablet-vis-h', `${tablet.visH}px`);
+                root.style.setProperty('--pz-tablet-ifr-w', `${tablet.ifrW}px`);
+                root.style.setProperty('--pz-tablet-ifr-h', `${tablet.ifrH}px`);
+                root.style.setProperty('--pz-tablet-ifr-transform', tablet.ifrTransform);
+                root.style.setProperty('--pz-desktop-vis-w', `${desktop.visW}px`);
+                root.style.setProperty('--pz-desktop-vis-h', `${desktop.visH}px`);
+                root.style.setProperty('--pz-desktop-ifr-w', `${desktop.ifrW}px`);
+                root.style.setProperty('--pz-desktop-ifr-h', `${desktop.ifrH}px`);
+                root.style.setProperty('--pz-desktop-ifr-transform', desktop.ifrTransform);
             }
 
             kunciSkalaPratinjau();
+            document.addEventListener('DOMContentLoaded', kunciSkalaPratinjau);
             window.addEventListener('resize', kunciSkalaPratinjau, { passive: true });
             window.addEventListener('load', kunciSkalaPratinjau);
             if (window.visualViewport) {
@@ -432,8 +549,8 @@
             data-bar-pratinjau-perangkat
             class="shrink-0 h-16 items-center justify-between gap-4 border-b border-[#BFA15F]/22 bg-[#FDFBF7]/98 px-6 lg:px-8 z-30 shadow-[0_1px_0_rgba(255,255,255,0.75)]"
         >
-            <div class="flex items-center gap-3 min-w-0">
-                <span class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-charcoal ring-1 ring-[#BFA15F]/45 shadow-xs">
+            <div data-bar-pratinjau-merek class="flex items-center gap-3 min-w-0">
+                <span data-bar-pratinjau-logo class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-charcoal ring-1 ring-[#BFA15F]/45 shadow-xs">
                     <img src="{{ asset('logo/logo-ikon-gelap.webp') }}" alt="SesiTemu" class="h-5 w-5 object-contain brightness-0 invert opacity-95">
                 </span>
                 <div class="min-w-0">
@@ -442,17 +559,18 @@
                             Pratinjau Tema
                         </p>
                         <span class="inline-block h-1 w-1 rounded-full bg-[#BFA15F]/70" aria-hidden="true"></span>
-                        <span class="text-[9.5px] font-semibold uppercase tracking-[0.16em] text-charcoal/50 leading-none">
+                        <span class="text-[9.5px] font-semibold uppercase tracking-[0.16em] text-charcoal/50 leading-none truncate">
                             {{ $tema->kategoriLabel() }}
                         </span>
                     </div>
-                    <h1 class="mt-1 font-logo text-[16px] font-bold text-charcoal leading-tight truncate">
+                    <h1 data-bar-pratinjau-judul class="mt-1 font-logo text-[16px] font-bold text-charcoal leading-tight truncate">
                         {{ $tema->nama_tema }}
                     </h1>
                 </div>
             </div>
 
             <nav
+                data-bar-pratinjau-nav
                 aria-label="Pilih ukuran tampilan pratinjau"
                 class="inline-flex items-center gap-1 rounded-full bg-[#EFEAE0] p-1 border border-[#BFA15F]/25 shadow-inner"
             >
@@ -506,8 +624,9 @@
                 </button>
             </nav>
 
-            <div class="flex items-center gap-2 shrink-0">
+            <div data-bar-pratinjau-aksi class="flex items-center gap-2 shrink-0">
                 <span
+                    data-bar-pratinjau-dimensi
                     class="inline-flex items-center gap-1.5 rounded-full border border-[#BFA15F]/28 bg-white/80 px-3 py-1 text-[11px] font-medium tabular-nums text-charcoal/70"
                 >
                     <span class="h-1.5 w-1.5 rounded-full bg-sage" aria-hidden="true"></span>
@@ -516,6 +635,7 @@
 
                 <button
                     type="button"
+                    data-bar-pratinjau-muat-ulang
                     @click="muatUlangKanvas()"
                     title="Muat ulang pratinjau dari sampul"
                     aria-label="Muat ulang pratinjau dari sampul"
@@ -576,7 +696,7 @@
                         <span>sesitemu.id/{{ $tema->slug }}</span>
                     </div>
 
-                    <div class="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-charcoal/45">
+                    <div data-chrome-desktop-live class="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-charcoal/45">
                         <span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
                         <span>Live</span>
                     </div>
