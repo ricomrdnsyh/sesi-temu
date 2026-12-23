@@ -72,9 +72,16 @@
     <div class="relative z-10 max-w-md mx-auto">
         <div class="text-center space-y-2">
             <img src="{{ $asetJawa['gunungan'] }}" alt="" data-gsap="turun" loading="lazy" decoding="async"
-                class="w-14 mx-auto">
+                class="w-12 mx-auto drop-shadow-md">
+            <div data-gsap="turun" data-gsap-delay="0.04" class="flex items-center justify-center gap-2.5 pt-0.5">
+                <span aria-hidden="true" class="h-px w-8 bg-gradient-to-r from-transparent to-[#D7BB83]/80"></span>
+                <p class="text-[10px] font-semibold uppercase tracking-[0.34em] text-[#E6C987]">
+                    Konfirmasi &amp; Doa
+                </p>
+                <span aria-hidden="true" class="h-px w-8 bg-gradient-to-l from-transparent to-[#D7BB83]/80"></span>
+            </div>
             <h2 data-gsap="mekar"
-                class="font-serif text-4xl sm:text-5xl font-bold uppercase tracking-[0.12em] text-white leading-tight">
+                class="font-kaligrafi text-[2.25rem] sm:text-[2.5rem] tracking-[0.02em] text-[#FFFBF4] leading-tight">
                 {{ $undangan->teksKustom('judul_buku_tamu', 'RSVP & Wishes') }}
             </h2>
             <p data-gsap="teks" data-gsap-delay="0.06"
@@ -82,7 +89,8 @@
                 Kami mempersilakan Bapak/Ibu/Saudara/i untuk menyampaikan ucapan selamat, doa restu, serta
                 konfirmasi kehadiran.
             </p>
-            <div data-gsap="garis" aria-hidden="true" class="mx-auto w-24 h-px bg-[#D7BB83]/55 pt-1"></div>
+            <img src="{{ $asetJawa['ukiranPembatas'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
+                class="w-40 mx-auto pt-1 opacity-80">
         </div>
 
         <div data-gsap="naik"
@@ -304,10 +312,15 @@
                     decoding="async" class="pointer-events-none absolute top-2 left-2 w-14 opacity-55">
                 <img src="{{ $asetJawa['sudutEmas'] }}" alt="" aria-hidden="true" loading="lazy"
                     decoding="async" class="pointer-events-none absolute top-2 right-2 w-14 -scale-x-100 opacity-55">
-                <h2 data-gsap="naik"
-                    class="relative z-10 font-serif text-2xl sm:text-3xl font-bold uppercase tracking-[0.14em] text-[#2B180F]">
-                    {{ $doaPengantin['judul'] }}
-                </h2>
+                <div class="relative z-10 space-y-1">
+                    <p data-gsap="turun" class="text-[9.5px] font-bold uppercase tracking-[0.32em] text-[#8C6823]">
+                        Doa Restu
+                    </p>
+                    <h2 data-gsap="naik"
+                        class="font-kaligrafi text-[2rem] sm:text-[2.2rem] tracking-[0.01em] text-[#472A1C] leading-tight">
+                        {{ $doaPengantin['judul'] }}
+                    </h2>
+                </div>
                 <img src="{{ $asetJawa['ukiranPembatas'] }}" alt="" aria-hidden="true" loading="lazy"
                     decoding="async" class="relative z-10 w-36 mx-auto opacity-80">
                 @if ($doaPengantin['arab'] !== '')
@@ -336,9 +349,12 @@
                     decoding="async" class="pointer-events-none absolute top-2 left-2 w-14 opacity-55">
                 <img src="{{ $asetJawa['sudutEmas'] }}" alt="" aria-hidden="true" loading="lazy"
                     decoding="async" class="pointer-events-none absolute top-2 right-2 w-14 -scale-x-100 opacity-55">
-                <div class="relative z-10 space-y-2">
+                <div class="relative z-10 space-y-1.5">
+                    <p data-gsap="turun" class="text-[9.5px] font-bold uppercase tracking-[0.32em] text-[#8C6823]">
+                        Keluarga Besar
+                    </p>
                     <h2 data-gsap="naik"
-                        class="font-serif text-2xl sm:text-3xl font-bold uppercase tracking-[0.14em] text-[#2B180F]">
+                        class="font-kaligrafi text-[2rem] sm:text-[2.2rem] tracking-[0.01em] text-[#472A1C] leading-tight">
                         {{ $undangan->teksKustom('judul_turut_mengundang', 'Turut Mengundang') }}
                     </h2>
                     <img src="{{ $asetJawa['ukiranPembatas'] }}" alt="" aria-hidden="true" loading="lazy"

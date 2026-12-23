@@ -23,9 +23,9 @@
 
         @if ($pakaiVideoHeroJawa)
             <video x-ref="heroVideo" x-show="!videoHeroGagal" data-start-at="0" data-motion-lead="950"
-                data-reveal-at="11.2" data-settled-at="14.5" data-respect-save-data="1" data-lazy-video="1" muted
-                playsinline webkit-playsinline disablepictureinpicture disableremoteplayback preload="metadata"
-                x-on:timeupdate="pantauVideoHero($event)" x-on:ended="selesaiVideoHero()"
+                data-playback-rate="1.2" data-reveal-at="16.4" data-settled-at="19.2" data-respect-save-data="1"
+                data-lazy-video="1" muted playsinline webkit-playsinline disablepictureinpicture disableremoteplayback
+                preload="metadata" x-on:timeupdate="pantauVideoHero($event)" x-on:ended="selesaiVideoHero()"
                 x-on:error="videoHeroGagal = true; teksHeroTampil = true; videoHeroSedangIntro = false;"
                 style="transform: translateZ(0);"
                 class="absolute inset-0 z-10 w-full h-full object-cover object-center bg-[#3B2316] pointer-events-none select-none">
@@ -45,8 +45,8 @@
             @endif
         @endif
 
-        {{-- Blok teks pasangan presisi di dalam bingkai lengkung ukiran sogan di atas atap Joglo --}}
-        <div class="absolute inset-x-[17%] top-[21%] bottom-[44%] z-20 flex flex-col items-center justify-center text-center px-3 adat-hero-teks"
+        {{-- Blok teks pasangan presisi di dalam bingkai ukiran emas sogan di atas atap Joglo --}}
+        <div class="absolute inset-x-[18%] top-[20%] bottom-[42%] z-20 flex flex-col items-center justify-center text-center px-3 adat-hero-teks"
             style="--adat-pendar: rgba(230, 201, 135, 0.24); --adat-kilau: rgba(255, 246, 214, 0.34);"
             :class="({{ $pakaiVideoHeroJawa ? 'undanganTerbuka && (teksHeroTampil || videoHeroGagal)' : 'undanganTerbuka' }}) ?
             ('adat-hero-teks-aktif' + ({{ $pakaiVideoHeroJawa ? 'videoHeroGagal' : 'true' }} ? ' adat-hero-teks-jeda' :
@@ -105,7 +105,7 @@
             </button>
         @endif
 
-        <div aria-hidden="true" class="pointer-events-none absolute inset-x-0 bottom-0 h-14 z-20"
-            style="background: linear-gradient(180deg, transparent 0%, rgba(71,42,28,0.48) 55%, #472A1C 100%);"></div>
+        <div aria-hidden="true" class="pointer-events-none absolute inset-x-0 bottom-0 h-16 z-20"
+            style="background: linear-gradient(180deg, transparent 0%, rgba(62,34,21,0.52) 55%, #3E2215 100%);"></div>
     </div>
 </section>

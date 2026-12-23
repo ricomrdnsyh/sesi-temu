@@ -15,11 +15,15 @@
             ->values();
 
         $slugHeroJawa =
-            $daftarTema->firstWhere('slug', 'jawa-kedaton')?->slug ?? ($daftarTema->firstWhere('slug', 'adat-jawa')?->slug ?? ($daftarTema->first()?->slug ?? 'jawa-kedaton'));
+            $daftarTema->firstWhere('slug', 'jawa-kedaton')?->slug ??
+            ($daftarTema->firstWhere('slug', 'adat-jawa')?->slug ?? ($daftarTema->first()?->slug ?? 'jawa-kedaton'));
         $slugHeroSunda =
-            $daftarTema->firstWhere('slug', 'sunda-kancana')?->slug ?? ($daftarTema->firstWhere('slug', 'sunda-heritage')?->slug ?? ($daftarTema->skip(1)->first()?->slug ?? ($daftarTema->first()?->slug ?? 'sunda-kancana')));
+            $daftarTema->firstWhere('slug', 'sunda-kancana')?->slug ??
+            ($daftarTema->firstWhere('slug', 'sunda-heritage')?->slug ??
+                ($daftarTema->skip(1)->first()?->slug ?? ($daftarTema->first()?->slug ?? 'sunda-kancana')));
         $slugHeroSyari =
-            $daftarTema->firstWhere('slug', 'islami-syari')?->slug ?? ($daftarTema->skip(2)->first()?->slug ?? ($daftarTema->first()?->slug ?? 'islami-syari'));
+            $daftarTema->firstWhere('slug', 'islami-syari')?->slug ??
+            ($daftarTema->skip(2)->first()?->slug ?? ($daftarTema->first()?->slug ?? 'islami-syari'));
 
         $fallbackHeroSlides = [
             [
@@ -28,13 +32,15 @@
                 'url_demo_tanpa_foto' => route('tema.demo', ['slugTema' => $slugHeroJawa, 'tf' => 1]),
                 'label' => 'Adat Jawa',
                 'tagline' => 'The Wedding Of',
-                'nama_tema' => $daftarTema->firstWhere('slug', 'jawa-kedaton')?->nama_tema ?? ($daftarTema->firstWhere('slug', 'adat-jawa')?->nama_tema ?? 'Jawa Kedaton'),
+                'nama_tema' =>
+                    $daftarTema->firstWhere('slug', 'jawa-kedaton')?->nama_tema ??
+                    ($daftarTema->firstWhere('slug', 'adat-jawa')?->nama_tema ?? 'Jawa Kedaton'),
                 'pria' => 'Satria',
                 'wanita' => 'Kinasih',
                 'pasangan' => 'Satria & Kinasih',
                 'domain' => 'sesitemu.id/satria-kinasih',
                 'tanggal' => '28 . 12 . 2026',
-                'gambar' => asset('aset-tema/adat-jawa/hero-poster.webp?v=4'),
+                'gambar' => asset('aset-tema/adat-jawa/hero-poster.webp?v=6'),
                 'gelap' => true,
                 'titanium' => 'desert',
                 'posisi_teks' => 'inset-x-[17%] top-[20%] bottom-[44%]',
@@ -51,7 +57,9 @@
                 'url_demo_tanpa_foto' => route('tema.demo', ['slugTema' => $slugHeroSunda, 'tf' => 1]),
                 'label' => 'Sunda',
                 'tagline' => 'Wilujeng Sumping',
-                'nama_tema' => $daftarTema->firstWhere('slug', 'sunda-kancana')?->nama_tema ?? ($daftarTema->firstWhere('slug', 'sunda-heritage')?->nama_tema ?? 'Sunda Kancana'),
+                'nama_tema' =>
+                    $daftarTema->firstWhere('slug', 'sunda-kancana')?->nama_tema ??
+                    ($daftarTema->firstWhere('slug', 'sunda-heritage')?->nama_tema ?? 'Sunda Kancana'),
                 'pria' => 'Bagja',
                 'wanita' => 'Nenden',
                 'pasangan' => 'Bagja & Nenden',
@@ -1138,7 +1146,7 @@
                                 this.$nextTick(() => {
                                     this.terapkanPosisi(false);
                                 });
-                        
+
                                 if (typeof ResizeObserver !== 'undefined' && this.$refs.viewport) {
                                     this.observerUkuran = new ResizeObserver(() => {
                                         if (this.indeks >= this.total) {
@@ -1148,7 +1156,7 @@
                                     });
                                     this.observerUkuran.observe(this.$refs.viewport);
                                 }
-                        
+
                                 this.mulaiOtomatis();
                             },
                             destroy() {
@@ -1224,14 +1232,14 @@
                                 this.rapikanJikaDiKlon();
                                 this.indeks = this.indeks + 1;
                                 this.terapkanPosisi(true);
-                        
+
                                 if (this.indeks >= this.total) {
                                     this.bersihkanFallbackReset();
                                     this.fallbackResetId = window.setTimeout(() => {
                                         this.rapikanJikaDiKlon();
                                     }, 740);
                                 }
-                        
+
                                 if (resetTimer) {
                                     this.mulaiOtomatis();
                                 }
@@ -1244,7 +1252,7 @@
                                 }
                                 this.indeks = this.indeks - 1;
                                 this.terapkanPosisi(true);
-                        
+
                                 if (resetTimer) {
                                     this.mulaiOtomatis();
                                 }
@@ -1709,7 +1717,8 @@
                 <div class="text-center max-w-2xl mx-auto">
                     <span class="text-xs font-semibold uppercase tracking-widest text-champagne">Transparan &amp;
                         Fleksibel</span>
-                    <h2 class="mt-2 font-logo text-3xl sm:text-4xl font-bold text-charcoal tracking-tight">Pilih Paket Sesuai Kebutuhan Anda</h2>
+                    <h2 class="mt-2 font-logo text-3xl sm:text-4xl font-bold text-charcoal tracking-tight">Pilih Paket
+                        Sesuai Kebutuhan Anda</h2>
                     <p class="mt-3 text-sm sm:text-base text-charcoal/70">Harga dasar mengikuti desain tema pilihan Anda.
                         Susun sendiri lewat dashboard atau serahkan ke tim SesiTemu.</p>
                 </div>
@@ -1719,7 +1728,8 @@
                         <div>
                             <span
                                 class="inline-block rounded-full bg-sage/10 px-3 py-1 text-xs font-semibold text-sage">Self-Service</span>
-                            <h3 class="mt-4 font-logo text-2xl sm:text-3xl font-bold text-charcoal tracking-tight">Paket Mandiri</h3>
+                            <h3 class="mt-4 font-logo text-2xl sm:text-3xl font-bold text-charcoal tracking-tight">Paket
+                                Mandiri</h3>
                             <p class="mt-2 text-sm text-charcoal/70">Client mengisi data mempelai, acara, galeri, dan
                                 amplop secara mandiri melalui dashboard SesiTemu.</p>
                             <div class="mt-6">
@@ -1768,13 +1778,15 @@
                             <span
                                 class="inline-block rounded-full bg-champagne/20 px-3 py-1 text-xs font-semibold text-champagne">Full
                                 Assistance</span>
-                            <h3 class="mt-4 font-logo text-2xl sm:text-3xl font-bold text-white tracking-tight">Paket Terima Beres</h3>
+                            <h3 class="mt-4 font-logo text-2xl sm:text-3xl font-bold text-white tracking-tight">Paket
+                                Terima Beres</h3>
                             <p class="mt-2 text-sm text-ivory/75">Client cukup mengirimkan data &amp; foto via WhatsApp,
                                 Admin SesiTemu yang menginputkan semuanya hingga siap sebar.</p>
                             <div class="mt-6">
                                 <div class="flex flex-wrap items-baseline gap-2">
                                     <span
-                                        class="font-sans tabular-nums text-2xl sm:text-[2rem] font-bold tracking-tight leading-tight text-champagne">Harga Tema + {{ \App\Models\Tema::formatRupiah($biayaTerimaBeres) }}</span>
+                                        class="font-sans tabular-nums text-2xl sm:text-[2rem] font-bold tracking-tight leading-tight text-champagne">Harga
+                                        Tema + {{ \App\Models\Tema::formatRupiah($biayaTerimaBeres) }}</span>
                                 </div>
                                 <p class="mt-1 text-xs text-ivory/65">
                                     Total mulai {{ \App\Models\Tema::formatRupiah($hargaTermurah + $biayaTerimaBeres) }} /
@@ -1814,7 +1826,8 @@
                 <div>
                     <div class="text-center max-w-xl mx-auto">
                         <span class="text-xs font-semibold uppercase tracking-widest text-champagne">Pertanyaan Umum</span>
-                        <h2 class="mt-2 font-logo text-2xl sm:text-4xl font-bold text-charcoal tracking-tight">Pertanyaan Seputar Undangan Digital</h2>
+                        <h2 class="mt-2 font-logo text-2xl sm:text-4xl font-bold text-charcoal tracking-tight">Pertanyaan
+                            Seputar Undangan Digital</h2>
                     </div>
 
                     <div class="mt-8 grid grid-cols-1 lg:grid-cols-2 gap-3.5 items-start">

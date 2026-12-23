@@ -58,8 +58,8 @@
     $asetPosterJawa = $adalahAdatJawa
         ? [
             'gunungan' => asset('aset-tema/adat-jawa/gunungan-sogan.webp?v=4'),
-            'heroPoster' => asset('aset-tema/adat-jawa/hero-poster.webp?v=4'),
-            'joglo' => asset('aset-tema/adat-jawa/latar-joglo-sogan.webp?v=4'),
+            'heroPoster' => asset('aset-tema/adat-jawa/hero-poster.webp?v=6'),
+            'joglo' => asset('aset-tema/adat-jawa/latar-joglo-sogan.webp?v=5'),
             'daunSudut' => asset('aset-tema/adat-jawa/daun-sudut-emas.webp?v=4'),
             'bungaDepan' => asset('aset-tema/adat-jawa/bunga-depan-sogan.webp?v=4'),
         ]
@@ -1005,7 +1005,7 @@
                     <img src="{{ $asetPosterJawa['heroPoster'] }}" alt="{{ $tema->nama_tema }}" loading="lazy"
                         class="absolute inset-0 w-full h-full object-cover object-center">
                     <div class="absolute z-20 flex flex-col items-center justify-center text-center"
-                        style="inset: 20% 17% 44% 17%;">
+                        style="inset: 20% 18% 42% 18%;">
                         <p class="font-script leading-none drop-shadow-xs"
                             style="font-size: 2.75cqw; color: #FFF8EC;">
                             The Wedding of
