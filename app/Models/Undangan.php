@@ -418,6 +418,7 @@ class Undangan extends Model
         'bali-dewata' => 'italianno_cinzel',
         'melayu-serumpun' => 'royal_playfair',
         'palembang-ampera' => 'royal_playfair',
+        'dayak-borneo' => 'royal_playfair',
         'islami-syari' => 'arabesque_amiri',
         'islamic-heavenly' => 'arabesque_amiri',
     ];

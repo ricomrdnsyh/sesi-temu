@@ -272,6 +272,15 @@ class DatabaseSeeder extends Seeder
                     'aktif' => true,
                 ],
                 [
+                    'nama_tema' => 'Dayak Borneo',
+                    'slug' => 'dayak-borneo',
+                    'kategori' => 'adat',
+                    'harga' => 129000,
+                    'lokasi_view' => 'tema.dayak-borneo.index',
+                    'gambar_pratinjau' => 'aset-demo/tema-dayak-borneo.webp',
+                    'aktif' => true,
+                ],
+                [
                     'nama_tema' => 'Melayu Serumpun',
                     'slug' => 'melayu-serumpun',
                     'kategori' => 'adat',

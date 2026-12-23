@@ -260,6 +260,17 @@
             'tajam' => false,
             'nama_class' => 'font-serif text-[1.95rem] sm:text-[2.2rem] font-semibold tracking-[0.06em]',
         ],
+        'dayak-borneo' => [
+            'bg' => 'radial-gradient(circle at 50% 42%, #2B221B 0%, #1D1713 58%, #110D0A 100%)',
+            'teks' => '#FFFBF0',
+            'aksen' => '#DFB85E',
+            'aksen_lembut' => 'rgba(223, 184, 94, 0.36)',
+            'pendar' => 'rgba(223, 184, 94, 0.16)',
+            'eyebrow' => 'The Wedding Of',
+            'bismillah' => false,
+            'tajam' => false,
+            'nama_class' => 'font-serif text-[1.95rem] sm:text-[2.2rem] font-semibold tracking-[0.06em]',
+        ],
         'noir-elegance' => [
             'bg' => 'radial-gradient(circle at 50% 42%, #191820 0%, #0D0D12 58%, #050507 100%)',
             'teks' => '#FAF3E0',

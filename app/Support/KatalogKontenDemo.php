@@ -2880,6 +2880,110 @@ class KatalogKontenDemo
                 ],
             ],
 
+            'dayak-borneo' => [
+                'pria' => [
+                    'panggilan' => 'Bintang',
+                    'lengkap' => 'Bintang Pratama, S.T.',
+                    'ayah' => 'Bpk. Yohanes Lampe',
+                    'ibu' => 'Ibu Martha Lusia',
+                ],
+                'wanita' => [
+                    'panggilan' => 'Mayang',
+                    'lengkap' => 'Mayang Sari, S.Psi.',
+                    'ayah' => 'Bpk. Hendra Wijaya',
+                    'ibu' => 'Ibu Kartika Dewi',
+                ],
+                'foto_pria' => 'aset-demo/galeri/dayak-borneo/pria.webp',
+                'foto_wanita' => 'aset-demo/galeri/dayak-borneo/wanita.webp',
+                'foto_sampul' => 'aset-demo/sampul-dayak-borneo.webp',
+                'foto_pembuka' => 'aset-demo/galeri/dayak-borneo/galeri-08.webp',
+                'foto_penutup' => 'aset-demo/galeri/dayak-borneo/galeri-03.webp',
+                'musik_latar' => 'musik/sacred-of-instrument-bali.mp3',
+                'hari_lagi' => 132,
+                'sosial_media' => [
+                    'instagram_pria' => 'bintang.pratama',
+                    'instagram_wanita' => 'mayang.sari',
+                ],
+                'dress_code' => [
+                    'catatan' => 'Busana Adat & Wastra Nusantara — Warm Ivory, Antique Gold, Borneo Crimson, Forest Pine, atau Ironwood Ebony.',
+                    'warna' => ['#FCF9F2', '#DFB85E', '#9E2A2B', '#204A38', '#1D1713'],
+                ],
+                'turut_mengundang' => [
+                    'pihak_wanita' => "Keluarga Besar Bpk. Hendra Wijaya\nKeluarga Besar Ibu Kartika Dewi",
+                    'pihak_pria' => "Keluarga Besar Bpk. Yohanes Lampe\nKeluarga Besar Ibu Martha Lusia",
+                ],
+                'kutipan_ayat' => 'Cinta sejati tumbuh bagai akar ulin di tanah Borneo—kokoh menghadapi waktu, meneduhkan setiap langkah, dan menyatukan dua keluarga dalam damai. (Proverbs 3:3-4)',
+                'cerita_cinta' => [
+                    [
+                        'judul' => 'Pertemuan di Bumi Tambun Bungai',
+                        'tanggal' => 'Maret 2024',
+                        'cerita' => 'Berawal dari perjumpaan hangat di Palangka Raya, obrolan sederhana tentang budaya dan mimpi masa depan perlahan menumbuhkan rasa saling percaya.',
+                        'foto' => 'aset-demo/galeri/dayak-borneo/galeri-02.webp',
+                    ],
+                    [
+                        'judul' => 'Pinangan & Restu Keluarga Besar',
+                        'tanggal' => 'Desember 2026',
+                        'cerita' => 'Di bawah naungan doa kedua orang tua dan keluarga besar, kami menyematkan cincin ikatan kasih sebagai langkah awal menuju pernikahan.',
+                        'foto' => 'aset-demo/galeri/dayak-borneo/galeri-03.webp',
+                    ],
+                    [
+                        'judul' => 'Menuju Hari Bahagia',
+                        'tanggal' => 'Mei 2027',
+                        'cerita' => 'Dengan penuh rasa syukur kepada Tuhan Yang Maha Esa, kami siap melangkah bersama membangun rumah tangga yang hangat dan penuh berkah.',
+                        'foto' => 'aset-demo/galeri/dayak-borneo/galeri-04.webp',
+                    ],
+                ],
+                'live_streaming' => [
+                    'aktif' => true,
+                    'platform' => 'YouTube Live Borneo Heritage',
+                    'link' => 'https://youtube.com',
+                ],
+                'alamat_kado_fisik' => 'Jl. Tjilik Riwut Km. 4 No. 28, Palangka, Jekan Raya, Palangka Raya 73112',
+                'acara' => [
+                    [
+                        'nama_acara' => 'Pemberkatan & Ikrar',
+                        'waktu_mulai' => '09:00:00',
+                        'waktu_selesai' => '11:00:00',
+                        'zona_waktu' => 'WIB',
+                        'nama_tempat' => 'Balai Betang Hapakat Palangka Raya',
+                        'alamat_lengkap' => 'Jl. RTA Milono Km. 3,5, Menteng, Jekan Raya, Palangka Raya',
+                        'link_maps' => 'https://maps.google.com/?q=Betang+Hapakat+Palangka+Raya',
+                    ],
+                    [
+                        'nama_acara' => 'Resepsi Pernikahan',
+                        'waktu_mulai' => '12:00:00',
+                        'waktu_selesai' => '15:30:00',
+                        'zona_waktu' => 'WIB',
+                        'nama_tempat' => 'Grand Ballroom Borneo Heritage',
+                        'alamat_lengkap' => 'Jl. Tjilik Riwut Km. 4 No. 28, Jekan Raya, Palangka Raya',
+                        'link_maps' => 'https://maps.google.com/?q=Palangka+Raya+Kalimantan+Tengah',
+                    ],
+                ],
+                'galeri' => [
+                    ['lokasi_foto' => 'aset-demo/galeri/dayak-borneo/galeri-01.webp', 'keterangan' => 'Potret Kebersamaan di Beranda Rumah Betang'],
+                    ['lokasi_foto' => 'aset-demo/galeri/dayak-borneo/galeri-02.webp', 'keterangan' => 'Senyum Bahagia dalam Balutan Busana Manik Borneo'],
+                    ['lokasi_foto' => 'aset-demo/galeri/dayak-borneo/galeri-03.webp', 'keterangan' => 'Cincin Janji Suci di Atas Tenun & Manik-Manik'],
+                    ['lokasi_foto' => 'aset-demo/galeri/dayak-borneo/galeri-04.webp', 'keterangan' => 'Detail Buket Anggrek Tropis & Sulaman Emas'],
+                    ['lokasi_foto' => 'aset-demo/galeri/dayak-borneo/galeri-05.webp', 'keterangan' => 'Potret Mempelai Pria dengan Mahkota Bulu Enggang'],
+                    ['lokasi_foto' => 'aset-demo/galeri/dayak-borneo/galeri-06.webp', 'keterangan' => 'Keanggunan Mempelai Wanita dalam Busana Ta\'a'],
+                    ['lokasi_foto' => 'aset-demo/galeri/dayak-borneo/galeri-07.webp', 'keterangan' => 'Kilau Cincin Emas & Kelopak Bunga Borneo'],
+                    ['lokasi_foto' => 'aset-demo/galeri/dayak-borneo/galeri-08.webp', 'keterangan' => 'Cahaya Senja di Beranda Kayu Ulin'],
+                    ['lokasi_foto' => 'aset-demo/galeri/dayak-borneo/galeri-09.webp', 'keterangan' => 'Rangkaian Anggrek & Motif Ukiran Kalalawit'],
+                    ['lokasi_foto' => 'aset-demo/galeri/dayak-borneo/galeri-10.webp', 'keterangan' => 'Langkah Bahagia Bintang & Mayang'],
+                ],
+                'amplop' => [
+                    ['nama_bank' => 'BCA', 'nomor_rekening' => '8290415623', 'atas_nama' => 'Bintang Pratama'],
+                    ['nama_bank' => 'Mandiri', 'nomor_rekening' => '1590074832190', 'atas_nama' => 'Mayang Sari'],
+                ],
+                'ucapan' => [
+                    ['nama_tamu' => 'Andreas & Clara', 'status_kehadiran' => 'hadir', 'jumlah_tamu' => 2, 'ucapan_doa' => 'Nuansa Rumah Betang dan ukiran emasnya keren banget! Selamat menempuh hidup baru Bintang & Mayang!'],
+                    ['nama_tamu' => 'Keluarga Bpk. Antonius', 'status_kehadiran' => 'hadir', 'jumlah_tamu' => 3, 'ucapan_doa' => 'Semoga rumah tangga kalian selalu diberkati, rukun, dan penuh sukacita selamanya.'],
+                    ['nama_tamu' => 'Riko Saputra', 'status_kehadiran' => 'hadir', 'jumlah_tamu' => 1, 'ucapan_doa' => 'Selamat bro Bintang & Mayang! Lancar sampai hari H di Palangka Raya!'],
+                    ['nama_tamu' => 'Nadia & Kevin', 'status_kehadiran' => 'hadir', 'jumlah_tamu' => 2, 'ucapan_doa' => 'Doa terbaik untuk kebahagiaan dan keharmonisan keluarga kecil kalian berdua!'],
+                    ['nama_tamu' => 'Ibu Sri Rahayu', 'status_kehadiran' => 'ragu', 'jumlah_tamu' => 2, 'ucapan_doa' => 'Selamat berbahagia, semoga cinta kalian selalu langgeng hingga menua bersama.'],
+                ],
+            ],
+
             'islami-syari' => [
                 'pria' => [
                     'panggilan' => 'Zayd',
