@@ -76,14 +76,14 @@
         @if (!$tanpaFoto)
             <div class="relative z-20 flex-1 min-h-0 flex flex-col justify-between">
                 {{-- Header Lambang Talawang & Nama Mempelai --}}
-                <div class="relative z-20 shrink-0 px-7 pt-7 sm:pt-8 text-center text-[#FBF5E8]">
+                <div class="relative z-20 shrink-0 px-7 {{ $tampilBarDemo ? 'pt-8 sm:pt-9' : 'pt-9 sm:pt-10' }} pb-1 text-center text-[#FBF5E8]">
                     <div class="dayak-masuk-1 flex flex-col items-center space-y-1">
                         <img
                             src="{{ $asetDayak['mahkota'] }}"
                             alt=""
                             aria-hidden="true"
                             decoding="async"
-                            class="w-36 sm:w-40 opacity-98 drop-shadow-[0_4px_12px_rgba(8,6,4,0.8)]"
+                            class="w-32 sm:w-36 opacity-98 drop-shadow-[0_4px_12px_rgba(8,6,4,0.8)]"
                         >
 
                         <div class="flex items-center justify-center gap-2 pt-0.5">
@@ -117,10 +117,10 @@
                 </div>
 
                 {{-- Bingkai Kartus Emas Berundak & Foto Mempelai --}}
-                <div class="relative z-20 flex-1 min-h-0 flex items-center justify-center px-6 py-1 [container-type:size]">
+                <div class="relative z-20 flex-1 min-h-0 flex items-center justify-center px-6 pt-0 pb-6 [container-type:size]">
                     <div
                         class="dayak-masuk-2 relative mx-auto flex items-center justify-center"
-                        style="width: min(67cqw, 250px, calc(89cqh * 0.72)); aspect-ratio: 250 / 342;"
+                        style="width: min(72cqw, 258px, calc(91cqh * 0.73)); aspect-ratio: 250 / 342;"
                     >
                         <div
                             aria-hidden="true"
@@ -165,15 +165,18 @@
                 </div>
 
                 {{-- Kartu Tamu Gelap & Tombol Buka Undangan Emas Talawang --}}
-                <div class="relative z-20 shrink-0 px-7 pt-1 pb-11 sm:pb-13 text-center text-[#FBF5E8]">
+                <div class="relative z-20 shrink-0 px-7 pt-0 pb-14 sm:pb-16 text-center text-[#FBF5E8]">
                     <div class="dayak-masuk-3 space-y-2.5">
-                        <div class="relative mx-auto max-w-[282px] min-h-[62px] flex flex-col justify-center rounded-2xl border border-[#DFB85E]/78 bg-[#140F0C]/82 backdrop-blur-sm px-5 py-2.5 shadow-[0_14px_28px_-12px_rgba(8,6,4,0.72)]">
-                            <span aria-hidden="true" class="pointer-events-none absolute inset-[3px] rounded-xl border border-[#DFB85E]/28"></span>
+                        <div class="relative mx-auto max-w-[274px] rounded-2xl border border-[#DFB85E]/78 bg-[#140F0C]/82 backdrop-blur-sm px-5 py-2 shadow-[0_14px_28px_-12px_rgba(8,6,4,0.72)]">
+                            <span aria-hidden="true" class="absolute top-1.5 left-1.5 w-1 h-1 rotate-45 bg-[#DFB85E]"></span>
+                            <span aria-hidden="true" class="absolute top-1.5 right-1.5 w-1 h-1 rotate-45 bg-[#DFB85E]"></span>
+                            <span aria-hidden="true" class="absolute bottom-1.5 left-1.5 w-1 h-1 rotate-45 bg-[#DFB85E]"></span>
+                            <span aria-hidden="true" class="absolute bottom-1.5 right-1.5 w-1 h-1 rotate-45 bg-[#DFB85E]"></span>
                             <span class="sr-only">Kepada Yth. {{ $namaTamu }}</span>
-                            <p class="relative z-10 text-[8px] font-bold uppercase tracking-[0.26em] text-[#F3DC96]">
+                            <p class="text-[8px] font-medium uppercase tracking-[0.26em] text-[#F3DC96]">
                                 {{ $undangan->teksKustom('sampul_sapaan', 'Kepada Yth. Bapak/Ibu/Saudara/i') }}
                             </p>
-                            <p class="relative z-10 dayak-serif text-[1.18rem] sm:text-[1.3rem] font-semibold tracking-tight text-[#FFFBF0] leading-tight mt-0.5 truncate">
+                            <p class="mt-0.5 dayak-serif text-[1.24rem] sm:text-[1.35rem] font-semibold text-[#FFFBF0] leading-snug truncate">
                                 {{ $namaTamu }}
                             </p>
                         </div>
@@ -227,13 +230,16 @@
                 </div>
 
                 <div class="dayak-masuk-3 w-full space-y-3 pb-8">
-                    <div class="relative mx-auto max-w-[282px] min-h-[62px] flex flex-col justify-center rounded-2xl border border-[#DFB85E]/78 bg-[#140F0C]/82 backdrop-blur-sm px-5 py-2.5 shadow-md">
-                        <span aria-hidden="true" class="pointer-events-none absolute inset-[3px] rounded-xl border border-[#DFB85E]/28"></span>
+                    <div class="relative mx-auto max-w-[274px] rounded-2xl border border-[#DFB85E]/78 bg-[#140F0C]/82 backdrop-blur-sm px-5 py-2 shadow-md">
+                        <span aria-hidden="true" class="absolute top-1.5 left-1.5 w-1 h-1 rotate-45 bg-[#DFB85E]"></span>
+                        <span aria-hidden="true" class="absolute top-1.5 right-1.5 w-1 h-1 rotate-45 bg-[#DFB85E]"></span>
+                        <span aria-hidden="true" class="absolute bottom-1.5 left-1.5 w-1 h-1 rotate-45 bg-[#DFB85E]"></span>
+                        <span aria-hidden="true" class="absolute bottom-1.5 right-1.5 w-1 h-1 rotate-45 bg-[#DFB85E]"></span>
                         <span class="sr-only">Kepada Yth. {{ $namaTamu }}</span>
-                        <p class="relative z-10 text-[8px] font-bold uppercase tracking-[0.26em] text-[#F3DC96]">
+                        <p class="text-[8px] font-medium uppercase tracking-[0.26em] text-[#F3DC96]">
                             {{ $undangan->teksKustom('sampul_sapaan', 'Kepada Yth. Bapak/Ibu/Saudara/i') }}
                         </p>
-                        <p class="relative z-10 dayak-serif text-[1.18rem] sm:text-[1.3rem] font-semibold tracking-tight text-[#FFFBF0] leading-tight mt-0.5 truncate">
+                        <p class="mt-0.5 dayak-serif text-[1.24rem] sm:text-[1.35rem] font-semibold text-[#FFFBF0] leading-snug truncate">
                             {{ $namaTamu }}
                         </p>
                     </div>

@@ -374,7 +374,21 @@
             !$adalahMidnightElegance &&
             !$adalahEmeraldElegance &&
             empty($poster['gelap']));
-    $homeHeroGelap = $adalahClassicFloral || $adalahEnchantedFloral || $adalahRoseFloral || $adalahAzureFloral || $adalahSapphireFloral || $adalahVintageFloral || $adalahGoldenFloral || $adalahRubyFloral || $adalahBlossomFloral || $adalahLavenderFloral || $adalahPalembangAmpera || $adalahDayakBorneo || $adalahPearlElegance || $adalahKoreanMinimalist;
+    $homeHeroGelap =
+        $adalahClassicFloral ||
+        $adalahEnchantedFloral ||
+        $adalahRoseFloral ||
+        $adalahAzureFloral ||
+        $adalahSapphireFloral ||
+        $adalahVintageFloral ||
+        $adalahGoldenFloral ||
+        $adalahRubyFloral ||
+        $adalahBlossomFloral ||
+        $adalahLavenderFloral ||
+        $adalahPalembangAmpera ||
+        $adalahDayakBorneo ||
+        $adalahPearlElegance ||
+        $adalahKoreanMinimalist;
 
     $statusInteriorGelap =
         $adalahBlossomFloral ||
@@ -491,7 +505,14 @@
     <div class="absolute inset-x-0 bottom-0 z-10" style="height: 84cqw;">
         <x-mockup-iphone peran="hero" :titanium="$warnaTitanium" :status-gelap="$statusHeroGelap" :home-gelap="$homeHeroGelap" :posisi-style="$posisiIphoneKiri"
             z-class="z-20" bayangan="0 2.4cqw 4.8cqw rgba(0,0,0,0.46)">
-            @if ($adalahLuxuryNoir || $adalahRoyalIvory || $adalahBurgundyElegance || $adalahMidnightElegance || $adalahEmeraldElegance || $adalahPearlElegance || $adalahKoreanMinimalist)
+            @if (
+                $adalahLuxuryNoir ||
+                    $adalahRoyalIvory ||
+                    $adalahBurgundyElegance ||
+                    $adalahMidnightElegance ||
+                    $adalahEmeraldElegance ||
+                    $adalahPearlElegance ||
+                    $adalahKoreanMinimalist)
                 @php
                     $folderHeroElegan = match (true) {
                         $adalahLuxuryNoir => 'luxury-noir',
@@ -522,8 +543,7 @@
                     };
                     $urlHeroMockupElegan = asset("aset-tema/{$folderHeroElegan}/hero-mockup.webp?v=7");
                 @endphp
-                <div class="relative w-full h-full overflow-hidden"
-                    style="background: {{ $latarHeroElegan }};"
+                <div class="relative w-full h-full overflow-hidden" style="background: {{ $latarHeroElegan }};"
                     data-aset-ornamen="{{ $asetOrnamenElegan }}">
                     <img src="{{ $urlHeroMockupElegan }}" alt="Hero {{ $tema->nama_tema }}" loading="lazy"
                         decoding="async" class="w-full h-full object-cover object-top">
@@ -554,7 +574,8 @@
                             style="font-size: 0.72cqw; letter-spacing: 0.16em; color: rgba(255,255,255,0.84); padding-bottom: 0.7cqw; border-bottom: 0.12cqw solid rgba(255,255,255,0.28);">
                             <span>NO. 01 &middot; {{ $poster['tanggal_pendek'] }}</span>
                             <span
-                                style="border: 0.12cqw solid rgba(255,255,255,0.52); padding: 0.24cqw 0.55cqw; background: rgba(0,0,0,0.48);">35MM B&amp;W</span>
+                                style="border: 0.12cqw solid rgba(255,255,255,0.52); padding: 0.24cqw 0.55cqw; background: rgba(0,0,0,0.48);">35MM
+                                B&amp;W</span>
                         </div>
                         <p class="uppercase font-semibold leading-none"
                             style="padding-top: 0.3cqw; font-size: 0.76cqw; letter-spacing: 0.24em; color: rgba(255,255,255,0.78);">
@@ -1190,9 +1211,8 @@
                         class="absolute inset-0 w-full h-full object-cover object-center">
                     <div class="absolute z-20 flex flex-col items-center justify-center text-center"
                         style="inset: 15% 17% 39% 17%; filter: drop-shadow(0 2px 8px rgba(255,252,246,0.94));">
-                        <p class="uppercase font-bold leading-none"
-                            style="font-size: 1.02cqw; letter-spacing: 0.24em; color: #234B36;">
-                            Adat Melayu
+                        <p class="font-script leading-none" style="font-size: 2.7cqw; color: #234B36;">
+                            The Wedding of
                         </p>
                         <p class="font-serif-poster font-bold uppercase leading-[1.06]"
                             style="margin-top: 0.95cqw; font-size: 3.55cqw; letter-spacing: 0.09em; color: #5E1910;">
@@ -1220,9 +1240,8 @@
                         class="absolute inset-0 w-full h-full object-cover object-center">
                     <div class="absolute z-20 flex flex-col items-center justify-center text-center"
                         style="inset: 19% 17% 38% 17%; filter: drop-shadow(0 2px 8px rgba(255,255,255,0.92));">
-                        <p class="uppercase font-bold leading-none"
-                            style="font-size: 1.05cqw; letter-spacing: 0.24em; color: #C94558;">
-                            Adat Betawi
+                        <p class="font-script leading-none" style="font-size: 2.7cqw; color: #2C7A4F;">
+                            The Wedding of
                         </p>
                         <p class="font-serif-poster font-bold uppercase leading-[1.06]"
                             style="margin-top: 1.0cqw; font-size: 3.65cqw; letter-spacing: 0.09em; color: #762D12;">
@@ -1250,9 +1269,9 @@
                         class="absolute inset-0 w-full h-full object-cover object-center">
                     <div class="absolute z-20 flex flex-col items-center justify-center text-center"
                         style="inset: 20% 15% 37% 15%;">
-                        <p class="uppercase font-bold leading-none drop-shadow-xs"
-                            style="font-size: 1.05cqw; letter-spacing: 0.22em; color: #F3E5AB;">
-                            Wilujeng Sumping
+                        <p class="font-script leading-none drop-shadow-xs"
+                            style="font-size: 2.75cqw; color: #F3E5AB;">
+                            The Wedding of
                         </p>
                         <p class="font-serif-poster font-bold uppercase leading-[1.08] drop-shadow-xs"
                             style="margin-top: 1.1cqw; font-size: 3.65cqw; letter-spacing: 0.08em; color: #FFFDF8;">
@@ -1455,8 +1474,23 @@
                         $adalahKoreanMinimalist => 'korean-minimalist',
                         default => 'sunda-heritage',
                     };
-                    $versiSampulMockup = $adalahKoreanMinimalist ? '5' : ($adalahPalembangAmpera ? '4' : (($adalahSapphireFloral || $adalahBlossomFloral || $adalahDayakBorneo) ? '2' : '1'));
-                    $urlSampulMockup = asset("aset-tema/{$folderSampulMockup}/sampul-mockup.webp?v={$versiSampulMockup}");
+                    $versiSampulMockup = $adalahKoreanMinimalist
+                        ? '5'
+                        : ($adalahPalembangAmpera
+                            ? '6'
+                            : ($adalahDayakBorneo
+                                ? '4'
+                                : ($adalahMelayuSerumpun
+                                    ? '3'
+                                    : ($adalahSapphireFloral ||
+                                    $adalahBlossomFloral ||
+                                    $adalahAdatBetawi ||
+                                    $adalahBaliDewata
+                                        ? '2'
+                                        : '1'))));
+                    $urlSampulMockup = asset(
+                        "aset-tema/{$folderSampulMockup}/sampul-mockup.webp?v={$versiSampulMockup}",
+                    );
                 @endphp
 
                 {{-- Tangkapan layar asli sampul depan tema (100% identik dengan _sampul.blade.php) --}}

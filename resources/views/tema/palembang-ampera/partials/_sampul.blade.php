@@ -62,14 +62,14 @@
         @if (!$tanpaFoto)
             <div class="relative z-20 flex-1 min-h-0 flex flex-col justify-between">
                 {{-- Header Mahkota Aesan Gede & Nama Mempelai --}}
-                <div class="relative z-20 shrink-0 px-7 pt-7 sm:pt-8 text-center text-[#4A121C]">
+                <div class="relative z-20 shrink-0 px-7 {{ $tampilBarDemo ? 'pt-8 sm:pt-9' : 'pt-9 sm:pt-10' }} pb-1 text-center text-[#4A121C]">
                     <div class="palembang-masuk-1 flex flex-col items-center space-y-1">
                         <img
                             src="{{ $asetPalembang['mahkota'] }}"
                             alt=""
                             aria-hidden="true"
                             decoding="async"
-                            class="w-36 sm:w-40 opacity-98 drop-shadow-[0_2px_8px_rgba(74,18,28,0.14)]"
+                            class="w-32 sm:w-36 opacity-98 drop-shadow-[0_2px_8px_rgba(74,18,28,0.14)]"
                         >
 
                         <div class="flex items-center justify-center gap-2 pt-0.5">
@@ -103,10 +103,10 @@
                 </div>
 
                 {{-- Bingkai Kartus Palembang Ganda Emas Diraja (Tengah) --}}
-                <div class="relative z-20 flex-1 min-h-0 flex items-center justify-center px-6 py-1 [container-type:size]">
+                <div class="relative z-20 flex-1 min-h-0 flex items-center justify-center px-6 pt-0 pb-6 [container-type:size]">
                     <div
                         class="palembang-masuk-2 relative mx-auto flex items-center justify-center"
-                        style="width: min(67cqw, 250px, calc(89cqh * 0.72)); aspect-ratio: 250 / 342;"
+                        style="width: min(72cqw, 258px, calc(91cqh * 0.73)); aspect-ratio: 250 / 342;"
                     >
                         <div
                             aria-hidden="true"
@@ -152,15 +152,18 @@
                 </div>
 
                 {{-- Watikah Tamu Gading & Tombol Buka Undangan Marun Songket --}}
-                <div class="relative z-20 shrink-0 px-7 pt-1 pb-11 sm:pb-13 text-center text-[#4A121C]">
+                <div class="relative z-20 shrink-0 px-7 pt-0 pb-14 sm:pb-16 text-center text-[#4A121C]">
                     <div class="palembang-masuk-3 space-y-2.5">
-                        <div class="relative mx-auto max-w-[282px] min-h-[62px] flex flex-col justify-center rounded-2xl border border-[#C89B3C]/85 bg-white/90 backdrop-blur-sm px-5 py-2.5 shadow-[0_12px_26px_-12px_rgba(74,18,28,0.22)]">
-                            <span aria-hidden="true" class="pointer-events-none absolute inset-[3px] rounded-xl border border-[#C89B3C]/28"></span>
+                        <div class="relative mx-auto max-w-[274px] rounded-2xl border border-[#C89B3C]/85 bg-white/90 backdrop-blur-sm px-5 py-2 shadow-[0_12px_26px_-12px_rgba(74,18,28,0.22)]">
+                            <span aria-hidden="true" class="absolute top-1.5 left-1.5 w-1 h-1 rotate-45 bg-[#C89B3C]"></span>
+                            <span aria-hidden="true" class="absolute top-1.5 right-1.5 w-1 h-1 rotate-45 bg-[#C89B3C]"></span>
+                            <span aria-hidden="true" class="absolute bottom-1.5 left-1.5 w-1 h-1 rotate-45 bg-[#C89B3C]"></span>
+                            <span aria-hidden="true" class="absolute bottom-1.5 right-1.5 w-1 h-1 rotate-45 bg-[#C89B3C]"></span>
                             <span class="sr-only">Kepada Yth. {{ $namaTamu }}</span>
-                            <p class="relative z-10 text-[8px] font-bold uppercase tracking-[0.26em] text-[#A67C2E]">
+                            <p class="text-[8px] font-medium uppercase tracking-[0.26em] text-[#A67C2E]">
                                 {{ $undangan->teksKustom('sampul_sapaan', 'Kepada Yth. Bapak/Ibu/Saudara/i') }}
                             </p>
-                            <p class="relative z-10 palembang-serif text-[1.18rem] sm:text-[1.3rem] font-semibold tracking-tight text-[#4A121C] leading-tight mt-0.5 truncate">
+                            <p class="mt-0.5 palembang-serif text-[1.24rem] sm:text-[1.35rem] font-semibold text-[#4A121C] leading-snug truncate">
                                 {{ $namaTamu }}
                             </p>
                         </div>
@@ -214,13 +217,16 @@
                 </div>
 
                 <div class="palembang-masuk-3 w-full space-y-3 pb-8">
-                    <div class="relative mx-auto max-w-[282px] min-h-[62px] flex flex-col justify-center rounded-2xl border border-[#C89B3C]/85 bg-white/90 backdrop-blur-sm px-5 py-2.5 shadow-md">
-                        <span aria-hidden="true" class="pointer-events-none absolute inset-[3px] rounded-xl border border-[#C89B3C]/28"></span>
+                    <div class="relative mx-auto max-w-[274px] rounded-2xl border border-[#C89B3C]/85 bg-white/90 backdrop-blur-sm px-5 py-2 shadow-md">
+                        <span aria-hidden="true" class="absolute top-1.5 left-1.5 w-1 h-1 rotate-45 bg-[#C89B3C]"></span>
+                        <span aria-hidden="true" class="absolute top-1.5 right-1.5 w-1 h-1 rotate-45 bg-[#C89B3C]"></span>
+                        <span aria-hidden="true" class="absolute bottom-1.5 left-1.5 w-1 h-1 rotate-45 bg-[#C89B3C]"></span>
+                        <span aria-hidden="true" class="absolute bottom-1.5 right-1.5 w-1 h-1 rotate-45 bg-[#C89B3C]"></span>
                         <span class="sr-only">Kepada Yth. {{ $namaTamu }}</span>
-                        <p class="relative z-10 text-[8px] font-bold uppercase tracking-[0.26em] text-[#A67C2E]">
+                        <p class="text-[8px] font-medium uppercase tracking-[0.26em] text-[#A67C2E]">
                             {{ $undangan->teksKustom('sampul_sapaan', 'Kepada Yth. Bapak/Ibu/Saudara/i') }}
                         </p>
-                        <p class="relative z-10 palembang-serif text-[1.18rem] sm:text-[1.3rem] font-semibold tracking-tight text-[#4A121C] leading-tight mt-0.5 truncate">
+                        <p class="mt-0.5 palembang-serif text-[1.24rem] sm:text-[1.35rem] font-semibold text-[#4A121C] leading-snug truncate">
                             {{ $namaTamu }}
                         </p>
                     </div>

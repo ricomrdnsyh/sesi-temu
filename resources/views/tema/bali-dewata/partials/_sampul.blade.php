@@ -168,14 +168,17 @@
 
             <div class="relative z-20 shrink-0 px-7 pt-0 pb-14 sm:pb-16 text-center text-[#FBF6FA]">
                 <div class="bali-masuk-3 space-y-2.5">
-                    {{-- Plakat Lontar Tamu Bernuansa Plum Translusen & Garis Prada Emas --}}
-                    <div class="relative mx-auto max-w-[282px] rounded-2xl border border-[#E8CE82]/65 bg-[#200E1D]/78 backdrop-blur-md px-5 py-2.5 text-[#FBF6FA] shadow-[0_14px_28px_-10px_rgba(10,3,9,0.85)]">
-                        <span aria-hidden="true" class="pointer-events-none absolute inset-[3px] rounded-xl border border-[#D7B2DD]/25"></span>
+                    {{-- Plakat Lontar Tamu Bernuansa Plum Translusen & Berlian Sudut Prada Emas --}}
+                    <div class="relative mx-auto max-w-[274px] rounded-2xl border border-[#E8CE82]/65 bg-[#200E1D]/78 backdrop-blur-sm px-5 py-2 text-[#FBF6FA] shadow-[0_14px_28px_-10px_rgba(10,3,9,0.85)]">
+                        <span aria-hidden="true" class="absolute top-1.5 left-1.5 w-1 h-1 rotate-45 bg-[#E8CE82]"></span>
+                        <span aria-hidden="true" class="absolute top-1.5 right-1.5 w-1 h-1 rotate-45 bg-[#E8CE82]"></span>
+                        <span aria-hidden="true" class="absolute bottom-1.5 left-1.5 w-1 h-1 rotate-45 bg-[#E8CE82]"></span>
+                        <span aria-hidden="true" class="absolute bottom-1.5 right-1.5 w-1 h-1 rotate-45 bg-[#E8CE82]"></span>
                         <span class="sr-only">Kepada Yth. {{ $namaTamu }}</span>
-                        <p class="relative z-10 text-[8px] font-bold uppercase tracking-[0.26em] text-[#E8CE82]">
+                        <p class="text-[8px] font-medium uppercase tracking-[0.26em] text-[#E8CE82]">
                             {{ $undangan->teksKustom('sampul_sapaan', 'Kepada Yth. Bapak/Ibu/Saudara/i') }}
                         </p>
-                        <p class="relative z-10 mt-0.5 font-serif text-[1.16rem] sm:text-[1.26rem] font-semibold text-[#FFFBF5] leading-snug">
+                        <p class="mt-0.5 font-serif text-[1.24rem] sm:text-[1.35rem] font-semibold text-[#FFFBF5] leading-snug">
                             {{ $namaTamu }}
                         </p>
                     </div>
@@ -233,13 +236,16 @@
                     </div>
 
                     <div class="bali-masuk-2 pt-1">
-                        <div class="relative mx-auto max-w-[276px] rounded-2xl border border-[#E8CE82]/65 bg-[#200E1D]/78 backdrop-blur-md px-5 py-2.5 text-[#FBF6FA]">
-                            <span aria-hidden="true" class="pointer-events-none absolute inset-[3px] rounded-xl border border-[#D7B2DD]/25"></span>
+                        <div class="relative mx-auto max-w-[274px] rounded-2xl border border-[#E8CE82]/65 bg-[#200E1D]/78 backdrop-blur-sm px-5 py-2 text-[#FBF6FA]">
+                            <span aria-hidden="true" class="absolute top-1.5 left-1.5 w-1 h-1 rotate-45 bg-[#E8CE82]"></span>
+                            <span aria-hidden="true" class="absolute top-1.5 right-1.5 w-1 h-1 rotate-45 bg-[#E8CE82]"></span>
+                            <span aria-hidden="true" class="absolute bottom-1.5 left-1.5 w-1 h-1 rotate-45 bg-[#E8CE82]"></span>
+                            <span aria-hidden="true" class="absolute bottom-1.5 right-1.5 w-1 h-1 rotate-45 bg-[#E8CE82]"></span>
                             <span class="sr-only">Kepada Yth. {{ $namaTamu }}</span>
-                            <p class="relative z-10 text-[8px] font-bold uppercase tracking-[0.26em] text-[#E8CE82]">
+                            <p class="text-[8px] font-medium uppercase tracking-[0.26em] text-[#E8CE82]">
                                 {{ $undangan->teksKustom('sampul_sapaan', 'Kepada Yth. Bapak/Ibu/Saudara/i') }}
                             </p>
-                            <p class="relative z-10 mt-0.5 font-serif text-[1.16rem] sm:text-[1.26rem] font-semibold text-[#FFFBF5] leading-snug">
+                            <p class="mt-0.5 font-serif text-[1.24rem] sm:text-[1.35rem] font-semibold text-[#FFFBF5] leading-snug">
                                 {{ $namaTamu }}
                             </p>
                         </div>
