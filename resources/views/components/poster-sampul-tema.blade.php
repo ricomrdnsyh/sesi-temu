@@ -21,6 +21,7 @@
     $adalahSundaHeritage = in_array($tema->slug, ['sunda-kancana', 'sunda-heritage'], true);
     $adalahBaliDewata = $tema->slug === 'bali-dewata';
     $adalahMelayuSerumpun = $tema->slug === 'melayu-serumpun';
+    $adalahPalembangAmpera = $tema->slug === 'palembang-ampera';
     $adalahIslamiSyari = $tema->slug === 'islami-syari';
     $adalahIslamicHeavenly = $tema->slug === 'islamic-heavenly';
     $adalahClassicFloral = $tema->slug === 'classic-floral';
@@ -240,6 +241,13 @@
         ]
         : [];
 
+    $asetPosterPalembang = $adalahPalembangAmpera
+        ? [
+            'mahkota' => asset('aset-tema/palembang-ampera/mahkota-palembang.webp?v=1'),
+            'heroPoster' => asset('aset-tema/palembang-ampera/hero-poster.webp?v=1'),
+        ]
+        : [];
+
     $asetPosterEditorial = $adalahEditorialMonokrom
         ? [
             'latar' => asset('aset-tema/editorial-monokrom/latar-utama.webp'),
@@ -315,6 +323,7 @@
         $adalahSundaHeritage,
         $adalahBaliDewata,
         $adalahMelayuSerumpun,
+        $adalahPalembangAmpera,
         $adalahKoreanMinimalist
             => 'desert',
         $adalahEditorialMonokrom, $adalahIslamiSyari, $adalahPearlElegance => 'natural',
@@ -332,6 +341,7 @@
         $adalahRubyFloral ||
         $adalahBlossomFloral ||
         $adalahLavenderFloral ||
+        $adalahPalembangAmpera ||
         $adalahRoyalIvory ||
         $adalahPearlElegance ||
         $adalahKoreanMinimalist ||
@@ -354,11 +364,12 @@
             !$adalahMidnightElegance &&
             !$adalahEmeraldElegance &&
             empty($poster['gelap']));
-    $homeHeroGelap = $adalahClassicFloral || $adalahEnchantedFloral || $adalahRoseFloral || $adalahAzureFloral || $adalahSapphireFloral || $adalahVintageFloral || $adalahGoldenFloral || $adalahRubyFloral || $adalahBlossomFloral || $adalahLavenderFloral || $adalahPearlElegance || $adalahKoreanMinimalist;
+    $homeHeroGelap = $adalahClassicFloral || $adalahEnchantedFloral || $adalahRoseFloral || $adalahAzureFloral || $adalahSapphireFloral || $adalahVintageFloral || $adalahGoldenFloral || $adalahRubyFloral || $adalahBlossomFloral || $adalahLavenderFloral || $adalahPalembangAmpera || $adalahPearlElegance || $adalahKoreanMinimalist;
 
     $statusInteriorGelap =
         $adalahBlossomFloral ||
         $adalahLavenderFloral ||
+        $adalahPalembangAmpera ||
         $adalahPearlElegance ||
         $adalahKoreanMinimalist ||
         (!$adalahEditorialMonokrom &&
@@ -893,6 +904,38 @@
                         </p>
                     </div>
                 </div>
+            @elseif ($adalahPalembangAmpera)
+                <div class="relative w-full h-full overflow-hidden text-center" style="background: #FAF4E8;">
+                    <img src="{{ $asetPosterPalembang['heroPoster'] }}" alt="{{ $tema->nama_tema }}" loading="lazy"
+                        class="absolute inset-0 w-full h-full object-cover object-center">
+                    <div class="absolute z-20 flex flex-col items-center justify-center text-center"
+                        style="inset: 15% 15% 38% 15%;">
+                        <img src="{{ $asetPosterPalembang['mahkota'] }}" alt="" aria-hidden="true"
+                            loading="lazy" class="mx-auto" style="width: 10cqw; margin-bottom: 0.45cqw;">
+                        <p class="uppercase font-bold leading-none"
+                            style="font-size: 0.92cqw; letter-spacing: 0.24em; color: #8B1D2C;">
+                            The Wedding Of
+                        </p>
+                        <p class="font-serif-poster font-bold leading-[1.06]"
+                            style="margin-top: 0.8cqw; font-size: 3.45cqw; color: #4A121C;">
+                            {{ $priaPanggilan }}
+                        </p>
+                        <div class="flex items-center justify-center gap-[0.85cqw]" style="margin: 0.25cqw 0;">
+                            <span style="height: 0.15cqw; width: 2.5cqw; background: rgba(200,155,60,0.92);"></span>
+                            <span class="font-script leading-none"
+                                style="font-size: 2.85cqw; color: #8B1D2C;">&amp;</span>
+                            <span style="height: 0.15cqw; width: 2.5cqw; background: rgba(200,155,60,0.92);"></span>
+                        </div>
+                        <p class="font-serif-poster font-bold leading-[1.06]"
+                            style="font-size: 3.45cqw; color: #4A121C;">
+                            {{ $wanitaPanggilan }}
+                        </p>
+                        <p class="uppercase font-semibold leading-none"
+                            style="margin-top: 1.15cqw; padding: 0.32cqw 1.1cqw; border-radius: 9999px; background: #4A0B15; border: 0.14cqw solid rgba(232,197,110,0.88); font-size: 1cqw; letter-spacing: 0.22em; color: #FFF8E8;">
+                            {{ $poster['tanggal_pendek'] }}
+                        </p>
+                    </div>
+                </div>
             @elseif ($adalahAdatJawa)
                 <div class="relative w-full h-full overflow-hidden text-center" style="background: #3B2316;">
                     <img src="{{ $asetPosterJawa['heroPoster'] }}" alt="{{ $tema->nama_tema }}" loading="lazy"
@@ -1320,6 +1363,7 @@
                     $adalahJawaTentrem ||
                     $adalahBaliDewata ||
                     $adalahMelayuSerumpun ||
+                    $adalahPalembangAmpera ||
                     $adalahAdatBetawi ||
                     $adalahSundaHeritage ||
                     $adalahIslamiSyari ||
@@ -1352,6 +1396,7 @@
                         $adalahJawaTentrem => 'jawa-tentrem',
                         $adalahBaliDewata => 'bali-dewata',
                         $adalahMelayuSerumpun => 'melayu-serumpun',
+                        $adalahPalembangAmpera => 'palembang-ampera',
                         $adalahAdatBetawi => 'adat-betawi',
                         $adalahIslamiSyari => 'islami-syari',
                         $adalahIslamicHeavenly => 'islamic-heavenly',
@@ -1365,7 +1410,7 @@
                         $adalahKoreanMinimalist => 'korean-minimalist',
                         default => 'sunda-heritage',
                     };
-                    $versiSampulMockup = $adalahKoreanMinimalist ? '5' : (($adalahSapphireFloral || $adalahBlossomFloral) ? '2' : '1');
+                    $versiSampulMockup = $adalahKoreanMinimalist ? '5' : ($adalahPalembangAmpera ? '4' : (($adalahSapphireFloral || $adalahBlossomFloral) ? '2' : '1'));
                     $urlSampulMockup = asset("aset-tema/{$folderSampulMockup}/sampul-mockup.webp?v={$versiSampulMockup}");
                 @endphp
 

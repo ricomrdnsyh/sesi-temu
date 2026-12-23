@@ -417,6 +417,7 @@ class Undangan extends Model
         'sunda-kancana' => 'berkshire_adat',
         'bali-dewata' => 'italianno_cinzel',
         'melayu-serumpun' => 'royal_playfair',
+        'palembang-ampera' => 'royal_playfair',
         'islami-syari' => 'arabesque_amiri',
         'islamic-heavenly' => 'arabesque_amiri',
     ];

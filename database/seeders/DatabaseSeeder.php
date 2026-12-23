@@ -263,6 +263,15 @@ class DatabaseSeeder extends Seeder
                     'aktif' => true,
                 ],
                 [
+                    'nama_tema' => 'Palembang Ampera',
+                    'slug' => 'palembang-ampera',
+                    'kategori' => 'adat',
+                    'harga' => 129000,
+                    'lokasi_view' => 'tema.palembang-ampera.index',
+                    'gambar_pratinjau' => 'aset-demo/tema-palembang-ampera.webp',
+                    'aktif' => true,
+                ],
+                [
                     'nama_tema' => 'Melayu Serumpun',
                     'slug' => 'melayu-serumpun',
                     'kategori' => 'adat',

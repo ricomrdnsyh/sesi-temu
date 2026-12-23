@@ -2775,6 +2775,111 @@ class KatalogKontenDemo
                 ],
             ],
 
+            'palembang-ampera' => [
+                'pria' => [
+                    'panggilan' => 'Faris',
+                    'lengkap' => 'Raden Faris Alfarizi, S.T.',
+                    'ayah' => 'Bpk. H. Ahmad Fauzi',
+                    'ibu' => 'Ibu Hj. Siti Maryam',
+                ],
+                'wanita' => [
+                    'panggilan' => 'Tiara',
+                    'lengkap' => 'Nyimas Tiara Azzahra, S.E.',
+                    'ayah' => 'Bpk. H. Darmawan Syah',
+                    'ibu' => 'Ibu Hj. Kartini Sari',
+                ],
+                'foto_pria' => 'aset-demo/galeri/palembang-ampera/pria.webp',
+                'foto_wanita' => 'aset-demo/galeri/palembang-ampera/wanita.webp',
+                'foto_sampul' => 'aset-demo/sampul-palembang-ampera.webp',
+                'foto_pembuka' => 'aset-demo/galeri/palembang-ampera/galeri-02.webp',
+                'foto_penutup' => 'aset-demo/galeri/palembang-ampera/galeri-03.webp',
+                'musik_latar' => 'musik/zapin-melayu-instrumental.mp3',
+                'hari_lagi' => 126,
+                'sosial_media' => [
+                    'instagram_pria' => 'faris.alfarizi',
+                    'instagram_wanita' => 'tiara.azzahra',
+                ],
+                'dress_code' => [
+                    'catatan' => 'Adat Palembang & Songket Elegan — Warm Ivory, Champagne Gold, Songket Maroon, Deep Crimson, atau Teak Brown.',
+                    'warna' => ['#FDFBF6', '#E8D7B9', '#C89B3C', '#8B1D2C', '#4A121C'],
+                ],
+                'turut_mengundang' => [
+                    'pihak_wanita' => "Keluarga Besar Bpk. H. Darmawan Syah\nKeluarga Besar Ibu Hj. Kartini Sari",
+                    'pihak_pria' => "Keluarga Besar Bpk. H. Ahmad Fauzi\nKeluarga Besar Ibu Hj. Siti Maryam",
+                ],
+                'kutipan_ayat' => 'Dan di antara tanda-tanda kebesaran-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang. (QS. Ar-Rum: 21)',
+                'cerita_cinta' => [
+                    [
+                        'judul' => 'Pertemuan di Bumi Sriwijaya',
+                        'tanggal' => 'Februari 2024',
+                        'cerita' => 'Berawal dari perkenalan hangat keluarga besar di tepian Sungai Musi, silaturahmi sederhana itu tumbuh menjadi rasa syukur yang menenangkan hati.',
+                        'foto' => 'aset-demo/galeri/palembang-ampera/galeri-02.webp',
+                    ],
+                    [
+                        'judul' => 'Munggah & Khitbah Penuh Berkah',
+                        'tanggal' => 'November 2026',
+                        'cerita' => 'Dengan balutan kain tenun Songket Palembang dan doa kedua orang tua, kami mengikat janji suci untuk melangkah menuju mahligai pernikahan.',
+                        'foto' => 'aset-demo/galeri/palembang-ampera/galeri-04.webp',
+                    ],
+                    [
+                        'judul' => 'Menuju Pelaminan Adat Palembang',
+                        'tanggal' => 'Mei 2027',
+                        'cerita' => 'Dengan memohon ridho Allah SWT, kami siap menyambut babak baru kehidupan sebagai keluarga sakinah, mawaddah, warahmah.',
+                        'foto' => 'aset-demo/galeri/palembang-ampera/galeri-03.webp',
+                    ],
+                ],
+                'live_streaming' => [
+                    'aktif' => true,
+                    'platform' => 'YouTube Live Palembang Heritage',
+                    'link' => 'https://youtube.com',
+                ],
+                'alamat_kado_fisik' => 'Jl. Kapten A. Rivai No. 58, Sungai Pangeran, Ilir Timur I, Palembang 30129',
+                'acara' => [
+                    [
+                        'nama_acara' => 'Akad Nikah',
+                        'waktu_mulai' => '08:00:00',
+                        'waktu_selesai' => '10:00:00',
+                        'zona_waktu' => 'WIB',
+                        'nama_tempat' => 'Masjid Agung Sultan Mahmud Badaruddin',
+                        'alamat_lengkap' => 'Jl. Jend. Sudirman, 19 Ilir, Bukit Kecil, Palembang',
+                        'link_maps' => 'https://maps.google.com/?q=Masjid+Agung+Palembang',
+                    ],
+                    [
+                        'nama_acara' => 'Resepsi Adat Palembang',
+                        'waktu_mulai' => '11:00:00',
+                        'waktu_selesai' => '14:30:00',
+                        'zona_waktu' => 'WIB',
+                        'nama_tempat' => 'Balai Limas Sriwijaya Ballroom',
+                        'alamat_lengkap' => 'Jl. Kapten A. Rivai No. 58, Ilir Timur I, Palembang',
+                        'link_maps' => 'https://maps.google.com/?q=Jembatan+Ampera+Palembang',
+                    ],
+                ],
+                'galeri' => [
+                    ['lokasi_foto' => 'aset-demo/galeri/palembang-ampera/galeri-01.webp', 'keterangan' => 'Potret Adat Palembang di Beranda Rumah Limas'],
+                    ['lokasi_foto' => 'aset-demo/galeri/palembang-ampera/galeri-02.webp', 'keterangan' => 'Senyum Bahagia dalam Balutan Beludru & Songket'],
+                    ['lokasi_foto' => 'aset-demo/galeri/palembang-ampera/galeri-03.webp', 'keterangan' => 'Pesona Aesan Paksangko & Tanjak Palembang'],
+                    ['lokasi_foto' => 'aset-demo/galeri/palembang-ampera/galeri-04.webp', 'keterangan' => 'Cincin Janji Suci di Atas Tenun Songket Lepus'],
+                    ['lokasi_foto' => 'aset-demo/galeri/palembang-ampera/galeri-05.webp', 'keterangan' => 'Potret Mempelai Pria dalam Busana Adat Palembang'],
+                    ['lokasi_foto' => 'aset-demo/galeri/palembang-ampera/galeri-06.webp', 'keterangan' => 'Keanggunan Mempelai Wanita & Mahkota Paksangko'],
+                    ['lokasi_foto' => 'aset-demo/galeri/palembang-ampera/galeri-07.webp', 'keterangan' => 'Detail Cincin Berlian & Motif Emas Songket'],
+                    ['lokasi_foto' => 'aset-demo/galeri/palembang-ampera/galeri-08.webp', 'keterangan' => 'Wibawa Raden Faris di Beranda Kayu Ukir'],
+                    ['lokasi_foto' => 'aset-demo/galeri/palembang-ampera/galeri-09.webp', 'keterangan' => 'Senyum Anggun Nyimas Tiara dengan Buket Peony'],
+                    ['lokasi_foto' => 'aset-demo/galeri/palembang-ampera/galeri-10.webp', 'keterangan' => 'Rangkaian Bunga Peony, Melati & Tenun Songket'],
+                ],
+                'amplop' => [
+                    ['nama_bank' => 'BSI', 'nomor_rekening' => '7189402531', 'atas_nama' => 'Raden Faris Alfarizi'],
+                    ['nama_bank' => 'Mandiri', 'nomor_rekening' => '1130089472615', 'atas_nama' => 'Nyimas Tiara Azzahra'],
+                ],
+                'ucapan' => [
+                    ['nama_tamu' => 'Reza & Dinda', 'status_kehadiran' => 'hadir', 'jumlah_tamu' => 2, 'ucapan_doa' => 'Adat Palembang dan nuansa Songket emasnya megah banget! Selamat menempuh hidup baru Faris & Tiara!'],
+                    ['nama_tamu' => 'Hj. Nurhayati', 'status_kehadiran' => 'hadir', 'jumlah_tamu' => 2, 'ucapan_doa' => 'Barakallahu lakuma wa baraka alaikuma. Semoga menjadi keluarga sakinah, mawaddah, warahmah.'],
+                    ['nama_tamu' => 'Ilham Saputra', 'status_kehadiran' => 'hadir', 'jumlah_tamu' => 1, 'ucapan_doa' => 'Selamat bro Faris & Tiara! Lancar acara akad dan resepsinya di Palembang!'],
+                    ['nama_tamu' => 'Keluarga Bpk. Hendri', 'status_kehadiran' => 'hadir', 'jumlah_tamu' => 3, 'ucapan_doa' => 'Semoga rumah tangga kalian selalu penuh keberkahan, kedamaian, dan rezeki berlimpah.'],
+                    ['nama_tamu' => 'Mela & Dimas', 'status_kehadiran' => 'ragu', 'jumlah_tamu' => 2, 'ucapan_doa' => 'Doa terbaik selalu menyertai langkah bahagia kalian berdua!'],
+                    ['nama_tamu' => 'Arif Rahman', 'status_kehadiran' => 'hadir', 'jumlah_tamu' => 2, 'ucapan_doa' => 'Happy wedding Faris & Tiara! Langgeng hingga menua bersama!'],
+                ],
+            ],
+
             'islami-syari' => [
                 'pria' => [
                     'panggilan' => 'Zayd',

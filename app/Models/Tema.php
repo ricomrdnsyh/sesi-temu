@@ -435,6 +435,12 @@ class Tema extends Model
                 'dukungan_tf' => true,
                 'warna_aksen' => '#8A4E99',
             ],
+            'palembang-ampera' => [
+                'font_label' => 'Playfair Display + Songket Palembang Motion',
+                'deskripsi' => 'Keagungan adat Palembang dengan Rumah Limas, siluet Jembatan Ampera, rumbai tumpal Songket emas, peony marun, bingkai oval emas, dan nuansa gading hangat.',
+                'dukungan_tf' => true,
+                'warna_aksen' => '#8B1D2C',
+            ],
             'jawa-kedaton' => [
                 'font_label' => 'Berkshire Swash + Marcellus',
                 'deskripsi' => 'Keagungan keraton Jawa dalam balutan krem keemasan, dengan joglo, wayang kulit, dan batik Kawung yang elegan.',
@@ -707,6 +713,7 @@ class Tema extends Model
             'sunda-kancana' => 'musik/degung-sabilulungan.mp3',
             'bali-dewata' => 'musik/sacred-of-instrument-bali.mp3',
             'melayu-serumpun' => 'musik/zapin-melayu-instrumental.mp3',
+            'palembang-ampera' => 'musik/zapin-melayu-instrumental.mp3',
             'islami-syari' => 'musik/wedding-nasheed-muhammad-al-muqit.mp3',
             'islamic-heavenly' => 'musik/islamic-heavenly-instrumental.mp3',
             default => 'musik/penjaga-hati.mp3',
@@ -730,6 +737,7 @@ class Tema extends Model
             'sunda-kancana', 'sunda-heritage' => '#4A1717',
             'bali-dewata' => '#2B1526',
             'melayu-serumpun' => '#54160D',
+            'palembang-ampera' => '#FAF4E8',
             'islami-syari' => '#0E3A36',
             'islamic-heavenly' => '#091322',
             'noir-elegance' => '#0B0B0F',
@@ -759,7 +767,7 @@ class Tema extends Model
      */
     public static function statusBarBrowserGelap(?string $slug): bool
     {
-        return ! in_array($slug, ['ivory-elegance', 'pearl-elegance', 'korean-minimalist', 'blossom-floral', 'lavender-floral'], true);
+        return ! in_array($slug, ['ivory-elegance', 'pearl-elegance', 'korean-minimalist', 'blossom-floral', 'lavender-floral', 'palembang-ampera'], true);
     }
 
     /**
@@ -1182,6 +1190,28 @@ class Tema extends Model
                 'kanan_bg' => '#F1E7F6',
                 'kanan_teks' => '#3B2046',
                 'tanggal_pendek' => '02 · 05 · 27',
+                'tagline' => 'The Wedding Of',
+                'gelap' => false,
+                'editorial' => false,
+                'islami' => false,
+            ],
+            'palembang-ampera' => [
+                'latar_css' => 'radial-gradient(circle at 50% 38%, #821828 0%, #560E1A 54%, #2E050C 100%)',
+                'lantai_hex' => '#F7EFE0',
+                'layar_kiri_bg' => 'linear-gradient(180deg, #4A0B15 0%, #32060D 100%)',
+                'layar_kiri_teks' => '#FFF8E8',
+                'kotak_countdown_bg' => '#2A050B',
+                'kotak_countdown_teks' => '#F8E3A0',
+                'tombol_kiri_bg' => 'linear-gradient(135deg, #F8E3A0 0%, #DCA83E 100%)',
+                'tombol_kiri_teks' => '#360710',
+                'kartu_arch_bg' => '#FFFDF9',
+                'kartu_arch_teks' => '#4A121C',
+                'tengah_scrim' => 'radial-gradient(ellipse at center, rgba(255,253,248,0.92) 28%, rgba(250,244,232,0.46) 68%, rgba(250,244,232,0.05) 100%)',
+                'tengah_teks' => '#4A121C',
+                'tengah_aksen' => '#C89B3C',
+                'kanan_bg' => '#4A0B15',
+                'kanan_teks' => '#FFF8E8',
+                'tanggal_pendek' => '09 · 05 · 27',
                 'tagline' => 'The Wedding Of',
                 'gelap' => false,
                 'editorial' => false,
