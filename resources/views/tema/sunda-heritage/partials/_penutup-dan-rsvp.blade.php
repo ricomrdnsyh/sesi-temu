@@ -357,9 +357,33 @@
     </section>
 @endif
 
-<section data-layout-penutup="priangan" class="relative px-4 pt-6 pb-16 overflow-hidden">
+<section data-layout-penutup="priangan"
+    class="relative bg-gradient-to-b from-[#3B1414] via-[#2D0D0D] to-[#240A0A] border-t border-[#C59B43]/55 px-4 pt-12 pb-20 overflow-hidden">
+    {{-- Tekstur Kawung Priangan Halus & Pendar Emas di Balik Gapura Penutup --}}
+    <svg aria-hidden="true" class="pointer-events-none absolute inset-0 w-full h-full opacity-[0.08]"
+        style="-webkit-mask-image: linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.92) 16%, rgba(0,0,0,0.95) 86%, transparent 100%); mask-image: linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.92) 16%, rgba(0,0,0,0.95) 86%, transparent 100%);">
+        <defs>
+            <pattern id="sunda-penutup-kawung" width="48" height="48" patternUnits="userSpaceOnUse">
+                <circle cx="24" cy="24" r="14" fill="none" stroke="#E7C87D" stroke-width="0.65" />
+                <circle cx="0" cy="0" r="14" fill="none" stroke="#E7C87D" stroke-width="0.55" />
+                <circle cx="48" cy="0" r="14" fill="none" stroke="#E7C87D" stroke-width="0.55" />
+                <circle cx="0" cy="48" r="14" fill="none" stroke="#E7C87D" stroke-width="0.55" />
+                <circle cx="48" cy="48" r="14" fill="none" stroke="#E7C87D" stroke-width="0.55" />
+                <circle cx="24" cy="24" r="2.2" fill="#E7C87D" opacity="0.65" />
+            </pattern>
+        </defs>
+        <rect width="100%" height="100%" fill="url(#sunda-penutup-kawung)" />
+    </svg>
+    <div aria-hidden="true" class="pointer-events-none absolute inset-0"
+        style="background: radial-gradient(ellipse 78% 48% at 50% 34%, rgba(231,200,125,0.18) 0%, transparent 72%);">
+    </div>
+    <img src="{{ $asetSunda['sudutEmas'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
+        class="pointer-events-none absolute top-3 left-3 w-16 sm:w-20 opacity-40">
+    <img src="{{ $asetSunda['sudutEmas'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
+        class="pointer-events-none absolute top-3 right-3 w-16 sm:w-20 -scale-x-100 opacity-40">
+
     <div
-        class="relative z-10 max-w-md mx-auto rounded-t-[10.5rem] rounded-b-[2rem] bg-gradient-to-b from-[#5F2222] via-[#4A1717] to-[#340F0F] text-[#FAF4E8] border-2 border-[#C59B43]/85 shadow-[0_26px_58px_-16px_rgba(59,20,20,0.5)] overflow-hidden kartu-3d">
+        class="relative z-10 max-w-md mx-auto rounded-t-[10.5rem] rounded-b-[2rem] bg-gradient-to-b from-[#5F2222] via-[#4A1717] to-[#340F0F] text-[#FAF4E8] border-2 border-[#C59B43]/85 shadow-[0_26px_58px_-16px_rgba(16,4,4,0.78)] overflow-hidden kartu-3d">
         <img src="{{ $asetSunda['gapura'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
             class="pointer-events-none absolute inset-x-0 bottom-0 w-full h-3/4 object-cover object-bottom opacity-[0.07]">
 

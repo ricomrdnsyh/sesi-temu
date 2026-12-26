@@ -179,6 +179,25 @@
             contain: layout style;
         }
 
+        [data-layout-cerita="betawi"] .alur-titik.is-terlewati {
+            background: linear-gradient(180deg, #B54B22 0%, #6E2710 100%);
+            color: #FFF6DC;
+            border-color: #F5D984;
+            transform: scale(1.12);
+            box-shadow: 0 0 0 6px rgba(218, 166, 56, 0.28), 0 10px 22px -6px rgba(92, 35, 13, 0.42);
+        }
+
+        [data-layout-cerita="betawi"] .alur-kartu.is-aktif-alur {
+            border-color: rgba(218, 166, 56, 0.92);
+            box-shadow: 0 24px 48px -16px rgba(92, 35, 13, 0.24), 0 0 0 1px rgba(44, 122, 79, 0.45);
+            transform: translate3d(0, -3px, 0);
+        }
+
+        [data-layout-cerita="betawi"] .alur-akhir.is-terlewati {
+            transform: scale(1.1);
+            box-shadow: 0 0 0 8px rgba(218, 166, 56, 0.28), 0 12px 24px -6px rgba(92, 35, 13, 0.42);
+        }
+
         @media (prefers-reduced-motion: reduce) {
 
             .tirai-fade-halus.tirai-gulir-atas,

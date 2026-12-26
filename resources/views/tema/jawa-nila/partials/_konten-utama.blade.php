@@ -434,7 +434,7 @@
             setInterval(() => this.perbarui(), 1000);
         }
     }"
-        class="relative -mt-px bg-[#1B2E45] shadow-[0_0_0_2px_#1B2E45] text-[#F6F9FC] px-6 pt-12 pb-10 text-center overflow-hidden">
+        class="relative -mt-px bg-[#1B2E45] shadow-[0_0_0_2px_#1B2E45] text-[#F6F9FC] px-6 pt-12 pb-16 text-center overflow-hidden">
         {{-- Pola Kawung Nila Gelap & Pendar Blush-Perak Halus --}}
         <div aria-hidden="true"
             class="pointer-events-none absolute inset-0 z-0 opacity-[0.12] nila-kawung-pola"
@@ -500,31 +500,64 @@
                 </div>
             @endif
         </div>
+
+        @if ($undangan->fiturAktif('acara') && $undangan->daftarAcara->isNotEmpty())
+            {{-- Transisi Kubah Porselen Nila (Busur Parabola Halus Berlis Blush-Rose & Perak) --}}
+            <div aria-hidden="true" class="pointer-events-none absolute inset-x-0 bottom-0 z-20 leading-none">
+                <svg viewBox="0 0 480 42" preserveAspectRatio="none" class="block w-full h-9 sm:h-10">
+                    <path d="M0 42 L0 36 Q240 -6 480 36 L480 42 Z" fill="#F7FAFD" />
+                    <path d="M0 36 Q240 -6 480 36" fill="none" stroke="#D9A7AE" stroke-width="1.9" />
+                    <path d="M0 31 Q240 -10 480 31" fill="none" stroke="#B8C7D9" stroke-width="0.9" opacity="0.65" />
+                    <circle cx="152" cy="18" r="2.2" fill="#E4BFC5" />
+                    <circle cx="240" cy="15" r="3" fill="#1B2E45" stroke="#E4BFC5" stroke-width="1.3" />
+                    <circle cx="328" cy="18" r="2.2" fill="#E4BFC5" />
+                </svg>
+            </div>
+        @endif
     </section>
 @endif
 
 @if ($undangan->fiturAktif('acara') && $undangan->daftarAcara->isNotEmpty())
-    {{-- Rangkaian Acara: Kartu Lengkung Kubah Porselen Keraton Nila (Menyambung Mulus dari Save The Date) --}}
+    {{-- Rangkaian Acara: Kartu Lengkung Kubah Porselen di Atas Panggung Porselen Nila Cerah --}}
     <section data-layout-acara="nila"
-        class="relative bg-[#1B2E45] shadow-[0_0_0_2px_#1B2E45] px-5 pt-4 pb-16 overflow-hidden text-[#F6F9FC]">
-        <div aria-hidden="true"
-            class="pointer-events-none absolute inset-0 opacity-[0.12] nila-kawung-pola"
-            style="-webkit-mask-image: linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.92) 14%, rgba(0,0,0,0.92) 86%, transparent 100%); mask-image: linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.92) 14%, rgba(0,0,0,0.92) 86%, transparent 100%);">
-        </div>
+        class="relative -mt-px bg-gradient-to-b from-[#F7FAFD] via-[#F0F6FB] to-[#E6EFF7] border-b border-[#8DA2BC]/55 px-5 pt-9 pb-16 overflow-hidden text-[#1D2F47]">
+        <svg aria-hidden="true" class="pointer-events-none absolute inset-0 w-full h-full opacity-[0.08]"
+            style="-webkit-mask-image: linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.92) 10%, rgba(0,0,0,0.92) 90%, transparent 100%); mask-image: linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.92) 10%, rgba(0,0,0,0.92) 90%, transparent 100%);">
+            <defs>
+                <pattern id="nila-acara-kawung" width="52" height="52" patternUnits="userSpaceOnUse">
+                    <path d="M26 0 L52 26 L26 52 L0 26 Z" fill="none" stroke="#5E7A9E" stroke-width="0.6" opacity="0.55" />
+                    <circle cx="26" cy="26" r="14.5" fill="none" stroke="#2B466B" stroke-width="0.9" />
+                    <circle cx="0" cy="0" r="14.5" fill="none" stroke="#2B466B" stroke-width="0.8" />
+                    <circle cx="52" cy="0" r="14.5" fill="none" stroke="#2B466B" stroke-width="0.8" />
+                    <circle cx="0" cy="52" r="14.5" fill="none" stroke="#2B466B" stroke-width="0.8" />
+                    <circle cx="52" cy="52" r="14.5" fill="none" stroke="#2B466B" stroke-width="0.8" />
+                    <circle cx="26" cy="26" r="2.4" fill="#B36B78" opacity="0.65" />
+                </pattern>
+            </defs>
+            <rect width="100%" height="100%" fill="url(#nila-acara-kawung)" />
+        </svg>
+        <img src="{{ $asetNila['bungaSudut'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
+            class="pointer-events-none absolute top-0 left-0 w-24 opacity-45">
+        <img src="{{ $asetNila['bungaSudut'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
+            class="pointer-events-none absolute top-0 right-0 w-24 -scale-x-100 opacity-45">
 
         <div class="relative z-10 mx-auto max-w-[404px] space-y-8">
             <div class="text-center space-y-2">
                 <div data-gsap="turun" class="flex items-center justify-center gap-2.5">
-                    <span aria-hidden="true" class="h-px w-8 bg-gradient-to-r from-transparent to-[#E4BFC5]"></span>
-                    <p class="text-[10px] font-semibold uppercase tracking-[0.34em] text-[#E4BFC5]">
+                    <span aria-hidden="true" class="h-px w-8 bg-gradient-to-r from-transparent to-[#C98D98]"></span>
+                    <p class="text-[10px] font-bold uppercase tracking-[0.34em] text-[#8A5160]">
                         Waktu &amp; Tempat
                     </p>
-                    <span aria-hidden="true" class="h-px w-8 bg-gradient-to-l from-transparent to-[#E4BFC5]"></span>
+                    <span aria-hidden="true" class="h-px w-8 bg-gradient-to-l from-transparent to-[#C98D98]"></span>
                 </div>
                 <h2 data-gsap="naik"
-                    class="font-kaligrafi text-[2.3rem] sm:text-[2.5rem] tracking-[0.02em] text-white leading-tight">
+                    class="font-kaligrafi text-[2.3rem] sm:text-[2.5rem] tracking-[0.02em] text-[#1B2E45] leading-tight">
                     {{ $undangan->teksKustom('judul_acara', 'Rangkaian Acara') }}
                 </h2>
+                <div data-gsap="garis" aria-hidden="true" class="flex justify-center">
+                    <img src="{{ $asetNila['ukiranPembatas'] }}" alt="" loading="lazy" decoding="async"
+                        class="w-36 sm:w-40 opacity-85">
+                </div>
             </div>
 
             <div class="space-y-8">
@@ -538,7 +571,7 @@
                     @endphp
 
                     <article data-gsap="kartu"
-                        class="relative rounded-t-[9.5rem] rounded-b-[1.85rem] border-2 border-[#B8C7D9]/85 bg-[#FAFDFE] p-2 text-[#1D2F47] shadow-[0_28px_56px_-16px_rgba(8,15,26,0.82)] overflow-hidden kartu-3d">
+                        class="relative rounded-t-[9.5rem] rounded-b-[1.85rem] border-2 border-[#8DA2BC]/85 bg-white p-2 text-[#1D2F47] shadow-[0_20px_44px_-16px_rgba(27,46,69,0.22)] overflow-hidden kartu-3d">
                         {{-- Bingkai Dalam Ganda Dua-Nada: Kubah Beludru Nila Gelap + Badan Porselen Cerah --}}
                         <div
                             class="relative rounded-t-[9rem] rounded-b-[1.45rem] border border-[#D9A7AE]/75 bg-gradient-to-b from-[#FAFDFE] via-[#F5F9FD] to-[#ECF3F9] text-center overflow-hidden">
@@ -794,91 +827,124 @@
                 </div>
             </div>
 
-            {{-- Garis Tulang Editorial Vertikal Halus di Belakang Spread --}}
-            <div class="relative space-y-10">
-                <div aria-hidden="true"
-                    class="pointer-events-none absolute left-1/2 -translate-x-1/2 top-6 bottom-6 w-px bg-gradient-to-b from-transparent via-[#8DA2BC]/55 to-transparent">
+            {{-- Alur Garis Porselen-Blush Mengular dengan Kartu Dwirupa Nila & Porselen --}}
+            <div data-alur-cerita class="relative pt-2 pb-4">
+                <svg data-alur-svg aria-hidden="true" preserveAspectRatio="none"
+                    class="pointer-events-none absolute inset-0 w-full h-full z-0 overflow-visible">
+                    <defs>
+                        <linearGradient id="nilaAlurGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                            <stop offset="0%" stop-color="#E4BFC5" />
+                            <stop offset="38%" stop-color="#B36B78" />
+                            <stop offset="72%" stop-color="#1B2E45" />
+                            <stop offset="100%" stop-color="#8DA2BC" />
+                        </linearGradient>
+                    </defs>
+                    <path data-alur-jejak fill="none" stroke="#8DA2BC" stroke-opacity="0.48" stroke-width="2"
+                        stroke-dasharray="4 6" stroke-linecap="round" />
+                    <path data-alur-pendar fill="none" stroke="#E4BFC5" stroke-opacity="0.58" stroke-width="7"
+                        stroke-linecap="round" />
+                    <path data-alur-garis fill="none" stroke="url(#nilaAlurGrad)" stroke-width="2.75"
+                        stroke-linecap="round" />
+                </svg>
+
+                <div data-alur-penanda aria-hidden="true"
+                    class="pointer-events-none absolute top-0 left-0 z-30 -translate-x-1/2 -translate-y-1/2 flex h-5 w-5 items-center justify-center opacity-0 transition-opacity duration-300">
+                    <span class="alur-penanda-cincin absolute inset-0 rounded-full bg-[#E4BFC5]/80"></span>
+                    <span
+                        class="relative h-3 w-3 rotate-45 rounded-[2px] bg-[#FAFDFE] border-2 border-[#1B2E45] shadow-[0_0_16px_rgba(179,107,120,0.85)]"></span>
                 </div>
 
-                @foreach ($ceritaList as $idx => $cerita)
-                    @php
-                        $urlFotoBab = !$tanpaFoto && !empty($cerita['foto'])
-                            ? \App\Support\MediaPublik::url((string) $cerita['foto'])
-                            : null;
-                        $nomorDuaDigit = str_pad((string) ($idx + 1), 2, '0', STR_PAD_LEFT);
-                        $angkaRomawi = $romawiBab[$idx] ?? (string) ($idx + 1);
-                        $ganjil = $idx % 2 === 0;
-                    @endphp
+                <div class="relative z-10 flex justify-center mb-10">
+                    <span data-alur-mulai aria-hidden="true"
+                        class="inline-flex h-4 w-4 items-center justify-center rounded-full bg-[#1B2E45] border-2 border-[#E4BFC5] shadow-[0_0_0_5px_rgba(141,162,188,0.28)]">
+                        <span class="h-1.5 w-1.5 rotate-45 bg-[#FAFDFE]"></span>
+                    </span>
+                </div>
 
-                    <article class="relative z-10">
-                        @if ($urlFotoBab)
-                            {{-- Foto Lookbook Bergeser Kiri/Kanan --}}
-                            <div data-gsap="potret"
-                                class="relative {{ $ganjil ? 'mr-6' : 'ml-6' }}">
-                                <div
-                                    class="group relative overflow-hidden rounded-[1.5rem] border-2 border-white bg-[#1D2F47] shadow-[0_22px_46px_-18px_rgba(29,47,71,0.48)]">
-                                    <img src="{{ $urlFotoBab }}" alt="{{ $cerita['judul'] ?? 'Cerita Cinta' }}"
-                                        loading="lazy" decoding="async"
-                                        class="w-full aspect-[4/3.1] object-cover object-[50%_22%] group-hover:scale-[1.04] transition duration-700">
-                                    <div aria-hidden="true" class="pointer-events-none absolute inset-0"
-                                        style="background: linear-gradient(180deg, rgba(21,36,56,0.22) 0%, rgba(21,36,56,0) 42%, rgba(21,36,56,0.45) 100%);">
-                                    </div>
-                                    <span aria-hidden="true"
-                                        class="pointer-events-none absolute inset-2 rounded-[1.1rem] border border-white/35"></span>
+                <div class="relative z-10 space-y-12">
+                    @foreach ($ceritaList as $idx => $cerita)
+                        @php
+                            $urlFotoBab = !$tanpaFoto && !empty($cerita['foto'])
+                                ? \App\Support\MediaPublik::url((string) $cerita['foto'])
+                                : null;
+                            $nomorDuaDigit = str_pad((string) ($idx + 1), 2, '0', STR_PAD_LEFT);
+                            $angkaRomawi = $romawiBab[$idx] ?? (string) ($idx + 1);
+                            $ganjil = $idx % 2 === 0;
+                        @endphp
 
-                                    {{-- Lencana Bab Kaca Transparan di Sudut Atas Foto --}}
-                                    <span
-                                        class="absolute top-3 {{ $ganjil ? 'left-3' : 'right-3' }} inline-flex items-center gap-1.5 rounded-full bg-[#152438]/70 backdrop-blur-md border border-[#E4BFC5]/65 px-3 py-1 text-[9px] font-bold uppercase tracking-[0.22em] text-[#F6F9FC]">
-                                        <span class="h-1.5 w-1.5 rotate-45 bg-[#E4BFC5]"></span>
-                                        <span>Chapter {{ $nomorDuaDigit }}</span>
-                                    </span>
-                                </div>
+                        <div data-alur-bab class="relative {{ $ganjil ? 'pl-11 sm:pl-12' : 'pr-11 sm:pr-12' }}">
+                            <div data-alur-titik aria-hidden="true"
+                                class="alur-titik absolute top-11 {{ $ganjil ? 'left-0' : 'right-0' }} z-20 flex h-8 w-8 items-center justify-center rounded-full bg-[#FAFDFE] border-2 border-[#8DA2BC] font-serif text-[10.5px] font-bold text-[#1B2E45] shadow-md">
+                                {{ $angkaRomawi }}
                             </div>
-                        @endif
+                            <span aria-hidden="true"
+                                class="pointer-events-none absolute top-[59px] {{ $ganjil ? 'left-8 bg-gradient-to-r' : 'right-8 bg-gradient-to-l' }} z-10 h-[1.5px] w-3.5 sm:w-4 from-[#B36B78]/85 to-[#8DA2BC]/30"></span>
 
-                        {{-- Plakat Cerita Editorial Tumpang-Tindih (Nila Gelap pada Ganjil, Porselen Putih pada Genap) --}}
-                        <div data-gsap="{{ $ganjil ? 'kanan' : 'kiri' }}" data-gsap-delay="0.1"
-                            class="relative z-20 {{ $urlFotoBab ? '-mt-11' : '' }} {{ $ganjil ? 'ml-6' : 'mr-6' }}">
-                            <div
-                                class="relative rounded-[1.5rem] p-5 sm:p-6 overflow-hidden shadow-[0_24px_50px_-18px_rgba(19,33,51,0.46)] {{ $ganjil
-                                    ? 'bg-gradient-to-br from-[#233955] via-[#1B2E46] to-[#142336] text-[#F6F9FC] border border-[#D9A7AE]/60'
-                                    : 'bg-white/96 text-[#1D2F47] border-2 border-[#8DA2BC]/75' }}">
-                                {{-- Ukiran Sudut Halus di Sisi Luar Plakat --}}
-                                <img src="{{ $asetNila['sudutEmas'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
-                                    class="pointer-events-none absolute bottom-1.5 {{ $ganjil ? 'right-1.5 -scale-x-100 -scale-y-100 opacity-30' : 'left-1.5 -scale-y-100 opacity-35' }} w-12">
-
-                                {{-- Angka Romawi Transparan di Latar --}}
-                                <span aria-hidden="true"
-                                    class="pointer-events-none select-none absolute -top-2 {{ $ganjil ? 'right-4 text-white/[0.07]' : 'right-4 text-[#8DA2BC]/20' }} font-serif text-6xl font-bold leading-none">
-                                    {{ $angkaRomawi }}
-                                </span>
-
-                                <div class="relative z-10 text-left space-y-2.5">
-                                    @if (!empty($cerita['tanggal']))
-                                        <div class="inline-flex items-center gap-2">
-                                            <span aria-hidden="true"
-                                                class="h-px w-5 {{ $ganjil ? 'bg-[#E4BFC5]' : 'bg-[#B36B78]' }}"></span>
-                                            <p
-                                                class="text-[9.5px] font-bold uppercase tracking-[0.24em] {{ $ganjil ? 'text-[#E4BFC5]' : 'text-[#B36B78]' }}">
-                                                {{ $cerita['tanggal'] }}
-                                            </p>
+                            {{-- Kartu Porselen Dwirupa Nila (Ganjil: Nila Gelap Blush | Genap: Porselen Putih) --}}
+                            <article data-alur-kartu
+                                class="alur-kartu group relative rounded-[1.5rem] overflow-hidden shadow-[0_20px_44px_-16px_rgba(19,33,51,0.34)] kartu-3d {{ $ganjil
+                                    ? 'bg-gradient-to-br from-[#233955] via-[#1B2E46] to-[#142336] text-[#F6F9FC] border border-[#D9A7AE]/70'
+                                    : 'bg-white/98 text-[#1D2F47] border-2 border-[#8DA2BC]/80' }}">
+                                @if ($urlFotoBab)
+                                    <div data-gsap="potret" class="relative p-2.5 pb-0">
+                                        <div class="relative overflow-hidden rounded-[1.1rem] border {{ $ganjil ? 'border-[#E4BFC5]/55 bg-[#112033]' : 'border-[#8DA2BC]/60 bg-[#1D2F47]' }}">
+                                            <div data-gsap-scrub="foto" class="w-full">
+                                                <img src="{{ $urlFotoBab }}" alt="{{ $cerita['judul'] ?? 'Cerita Cinta' }}"
+                                                    loading="lazy" decoding="async"
+                                                    class="w-full aspect-[16/10] object-cover object-[50%_22%] group-hover:scale-[1.04] transition duration-700">
+                                            </div>
+                                            <span
+                                                class="absolute top-2.5 {{ $ganjil ? 'left-2.5' : 'right-2.5' }} inline-flex items-center gap-1.5 rounded-full bg-[#152438]/78 backdrop-blur-md border border-[#E4BFC5]/65 px-2.5 py-0.5 text-[8.5px] font-bold uppercase tracking-[0.22em] text-[#F6F9FC]">
+                                                <span class="h-1 w-1 rotate-45 bg-[#E4BFC5]"></span>
+                                                <span>Chapter {{ $nomorDuaDigit }}</span>
+                                            </span>
                                         </div>
-                                    @endif
+                                    </div>
+                                @endif
 
-                                    <h3
-                                        class="font-serif text-[1.18rem] sm:text-[1.26rem] font-bold leading-snug {{ $ganjil ? 'text-white' : 'text-[#1D2F47]' }}">
-                                        {{ $cerita['judul'] ?? '' }}
-                                    </h3>
+                                <div class="relative px-4 sm:px-5 py-4 {{ $ganjil ? 'text-left' : 'text-right' }} space-y-2 overflow-hidden">
+                                    <img src="{{ $asetNila['sudutEmas'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
+                                        class="pointer-events-none absolute bottom-1.5 {{ $ganjil ? 'right-1.5 -scale-x-100 -scale-y-100 opacity-30' : 'left-1.5 -scale-y-100 opacity-35' }} w-10">
+                                    <span aria-hidden="true"
+                                        class="pointer-events-none select-none absolute -top-1 {{ $ganjil ? 'right-3 text-white/[0.07]' : 'left-3 text-[#8DA2BC]/18' }} font-serif text-5xl font-bold leading-none">
+                                        {{ $angkaRomawi }}
+                                    </span>
 
-                                    <p
-                                        class="text-xs sm:text-[13px] leading-[1.78] {{ $ganjil ? 'text-[#DCE7F2]/90' : 'text-[#31455E]' }}">
-                                        {{ $cerita['cerita'] ?? '' }}
-                                    </p>
+                                    <div class="relative z-10 space-y-2">
+                                        @if (!empty($cerita['tanggal']))
+                                            <div class="inline-flex items-center gap-2 {{ $ganjil ? '' : 'flex-row-reverse' }}">
+                                                <span aria-hidden="true"
+                                                    class="h-px w-5 {{ $ganjil ? 'bg-[#E4BFC5]' : 'bg-[#B36B78]' }}"></span>
+                                                <p class="text-[9px] font-bold uppercase tracking-[0.24em] {{ $ganjil ? 'text-[#E4BFC5]' : 'text-[#B36B78]' }}">
+                                                    {{ $cerita['tanggal'] }}
+                                                </p>
+                                            </div>
+                                        @endif
+
+                                        <h3 class="font-serif text-[1.12rem] sm:text-lg font-bold leading-snug {{ $ganjil ? 'text-white' : 'text-[#1D2F47]' }}">
+                                            {{ $cerita['judul'] ?? '' }}
+                                        </h3>
+                                        <p class="text-xs sm:text-[13px] leading-[1.74] {{ $ganjil ? 'text-[#DCE7F2]/90' : 'text-[#31455E]' }}">
+                                            {{ $cerita['cerita'] ?? '' }}
+                                        </p>
+                                    </div>
                                 </div>
-                            </div>
+                            </article>
                         </div>
-                    </article>
-                @endforeach
+                    @endforeach
+                </div>
+
+                <div class="relative z-10 mt-10 flex flex-col items-center gap-2">
+                    <div data-alur-akhir aria-hidden="true"
+                        class="alur-akhir flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-b from-[#2E486B] to-[#16273C] border-2 border-[#E4BFC5] text-[#F6F9FC] shadow-md">
+                        <svg class="w-4 h-4 text-[#E4BFC5]" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+                        </svg>
+                    </div>
+                    <p class="text-[9.5px] font-bold uppercase tracking-[0.28em] text-[#31455E]">
+                        Menuju Hari Bahagia
+                    </p>
+                </div>
             </div>
         </div>
     </section>

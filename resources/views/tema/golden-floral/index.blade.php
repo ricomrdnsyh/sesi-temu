@@ -4,14 +4,14 @@
     $asetGolden = [
         'latar' => asset('aset-tema/golden-floral/latar-utama.webp?v=1'),
         'latarHeroPolos' => asset('aset-tema/golden-floral/latar-hero-polos.webp?v=1'),
-        'mahkota' => asset('aset-tema/golden-floral/mahkota-golden.webp?v=1'),
-        'garland' => asset('aset-tema/golden-floral/garland-golden.webp?v=1'),
-        'bingkaiSampul' => asset('aset-tema/golden-floral/bingkai-golden-sampul.webp?v=1'),
-        'bingkaiMempelai' => asset('aset-tema/golden-floral/bingkai-golden-mempelai.webp?v=1'),
-        'sudut' => asset('aset-tema/golden-floral/bunga-sudut-golden.webp?v=1'),
-        'bungaPenutup' => asset('aset-tema/golden-floral/bunga-penutup-golden.webp?v=1'),
-        'merak' => asset('aset-tema/golden-floral/merak-golden.webp?v=1'),
-        'bungaAksen' => asset('aset-tema/golden-floral/bunga-aksen-golden.webp?v=1'),
+        'mahkota' => asset('aset-tema/golden-floral/mahkota-golden.webp?v=2'),
+        'garland' => asset('aset-tema/golden-floral/garland-golden.webp?v=2'),
+        'bingkaiSampul' => asset('aset-tema/golden-floral/bingkai-golden-sampul.webp?v=2'),
+        'bingkaiMempelai' => asset('aset-tema/golden-floral/bingkai-golden-mempelai.webp?v=2'),
+        'sudut' => asset('aset-tema/golden-floral/bunga-sudut-golden.webp?v=2'),
+        'bungaPenutup' => asset('aset-tema/golden-floral/bunga-penutup-golden.webp?v=2'),
+        'merak' => asset('aset-tema/golden-floral/merak-golden.webp?v=2'),
+        'bungaAksen' => asset('aset-tema/golden-floral/bunga-aksen-golden.webp?v=2'),
         'heroPoster' => asset('aset-tema/golden-floral/hero-poster.webp?v=1'),
         'videoHeroWebm' => file_exists($jalurVideoGoldenWebm)
             ? asset('aset-tema/golden-floral/hero-video.webm?v=1')
@@ -42,25 +42,25 @@
             font-family: 'Playfair Display', Georgia, serif;
         }
 
-        /* Pola Kisi Medali Kuning Emas & Kelopak Halus pada Latar Buttercream Cerah */
+        /* Pola Kisi Medali Kuning Emas & Kelopak Halus pada Latar Ivory Cerah */
         .golden-kertas-sunlit {
-            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23D49616' stroke-opacity='0.15' stroke-width='0.9'%3E%3Cpath d='M60 10L110 60L60 110L10 60Z'/%3E%3Ccircle cx='60' cy='60' r='16' stroke='%23E5B028' stroke-opacity='0.18'/%3E%3Cpath d='M60 48Q67 56 60 64Q53 56 60 48Z' stroke='%23C7870E' stroke-opacity='0.18'/%3E%3Ccircle cx='60' cy='60' r='2.2' fill='%23D49616' fill-opacity='0.24' stroke='none'/%3E%3Ccircle cx='0' cy='0' r='9' stroke-opacity='0.1'/%3E%3Ccircle cx='120' cy='0' r='9' stroke-opacity='0.1'/%3E%3Ccircle cx='0' cy='120' r='9' stroke-opacity='0.1'/%3E%3Ccircle cx='120' cy='120' r='9' stroke-opacity='0.1'/%3E%3C/g%3E%3C/svg%3E");
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23CFA23B' stroke-opacity='0.18' stroke-width='0.9'%3E%3Cpath d='M60 10L110 60L60 110L10 60Z'/%3E%3Ccircle cx='60' cy='60' r='16' stroke='%23DFB958' stroke-opacity='0.22'/%3E%3Cpath d='M60 48Q67 56 60 64Q53 56 60 48Z' stroke='%23C7962B' stroke-opacity='0.2'/%3E%3Ccircle cx='60' cy='60' r='2.2' fill='%23CFA23B' fill-opacity='0.28' stroke='none'/%3E%3Ccircle cx='0' cy='0' r='9' stroke-opacity='0.12'/%3E%3Ccircle cx='120' cy='0' r='9' stroke-opacity='0.12'/%3E%3Ccircle cx='0' cy='120' r='9' stroke-opacity='0.12'/%3E%3Ccircle cx='120' cy='120' r='9' stroke-opacity='0.12'/%3E%3C/g%3E%3C/svg%3E");
             background-size: 120px 120px;
             background-repeat: repeat;
         }
 
-        /* Pola Filigree Kuning Keemasan pada Latar Royal Honey-Gold */
+        /* Pola Filigree Emboss pada Latar Soft Butter-Yellow Rose */
         .golden-pola-gelap {
-            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23FFE68C' stroke-opacity='0.16' stroke-width='0.9'%3E%3Cpath d='M60 10L110 60L60 110L10 60Z'/%3E%3Ccircle cx='60' cy='60' r='16' stroke='%23FFF7D4' stroke-opacity='0.13'/%3E%3Cpath d='M60 49Q66 56 60 63Q54 56 60 49Z' stroke='%23FFE68C' stroke-opacity='0.2'/%3E%3Ccircle cx='60' cy='60' r='2' fill='%23FFE68C' fill-opacity='0.26' stroke='none'/%3E%3Ccircle cx='0' cy='0' r='9' stroke-opacity='0.1'/%3E%3Ccircle cx='120' cy='0' r='9' stroke-opacity='0.1'/%3E%3Ccircle cx='0' cy='120' r='9' stroke-opacity='0.1'/%3E%3Ccircle cx='120' cy='120' r='9' stroke-opacity='0.1'/%3E%3C/g%3E%3C/svg%3E");
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23FFFDF6' stroke-opacity='0.34' stroke-width='0.95'%3E%3Cpath d='M60 10L110 60L60 110L10 60Z'/%3E%3Ccircle cx='60' cy='60' r='16' stroke='%23B88B28' stroke-opacity='0.2'/%3E%3Cpath d='M60 49Q66 56 60 63Q54 56 60 49Z' stroke='%23FFFDF6' stroke-opacity='0.36'/%3E%3Ccircle cx='60' cy='60' r='2' fill='%23B88B28' fill-opacity='0.24' stroke='none'/%3E%3Ccircle cx='0' cy='0' r='9' stroke-opacity='0.22'/%3E%3Ccircle cx='120' cy='0' r='9' stroke-opacity='0.22'/%3E%3Ccircle cx='0' cy='120' r='9' stroke-opacity='0.22'/%3E%3Ccircle cx='120' cy='120' r='9' stroke-opacity='0.22'/%3E%3C/g%3E%3C/svg%3E");
             background-size: 120px 120px;
             background-repeat: repeat;
         }
 
         .golden-tombol-emas {
-            background: linear-gradient(135deg, #D99B1C 0%, #B3780B 56%, #875705 100%);
-            color: #FFFDF5;
-            border: 1px solid rgba(255, 232, 150, 0.72);
-            box-shadow: 0 12px 26px -12px rgba(122, 79, 7, 0.56);
+            background: linear-gradient(135deg, #D9AE47 0%, #C2922B 56%, #A0751A 100%);
+            color: #FFFDF6;
+            border: 1px solid rgba(255, 248, 224, 0.8);
+            box-shadow: 0 12px 26px -12px rgba(146, 106, 22, 0.52);
         }
 
         .golden-tombol-emas:hover {
@@ -68,10 +68,10 @@
         }
 
         .golden-tombol-amber {
-            background: linear-gradient(135deg, #9C680D 0%, #7B5007 58%, #5D3B04 100%);
-            color: #FFFDF5;
-            border: 1px solid rgba(255, 226, 122, 0.68);
-            box-shadow: 0 12px 26px -12px rgba(92, 58, 5, 0.54);
+            background: linear-gradient(135deg, #C7972E 0%, #A97B1D 58%, #886112 100%);
+            color: #FFFDF6;
+            border: 1px solid rgba(255, 245, 212, 0.72);
+            box-shadow: 0 12px 26px -12px rgba(124, 88, 18, 0.48);
         }
 
         .golden-tombol-amber:hover {
@@ -79,10 +79,10 @@
         }
 
         .golden-tombol-pearl {
-            background: linear-gradient(135deg, #FFFFFF 0%, #FFFBF0 55%, #FCEBB5 100%);
-            color: #6B4607;
-            border: 1px solid rgba(242, 198, 72, 0.85);
-            box-shadow: 0 12px 24px -10px rgba(92, 58, 5, 0.36);
+            background: linear-gradient(135deg, #FFFFFF 0%, #FFFDF6 55%, #F6ECCE 100%);
+            color: #4E3912;
+            border: 1px solid rgba(207, 168, 76, 0.85);
+            box-shadow: 0 12px 24px -10px rgba(132, 96, 22, 0.28);
         }
 
         .golden-tombol-pearl:hover {
@@ -94,7 +94,7 @@
             position: absolute;
             inset: 0;
             width: 42%;
-            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.54), transparent);
+            background: linear-gradient(90deg, transparent, rgba(255,255,255, 0.54), transparent);
             transform: translate3d(-140%, 0, 0) skewX(-20deg);
             animation: goldenTombolKilau 5.8s ease-in-out infinite;
             pointer-events: none;
@@ -144,7 +144,7 @@
         }
 
         .tirai-fade-halus.tirai-gulir-atas>div {
-            box-shadow: 0 26px 52px -12px rgba(92, 58, 5, 0.48);
+            box-shadow: 0 26px 52px -12px rgba(63,53,36, 0.48);
         }
 
         .tirai-fade-halus.tirai-gulir-atas.tirai-terbuka {
@@ -217,22 +217,22 @@
         }
 
         [data-layout-cerita="golden"] .alur-titik.is-terlewati {
-            background: linear-gradient(180deg, #E5AA20 0%, #8A5A08 100%);
-            color: #FFFDF5;
-            border-color: #FFE484;
+            background: linear-gradient(180deg, #E2BE5B 0%, #B88B28 100%);
+            color: #FFFDF6;
+            border-color: #FAF0CE;
             transform: scale(1.12);
-            box-shadow: 0 0 0 6px rgba(229, 170, 32, 0.26), 0 10px 22px -6px rgba(102, 66, 6, 0.44);
+            box-shadow: 0 0 0 6px rgba(226, 190, 91, 0.32), 0 10px 22px -6px rgba(154, 114, 24, 0.42);
         }
 
         [data-layout-cerita="golden"] .alur-kartu.is-aktif-alur {
-            border-color: rgba(212, 150, 22, 0.85);
-            box-shadow: 0 24px 48px -16px rgba(110, 71, 6, 0.26), 0 0 0 1px rgba(255, 226, 122, 0.78);
+            border-color: rgba(207, 168, 76, 0.9);
+            box-shadow: 0 24px 48px -16px rgba(146, 108, 24, 0.24), 0 0 0 1px rgba(243, 223, 159, 0.85);
             transform: translate3d(0, -3px, 0);
         }
 
         [data-layout-cerita="golden"] .alur-akhir.is-terlewati {
             transform: scale(1.1);
-            box-shadow: 0 0 0 8px rgba(229, 170, 32, 0.26), 0 12px 24px -6px rgba(102, 66, 6, 0.48);
+            box-shadow: 0 0 0 8px rgba(226, 190, 91, 0.32), 0 12px 24px -6px rgba(154, 114, 24, 0.42);
         }
 
         @media (prefers-reduced-motion: reduce) {
@@ -260,22 +260,22 @@
 </head>
 
 <body x-data="temaUndangan()" :class="undanganTerbuka ? 'overflow-x-hidden' : 'overflow-hidden h-screen'"
-    class="bg-[#FCEBB5] text-[#5C3B07] antialiased relative">
+    class="bg-[#F6E8BC] text-[#4E3912] antialiased relative">
     @include('komponen-undangan.bar-pratinjau-demo')
 
     <div data-tata-letak-tema class="min-h-screen w-full lg:flex">
         @include('tema.golden-floral.partials._panggung-desktop')
 
         <div data-kolom-undangan
-            class="w-full lg:w-[460px] xl:w-[490px] shrink-0 min-h-screen relative overflow-x-clip shadow-[0_0_64px_rgba(110,71,6,0.24)] lg:border-x border-[#E8C15A]/70 bg-[#FFF9E4]">
+            class="w-full lg:w-[460px] xl:w-[490px] shrink-0 min-h-screen relative overflow-x-clip shadow-[0_0_64px_rgba(146,108,24,0.22)] lg:border-x border-[#DFC378]/75 bg-[#FFFDF6]">
             <div data-progres-undangan aria-hidden="true" x-show="undanganTerbuka" x-cloak
                 class="fixed top-0 inset-x-0 mx-auto w-full lg:w-[460px] xl:w-[490px] z-[60] h-[3px] bg-black/10">
-                <div class="h-full transition-all duration-150 bg-gradient-to-r from-[#875705] via-[#D99B1C] to-[#FFE27A]"
+                <div class="h-full transition-all duration-150 bg-gradient-to-r from-[#C2922B] via-[#E2BE5B] to-[#F5E4AE]"
                     :style="'width: ' + scrollPersen + '%'"></div>
             </div>
 
             <div data-latar-undangan aria-hidden="true"
-                class="pointer-events-none fixed inset-y-0 inset-x-0 mx-auto w-full lg:w-[460px] xl:w-[490px] z-0 overflow-hidden bg-[#FFF9E4]">
+                class="pointer-events-none fixed inset-y-0 inset-x-0 mx-auto w-full lg:w-[460px] xl:w-[490px] z-0 overflow-hidden bg-[#FFFDF6]">
                 <div data-latar-zoom class="relative w-full h-full overflow-hidden">
                     <img src="{{ empty($urlFotoLatarCustom) ? $asetGolden['latarHeroPolos'] : $urlFotoLatar }}" alt=""
                         decoding="async" class="w-full h-full object-cover object-center">

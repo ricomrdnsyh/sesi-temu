@@ -29,7 +29,7 @@
             'azure-floral' => 'rounded-full border-2 border-[#D8D1EC] bg-[#373160]/92 text-[#F8F6FB] shadow-lg',
             'sapphire-floral' => 'rounded-full border-2 border-[#D6E4EF] bg-[#1E3752]/92 text-[#F6F9FB] shadow-lg',
             'vintage-floral' => 'rounded-full border-2 border-[#E5B48A] bg-[#4E372A]/92 text-[#FAF6F0] shadow-lg',
-            'golden-floral' => 'rounded-full border-2 border-[#FFE27A] bg-[#8C5B08]/94 text-[#FFFDF5] shadow-lg',
+            'golden-floral' => 'rounded-full border-2 border-[#CFA84C] bg-[#FFFDF6]/95 text-[#5C4312] shadow-lg',
             'ruby-floral' => 'rounded-full border-2 border-[#F3DFB4] bg-[#5C1124]/94 text-[#FFF8FA] shadow-lg',
             'blossom-floral' => 'rounded-full border-2 border-[#D2B887] bg-[#FFFDFB]/95 text-[#5C4940] shadow-lg',
             'lavender-floral' => 'rounded-full border-2 border-[#D2B887] bg-[#FDFBFE]/95 text-[#4E2A5C] shadow-lg',

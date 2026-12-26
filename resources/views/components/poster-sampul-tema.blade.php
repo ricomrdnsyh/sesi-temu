@@ -202,21 +202,21 @@
 
     $asetPosterSapphire = $adalahSapphireFloral
         ? [
-            'mahkota' => asset('aset-tema/sapphire-floral/mahkota-sapphire.webp?v=2'),
+            'mahkota' => asset('aset-tema/sapphire-floral/mahkota-sapphire.webp?v=3'),
             'heroPoster' => asset('aset-tema/sapphire-floral/hero-poster.webp?v=1'),
         ]
         : [];
 
     $asetPosterVintage = $adalahVintageFloral
         ? [
-            'mahkota' => asset('aset-tema/vintage-floral/mahkota-vintage.webp?v=1'),
+            'mahkota' => asset('aset-tema/vintage-floral/mahkota-vintage.webp?v=2'),
             'heroPoster' => asset('aset-tema/vintage-floral/hero-poster.webp?v=1'),
         ]
         : [];
 
     $asetPosterGolden = $adalahGoldenFloral
         ? [
-            'mahkota' => asset('aset-tema/golden-floral/mahkota-golden.webp?v=1'),
+            'mahkota' => asset('aset-tema/golden-floral/mahkota-golden.webp?v=2'),
             'heroPoster' => asset('aset-tema/golden-floral/hero-poster.webp?v=1'),
         ]
         : [];
@@ -391,6 +391,7 @@
         $adalahKoreanMinimalist;
 
     $statusInteriorGelap =
+        $adalahGoldenFloral ||
         $adalahBlossomFloral ||
         $adalahLavenderFloral ||
         $adalahPalembangAmpera ||
@@ -439,7 +440,6 @@
         !$adalahAzureFloral &&
         !$adalahSapphireFloral &&
         !$adalahVintageFloral &&
-        !$adalahGoldenFloral &&
         !$adalahRubyFloral &&
         !$adalahAdatJawa &&
         !$adalahJawaEmerald &&
@@ -484,10 +484,10 @@
 
     <div class="relative z-10 text-center" style="padding: 3.1cqw 8cqw 0;">
         <p class="font-script leading-none drop-shadow-xs"
-            style="font-size: 4.15cqw; color: {{ $adalahEditorialMonokrom ? 'rgba(255,255,255,0.92)' : '#F5E4BE' }};">
+            style="font-size: 4.15cqw; color: {{ $adalahGoldenFloral ? '#7A5612' : ($adalahEditorialMonokrom ? 'rgba(255,255,255,0.92)' : '#F5E4BE') }};">
             SesiTemu.
         </p>
-        <p class="font-serif-poster font-semibold uppercase text-white truncate drop-shadow-xs"
+        <p class="font-serif-poster font-semibold uppercase {{ $adalahGoldenFloral ? 'text-[#4E3912]' : 'text-white' }} truncate drop-shadow-xs"
             style="margin-top: 0.38cqw; font-size: {{ $ukuranJudul }}; line-height: 1.12; letter-spacing: 0.09em;">
             {{ $judulAtas }}
         </p>
@@ -1480,9 +1480,10 @@
                             ? '6'
                             : ($adalahDayakBorneo
                                 ? '4'
-                                : ($adalahMelayuSerumpun
+                                : ($adalahMelayuSerumpun || $adalahSapphireFloral
                                     ? '3'
-                                    : ($adalahSapphireFloral ||
+                                    : ($adalahVintageFloral ||
+                                    $adalahGoldenFloral ||
                                     $adalahBlossomFloral ||
                                     $adalahAdatBetawi ||
                                     $adalahBaliDewata

@@ -88,7 +88,7 @@
         <div data-gsap="naik"
             class="mt-7 relative rounded-[22px] bg-[#F8F7F4]/96 p-5 sm:p-6 text-[#1A1A1E] shadow-2xl border border-[#D4AF37]/55 overflow-hidden kartu-3d">
             <img src="{{ $urlFotoLatar }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
-                class="pointer-events-none absolute inset-0 w-full h-full object-cover opacity-[0.08] grayscale">
+                class="pointer-events-none absolute inset-0 w-full h-full object-cover opacity-[0.08]">
 
             <div class="relative z-10">
                 @if (session('sukses_ucapan'))

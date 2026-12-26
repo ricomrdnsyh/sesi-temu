@@ -209,6 +209,26 @@
             contain: layout style;
         }
 
+        [data-layout-cerita="pusaka"] .alur-titik.is-terlewati {
+            background: linear-gradient(180deg, #D4AF37 0%, #9E7B21 100%);
+            color: #141416;
+            border-color: #F6E9BC;
+            transform: scale(1.12);
+            box-shadow: 0 0 0 6px rgba(212, 175, 55, 0.26), 0 10px 24px -6px rgba(0, 0, 0, 0.65);
+        }
+
+        [data-layout-cerita="pusaka"] .alur-kartu.is-aktif-alur {
+            border-color: transparent;
+            box-shadow: none;
+            filter: drop-shadow(0 22px 34px rgba(212, 175, 55, 0.22));
+            transform: translate3d(0, -3px, 0);
+        }
+
+        [data-layout-cerita="pusaka"] .alur-akhir.is-terlewati {
+            transform: scale(1.1);
+            box-shadow: 0 0 0 8px rgba(212, 175, 55, 0.26), 0 12px 24px -6px rgba(0, 0, 0, 0.65);
+        }
+
         @media (prefers-reduced-motion: reduce) {
 
             .tirai-fade-halus.tirai-gulir-atas,
@@ -252,7 +272,7 @@
                 class="pointer-events-none fixed inset-y-0 inset-x-0 mx-auto w-full lg:w-[460px] xl:w-[490px] z-0 overflow-hidden bg-[#141416]">
                 <div data-latar-zoom class="relative w-full h-full overflow-hidden">
                     <img src="{{ $urlFotoLatar }}" alt="" decoding="async"
-                        class="w-full h-full object-cover object-center grayscale">
+                        class="w-full h-full object-cover object-center">
                 </div>
             </div>
 

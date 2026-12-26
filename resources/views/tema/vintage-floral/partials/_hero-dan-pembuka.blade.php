@@ -230,67 +230,107 @@
                 </p>
             </div>
 
-            {{-- Lembaran Herbarium Berkubah Satu Kesatuan (Foto Lengkung Konservatori + Letterpress Sepia + Kupu-Kupu) --}}
-            <div data-gsap="naik" class="relative">
-                <img src="{{ $asetVintage['kupu'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
-                    class="pointer-events-none absolute -top-4 -right-2 w-12 sm:w-14 z-30 opacity-95 drop-shadow-[0_6px_12px_rgba(24,14,9,0.52)] animasi-melayang">
-                <img src="{{ $asetVintage['aksenBunga'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
-                    class="pointer-events-none absolute top-[11.5rem] -left-4 w-16 sm:w-18 z-30 drop-shadow-[0_8px_14px_rgba(24,14,9,0.42)]">
+            {{-- Gaya Heirloom Scrapbook: Cetakan Potret Vintage (4:5) Berpita Vellum + Surat Perkamen Bersegel Lilin --}}
+            <div class="relative">
+                @if ($adaFotoPembuka)
+                    <div data-gsap="potret" class="relative z-30 mx-auto max-w-[268px] sm:max-w-[282px] {{ $isiKutipanAyat !== '' ? '-mb-5' : '' }}">
+                        {{-- Pita Washi Vellum Halus Menyemat Puncak Foto --}}
+                        <span aria-hidden="true"
+                            class="pointer-events-none absolute -top-2.5 left-1/2 -translate-x-1/2 z-40 h-5 w-20 -rotate-[2deg] bg-[#E5B48A]/45 backdrop-blur-xs border border-[#FAF6F0]/45 shadow-xs"></span>
 
-                <div
-                    class="relative rounded-t-[11.5rem] rounded-b-[1.85rem] bg-gradient-to-b from-[#FFFDF9] via-[#FAF6F0] to-[#EFE5D7] border border-[#DFC4A6]/90 p-3.5 pb-9 text-center text-[#4E372A] shadow-[0_30px_60px_-18px_rgba(20,12,8,0.82)] overflow-hidden kartu-3d">
-                    <div aria-hidden="true" class="pointer-events-none absolute inset-0 opacity-62 vintage-kertas-perkamen"></div>
+                        {{-- Kupu-Kupu Sepia & Bunga Kering di Sudut Berlawanan --}}
+                        <img src="{{ $asetVintage['kupu'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
+                            class="pointer-events-none absolute -top-4 -right-5 w-12 sm:w-14 z-40 opacity-95 drop-shadow-[0_6px_12px_rgba(24,14,9,0.52)] animasi-melayang">
+                        <img src="{{ $asetVintage['aksenBunga'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
+                            class="pointer-events-none absolute bottom-5 -left-6 w-16 sm:w-18 z-40 drop-shadow-[0_8px_14px_rgba(24,14,9,0.45)]">
 
-                    @if ($adaFotoPembuka)
-                        <div data-gsap="potret"
-                            class="relative z-10 overflow-hidden rounded-t-[10.5rem] rounded-b-[1.1rem] aspect-[4/3.45] bg-[#3B281E] border border-[#C9AE94]/80 shadow-sm">
-                            <img src="{{ $urlFotoPembuka }}"
-                                alt="Foto Pembuka {{ $undangan->nama_panggilan_pria }} &amp; {{ $undangan->nama_panggilan_wanita }}"
-                                data-gsap-scrub="foto" loading="lazy" decoding="async"
-                                class="w-full h-full object-cover object-[50%_20%]">
-                            <div aria-hidden="true" class="pointer-events-none absolute inset-0"
-                                style="background: linear-gradient(180deg, rgba(59,40,30,0.06) 0%, transparent 55%, rgba(59,40,30,0.30) 100%);">
+                        {{-- Kartu Cetakan Potret Matte Arsip Sedikit Miring --}}
+                        <div
+                            class="relative -rotate-[1.6deg] rounded-[0.85rem] bg-gradient-to-b from-[#FFFDF9] via-[#FAF5EC] to-[#F3E9DB] p-2.5 pb-5 border border-[#DFC4A6]/90 shadow-[0_26px_52px_-16px_rgba(16,9,5,0.85)] kartu-3d">
+                            {{-- Slot Foto Potret Rasio 4:5 dengan 4 Siku Album Tembaga Presisi --}}
+                            <div class="relative">
+                                <span aria-hidden="true" class="pointer-events-none absolute -top-1 -left-1 z-20 h-3.5 w-3.5 border-t-2 border-l-2 border-[#C67342]/85 rounded-tl-[2px]"></span>
+                                <span aria-hidden="true" class="pointer-events-none absolute -top-1 -right-1 z-20 h-3.5 w-3.5 border-t-2 border-r-2 border-[#C67342]/85 rounded-tr-[2px]"></span>
+                                <span aria-hidden="true" class="pointer-events-none absolute -bottom-1 -left-1 z-20 h-3.5 w-3.5 border-b-2 border-l-2 border-[#C67342]/85 rounded-bl-[2px]"></span>
+                                <span aria-hidden="true" class="pointer-events-none absolute -bottom-1 -right-1 z-20 h-3.5 w-3.5 border-b-2 border-r-2 border-[#C67342]/85 rounded-br-[2px]"></span>
+
+                                <div class="relative overflow-hidden rounded-[0.45rem] aspect-[4/5] bg-[#3B281E]">
+                                    <img src="{{ $urlFotoPembuka }}"
+                                        alt="Foto Pembuka {{ $undangan->nama_panggilan_pria }} &amp; {{ $undangan->nama_panggilan_wanita }}"
+                                        data-gsap-scrub="foto" loading="lazy" decoding="async"
+                                        class="w-full h-full object-cover object-[50%_18%]">
+                                    <div aria-hidden="true" class="pointer-events-none absolute inset-0"
+                                        style="background: linear-gradient(180deg, rgba(59,40,30,0.06) 0%, transparent 56%, rgba(59,40,30,0.28) 100%);">
+                                    </div>
+                                </div>
                             </div>
-                            <span aria-hidden="true"
-                                class="pointer-events-none absolute inset-2 rounded-t-[9.8rem] rounded-b-[0.8rem] border border-[#FAF6F0]/55"></span>
-                        </div>
-                    @endif
 
-                    @if ($isiKutipanAyat !== '')
-                        <div class="relative z-10 px-3 sm:px-4 {{ $adaFotoPembuka ? 'pt-5' : 'pt-8' }} space-y-3.5">
-                            <img src="{{ $asetVintage['garland'] }}" alt="" aria-hidden="true" loading="lazy"
-                                decoding="async" class="w-32 mx-auto opacity-95">
-
-                            <blockquote data-gsap="teks" data-gsap-delay="0.06"
-                                class="vintage-serif italic text-[13.5px] sm:text-[14.5px] leading-[1.92] text-[#4E372A]">
-                                &ldquo;{{ $isiKutipanAyat }}&rdquo;
-                            </blockquote>
-
-                            <div class="pt-1 flex items-center justify-center gap-3">
-                                <span aria-hidden="true" class="h-px w-9 bg-gradient-to-r from-transparent to-[#C9AE94]"></span>
-                                <span class="inline-flex items-center gap-1.5 text-[9.5px] font-bold uppercase tracking-[0.26em] text-[#C67342]">
-                                    <span aria-hidden="true" class="h-1 w-1 rotate-45 bg-[#687857]"></span>
-                                    <span>{{ $sumberKutipanAyat ?: 'Kalam & Doa' }}</span>
-                                    <span aria-hidden="true" class="h-1 w-1 rotate-45 bg-[#687857]"></span>
-                                </span>
-                                <span aria-hidden="true" class="h-px w-9 bg-gradient-to-l from-transparent to-[#C9AE94]"></span>
+                            {{-- Catatan Kaligrafi Tulis Tangan di Kaki Foto Polaroid --}}
+                            <div class="pt-3 text-center">
+                                <p class="font-kaligrafi text-[1.65rem] leading-none text-[#4E372A]">
+                                    {{ $undangan->nama_panggilan_pria }}
+                                    <span class="text-[#C67342] mx-0.5">&amp;</span>
+                                    {{ $undangan->nama_panggilan_wanita }}
+                                </p>
                             </div>
                         </div>
-                    @endif
-                </div>
-
-                {{-- Segel Lilin Zaitun-Sepia Monogram Mengunci Dasar Lembaran --}}
-                <div data-gsap="mekar" data-gsap-delay="0.10" class="relative z-30 -mt-5 flex justify-center">
-                    <div
-                        class="relative flex h-11 w-11 items-center justify-center rounded-full bg-gradient-to-br from-[#687857] via-[#4E5C40] to-[#36412C] border-2 border-[#E5B48A] ring-4 ring-[#3B271D] shadow-[0_10px_22px_-4px_rgba(20,12,8,0.82)]">
-                        <span aria-hidden="true" class="absolute inset-1 rounded-full border border-dashed border-[#FAF6F0]/40"></span>
-                        <span class="inline-flex items-baseline gap-0.5 vintage-serif text-[10px] font-bold text-[#FAF6F0] leading-none">
-                            <span>{{ $undangan->inisialPria() }}</span>
-                            <span class="font-kaligrafi text-xs font-normal text-[#E5B48A]">&amp;</span>
-                            <span>{{ $undangan->inisialWanita() }}</span>
-                        </span>
                     </div>
-                </div>
+                @endif
+
+                @if ($isiKutipanAyat !== '')
+                    {{-- Segel Lilin Monogram Utuh di Lapisan Teratas Mengunci Pertemuan Foto & Surat --}}
+                    <div data-gsap="mekar" data-gsap-delay="0.10" class="relative z-40 {{ $adaFotoPembuka ? '-mb-6' : '-mb-6' }} flex justify-center">
+                        <div
+                            class="relative flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-br from-[#687857] via-[#4E5C40] to-[#36412C] border-2 border-[#E5B48A] ring-4 ring-[#FAF5EC] shadow-[0_12px_24px_-6px_rgba(20,12,8,0.72)]">
+                            <span aria-hidden="true" class="absolute inset-1 rounded-full border border-dashed border-[#FAF6F0]/45"></span>
+                            <span class="inline-flex items-baseline gap-0.5 vintage-serif text-[10.5px] font-bold text-[#FAF6F0] leading-none">
+                                <span>{{ $undangan->inisialPria() }}</span>
+                                <span class="font-kaligrafi text-xs font-normal text-[#E5B48A]">&amp;</span>
+                                <span>{{ $undangan->inisialWanita() }}</span>
+                            </span>
+                        </div>
+                    </div>
+
+                    {{-- Surat Perkamen Letterpress Bersegel Lilin Zaitun-Tembaga --}}
+                    <div data-gsap="naik" data-gsap-delay="0.06" class="relative z-20">
+                        <div
+                            class="relative rounded-[1.5rem] bg-gradient-to-b from-[#FAF5EC] via-[#F6EEE1] to-[#ECE0CE] border border-[#DFC4A6]/95 pt-11 pb-8 px-6 sm:px-7 text-center text-[#4E372A] shadow-[0_30px_60px_-18px_rgba(20,12,8,0.82)] overflow-hidden">
+                            <div aria-hidden="true" class="pointer-events-none absolute inset-0 opacity-58 vintage-kertas-perkamen"></div>
+                            <div aria-hidden="true"
+                                class="pointer-events-none absolute inset-2.5 rounded-[1.1rem] border border-[#C9AE94]/55">
+                                <span class="absolute top-2 left-2 h-1.5 w-1.5 rotate-45 bg-[#C67342]/75"></span>
+                                <span class="absolute top-2 right-2 h-1.5 w-1.5 rotate-45 bg-[#C67342]/75"></span>
+                                <span class="absolute bottom-2 left-2 h-1.5 w-1.5 rotate-45 bg-[#687857]/75"></span>
+                                <span class="absolute bottom-2 right-2 h-1.5 w-1.5 rotate-45 bg-[#687857]/75"></span>
+                            </div>
+
+                            <img src="{{ $asetVintage['sudut'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
+                                class="pointer-events-none absolute -bottom-2 -right-2 w-18 -scale-x-100 -scale-y-100 opacity-36">
+
+                            <div class="relative z-10 space-y-3.5">
+                                <img src="{{ $asetVintage['garland'] }}" alt="" aria-hidden="true" loading="lazy"
+                                    decoding="async" class="w-30 mx-auto opacity-92">
+
+                                <blockquote data-gsap="teks" data-gsap-delay="0.08"
+                                    class="vintage-serif italic text-[13.5px] sm:text-[14.5px] leading-[1.92] text-[#4E372A]">
+                                    &ldquo;{{ $isiKutipanAyat }}&rdquo;
+                                </blockquote>
+
+                                {{-- Prangko Sumber Ayat Bergaya Arsip Vintage --}}
+                                <div class="pt-1.5 flex items-center justify-center gap-3">
+                                    <span aria-hidden="true" class="h-px w-8 bg-gradient-to-r from-transparent to-[#C9AE94]"></span>
+                                    <span
+                                        class="inline-flex items-center gap-1.5 rounded-md bg-[#FFFDF9]/90 border border-dashed border-[#C67342]/70 px-3.5 py-1 text-[9.5px] font-bold uppercase tracking-[0.24em] text-[#B45E2D] shadow-2xs">
+                                        <span aria-hidden="true" class="h-1 w-1 rotate-45 bg-[#687857]"></span>
+                                        <span>{{ $sumberKutipanAyat ?: 'Kalam & Doa' }}</span>
+                                        <span aria-hidden="true" class="h-1 w-1 rotate-45 bg-[#687857]"></span>
+                                    </span>
+                                    <span aria-hidden="true" class="h-px w-8 bg-gradient-to-l from-transparent to-[#C9AE94]"></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                @endif
             </div>
         </div>
 

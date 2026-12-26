@@ -1,17 +1,23 @@
-{{-- Mempelai: Conservatory Eucalyptus-Sage Chapter dengan Wisteria Mengikuti Lengkung Kubah & Kartu Lengkung Botani --}}
+{{-- Mempelai: Panggung Putih Gading Hangat dengan Kubah Lengkungan dari Kanopi Hijau Pembuka & Wisteria Menggantung --}}
+@php
+    $warnaKubahAtasMempelai = $undangan->fiturAktif('ayat_pembuka') ? '#4A5E2F' : '#FBF9F5';
+@endphp
 <section data-layout-mempelai="klasik"
-    class="relative -mt-px overflow-hidden bg-gradient-to-b from-[#E3ECE2] via-[#EBF1EA] to-[#DFE8DE] text-[#435529]">
-    <div aria-hidden="true" class="pointer-events-none absolute inset-0 opacity-75 classic-kertas-halus"></div>
+    class="relative -mt-px overflow-hidden bg-gradient-to-b from-[#FBF9F5] via-[#F7F3EA] to-[#F3EEE4] text-[#435529]">
+    <div aria-hidden="true" class="pointer-events-none absolute inset-0 opacity-55 classic-kertas-halus"></div>
+    <div aria-hidden="true" class="pointer-events-none absolute inset-0"
+        style="background: radial-gradient(ellipse 80% 42% at 50% 18%, rgba(235,214,225,0.22) 0%, rgba(223,204,164,0.12) 48%, transparent 78%);"></div>
 
     {{-- Kanopi Wisteria Menggantung Tepat di Balik Masker Kubah Sehingga Menjuntai Mengikuti Lengkung --}}
     <img src="{{ $asetClassic['wisteria'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
-        class="pointer-events-none absolute top-1 inset-x-0 w-full opacity-72 z-10">
+        class="pointer-events-none absolute top-1 inset-x-0 w-full opacity-82 z-10">
 
-    {{-- Masker Kubah Terbalik (#FBF9F5) yang Memotong Rapi Tepi Atas Wisteria Mengikuti Garis Lengkungan --}}
-    <div aria-hidden="true" class="pointer-events-none relative z-20 w-full leading-none">
-        <svg viewBox="0 0 460 60" preserveAspectRatio="none" class="block w-full h-12 sm:h-14">
-            <path d="M 0,0 L 460,0 L 460,54 Q 230,-6 0,54 Z" fill="#FBF9F5" />
-            <path d="M 0,54 Q 230,-6 460,54" fill="none" stroke="#C8B07E" stroke-width="1.4" opacity="0.72" />
+    {{-- Masker Kubah Terbalik Menyambung Mulus dari Bagian Pembuka Hijau Tanpa Garis Subpixel --}}
+    <div aria-hidden="true" class="pointer-events-none relative z-20 -mt-[2px] w-full leading-none bg-transparent">
+        <div class="h-[3px] w-full" style="background-color: {{ $warnaKubahAtasMempelai }};"></div>
+        <svg viewBox="0 0 460 60" preserveAspectRatio="none" class="block -mt-px w-full h-12 sm:h-14">
+            <path d="M -2,-2 L 462,-2 L 462,54 Q 230,-6 -2,54 Z" fill="{{ $warnaKubahAtasMempelai }}" />
+            <path d="M 0,54 Q 230,-6 460,54" fill="none" stroke="#C8B07E" stroke-width="1.5" opacity="0.82" />
             <path d="M 26,56 Q 230,6 434,56" fill="none" stroke="#B36D82" stroke-width="0.7" stroke-dasharray="3 4" opacity="0.48" />
         </svg>
     </div>
@@ -193,7 +199,7 @@
                                         <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
                                         <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
                                     </svg>
-                                    <span>{{ '@' . ltrim($m['instagram'], '@') }}</span>
+                                    <span>{{ ltrim($m['instagram'], '@') }}</span>
                                 </a>
                             </div>
                         @endif
@@ -203,7 +209,7 @@
                 @if ($loop->first)
                     <div class="flex items-center justify-center gap-4 py-1" aria-hidden="true">
                         <span data-gsap="garis" class="h-px w-16 bg-gradient-to-r from-transparent to-[#C8B07E]/80"></span>
-                        <div data-gsap="mekar" class="relative flex h-12 w-12 items-center justify-center rounded-full bg-white border border-[#C8B07E]/65 shadow-sm ring-4 ring-[#E3ECE2]">
+                        <div data-gsap="mekar" class="relative flex h-12 w-12 items-center justify-center rounded-full bg-white border border-[#C8B07E]/65 shadow-sm ring-4 ring-[#F3EEE4]">
                             <span class="absolute inset-1 rounded-full border border-dashed border-[#C8B07E]/55"></span>
                             <span class="font-kaligrafi text-3xl text-[#B36D82] leading-none pt-0.5">&amp;</span>
                         </div>
@@ -217,7 +223,7 @@
 
 @if ($fotoGaleriSlideshow->isNotEmpty())
     <div data-slideshow-classic data-gsap="potret" x-data="slideshowGaleri({ jumlah: {{ $fotoGaleriSlideshow->count() }} })"
-        class="relative h-76 sm:h-84 w-full overflow-hidden bg-[#596E3B]">
+        class="relative h-76 sm:h-84 w-full overflow-hidden bg-[#5C713D]">
         @foreach ($fotoGaleriSlideshow as $idxSlide => $urlSlide)
             <img src="{{ $urlSlide }}"
                 alt="Potret Taman {{ $undangan->nama_panggilan_pria }} &amp; {{ $undangan->nama_panggilan_wanita }}"
@@ -226,7 +232,7 @@
         @endforeach
 
         <div aria-hidden="true" class="pointer-events-none absolute inset-0 z-[3]"
-            style="background: linear-gradient(180deg, rgba(223,232,222,0.52) 0%, rgba(98,119,67,0) 24%, rgba(98,119,67,0.44) 62%, #5C713D 100%);">
+            style="background: linear-gradient(180deg, rgba(243,238,228,0.72) 0%, rgba(243,238,228,0) 24%, rgba(92,113,61,0.44) 62%, #5C713D 100%);">
         </div>
     </div>
 @endif

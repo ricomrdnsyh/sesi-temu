@@ -116,11 +116,11 @@
                         </div>
                     </div>
 
-                    {{-- Rangkaian Garland Mawar Biru & Gading Watercolor Memeluk Lengkung Potret --}}
-                    <div class="relative z-30 -mt-[4.35rem] sm:-mt-[4.7rem] px-3 pointer-events-none">
+                    {{-- Rangkaian Garland Mawar Biru & Gading Watercolor Memeluk Penuh Lengkung Potret --}}
+                    <div class="relative z-30 -mt-[5.65rem] sm:-mt-[6.15rem] px-0 pointer-events-none">
                         <img src="{{ $asetSapphire['garland'] }}" alt="" aria-hidden="true" loading="lazy"
                             decoding="async"
-                            class="w-[84%] max-w-[306px] mx-auto drop-shadow-[0_10px_18px_rgba(9,18,28,0.52)]">
+                            class="w-[104%] -ml-[2%] max-w-none drop-shadow-[0_12px_20px_rgba(9,18,28,0.52)]">
                     </div>
 
                     {{-- Tubuh Biodata Beludru Royal Sapphire: Puitis, Lega, Bersih Tanpa Kotak Tumpuk --}}
@@ -185,7 +185,7 @@
                                         <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
                                         <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
                                     </svg>
-                                    <span>{{ '@' . ltrim($m['instagram'], '@') }}</span>
+                                    <span>{{ ltrim($m['instagram'], '@') }}</span>
                                 </a>
                             </div>
                         @endif

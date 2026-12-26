@@ -181,12 +181,15 @@
             </button>
         @endif
 
+        @php
+            $adaAyatPembukaClassic = $undangan->fiturAktif('ayat_pembuka');
+        @endphp
         <div aria-hidden="true" class="pointer-events-none absolute inset-x-0 bottom-0 h-28 z-40"
-            style="background: linear-gradient(180deg, transparent 0%, rgba(251,249,245,0.34) 42%, rgba(251,249,245,0.84) 78%, #FBF9F5 100%);"></div>
+            style="background: {{ $adaAyatPembukaClassic ? 'linear-gradient(180deg, transparent 0%, rgba(70,89,44,0.34) 42%, rgba(70,89,44,0.86) 78%, #46592C 100%)' : 'linear-gradient(180deg, transparent 0%, rgba(251,249,245,0.34) 42%, rgba(251,249,245,0.84) 78%, #FBF9F5 100%)' }};"></div>
     </div>
 </section>
 
-@if ($undangan->fiturAktif('ayat_pembuka'))
+@if ($adaAyatPembukaClassic)
     @php
         $teksKutipanMentah = trim((string) ($undangan->kutipan_ayat ?? ''));
         $isiKutipanAyat = $teksKutipanMentah;
@@ -201,42 +204,40 @@
         $adaFotoPembuka = !$tanpaFoto && !empty($urlFotoPembuka);
     @endphp
 
-    {{-- Ayat Pembuka: Kelanjutan Taman Marmer & Bunga Hydrangea-Mawar dari Hero --}}
+    {{-- Ayat Pembuka: Kanopi Hijau Zaitun Botani dengan Cameo Oval & Lembar Kutipan Gading --}}
     <section data-section-pembuka="klasik"
-        class="relative -mt-px bg-[#FBF9F5] text-[#435529] px-5 pt-7 pb-14 overflow-hidden">
-        {{-- Latar Arsitektur Taman Marmer yang Melanjutkan Tangga & Kolonade Hero --}}
-        <div aria-hidden="true" class="pointer-events-none absolute inset-0 z-0 overflow-hidden"
-            style="-webkit-mask-image: linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.88) 18%, rgba(0,0,0,0.85) 82%, transparent 100%); mask-image: linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.88) 18%, rgba(0,0,0,0.85) 82%, transparent 100%);">
-            <img src="{{ $asetClassic['latar'] }}" alt="" loading="lazy" decoding="async"
-                class="w-full h-full object-cover object-top opacity-62">
+        class="relative -mt-px bg-gradient-to-b from-[#46592C] via-[#3D4E25] to-[#4A5E2F] text-[#FBF9F5] px-5 pt-7 pb-14 overflow-hidden">
+        {{-- Latar Arsitektur Taman & Pola Damask Sampanye Halus --}}
+        <div aria-hidden="true" class="pointer-events-none absolute inset-0 z-0 overflow-hidden">
+            <img src="{{ $asetClassic['latarHeroPolos'] }}" alt="" loading="lazy" decoding="async"
+                class="w-full h-full object-cover object-center opacity-[0.14] mix-blend-luminosity">
+            <div class="absolute inset-0 opacity-65 classic-pola-gelap"></div>
             <div class="absolute inset-0"
-                style="background: radial-gradient(ellipse 74% 68% at 50% 48%, rgba(251,249,245,0.90) 0%, rgba(251,249,245,0.62) 56%, rgba(251,249,245,0.16) 100%);">
+                style="background: radial-gradient(ellipse 78% 52% at 50% 34%, rgba(235,214,225,0.16) 0%, rgba(223,204,164,0.10) 44%, transparent 76%);">
             </div>
         </div>
 
-        {{-- Kabut Gading Penyambung Atas & Bawah --}}
-        <div aria-hidden="true" class="pointer-events-none absolute inset-x-0 top-0 h-16 z-0"
-            style="background: linear-gradient(180deg, #FBF9F5 0%, rgba(251,249,245,0.65) 48%, transparent 100%);"></div>
-        <div aria-hidden="true" class="pointer-events-none absolute inset-x-0 bottom-0 h-16 z-0"
-            style="background: linear-gradient(0deg, #FBF9F5 0%, rgba(251,249,245,0.68) 50%, transparent 100%);"></div>
+        {{-- Kabut Hijau Penyambung Atas & Bawah --}}
+        <div aria-hidden="true" class="pointer-events-none absolute inset-x-0 top-0 h-14 z-0"
+            style="background: linear-gradient(180deg, #46592C 0%, rgba(70,89,44,0.55) 52%, transparent 100%);"></div>
+        <div aria-hidden="true" class="pointer-events-none absolute inset-x-0 bottom-0 h-14 z-0"
+            style="background: linear-gradient(0deg, #4A5E2F 0%, rgba(74,94,47,0.55) 52%, transparent 100%);"></div>
 
-        {{-- Rangkaian Mawar, Lily, Hydrangea & Wisteria Sudut Atas yang Menjalar Halus dari Dasar Hero --}}
+        {{-- Rangkaian Mawar, Lily, Hydrangea & Wisteria Sudut Atas --}}
         <img src="{{ $asetClassic['sudut'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
-            class="pointer-events-none absolute -top-3 -left-3 w-32 sm:w-36 opacity-80 z-10"
-            style="-webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,0.22) 0%, rgba(0,0,0,0.95) 28%, #000 100%); mask-image: linear-gradient(180deg, rgba(0,0,0,0.22) 0%, rgba(0,0,0,0.95) 28%, #000 100%);">
+            class="pointer-events-none absolute -top-2 -left-2 w-32 sm:w-36 opacity-85 z-10 drop-shadow-[0_6px_14px_rgba(24,34,14,0.35)]">
         <img src="{{ $asetClassic['sudut'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
-            class="pointer-events-none absolute -top-3 -right-3 w-32 sm:w-36 -scale-x-100 opacity-80 z-10"
-            style="-webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,0.22) 0%, rgba(0,0,0,0.95) 28%, #000 100%); mask-image: linear-gradient(180deg, rgba(0,0,0,0.22) 0%, rgba(0,0,0,0.95) 28%, #000 100%);">
+            class="pointer-events-none absolute -top-2 -right-2 w-32 sm:w-36 -scale-x-100 opacity-85 z-10 drop-shadow-[0_6px_14px_rgba(24,34,14,0.35)]">
 
         <div class="relative z-20 max-w-[380px] mx-auto text-center space-y-6">
             {{-- Cameo Oval Potret Pembuka / Monogram Medali --}}
             @if ($adaFotoPembuka)
                 <div data-gsap="potret" class="relative mx-auto w-[224px] sm:w-[240px] pt-2">
                     <img src="{{ $asetClassic['kupu'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
-                        class="pointer-events-none absolute top-4 -right-4 w-9 z-20 opacity-90 animasi-melayang">
+                        class="pointer-events-none absolute top-4 -right-4 w-9 z-20 opacity-95 animasi-melayang">
 
-                    <div class="relative rounded-[999px] bg-white/95 p-2 shadow-[0_22px_44px_-18px_rgba(79,99,50,0.24)] ring-1 ring-[#C8B07E]/55">
-                        <div class="overflow-hidden rounded-[999px] aspect-[4/5] bg-[#EAE6DC] ring-1 ring-[#C8B07E]/25">
+                    <div class="relative rounded-[999px] bg-[#FFFDF9]/96 p-2 shadow-[0_24px_48px_-16px_rgba(24,34,14,0.55)] ring-2 ring-[#DFCCA4]/75">
+                        <div class="overflow-hidden rounded-[999px] aspect-[4/5] bg-[#EAE6DC] ring-1 ring-[#C8B07E]/35">
                             <img src="{{ $urlFotoPembuka }}"
                                 alt="Foto Pembuka {{ $undangan->nama_panggilan_pria }} &amp; {{ $undangan->nama_panggilan_wanita }}"
                                 data-gsap-scrub="foto" loading="lazy" decoding="async"
@@ -244,7 +245,7 @@
                         </div>
                     </div>
 
-                    <div class="relative z-30 -mt-4 inline-flex items-center gap-2 rounded-full bg-white/96 border border-[#C8B07E]/55 px-4 py-1 shadow-sm">
+                    <div class="relative z-30 -mt-4 inline-flex items-center gap-2 rounded-full bg-[#FFFDF9] border border-[#C8B07E]/75 px-4 py-1 shadow-md">
                         <span class="font-serif text-xs font-bold tracking-[0.14em] text-[#435529]">{{ $undangan->inisialPria() }}</span>
                         <span class="font-kaligrafi text-base text-[#B36D82] leading-none">&amp;</span>
                         <span class="font-serif text-xs font-bold tracking-[0.14em] text-[#435529]">{{ $undangan->inisialWanita() }}</span>
@@ -252,8 +253,8 @@
                 </div>
             @else
                 <div data-gsap="mekar" class="pt-3 flex flex-col items-center gap-2">
-                    <div class="relative flex h-24 w-24 items-center justify-center rounded-full bg-white/95 border border-[#C8B07E]/60 shadow-[0_14px_30px_-12px_rgba(79,99,50,0.2)]">
-                        <span aria-hidden="true" class="absolute inset-1.5 rounded-full border border-dashed border-[#C8B07E]/50"></span>
+                    <div class="relative flex h-24 w-24 items-center justify-center rounded-full bg-[#FFFDF9] border border-[#DFCCA4]/80 shadow-[0_16px_32px_-12px_rgba(24,34,14,0.45)]">
+                        <span aria-hidden="true" class="absolute inset-1.5 rounded-full border border-dashed border-[#C8B07E]/55"></span>
                         <div class="inline-flex items-baseline gap-1 font-serif text-2xl font-bold text-[#435529]">
                             <span>{{ $undangan->inisialPria() }}</span>
                             <span class="font-kaligrafi text-2xl font-normal text-[#B36D82]">&amp;</span>
@@ -263,10 +264,10 @@
                 </div>
             @endif
 
-            {{-- Lembar Kutipan Letterpress Berbingkai Halus --}}
+            {{-- Lembar Kutipan Letterpress Gading di Atas Kanopi Hijau --}}
             @if ($isiKutipanAyat !== '')
                 <div data-gsap="naik"
-                    class="relative rounded-[2.2rem] bg-white/90 backdrop-blur-sm border border-[#C8B07E]/45 px-6 sm:px-7 py-7 shadow-[0_20px_44px_-20px_rgba(79,99,50,0.18)] overflow-hidden space-y-3.5">
+                    class="relative rounded-[2.2rem] bg-[#FFFDF9]/96 backdrop-blur-sm border border-[#DFCCA4]/75 px-6 sm:px-7 py-7 shadow-[0_24px_48px_-18px_rgba(24,34,14,0.52)] overflow-hidden space-y-3.5">
                     <span aria-hidden="true"
                         class="pointer-events-none absolute inset-2 rounded-[1.75rem] border border-[#C8B07E]/22"></span>
                     <span aria-hidden="true"

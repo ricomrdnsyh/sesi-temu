@@ -187,22 +187,23 @@
             contain: layout style;
         }
 
-        [data-layout-cerita="keraton"] [data-cerita-indikator] {
-            transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
-        }
-
-        [data-layout-cerita="keraton"] [data-cerita-indikator].is-terlewati {
-            background-color: rgba(71, 42, 28, 0.85);
-            color: #E8CA83;
-            border-color: rgba(215, 187, 131, 0.85);
-        }
-
-        [data-layout-cerita="keraton"] [data-cerita-indikator].is-aktif {
-            background: linear-gradient(135deg, #5A3523 0%, #2B180F 100%);
+        [data-layout-cerita="keraton"] .alur-titik.is-terlewati {
+            background: linear-gradient(180deg, #5A3523 0%, #2B180F 100%);
             color: #FFF4D2;
             border-color: #E8CA83;
             transform: scale(1.12);
-            box-shadow: 0 0 0 4px rgba(215, 187, 131, 0.35), 0 8px 18px -6px rgba(43, 24, 15, 0.5);
+            box-shadow: 0 0 0 6px rgba(215, 187, 131, 0.28), 0 10px 22px -6px rgba(43, 24, 15, 0.48);
+        }
+
+        [data-layout-cerita="keraton"] .alur-kartu.is-aktif-alur {
+            border-color: rgba(183, 141, 61, 0.92);
+            box-shadow: 0 24px 48px -16px rgba(43, 24, 15, 0.28), 0 0 0 1px rgba(232, 202, 131, 0.72);
+            transform: translate3d(0, -3px, 0);
+        }
+
+        [data-layout-cerita="keraton"] .alur-akhir.is-terlewati {
+            transform: scale(1.1);
+            box-shadow: 0 0 0 8px rgba(215, 187, 131, 0.28), 0 12px 24px -6px rgba(43, 24, 15, 0.45);
         }
 
         @media (prefers-reduced-motion: reduce) {

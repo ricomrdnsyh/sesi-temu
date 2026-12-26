@@ -207,6 +207,25 @@
             contain: layout style;
         }
 
+        [data-layout-cerita="bali-dewata"] .alur-titik.is-terlewati {
+            background: linear-gradient(180deg, #5C3252 0%, #291224 100%);
+            color: #F3DE9D;
+            border-color: #E8CE82;
+            transform: scale(1.12);
+            box-shadow: 0 0 0 6px rgba(232, 206, 130, 0.28), 0 10px 22px -6px rgba(34, 14, 30, 0.46);
+        }
+
+        [data-layout-cerita="bali-dewata"] .alur-kartu.is-aktif-alur {
+            border-color: rgba(201, 160, 67, 0.92);
+            box-shadow: 0 24px 48px -16px rgba(34, 14, 30, 0.28), 0 0 0 1px rgba(232, 206, 130, 0.65);
+            transform: translate3d(0, -3px, 0);
+        }
+
+        [data-layout-cerita="bali-dewata"] .alur-akhir.is-terlewati {
+            transform: scale(1.1);
+            box-shadow: 0 0 0 8px rgba(232, 206, 130, 0.28), 0 12px 24px -6px rgba(34, 14, 30, 0.46);
+        }
+
         @media (prefers-reduced-motion: reduce) {
             .tirai-fade-halus.tirai-gulir-atas,
             .tirai-fade-halus.tirai-gulir-atas.tirai-terbuka {

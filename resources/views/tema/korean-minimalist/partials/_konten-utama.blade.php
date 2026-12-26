@@ -58,7 +58,7 @@
                     <div class="pt-0.5">
                         <a href="https://instagram.com/{{ $instagramPria }}" target="_blank" rel="noopener"
                             class="inline-flex items-center gap-1 border-b border-[#C9BEB3] pb-0.5 text-[10px] font-medium text-[#72655F] hover:text-[#262220] hover:border-[#262220] transition">
-                            <span>{{ '@' . ltrim($instagramPria, '@') }}</span>
+                            <span>{{ ltrim($instagramPria, '@') }}</span>
                             <span aria-hidden="true">&nearr;</span>
                         </a>
                     </div>
@@ -101,7 +101,7 @@
                     <div class="pt-0.5">
                         <a href="https://instagram.com/{{ $instagramWanita }}" target="_blank" rel="noopener"
                             class="inline-flex items-center gap-1 border-b border-[#C9BEB3] pb-0.5 text-[10px] font-medium text-[#72655F] hover:text-[#262220] hover:border-[#262220] transition">
-                            <span>{{ '@' . ltrim($instagramWanita, '@') }}</span>
+                            <span>{{ ltrim($instagramWanita, '@') }}</span>
                             <span aria-hidden="true">&nearr;</span>
                         </a>
                     </div>

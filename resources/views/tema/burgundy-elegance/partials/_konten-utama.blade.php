@@ -110,7 +110,7 @@
                                 <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
                                 <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
                             </svg>
-                            <span>{{ '@' . ltrim($instagramPria, '@') }}</span>
+                            <span>{{ ltrim($instagramPria, '@') }}</span>
                         </a>
                     </div>
                 @endif
@@ -218,7 +218,7 @@
                                 <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
                                 <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
                             </svg>
-                            <span>{{ '@' . ltrim($instagramWanita, '@') }}</span>
+                            <span>{{ ltrim($instagramWanita, '@') }}</span>
                         </a>
                     </div>
                 @endif

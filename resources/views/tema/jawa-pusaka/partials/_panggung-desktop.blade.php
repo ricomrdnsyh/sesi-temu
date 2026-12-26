@@ -8,7 +8,7 @@
             alt="Ilustrasi Jawa Pusaka"
             loading="lazy"
             decoding="async"
-            class="w-full h-full object-cover object-center scale-105 opacity-38 grayscale animasi-nafas"
+            class="w-full h-full object-cover object-center scale-105 opacity-38 animasi-nafas"
         >
     </div>
     <div aria-hidden="true" class="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#111113]/82 via-[#1A1A1E]/64 to-[#0D0D0F]/88"></div>

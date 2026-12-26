@@ -423,7 +423,7 @@
             setInterval(() => this.perbarui(), 1000);
         }
     }"
-        class="relative -mt-px bg-[#18181B] shadow-[0_0_0_2px_#18181B] text-[#F5F3EC] px-6 py-12 text-center overflow-hidden">
+        class="relative -mt-px bg-[#18181B] shadow-[0_0_0_2px_#18181B] text-[#F5F3EC] px-6 pt-12 pb-16 text-center overflow-hidden">
         <div aria-hidden="true"
             class="pointer-events-none absolute inset-0 opacity-[0.12] pusaka-kawung-pola"
             style="-webkit-mask-image: linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.9) 22%, rgba(0,0,0,0.9) 78%, transparent 100%); mask-image: linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.9) 22%, rgba(0,0,0,0.9) 78%, transparent 100%);">
@@ -502,31 +502,64 @@
                 </div>
             @endif
         </div>
+
+        @if ($undangan->fiturAktif('acara') && $undangan->daftarAcara->isNotEmpty())
+            {{-- Transisi Gapura Beveled Oktagonal Pusaka Emas ke Panggung Alabaster --}}
+            <div aria-hidden="true" class="pointer-events-none absolute inset-x-0 bottom-0 z-20 leading-none">
+                <svg viewBox="0 0 480 40" preserveAspectRatio="none" class="block w-full h-9 sm:h-10">
+                    <path d="M0 40 L0 30 L124 30 L164 10 L316 10 L356 30 L480 30 L480 40 Z" fill="#F5F4EF" />
+                    <path d="M0 30 L124 30 L164 10 L316 10 L356 30 L480 30" fill="none" stroke="#D4AF37"
+                        stroke-width="1.8" />
+                    <path d="M0 25 L122 25 L162 5 L318 5 L358 25 L480 25" fill="none" stroke="#F6E9BC"
+                        stroke-width="0.8" opacity="0.55" />
+                    <polygon points="240,4 246,10 240,16 234,10" fill="#18181B" stroke="#E8D08B" stroke-width="1.3" />
+                </svg>
+            </div>
+        @endif
     </section>
 @endif
 
 @if ($undangan->fiturAktif('acara') && $undangan->daftarAcara->isNotEmpty())
-    {{-- Rangkaian Acara: Serat Ulem Keraton (Kartu Beveled Dual-Kolom dengan Pilar Tanggal Obsidian-Emas) --}}
+    {{-- Rangkaian Acara: Serat Ulem Keraton di Atas Panggung Alabaster Pusaka --}}
     <section data-layout-acara="pusaka"
-        class="relative bg-[#18181B] shadow-[0_0_0_2px_#18181B] px-5 pt-4 pb-16 overflow-hidden">
-        <div aria-hidden="true"
-            class="pointer-events-none absolute inset-0 opacity-[0.10] pusaka-kawung-pola"
-            style="-webkit-mask-image: linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.9) 14%, rgba(0,0,0,0.9) 86%, transparent 100%); mask-image: linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.9) 14%, rgba(0,0,0,0.9) 86%, transparent 100%);">
-        </div>
+        class="relative -mt-px bg-gradient-to-b from-[#F5F4EF] via-[#EFECE3] to-[#E8E4D8] border-b border-[#C9A23F]/50 px-5 pt-9 pb-16 overflow-hidden text-[#1A1A1E]">
+        <svg aria-hidden="true" class="pointer-events-none absolute inset-0 w-full h-full opacity-[0.08]"
+            style="-webkit-mask-image: linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.92) 10%, rgba(0,0,0,0.92) 90%, transparent 100%); mask-image: linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.92) 10%, rgba(0,0,0,0.92) 90%, transparent 100%);">
+            <defs>
+                <pattern id="pusaka-acara-kawung" width="52" height="52" patternUnits="userSpaceOnUse">
+                    <path d="M26 0 L52 26 L26 52 L0 26 Z" fill="none" stroke="#8E6F24" stroke-width="0.65" opacity="0.6" />
+                    <rect x="16" y="16" width="20" height="20" transform="rotate(45 26 26)" fill="none" stroke="#3F3F46" stroke-width="0.9" />
+                    <circle cx="26" cy="26" r="3" fill="none" stroke="#8E6F24" stroke-width="0.9" />
+                    <circle cx="26" cy="11" r="1.6" fill="#8E6F24" opacity="0.65" />
+                    <circle cx="26" cy="41" r="1.6" fill="#8E6F24" opacity="0.65" />
+                    <circle cx="11" cy="26" r="1.6" fill="#8E6F24" opacity="0.65" />
+                    <circle cx="41" cy="26" r="1.6" fill="#8E6F24" opacity="0.65" />
+                </pattern>
+            </defs>
+            <rect width="100%" height="100%" fill="url(#pusaka-acara-kawung)" />
+        </svg>
+        <img src="{{ $asetPusaka['mawarSudut'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
+            class="pointer-events-none absolute top-0 left-0 w-24 opacity-40">
+        <img src="{{ $asetPusaka['mawarSudut'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
+            class="pointer-events-none absolute top-0 right-0 w-24 -scale-x-100 opacity-40">
 
         <div class="relative z-10 mx-auto max-w-[408px] space-y-7">
             <div class="text-center space-y-2">
                 <div data-gsap="turun" class="flex items-center justify-center gap-2.5">
-                    <span aria-hidden="true" class="h-px w-8 bg-gradient-to-r from-transparent to-[#D4AF37]/80"></span>
-                    <p class="text-[10px] font-semibold uppercase tracking-[0.34em] text-[#E8D08B]">
+                    <span aria-hidden="true" class="h-px w-8 bg-gradient-to-r from-transparent to-[#C9A23F]"></span>
+                    <p class="text-[10px] font-bold uppercase tracking-[0.34em] text-[#8E6F24]">
                         Waktu &amp; Tempat
                     </p>
-                    <span aria-hidden="true" class="h-px w-8 bg-gradient-to-l from-transparent to-[#D4AF37]/80"></span>
+                    <span aria-hidden="true" class="h-px w-8 bg-gradient-to-l from-transparent to-[#C9A23F]"></span>
                 </div>
                 <h2 data-gsap="naik"
-                    class="font-kaligrafi text-[2.2rem] sm:text-[2.45rem] tracking-[0.02em] text-[#FAF8F2] leading-tight">
+                    class="font-kaligrafi text-[2.25rem] sm:text-[2.5rem] tracking-[0.02em] text-[#18181B] leading-tight">
                     {{ $undangan->teksKustom('judul_acara', 'Rangkaian Acara') }}
                 </h2>
+                <div data-gsap="garis" aria-hidden="true" class="flex justify-center">
+                    <img src="{{ $asetPusaka['ukiranPembatas'] }}" alt="" loading="lazy" decoding="async"
+                        class="w-36 sm:w-40 opacity-85">
+                </div>
             </div>
 
             <div>
@@ -535,7 +568,7 @@
                         $nomorAcara = str_pad((string) $loop->iteration, 2, '0', STR_PAD_LEFT);
                     @endphp
 
-                    <article data-gsap="kartu" class="relative drop-shadow-[0_22px_36px_rgba(0,0,0,0.62)]">
+                    <article data-gsap="kartu" class="relative drop-shadow-[0_18px_30px_rgba(20,20,24,0.20)]">
                         <div
                             class="pusaka-kartu-bevel bg-gradient-to-br from-[#F3DF9E] via-[#C9A23F] to-[#8E6F24] p-[1.5px]">
                             <div class="pusaka-kartu-bevel-isi flex items-stretch bg-[#FAF9F5] overflow-hidden">
@@ -764,53 +797,14 @@
     </section>
 @endif
 
-{{-- Our Love Story: Gulungan Kitab Pusaka (Horizontal Touch-Snap Folio Carousel) --}}
+{{-- Our Love Story: Alur Kitab Pusaka (Scroll-Driven Path + Plakat Beveled Prada Emas) --}}
 @if ($undangan->fiturAktif('cerita_cinta') && !empty($ceritaList))
     @php
         $romawiBab = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII'];
-        $totalBabCerita = count($ceritaList);
     @endphp
     <section
         data-layout-cerita="pusaka"
-        x-data="{
-            babAktif: 0,
-            totalBab: {{ $totalBabCerita }},
-            pusatkanTab(idx) {
-                const tab = this.$refs.daftarTabBab?.children?.[idx];
-                tab?.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' });
-            },
-            keBab(idx) {
-                const target = Math.max(0, Math.min(this.totalBab - 1, idx));
-                this.babAktif = target;
-                this.pusatkanTab(target);
-                const rel = this.$refs.relCerita;
-                const kartu = rel?.children?.[target];
-                if (rel && kartu) {
-                    const offset = kartu.offsetLeft - (rel.clientWidth - kartu.clientWidth) / 2;
-                    rel.scrollTo({ left: Math.max(0, offset), behavior: 'smooth' });
-                }
-            },
-            pantauGulir() {
-                const rel = this.$refs.relCerita;
-                if (!rel || !rel.children.length) return;
-                const tengah = rel.scrollLeft + rel.clientWidth / 2;
-                let terdekat = 0;
-                let jarakMin = Infinity;
-                Array.from(rel.children).forEach((el, i) => {
-                    const pusatEl = el.offsetLeft + el.clientWidth / 2;
-                    const jarak = Math.abs(tengah - pusatEl);
-                    if (jarak < jarakMin) {
-                        jarakMin = jarak;
-                        terdekat = i;
-                    }
-                });
-                if (this.babAktif !== terdekat) {
-                    this.babAktif = terdekat;
-                    this.pusatkanTab(terdekat);
-                }
-            },
-        }"
-        class="relative bg-gradient-to-b from-[#141416] via-[#1B1B20] to-[#121215] py-14 text-[#F5F3EC] overflow-hidden"
+        class="relative bg-gradient-to-b from-[#141416] via-[#1B1B20] to-[#121215] py-14 px-4 sm:px-5 text-[#F5F3EC] overflow-hidden"
     >
         <div aria-hidden="true"
             class="pointer-events-none absolute inset-0 opacity-[0.12] pusaka-kawung-pola"
@@ -825,9 +819,9 @@
             style="background-image: url('{{ $asetPusaka['lisPusaka'] }}'); background-repeat: repeat-x; background-position: center; background-size: auto 100%;">
         </div>
 
-        <div class="relative z-10">
+        <div class="relative z-10 max-w-[404px] mx-auto">
             {{-- Tajuk Kitab Pusaka --}}
-            <div data-scroll-scrub class="text-center mb-6 px-5 overflow-hidden space-y-2 py-1">
+            <div data-scroll-scrub class="text-center mb-6 overflow-hidden space-y-2 py-1">
                 <div data-gsap="turun">
                     <img src="{{ $asetPusaka['gunungan'] }}" alt="" aria-hidden="true" loading="lazy"
                         decoding="async" class="w-11 mx-auto drop-shadow-[0_6px_14px_rgba(0,0,0,0.65)] animasi-ayun-3d">
@@ -848,161 +842,138 @@
                 </div>
             </div>
 
-            {{-- Pilihan Lompat Cepat Bab (1 baris gulir horizontal, aman hingga 12 bab) --}}
-            @if ($totalBabCerita > 1)
-                <div data-gsap="turun" class="mb-5 px-4">
-                    <div
-                        x-ref="daftarTabBab"
-                        class="no-scrollbar mx-auto w-max max-w-full flex items-center flex-nowrap gap-2 overflow-x-auto scroll-smooth px-1 py-0.5"
-                    >
-                        @foreach ($ceritaList as $idxPil => $ceritaPil)
-                            <button
-                                type="button"
-                                @click="keBab({{ $idxPil }})"
-                                :class="babAktif === {{ $idxPil }}
-                                    ? 'bg-gradient-to-r from-[#F5E3A8] to-[#D4AF37] text-[#141416] border-[#FFF6D8] shadow-[0_6px_16px_-4px_rgba(212,175,55,0.55)]'
-                                    : 'bg-[#111113]/75 text-[#E8D08B]/85 border-[#D4AF37]/40 hover:border-[#D4AF37]'"
-                                class="shrink-0 inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-[10px] font-bold uppercase tracking-[0.2em] whitespace-nowrap transition cursor-pointer"
-                            >
-                                <span aria-hidden="true" class="h-1 w-1 rotate-45 bg-current"></span>
-                                <span>Bab {{ $romawiBab[$idxPil] ?? ($idxPil + 1) }}</span>
-                            </button>
-                        @endforeach
-                    </div>
+            {{-- Alur Garis Prada Emas Mengular di Atas Kanvas Obsidian --}}
+            <div data-alur-cerita class="relative pt-2 pb-4">
+                <svg data-alur-svg aria-hidden="true" preserveAspectRatio="none"
+                    class="pointer-events-none absolute inset-0 w-full h-full z-0 overflow-visible">
+                    <defs>
+                        <linearGradient id="pusakaAlurGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                            <stop offset="0%" stop-color="#FFF2BE" />
+                            <stop offset="38%" stop-color="#D4AF37" />
+                            <stop offset="72%" stop-color="#9A7828" />
+                            <stop offset="100%" stop-color="#F6E9BC" />
+                        </linearGradient>
+                    </defs>
+                    <path data-alur-jejak fill="none" stroke="#D4AF37" stroke-opacity="0.34" stroke-width="2"
+                        stroke-dasharray="4 6" stroke-linecap="round" />
+                    <path data-alur-pendar fill="none" stroke="#D4AF37" stroke-opacity="0.38" stroke-width="7"
+                        stroke-linecap="round" />
+                    <path data-alur-garis fill="none" stroke="url(#pusakaAlurGrad)" stroke-width="2.75"
+                        stroke-linecap="round" />
+                </svg>
+
+                <div data-alur-penanda aria-hidden="true"
+                    class="pointer-events-none absolute top-0 left-0 z-30 -translate-x-1/2 -translate-y-1/2 flex h-5 w-5 items-center justify-center opacity-0 transition-opacity duration-300">
+                    <span class="alur-penanda-cincin absolute inset-0 rounded-full bg-[#D4AF37]/75"></span>
+                    <span
+                        class="relative h-3 w-3 rotate-45 rounded-[2px] bg-[#141416] border-2 border-[#F6E9BC] shadow-[0_0_16px_rgba(212,175,55,0.95)]"></span>
                 </div>
-            @endif
 
-            {{-- Rel Horizontal Snap Carousel Lembar Folio Pusaka --}}
-            <div
-                x-ref="relCerita"
-                data-gsap="kartu"
-                @scroll.debounce.40ms="pantauGulir()"
-                class="no-scrollbar flex items-start gap-3.5 overflow-x-auto snap-x snap-mandatory scroll-smooth px-[7%] pb-3 pt-1"
-            >
-                @foreach ($ceritaList as $idx => $cerita)
-                    @php
-                        $urlFotoBab =
-                            !$tanpaFoto && !empty($cerita['foto'])
-                                ? \App\Support\MediaPublik::url((string) $cerita['foto'])
-                                : null;
-                        $angkaRomawi = $romawiBab[$idx] ?? (string) ($idx + 1);
-                        $nomorUrut = str_pad((string) ($idx + 1), 2, '0', STR_PAD_LEFT);
-                    @endphp
+                <div class="relative z-10 flex justify-center mb-10">
+                    <span data-alur-mulai aria-hidden="true"
+                        class="inline-flex h-4 w-4 items-center justify-center rounded-full bg-[#141416] border-2 border-[#D4AF37] shadow-[0_0_0_5px_rgba(212,175,55,0.24)]">
+                        <span class="h-1.5 w-1.5 rotate-45 bg-[#F6E9BC]"></span>
+                    </span>
+                </div>
 
-                    <article
-                        @click="if (babAktif !== {{ $idx }}) keBab({{ $idx }})"
-                        :class="babAktif === {{ $idx }}
-                            ? 'opacity-100 scale-100 border-[#D4AF37] shadow-[0_24px_48px_-14px_rgba(0,0,0,0.85),0_0_0_1px_rgba(246,233,188,0.28)]'
-                            : 'opacity-72 scale-[0.96] border-[#D4AF37]/40 cursor-pointer'"
-                        class="w-[86%] shrink-0 snap-center flex flex-col rounded-[24px] border-[1.5px] bg-[#F8F7F4] text-[#1A1A1E] overflow-hidden transition-all duration-300"
-                    >
-                        @if ($urlFotoBab)
-                            <div class="relative overflow-hidden bg-[#111113] border-b-2 border-[#D4AF37]/80">
-                                <img src="{{ $urlFotoBab }}" alt="{{ $cerita['judul'] ?? 'Cerita Cinta' }}"
-                                    loading="lazy" decoding="async"
-                                    class="w-full aspect-[16/10] object-cover object-[50%_22%]">
-                                <div aria-hidden="true" class="pointer-events-none absolute inset-0"
-                                    style="background: linear-gradient(180deg, rgba(17,17,19,0.28) 0%, rgba(17,17,19,0) 45%, rgba(17,17,19,0.52) 100%);">
-                                </div>
-                                <span aria-hidden="true"
-                                    class="pointer-events-none absolute inset-2 rounded-[14px] border border-[#F6E9BC]/35"></span>
-                                <span
-                                    class="absolute top-3 left-3 inline-flex items-center gap-1.5 rounded-full bg-[#111113]/85 backdrop-blur-sm border border-[#D4AF37]/75 px-3 py-0.5 text-[9.5px] font-serif font-bold tracking-[0.2em] text-[#F6E9BC]">
-                                    <span class="h-1 w-1 rotate-45 bg-[#D4AF37]"></span>
-                                    <span>BAB {{ $angkaRomawi }}</span>
-                                </span>
-                                @if (!empty($cerita['tanggal']))
-                                    <span
-                                        class="absolute bottom-3 right-3 rounded-full bg-[#F8F7F4]/92 backdrop-blur-sm border border-[#C9A23F]/75 px-2.5 py-0.5 text-[9.5px] font-bold uppercase tracking-[0.14em] text-[#18181B]">
-                                        {{ $cerita['tanggal'] }}
-                                    </span>
-                                @endif
+                <div class="relative z-10 space-y-12">
+                    @foreach ($ceritaList as $idx => $cerita)
+                        @php
+                            $urlFotoBab =
+                                !$tanpaFoto && !empty($cerita['foto'])
+                                    ? \App\Support\MediaPublik::url((string) $cerita['foto'])
+                                    : null;
+                            $angkaRomawi = $romawiBab[$idx] ?? (string) ($idx + 1);
+                            $nomorUrut = str_pad((string) ($idx + 1), 2, '0', STR_PAD_LEFT);
+                            $sisiKiri = $idx % 2 === 0;
+                        @endphp
+
+                        <div data-alur-bab class="relative {{ $sisiKiri ? 'pl-11 sm:pl-12' : 'pr-11 sm:pr-12' }}">
+                            <div data-alur-titik aria-hidden="true"
+                                class="alur-titik absolute top-11 {{ $sisiKiri ? 'left-0' : 'right-0' }} z-20 flex h-8 w-8 items-center justify-center rounded-full bg-[#18181B] border-2 border-[#D4AF37]/80 font-serif text-[10.5px] font-bold text-[#F6E9BC] shadow-md">
+                                {{ $angkaRomawi }}
                             </div>
-                        @else
-                            <div class="relative flex items-center justify-between px-5 py-3 bg-gradient-to-r from-[#232329] via-[#18181B] to-[#111113] border-b-2 border-[#D4AF37]/75">
-                                <span class="inline-flex items-center gap-1.5 text-[10px] font-serif font-bold tracking-[0.22em] text-[#F6E9BC]">
-                                    <span class="h-1.5 w-1.5 rotate-45 bg-[#D4AF37]"></span>
-                                    <span>BAB {{ $angkaRomawi }}</span>
-                                </span>
-                                @if (!empty($cerita['tanggal']))
-                                    <span class="text-[9.5px] font-semibold uppercase tracking-[0.16em] text-[#E8D08B]">
-                                        {{ $cerita['tanggal'] }}
-                                    </span>
-                                @endif
-                            </div>
-                        @endif
-
-                        <div class="relative flex-1 px-5 py-5 text-left overflow-hidden flex flex-col justify-between">
                             <span aria-hidden="true"
-                                class="pointer-events-none absolute -top-2 right-3 font-serif text-6xl font-bold text-[#18181B]/[0.05] leading-none select-none">
-                                {{ $nomorUrut }}
-                            </span>
-                            <img src="{{ $asetPusaka['mawarSudut'] }}" alt="" aria-hidden="true" loading="lazy"
-                                decoding="async"
-                                class="pointer-events-none absolute bottom-0 right-0 w-16 -scale-x-100 -scale-y-100 opacity-30">
+                                class="pointer-events-none absolute top-[59px] {{ $sisiKiri ? 'left-8 bg-gradient-to-r' : 'right-8 bg-gradient-to-l' }} z-10 h-[1.5px] w-3.5 sm:w-4 from-[#D4AF37]/85 to-[#D4AF37]/25"></span>
 
-                            <div class="relative z-10 space-y-2.5">
-                                <h3 class="font-serif text-[1.18rem] sm:text-xl font-bold text-[#18181B] leading-snug pr-8">
-                                    {{ $cerita['judul'] ?? '' }}
-                                </h3>
+                            {{-- Plakat Beveled Kitab Pusaka (Sudut Terpotong Oktagonal Emas) --}}
+                            <article data-alur-kartu
+                                class="alur-kartu group relative drop-shadow-[0_22px_36px_rgba(0,0,0,0.68)] transition-transform duration-300">
+                                <div class="pusaka-kartu-bevel bg-gradient-to-br from-[#F3DF9E] via-[#C9A23F] to-[#8E6F24] p-[1.5px]">
+                                    <div class="pusaka-kartu-bevel-isi bg-[#F8F7F4] text-[#1A1A1E] overflow-hidden">
+                                        @if ($urlFotoBab)
+                                            <div data-gsap="potret" class="relative overflow-hidden bg-[#111113] border-b-2 border-[#D4AF37]/80">
+                                                <div data-gsap-scrub="foto" class="w-full">
+                                                    <img src="{{ $urlFotoBab }}" alt="{{ $cerita['judul'] ?? 'Cerita Cinta' }}"
+                                                        loading="lazy" decoding="async"
+                                                        class="w-full aspect-[16/10] object-cover object-[50%_22%] group-hover:scale-105 transition duration-700">
+                                                </div>
+                                                <div aria-hidden="true" class="pointer-events-none absolute inset-0"
+                                                    style="background: linear-gradient(180deg, rgba(17,17,19,0.22) 0%, rgba(17,17,19,0) 45%, rgba(17,17,19,0.52) 100%);">
+                                                </div>
+                                                <span
+                                                    class="absolute top-2.5 {{ $sisiKiri ? 'left-2.5' : 'right-2.5' }} inline-flex items-center gap-1.5 rounded-full bg-[#111113]/85 backdrop-blur-sm border border-[#D4AF37]/75 px-2.5 py-0.5 text-[9px] font-serif font-bold tracking-[0.2em] text-[#F6E9BC]">
+                                                    <span class="h-1 w-1 rotate-45 bg-[#D4AF37]"></span>
+                                                    <span>BAB {{ $angkaRomawi }}</span>
+                                                </span>
+                                                @if (!empty($cerita['tanggal']))
+                                                    <span
+                                                        class="absolute bottom-2.5 {{ $sisiKiri ? 'right-2.5' : 'left-2.5' }} rounded-full bg-[#F8F7F4]/92 backdrop-blur-sm border border-[#C9A23F]/75 px-2.5 py-0.5 text-[9px] font-bold uppercase tracking-[0.14em] text-[#18181B]">
+                                                        {{ $cerita['tanggal'] }}
+                                                    </span>
+                                                @endif
+                                            </div>
+                                        @else
+                                            <div class="relative flex items-center justify-between px-4 py-2.5 bg-gradient-to-r from-[#232329] via-[#18181B] to-[#111113] border-b-2 border-[#D4AF37]/75">
+                                                <span class="inline-flex items-center gap-1.5 text-[9.5px] font-serif font-bold tracking-[0.22em] text-[#F6E9BC]">
+                                                    <span class="h-1.5 w-1.5 rotate-45 bg-[#D4AF37]"></span>
+                                                    <span>BAB {{ $angkaRomawi }}</span>
+                                                </span>
+                                                @if (!empty($cerita['tanggal']))
+                                                    <span class="text-[9px] font-semibold uppercase tracking-[0.16em] text-[#E8D08B]">
+                                                        {{ $cerita['tanggal'] }}
+                                                    </span>
+                                                @endif
+                                            </div>
+                                        @endif
 
-                                <div aria-hidden="true" class="flex items-center gap-2 max-w-[96px]">
-                                    <span class="h-1.5 w-1.5 rotate-45 bg-[#8E6F24]"></span>
-                                    <span class="h-px flex-1 bg-gradient-to-r from-[#C9A23F] to-transparent"></span>
+                                        <div class="relative px-4 sm:px-5 py-4 {{ $sisiKiri ? 'text-left' : 'text-right' }} overflow-hidden">
+                                            <span aria-hidden="true"
+                                                class="pointer-events-none absolute -top-1 {{ $sisiKiri ? 'right-3' : 'left-3' }} font-serif text-5xl font-bold text-[#18181B]/[0.06] leading-none select-none">
+                                                {{ $nomorUrut }}
+                                            </span>
+                                            <div class="relative z-10 space-y-2">
+                                                <h3 class="font-serif text-[1.12rem] sm:text-lg font-bold text-[#18181B] leading-snug">
+                                                    {{ $cerita['judul'] ?? '' }}
+                                                </h3>
+                                                <div aria-hidden="true" class="flex items-center gap-2 {{ $sisiKiri ? 'justify-start' : 'justify-end' }}">
+                                                    <span class="h-1.5 w-1.5 rotate-45 bg-[#8E6F24]"></span>
+                                                    <span class="h-px w-14 bg-gradient-to-r from-[#C9A23F] to-transparent {{ $sisiKiri ? '' : 'order-first rotate-180' }}"></span>
+                                                </div>
+                                                <p class="text-xs sm:text-[13px] text-[#3A3A42] leading-[1.72]">
+                                                    {{ $cerita['cerita'] ?? '' }}
+                                                </p>
+                                            </div>
+                                        </div>
+                                    </div>
                                 </div>
-
-                                <p class="text-xs sm:text-[13.5px] text-[#3A3A42] leading-[1.72]">
-                                    {{ $cerita['cerita'] ?? '' }}
-                                </p>
-                            </div>
+                            </article>
                         </div>
-                    </article>
-                @endforeach
-            </div>
-
-            {{-- Panel Kontrol Navigasi & Progres Emas --}}
-            @if ($totalBabCerita > 1)
-                <div data-gsap="naik" class="mt-4 px-6 max-w-[404px] mx-auto flex items-center justify-between gap-4">
-                    <div class="flex items-center gap-2.5 flex-1">
-                        <span class="font-serif text-xs font-bold tracking-[0.18em] text-[#F6E9BC] tabular-nums"
-                            x-text="String(babAktif + 1).padStart(2, '0') + ' / ' + String(totalBab).padStart(2, '0')">
-                            01 / {{ str_pad((string) $totalBabCerita, 2, '0', STR_PAD_LEFT) }}
-                        </span>
-                        <div class="h-[2px] flex-1 rounded-full bg-[#D4AF37]/25 overflow-hidden">
-                            <div class="h-full bg-gradient-to-r from-[#C9A23F] to-[#F6E9BC] transition-all duration-300"
-                                :style="'width: ' + (((babAktif + 1) / totalBab) * 100) + '%'"></div>
-                        </div>
-                    </div>
-
-                    <div class="flex items-center gap-2">
-                        <button
-                            type="button"
-                            @click="keBab(babAktif - 1)"
-                            :disabled="babAktif === 0"
-                            aria-label="Bab sebelumnya"
-                            class="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#D4AF37]/65 bg-[#111113]/85 text-[#F6E9BC] hover:bg-[#D4AF37] hover:text-[#141416] disabled:opacity-35 disabled:hover:bg-[#111113]/85 disabled:hover:text-[#F6E9BC] transition cursor-pointer"
-                        >
-                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                <path d="m15 18-6-6 6-6" />
-                            </svg>
-                        </button>
-                        <button
-                            type="button"
-                            @click="keBab(babAktif + 1)"
-                            :disabled="babAktif >= totalBab - 1"
-                            aria-label="Bab berikutnya"
-                            class="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#D4AF37]/65 bg-[#111113]/85 text-[#F6E9BC] hover:bg-[#D4AF37] hover:text-[#141416] disabled:opacity-35 disabled:hover:bg-[#111113]/85 disabled:hover:text-[#F6E9BC] transition cursor-pointer"
-                        >
-                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                <path d="m9 18 6-6-6-6" />
-                            </svg>
-                        </button>
-                    </div>
+                    @endforeach
                 </div>
-                <p class="mt-2.5 text-center text-[9.5px] uppercase tracking-[0.26em] text-[#E8D08B]/65">
-                    Geser kartu untuk membaca bab berikutnya
-                </p>
-            @endif
+
+                <div class="relative z-10 mt-10 flex flex-col items-center gap-2">
+                    <div data-alur-akhir aria-hidden="true"
+                        class="alur-akhir flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-b from-[#2B2B32] to-[#111113] border-2 border-[#D4AF37] text-[#F6E9BC] shadow-md">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+                        </svg>
+                    </div>
+                    <p class="text-[9.5px] font-bold uppercase tracking-[0.28em] text-[#E8D08B]">
+                        Menuju Hari Bahagia
+                    </p>
+                </div>
+            </div>
         </div>
     </section>
 @endif

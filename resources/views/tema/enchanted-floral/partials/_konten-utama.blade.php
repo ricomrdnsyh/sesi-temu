@@ -1,18 +1,17 @@
-{{-- Mempelai: Babak Misty Celadon Conservatory dengan Kanopi Daun Mengikuti Lengkung Kubah & Kartu Lengkung Kaca --}}
+{{-- Mempelai: Babak Mist Putih-Celadon (Senada Rangkaian Acara) dengan Kanopi Daun Mengikuti Lengkung Kubah --}}
 <section data-layout-mempelai="enchanted"
-    class="relative -mt-px overflow-hidden bg-gradient-to-b from-[#DCECE5] via-[#E7F2ED] to-[#D6E7E0] text-[#3F6050]">
-    <div aria-hidden="true" class="pointer-events-none absolute inset-0 opacity-75 enchanted-kertas-embun"></div>
+    class="relative -mt-px overflow-hidden bg-gradient-to-b from-[#F5FAF7] via-[#F0F7F3] to-[#EBF3EE] text-[#3F6050]">
+    <div aria-hidden="true" class="pointer-events-none absolute inset-0 opacity-70 enchanted-kertas-embun"></div>
 
     {{-- Kanopi Daun Celadon Tepat di Balik Masker Kubah Sehingga Menjuntai Mengikuti Lengkung --}}
     <img src="{{ $asetEnchanted['kanopi'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
         class="pointer-events-none absolute top-1 inset-x-0 w-full opacity-72 z-10">
 
-    {{-- Masker Kubah Terbalik (#446555) yang Menyambung Halus dari Ayat Pembuka Peacock-Jade & Memotong Rapi Kanopi --}}
-    <div aria-hidden="true" class="pointer-events-none relative z-20 -mt-px w-full leading-none">
-        <svg viewBox="0 0 460 60" preserveAspectRatio="none" class="block w-full h-12 sm:h-14">
-            <path d="M 0,-2 L 460,-2 L 460,54 Q 230,-6 0,54 Z" fill="#446555" />
-            <path d="M 0,54 Q 230,-6 460,54" fill="none" stroke="#DFCCA4" stroke-width="1.5" opacity="0.78" />
-            <path d="M 26,56 Q 230,6 434,56" fill="none" stroke="#F2A6C0" stroke-width="0.75" stroke-dasharray="3 4" opacity="0.55" />
+    {{-- Masker Kubah Terbalik (#446555) yang Menyambung Halus dari Ayat Pembuka Peacock-Jade Tanpa Garis --}}
+    <div aria-hidden="true" class="pointer-events-none relative z-20 -mt-[2px] w-full leading-none">
+        <div class="h-[3px] w-full bg-[#446555]"></div>
+        <svg viewBox="0 0 460 60" preserveAspectRatio="none" class="block -mt-px w-full h-12 sm:h-14">
+            <path d="M -2,-2 L 462,-2 L 462,54 Q 230,-6 -2,54 Z" fill="#446555" />
         </svg>
     </div>
 
@@ -51,7 +50,7 @@
                 ],
                 [
                     'nomor' => '02',
-                    'gelap' => false,
+                    'sisiKanan' => true,
                     'peran' => 'Mempelai Wanita',
                     'labelInggris' => 'The Bride',
                     'labelOrtu' => $undangan->teksKustom('label_wanita', 'Putri Kedua dari'),
@@ -62,25 +61,23 @@
                     'foto' => $undangan->urlFotoWanita(),
                     'inisial' => $undangan->inisialWanita(),
                     'instagram' => $instagramWanita,
-                    'gradasiInisial' => 'from-[#C95A82] via-[#A94268] to-[#822E4E]',
+                    'gradasiInisial' => 'from-[#6B8D7C] via-[#577968] to-[#3C5C4C]',
                 ],
             ];
         @endphp
 
-        {{-- Kartu Mempelai: Editorial Portrait Folio Full-Bleed Bergantian (Peacock-Jade Gelap & Mutiara Hibiscus) --}}
+        {{-- Kartu Mempelai: Editorial Portrait Folio Full-Bleed Peacock-Jade Seragam dengan Tata Letak Kiri-Kanan --}}
         <div class="space-y-6">
             @foreach ($daftarMempelaiEnchanted as $m)
                 @php
-                    $adalahGelap = $m['gelap'];
+                    $sisiKanan = !empty($m['sisiKanan']);
                     $adaFotoMempelai = !$tanpaFoto && !empty($m['foto']);
                 @endphp
                 <article
-                    class="group relative rounded-[1.85rem] overflow-hidden kartu-3d {{ $adalahGelap
-                        ? 'bg-[#3C5C4C] border border-[#DFCCA4]/60 shadow-[0_28px_56px_-18px_rgba(55,86,71,0.48)]'
-                        : 'bg-white border border-[#C6B389]/65 shadow-[0_26px_52px_-18px_rgba(72,106,89,0.26)]' }}">
+                    class="group relative rounded-[1.85rem] overflow-hidden kartu-3d bg-[#3C5C4C] border border-[#DFCCA4]/60 shadow-[0_28px_56px_-18px_rgba(55,86,71,0.48)]">
                     {{-- Panggung Potret Full-Bleed Editorial --}}
                     <div data-gsap="potret"
-                        class="relative w-full {{ $adaFotoMempelai ? 'aspect-[4/4.35]' : 'aspect-[4/3]' }} overflow-hidden {{ $adalahGelap ? 'bg-[#3C5C4C]' : 'bg-[#F8EBF0]' }}">
+                        class="relative w-full {{ $adaFotoMempelai ? 'aspect-[4/4.35]' : 'aspect-[4/3]' }} overflow-hidden bg-[#3C5C4C]">
                         @if ($adaFotoMempelai)
                             <img src="{{ $m['foto'] }}" alt="{{ $m['lengkap'] }}" loading="lazy" decoding="async"
                                 class="w-full h-full object-cover object-[50%_18%] scale-[1.01] group-hover:scale-[1.05] transition duration-700">
@@ -94,86 +91,74 @@
 
                         {{-- Garis Bingkai Kaca Tipis di Dalam Potret --}}
                         <div aria-hidden="true"
-                            class="pointer-events-none absolute inset-2.5 rounded-[1.35rem] border {{ $adalahGelap ? 'border-white/30' : 'border-white/50' }} z-10">
+                            class="pointer-events-none absolute inset-2.5 rounded-[1.35rem] border border-white/30 z-10">
                         </div>
 
                         {{-- Ornamen Hibiscus Sudut Atas Berseberangan --}}
                         <img src="{{ $asetEnchanted['sudut'] }}" alt="" aria-hidden="true" loading="lazy"
                             decoding="async"
-                            class="pointer-events-none absolute -top-2 {{ $adalahGelap ? '-right-2 -scale-x-100' : '-left-2' }} w-24 opacity-75 z-10 drop-shadow-xs">
+                            class="pointer-events-none absolute -top-2 {{ !$sisiKanan ? '-right-2 -scale-x-100' : '-left-2' }} w-24 opacity-75 z-10 drop-shadow-xs">
 
-                        {{-- Lencana Peran Kaca di Sudut Atas --}}
+                        {{-- Lencana Peran Kaca Hijau di Sudut Atas --}}
                         <div data-gsap="mekar"
-                            class="absolute top-4 {{ $adalahGelap ? 'left-4' : 'right-4' }} z-20">
+                            class="absolute top-4 {{ !$sisiKanan ? 'left-4' : 'right-4' }} z-20">
                             <span
-                                class="inline-flex items-center gap-1.5 rounded-full backdrop-blur-md border px-3.5 py-1 text-[9.5px] font-bold uppercase tracking-[0.22em] shadow-sm {{ $adalahGelap
-                                    ? 'bg-[#3C5C4C]/78 border-[#DFCCA4]/65 text-[#F5FAF7]'
-                                    : 'bg-[#9E3D62]/82 border-[#F8DCE6]/75 text-white' }}">
+                                class="inline-flex items-center gap-1.5 rounded-full backdrop-blur-md border px-3.5 py-1 text-[9.5px] font-bold uppercase tracking-[0.22em] shadow-sm bg-[#3C5C4C]/78 border-[#DFCCA4]/65 text-[#F5FAF7]">
                                 <span aria-hidden="true"
-                                    class="h-1.5 w-1.5 rotate-45 {{ $adalahGelap ? 'bg-[#F2A6C0]' : 'bg-[#F8DCE6]' }}"></span>
+                                    class="h-1.5 w-1.5 rotate-45 bg-[#F2A6C0]"></span>
                                 <span>{{ $m['peran'] }}</span>
                             </span>
                         </div>
 
                         {{-- Label Vertikal Editorial di Tepi Samping --}}
                         <span aria-hidden="true"
-                            class="pointer-events-none absolute top-1/2 -translate-y-1/2 {{ $adalahGelap ? 'right-4 text-[#F5FAF7]/85' : 'left-4 text-[#3F6050]/75 rotate-180' }} z-20 text-[8.5px] font-bold uppercase tracking-[0.34em] select-none drop-shadow-xs"
+                            class="pointer-events-none absolute top-1/2 -translate-y-1/2 {{ !$sisiKanan ? 'right-4' : 'left-4 rotate-180' }} text-[#F5FAF7]/85 z-20 text-[8.5px] font-bold uppercase tracking-[0.34em] select-none drop-shadow-xs"
                             style="writing-mode: vertical-rl;">
                             {{ $m['nomor'] }} &middot; {{ $m['labelInggris'] }}
                         </span>
 
-                        {{-- Gradasi Kabut Bawah Menyatu ke Bagian Biodata --}}
+                        {{-- Gradasi Kabut Hijau Bawah Menyatu ke Bagian Biodata --}}
                         <div aria-hidden="true" class="pointer-events-none absolute inset-x-0 bottom-0 h-36 z-10"
-                            style="background: {{ $adalahGelap
-                                ? 'linear-gradient(180deg, transparent 0%, rgba(65,98,82,0.58) 54%, #3C5C4C 100%)'
-                                : 'linear-gradient(180deg, transparent 0%, rgba(255,250,252,0.68) 54%, #FFFFFF 100%)' }};">
+                            style="background: linear-gradient(180deg, transparent 0%, rgba(65,98,82,0.58) 54%, #3C5C4C 100%);">
                         </div>
 
                         {{-- Nama Panggilan Kaligrafi Mengapung di Tepi Bawah Potret --}}
                         <div
-                            class="absolute inset-x-6 bottom-1.5 z-20 {{ $adalahGelap ? 'text-left' : 'text-right' }}">
-                            <h3 data-gsap="{{ $adalahGelap ? 'kiri' : 'kanan' }}"
-                                class="font-kaligrafi text-[3.25rem] sm:text-[3.55rem] leading-[0.96] {{ $adalahGelap
-                                    ? 'text-white drop-shadow-[0_4px_16px_rgba(48,78,63,0.72)]'
-                                    : 'text-[#476858] drop-shadow-[0_2px_12px_rgba(255,255,255,0.92)]' }}">
+                            class="absolute inset-x-6 bottom-1.5 z-20 {{ !$sisiKanan ? 'text-left' : 'text-right' }}">
+                            <h3 data-gsap="{{ !$sisiKanan ? 'kiri' : 'kanan' }}"
+                                class="font-kaligrafi text-[3.25rem] sm:text-[3.55rem] leading-[0.96] text-white drop-shadow-[0_4px_16px_rgba(48,78,63,0.72)]">
                                 {{ $m['panggilan'] }}
                             </h3>
                         </div>
                     </div>
 
-                    {{-- Panel Biodata Editorial Bawah (Peacock-Jade Gelap pada Pria, Mutiara Hibiscus pada Wanita) --}}
+                    {{-- Panel Biodata Editorial Bawah Peacock-Jade Seragam --}}
                     <div
-                        class="relative z-20 px-6 pt-2 pb-6 space-y-3.5 overflow-hidden {{ $adalahGelap
-                            ? 'bg-gradient-to-br from-[#3C5C4C] via-[#4F7160] to-[#345343] text-[#F5FAF7] text-left'
-                            : 'bg-gradient-to-br from-[#FFFFFF] via-[#FFF9FB] to-[#F7E9EF] text-[#3F6050] text-right' }}">
+                        class="relative z-20 px-6 pt-2 pb-6 space-y-3.5 overflow-hidden bg-gradient-to-br from-[#3C5C4C] via-[#4F7160] to-[#345343] text-[#F5FAF7] {{ !$sisiKanan ? 'text-left' : 'text-right' }}">
                         <img src="{{ $asetEnchanted['sudut'] }}" alt="" aria-hidden="true" loading="lazy"
                             decoding="async"
-                            class="pointer-events-none absolute -bottom-2 {{ $adalahGelap ? '-right-2 -scale-x-100 -scale-y-100 opacity-22' : '-left-2 -scale-y-100 opacity-32' }} w-18">
+                            class="pointer-events-none absolute -bottom-2 {{ !$sisiKanan ? '-right-2 -scale-x-100 -scale-y-100' : '-left-2 -scale-y-100' }} opacity-22 w-18">
 
                         <div class="relative z-10 space-y-1">
-                            <div class="flex items-center gap-2 {{ $adalahGelap ? 'justify-start' : 'justify-end' }}">
-                                <span aria-hidden="true"
-                                    class="h-px w-8 {{ $adalahGelap ? 'bg-[#DFCCA4]/70' : 'bg-[#C95A82]/65' }}"></span>
-                                <span aria-hidden="true"
-                                    class="h-1.5 w-1.5 rotate-45 {{ $adalahGelap ? 'bg-[#F2A6C0]' : 'bg-[#C6B389]' }}"></span>
+                            <div class="flex items-center gap-2 {{ !$sisiKanan ? 'justify-start' : 'justify-end' }}">
+                                <span aria-hidden="true" class="h-px w-8 bg-[#DFCCA4]/70"></span>
+                                <span aria-hidden="true" class="h-1.5 w-1.5 rotate-45 bg-[#F2A6C0]"></span>
                             </div>
                             <p data-gsap="teks" data-gsap-delay="0.06"
-                                class="enchanted-serif text-[1.22rem] sm:text-[1.3rem] font-bold leading-snug {{ $adalahGelap ? 'text-[#F2E5C6]' : 'text-[#3F6050]' }}">
+                                class="enchanted-serif text-[1.22rem] sm:text-[1.3rem] font-bold leading-snug text-[#F2E5C6]">
                                 {{ $m['lengkap'] }}
                             </p>
                         </div>
 
                         @if ($m['ayah'] || $m['ibu'])
                             <div data-gsap="teks" data-gsap-delay="0.09"
-                                class="relative z-10 {{ $adalahGelap
+                                class="relative z-10 {{ !$sisiKanan
                                     ? 'border-l-2 border-[#F2A6C0]/75 pl-3.5'
-                                    : 'border-r-2 border-[#C95A82]/75 pr-3.5' }} space-y-0.5">
-                                <p
-                                    class="text-[9.5px] font-bold uppercase tracking-[0.24em] {{ $adalahGelap ? 'text-[#F2A6C0]' : 'text-[#C95A82]' }}">
+                                    : 'border-r-2 border-[#F2A6C0]/75 pr-3.5' }} space-y-0.5">
+                                <p class="text-[9.5px] font-bold uppercase tracking-[0.24em] text-[#F2A6C0]">
                                     {{ $m['labelOrtu'] }}
                                 </p>
-                                <p
-                                    class="text-xs font-medium leading-relaxed {{ $adalahGelap ? 'text-[#DCECE6]/92' : 'text-[#5B7C6B]' }}">
+                                <p class="text-xs font-medium leading-relaxed text-[#DCECE6]/92">
                                     {{ $m['ayah'] }} &amp; {{ $m['ibu'] }}
                                 </p>
                             </div>
@@ -181,19 +166,17 @@
 
                         @if ($m['instagram'] !== '')
                             <div data-gsap="mekar" data-gsap-delay="0.10"
-                                class="relative z-10 pt-0.5 flex {{ $adalahGelap ? 'justify-start' : 'justify-end' }}">
+                                class="relative z-10 pt-0.5 flex {{ !$sisiKanan ? 'justify-start' : 'justify-end' }}">
                                 <a href="https://instagram.com/{{ $m['instagram'] }}" target="_blank" rel="noopener"
-                                    class="group/ig inline-flex items-center gap-1.5 rounded-full border px-4 py-1.5 text-[11px] font-semibold transition active:scale-95 {{ $adalahGelap
-                                        ? 'bg-white/10 border-[#DFCCA4]/45 text-[#F5FAF7] hover:bg-[#DFCCA4] hover:text-[#3C5C4C] hover:border-[#DFCCA4]'
-                                        : 'bg-white border-[#C6B389]/60 text-[#3F6050] shadow-2xs hover:bg-[#3F6050] hover:text-[#F5FAF7] hover:border-[#3F6050]' }}">
-                                    <svg class="w-3.5 h-3.5 shrink-0 transition-colors {{ $adalahGelap ? 'text-[#F2A6C0] group-hover/ig:text-[#3C5C4C]' : 'text-[#C95A82] group-hover/ig:text-[#F2A6C0]' }}"
+                                    class="group/ig inline-flex items-center gap-1.5 rounded-full border px-4 py-1.5 text-[11px] font-semibold transition active:scale-95 bg-white/10 border-[#DFCCA4]/45 text-[#F5FAF7] hover:bg-[#DFCCA4] hover:text-[#3C5C4C] hover:border-[#DFCCA4]">
+                                    <svg class="w-3.5 h-3.5 shrink-0 transition-colors text-[#F2A6C0] group-hover/ig:text-[#3C5C4C]"
                                         viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                                         stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                         <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
                                         <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
                                         <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
                                     </svg>
-                                    <span>{{ '@' . ltrim($m['instagram'], '@') }}</span>
+                                    <span>{{ ltrim($m['instagram'], '@') }}</span>
                                 </a>
                             </div>
                         @endif
@@ -203,7 +186,7 @@
                 @if ($loop->first)
                     <div class="flex items-center justify-center gap-4 py-1" aria-hidden="true">
                         <span data-gsap="garis" class="h-px w-16 bg-gradient-to-r from-transparent to-[#C6B389]/80"></span>
-                        <div data-gsap="mekar" class="relative flex h-12 w-12 items-center justify-center rounded-full bg-white border border-[#C6B389]/65 shadow-sm ring-4 ring-[#DCECE5]">
+                        <div data-gsap="mekar" class="relative flex h-12 w-12 items-center justify-center rounded-full bg-white border border-[#C6B389]/65 shadow-sm ring-4 ring-[#F0F7F3]">
                             <span class="absolute inset-1 rounded-full border border-dashed border-[#C6B389]/55"></span>
                             <span class="font-kaligrafi text-3xl text-[#C95A82] leading-none pt-0.5">&amp;</span>
                         </div>
@@ -226,7 +209,7 @@
         @endforeach
 
         <div aria-hidden="true" class="pointer-events-none absolute inset-0 z-[3]"
-            style="background: linear-gradient(180deg, rgba(214,231,224,0.52) 0%, rgba(83,117,100,0) 24%, rgba(83,117,100,0.44) 62%, #567867 100%);">
+            style="background: linear-gradient(180deg, rgba(235,243,238,0.72) 0%, rgba(83,117,100,0) 24%, rgba(83,117,100,0.44) 62%, #567867 100%);">
         </div>
     </div>
 @endif
@@ -313,12 +296,12 @@
             @endif
         </div>
 
-        {{-- Lengkungan Halus Membuka Seksi Rangkaian Acara (#F5FAF7) Tanpa Garis Subpixel --}}
-        <div aria-hidden="true" class="relative z-10 w-full leading-none -mb-px">
+        {{-- Lengkungan Halus Membuka Seksi Rangkaian Acara (#F5FAF7) Tanpa Garis --}}
+        <div aria-hidden="true" class="relative z-10 w-full leading-none -mb-[2px]">
             <svg viewBox="0 0 460 38" preserveAspectRatio="none" class="block w-full h-7 sm:h-9">
-                <path d="M 0,40 L 0,32 Q 230,-6 460,32 L 460,40 Z" fill="#F5FAF7" />
-                <path d="M 0,32 Q 230,-6 460,32" fill="none" stroke="#DFCCA4" stroke-width="1.2" opacity="0.55" />
+                <path d="M -2,40 L -2,32 Q 230,-6 462,32 L 462,40 Z" fill="#F5FAF7" />
             </svg>
+            <div class="-mt-px h-[3px] w-full bg-[#F5FAF7]"></div>
         </div>
     </section>
 @endif

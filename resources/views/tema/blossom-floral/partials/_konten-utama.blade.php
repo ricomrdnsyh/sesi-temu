@@ -78,12 +78,12 @@
                     </div>
 
                     @if ($adaFotoMempelai)
-                        {{-- Bingkai Oval Floral Mengapung Bebas Tanpa Kotak Kaku --}}
-                        <div data-gsap="potret" class="relative mx-auto w-full max-w-[306px] sm:max-w-[324px] aspect-[3/4]">
+                        {{-- Bingkai Oval Floral Diperbesar Mengapung Bebas Tanpa Kotak Kaku --}}
+                        <div data-gsap="potret" class="relative -my-6 left-1/2 -translate-x-1/2 w-[388px] sm:w-[412px] max-w-[calc(100%+3.25rem)] aspect-[3/4]">
                             {{-- Pendar Blush & Champagne Lembut di Belakang Bingkai --}}
                             <div
                                 aria-hidden="true"
-                                class="pointer-events-none absolute -inset-5 rounded-full"
+                                class="pointer-events-none absolute -inset-4 rounded-full"
                                 style="background: radial-gradient(ellipse 68% 64% at 50% 50%, rgba(242,208,218,0.44) 0%, rgba(212,188,148,0.22) 48%, transparent 74%);"
                             ></div>
 
@@ -122,9 +122,9 @@
                             >
 
                             {{-- Lencana Peran Mutiara di Ujung Bawah Oval --}}
-                            <div class="absolute bottom-[8%] left-1/2 -translate-x-1/2 z-20">
+                            <div class="absolute bottom-[10%] left-1/2 -translate-x-1/2 z-20">
                                 <span
-                                    class="inline-flex items-center gap-1.5 rounded-full bg-white/96 backdrop-blur-xs border border-[#D2B887]/90 px-4 py-1 text-[8.5px] font-bold uppercase tracking-[0.26em] text-[#B5657B] shadow-[0_8px_18px_-6px_rgba(74,63,56,0.20)] whitespace-nowrap">
+                                    class="inline-flex items-center gap-1.5 rounded-full bg-white/96 backdrop-blur-xs border border-[#D2B887]/90 px-4 py-1 text-[9px] font-bold uppercase tracking-[0.26em] text-[#B5657B] shadow-[0_8px_18px_-6px_rgba(74,63,56,0.20)] whitespace-nowrap">
                                     <span aria-hidden="true" class="h-1 w-1 rotate-45 bg-[#C4A56D]"></span>
                                     <span>{{ $labelPeran }}</span>
                                     <span aria-hidden="true" class="h-1 w-1 rotate-45 bg-[#C4A56D]"></span>
@@ -139,7 +139,7 @@
                     @endif
 
                     {{-- Tipografi Editorial Terbuka Langsung di Bawah Bingkai --}}
-                    <div class="relative z-10 -mt-2 px-4 space-y-2.5">
+                    <div class="relative z-10 -mt-3 px-4 space-y-2.5">
                         <div class="space-y-1">
                             <h3 class="font-kaligrafi text-[3.35rem] sm:text-[3.65rem] leading-[1.04] text-[#4A3F38] drop-shadow-[0_2px_10px_rgba(255,255,255,0.85)]">
                                 {{ $m['nama_panggilan'] }}
@@ -172,7 +172,7 @@
                                         <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
                                         <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
                                     </svg>
-                                    <span>{{ '@' . ltrim($m['instagram'], '@') }}</span>
+                                    <span>{{ ltrim($m['instagram'], '@') }}</span>
                                 </a>
                             </div>
                         @endif

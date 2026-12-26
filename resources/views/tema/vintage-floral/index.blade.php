@@ -4,14 +4,14 @@
     $asetVintage = [
         'latar' => asset('aset-tema/vintage-floral/latar-utama.webp?v=1'),
         'latarHeroPolos' => asset('aset-tema/vintage-floral/latar-hero-polos.webp?v=1'),
-        'mahkota' => asset('aset-tema/vintage-floral/mahkota-vintage.webp?v=1'),
-        'garland' => asset('aset-tema/vintage-floral/garland-vintage.webp?v=1'),
-        'bingkaiSampul' => asset('aset-tema/vintage-floral/bingkai-vintage-sampul.webp?v=1'),
-        'bingkaiMempelai' => asset('aset-tema/vintage-floral/bingkai-vintage-mempelai.webp?v=1'),
-        'sudut' => asset('aset-tema/vintage-floral/bunga-sudut-vintage.webp?v=1'),
-        'bungaPenutup' => asset('aset-tema/vintage-floral/bunga-penutup-vintage.webp?v=1'),
-        'kupu' => asset('aset-tema/vintage-floral/kupu-vintage.webp?v=1'),
-        'aksenBunga' => asset('aset-tema/vintage-floral/bunga-aksen-vintage.webp?v=1'),
+        'mahkota' => asset('aset-tema/vintage-floral/mahkota-vintage.webp?v=2'),
+        'garland' => asset('aset-tema/vintage-floral/garland-vintage.webp?v=2'),
+        'bingkaiSampul' => asset('aset-tema/vintage-floral/bingkai-vintage-sampul.webp?v=2'),
+        'bingkaiMempelai' => asset('aset-tema/vintage-floral/bingkai-vintage-mempelai.webp?v=2'),
+        'sudut' => asset('aset-tema/vintage-floral/bunga-sudut-vintage.webp?v=2'),
+        'bungaPenutup' => asset('aset-tema/vintage-floral/bunga-penutup-vintage.webp?v=2'),
+        'kupu' => asset('aset-tema/vintage-floral/kupu-vintage.webp?v=2'),
+        'aksenBunga' => asset('aset-tema/vintage-floral/bunga-aksen-vintage.webp?v=2'),
         'heroPoster' => asset('aset-tema/vintage-floral/hero-poster.webp?v=1'),
         'videoHeroWebm' => file_exists($jalurVideoVintageWebm)
             ? asset('aset-tema/vintage-floral/hero-video.webm?v=1')

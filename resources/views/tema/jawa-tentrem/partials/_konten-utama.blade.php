@@ -392,7 +392,7 @@
                                         <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
                                         <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
                                     </svg>
-                                    <span>{{ '@' . ltrim($m['instagram'], '@') }}</span>
+                                    <span>{{ ltrim($m['instagram'], '@') }}</span>
                                 </a>
                             </div>
                         @endif
@@ -465,7 +465,7 @@
             setInterval(() => this.perbarui(), 1000);
         }
     }"
-        class="relative -mt-px bg-[#212F1C] shadow-[0_0_0_2px_#212F1C] text-[#FAF4E6] px-6 pt-12 pb-10 text-center overflow-hidden">
+        class="relative -mt-px bg-[#212F1C] shadow-[0_0_0_2px_#212F1C] text-[#FAF4E6] px-6 pt-12 pb-16 text-center overflow-hidden">
         <div aria-hidden="true"
             class="pointer-events-none absolute inset-0 z-0 opacity-[0.10] tentrem-batik-gelap"
             style="-webkit-mask-image: linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.92) 18%, rgba(0,0,0,0.92) 82%, transparent 100%); mask-image: linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.92) 18%, rgba(0,0,0,0.92) 82%, transparent 100%);">
@@ -530,31 +530,68 @@
                 </div>
             @endif
         </div>
+
+        @if ($undangan->fiturAktif('acara') && $undangan->daftarAcara->isNotEmpty())
+            {{-- Transisi Lengkung Kanopi Botani Kembar Berlis Crimson & Emas Perkamen --}}
+            <div aria-hidden="true" class="pointer-events-none absolute inset-x-0 bottom-0 z-20 leading-none">
+                <svg viewBox="0 0 480 44" preserveAspectRatio="none" class="block w-full h-9 sm:h-10">
+                    <path d="M0 44 L0 26 C68 6 142 6 196 24 C222 32 258 32 284 24 C338 6 412 6 480 26 L480 44 Z"
+                        fill="#F7F0E3" />
+                    <path d="M0 26 C68 6 142 6 196 24 C222 32 258 32 284 24 C338 6 412 6 480 26"
+                        fill="none" stroke="#7A1D26" stroke-width="1.9" />
+                    <path d="M0 21 C68 1 142 1 196 19 C222 27 258 27 284 19 C338 1 412 1 480 21"
+                        fill="none" stroke="#DFC9A6" stroke-width="0.95" opacity="0.72" />
+                    <polygon points="240,22 245,27.5 240,33 235,27.5" fill="#7A1D26" stroke="#DFC9A6" stroke-width="1.2" />
+                </svg>
+            </div>
+        @endif
     </section>
 @endif
 
 @if ($undangan->fiturAktif('acara') && $undangan->daftarAcara->isNotEmpty())
-    {{-- Rangkaian Acara: Kartu Folio Almanak Jawa Bergaris Ganda Crimson & Pita Botani --}}
+    {{-- Rangkaian Acara: Kartu Folio Almanak Jawa di Atas Panggung Perkamen Tentrem --}}
     <section data-layout-acara="tentrem"
-        class="relative bg-[#212F1C] shadow-[0_0_0_2px_#212F1C] px-5 pt-4 pb-16 overflow-hidden text-[#FAF4E6]">
+        class="relative -mt-px bg-gradient-to-b from-[#F7F0E3] via-[#F3E9D7] to-[#EBDEC6] border-b border-[#B98D4F]/55 px-5 pt-9 pb-16 overflow-hidden text-[#283323]">
         <div aria-hidden="true"
-            class="pointer-events-none absolute inset-0 opacity-[0.10] tentrem-batik-gelap"
-            style="-webkit-mask-image: linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.92) 14%, rgba(0,0,0,0.92) 86%, transparent 100%); mask-image: linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.92) 14%, rgba(0,0,0,0.92) 86%, transparent 100%);">
+            class="pointer-events-none absolute inset-0 opacity-[0.12] tentrem-batik-terang"
+            style="-webkit-mask-image: linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.92) 10%, rgba(0,0,0,0.92) 90%, transparent 100%); mask-image: linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.92) 10%, rgba(0,0,0,0.92) 90%, transparent 100%);">
         </div>
+        <svg aria-hidden="true" class="pointer-events-none absolute inset-0 w-full h-full opacity-[0.06]"
+            style="-webkit-mask-image: linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.92) 10%, rgba(0,0,0,0.92) 90%, transparent 100%); mask-image: linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.92) 10%, rgba(0,0,0,0.92) 90%, transparent 100%);">
+            <defs>
+                <pattern id="tentrem-acara-ceplok" width="54" height="54" patternUnits="userSpaceOnUse">
+                    <path d="M27 0 L54 27 L27 54 L0 27 Z" fill="none" stroke="#8C6D3F" stroke-width="0.65" opacity="0.6" />
+                    <ellipse cx="27" cy="15" rx="4.5" ry="10" fill="none" stroke="#3F5238" stroke-width="0.9" />
+                    <ellipse cx="27" cy="39" rx="4.5" ry="10" fill="none" stroke="#3F5238" stroke-width="0.9" />
+                    <ellipse cx="15" cy="27" rx="10" ry="4.5" fill="none" stroke="#3F5238" stroke-width="0.9" />
+                    <ellipse cx="39" cy="27" rx="10" ry="4.5" fill="none" stroke="#3F5238" stroke-width="0.9" />
+                    <circle cx="27" cy="27" r="2.2" fill="#7A1D26" opacity="0.65" />
+                </pattern>
+            </defs>
+            <rect width="100%" height="100%" fill="url(#tentrem-acara-ceplok)" />
+        </svg>
+        <img src="{{ $asetTentrem['bungaSudut'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
+            class="pointer-events-none absolute top-0 left-0 w-24 opacity-50">
+        <img src="{{ $asetTentrem['bungaSudut'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
+            class="pointer-events-none absolute top-0 right-0 w-24 -scale-x-100 opacity-50">
 
         <div class="relative z-10 mx-auto max-w-[404px] space-y-8">
             <div class="text-center space-y-2">
                 <div data-gsap="turun" class="flex items-center justify-center gap-2.5">
-                    <span aria-hidden="true" class="h-px w-8 bg-gradient-to-r from-transparent to-[#DFC9A6]"></span>
-                    <p class="text-[10px] font-semibold uppercase tracking-[0.34em] text-[#E3C698]">
+                    <span aria-hidden="true" class="h-px w-8 bg-gradient-to-r from-transparent to-[#7A1D26]"></span>
+                    <p class="text-[10px] font-bold uppercase tracking-[0.34em] text-[#7A1D26]">
                         Waktu &amp; Tempat
                     </p>
-                    <span aria-hidden="true" class="h-px w-8 bg-gradient-to-l from-transparent to-[#DFC9A6]"></span>
+                    <span aria-hidden="true" class="h-px w-8 bg-gradient-to-l from-transparent to-[#7A1D26]"></span>
                 </div>
                 <h2 data-gsap="naik"
-                    class="font-kaligrafi text-[2.35rem] sm:text-[2.55rem] tracking-[0.02em] text-[#FFFDF7] leading-tight">
+                    class="font-kaligrafi text-[2.35rem] sm:text-[2.55rem] tracking-[0.02em] text-[#24321F] leading-tight">
                     {{ $undangan->teksKustom('judul_acara', 'Rangkaian Acara') }}
                 </h2>
+                <div data-gsap="garis" aria-hidden="true" class="flex justify-center">
+                    <img src="{{ $asetTentrem['ukiranPembatas'] }}" alt="" loading="lazy" decoding="async"
+                        class="w-36 sm:w-40 opacity-85">
+                </div>
             </div>
 
             <div class="space-y-7">
@@ -568,9 +605,9 @@
                     @endphp
 
                     {{-- Kartu Undangan Keepsake Ticket Dua-Kolom dengan Takik Setengah Lingkaran --}}
-                    <article data-gsap="kartu" class="relative kartu-3d">
+                    <article data-gsap="kartu" class="relative">
                         <div
-                            class="relative flex items-stretch rounded-2xl border-2 border-[#DFC9A6]/90 bg-[#FCF8EE] text-[#283323] shadow-[0_26px_54px_-16px_rgba(8,14,7,0.85)] overflow-hidden">
+                            class="relative flex items-stretch rounded-2xl border-2 border-[#7A1D26]/45 bg-[#FFFDF8] text-[#283323] shadow-[0_20px_42px_-16px_rgba(33,47,28,0.22)] overflow-hidden">
 
                             {{-- Kolom Kiri: Pilar Tanggal Beludru Crimson (Keepsake Date Stub) --}}
                             <div
@@ -712,9 +749,9 @@
 
                         {{-- Takik Setengah Lingkaran Atas & Bawah pada Sambungan Perforasi Tiket --}}
                         <span aria-hidden="true"
-                            class="pointer-events-none absolute -top-2.5 left-[96px] sm:left-[106px] z-30 h-5 w-5 rounded-full bg-[#212F1C] border-b-2 border-[#DFC9A6]/90"></span>
+                            class="pointer-events-none absolute -top-2.5 left-[96px] sm:left-[106px] z-30 h-5 w-5 rounded-full bg-[#F4ECDC] border-b-2 border-[#7A1D26]/45"></span>
                         <span aria-hidden="true"
-                            class="pointer-events-none absolute -bottom-2.5 left-[96px] sm:left-[106px] z-30 h-5 w-5 rounded-full bg-[#212F1C] border-t-2 border-[#DFC9A6]/90"></span>
+                            class="pointer-events-none absolute -bottom-2.5 left-[96px] sm:left-[106px] z-30 h-5 w-5 rounded-full bg-[#EFE3CE] border-t-2 border-[#7A1D26]/45"></span>
                     </article>
                 @endforeach
             </div>

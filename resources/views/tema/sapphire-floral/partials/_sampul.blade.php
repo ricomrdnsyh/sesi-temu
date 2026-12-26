@@ -131,21 +131,20 @@
                         </defs>
                     </svg>
 
-                    {{-- Foto Presisi di Dalam Lubang Kartus Porselen Barok --}}
+                    {{-- Foto Oval Presisi di Dalam Lubang Kartus Barok Emas & Mawar Biru --}}
                     <div
-                        class="absolute inset-0 overflow-hidden bg-[#132436] shadow-[0_22px_44px_-10px_rgba(11,22,36,0.88)]"
-                        style="clip-path: url(#sapphireSampulCartoucheClip); -webkit-clip-path: url(#sapphireSampulCartoucheClip);"
+                        class="absolute inset-x-[18.8%] top-[16.8%] bottom-[16.8%] rounded-[999px] overflow-hidden bg-[#132436] shadow-[0_22px_44px_-10px_rgba(11,22,36,0.88)]"
                     >
                         <img
                             src="{{ $urlFotoSampul }}"
                             alt="Sampul {{ $undangan->nama_panggilan_pria }} &amp; {{ $undangan->nama_panggilan_wanita }}"
                             fetchpriority="high"
                             decoding="sync"
-                            class="w-full h-full object-cover object-[50%_22%] animasi-nafas"
+                            class="w-full h-full object-cover object-[50%_18%] animasi-nafas"
                         >
                         <div
                             aria-hidden="true"
-                            class="pointer-events-none absolute inset-x-0 bottom-[13%] h-20 bg-gradient-to-t from-[#132436]/72 via-[#132436]/18 to-transparent"
+                            class="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#132436]/72 via-[#132436]/18 to-transparent"
                         ></div>
                     </div>
 

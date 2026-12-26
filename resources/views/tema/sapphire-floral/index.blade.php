@@ -4,13 +4,13 @@
     $asetSapphire = [
         'latar' => asset('aset-tema/sapphire-floral/latar-utama.webp?v=1'),
         'latarHeroPolos' => asset('aset-tema/sapphire-floral/latar-hero-polos.webp?v=1'),
-        'mahkota' => asset('aset-tema/sapphire-floral/mahkota-sapphire.webp?v=2'),
-        'garland' => asset('aset-tema/sapphire-floral/garland-sapphire.webp?v=2'),
-        'bingkaiSampul' => asset('aset-tema/sapphire-floral/bingkai-sapphire-sampul.webp?v=2'),
-        'bingkaiMempelai' => asset('aset-tema/sapphire-floral/bingkai-sapphire-mempelai.webp?v=2'),
-        'sudut' => asset('aset-tema/sapphire-floral/bunga-sudut-sapphire.webp?v=2'),
-        'bungaPenutup' => asset('aset-tema/sapphire-floral/bunga-penutup-sapphire.webp?v=2'),
-        'aksenMawar' => asset('aset-tema/sapphire-floral/mawar-aksen-sapphire.webp?v=2'),
+        'mahkota' => asset('aset-tema/sapphire-floral/mahkota-sapphire.webp?v=3'),
+        'garland' => asset('aset-tema/sapphire-floral/garland-sapphire.webp?v=3'),
+        'bingkaiSampul' => asset('aset-tema/sapphire-floral/bingkai-sapphire-sampul.webp?v=3'),
+        'bingkaiMempelai' => asset('aset-tema/sapphire-floral/bingkai-sapphire-mempelai.webp?v=3'),
+        'sudut' => asset('aset-tema/sapphire-floral/bunga-sudut-sapphire.webp?v=3'),
+        'bungaPenutup' => asset('aset-tema/sapphire-floral/bunga-penutup-sapphire.webp?v=3'),
+        'aksenMawar' => asset('aset-tema/sapphire-floral/mawar-aksen-sapphire.webp?v=3'),
         'heroPoster' => asset('aset-tema/sapphire-floral/hero-poster.webp?v=1'),
         'videoHeroWebm' => file_exists($jalurVideoSapphireWebm)
             ? asset('aset-tema/sapphire-floral/hero-video.webm?v=1')

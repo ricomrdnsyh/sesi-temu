@@ -313,7 +313,7 @@
             setInterval(() => this.perbarui(), 1000);
         }
     }"
-        class="relative -mt-px bg-[#0C2B22] shadow-[0_0_0_2px_#0C2B22] text-[#FAF6EC] px-6 pt-10 pb-12 text-center overflow-hidden">
+        class="relative -mt-px bg-[#0C2B22] shadow-[0_0_0_2px_#0C2B22] text-[#FAF6EC] px-6 pt-10 pb-16 text-center overflow-hidden">
         <img src="{{ $asetEmerald['latarGerbang'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
             class="pointer-events-none absolute inset-0 w-full h-full object-cover opacity-[0.045]"
             style="-webkit-mask-image: linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.85) 26%, rgba(0,0,0,0.85) 74%, transparent 100%); mask-image: linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.85) 26%, rgba(0,0,0,0.85) 74%, transparent 100%);">
@@ -379,34 +379,74 @@
                 </div>
             @endif
         </div>
+
+        @if ($undangan->fiturAktif('acara') && $undangan->daftarAcara->isNotEmpty())
+            {{-- Transisi Tiga Lengkung Teratai Pandawa (Triple-Scallop Lotus Arch) Emas ke Panggung Gading --}}
+            <div aria-hidden="true" class="pointer-events-none absolute inset-x-0 bottom-0 z-20 leading-none">
+                <svg viewBox="0 0 480 44" preserveAspectRatio="none" class="block w-full h-9 sm:h-10">
+                    <path d="M0 44 L0 32 Q60 12 120 30 Q240 0 360 30 Q420 12 480 32 L480 44 Z" fill="#FAF6EC" />
+                    <path d="M0 32 Q60 12 120 30 Q240 0 360 30 Q420 12 480 32" fill="none" stroke="#D4B46A"
+                        stroke-width="1.9" />
+                    <path d="M0 27 Q60 7 120 25 Q240 -4 360 25 Q420 7 480 27" fill="none" stroke="#F2E2B2"
+                        stroke-width="0.85" opacity="0.6" />
+                    <circle cx="120" cy="28" r="2.6" fill="#0C2B22" stroke="#F2E2B2" stroke-width="1.2" />
+                    <polygon points="240,8 245,14 240,20 235,14" fill="#0C2B22" stroke="#F2E2B2" stroke-width="1.2" />
+                    <circle cx="360" cy="28" r="2.6" fill="#0C2B22" stroke="#F2E2B2" stroke-width="1.2" />
+                </svg>
+            </div>
+        @endif
     </section>
 @endif
 
 @if ($undangan->fiturAktif('acara') && $undangan->daftarAcara->isNotEmpty())
     <section data-layout-acara="emerald"
-        class="relative bg-[#0C2B22] shadow-[0_0_0_2px_#0C2B22] px-5 pt-4 pb-16 space-y-7 overflow-hidden">
-        <div class="text-center space-y-2">
+        class="relative -mt-px bg-gradient-to-b from-[#FAF6EC] via-[#F4EEE0] to-[#ECE4D0] border-b border-[#D4B46A]/55 px-5 pt-9 pb-16 space-y-7 overflow-hidden text-[#102E25]">
+        <svg aria-hidden="true" class="pointer-events-none absolute inset-0 w-full h-full opacity-[0.08]"
+            style="-webkit-mask-image: linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.92) 10%, rgba(0,0,0,0.92) 90%, transparent 100%); mask-image: linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.92) 10%, rgba(0,0,0,0.92) 90%, transparent 100%);">
+            <defs>
+                <pattern id="emerald-acara-kawung" width="52" height="52" patternUnits="userSpaceOnUse">
+                    <path d="M26 0 L52 26 L26 52 L0 26 Z" fill="none" stroke="#8C6D2E" stroke-width="0.6" opacity="0.5" />
+                    <circle cx="26" cy="26" r="15" fill="none" stroke="#1E5241" stroke-width="0.95" />
+                    <circle cx="0" cy="0" r="15" fill="none" stroke="#1E5241" stroke-width="0.85" />
+                    <circle cx="52" cy="0" r="15" fill="none" stroke="#1E5241" stroke-width="0.85" />
+                    <circle cx="0" cy="52" r="15" fill="none" stroke="#1E5241" stroke-width="0.85" />
+                    <circle cx="52" cy="52" r="15" fill="none" stroke="#1E5241" stroke-width="0.85" />
+                    <polygon points="26,22 30,26 26,30 22,26" fill="#9C7A33" opacity="0.7" />
+                </pattern>
+            </defs>
+            <rect width="100%" height="100%" fill="url(#emerald-acara-kawung)" />
+        </svg>
+        <img src="{{ $asetEmerald['anggrekSudut'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
+            class="pointer-events-none absolute top-0 left-0 w-24 opacity-45">
+        <img src="{{ $asetEmerald['anggrekSudut'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
+            class="pointer-events-none absolute top-0 right-0 w-24 -scale-x-100 opacity-45">
+
+        <div class="relative z-10 text-center space-y-2">
             <div data-gsap="turun" class="flex items-center justify-center gap-2.5">
-                <span aria-hidden="true" class="h-px w-8 bg-gradient-to-r from-transparent to-[#D4B46A]/80"></span>
-                <p class="text-[10px] font-semibold uppercase tracking-[0.34em] text-[#E5C987]">
+                <span aria-hidden="true" class="h-px w-8 bg-gradient-to-r from-transparent to-[#D4B46A]"></span>
+                <p class="text-[10px] font-bold uppercase tracking-[0.34em] text-[#8C6D2E]">
                     Waktu &amp; Tempat
                 </p>
-                <span aria-hidden="true" class="h-px w-8 bg-gradient-to-l from-transparent to-[#D4B46A]/80"></span>
+                <span aria-hidden="true" class="h-px w-8 bg-gradient-to-l from-transparent to-[#D4B46A]"></span>
             </div>
             <h2 data-gsap="naik"
-                class="font-kaligrafi text-[2.2rem] sm:text-[2.45rem] tracking-[0.02em] text-[#FAF6EC] leading-tight">
+                class="font-kaligrafi text-[2.25rem] sm:text-[2.5rem] tracking-[0.02em] text-[#0C2B22] leading-tight">
                 {{ $undangan->teksKustom('judul_acara', 'Rangkaian Acara') }}
             </h2>
+            <div data-gsap="garis" aria-hidden="true" class="flex justify-center">
+                <img src="{{ $asetEmerald['ukiranPembatas'] }}" alt="" loading="lazy" decoding="async"
+                    class="w-36 sm:w-40 opacity-85">
+            </div>
         </div>
 
-        <div class="space-y-8 max-w-[404px] mx-auto">
+        <div class="relative z-10 space-y-8 max-w-[404px] mx-auto">
             @foreach ($undangan->daftarAcara as $acara)
                 @php
                     $nomorAcara = str_pad((string) $loop->iteration, 2, '0', STR_PAD_LEFT);
                 @endphp
 
                 <article data-gsap="kartu"
-                    class="relative rounded-t-[11rem] rounded-b-[2rem] border-2 border-[#D4B46A]/85 bg-[#FAF6EC]/88 backdrop-blur-[2px] shadow-[0_26px_56px_-16px_rgba(4,16,12,0.78)] overflow-hidden kartu-3d">
+                    class="relative rounded-t-[11rem] rounded-b-[2rem] border-2 border-[#C8A456] bg-[#FFFDF8] shadow-[0_20px_44px_-16px_rgba(12,43,34,0.22)] overflow-hidden kartu-3d">
                     {{-- Latar samar lembah Joglo + veil gading transparan lembut --}}
                     <img src="{{ $asetEmerald['latarLembah'] }}" alt="" aria-hidden="true" loading="lazy"
                         decoding="async"
@@ -614,8 +654,28 @@
 
 {{-- Our Love Story: alur cerita scroll-driven SVG emas interaktif (seperti tema flagship lain) --}}
 @if ($undangan->fiturAktif('cerita_cinta') && !empty($ceritaList))
-    <section data-layout-cerita="emerald" class="relative px-4 py-14 overflow-hidden">
-        <div class="max-w-md mx-auto">
+    <section data-layout-cerita="emerald"
+        class="relative bg-[#FAF6EC] border-t border-[#D4B46A]/55 px-4 pt-14 pb-20 overflow-hidden">
+        <svg aria-hidden="true" class="pointer-events-none absolute inset-0 w-full h-full opacity-[0.075]"
+            style="-webkit-mask-image: linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.92) 14%, rgba(0,0,0,0.92) 86%, transparent 100%); mask-image: linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.92) 14%, rgba(0,0,0,0.92) 86%, transparent 100%);">
+            <defs>
+                <pattern id="emerald-cerita-kawung" width="48" height="48" patternUnits="userSpaceOnUse">
+                    <circle cx="24" cy="24" r="14" fill="none" stroke="#8C6D2E" stroke-width="0.65" />
+                    <circle cx="0" cy="0" r="14" fill="none" stroke="#8C6D2E" stroke-width="0.55" />
+                    <circle cx="48" cy="0" r="14" fill="none" stroke="#8C6D2E" stroke-width="0.55" />
+                    <circle cx="0" cy="48" r="14" fill="none" stroke="#8C6D2E" stroke-width="0.55" />
+                    <circle cx="48" cy="48" r="14" fill="none" stroke="#8C6D2E" stroke-width="0.55" />
+                    <circle cx="24" cy="24" r="2.2" fill="#8C6D2E" opacity="0.6" />
+                </pattern>
+            </defs>
+            <rect width="100%" height="100%" fill="url(#emerald-cerita-kawung)" />
+        </svg>
+        <img src="{{ $asetEmerald['anggrekSudut'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
+            class="pointer-events-none absolute top-0 left-0 w-24 opacity-45">
+        <img src="{{ $asetEmerald['anggrekSudut'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
+            class="pointer-events-none absolute top-0 right-0 w-24 -scale-x-100 opacity-45">
+
+        <div class="relative z-10 max-w-md mx-auto">
             <div data-scroll-scrub class="text-center mb-6 overflow-hidden space-y-2 py-1">
                 <div data-gsap="turun">
                     <img src="{{ $asetEmerald['gununganEmas'] }}" alt="" aria-hidden="true" loading="lazy"
@@ -623,17 +683,21 @@
                 </div>
                 <div data-gsap="kiri">
                     <div class="scroll-scrub-kiri flex items-center justify-center gap-2.5">
-                        <span aria-hidden="true" class="h-px w-8 bg-gradient-to-r from-transparent to-[#0C2B22]/70"></span>
-                        <p class="text-[10px] font-bold uppercase tracking-[0.34em] text-[#0C2B22]">
+                        <span aria-hidden="true" class="h-px w-8 bg-gradient-to-r from-transparent to-[#D4B46A]"></span>
+                        <p class="text-[10px] font-bold uppercase tracking-[0.34em] text-[#8C6D2E]">
                             {{ $undangan->teksKustom('judul_cerita', 'Our Love Story') }}
                         </p>
-                        <span aria-hidden="true" class="h-px w-8 bg-gradient-to-l from-transparent to-[#0C2B22]/70"></span>
+                        <span aria-hidden="true" class="h-px w-8 bg-gradient-to-l from-transparent to-[#D4B46A]"></span>
                     </div>
                 </div>
                 <div data-gsap="kanan" data-gsap-delay="0.06">
-                    <h2 class="scroll-scrub-kanan font-kaligrafi text-[2.4rem] sm:text-[2.65rem] leading-tight text-[#0C2B22] drop-shadow-[0_2px_10px_rgba(250,246,236,0.95)]">
+                    <h2 class="scroll-scrub-kanan font-kaligrafi text-[2.4rem] sm:text-[2.65rem] leading-tight text-[#0C2B22]">
                         {{ $undangan->nama_panggilan_pria }} &amp; {{ $undangan->nama_panggilan_wanita }}
                     </h2>
+                </div>
+                <div data-gsap="garis" aria-hidden="true" class="flex justify-center">
+                    <img src="{{ $asetEmerald['ukiranPembatas'] }}" alt="" loading="lazy" decoding="async"
+                        class="w-36 sm:w-40 opacity-80">
                 </div>
             </div>
 
@@ -766,17 +830,29 @@
                                 d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
                         </svg>
                     </div>
-                    <p class="rounded-full bg-[#FAF6EC]/85 border border-[#D4B46A]/55 px-3 py-0.5 text-[9.5px] font-bold uppercase tracking-[0.28em] text-[#0C2B22]">
+                    <p class="rounded-full bg-[#FAF6EC] border border-[#D4B46A]/65 px-3 py-0.5 text-[9.5px] font-bold uppercase tracking-[0.28em] text-[#0C2B22]">
                         Menuju Hari Bahagia
                     </p>
                 </div>
             </div>
         </div>
+
+        @if (!$tanpaFoto && $undangan->fiturAktif('galeri') && $undangan->daftarGaleri->isNotEmpty())
+            <div aria-hidden="true" class="pointer-events-none absolute inset-x-0 bottom-0 z-20 leading-none">
+                <svg viewBox="0 0 480 38" preserveAspectRatio="none" class="block w-full h-8 sm:h-9">
+                    <path d="M0 38 L0 28 Q120 28 180 15 Q240 2 300 15 Q360 28 480 28 L480 38 Z" fill="#0C2B22" />
+                    <path d="M0 28 Q120 28 180 15 Q240 2 300 15 Q360 28 480 28" fill="none" stroke="#D4B46A"
+                        stroke-width="1.8" />
+                    <path d="M0 23 Q120 23 180 10 Q240 -2 300 10 Q360 23 480 23" fill="none" stroke="#F2E2B2"
+                        stroke-width="0.9" opacity="0.55" />
+                </svg>
+            </div>
+        @endif
     </section>
 @endif
 
 @if (!$tanpaFoto && $undangan->fiturAktif('galeri') && $undangan->daftarGaleri->isNotEmpty())
-    <section data-layout-galeri="emerald" class="relative bg-[#0C2B22]/96 py-14 px-5 text-white overflow-hidden">
+    <section data-layout-galeri="emerald" class="relative -mt-px bg-[#0C2B22] shadow-[0_0_0_2px_#0C2B22] py-14 px-5 text-white overflow-hidden">
         <div data-scroll-scrub class="text-center mb-6 overflow-hidden space-y-2">
             <div data-gsap="kiri">
                 <h2

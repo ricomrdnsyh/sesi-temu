@@ -68,162 +68,127 @@
             ];
         @endphp
 
-        {{-- Kartu Mempelai: Château Couture Folio Bergantian (Velvet Rosewood Gelap & Blush-Pearl Mutiara) dengan Bingkai Cameo Diperbesar --}}
-        <div class="space-y-7">
+        {{-- Kartu Mempelai: Cermin Peony Antik di Atas Siluet Velvet Rosewood Ramping + Tipografi Couture Terbuka (Tanpa Kotak Kaku) --}}
+        <div class="space-y-12">
             @foreach ($daftarMempelaiRose as $m)
                 @php
                     $adalahPria = $m['pria'];
-                    $adalahGelap = $m['gelap'];
                     $adaFotoMempelai = !$tanpaFoto && !empty($m['foto']);
                 @endphp
-                <article
-                    class="group relative rounded-[2rem] overflow-hidden kartu-3d {{ $adalahGelap
-                        ? 'bg-gradient-to-b from-[#B66180] via-[#A14C6B] to-[#873A58] text-[#FBF3F5] border border-[#DFCCA4]/65 shadow-[0_28px_56px_-18px_rgba(125,47,77,0.44)]'
-                        : 'bg-gradient-to-b from-[#FFFFFF] via-[#FDF6F8] to-[#F6E6EC] text-[#833553] border border-[#D8B982]/72 shadow-[0_26px_52px_-18px_rgba(131,53,83,0.26)]' }}">
-                    {{-- Pola Damask Halus & Pendar Cahaya di Balik Bingkai --}}
-                    <div aria-hidden="true"
-                        class="pointer-events-none absolute inset-0 {{ $adalahGelap ? 'opacity-65 rose-pola-gelap' : 'opacity-60 rose-kertas-blush' }}">
-                    </div>
-                    <div aria-hidden="true" class="pointer-events-none absolute inset-0"
-                        style="background: {{ $adalahGelap
-                            ? 'radial-gradient(ellipse 76% 46% at 50% 34%, rgba(244,230,200,0.22) 0%, rgba(240,182,200,0.10) 52%, transparent 78%)'
-                            : 'radial-gradient(ellipse 78% 48% at 50% 34%, rgba(240,182,200,0.26) 0%, rgba(223,204,164,0.12) 54%, transparent 80%)' }};">
+                <article data-gsap="{{ $adalahPria ? 'kiri' : 'kanan' }}"
+                    class="group relative text-center">
+                    {{-- Tajuk Editorial Mini Mengapung di Atas Cermin --}}
+                    <div data-gsap="turun" class="flex items-center justify-center gap-2.5 mb-1">
+                        <span aria-hidden="true" class="h-px w-9 bg-gradient-to-r from-transparent to-[#C79F5B]"></span>
+                        <span class="text-[9.5px] font-bold uppercase tracking-[0.36em] text-[#9E3F62]">
+                            {{ $m['nomor'] }} &middot; {{ $m['labelInggris'] }}
+                        </span>
+                        <span aria-hidden="true" class="h-px w-9 bg-gradient-to-l from-transparent to-[#C79F5B]"></span>
                     </div>
 
-                    {{-- Bingkai Garis Ganda Château Emas dengan Berlian di 4 Sudut --}}
-                    <div aria-hidden="true"
-                        class="pointer-events-none absolute inset-2.5 rounded-[1.5rem] border {{ $adalahGelap ? 'border-[#DFCCA4]/38' : 'border-[#D8B982]/55' }} z-10">
-                        <span class="absolute -top-[3px] left-1/2 -translate-x-1/2 w-1.5 h-1.5 rotate-45 {{ $adalahGelap ? 'bg-[#F0B6C8]' : 'bg-[#C95880]' }}"></span>
-                        <span class="absolute -bottom-[3px] left-1/2 -translate-x-1/2 w-1.5 h-1.5 rotate-45 {{ $adalahGelap ? 'bg-[#DFCCA4]' : 'bg-[#D8B982]' }}"></span>
-                    </div>
-
-                    {{-- Ranting Sakura & Mawar di 4 Sudut Kartu --}}
-                    <img src="{{ $asetRose['sudut'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
-                        class="pointer-events-none absolute top-1 left-1 w-20 {{ $adalahGelap ? 'opacity-36' : 'opacity-46' }} z-10">
-                    <img src="{{ $asetRose['sudut'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
-                        class="pointer-events-none absolute top-1 right-1 w-20 -scale-x-100 {{ $adalahGelap ? 'opacity-36' : 'opacity-46' }} z-10">
-                    <img src="{{ $asetRose['sudut'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
-                        class="pointer-events-none absolute -bottom-1 -left-1 w-18 -scale-y-100 {{ $adalahGelap ? 'opacity-26' : 'opacity-36' }} z-10">
-                    <img src="{{ $asetRose['sudut'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
-                        class="pointer-events-none absolute -bottom-1 -right-1 w-18 -scale-x-100 -scale-y-100 {{ $adalahGelap ? 'opacity-26' : 'opacity-36' }} z-10">
-
-                    <div class="relative z-20 px-4 sm:px-5 pt-6 pb-7 text-center">
-                        {{-- Tajuk Editorial Mini Château di Puncak Kartu --}}
-                        <div data-gsap="turun" class="flex items-center justify-center gap-2.5 pb-1">
-                            <span aria-hidden="true"
-                                class="h-px w-8 {{ $adalahGelap ? 'bg-gradient-to-r from-transparent to-[#DFCCA4]/75' : 'bg-gradient-to-r from-transparent to-[#D8B982]' }}"></span>
-                            <span
-                                class="text-[9px] font-bold uppercase tracking-[0.34em] {{ $adalahGelap ? 'text-[#F4E6C8]/92' : 'text-[#B84B73]' }}">
-                                {{ $m['nomor'] }} &middot; {{ $m['labelInggris'] }}
-                            </span>
-                            <span aria-hidden="true"
-                                class="h-px w-8 {{ $adalahGelap ? 'bg-gradient-to-l from-transparent to-[#DFCCA4]/75' : 'bg-gradient-to-l from-transparent to-[#D8B982]' }}"></span>
+                    {{-- Panggung Cermin Peony Antik Diperbesar dengan Siluet Lengkung Velvet Rosewood Ramping di Baliknya --}}
+                    <div data-gsap="potret"
+                        class="relative z-20 -my-3 left-1/2 -translate-x-1/2 w-[368px] sm:w-[392px] max-w-[calc(100%+1.75rem)] aspect-[720/960] flex items-center justify-center">
+                        {{-- Siluet Lengkung Velvet Rosewood Ramping (Lebih Kecil dari Kelopak Peony agar Timbul 3D & Kontras Mewah) --}}
+                        <div aria-hidden="true"
+                            class="pointer-events-none absolute inset-x-[13%] top-[9%] bottom-[11%] rounded-t-[12rem] rounded-b-[2.3rem] bg-gradient-to-b from-[#8F3758] via-[#762846] to-[#581B33] border border-[#DFCCA4]/70 shadow-[0_28px_56px_-18px_rgba(92,26,52,0.52)] overflow-hidden">
+                            <div class="absolute inset-0 opacity-55 rose-pola-gelap"></div>
+                            <div class="absolute inset-0"
+                                style="background: radial-gradient(ellipse 80% 56% at 50% 42%, rgba(255,236,242,0.22) 0%, transparent 74%);">
+                            </div>
+                            <div class="absolute inset-2 rounded-t-[11.4rem] rounded-b-[1.85rem] border border-[#DFCCA4]/35"></div>
                         </div>
 
-                        {{-- Panggung Bingkai Cameo Lengkung Prancis Diperbesar sebagai Pusat Perhatian --}}
-                        <div data-gsap="potret"
-                            class="relative mx-auto -my-2 w-[316px] sm:w-[334px] max-w-full aspect-[720/960] flex items-center justify-center">
-                            {{-- Halo Lengkung Halus Mengikuti Siluet Cameo --}}
-                            <div aria-hidden="true"
-                                class="pointer-events-none absolute inset-x-[17%] top-[12%] bottom-[12%] rounded-t-[10rem] rounded-b-[1.2rem] {{ $adalahGelap
-                                    ? 'bg-[#69203A]/45 ring-1 ring-[#DFCCA4]/25'
-                                    : 'bg-[#EAD0DA]/38 ring-1 ring-[#D8B982]/35' }}">
-                            </div>
-
-                            {{-- Kupu-Kupu Mawar Melayang di Tepi Bingkai --}}
-                            <img src="{{ $asetRose['kupu'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
-                                class="pointer-events-none absolute top-[14%] {{ $adalahPria ? 'right-[7%]' : 'left-[7%] -scale-x-100' }} z-30 w-10 sm:w-11 opacity-95 drop-shadow-[0_6px_12px_rgba(105,33,60,0.42)] animasi-melayang">
-
-                            {{-- Slot Potret Lengkung Presisi --}}
-                            <div
-                                class="absolute inset-x-[24.8%] top-[19.0%] bottom-[19.2%] rounded-t-[10rem] rounded-b-[0.35rem] overflow-hidden {{ $adalahGelap ? 'bg-[#6F2440]' : 'bg-[#F5E4EB]' }} shadow-[0_18px_36px_-10px_rgba(102,32,58,0.58)]">
-                                @if ($adaFotoMempelai)
-                                    <img src="{{ $m['foto'] }}" alt="{{ $m['lengkap'] }}" loading="lazy" decoding="async"
-                                        class="w-full h-full object-cover object-[50%_18%] group-hover:scale-105 transition duration-700">
-                                @else
-                                    <div
-                                        class="w-full h-full flex flex-col items-center justify-center gap-1 {{ $adalahGelap
-                                            ? 'bg-gradient-to-b from-[#AB5574] via-[#8A3755] to-[#702541] text-[#FBF3F5]'
-                                            : 'bg-gradient-to-b from-[#F5E3EA] via-[#EBD0DC] to-[#DFB9CA] text-[#923E5D]' }}">
-                                        <span class="text-[8.5px] uppercase tracking-[0.28em] {{ $adalahGelap ? 'text-[#DFCCA4]' : 'text-[#B84B73]' }}">{{ $m['labelInggris'] }}</span>
-                                        <span class="font-serif text-6xl font-bold leading-none">{{ $m['inisial'] }}</span>
-                                    </div>
-                                @endif
-                            </div>
-
-                            {{-- Bingkai Cameo Emas & Bunga Peony Asli --}}
-                            <img src="{{ $asetRose['bingkaiMempelai'] }}" alt="" aria-hidden="true"
-                                loading="lazy" decoding="async"
-                                class="pointer-events-none relative z-10 w-full h-full object-contain {{ $adalahPria ? '' : '-scale-x-100' }} drop-shadow-[0_14px_24px_rgba(102,32,58,0.36)]">
+                        {{-- Garis Lengkung Emas Tipis Miring Mengintip di Balik Siluet Velvet --}}
+                        <div aria-hidden="true"
+                            class="pointer-events-none absolute inset-x-[12.5%] top-[9.5%] bottom-[11.5%] rounded-t-[12rem] rounded-b-[2.3rem] border border-[#C79F5B]/65 {{ $adalahPria ? 'rotate-[3.2deg]' : '-rotate-[3.2deg]' }}">
                         </div>
 
-                        {{-- Pita Peran & Biodata Terpahat --}}
-                        <div class="relative z-20 -mt-3 px-2 space-y-2.5">
-                            {{-- Watermark Inisial Halus di Belakang Nama --}}
-                            <span aria-hidden="true"
-                                class="pointer-events-none absolute -top-2 left-1/2 -translate-x-1/2 font-serif text-[5.4rem] font-bold leading-none select-none {{ $adalahGelap ? 'text-[#DFCCA4]/[0.07]' : 'text-[#C95880]/[0.06]' }}">
-                                {{ $m['inisial'] }}
-                            </span>
+                        {{-- Kupu-Kupu Mawar Melayang di Sisi Luar Bingkai --}}
+                        <img src="{{ $asetRose['kupu'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
+                            class="pointer-events-none absolute top-[12%] {{ $adalahPria ? 'right-[3.5%]' : 'left-[3.5%] -scale-x-100' }} z-30 w-10 sm:w-11 opacity-95 drop-shadow-[0_6px_12px_rgba(92,26,52,0.38)] animasi-melayang">
 
-                            <div data-gsap="mekar" class="relative z-10 flex justify-center">
-                                <span
-                                    class="inline-flex items-center gap-1.5 rounded-full border px-4 py-1 text-[9.5px] font-bold uppercase tracking-[0.24em] shadow-sm {{ $adalahGelap
-                                        ? 'bg-[#702541]/90 border-[#DFCCA4]/70 text-[#F4E6C8]'
-                                        : 'bg-[#A34E6D] border-[#DFCCA4]/75 text-[#FBF3F5]' }}">
-                                    <span aria-hidden="true" class="h-1.5 w-1.5 rotate-45 bg-[#F0B6C8]"></span>
-                                    <span>{{ $m['peran'] }}</span>
-                                    <span aria-hidden="true" class="h-1.5 w-1.5 rotate-45 bg-[#F0B6C8]"></span>
-                                </span>
-                            </div>
-
-                            <h3 data-gsap="naik"
-                                class="relative z-10 font-kaligrafi text-[3.35rem] sm:text-[3.6rem] leading-[1.02] {{ $adalahGelap
-                                    ? 'text-white drop-shadow-[0_4px_14px_rgba(110,36,64,0.52)]'
-                                    : 'text-[#923E5D]' }}">
-                                {{ $m['panggilan'] }}
-                            </h3>
-
-                            <p data-gsap="teks" data-gsap-delay="0.05"
-                                class="relative z-10 rose-serif text-[1.16rem] sm:text-[1.24rem] font-bold leading-snug {{ $adalahGelap ? 'text-[#F4E6C8]' : 'text-[#BC6886]' }}">
-                                {{ $m['lengkap'] }}
-                            </p>
-
-                            <div data-gsap="garis" aria-hidden="true" class="relative z-10 flex items-center justify-center gap-2.5 py-0.5">
-                                <span class="h-px w-12 {{ $adalahGelap ? 'bg-gradient-to-r from-transparent to-[#DFCCA4]/75' : 'bg-gradient-to-r from-transparent to-[#D8B982]' }}"></span>
-                                <span class="w-1.5 h-1.5 rotate-45 {{ $adalahGelap ? 'bg-[#F0B6C8]' : 'bg-[#C95880]' }}"></span>
-                                <span class="h-px w-12 {{ $adalahGelap ? 'bg-gradient-to-l from-transparent to-[#DFCCA4]/75' : 'bg-gradient-to-l from-transparent to-[#D8B982]' }}"></span>
-                            </div>
-
-                            <div data-gsap="teks" data-gsap-delay="0.08"
-                                class="relative z-10 mx-auto max-w-[286px] rounded-2xl border px-4 py-3 space-y-0.5 {{ $adalahGelap
-                                    ? 'bg-[#6F2440]/65 border-[#DFCCA4]/35 backdrop-blur-xs'
-                                    : 'bg-white/90 border-[#D8B982]/50 shadow-2xs' }}">
-                                <p class="text-[9px] font-bold uppercase tracking-[0.24em] {{ $adalahGelap ? 'text-[#F0B6C8]' : 'text-[#C95880]' }}">
-                                    {{ $m['labelOrtu'] }}
-                                </p>
-                                <p class="text-xs font-medium leading-relaxed {{ $adalahGelap ? 'text-[#FBF3F5]/92' : 'text-[#7A3D55]' }}">
-                                    {{ $m['ayah'] }}@if ($m['ibu']) &amp; {{ $m['ibu'] }}@endif
-                                </p>
-                            </div>
-
-                            @if ($m['instagram'])
-                                <div data-gsap="mekar" data-gsap-delay="0.10" class="relative z-10 pt-1.5">
-                                    <a href="https://instagram.com/{{ $m['instagram'] }}" target="_blank" rel="noopener"
-                                        class="group/ig inline-flex items-center gap-1.5 rounded-full border px-4.5 py-1.5 text-[11px] font-semibold transition active:scale-95 {{ $adalahGelap
-                                            ? 'bg-[#FBF3F5] border-[#DFCCA4] text-[#923E5D] shadow-sm hover:bg-[#DFCCA4] hover:text-[#702541]'
-                                            : 'bg-[#923E5D] border-[#D8B982]/75 text-[#FBF3F5] shadow-sm hover:bg-[#B86382]' }}">
-                                        <svg class="w-3.5 h-3.5 shrink-0 transition-colors {{ $adalahGelap ? 'text-[#C95880] group-hover/ig:text-[#702541]' : 'text-[#F0B6C8] group-hover/ig:text-white' }}"
-                                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                            <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
-                                            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
-                                            <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
-                                        </svg>
-                                        <span>{{ '@' . ltrim($m['instagram'], '@') }}</span>
-                                    </a>
+                        {{-- Slot Potret Lengkung Presisi --}}
+                        <div
+                            class="absolute inset-x-[24.8%] top-[19.0%] bottom-[19.2%] rounded-t-[11rem] rounded-b-[0.35rem] overflow-hidden bg-[#631F39] shadow-[0_20px_40px_-10px_rgba(58,15,32,0.68)]">
+                            @if ($adaFotoMempelai)
+                                <img src="{{ $m['foto'] }}" alt="{{ $m['lengkap'] }}" loading="lazy" decoding="async"
+                                    class="w-full h-full object-cover object-[50%_18%] scale-[1.04] group-hover:scale-[1.08] transition duration-700">
+                            @else
+                                <div
+                                    class="w-full h-full flex flex-col items-center justify-center gap-1 bg-gradient-to-b from-[#AB5574] via-[#8A3755] to-[#702541] text-[#FBF3F5]">
+                                    <span class="text-[8.5px] uppercase tracking-[0.28em] text-[#DFCCA4]">{{ $m['labelInggris'] }}</span>
+                                    <span class="font-serif text-6xl font-bold leading-none">{{ $m['inisial'] }}</span>
                                 </div>
                             @endif
                         </div>
+
+                        {{-- Bingkai Cameo Emas & Bunga Peony Asli (Menjuntai Keluar Melampaui Tepi Velvet) --}}
+                        <img src="{{ $asetRose['bingkaiMempelai'] }}" alt="" aria-hidden="true"
+                            loading="lazy" decoding="async"
+                            class="pointer-events-none relative z-10 w-full h-full object-contain {{ $adalahPria ? '' : '-scale-x-100' }} drop-shadow-[0_18px_28px_rgba(74,20,42,0.36)]">
+
+                        {{-- Lencana Peran Velvet-Emas Mengapung Tepat di Ujung Dasar Siluet Velvet --}}
+                        <div data-gsap="mekar" class="absolute bottom-[6.5%] left-1/2 -translate-x-1/2 z-30">
+                            <span
+                                class="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#752644] via-[#9A4062] to-[#752644] border-2 border-[#FDF5F8] ring-1 ring-[#D8B982]/90 px-4.5 py-1 text-[9px] font-bold uppercase tracking-[0.26em] text-[#FCF4F7] shadow-[0_10px_22px_-6px_rgba(92,26,52,0.5)] whitespace-nowrap">
+                                <span aria-hidden="true" class="h-1 w-1 rotate-45 bg-[#F4D9E2]"></span>
+                                <span>{{ $m['peran'] }}</span>
+                                <span aria-hidden="true" class="h-1 w-1 rotate-45 bg-[#F4D9E2]"></span>
+                            </span>
+                        </div>
+                    </div>
+
+                    {{-- Tipografi Editorial Couture Terbuka Langsung di Bawah Cermin (Tanpa Kotak Kaku) --}}
+                    <div class="relative z-10 -mt-3 px-4 space-y-2.5">
+                        {{-- Watermark Inisial Besar Samar di Belakang Nama --}}
+                        <span aria-hidden="true"
+                            class="pointer-events-none absolute -top-4 left-1/2 -translate-x-1/2 font-serif text-[6.5rem] font-bold leading-none select-none text-[#A24668]/[0.06]">
+                            {{ $m['inisial'] }}
+                        </span>
+
+                        <div class="relative z-10 space-y-0.5">
+                            <h3 data-gsap="naik"
+                                class="font-kaligrafi text-[3.5rem] sm:text-[3.8rem] leading-[1.02] text-[#752644] drop-shadow-[0_2px_10px_rgba(255,255,255,0.85)]">
+                                {{ $m['panggilan'] }}
+                            </h3>
+                            <p data-gsap="teks" data-gsap-delay="0.05"
+                                class="rose-serif text-[1.18rem] sm:text-[1.26rem] font-bold leading-snug text-[#9C4465]">
+                                {{ $m['lengkap'] }}
+                            </p>
+                        </div>
+
+                        <div data-gsap="garis" class="relative z-10 flex items-center justify-center gap-2.5 py-0.5">
+                            <span aria-hidden="true" class="h-px w-10 bg-gradient-to-r from-transparent to-[#D8B982]"></span>
+                            <img src="{{ $asetRose['garland'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
+                                class="w-26 opacity-92">
+                            <span aria-hidden="true" class="h-px w-10 bg-gradient-to-l from-transparent to-[#D8B982]"></span>
+                        </div>
+
+                        <div data-gsap="teks" data-gsap-delay="0.08" class="relative z-10 space-y-0.5">
+                            <p class="text-[9.5px] font-bold uppercase tracking-[0.26em] text-[#C4547C]">
+                                {{ $m['labelOrtu'] }}
+                            </p>
+                            <p class="text-xs font-semibold leading-relaxed text-[#6E3249] max-w-[275px] mx-auto">
+                                {{ $m['ayah'] }}@if ($m['ibu']) &amp; {{ $m['ibu'] }}@endif
+                            </p>
+                        </div>
+
+                        @if ($m['instagram'])
+                            <div data-gsap="mekar" data-gsap-delay="0.10" class="relative z-10 pt-1.5">
+                                <a href="https://instagram.com/{{ $m['instagram'] }}" target="_blank" rel="noopener"
+                                    class="rose-tombol-velvet rose-tombol-kilau relative overflow-hidden group/ig inline-flex items-center gap-1.5 rounded-full px-5.5 py-2 text-[11px] font-semibold transition active:scale-95">
+                                    <svg class="w-3.5 h-3.5 shrink-0 text-[#F4D9E2]"
+                                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+                                        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                                        <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+                                    </svg>
+                                    <span>{{ ltrim($m['instagram'], '@') }}</span>
+                                </a>
+                            </div>
+                        @endif
                     </div>
                 </article>
 

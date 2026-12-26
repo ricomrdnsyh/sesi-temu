@@ -178,6 +178,25 @@
             contain: layout style;
         }
 
+        [data-layout-cerita="maroon"] .alur-titik.is-terlewati {
+            background: linear-gradient(180deg, #6E1B31 0%, #380C18 100%);
+            color: #F6E6B8;
+            border-color: #E5C57B;
+            transform: scale(1.12);
+            box-shadow: 0 0 0 6px rgba(229, 197, 123, 0.28), 0 10px 22px -6px rgba(56, 12, 24, 0.45);
+        }
+
+        [data-layout-cerita="maroon"] .alur-kartu.is-aktif-alur {
+            border-color: rgba(154, 48, 76, 0.65);
+            box-shadow: 0 24px 48px -16px rgba(56, 12, 24, 0.24), 0 0 0 1px rgba(229, 197, 123, 0.78);
+            transform: translate3d(0, -3px, 0);
+        }
+
+        [data-layout-cerita="maroon"] .alur-akhir.is-terlewati {
+            transform: scale(1.1);
+            box-shadow: 0 0 0 8px rgba(229, 197, 123, 0.28), 0 12px 24px -6px rgba(56, 12, 24, 0.44);
+        }
+
         @media (prefers-reduced-motion: reduce) {
 
             .tirai-fade-halus.tirai-gulir-atas,

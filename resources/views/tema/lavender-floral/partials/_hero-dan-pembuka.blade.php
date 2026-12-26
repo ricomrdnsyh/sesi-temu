@@ -214,7 +214,8 @@
     <img src="{{ $asetLavender['sudut'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
         class="pointer-events-none absolute top-2 -right-1 w-24 -scale-x-100 opacity-78 z-10">
 
-    <div class="relative z-10 max-w-md mx-auto px-5 pb-13 text-center space-y-7">
+    <div class="relative z-10 max-w-md mx-auto px-5 pb-14 text-center space-y-8">
+        {{-- Tajuk Atas --}}
         <div class="space-y-1.5">
             <img src="{{ $asetLavender['mahkota'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
                 data-gsap="turun" class="w-40 mx-auto opacity-95 drop-shadow-[0_2px_8px_rgba(59,32,70,0.14)]">
@@ -227,77 +228,79 @@
             </div>
         </div>
 
+        {{-- Potret Kapsul Potret 3:4 Mutiara-Emas Dibuai Rangkaian Anggrek & Mawar Wisteria --}}
         @if ($adaFotoPembuka)
-            <div data-gsap="potret" class="relative mx-auto max-w-[300px] pt-2 pb-3">
+            <div data-gsap="potret" class="relative mx-auto max-w-[266px] sm:max-w-[284px] pt-2 pb-5">
+                {{-- Halo Cahaya Lilac & Mutiara Lembut --}}
                 <div aria-hidden="true"
-                    class="pointer-events-none absolute inset-x-2 top-3 bottom-3 -rotate-[4deg] rounded-[1.5rem] bg-gradient-to-br from-[#F1E2F6] via-[#EFE5F0] to-[#EAE2D6] border border-white/80 shadow-[0_18px_36px_-14px_rgba(59,32,70,0.22)]">
-                    <span class="absolute inset-2 rounded-[1.1rem] border border-dashed border-white/75"></span>
+                    class="pointer-events-none absolute -inset-6 rounded-full"
+                    style="background: radial-gradient(ellipse 68% 66% at 50% 50%, rgba(255,253,255,0.88) 0%, rgba(226,196,238,0.42) 48%, transparent 74%);">
                 </div>
 
+                {{-- Cincin Garis Emas Miring Halus untuk Kedalaman Editorial --}}
+                <div aria-hidden="true"
+                    class="pointer-events-none absolute -inset-2 rounded-full border border-[#C9AE7E]/65 rotate-[3.5deg]">
+                </div>
+                <div aria-hidden="true"
+                    class="pointer-events-none absolute -inset-2 rounded-full border border-[#B889C6]/45 -rotate-[3.5deg]">
+                </div>
+
+                {{-- Bingkai Kapsul Potret Mutiara --}}
                 <div
-                    class="relative z-10 rotate-[2deg] rounded-[1.5rem] bg-white p-2.5 pb-4 border border-[#D2B887]/85 shadow-[0_24px_44px_-16px_rgba(59,32,70,0.24)] kartu-3d">
-                    <div class="relative overflow-hidden rounded-[1.05rem] aspect-[4/3] bg-[#EDE3F2]">
+                    class="relative z-10 rounded-full bg-gradient-to-b from-white via-[#FDF9FF] to-[#F5EAF9] p-2.5 border-[1.5px] border-[#D2B887]/92 shadow-[0_26px_54px_-18px_rgba(74,34,90,0.24)] kartu-3d">
+                    <div class="relative overflow-hidden rounded-full aspect-[3/4] bg-[#EDE3F2]">
                         <img
                             src="{{ $urlFotoPembuka }}"
                             alt="Potret Pembuka {{ $undangan->nama_panggilan_pria }} &amp; {{ $undangan->nama_panggilan_wanita }}"
                             loading="lazy"
                             decoding="async"
-                            class="w-full h-full object-cover object-[50%_24%]"
+                            class="w-full h-full object-cover object-[50%_20%]"
                         >
                         <div aria-hidden="true" class="pointer-events-none absolute inset-0"
-                            style="background: linear-gradient(180deg, rgba(59,32,70,0.02) 0%, rgba(59,32,70,0.14) 100%);"></div>
-                        <span aria-hidden="true" class="pointer-events-none absolute inset-1.5 rounded-[0.8rem] border border-white/65"></span>
+                            style="background: linear-gradient(180deg, rgba(59,32,70,0.02) 0%, rgba(59,32,70,0) 68%, rgba(59,32,70,0.14) 100%);"></div>
+                        <span aria-hidden="true"
+                            class="pointer-events-none absolute inset-2 rounded-full border border-white/70"></span>
                     </div>
-
-                    <p class="mt-2.5 lavender-serif italic text-[11px] font-semibold tracking-[0.06em] text-[#3B2046]">
-                        {{ $undangan->nama_panggilan_pria }} &amp; {{ $undangan->nama_panggilan_wanita }}
-                    </p>
                 </div>
 
+                {{-- Ranting Wisteria & Bunga Menggantung di Bahu Kanan Atas --}}
                 <img src="{{ $asetLavender['sudut'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
-                    class="pointer-events-none absolute -top-2.5 -right-3 z-20 w-20 -scale-x-100 drop-shadow-[0_6px_14px_rgba(59,32,70,0.18)] animasi-melayang">
+                    class="pointer-events-none absolute -top-2 -right-4 z-20 w-22 -scale-x-100 opacity-95 drop-shadow-[0_6px_14px_rgba(59,32,70,0.16)] animasi-melayang">
 
-                <div aria-hidden="true"
-                    class="pointer-events-none absolute -bottom-1 -left-3 z-20 flex h-13 w-13 items-center justify-center rounded-full bg-white border-2 border-[#D2B887] shadow-[0_8px_18px_rgba(59,32,70,0.20)]">
-                    <span class="absolute inset-[3px] rounded-full border border-dashed border-[#C4A56D]/65"></span>
-                    <span class="lavender-serif text-[11px] font-bold tracking-[0.06em] text-[#3B2046]">
-                        {{ $undangan->inisialPria() }}<span class="font-kaligrafi text-[#8A4E99] text-sm font-normal mx-[1px]">&amp;</span>{{ $undangan->inisialWanita() }}
-                    </span>
-                </div>
+                {{-- Rangkaian Anggrek & Mawar Wisteria Memeluk Lengkung Bawah Kapsul --}}
+                <img src="{{ $asetLavender['garland'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
+                    class="pointer-events-none absolute -bottom-3 left-1/2 -translate-x-1/2 z-20 w-[118%] max-w-none drop-shadow-[0_10px_18px_rgba(59,32,70,0.18)]">
             </div>
         @endif
 
-        <div data-gsap="naik"
-            class="relative mx-auto max-w-[356px] rounded-[1.85rem] border border-[#D2B887]/78 bg-white/88 backdrop-blur-md px-6 sm:px-7 py-7 shadow-[0_22px_44px_-18px_rgba(59,32,70,0.18)] overflow-hidden">
-            <span aria-hidden="true" class="pointer-events-none absolute top-3 left-3 h-4 w-4 border-t-[1.5px] border-l-[1.5px] border-[#C4A56D]/80 rounded-tl-md"></span>
-            <span aria-hidden="true" class="pointer-events-none absolute top-3 right-3 h-4 w-4 border-t-[1.5px] border-r-[1.5px] border-[#C4A56D]/80 rounded-tr-md"></span>
-            <span aria-hidden="true" class="pointer-events-none absolute bottom-3 left-3 h-4 w-4 border-b-[1.5px] border-l-[1.5px] border-[#C4A56D]/80 rounded-bl-md"></span>
-            <span aria-hidden="true" class="pointer-events-none absolute bottom-3 right-3 h-4 w-4 border-b-[1.5px] border-r-[1.5px] border-[#C4A56D]/80 rounded-br-md"></span>
-            <span aria-hidden="true"
-                class="pointer-events-none absolute inset-x-10 top-0 h-px bg-gradient-to-r from-transparent via-[#D2B887]/90 to-transparent"></span>
-
-            <div class="relative z-10 space-y-4">
-                <div aria-hidden="true" class="flex items-center justify-center gap-3">
-                    <span class="h-px w-10 bg-gradient-to-r from-transparent to-[#C4A56D]/75"></span>
-                    <span class="lavender-serif text-[2.5rem] leading-[0.65] text-[#8A4E99] select-none pt-3">&ldquo;</span>
-                    <span class="h-px w-10 bg-gradient-to-l from-transparent to-[#C4A56D]/75"></span>
-                </div>
-
-                <blockquote class="lavender-serif italic text-[13.5px] sm:text-[14.5px] leading-[1.9] text-[#3B2046]">
-                    {{ $isiKutipan }}
-                </blockquote>
-
-                @if ($sumberKutipan !== '')
-                    <div class="pt-1">
-                        <span
-                            class="inline-flex items-center justify-center gap-2 rounded-full bg-[#FAF5FC] border border-[#D2B887]/75 px-4 py-1 text-[9.5px] font-bold uppercase tracking-[0.26em] text-[#7E438E]">
-                            <span aria-hidden="true" class="h-1 w-1 rotate-45 bg-[#8A4E99]"></span>
-                            <span>{{ $sumberKutipan }}</span>
-                            <span aria-hidden="true" class="h-1 w-1 rotate-45 bg-[#8A4E99]"></span>
-                        </span>
-                    </div>
-                @endif
+        {{-- Tipografi Ayat Terbuka Bergaya Editorial Prancis (Cerah, Ringan, Tanpa Kotak Kaku) --}}
+        <div data-gsap="naik" class="relative mx-auto max-w-[336px] px-2 pt-1 space-y-4">
+            <div aria-hidden="true" class="pointer-events-none absolute -inset-x-6 -inset-y-4 -z-10"
+                style="background: radial-gradient(ellipse 80% 72% at 50% 50%, rgba(255,253,255,0.72) 0%, rgba(250,245,252,0.32) 55%, transparent 80%);">
             </div>
+
+            <div class="flex items-center justify-center gap-3">
+                <span aria-hidden="true" class="h-px w-10 bg-gradient-to-r from-transparent to-[#C4A56D]/85"></span>
+                <span class="lavender-serif text-[12px] font-bold tracking-[0.22em] text-[#7E438E]">
+                    {{ $undangan->inisialPria() }}<span class="font-kaligrafi text-[#B58C52] text-base font-normal mx-1">&amp;</span>{{ $undangan->inisialWanita() }}
+                </span>
+                <span aria-hidden="true" class="h-px w-10 bg-gradient-to-l from-transparent to-[#C4A56D]/85"></span>
+            </div>
+
+            <blockquote class="lavender-serif italic text-[14px] sm:text-[15px] leading-[1.95] text-[#3B2046]">
+                &ldquo;{{ $isiKutipan }}&rdquo;
+            </blockquote>
+
+            @if ($sumberKutipan !== '')
+                <div class="pt-1">
+                    <span
+                        class="inline-flex items-center justify-center gap-2 rounded-full bg-white/92 backdrop-blur-xs border border-[#D2B887]/85 px-4.5 py-1.5 text-[9.5px] font-bold uppercase tracking-[0.26em] text-[#7E438E] shadow-[0_8px_20px_-8px_rgba(59,32,70,0.16)]">
+                        <span aria-hidden="true" class="h-1 w-1 rotate-45 bg-[#C4A56D]"></span>
+                        <span>{{ $sumberKutipan }}</span>
+                        <span aria-hidden="true" class="h-1 w-1 rotate-45 bg-[#C4A56D]"></span>
+                    </span>
+                </div>
+            @endif
         </div>
     </div>
 

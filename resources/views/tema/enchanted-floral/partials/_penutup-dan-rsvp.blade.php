@@ -452,7 +452,7 @@
                 class="pointer-events-none absolute -bottom-1 -left-3 w-22 z-30 -scale-y-100 drop-shadow-[0_8px_16px_rgba(30,48,39,0.5)]">
 
             {{-- Lapisan Bingkai Luar Oktagonal Mutiara-Champagne --}}
-            <div class="relative drop-shadow-[0_22px_38px_rgba(24,44,34,0.62)] kartu-3d">
+            <div class="relative drop-shadow-[0_22px_38px_rgba(24,44,34,0.62)]">
                 <div class="p-2 bg-gradient-to-b from-[#FFFFFF] via-[#F5FAF7] to-[#DFCCA4]"
                     style="clip-path: polygon(11% 0%, 89% 0%, 100% 10%, 100% 90%, 89% 100%, 11% 100%, 0% 90%, 0% 10%);">
                     <div class="p-[2px] bg-gradient-to-b from-[#DFCCA4] via-[#C6B389] to-[#DFCCA4]"

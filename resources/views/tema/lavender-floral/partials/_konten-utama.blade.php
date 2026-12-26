@@ -55,7 +55,7 @@
             ];
         @endphp
 
-        <div class="space-y-10 pt-2">
+        <div class="space-y-11 pt-4">
             @foreach ($daftarMempelaiLavender as $m)
                 @php
                     $adalahPria = $m['pria'];
@@ -67,115 +67,151 @@
                 @endphp
 
                 <article data-gsap="{{ $adalahPria ? 'kiri' : 'kanan' }}"
-                    class="relative text-center text-[#3B2046] px-2">
-                    {{-- Label Peran Editorial Mengapung --}}
-                    <div class="flex items-center justify-center gap-2.5 mb-2">
-                        <span aria-hidden="true" class="h-px w-8 bg-gradient-to-r from-transparent to-[#C4A56D]/85"></span>
-                        <span class="text-[9.5px] font-bold uppercase tracking-[0.34em] text-[#7E438E]">
-                            {{ $eyebrowInggris }}
-                        </span>
-                        <span aria-hidden="true" class="h-px w-8 bg-gradient-to-l from-transparent to-[#C4A56D]/85"></span>
+                    class="relative mx-auto max-w-[360px] pt-3">
+                    {{-- Lembaran Belakang Sutra Lilac Miring Halus untuk Kedalaman Kartu Undangan --}}
+                    <div aria-hidden="true"
+                        class="pointer-events-none absolute inset-x-1.5 top-4 bottom-0.5 rounded-[2.2rem] bg-gradient-to-br from-[#EAD8F2] via-[#F2E6F8] to-[#E6D4ED] border border-[#D2B887]/70 shadow-[0_20px_44px_-18px_rgba(92,50,112,0.22)] {{ $adalahPria ? 'rotate-[2.1deg]' : '-rotate-[2.1deg]' }}">
                     </div>
 
-                    @if ($adaFotoMempelai)
-                        {{-- Bingkai Oval Floral Mengapung Bebas Tanpa Kotak Kaku --}}
-                        <div data-gsap="potret" class="relative mx-auto w-full max-w-[306px] sm:max-w-[324px] aspect-[3/4]">
-                            {{-- Pendar Lilac & Champagne Lembut di Belakang Bingkai --}}
-                            <div
-                                aria-hidden="true"
-                                class="pointer-events-none absolute -inset-5 rounded-full"
-                                style="background: radial-gradient(ellipse 68% 64% at 50% 50%, rgba(226,196,238,0.46) 0%, rgba(212,188,148,0.22) 48%, transparent 74%);"
-                            ></div>
-
-                            {{-- Garis Oval Emas Tipis Miring Sebagai Aksen Kedalaman Editorial --}}
-                            <div
-                                aria-hidden="true"
-                                class="pointer-events-none absolute inset-x-[16%] inset-y-[14%] rounded-full border border-[#C9AE7E]/55 {{ $adalahPria ? 'rotate-[4deg]' : '-rotate-[4deg]' }}"
-                            ></div>
-
-                            <div
-                                class="absolute inset-0 overflow-hidden bg-[#EDE3F2] shadow-[0_24px_46px_-18px_rgba(59,32,70,0.26)]"
-                                style="clip-path: ellipse(30.6% 31.6% at 50% 51%); -webkit-clip-path: ellipse(30.6% 31.6% at 50% 51%);"
-                            >
-                                <div class="absolute inset-x-[18%] top-[17%] bottom-[16%] overflow-hidden">
-                                    <img
-                                        src="{{ $m['foto'] }}"
-                                        alt="{{ $m['nama_lengkap'] }}"
-                                        loading="lazy"
-                                        decoding="async"
-                                        class="w-full h-full object-cover object-[50%_18%] transition duration-700"
-                                    >
-                                </div>
-                                <div
-                                    aria-hidden="true"
-                                    class="pointer-events-none absolute inset-x-0 bottom-[16%] h-14 bg-gradient-to-t from-[#3B2046]/22 via-transparent to-transparent"
-                                ></div>
+                    {{-- Kartu Utama Folio Mutiara-Lilac Cerah --}}
+                    <div
+                        class="relative z-10 rounded-[2.2rem] border-[1.5px] border-[#D2B887]/92 bg-gradient-to-b from-[#FFFFFF] via-[#FEFAFF] to-[#F7ECFB] text-center text-[#3B2046] shadow-[0_26px_54px_-20px_rgba(92,50,112,0.22)] kartu-3d">
+                        {{-- Lapisan Latar Terpotong Rapi di Dalam Sudut Kartu --}}
+                        <div aria-hidden="true" class="pointer-events-none absolute inset-0 rounded-[2.15rem] overflow-hidden">
+                            <div class="absolute inset-0 opacity-50 lavender-kertas-ivory"></div>
+                            <div class="absolute inset-0"
+                                style="background: radial-gradient(ellipse 84% 52% at 50% 24%, rgba(255,255,255,0.92) 0%, rgba(242,226,249,0.34) 58%, transparent 82%);">
                             </div>
 
-                            <img
-                                src="{{ $asetLavender['bingkaiMempelai'] }}"
-                                alt=""
-                                aria-hidden="true"
-                                loading="lazy"
-                                decoding="async"
-                                class="pointer-events-none relative z-10 w-full h-full object-contain drop-shadow-[0_14px_24px_rgba(59,32,70,0.18)]"
-                            >
+                            {{-- Garis Bingkai Dalam Emas + Pin Berlian di Keempat Sudut --}}
+                            <div class="absolute inset-3 rounded-[1.6rem] border border-[#D2B887]/52"></div>
+                            <span class="absolute top-3 left-3 h-3.5 w-3.5 border-t-[1.5px] border-l-[1.5px] border-[#C4A56D]/85 rounded-tl-md"></span>
+                            <span class="absolute top-3 right-3 h-3.5 w-3.5 border-t-[1.5px] border-r-[1.5px] border-[#C4A56D]/85 rounded-tr-md"></span>
+                            <span class="absolute bottom-3 left-3 h-3.5 w-3.5 border-b-[1.5px] border-l-[1.5px] border-[#C4A56D]/85 rounded-bl-md"></span>
+                            <span class="absolute bottom-3 right-3 h-3.5 w-3.5 border-b-[1.5px] border-r-[1.5px] border-[#C4A56D]/85 rounded-br-md"></span>
 
-                            {{-- Lencana Peran Mutiara di Ujung Bawah Oval --}}
-                            <div class="absolute bottom-[8%] left-1/2 -translate-x-1/2 z-20">
+                            {{-- Kelopak Wisteria Halus di Sudut Atas & Mekar Lembut di Dasar Kartu --}}
+                            <img src="{{ $asetLavender['sudut'] }}" alt="" loading="lazy" decoding="async"
+                                class="absolute -top-1 -left-1 w-20 opacity-68">
+                            <img src="{{ $asetLavender['sudut'] }}" alt="" loading="lazy" decoding="async"
+                                class="absolute -top-1 -right-1 w-20 -scale-x-100 opacity-68">
+                            <img src="{{ $asetLavender['bungaPenutup'] }}" alt="" loading="lazy" decoding="async"
+                                class="absolute -bottom-4 left-1/2 -translate-x-1/2 w-[114%] max-w-none opacity-32"
+                                style="-webkit-mask-image: linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.82) 55%, rgba(0,0,0,1) 100%); mask-image: linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.82) 55%, rgba(0,0,0,1) 100%);">
+                        </div>
+
+                        {{-- Lencana Nomor Peran Mengapung Tepat di Tepi Atas Kartu --}}
+                        <div class="relative z-30 -mt-3.5 flex justify-center">
+                            <span
+                                class="inline-flex items-center justify-center gap-2 rounded-full bg-white border-[1.5px] border-[#D2B887]/90 px-4.5 py-1 text-[9px] font-bold uppercase tracking-[0.3em] text-[#7E438E] shadow-[0_8px_18px_-6px_rgba(92,50,112,0.22)]">
+                                <span aria-hidden="true" class="h-1 w-1 rotate-45 bg-[#C4A56D]"></span>
+                                <span>{{ $eyebrowInggris }}</span>
+                                <span aria-hidden="true" class="h-1 w-1 rotate-45 bg-[#C4A56D]"></span>
+                            </span>
+                        </div>
+
+                        {{-- Bingkai Oval Floral Andalan (Menonjol 3D Bebas Melampaui Tepi Kartu) --}}
+                        <div class="relative z-20 pt-2">
+                            @if ($adaFotoMempelai)
+                                <div data-gsap="potret" class="relative -my-4 left-1/2 -translate-x-1/2 w-[356px] sm:w-[376px] max-w-[calc(100%+2.5rem)] aspect-[3/4]">
+                                    {{-- Pendar Lilac & Champagne Lembut di Belakang Bingkai --}}
+                                    <div
+                                        aria-hidden="true"
+                                        class="pointer-events-none absolute -inset-4 rounded-full"
+                                        style="background: radial-gradient(ellipse 68% 64% at 50% 50%, rgba(226,196,238,0.42) 0%, rgba(212,188,148,0.18) 48%, transparent 74%);"
+                                    ></div>
+
+                                    {{-- Garis Oval Emas Tipis Miring Sebagai Aksen Kedalaman Editorial --}}
+                                    <div
+                                        aria-hidden="true"
+                                        class="pointer-events-none absolute inset-x-[16%] inset-y-[14%] rounded-full border border-[#C9AE7E]/55 {{ $adalahPria ? 'rotate-[4deg]' : '-rotate-[4deg]' }}"
+                                    ></div>
+
+                                    <div
+                                        class="absolute inset-0 overflow-hidden bg-[#EDE3F2] shadow-[0_22px_44px_-18px_rgba(59,32,70,0.24)]"
+                                        style="clip-path: ellipse(30.6% 31.6% at 50% 51%); -webkit-clip-path: ellipse(30.6% 31.6% at 50% 51%);"
+                                    >
+                                        <div class="absolute inset-x-[18%] top-[17%] bottom-[16%] overflow-hidden">
+                                            <img
+                                                src="{{ $m['foto'] }}"
+                                                alt="{{ $m['nama_lengkap'] }}"
+                                                loading="lazy"
+                                                decoding="async"
+                                                class="w-full h-full object-cover object-[50%_18%] transition duration-700"
+                                            >
+                                        </div>
+                                        <div
+                                            aria-hidden="true"
+                                            class="pointer-events-none absolute inset-x-0 bottom-[16%] h-14 bg-gradient-to-t from-[#3B2046]/20 via-transparent to-transparent"
+                                        ></div>
+                                    </div>
+
+                                    <img
+                                        src="{{ $asetLavender['bingkaiMempelai'] }}"
+                                        alt=""
+                                        aria-hidden="true"
+                                        loading="lazy"
+                                        decoding="async"
+                                        class="pointer-events-none relative z-10 w-full h-full object-contain drop-shadow-[0_14px_24px_rgba(59,32,70,0.18)]"
+                                    >
+                                </div>
+                            @else
+                                <div class="relative mx-auto my-6 flex h-28 w-28 items-center justify-center rounded-full border-2 border-[#D2B887] bg-white/95 text-[#3B2046] shadow-[0_16px_32px_-12px_rgba(59,32,70,0.2)]">
+                                    <span aria-hidden="true" class="absolute inset-2 rounded-full border border-dashed border-[#8A4E99]/60"></span>
+                                    <span class="lavender-serif text-4xl font-bold">{{ $inisial }}</span>
+                                </div>
+                            @endif
+                        </div>
+
+                        {{-- Bagian Biodata Cerah & Lembut di Bawah Bingkai --}}
+                        <div class="relative z-20 px-6 sm:px-7 pt-1 pb-8 space-y-3.5">
+                            <div class="flex justify-center">
                                 <span
-                                    class="inline-flex items-center gap-1.5 rounded-full bg-white/96 backdrop-blur-xs border border-[#D2B887]/90 px-4 py-1 text-[8.5px] font-bold uppercase tracking-[0.26em] text-[#7E438E] shadow-[0_8px_18px_-6px_rgba(59,32,70,0.22)] whitespace-nowrap">
+                                    class="inline-flex items-center gap-1.5 rounded-full bg-[#F4E7FA]/90 border border-[#D2B887]/80 px-4 py-1 text-[8.5px] font-bold uppercase tracking-[0.26em] text-[#7E438E] shadow-2xs">
                                     <span aria-hidden="true" class="h-1 w-1 rotate-45 bg-[#C4A56D]"></span>
                                     <span>{{ $labelPeran }}</span>
                                     <span aria-hidden="true" class="h-1 w-1 rotate-45 bg-[#C4A56D]"></span>
                                 </span>
                             </div>
-                        </div>
-                    @else
-                        <div class="relative mx-auto my-4 flex h-28 w-28 items-center justify-center rounded-full border-2 border-[#D2B887] bg-white/95 text-[#3B2046] shadow-[0_16px_32px_-12px_rgba(59,32,70,0.2)]">
-                            <span aria-hidden="true" class="absolute inset-2 rounded-full border border-dashed border-[#8A4E99]/60"></span>
-                            <span class="lavender-serif text-4xl font-bold">{{ $inisial }}</span>
-                        </div>
-                    @endif
 
-                    {{-- Tipografi Editorial Terbuka Langsung di Bawah Bingkai --}}
-                    <div class="relative z-10 -mt-2 px-4 space-y-2.5">
-                        <div class="space-y-1">
-                            <h3 class="font-kaligrafi text-[3.35rem] sm:text-[3.65rem] leading-[1.04] text-[#3B2046] drop-shadow-[0_2px_10px_rgba(255,255,255,0.85)]">
-                                {{ $m['nama_panggilan'] }}
-                            </h3>
-                            <p class="lavender-serif text-[1.1rem] sm:text-[1.18rem] font-bold leading-snug text-[#6E3B7D]">
-                                {{ $m['nama_lengkap'] }}
-                            </p>
-                        </div>
-
-                        <img src="{{ $asetLavender['mahkota'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
-                            class="w-30 mx-auto opacity-90">
-
-                        <div class="space-y-0.5 text-xs leading-relaxed">
-                            <p class="text-[9px] font-bold uppercase tracking-[0.26em] text-[#8A4E99]">
-                                {{ $labelOrangTua }}
-                            </p>
-                            <p class="font-semibold text-[#3B2046] max-w-[270px] mx-auto">
-                                {{ $m['ayah'] }} &amp; {{ $m['ibu'] }}
-                            </p>
-                        </div>
-
-                        @if (!empty($m['instagram']))
-                            <div class="pt-1.5">
-                                <a href="https://instagram.com/{{ ltrim($m['instagram'], '@') }}" target="_blank" rel="noopener"
-                                    class="lavender-tombol-ungu lavender-tombol-kilau relative overflow-hidden inline-flex items-center justify-center gap-1.5 rounded-full px-5 py-2 text-[11px] font-semibold shadow-sm transition duration-200 active:scale-95">
-                                    <svg class="w-3.5 h-3.5 shrink-0 text-[#F8EDFC]" viewBox="0 0 24 24" fill="none"
-                                        stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                                        stroke-linejoin="round" aria-hidden="true">
-                                        <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
-                                        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
-                                        <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
-                                    </svg>
-                                    <span>{{ '@' . ltrim($m['instagram'], '@') }}</span>
-                                </a>
+                            <div class="space-y-1">
+                                <h3 class="font-kaligrafi text-[3.25rem] sm:text-[3.55rem] leading-[1.04] text-[#3B2046] drop-shadow-[0_2px_10px_rgba(255,255,255,0.9)]">
+                                    {{ $m['nama_panggilan'] }}
+                                </h3>
+                                <p class="lavender-serif text-[1.08rem] sm:text-[1.16rem] font-bold leading-snug text-[#6E3B7D]">
+                                    {{ $m['nama_lengkap'] }}
+                                </p>
                             </div>
-                        @endif
+
+                            <img src="{{ $asetLavender['mahkota'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
+                                class="w-30 mx-auto opacity-92">
+
+                            {{-- Plakat Mutiara Orang Tua --}}
+                            <div class="mx-auto max-w-[280px] rounded-2xl bg-white/82 backdrop-blur-xs border border-[#D2B887]/65 px-4 py-2.5 shadow-[0_8px_20px_-12px_rgba(92,50,112,0.18)] space-y-0.5 text-xs leading-relaxed">
+                                <p class="text-[8.5px] font-bold uppercase tracking-[0.26em] text-[#8A4E99]">
+                                    {{ $labelOrangTua }}
+                                </p>
+                                <p class="font-semibold text-[#3B2046]">
+                                    {{ $m['ayah'] }} &amp; {{ $m['ibu'] }}
+                                </p>
+                            </div>
+
+                            @if (!empty($m['instagram']))
+                                <div class="pt-1">
+                                    <a href="https://instagram.com/{{ ltrim($m['instagram'], '@') }}" target="_blank" rel="noopener"
+                                        class="lavender-tombol-ungu lavender-tombol-kilau relative overflow-hidden inline-flex items-center justify-center gap-1.5 rounded-full px-5.5 py-2 text-[11px] font-semibold shadow-sm transition duration-200 active:scale-95">
+                                        <svg class="w-3.5 h-3.5 shrink-0 text-[#F8EDFC]" viewBox="0 0 24 24" fill="none"
+                                            stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                            stroke-linejoin="round" aria-hidden="true">
+                                            <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+                                            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                                            <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+                                        </svg>
+                                        <span>{{ ltrim($m['instagram'], '@') }}</span>
+                                    </a>
+                                </div>
+                            @endif
+                        </div>
                     </div>
                 </article>
 

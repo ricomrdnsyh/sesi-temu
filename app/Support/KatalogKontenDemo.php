@@ -537,7 +537,7 @@ class KatalogKontenDemo
                 ],
                 'galeri' => [
                     ['lokasi_foto' => 'aset-demo/galeri/jawa-pusaka/galeri-01.webp', 'keterangan' => 'Langkah Bersama di Pendopo Pusaka'],
-                    ['lokasi_foto' => 'aset-demo/galeri/jawa-pusaka/galeri-02.webp', 'keterangan' => 'Potret Monokrom Emas di Ndalem Keraton'],
+                    ['lokasi_foto' => 'aset-demo/galeri/jawa-pusaka/galeri-02.webp', 'keterangan' => 'Potret Hangat Prada Emas di Ndalem Keraton'],
                     ['lokasi_foto' => 'aset-demo/galeri/jawa-pusaka/galeri-03.webp', 'keterangan' => 'Genggaman Janji & Ronce Melati Suci'],
                     ['lokasi_foto' => 'aset-demo/galeri/jawa-pusaka/galeri-04.webp', 'keterangan' => 'Kehangatan Cahaya Lilin di Pendopo Agung'],
                     ['lokasi_foto' => 'aset-demo/galeri/jawa-pusaka/galeri-05.webp', 'keterangan' => 'Wibawa Beludru Hitam & Sulam Prada Emas'],
@@ -783,7 +783,7 @@ class KatalogKontenDemo
                 'foto_sampul' => 'aset-demo/sampul-adat-betawi.webp',
                 'foto_pembuka' => 'aset-demo/galeri/adat-betawi/galeri-01.webp',
                 'foto_penutup' => 'aset-demo/galeri/adat-betawi/galeri-02.webp',
-                'musik_latar' => 'musik/lagu-pernikahan-kita.mp3',
+                'musik_latar' => 'musik/betawi-kembang-instrumental.mp3',
                 'hari_lagi' => 26,
                 'sosial_media' => [
                     'instagram_pria' => 'farhan.mahendra',
@@ -2380,8 +2380,8 @@ class KatalogKontenDemo
                     'instagram_wanita' => 'aurelia.nirmala',
                 ],
                 'dress_code' => [
-                    'catatan' => 'Sunlit Golden Palace — Royal Honey Gold, Marigold Yellow, Champagne Cream, Buttercream Ivory, atau Warm Amber.',
-                    'warna' => ['#875705', '#D49616', '#F6C945', '#FCEBB5', '#FFFDF2'],
+                    'catatan' => 'Sunlit Butter Rose Palace — Soft Butter Yellow, Champagne Gold, Honey Silk, Cream Satin, atau Warm Ivory.',
+                    'warna' => ['#F3DF9F', '#E2C26D', '#C89C38', '#FAF1D4', '#FFFDF6'],
                 ],
                 'turut_mengundang' => [
                     'pihak_wanita' => "Keluarga Besar Bpk. Darmawan Putra\nKeluarga Besar Ibu Ratih Saraswati",
@@ -2793,7 +2793,7 @@ class KatalogKontenDemo
                 'foto_sampul' => 'aset-demo/sampul-palembang-ampera.webp',
                 'foto_pembuka' => 'aset-demo/galeri/palembang-ampera/galeri-02.webp',
                 'foto_penutup' => 'aset-demo/galeri/palembang-ampera/galeri-03.webp',
-                'musik_latar' => 'musik/zapin-melayu-instrumental.mp3',
+                'musik_latar' => 'musik/palembang-pagar-pengantin.mp3',
                 'hari_lagi' => 126,
                 'sosial_media' => [
                     'instagram_pria' => 'faris.alfarizi',
@@ -2898,7 +2898,7 @@ class KatalogKontenDemo
                 'foto_sampul' => 'aset-demo/sampul-dayak-borneo.webp',
                 'foto_pembuka' => 'aset-demo/galeri/dayak-borneo/galeri-08.webp',
                 'foto_penutup' => 'aset-demo/galeri/dayak-borneo/galeri-03.webp',
-                'musik_latar' => 'musik/sacred-of-instrument-bali.mp3',
+                'musik_latar' => 'musik/purnawandi-wawan-tabayang.mp3',
                 'hari_lagi' => 132,
                 'sosial_media' => [
                     'instagram_pria' => 'bintang.pratama',

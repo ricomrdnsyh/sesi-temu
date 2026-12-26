@@ -212,6 +212,8 @@
         </div>
         <div aria-hidden="true" class="pointer-events-none absolute inset-0 z-0 opacity-65 enchanted-pola-gelap"
             style="-webkit-mask-image: linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.95) 18%, rgba(0,0,0,0.95) 84%, transparent 100%); mask-image: linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.95) 18%, rgba(0,0,0,0.95) 84%, transparent 100%);"></div>
+        <div aria-hidden="true" class="pointer-events-none absolute inset-x-0 bottom-0 h-14 z-10"
+            style="background: linear-gradient(0deg, #446555 0%, rgba(68,101,85,0.68) 48%, transparent 100%);"></div>
 
         {{-- Rangkaian Hibiscus Lembut di Sudut Atas --}}
         <img src="{{ $asetEnchanted['sudut'] }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
